@@ -2,7 +2,8 @@
 
 **Computational evidence, thirty-domain research atlas, and supporting materials**
 
-Cody Baine Burgamy · Vitalnote AI LLC · Troy, Alabama, USA  
+Cody Baine Burgamy · Vitalnote AI LLC · Troy, Alabama, USA
+
 Research software lineage: Physenic EIC v0.3 · Synthetic computational research
 
 This repository accompanies *Endogenous Intelligence Continuum: From the Full Healthcare Lifecycle to a Globally Coupled Intelligence Architecture*. It brings together the manuscript, supplement, recorded experimental outputs, domain provenance, and scripts for checking the reported statistics.
