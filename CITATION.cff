@@ -6,7 +6,7 @@ authors:
   - family-names: Burgamy
     given-names: Cody Baine
     affiliation: Vitalnote AI LLC
-version: "1.0"
+version: "1.1.0"
 date-released: 2026-11-13
 keywords:
   - endogenous intelligence continuum
@@ -14,3 +14,5 @@ keywords:
   - computational simulation
   - causal discovery
   - recovery viability
+repository-code: "https://github.com/vitalnoteai/endogenous-intelligence-continuum"
+url: "https://github.com/vitalnoteai/endogenous-intelligence-continuum/releases/tag/v1.1.0"

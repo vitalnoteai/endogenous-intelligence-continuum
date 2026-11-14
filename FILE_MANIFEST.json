@@ -1,71 +1,22 @@
 {
-  "created_utc_date": "2026-11-13",
-  "file_count": 30,
+  "release": "1.1.0",
+  "scope": "Current public checkout; inventory files exclude themselves",
+  "file_count": 26,
   "files": [
     {
-      "path": "00_README_START_HERE.md",
-      "sha256": "e867150bd90ce02b5f5c7c65778f7d555a31f1c0095abc9d70bfd5f73b1358e0",
-      "bytes": 3591
+      "path": ".gitattributes",
+      "sha256": "926ccb6183e3858a6adcccec341bbdc7ddfbb605130fbbe30c332dab0f1e0e00",
+      "bytes": 80
     },
     {
-      "path": "01_Manuscript/EDITORIAL_CHANGELOG.md",
-      "sha256": "62ba9500966081a72c397a83db4e00d5c37739fb0ce2d07648d7d81c7b6419dd",
-      "bytes": 779
+      "path": ".gitignore",
+      "sha256": "f85917e4eb7fd422d3f2fbeb3c7a7676a2e1ab824adf52f54b2704b2e04cc2dc",
+      "bytes": 68
     },
     {
       "path": "01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf",
       "sha256": "067dd567557f6212c476a6649b5cfd4cb8f3f7d34f214e1a966b2b3b11a82905",
       "bytes": 717772
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/README_BUILD.txt",
-      "sha256": "cfb45f070c788020203dfb2753252f8a9f6c50f2364f6ae16d85382ae95e38f0",
-      "bytes": 319
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/REFERENCE_UPDATE_NOTES.md",
-      "sha256": "88ded60a2b90ec3f8056ad35d32efa641f099de19816f5614225b8cb39400e11",
-      "bytes": 3539
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/data_center_corrected.pdf",
-      "sha256": "2709de174fc84e6d261f3cd9da65d6196095d569c2429a382eb2df1f7a15dce6",
-      "bytes": 38464
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/figure1.pdf",
-      "sha256": "698afc7253014f47014ef9c0593610006b18701a98e78f2e920ad253db44617e",
-      "bytes": 54466
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/figure2_original_observations.png",
-      "sha256": "3545a5cdd50e457d6171a3b7a91ff111f1d6c74b7523b44d4f08ed609fc4a460",
-      "bytes": 399260
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/figure3.pdf",
-      "sha256": "bace68f053a22676313acca96d82c3689bac21ff4152aa1afeaa591638cfc154",
-      "bytes": 46142
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/hospital_endpoints.pdf",
-      "sha256": "c09e225fbe1f84ca11ab7065b52f5cdea3d8c22b5730a4edb4f4e210b8decb7f",
-      "bytes": 43739
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/main.tex",
-      "sha256": "f7d3f6a2f79d5acb7110c97231523baf51e05b4a8654a3f1ed5f64a4591c6ccc",
-      "bytes": 138848
-    },
-    {
-      "path": "01_Manuscript/LaTeX_Source/three_gates.pdf",
-      "sha256": "352002a6dfdf63bb4f6a36707e6cddd76a304fba6e0d5a32b505eda9aafcbb6e",
-      "bytes": 45332
-    },
-    {
-      "path": "02_Supplement/Supplement_S1.md",
-      "sha256": "528ec40056e5702abb0958f7518f02cb2521fa345a0dc0f86589cd38e3f63fd0",
-      "bytes": 12740
     },
     {
       "path": "02_Supplement/Supplement_S1.pdf",
@@ -108,19 +59,19 @@
       "bytes": 238
     },
     {
+      "path": "04_Reproduction/README.md",
+      "sha256": "0fcbc31906ae7c8d9ab92cd15f29c8cf918737156d16bb69a1d176cba703a133",
+      "bytes": 2045
+    },
+    {
       "path": "04_Reproduction/RECALCULATION_OUTPUT.txt",
       "sha256": "4f7561d6898062e7bd704ae23d153dc607fbeb0aafbf9bdd7b59a86ff674ad9a",
       "bytes": 926
     },
     {
       "path": "04_Reproduction/calculate_statistics.py",
-      "sha256": "4af3b65a69942071aa461281b42d96d94c785a124172f8f0bf9e9b5ca867770d",
-      "bytes": 585
-    },
-    {
-      "path": "04_Reproduction/causal_discovery_validation.json",
-      "sha256": "324ac74231b2273696467fbd9ecb538790fd717c59c64d695c0700221752356f",
-      "bytes": 23712
+      "sha256": "a25b5e5e673b04377a69685aa62337fc4c571a80fd07f0748e705bfbe338faaa",
+      "bytes": 613
     },
     {
       "path": "04_Reproduction/reproduce_reported_eic_results.py",
@@ -128,14 +79,19 @@
       "bytes": 2793
     },
     {
-      "path": "05_Deposit_Metadata/Data_Dictionary_and_Methods.md",
-      "sha256": "4813de158e37d1ef0c5318f740365cabb6d173b9f7eff451c95d67800f25961e",
-      "bytes": 2318
+      "path": "04_Reproduction/verify_release.py",
+      "sha256": "88d5cd981ea826b6e050aa93b6c53047798862eeb96a5e4badf8dbb9e1ef6bba",
+      "bytes": 2499
     },
     {
-      "path": "05_Deposit_Metadata/Recommended_Repository_Citation.md",
-      "sha256": "525287789b59b3eadbaf005fb1e682b95c54aee7283d4d84c74ddb55c17e052e",
-      "bytes": 414
+      "path": "05_Deposit_Metadata/Data_Dictionary_and_Methods.md",
+      "sha256": "84d595be55c992e91d323e872897216ed380fd4526e01a6b91d1126b75db24bb",
+      "bytes": 2604
+    },
+    {
+      "path": "05_Deposit_Metadata/PROVENANCE.md",
+      "sha256": "b666236b51e5a85e9ca1df944bb2e2a2390386a4f18d6ead4995268231cdc71b",
+      "bytes": 1803
     },
     {
       "path": "05_Deposit_Metadata/Rights_and_Access.md",
@@ -143,14 +99,39 @@
       "bytes": 1291
     },
     {
-      "path": "05_Deposit_Metadata/Zenodo_Upload_Fields.md",
-      "sha256": "c6d27c45bfe9ae26a43bc097bf0af027d6cc77cb996c830819342d87d6ded64a",
-      "bytes": 3360
+      "path": "05_Deposit_Metadata/legacy/00_README_START_HERE.md",
+      "sha256": "8811f1de423a8d84207504ef24241c2c38a155e852dba7bcad707313b159cf38",
+      "bytes": 6711
+    },
+    {
+      "path": "05_Deposit_Metadata/legacy/FILE_MANIFEST.json",
+      "sha256": "567af2beb5dbb2a63fea1e1c5b74aa74ac4bf460d6c657890e462fa17d4a1d76",
+      "bytes": 5362
+    },
+    {
+      "path": "05_Deposit_Metadata/legacy/SHA256SUMS.txt",
+      "sha256": "d62815b6eef801f6114438d5d670ed400d7950c832ac7a69c3988732ed0899a0",
+      "bytes": 3237
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "83ba16a5784c8b6c1a024f90a5b2df56c90803655ecd86d6c870f4cabfc1207d",
+      "bytes": 725
     },
     {
       "path": "CITATION.cff",
-      "sha256": "d647a95f3289e0023041a0dca5a6b8a2bf7936a7e70265c3d48ba232da6f5ff5",
-      "bytes": 543
+      "sha256": "1cea0058e0e6f656b6a89f6f3e0c300c91a4e919bb1802ea2c61de671c5d3d08",
+      "bytes": 721
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "d99573e79dc25f9386f450229f8bf32bc72314f4d5a4671ec6154c60adb96818",
+      "bytes": 869
+    },
+    {
+      "path": "README.md",
+      "sha256": "0deb1219181f1f9b30623897c41539ec5b70326bad2c300266e633595f7810f6",
+      "bytes": 4871
     }
   ]
 }

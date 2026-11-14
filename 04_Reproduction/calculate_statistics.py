@@ -1,6 +1,6 @@
 import json,math
 from pathlib import Path
-p=Path(__file__).parent
+p=Path(__file__).resolve().parents[1]/'03_Data/EIC'
 x=json.loads((p/'causal_discovery_validation.json').read_text())
 def wilson(k,n):
  z=1.959963984540054;ph=k/n;d=1+z*z/n
