@@ -3,7 +3,7 @@ DOI supporting evidence and reproducibility repository
 Research author: Cody Baine Burgamy
 Affiliation: Vitalnote AI LLC, Troy, Alabama, USA
 ORCID: 0009-0004-7854-1832
-DOI: 10.5072/zenodo.642586 (Zenodo Sandbox record)
+DOI:
 Repository date: 2026-11-13
 Research software lineage: Physenic EIC v0.3
 Study type: Synthetic computational experiments and domain-specific simulation studies
