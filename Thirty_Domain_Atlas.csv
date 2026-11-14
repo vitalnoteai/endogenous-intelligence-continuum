@@ -1,0 +1,31 @@
+domain_id,domain,primary_modeled_result_from_table_5,secondary_result_or_comparator_from_table_5,manuscript_table,data_type
+D01,Ontology-engineered AI agent,15 tests passed,Task-success advantage not quantified,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D02,AI service operations,84.8% lower composite penalty,Information-matched controller tied,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D03,Electrical microgrid,75.8% lower composite penalty,Equal-information controller tied,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D04,Water distribution,72.1% lower composite penalty,Synthetic design comparison,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D05,Aquatic reservoir and water recovery,Energy -16.95%; evaporation -25.65%,Capital cost +42.2%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D06,Advanced materials design,Cement 427.5 to 160 kg/m^3,Strength +5.3%; matched optimizer tied,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D07,Hospital Nervous System,Laboratory wait burden -96.2%; mean net +$2.02M/scenario,"Matched optimizer tied; overtime 1,784 to 119","Table 5, pages 20-21",reported simulated/model-based endpoint
+D08,Regional emergency medical services,All-call response 130.08 to 85.38 min,Catastrophe still delayed,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D09,Public-health surveillance,Alert 4.21 to 2.38 days,"Infections 1,955 to 2,004","Table 5, pages 20-21",reported simulated/model-based endpoint
+D10,Hospital pharmacy,Outage unavailable orders 355 to 48,Tail readiness and cost higher,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D11,Longitudinal chronic disease management,28-day follow-up 42.50% to 90.67%,Patient time 17.71 to 18.98 min/week,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D12,Organ transplantation,Cascade transplants 721 to 809,Normal completions tied at 846,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D13,National electrical power grid v2,Energy-not-served 3.979 to 2.435 GWh,Event losses not uniformly improved,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D14,Data-center infrastructure v1.2,"Unfinished work 4,537.62 to 1,939.07 node-h",Corrected v1.2 -57.27%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D15,Battery energy storage,Fault unmet load 164.1 to 1.78 kWh,Efficiency 91.75% to 88.43%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D16,Semiconductor fabrication,"Triple-fault good wafers 1,058.1 to 1,113.2/day",Absolute daily cost increased,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D17,Autonomous manufacturing,Cascade throughput 61.75 to 61.83,Strong reference essentially tied,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D18,Spacecraft life support,Potable water 234.501 to 50.620 kg,Electricity and dry mass increased,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D19,Aviation maintenance reliability,"Normal flights 11,911.12 to 12,020",Weather performance worsened,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D20,Urban transportation,Emergency travel -2.54%,CO2 emissions increased,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D21,National railway freight,Cascade on-time 87.24% to 87.53%,Interval included no difference,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D22,Maritime port logistics,Vessel turnaround 31.22 to 17.14 h,Yard dwell 29.62 to 31.42 h,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D23,Global supply chain,"Served volume 1,274.14 to 1,361.84",Energy per unit +51.64%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D24,Municipal wastewater treatment,Compound-stress compliance 30.43% to 65.33%,Independent alternate model disagreed,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D25,Agricultural production,Yield +1.91%; cost -2.94%,Nutrient leaching +19.1%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D26,Wildfire and ecosystem recovery,Mean burned area 236.7 to 232.1 ha,95% interval includes zero,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D27,Regional disaster infrastructure,Weighted availability 80.74% to 80.83%,EMS availability and cost worsened,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D28,Telecommunications,Delivered demand 86.993% to 88.089%,Mean latency slightly increased,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D29,Cybersecurity and essential digital services,Essential availability 97.17% to 98.65%,Separate rare-event proxy sensitivity 9.8%,"Table 5, pages 20-21",reported simulated/model-based endpoint
+D30,Financial transactions and liquidity,Fraud loss approximately $226k less per scenario,Completion essentially tied,"Table 5, pages 20-21",reported simulated/model-based endpoint

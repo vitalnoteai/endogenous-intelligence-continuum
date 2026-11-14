@@ -1,0 +1,20 @@
+STRUCTURAL DISCOVERY
+Hidden-edge identification: 19 / 20 (95.00%)
+Wilson 95% CI: (76.39, 99.11)
+False promotions: 0 / 20
+False promotion Wilson 95% CI: (0.0, 16.11)
+Successful-case error, before: 0.00570174 after: 0.00214097 reduction: 62.45%
+
+CONTROLLER COMPARISON: mean across three severe-profile seeds
+integrated         deficit=0.009537 decomp_ticks=1.00 cost=6.720 planning_transitions=5676.00
+recursive_global   deficit=0.026070 decomp_ticks=1.33 cost=7.010 planning_transitions=5673.33
+reactive           deficit=0.315514 decomp_ticks=8.33 cost=5.423 planning_transitions=2300.00
+current_only       deficit=0.950247 decomp_ticks=11.00 cost=4.650 planning_transitions=1194.67
+observation_only   deficit=10.569869 decomp_ticks=11.00 cost=0.000 planning_transitions=0.00
+
+DEFICIT REDUCTION OF INTEGRATED CONTROL
+versus reactive: 96.98%
+versus current_only: 99.00%
+versus recursive_global: 63.42%
+
+Data-level checks: PASS

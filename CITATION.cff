@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use the Endogenous Intelligence Continuum research deposit, please cite this record."
+title: "Endogenous Intelligence Continuum: Computational Evidence, Thirty-Domain Research Atlas, and Supporting Materials"
+type: dataset
+authors:
+  - family-names: Burgamy
+    given-names: Cody Baine
+    affiliation: Vitalnote AI LLC
+version: "1.0"
+date-released: 2026-11-13
+keywords:
+  - endogenous intelligence continuum
+  - healthcare lifecycle
+  - computational simulation
+  - causal discovery
+  - recovery viability

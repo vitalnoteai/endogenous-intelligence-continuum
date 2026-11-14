@@ -1,0 +1,77 @@
+[
+  {
+    "profile": "severe",
+    "mode": "integrated",
+    "n": 3,
+    "integrated_deficit": 0.009537,
+    "decompensation_ticks": 1,
+    "verified_new_skills": 9,
+    "intervention_cost": 6.72,
+    "interventions": 20,
+    "course_response_mae": 5.7e-05,
+    "range_deficit": [
+      0.0,
+      0.018162
+    ]
+  },
+  {
+    "profile": "severe",
+    "mode": "recursive_global",
+    "n": 3,
+    "integrated_deficit": 0.02607,
+    "decompensation_ticks": 1.333333,
+    "verified_new_skills": 9,
+    "intervention_cost": 7.01,
+    "interventions": 20.333333,
+    "course_response_mae": 5.7e-05,
+    "range_deficit": [
+      0.0,
+      0.067759
+    ]
+  },
+  {
+    "profile": "severe",
+    "mode": "reactive",
+    "n": 3,
+    "integrated_deficit": 0.315514,
+    "decompensation_ticks": 8.333333,
+    "verified_new_skills": 9,
+    "intervention_cost": 5.423333,
+    "interventions": 18.333333,
+    "course_response_mae": 0.000394,
+    "range_deficit": [
+      0.174539,
+      0.542513
+    ]
+  },
+  {
+    "profile": "severe",
+    "mode": "current_only",
+    "n": 3,
+    "integrated_deficit": 0.950247,
+    "decompensation_ticks": 11,
+    "verified_new_skills": 9,
+    "intervention_cost": 4.65,
+    "interventions": 17.333333,
+    "course_response_mae": 0.000797,
+    "range_deficit": [
+      0.63905,
+      1.388928
+    ]
+  },
+  {
+    "profile": "severe",
+    "mode": "observation_only",
+    "n": 3,
+    "integrated_deficit": 10.569869,
+    "decompensation_ticks": 11,
+    "verified_new_skills": 9,
+    "intervention_cost": 0.0,
+    "interventions": 0,
+    "course_response_mae": 0.0,
+    "range_deficit": [
+      10.559504,
+      10.59051
+    ]
+  }
+]
