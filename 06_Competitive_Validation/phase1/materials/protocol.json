@@ -1,0 +1,16 @@
+{
+  "scope": "D06 incumbent strength estimator and downstream constrained recipe selection against upstream LightGBM on the same historical 28-day laboratory records.",
+  "source": "Use source/run_incumbent.py stage('D06') and verify the complete registered owner archive and kernel.",
+  "split": "Use the source's grouped training/validation/test split, seed 2031. Historical public outcomes have already been examined. This is a prospective comparator configuration on retrospective records.",
+  "model_selection": "Native four source estimators versus four LightGBM presets. Minimize validation MAE within each family. One CPU thread per fit. Calibrate each selected model's margin with the native 90th percentile of positive validation overprediction.",
+  "lightgbm_version": "4.7.0",
+  "presets": [
+    {"num_leaves":7,"min_child_samples":5,"n_estimators":300,"learning_rate":0.04},
+    {"num_leaves":15,"min_child_samples":5,"n_estimators":500,"learning_rate":0.03},
+    {"num_leaves":15,"min_child_samples":10,"n_estimators":300,"learning_rate":0.05},
+    {"num_leaves":31,"min_child_samples":5,"n_estimators":500,"learning_rate":0.03}
+  ],
+  "primary": "Held-out MAE in MPa for each estimator and paired LightGBM minus native MAE. Bootstrap exact recipe groups, resample paired rows together, 20000 draws, seed 60127, report 2.5 and 97.5 percentiles.",
+  "decision": "Both predictors use the same native BCSO decision policy on the same 120 candidate pools, seed 20261210. Retain abstentions, realized target hits and all resource proxies. Repeated pools share recipes.",
+  "limits": "Model calibration, historical recipe coverage and offline predictor selection do not establish performance on new pours, production capacity, actual costs or a SmartMix comparison."
+}
