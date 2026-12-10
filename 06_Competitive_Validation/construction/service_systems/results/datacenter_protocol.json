@@ -1,0 +1,135 @@
+{
+  "constant_load_sweep": [
+    32.0,
+    40.0,
+    48.0,
+    56.0,
+    64.0,
+    68.0,
+    72.0,
+    76.0,
+    80.0,
+    84.0
+  ],
+  "constructed": {
+    "chiller_kw": 950.0,
+    "coolant_c": 34.0,
+    "coupled": 1,
+    "diagnostics": 0,
+    "dry_kw": 690.0,
+    "flow_kg_s": 1.8,
+    "grid_kw": 1000.0,
+    "name": "constructed_reserve_dispatch",
+    "racks": 10,
+    "remaining_grid": 0.16,
+    "tank_m3": 0.0,
+    "ties": 2,
+    "ups_charge_kw": 160.0,
+    "ups_discharge_kw": 850.0,
+    "ups_kwh": 2400.0,
+    "valve_kw": 0.0,
+    "zones": 10
+  },
+  "cost_status": "Added inventory explicit; no vendor quotes, capex/TCO superiority unclaimed",
+  "declared_firm_service_node_equiv": 64,
+  "design_selection": "Physical upper bounds fixed before heldout execution",
+  "evidence_class": "authored_simulation",
+  "heldout_seeds": [
+    821003,
+    822012,
+    823021,
+    824030,
+    825039,
+    826048,
+    827057,
+    828066,
+    829075,
+    830084,
+    831093,
+    832102,
+    833111,
+    834120,
+    835129,
+    836138,
+    837147,
+    838156,
+    839165,
+    840174,
+    841183,
+    842192,
+    843201,
+    844210
+  ],
+  "hours": 72,
+  "installed_nameplate_node_equiv": 80,
+  "limitations": [
+    "Fault timing/duration and thermal equations remain authored assumptions",
+    "This is not a run of Google, NVIDIA, IBM or another commercial implementation",
+    "The 80-node installed peak is separate from the 64-node fault-tolerant commitment"
+  ],
+  "matched_reference": {
+    "chiller_kw": 950.0,
+    "coolant_c": 34.0,
+    "coupled": 0,
+    "diagnostics": 0,
+    "dry_kw": 690.0,
+    "flow_kg_s": 1.8,
+    "grid_kw": 1000.0,
+    "name": "constructed_hardware_strong_waterfill",
+    "racks": 10,
+    "remaining_grid": 0.16,
+    "tank_m3": 0.0,
+    "ties": 2,
+    "ups_charge_kw": 160.0,
+    "ups_discharge_kw": 850.0,
+    "ups_kwh": 2400.0,
+    "valve_kw": 0.0,
+    "zones": 10
+  },
+  "original": {
+    "chiller_kw": 500.0,
+    "coolant_c": 34.0,
+    "coupled": 1,
+    "diagnostics": 0,
+    "dry_kw": 690.0,
+    "flow_kg_s": 1.8,
+    "grid_kw": 650.0,
+    "name": "original_retained_lean",
+    "racks": 8,
+    "remaining_grid": 0.16,
+    "tank_m3": 0.0,
+    "ties": 1,
+    "ups_charge_kw": 45.0,
+    "ups_discharge_kw": 325.0,
+    "ups_kwh": 520.0,
+    "valve_kw": 0.0,
+    "zones": 4
+  },
+  "pass_rule": "Every interval meets demand; zero queue, heat and electrical residuals; coolant<=43 C; terminal UPS restored",
+  "regimes": {
+    "chiller": [
+      2
+    ],
+    "coolant": [
+      1
+    ],
+    "grid": [
+      6
+    ],
+    "grid_and_chiller": [
+      6,
+      2
+    ],
+    "leak": [
+      5
+    ],
+    "network": [
+      4
+    ],
+    "normal": [],
+    "power": [
+      3
+    ]
+  },
+  "step_minutes": 15
+}

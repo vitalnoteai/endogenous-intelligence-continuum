@@ -1,0 +1,112 @@
+{
+  "rain_file_sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+  "observations": 8552,
+  "start_date": "1979-01-01",
+  "last_date": "2002-05-31",
+  "phase2_2002_requested": "2002-05-01 through 2002-09-27",
+  "actual_rain_record_wrap_verified": true,
+  "verified_generated_rain_file": "comparison_v1/cases/final_native_forecast_tuned_2002_Loam/SIMUL/RainData.SIM",
+  "first_wrapped_day": "2002-06-01",
+  "source_behavior": "run.py CreateDailyClimFiles: daily precipitation index increments; at i >= len(data_lines), i resets to 0. Subsequent days reuse observations from the start of 1979.",
+  "complete_coverage_reanalysis_years": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001
+  ],
+  "complete_coverage_arms_mean_yield_t_ha": {
+    "native_forecast_tuned": 10.6661608531224,
+    "native_raw80": 10.572336668701277,
+    "native_raw_tuned": 10.64079481334189,
+    "reserve_shortfall_tuned": 10.64693153761282,
+    "source_rule_fixed": 5.173568276399946
+  },
+  "complete_coverage_contrasts": [
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "native_forecast_tuned",
+      "mean_yield_difference_t_ha": -0.019229315509582096,
+      "ci95": [
+        -0.02823388273623087,
+        -0.010658867171655692
+      ],
+      "year_clusters": 7,
+      "paired_year_means": [
+        -0.017667032346692462,
+        -0.0010765864087124062,
+        -0.039483674174476846,
+        -0.008855847683152026,
+        -0.014883375733993157,
+        -0.03064790513064312,
+        -0.021990787089404645
+      ]
+    },
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "native_raw_tuned",
+      "mean_yield_difference_t_ha": 0.006136724270930251,
+      "ci95": [
+        -0.013263640793200748,
+        0.02660096933154617
+      ],
+      "year_clusters": 7,
+      "paired_year_means": [
+        0.04142286385032238,
+        0.02811294249066935,
+        -0.005702808912017095,
+        -0.02240063370215199,
+        0.041249303398429284,
+        -0.026124866317510726,
+        -0.013599730911229457
+      ]
+    },
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "source_rule_fixed",
+      "mean_yield_difference_t_ha": 5.4733632612128735,
+      "ci95": [
+        4.854922070086267,
+        6.150426242664091
+      ],
+      "year_clusters": 7,
+      "paired_year_means": [
+        4.373280847691508,
+        4.842912652598812,
+        4.877341204068194,
+        6.7761363464114455,
+        5.76345341178106,
+        5.0095429201553925,
+        6.6708754457837
+      ]
+    }
+  ],
+  "original_output_files_modified": false,
+  "interpretation": "The raw2002 simulation remains valid as execution but is not a full observed2002 weather-year evaluation. Original8-year interval remains archived;7-year results below are corrected complete-coverage inference.",
+  "bootstrap": {
+    "generator": "numpy.random.default_rng (PCG64)",
+    "seed": 128317,
+    "replicates": 10000,
+    "rng_reset_for_each_contrast": true,
+    "grouping": "For each of seven complete weather years, average paired yield differences across Loam, SandyLoam and ClayLoam; sample seven whole weather-year means with replacement per replicate. Soils remain within their paired year.",
+    "interval": "Percentile interval: numpy.quantile at 0.025 and 0.975, default linear interpolation",
+    "years": [
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001
+    ],
+    "soils": [
+      "Loam",
+      "SandyLoam",
+      "ClayLoam"
+    ],
+    "source_jsonl_sha256": "85215a877c38508d43a13f838689c981eb89fd1b4afd1cd66e35d628ae0daaad",
+    "code": "reproduce_phase2_erratum.py"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "sealed_at_utc": "2026-12-10T20:46:07.209022+00:00",
+  "protocol_sha256": "cf02d008733f9fa88e7c9c84a26e89e19fd76b9704cf0dff5f5389893e51f083",
+  "source_input_hashes_sha256": "cd98ea060ed1ac944696017bb40dc6fdb17f6a43aa406448e2df88aba83aadda",
+  "official_commit": "227bca87ee9b0e083ee262baf77908e38ba378a0",
+  "final_cases_started": false
+}

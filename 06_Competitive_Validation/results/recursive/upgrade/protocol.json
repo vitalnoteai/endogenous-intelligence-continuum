@@ -1,0 +1,289 @@
+{
+  "protocol_id": "OCRIR_engineering_upgrade_fresh_confirmation_20261210_v1",
+  "created_at_utc": "2026-12-10T19:39:06.890718+00:00",
+  "status": "frozen_before_new_search_and_holdout_outcomes",
+  "pilot": "One reference configuration on three scenarios, seed 990001, to estimate runtime only; ~0.149 s total, all reference-relative utilities zero.",
+  "research_question": "Does the integrated DE proposal engine improve held-out utility versus the existing mutator, and how does it compare with the unchanged SciPy DE preset?",
+  "commercial_market_claim": "Not tested. SciPy DE is an executable public optimizer reference, not a named commercial agricultural market leader.",
+  "agent_state_claim": "Retention-policy ablation, not original versus historically updated general-purpose agent. No such distinct agent state was located in this source package.",
+  "lineages": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "methods": [
+    "ocrir_retention",
+    "scipy_differential_evolution",
+    "constraint_aware_recursive_de"
+  ],
+  "starting_configurations": {
+    "reference": {
+      "name": "B2_resilient_precision_drip",
+      "stage": 0,
+      "mechanism": "Contemporary SDI with 4 sectional valves and storm tanks",
+      "capex_ha": 4600,
+      "pump_m3_d": 3600,
+      "feeder_m3_d": 1000,
+      "water_eff": 0.93,
+      "irrigation_uniformity": 0.95,
+      "pond_m3_hub": 350,
+      "storm_capture": 0.38,
+      "crosslink_m3_d": 150,
+      "sensors": 16,
+      "n_fertigation": true,
+      "disease_block": 0.19,
+      "disease_detection": 0.82,
+      "soil_amend": 0.07,
+      "recovery": 0.08,
+      "adaptive": 1.06,
+      "pipe_head_m": 44,
+      "annual_labour_ha": 7.6,
+      "crop_area": 1.0
+    },
+    "retained": {
+      "name": "INVENTED",
+      "stage": 9,
+      "mechanism": "typed field structural synthesis",
+      "capex_ha": 4600.0,
+      "pump_m3_d": 3600,
+      "feeder_m3_d": 997,
+      "water_eff": 0.93,
+      "irrigation_uniformity": 0.95,
+      "pond_m3_hub": 350,
+      "storm_capture": 0.38,
+      "crosslink_m3_d": 116,
+      "sensors": 16,
+      "n_fertigation": false,
+      "disease_block": 0.19,
+      "disease_detection": 0.704,
+      "soil_amend": 0.07,
+      "recovery": 0.08,
+      "adaptive": 1.06,
+      "pipe_head_m": 40,
+      "annual_labour_ha": 7.6,
+      "crop_area": 1.0
+    }
+  },
+  "candidate_objective_queries_per_arm": 25,
+  "candidate_simulator_calls_per_arm": 75,
+  "common_evaluator_baseline_calls": "3 selection +20 seeds x3 scenarios x2 models per lineage",
+  "selection_seeds": "985000 +10*lineage+1 normal/drought; +2 wet_disease",
+  "proposal_seeds": "987000+lineage",
+  "holdout_seeds": [
+    986101,
+    986102,
+    986103,
+    986104,
+    986105,
+    986106,
+    986107,
+    986108,
+    986109,
+    986110,
+    986111,
+    986112,
+    986113,
+    986114,
+    986115,
+    986116,
+    986117,
+    986118,
+    986119,
+    986120
+  ],
+  "holdout_scenarios": [
+    "compound",
+    "recovery",
+    "nutrient"
+  ],
+  "holdout_models": [
+    "original",
+    "alternative_detection"
+  ],
+  "search_space": {
+    "feeder_m3_d": {
+      "bounds": [
+        984.0,
+        1073.0
+      ],
+      "integer": true
+    },
+    "water_eff": {
+      "bounds": [
+        0.75,
+        1
+      ],
+      "integer": false
+    },
+    "irrigation_uniformity": {
+      "bounds": [
+        0.75,
+        1
+      ],
+      "integer": false
+    },
+    "pond_m3_hub": {
+      "bounds": [
+        0.0,
+        1536.0
+      ],
+      "integer": true
+    },
+    "storm_capture": {
+      "bounds": [
+        0,
+        1
+      ],
+      "integer": false
+    },
+    "crosslink_m3_d": {
+      "bounds": [
+        0.0,
+        816.0
+      ],
+      "integer": true
+    },
+    "sensors": {
+      "bounds": [
+        1.0,
+        24.0
+      ],
+      "integer": true
+    },
+    "n_fertigation": {
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "integer": true
+    },
+    "disease_block": {
+      "bounds": [
+        0,
+        1
+      ],
+      "integer": false
+    },
+    "disease_detection": {
+      "bounds": [
+        0,
+        1
+      ],
+      "integer": false
+    },
+    "soil_amend": {
+      "bounds": [
+        0,
+        1
+      ],
+      "integer": false
+    },
+    "recovery": {
+      "bounds": [
+        0,
+        1
+      ],
+      "integer": false
+    },
+    "adaptive": {
+      "bounds": [
+        0.8240000000000001,
+        1.356
+      ],
+      "integer": false
+    },
+    "pipe_head_m": {
+      "bounds": [
+        34.0,
+        55.0
+      ],
+      "integer": true
+    },
+    "crop_area": {
+      "bounds": [
+        0.95,
+        1
+      ],
+      "integer": false
+    }
+  },
+  "space_definition": "Identical finite box: source LIMITS when present; otherwise source catalogue and archived start extrema plus 20% span. Constant fields frozen. Costs endogenous accounted_design outputs.",
+  "selection_rule": "Source objective: min(mean normal+drought utility, wet_disease utility), original risk and physical constraints, promotion > incumbent +0.01. Every query evaluates all three cases even when invalid.",
+  "scipy_configuration": {
+    "algorithm": "differential_evolution",
+    "strategy": "best1bin",
+    "population": 5,
+    "generations": 4,
+    "polish": false,
+    "mutation": [
+      0.5,
+      1.0
+    ],
+    "recombination": 0.7,
+    "initialization": "x0 plus four uniform +/-20%-of-box local perturbations; same seed",
+    "early_stop_disabled": true
+  },
+  "primary_outcome": "Mean held-out original-model utility across predefined scenarios and environmental seeds; paired contrasts over development lineages.",
+  "primary_contrasts": [
+    "upgraded engine minus original OCRIR mutator within each start",
+    "upgraded engine minus unchanged SciPy DE within each start"
+  ],
+  "uncertainty": "Paired two-way bootstrap of development lineage and holdout environmental seed, scenarios averaged within seed, 10000 replicates; descriptive pilot intervals, no confirmatory market-superiority declaration.",
+  "model_sensitivity": "Frozen selected designs reevaluated in existing alternative detection-sign simulator, with no reselection.",
+  "failure_rule": "Errors retained in execution log; no successful-only exclusions. Incomplete arm makes execution incomplete.",
+  "limitations": [
+    "Small fixed-budget algorithm pilot; sample size chosen for execution resources, not formal power.",
+    "Author-built synthetic simulator with hypothetical capital-price coefficients.",
+    "Search-box wrapper and full three-scenario evaluation are new harness controls, not exact rerun of prior early-rejection search.",
+    "Conditional simulator generalization, not new physical sites or independently authored real-world tasks.",
+    "Historical cost of retained starting configuration excluded: marginal next-search performance.",
+    "Four development lineages provide small-sample descriptive confirmation.",
+    "Integration uses SciPy DE rather than claiming a novel superior DE algorithm.",
+    "Reuse of exported population across invocations is not tested in this benchmark.",
+    "DE remains a single unchanged preset, not a tuned industrial/commercial comparator."
+  ],
+  "implementation_sha256": "1d536a840260700fff159f696dd8be098e85b6878e0cfa43f4cb7c47d83edcf0",
+  "source_sha256": {
+    "source/src/additional_domains.py": "d2aaa1976cbe6ae1b2422537d9a41f8e83ce4b3f4774dbc4e3b4da3bcaa1fa12",
+    "source/src/app.py": "a4a57374464321aa9a4e15428a6431b6308c6ae26a0854b2bb0de4139829ae8d",
+    "source/src/build_offline_console.py": "e23ba51f052188f273fdcf74e9e5530b66f804ad54cd331ff9e74d5893627d8e",
+    "source/src/clinical_lifecycle_authority_extension.py": "da5b7d15cb9631879471ffc7bb1951ddbdd113ef480a21aa61e20701f83541a0",
+    "source/src/corrected/agri_corrected.py": "b49c789d801477e0b6fb6c9b2f90878d301a0fa6c61dfde90ede3b03f0b903ef",
+    "source/src/frontier_agent.py": "bd75c8549d1b164a6bdcd11fca221420841235db51bb2901ca185b60c595be89",
+    "source/src/frontier_app.py": "fc7cdf2d29dfc03a1aba4cf502fa9036cbd31bfd38ca188918485aa8e1ceca56",
+    "source/src/frontier_eval.py": "ad5dcf4828aa052794f6fee0cc9277420be22848df371f88a89b231c67c6b3cb",
+    "source/src/frontier_responses.py": "055c9653737959b86b0a8700175512fc81b6dc326df62c555469a083ee37000e",
+    "source/src/governing_controller.py": "3dfb603e54c7bf002ed5f21d3825433c3fea9f8154d732817be385e2b1b89cb2",
+    "source/src/legacy_v08.py": "f25dfdfd4085ef6b56da535a0bc9030d0b6944f29d5d009835d7e8ce82c5e4a4",
+    "source/src/mathematical_regulation.py": "7488fcf7f8997d89d9e967ba51baa09a21a7fed30698463f826e7826ed2f2179",
+    "source/src/ocrir_v10.py": "66224181c908990aee3247e7ba8e525f1d11ffe469dd07640880d2a9bb717ee1",
+    "source/src/original/agri.py": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+    "source/src/original/cyber.py": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+    "source/src/original/finance.py": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+    "source/src/original/telecom/legacy_reference_engine.py": "5bd565d5dbd224bfa9be07fdab5fad5dc1e6b053483a4f8a910549b0bff21d89",
+    "source/src/original/telecom/multilayer_engine.py": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+    "source/src/original/wastewater/engine.py": "5ea8370a51b1ed586c3c7783abf2d5b9f0e06e36d28e22ef139356cee94a46b5",
+    "source/src/promote.py": "a83dabfbfa7fb2d5a642c21f580e8c0ad77f74be7537dc33d287fcb6188c241a",
+    "source/src/recursive_generation.py": "95c617869bb5da7ee53845ba324111c8d440475b5c56bc7f69f3e62206b03154",
+    "source/src/signed_response_recheck.py": "6d94ba7c45350822b598c96e44aeb1054a10145aa7fbfa5110bdfcc3b1524a2f",
+    "source/src/stress_revalidate.py": "e2b17bbe131b9ca280ce226b9b51a47e501694d00c8dc471000a41be69c75952",
+    "source/src/structural_inventor.py": "f38843151ce32e9b9d6ff0338968f66414dab0d571f70eb674407185470729bc"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "workers": 2
+  },
+  "development_evidence": {
+    "prior_protocol_sha256": "eeac4370db188eebee2154a603ae1128ebb1264f09cd7fa4457698a1d63ba31f",
+    "prior_results_sha256": "8baf9feeee1954622195e8e3b4456ecfadb9c0a1ee1bc97ec5e346521e6e7805",
+    "use": "Prior completed benchmark informed the decision to replace narrow one/two-field mutation with a reusable DE engine. Those observations are now development evidence."
+  },
+  "mechanism": "Same SciPy best1bin implementation and settings as comparator; additional static capital-feasibility projection toward the initial valid design. Retained population and evaluated receipt exported for later reuse. Population reuse across separate invocations is supported but not exercised in this confirmation.",
+  "initial_state": "Same start, same search-space box, same seed/population initialization in both DE arms. Each engine invocation starts without prior population state.",
+  "engine_sha256": "844b20626f8f8b3b0361018a78f5198801c90b85ccb526a4a58c5bb4ca46cc8b",
+  "shared_harness_sha256": "93191a92f5116bf836f980872031a5ccdd491048d7a384e3d1b28dd71c67b449"
+}

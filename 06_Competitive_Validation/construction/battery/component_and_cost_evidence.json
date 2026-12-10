@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-10",
+  "source_of_cell_physics": "Preserved phase2/battery_revision/battery_model.py: OCV=3.11+0.2SOC; 280Ah; resistance 0.45mohm; sensitivity0.65mohm; cell mass5.42kg and heat capacity1000J/kg/K. These are research model inputs, not a measured new pack map.",
+  "components": [
+    {
+      "item": "SC125HX-US-class PCS for R400",
+      "count_per_250kW_block": 4,
+      "published_constraints": {
+        "DC_min_V": 1000,
+        "DC_max_V": 1500,
+        "DC_max_A": 143,
+        "AC_V": 690,
+        "nominal_apparent_power_kVA": 127,
+        "derating_above_ambient_C": 45
+      },
+      "source_url": "https://www.caib.es/sites/energiaicanviclimatic/f/576067",
+      "source_note": "Manufacturer datasheet reproduced in government engineering filing; published SC125HX family electrical constraints. US model efficiency surface independently from CEC export; exact model/firmware procurement confirmation still required.",
+      "unit_cost_USD": null
+    },
+    {
+      "item": "Star Charge SI125TULT10 direct480 PCS",
+      "count_per_250kW_block": 5,
+      "published_constraints": {
+        "AC_V": 480,
+        "CEC_measured_max_continuous_kW": 124.346,
+        "efficiency_test_DC_V": [
+          750,
+          840,
+          1050
+        ],
+        "night_tare_W": 0.32
+      },
+      "source_url": "https://solarequipment.energy.ca.gov/Home/DownloadtoExcel?filename=InvertersList",
+      "engineering_DC_current_budget_A": 140,
+      "source_note": "CEC provides a measured discharge surface and DC test points. Code stays inside that test envelope. 140A budget is below the input current implied by the full-power750V test; it is not quoted as a manufacturer current rating. Exact absolute DC operating limits, temperature derating, charging curve and firmware availability remain unverified.",
+      "unit_cost_USD": null
+    },
+    {
+      "item": "280Ah LFP cells",
+      "count_R400_block": 1600,
+      "count_Direct480_block": 1575,
+      "count_Direct480_1MW_assembly": 6300,
+      "unit_cost_USD": null,
+      "note": "LF280K research-cell family; capacity, OCV, heat and resistance have not been calibrated against newly procured production cells. Direct480 increases original cell inventory by295cells(23.046875%); R400 increases it by320cells(25%)."
+    },
+    {
+      "item": "HX24-class contactors and module bypass switching",
+      "count_R400_block_installed_contactors": 252,
+      "count_Direct480_block_installed_contactors": 330,
+      "installed_count_rule": "Three per module (two isolation plus one normally open bypass) plus three per string; healthy conduction/energized count2*modules+3per string. A bypass replaces two series contacts with one in the energized current path.",
+      "model_contact_resistance_ohm": 0.0004,
+      "model_energized_hold_W": 2.3,
+      "unit_cost_USD": null,
+      "source_note": "Source phase2 component evidence. Interruption, arc management, precharge, welded contacts, detection latency and thermal-runaway propagation are not simulated. Model faults assume successful isolation before the duty starts."
+    },
+    {
+      "item": "Redundant chiller/coldplate/pump circuits",
+      "count_per_block": 2,
+      "required_delivered_cooling_kW_each": 16,
+      "required_COP_reference": 3.3,
+      "adverse_COP": 2.0,
+      "pump_kW_active_each": 0.226,
+      "count_1MW_assembly": 8,
+      "unit_cost_USD": null,
+      "note": "Engineered procurement and test requirements, not a falsely attributed manufacturer rating. Required at44Cambient, coolant29.5C. Exact capacity/COP/part-load map and pump pressure-flow curves remain unavailable. Published Rittal standard43Cambient units are not represented as qualified44C replacements."
+    },
+    {
+      "item": "DC cabling, AC bus, fuse, precharge and protection",
+      "DC_wire_loss_budget_ohm_per_string": 0.002,
+      "block_AC_transfer_efficiency_budget": 0.999,
+      "shared480V_site_bus_A": 2000,
+      "site_bus_efficiency_budget": 0.9995,
+      "unit_cost_USD": null,
+      "note": "Explicit engineering loss budgets. Conductor length/cross-section, fault level, selectivity, touch voltage, insulation coordination and installation labor require a physical design and vendor quote."
+    },
+    {
+      "item": "Block controls and site controller",
+      "block_control_kW": 0.1,
+      "blocks_per_assembly": 4,
+      "additional_site_controller_kW": 0.05,
+      "unit_cost_USD": null
+    }
+  ],
+  "cost_status": "No supplier quotations obtained. No cost is set to zero. Cost superiority, container fit and total assembly mass are unproven. The6300cells alone weigh34146kg under the research mass assumption, before20PCS,8cooling loops, contactors, enclosure, protection and structure.",
+  "cost_formula": "Assembly CAPEX =6300*c_cell +20*c_PCS +1320*c_contactor +8*c_cooling_loop +4*c_block_controller +c_site_controller +c_bus_protection +c_enclosure_structure +c_labor_commissioning. Every c is an unquoted input."
+}

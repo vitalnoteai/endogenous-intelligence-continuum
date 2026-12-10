@@ -1,0 +1,142 @@
+{
+  "status": "PROPOSED_V2_ALGEBRAIC_SIZING_ONLY_NOT_EXECUTED_OR_SELECTED",
+  "v1_status": "Frozen experiment completed; all failures preserved. No changes were fitted to holdout results.",
+  "proposed_current_repair": "Two EPC 50A 1400 units in parallel per regulated branch, eight total, would raise the 50 A path limit to 100 A without changing 1280 cells or 250 kW AC rating. Manufacturer documentation permits parallel operation; current sharing, fusing and controller details remain to be validated.",
+  "proposed_fault_partition_repair": "Allow up to three independently isolated 20S modules within a 320S branch only after voltage/current/protection qualification. Algebraic low-SOC current remains under 100 A at the high source DC resistance bound. This removes automatic whole-branch isolation from the proposed steady-state rule, but has not been simulated or tested.",
+  "algebraic_checks": [
+    {
+      "bypassed_modules": 0,
+      "active_cells_in_branch": 320,
+      "OCV_at_SOC_0p1_V": 1001.5999999999999,
+      "contact_count_in_modeled_path": 35,
+      "resistance_ohm": 0.222,
+      "AC_branch_request_kW": 62.5,
+      "required_cell_current_A": 65.19190413733675,
+      "terminal_voltage_V": 987.1273972815111,
+      "proposed_parallel_current_limit_A": 100,
+      "current_guard": true,
+      "power_per_EPC_kW": 32.1763573274575,
+      "individual_EPC_power_guard": true,
+      "discharge_voltage_guard": true
+    },
+    {
+      "bypassed_modules": 1,
+      "active_cells_in_branch": 300,
+      "OCV_at_SOC_0p1_V": 939.0,
+      "contact_count_in_modeled_path": 34,
+      "resistance_ohm": 0.20859999999999998,
+      "AC_branch_request_kW": 62.5,
+      "required_cell_current_A": 69.60967781284934,
+      "terminal_voltage_V": 924.4794212082396,
+      "proposed_parallel_current_limit_A": 100,
+      "current_guard": true,
+      "power_per_EPC_kW": 32.1763573274575,
+      "individual_EPC_power_guard": true,
+      "discharge_voltage_guard": true
+    },
+    {
+      "bypassed_modules": 2,
+      "active_cells_in_branch": 280,
+      "OCV_at_SOC_0p1_V": 876.4,
+      "contact_count_in_modeled_path": 33,
+      "resistance_ohm": 0.19519999999999998,
+      "AC_branch_request_kW": 62.5,
+      "required_cell_current_A": 74.67033698744262,
+      "terminal_voltage_V": 861.8243502200512,
+      "proposed_parallel_current_limit_A": 100,
+      "current_guard": true,
+      "power_per_EPC_kW": 32.1763573274575,
+      "individual_EPC_power_guard": true,
+      "discharge_voltage_guard": true
+    },
+    {
+      "bypassed_modules": 3,
+      "active_cells_in_branch": 260,
+      "OCV_at_SOC_0p1_V": 813.8,
+      "contact_count_in_modeled_path": 32,
+      "resistance_ohm": 0.1818,
+      "AC_branch_request_kW": 62.5,
+      "required_cell_current_A": 80.52539637374265,
+      "terminal_voltage_V": 799.1604829392536,
+      "proposed_parallel_current_limit_A": 100,
+      "current_guard": true,
+      "power_per_EPC_kW": 32.1763573274575,
+      "individual_EPC_power_guard": true,
+      "discharge_voltage_guard": true
+    }
+  ],
+  "checks_scope": "Checks are necessary steady-state current/voltage bounds, not sufficient proof of discharge completion, thermal behavior, charge headroom throughout cycling, reliability, transient safety or budget.",
+  "hot_operation_gap": "Inlet temperature must remain within the supported envelope or a real derating curve must be obtained. No imaginary cooling efficiency or zero-cost thermal enclosure was added.",
+  "energy_limit": {
+    "unchanged_cells": 1280,
+    "nominal_energy_kWh": 1146.88,
+    "nominal_SOC_window_energy_kWh": 917.5040000000001,
+    "source_OCV_ideal_window_energy_kWh": 920.3711999999999,
+    "required_AC_energy_for_250kW_4h": 1000,
+    "ideal_min_cells_nominal_voltage_no_losses": 1396,
+    "ideal_min_cells_source_OCV_no_losses": 1391,
+    "conclusion": "The same 1280-cell inventory cannot meet 250 kW for four hours even at zero electrical loss under either stated energy convention."
+  },
+  "bill_of_materials_v1": [
+    {
+      "component": "LF280K cells",
+      "quantity": 1280,
+      "change_from_original": 0
+    },
+    {
+      "component": "20S modules",
+      "quantity": 64,
+      "change_from_original": 0
+    },
+    {
+      "component": "320S branches",
+      "quantity": 4,
+      "change_from_original": "replaces eight 160S regulated branches"
+    },
+    {
+      "component": "Sungrow SC125HX-class PCS",
+      "quantity": 2,
+      "AC_system_limit_kW": 250,
+      "price_status": "quotation required; delta against embedded original PCS allowance unknown"
+    },
+    {
+      "component": "EPC 50A 1400-class support converters",
+      "quantity": 4,
+      "proposed_v2_quantity": 8,
+      "price_status": "quotation required"
+    },
+    {
+      "component": "module isolation contact positions",
+      "quantity": 128,
+      "price_status": "real rated part can be specified; assembled cost not inferred from original $260/module assumption"
+    },
+    {
+      "component": "module shunt contact positions",
+      "quantity": 64,
+      "price_status": "quotation required"
+    },
+    {
+      "component": "rack main isolation contacts",
+      "quantity": 8,
+      "price_status": "some rack protection already included in baseline BOS allowance"
+    },
+    {
+      "component": "direct/regulated path switching and precharge",
+      "quantity": "at least eight path contacts plus precharge and protection",
+      "price_status": "design/integration quotation required"
+    },
+    {
+      "component": "thermal loops",
+      "quantity": 4,
+      "change_from_original": 0
+    }
+  ],
+  "budget": {
+    "original_model_ceiling_USD": 370304,
+    "baseline_BOS_model_USD": 344064,
+    "original_component_assemblies_are_assumptions": true,
+    "symbolic_rule": "Original BOS minus replaced PCS/protection allowances + quoted new PCS + quoted converters + quoted switches/precharge/protection + integration <= 370304 USD. V2 adds four converter units and their protection to V1.",
+    "pass_established": false
+  },
+  "reproduction": "python3 proposed_sizing.py"
+}

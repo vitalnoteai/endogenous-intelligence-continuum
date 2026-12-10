@@ -1,0 +1,72 @@
+{
+  "status": "SECONDARY_ADDITIONAL_CONTRAST",
+  "disclosure": "Requested after final results against the unchanged Phase 2 strongest configuration. Not one of the five contrasts listed at the final freeze. Uses only the existing frozen rows; no new execution, arm selection, parameter tuning, seed or threshold change.",
+  "left": "localized_mpc_construction",
+  "right": "phase2_strong_reference",
+  "statistics": {
+    "unit": "weather year; average paired soil differences within each weather year",
+    "weather_year_clusters": 12,
+    "bootstrap_repetitions": 10000,
+    "seed": 918221,
+    "reset_generator_per_contrast": true,
+    "generator": "numpy.random.default_rng / PCG64",
+    "interval": "2.5/97.5 percentile two-sided; 5th percentile lower one-sided and 95th percentile upper one-sided"
+  },
+  "original_thresholds": {
+    "yield_lower_one_sided_95_must_exceed_t_ha": 0.1,
+    "gross_water_upper_one_sided_95_must_be_less_than_mm": 5.0,
+    "all_physical_guards_required": true,
+    "adverse_case_retention": "All 12 specified weather years and all three soil types retained regardless of direction; per-year and worst-case regressions reported."
+  },
+  "contrasts": {
+    "yield_part_t_ha": {
+      "mean": 0.1704967009475995,
+      "ci95_two_sided": [
+        0.1345191671718541,
+        0.2055098569353034
+      ],
+      "lower_one_sided_95": 0.1403593570455666,
+      "upper_one_sided_95": 0.1996818180893202,
+      "paired_year_means": {
+        "1981": 0.14399943888326425,
+        "1982": 0.20534493233698292,
+        "1983": 0.12495197824342696,
+        "1984": 0.2396285855265289,
+        "1985": 0.22363468942982045,
+        "1987": 0.08603840503310067,
+        "1988": 0.17063915977936558,
+        "1989": 0.2165863473874848,
+        "1991": 0.27129582352065756,
+        "1992": 0.0532985690667207,
+        "1993": 0.12888587795423886,
+        "1994": 0.1816566042096023
+      }
+    },
+    "gross_irrigation_mm": {
+      "mean": -0.3483333333333307,
+      "ci95_two_sided": [
+        -0.9788888888888851,
+        0.0
+      ],
+      "lower_one_sided_95": -0.8466666666666711,
+      "upper_one_sided_95": 0.0,
+      "paired_year_means": {
+        "1981": 0.0,
+        "1982": 0.0,
+        "1983": 0.0,
+        "1984": 0.0,
+        "1985": 0.0,
+        "1987": 0.0,
+        "1988": -3.3866666666666845,
+        "1989": 0.0,
+        "1991": 0.0,
+        "1992": -0.7933333333332845,
+        "1993": 0.0,
+        "1994": 0.0
+      }
+    }
+  },
+  "meets_original_numerical_gate_as_secondary": true,
+  "frozen_rows_sha256": "b38772d3cbf695b3fb18ea021609fc8a81356a0ece23ab5e24efdacd9a96a677",
+  "frozen_protocol_sha256": "12d229a1251c71874ce2940222ef6dff8622cf927cb5f0ae1e3d4d728eabf2c3"
+}

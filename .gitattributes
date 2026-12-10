@@ -1,2 +1,8 @@
 # Preserve exact evidence bytes and release checksums across platforms.
 * -text
+
+# Treat the archived CSV files' original CRLF record endings as intentional.
+06_Competitive_Validation/**/*.csv -text whitespace=cr-at-eol
+
+# Unified diff context lines must retain their patch markers.
+06_Competitive_Validation/construction/service_systems/d14_engine.patch -whitespace

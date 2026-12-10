@@ -1,0 +1,269 @@
+{
+  "protocol_sha256": "7f88796e449197c24aff8bd8fb7751d02ccfdaf9f6abb919db0dcda5e62c51d1",
+  "execution": {
+    "completed_at_utc": "2026-12-10T19:41:30.181570+00:00",
+    "wall_seconds": 143.2899854799998,
+    "lineages": 4,
+    "protocol_sha256": "7f88796e449197c24aff8bd8fb7751d02ccfdaf9f6abb919db0dcda5e62c51d1"
+  },
+  "counts": {
+    "candidate_selection_simulations": 1800,
+    "candidate_holdout_simulations": 2880,
+    "common_reference_baseline_simulations": 492,
+    "total_simulator_executions": 5172,
+    "arms": 24,
+    "queries_per_arm": 25,
+    "selection_simulations_per_arm": 75,
+    "development_constraint_breach_case_rows": 0,
+    "holdout_constraint_breach_case_rows": 0,
+    "commercial_products_executed": 0
+  },
+  "arms": [
+    {
+      "model": "original",
+      "start": "reference",
+      "method": "ocrir_retention",
+      "mean_utility": 0.6978566170899132,
+      "ci95_low": 0.5458183496501271,
+      "ci95_high": 0.8790460589460327,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.9026111407500013,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "original",
+      "start": "reference",
+      "method": "scipy_differential_evolution",
+      "mean_utility": 1.6154684248634894,
+      "ci95_low": 1.301597319855265,
+      "ci95_high": 1.9310652792412066,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.928636739249999,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "original",
+      "start": "reference",
+      "method": "constraint_aware_recursive_de",
+      "mean_utility": 1.6154684248634894,
+      "ci95_low": 1.301597319855265,
+      "ci95_high": 1.9310652792412066,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 4.009012100000004,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "original",
+      "start": "retained",
+      "method": "ocrir_retention",
+      "mean_utility": 1.3689145818521289,
+      "ci95_low": 1.092211281611103,
+      "ci95_high": 1.6314306073823168,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.93072357475,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "original",
+      "start": "retained",
+      "method": "scipy_differential_evolution",
+      "mean_utility": 0.9807089368911445,
+      "ci95_low": 0.7657424929179288,
+      "ci95_high": 1.2322782319604018,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 4.313565792250001,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "original",
+      "start": "retained",
+      "method": "constraint_aware_recursive_de",
+      "mean_utility": 0.9807089368911445,
+      "ci95_low": 0.7657424929179288,
+      "ci95_high": 1.2322782319604018,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.8162543824999995,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "reference",
+      "method": "ocrir_retention",
+      "mean_utility": 0.4589463156647991,
+      "ci95_low": 0.2736656926448905,
+      "ci95_high": 0.6465935039670239,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.9026111407500013,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "reference",
+      "method": "scipy_differential_evolution",
+      "mean_utility": -0.08711413674604665,
+      "ci95_low": -1.0577864981025014,
+      "ci95_high": 0.887474540825439,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.928636739249999,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "reference",
+      "method": "constraint_aware_recursive_de",
+      "mean_utility": -0.08711413674604665,
+      "ci95_low": -1.0577864981025014,
+      "ci95_high": 0.887474540825439,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 4.009012100000004,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "retained",
+      "method": "ocrir_retention",
+      "mean_utility": 0.7292183233958399,
+      "ci95_low": 0.46962263267084065,
+      "ci95_high": 1.0184052040514986,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.93072357475,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "retained",
+      "method": "scipy_differential_evolution",
+      "mean_utility": 0.24501207002586275,
+      "ci95_low": -0.05805848798823275,
+      "ci95_high": 0.5069220691079931,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 4.313565792250001,
+      "static_capital_repairs": 0
+    },
+    {
+      "model": "alternative_detection",
+      "start": "retained",
+      "method": "constraint_aware_recursive_de",
+      "mean_utility": 0.24501207002586275,
+      "ci95_low": -0.05805848798823275,
+      "ci95_high": 0.5069220691079931,
+      "holdout_cases": 240,
+      "holdout_breaches": 0,
+      "mean_selection_cpu_seconds": 3.8162543824999995,
+      "static_capital_repairs": 0
+    }
+  ],
+  "contrasts": [
+    {
+      "model": "original",
+      "start": "reference",
+      "contrast": "upgrade_minus_ocrir_retention",
+      "mean_difference": 0.9176118077735762,
+      "ci95_low": 0.6419316548198726,
+      "ci95_high": 1.2965924002987856,
+      "lineages_favor_upgrade": 4,
+      "total_lineages": 4,
+      "descriptive_direction": "positive_interval"
+    },
+    {
+      "model": "original",
+      "start": "reference",
+      "contrast": "upgrade_minus_scipy_differential_evolution",
+      "mean_difference": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "exact_tie"
+    },
+    {
+      "model": "original",
+      "start": "retained",
+      "contrast": "upgrade_minus_ocrir_retention",
+      "mean_difference": -0.3882056449609845,
+      "ci95_low": -0.5478681717685376,
+      "ci95_high": -0.2407156908187798,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "negative_interval"
+    },
+    {
+      "model": "original",
+      "start": "retained",
+      "contrast": "upgrade_minus_scipy_differential_evolution",
+      "mean_difference": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "exact_tie"
+    },
+    {
+      "model": "alternative_detection",
+      "start": "reference",
+      "contrast": "upgrade_minus_ocrir_retention",
+      "mean_difference": -0.5460604524108457,
+      "ci95_low": -1.382869885608795,
+      "ci95_high": 0.3538759829496215,
+      "lineages_favor_upgrade": 1,
+      "total_lineages": 4,
+      "descriptive_direction": "inconclusive_interval"
+    },
+    {
+      "model": "alternative_detection",
+      "start": "reference",
+      "contrast": "upgrade_minus_scipy_differential_evolution",
+      "mean_difference": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "exact_tie"
+    },
+    {
+      "model": "alternative_detection",
+      "start": "retained",
+      "contrast": "upgrade_minus_ocrir_retention",
+      "mean_difference": -0.48420625336997725,
+      "ci95_low": -0.6116639841551093,
+      "ci95_high": -0.30545009173002174,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "negative_interval"
+    },
+    {
+      "model": "alternative_detection",
+      "start": "retained",
+      "contrast": "upgrade_minus_scipy_differential_evolution",
+      "mean_difference": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "lineages_favor_upgrade": 0,
+      "total_lineages": 4,
+      "descriptive_direction": "exact_tie"
+    }
+  ],
+  "limitations": [
+    "Small fixed-budget algorithm pilot; sample size chosen for execution resources, not formal power.",
+    "Author-built synthetic simulator with hypothetical capital-price coefficients.",
+    "Search-box wrapper and full three-scenario evaluation are new harness controls, not exact rerun of prior early-rejection search.",
+    "Conditional simulator generalization, not new physical sites or independently authored real-world tasks.",
+    "Historical cost of retained starting configuration excluded: marginal next-search performance.",
+    "Four development lineages provide small-sample descriptive confirmation.",
+    "Integration uses SciPy DE rather than claiming a novel superior DE algorithm.",
+    "Reuse of exported population across invocations is not tested in this benchmark.",
+    "DE remains a single unchanged preset, not a tuned industrial/commercial comparator."
+  ],
+  "algorithm_credit": "Continuous proposal optimization uses SciPy differential_evolution; capital repair and reusable state/API are the new integration."
+}

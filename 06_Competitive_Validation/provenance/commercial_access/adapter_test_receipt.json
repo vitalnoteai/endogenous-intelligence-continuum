@@ -1,0 +1,19 @@
+{
+  "recorded_at_utc": "2026-12-10T20:40:42.537807+00:00",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_product_clients.py"
+  ],
+  "exit_code": 0,
+  "tests": 9,
+  "test_kind": "INDEPENDENT_SYNTHETIC_FIXTURES",
+  "product_runtime_executed": false,
+  "performance_evidence": false,
+  "source_sha256": {
+    "product_clients.py": "0c958dd994d6dda41916ec65bb7613cff88a596775736815f2aea669474080c5",
+    "test_product_clients.py": "7f6f71a06f0afe6233225ff858ecfba90d1ba6e0f0e6da6f4c27c0ddc9cd6aea"
+  }
+}

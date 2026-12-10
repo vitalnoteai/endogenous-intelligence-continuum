@@ -1,0 +1,587 @@
+{
+  "recorded_at_utc": "2026-12-10T20:54:01.167347+00:00",
+  "purpose": "Best relevant quantitative public references found in primary sources; not an exhaustive current market ranking",
+  "selection_rule": "Prefer named operational outcomes, measured studies and explicit denominators. Preserve missing fields and unmatched endpoints. Do not compare headline percentages with different definitions.",
+  "domains": [
+    {
+      "domain_id": "D07",
+      "domain": "Hospital operations",
+      "public_references": [
+        {
+          "named_product_or_study": "Johns Hopkins / GE Healthcare Capacity Command Center",
+          "version_or_release": "2016 implementation; software build unstated",
+          "metric": "Reported speed of bed assignment after ED admission decision",
+          "value": 30,
+          "unit": "percent faster (source wording)",
+          "direction": "higher speed",
+          "denominator": "Number of admissions and baseline assignment minutes not supplied",
+          "baseline": "Pre-command-center hospital process",
+          "test_conditions": "Single hospital, early operational before/after report; staffing/process changes included",
+          "evidence_date": "2016-10-26",
+          "evidence_type": "HOSPITAL_AUTHORED_PRESS_RELEASE",
+          "primary_url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+          "retrieved_ref": "turn401487932search24",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Related patient-flow task; per-patient bed assignment speed is not accumulated boarding patient-shifts. No matched external test.",
+          "supportable_wording": "Johns Hopkins reported bed assignment 30% faster after implementing its command center in 2016. The archived simulation uses accumulated waiting measures and does not establish an advantage over that installation."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D07/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/results/BENCHMARK_RESULTS.json",
+        "sha256": "aef4107923146b460a7c3c1712a7f48e14f785a42f0b2af0212c65d8a3af211f",
+        "locator": "holdout_summary; metadata",
+        "metrics": {
+          "bcso_structural": {
+            "ed_boarding_patient_shifts": 0.0,
+            "lab_wait_test_shifts": 23.9622,
+            "ed_wait_patient_shifts": 24968.2639
+          },
+          "matched_conventional_optimizer": {
+            "ed_boarding_patient_shifts": 0.0,
+            "lab_wait_test_shifts": 23.9622,
+            "ed_wait_patient_shifts": 24968.2639
+          },
+          "standard_integrated": {
+            "ed_boarding_patient_shifts": 3094.8595,
+            "lab_wait_test_shifts": 5786.1428,
+            "ed_wait_patient_shifts": 8379.8383
+          }
+        },
+        "conditions": "32 held-out illustrative scenarios; 180 eight-hour steps each",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "BCSO and the matched conventional optimizer are identical on these reported outcomes. Measured hospital data were not used."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional EMS",
+      "public_references": [
+        {
+          "named_product_or_study": "East of England Ambulance Service NHS Trust",
+          "version_or_release": "May 2026 operational report",
+          "metric": "Mean Category 1 ambulance response time",
+          "value": 497,
+          "unit": "seconds",
+          "direction": "lower",
+          "denominator": "Category 1 incidents in May 2026; incident count unstated",
+          "baseline": {
+            "May_2025_seconds": 505
+          },
+          "test_conditions": "Observed regional service performance; staffing, fleet and case-mix changes; no software attribution",
+          "evidence_date": "2026-06-11",
+          "evidence_type": "OPERATOR_REPORTED_OPERATIONAL_RESULT",
+          "primary_url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+          "retrieved_ref": "turn244606752view3",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Both concern response time, but the archive's critical-call mix, geography, demand and first-response definition are unmatched.",
+          "supportable_wording": "EEAST reported an 8-minute-17-second mean Category 1 response in May 2026. This is an operational reference, not an isolated dispatch-software benchmark."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D08/BCSO_UBSRL_Emergency_Response_DEV0042/results/FINAL_INDEPENDENT_RESULT.json",
+        "sha256": "7183bfe478fa38300347bc75b815975a65135d1e6d416891dbb178fb08450517",
+        "locator": "aggregate",
+        "metrics": {
+          "Regional reserve no bypass": {
+            "n": 56,
+            "mean_response_min": 31.907258015217657,
+            "p90_response_min": 94.84097371170041,
+            "critical_mean_first_min": 32.925988281251136,
+            "critical_first_15pct": 46.765448100548724
+          },
+          "Strict advanced GPS geographic match": {
+            "n": 56,
+            "mean_response_min": 37.272087380652145,
+            "p90_response_min": 122.00497067937982,
+            "critical_mean_first_min": 37.280130633943635,
+            "critical_first_15pct": 49.21163795984725
+          }
+        },
+        "conditions": "56 archived synthetic scenario runs per architecture",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "The generated configuration improves mean response but has a lower proportion of critical responses within 15 minutes than the strict authored comparator."
+      },
+      "commercial_quantitative_gap": {
+        "status": "NO_RELEVANT_QUANTITATIVE_PRODUCT_RESPONSE_FIGURE_FOUND",
+        "products_checked": [
+          "HxGN OnCall Dispatch",
+          "Omda Readiness / Optima"
+        ],
+        "primary_url": "https://omda.com/the-south-central-ambulance-service/",
+        "retrieved_ref": "turn720961322search0",
+        "note": "Customer service volumes are not response-time improvements; no benefit percentage is inferred from deployment counts."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "public_references": [
+        {
+          "named_product_or_study": "CDC NSSP / BioSense / ESSENCE",
+          "version_or_release": "Provider information updated September 2026",
+          "metric": "Usual ingestion latency for most emergency-department EHR data",
+          "value": 24,
+          "unit": "hours or less for most records",
+          "direction": "lower",
+          "denominator": "Most contributing ED visit records; exact fraction and delay distribution not supplied",
+          "baseline": null,
+          "test_conditions": "National operational data-ingestion statement; not elapsed time from outbreak onset to detection",
+          "evidence_date": "2026-09-01",
+          "evidence_type": "GOVERNMENT_OPERATIONAL_REFERENCE",
+          "primary_url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+          "retrieved_ref": "turn244606752view5",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Ingestion latency and outbreak detection delay have different start/end events. They cannot be divided to calculate superiority.",
+          "supportable_wording": "CDC states that NSSP receives most ED data within 24 hours. The archived model's 2.375-day emerging-outbreak detection delay measures a different process."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D09/BCSO_UBSRL_Public_Health_Engineering_v1/output/INDEPENDENT_HOLDOUT.json",
+        "sha256": "d569c977ee27596632629f0d68500937eb775b81d045502f7eaf78beb44fb782",
+        "locator": "raw_metrics.emerging and raw_metrics.null",
+        "metrics": {
+          "Modern_eCR_NSSP_LRN_Fused": {
+            "emerging": {
+              "detection_delay_days": 4.208333333333333,
+              "false_alarms_per_100_region_days": null,
+              "measured_operating_cost_usd_day": 85478.9957153729
+            },
+            "null": {
+              "detection_delay_days": null,
+              "false_alarms_per_100_region_days": 0.009920634920634922,
+              "measured_operating_cost_usd_day": 84426.39706457926
+            }
+          },
+          "G3_01_11_mesh_fus": {
+            "emerging": {
+              "detection_delay_days": 2.375,
+              "false_alarms_per_100_region_days": null,
+              "measured_operating_cost_usd_day": 89338.96238203958
+            },
+            "null": {
+              "detection_delay_days": null,
+              "false_alarms_per_100_region_days": 0.017361111111111112,
+              "measured_operating_cost_usd_day": 88276.86135029355
+            }
+          }
+        },
+        "conditions": "24 fresh seeds, six archived scenarios; development and validation seeds disjoint",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Generated detection is earlier, but null-scenario false-alert rate is higher: 0.017361 versus 0.009921 per 100 region-days."
+      },
+      "exact_endpoint_quantitative_reference_found": false,
+      "missing_reference": "No current primary-source product detection-delay value at a matched false-alert rate was obtained."
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "public_references": [
+        {
+          "named_product_or_study": "Omnicell Inventory Optimization Service / TidalHealth",
+          "version_or_release": "Commercial service; build and study window unstated",
+          "metric": "Relative decrease in stockouts",
+          "value": 65,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Stockout event count and medication-order denominator unstated",
+          "baseline": "TidalHealth's prior cabinet inventory workflow",
+          "test_conditions": "Single-hospital vendor case study; existing dispensing equipment plus dedicated clinical strategist",
+          "evidence_date": "Undated page retrieved 2026-12-10",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "retrieved_ref": "turn401487932search7",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Stockout events across cabinet inventory are not unavailable requests during one simulated route fault. The respective 65% and 86.48% cannot be ranked directly.",
+          "supportable_wording": "Omnicell reports 65% fewer stockouts at TidalHealth. The archived pharmacy design reports fewer unavailable requests during a specified simulated disruption; the measures have different denominators."
+        },
+        {
+          "named_product_or_study": "Omnicell Inventory Optimization Service / TidalHealth",
+          "version_or_release": "Same case study",
+          "metric": "Late antibiotic administrations",
+          "value": 52,
+          "unit": "percent reduction",
+          "direction": "lower",
+          "denominator": "Administration count, time threshold and period unstated",
+          "baseline": "Prior administration workflow",
+          "test_conditions": "Inventory changes and clinical staff participation",
+          "evidence_date": "Undated page retrieved 2026-12-10",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "retrieved_ref": "turn725192362view2",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Related medication-timeliness endpoint; antibiotic-only clinical measure differs from simulated all-medication availability.",
+          "supportable_wording": "The same case study reports 52% fewer late antibiotic administrations; it does not provide a matched simulated-pharmacy denominator."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D10/BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/RESULTS_SUMMARY.md",
+        "sha256": "84fd521aa6434be302d2f0839b1004eb3e59dd02c3515afd4d370d8d8d287beb",
+        "locator": "Day 26 central-route event and three-seed stress summary",
+        "metrics": {
+          "day26_total_requests": 2124,
+          "B0_unavailable_requests": 355,
+          "G11_unavailable_requests": 48,
+          "reported_relative_reduction_percent": 86.48,
+          "three_seed_B0_availability_percent": 97.53,
+          "three_seed_G11_availability_percent": 97.818,
+          "three_seed_B0_p95_ready_minutes": 103.0,
+          "three_seed_G11_p95_ready_minutes": 107.3
+        },
+        "conditions": "Synthetic pharmacy; primary seed 20261105 plus three-seed stress panel",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "The 86.48% result is one specific route disruption. G11 has worse three-seed p95 readiness and higher cost than B0; no prospective clinical result."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic care",
+      "public_references": [
+        {
+          "named_product_or_study": "Epic Compass Rose / University Hospitals virtual transitions clinic",
+          "version_or_release": "Program presented at XGM 2025; build unstated",
+          "metric": "Reported relative decrease in 30-day readmissions",
+          "value": 13,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Enrolled post-discharge patients; N and baseline absolute rate unstated",
+          "baseline": "Pre-program outcome; exact comparison period unstated",
+          "test_conditions": "Before/after clinic report with expanded multidisciplinary staffing and daily outreach",
+          "evidence_date": "2026-10-19",
+          "evidence_type": "VENDOR_AND_CUSTOMER_PROGRAM_REPORT",
+          "primary_url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+          "retrieved_ref": "turn720961322search1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Thirty-day readmission reduction is distinct from 28-day follow-up completion or admissions per 1000 patient-years. Staffing is part of the intervention.",
+          "supportable_wording": "University Hospitals reports 13% lower 30-day readmissions in its Compass Rose-supported transitions clinic, and 50% in the DKA subgroup. The archive's follow-up-completion improvement does not establish better clinical readmission outcomes."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D11/BCSO_UBSRL_Chronic_DEV0043/results/V3_FINAL_RESULTS.json",
+        "sha256": "2ca5dd5455c033d3316bf9b302d69c09cd67be2382e256d26cc362de25198050",
+        "locator": "final_holdout; trial_counts",
+        "metrics": {
+          "DEV0043_V3_CLINICAL_RESERVE_MESH": {
+            "postdischarge_followup_pct": 90.67152280650097,
+            "hospitalizations_per_1000py": 716.2916666666666,
+            "cost_annual_total": 40957721.59
+          },
+          "Enhanced_Multidisciplinary": {
+            "postdischarge_followup_pct": 45.81057193322433,
+            "hospitalizations_per_1000py": 734.3229166666667,
+            "cost_annual_total": 41924002.04
+          },
+          "Strong_Proactive_RPM": {
+            "postdischarge_followup_pct": 42.495657566198375,
+            "hospitalizations_per_1000py": 737.5208333333333,
+            "cost_annual_total": 42091924.965
+          }
+        },
+        "conditions": "Archived final holdout reports 80 evaluations; synthetic 3000-patient population and matched resource assumptions",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Modeled disease rates depend on clinical-effect assumptions; follow-up completion is a process measure."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "public_references": [
+        {
+          "named_product_or_study": "National Kidney Registry",
+          "version_or_release": "Q3 2025 report, page 38; data as of 2025-10-01",
+          "metric": "Median time from exportable/ready-to-match status to transplant, by blood group",
+          "value": {
+            "A": 1.2,
+            "AB": 1.5,
+            "B": 1.4,
+            "O": 3.4
+          },
+          "unit": "months",
+          "direction": "lower",
+          "denominator": {
+            "A_transplants": 255,
+            "AB_transplants": 29,
+            "B_transplants": 108,
+            "O_transplants": 416
+          },
+          "baseline": null,
+          "test_conditions": "Paired and voucher kidney recipients; excludes non-KPD and waitlist transplants; completed-transplant population",
+          "evidence_date": "2025-10-01 data snapshot",
+          "evidence_type": "REGISTRY_OPERATIONAL_REPORT",
+          "primary_url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+          "retrieved_ref": "turn725192362view1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Registry waiting time is not transplant completion under fixed synthetic organ arrivals or transport disruptions.",
+          "supportable_wording": "The NKR reports blood-group-specific median matching-to-transplant waits of 1.2\u20133.4 months in its Q3 2025 snapshot. Those results do not share a denominator with the archived transplantation simulation."
+        },
+        {
+          "named_product_or_study": "TransMedics OCS Liver / PROTECT randomized trial",
+          "version_or_release": "Trial 2016\u20132019; published 2022",
+          "metric": "Early allograft dysfunction",
+          "value": {
+            "OCS_percent": 18,
+            "cold_storage_percent": 31
+          },
+          "unit": "percent of liver recipients",
+          "direction": "lower",
+          "denominator": "300 randomized recipients; primary per-protocol population 293. Endpoint denominators differ between abstract and body; percentages retained as published.",
+          "baseline": "Conventional ischemic cold storage",
+          "test_conditions": "20 US liver transplant programs; portable normothermic preservation; no general allocation-system comparison",
+          "evidence_date": "2022",
+          "evidence_type": "MULTICENTER_RANDOMIZED_CLINICAL_TRIAL",
+          "primary_url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+          "retrieved_ref": "turn879069434search0",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "A clinical graft-injury endpoint; not comparable to a synthetic completed-transplant count or modeled viability proxy.",
+          "supportable_wording": "The PROTECT trial reported early allograft dysfunction in 18% with OCS Liver versus 31% with cold storage. The archived model has no corresponding observed clinical endpoint."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D12/BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/results/FINAL_RESULTS.json",
+        "sha256": "dee054b1dfc854acb10b1f9868932d55de12dca806887af1e5d4f4a1a76ffba6",
+        "locator": "normal/disruption/cascade; execution parameters in sibling EXECUTION_SUMMARY.json",
+        "metrics": {
+          "winning_design": "I2_04_COL_DIS",
+          "normal": {
+            "B00_STRONG_CONTEMPORARY": 846,
+            "I2_04_COL_DIS": 846
+          },
+          "disruption": {
+            "B00_STRONG_CONTEMPORARY": 798,
+            "I2_04_COL_DIS": 824
+          },
+          "cascade": {
+            "B00_STRONG_CONTEMPORARY": 721,
+            "I2_04_COL_DIS": 809
+          },
+          "model_status": "internal synthetic engineering not clinical validation"
+        },
+        "conditions": "Primary simulation seed 2107; 1100 organs over 120 days",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Normal completion ties at 846; disruption 824 versus 798; cascade 809 versus 721. These are synthetic main-run counts, not clinical graft outcomes or averaged holdout results."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "public_references": [
+        {
+          "named_product_or_study": "NASA ISS Environmental Control and Life Support System",
+          "version_or_release": "Water Recovery System with Brine Processor Assembly demonstration",
+          "metric": "Total water recovery",
+          "value": 98,
+          "unit": "percent of collected water",
+          "direction": "higher",
+          "denominator": "Collected wastewater mass; assessment duration/sample count unstated",
+          "baseline": {
+            "prior_recovery_percent_range": [
+              93,
+              94
+            ]
+          },
+          "test_conditions": "In-orbit system demonstration including urine/brine recovery; not overall life-support reliability",
+          "evidence_date": "2023-06-20",
+          "evidence_type": "HARDWARE_OPERATOR_DEMONSTRATION",
+          "primary_url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+          "retrieved_ref": "turn984740353view1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Comparable only to mass-normalized recovery on matched feeds. Archived cumulative recovered kg and fault hours are different measures.",
+          "supportable_wording": "NASA demonstrated 98% total water recovery aboard ISS. The archived life-support designs all report the same 3930.192 kg nominal recovered water, so these records do not demonstrate a higher water-recovery fraction."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D18/results/COMPARATIVE_SUMMARY.json",
+        "sha256": "6b8c0e8dfdfef4d7ec357ccd885896923362a1f9440f95018673f5e403cc79d6",
+        "locator": "array records by architecture; nominal and mass",
+        "metrics": {
+          "REF-MODERN-SEGMENTED": {
+            "nominal_water_recovered_kg": 3930.192,
+            "nominal_electricity_kWh": 19480.54,
+            "total_prescribed_critical_hours": 109,
+            "dry_system_mass_kg": 2874
+          },
+          "BIO-10 CARDIORENAL TRIAGE": {
+            "nominal_water_recovered_kg": 3930.192,
+            "nominal_electricity_kWh": 20706.63,
+            "total_prescribed_critical_hours": 0,
+            "dry_system_mass_kg": 3029
+          }
+        },
+        "conditions": "180-day nominal synthetic mission plus prescribed fault scenarios",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Critical-hour gain uses additional mass and electricity; baseline is ISS-style simulation, not flown ISS hardware."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance",
+      "public_references": [
+        {
+          "named_product_or_study": "Lufthansa Technik AVIATAR Predictive Health Analytics / LATAM",
+          "version_or_release": "April 2025 implementation; build unstated",
+          "metric": "Reported reduction in delays and cancellations",
+          "value": 20,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Number of flights/events and observation period unstated; rollout described as >300 aircraft",
+          "baseline": "Previous LATAM operations; exact baseline window unstated",
+          "test_conditions": "Airbus A320, Boeing 777 and 787 fleet announcement; early customer results",
+          "evidence_date": "2025-04-08",
+          "evidence_type": "VENDOR_CUSTOMER_OPERATIONAL_REPORT",
+          "primary_url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+          "retrieved_ref": "turn336646584view4",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Completed-flight counts in synthetic regimes cannot be converted into relative delay/cancellation reduction without the same scheduled-flight denominator and definitions.",
+          "supportable_wording": "Lufthansa Technik reports 20% fewer delays and cancellations in initial LATAM AVIATAR results. The archive reports completed flights under synthetic scenarios, with mixed outcomes across stress regimes."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D19/BCSO_UBSRL_Aviation_Reliability_Executed_v1/results/HOLDOUT_SUMMARY.json",
+        "sha256": "fc745a90e71f3441dbf1ea649ce9ae10d32df409d33fcb48cd7eb440c6f178b2",
+        "locator": "comparisons.A16_lattice_central_fusion_central",
+        "metrics": {
+          "normal": {
+            "mean_completed_flights": 12020.0,
+            "mean_baseline_completed_flights": 11911.12,
+            "mean_delta_flights": 108.88,
+            "paired_bootstrap95_delta_flights": [
+              8.74,
+              208.75
+            ]
+          },
+          "weather": {
+            "mean_completed_flights": 11642.62,
+            "mean_baseline_completed_flights": 11716.38,
+            "mean_delta_flights": -73.75,
+            "paired_bootstrap95_delta_flights": [
+              -162.13,
+              10.38
+            ]
+          },
+          "cascade": {
+            "mean_completed_flights": 11534.5,
+            "mean_baseline_completed_flights": 11511.5,
+            "mean_delta_flights": 23.0,
+            "paired_bootstrap95_delta_flights": [
+              -111.5,
+              138.62
+            ]
+          }
+        },
+        "conditions": "Eight held-out seeds, normal/weather/cascade scenarios; selected on seed 411",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Normal flights improve by 108.88, weather declines by 73.75 and cascade gain is uncertain. No blanket operational improvement."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "public_references": [
+        {
+          "named_product_or_study": "Technosylva WFA-e / Cardil et al., Performance of operational fire spread models in California",
+          "version_or_release": "2023 study; operational models tested on 2019\u20132021 fires",
+          "metric": "Mean absolute percentage error of rate-of-spread predictions",
+          "value": 47,
+          "unit": "percent MAPE",
+          "direction": "lower",
+          "denominator": "1853 California wildfires",
+          "baseline": "Observed FireGuard rates of spread",
+          "test_conditions": "Automatic simulations; fuel-type MAPE varies, including 26% shrub and about 67% timber",
+          "evidence_date": "2023-07-07 online; November 2023 issue",
+          "evidence_type": "PRIMARY_PEER_REVIEWED_VALIDATION_STUDY",
+          "primary_url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+          "retrieved_ref": "turn244606752view2",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Prediction error is distinct from burned-area reduction under an assumed suppression intervention. 47% MAPE is not 53% accuracy.",
+          "supportable_wording": "A study of WFA-e's operational fire models reported 47% rate-of-spread MAPE across 1853 fires. The archive's burned-area result addresses simulated suppression, and its paired interval includes no improvement."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D26/bcso_wildfire_v1/RESULTS_SUMMARY.md",
+        "sha256": "10dc6ec2c95fda06015762e99e83b8977cb1740dacbc2249d3c4446cdddc025d",
+        "locator": "Final selection paragraph",
+        "metrics": {
+          "selected": "S6_TARGETED_ECOLOGY",
+          "mean_burned_ha": 232.1,
+          "reference_mean_burned_ha": 236.7,
+          "paired_delta_ha": -4.6,
+          "bootstrap_95ci_ha": [
+            -167.1,
+            160.3
+          ],
+          "critical_sites_exposed": 0.725,
+          "reference_critical_sites_exposed": 0.625
+        },
+        "conditions": "Second held-out synthetic landscape panel; observed incident data not ingested",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "No statistically established general suppression advantage. Recovery acceleration is assumed, not observed."
+      },
+      "exact_endpoint_quantitative_reference_found": false
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "public_references": [
+        {
+          "named_product_or_study": "Juvare AI with WebEOC / Harnett County Emergency Services",
+          "version_or_release": "November 2025 case study; build unstated",
+          "metric": "Training-hours reporting task duration",
+          "value": 30,
+          "unit": "seconds",
+          "direction": "lower",
+          "denominator": "One described reporting task; repeated-task sample count unstated",
+          "baseline": "Manual reporting described as hours, without an exact value",
+          "test_conditions": "Administrative data extraction; source labels reporting 95% faster",
+          "evidence_date": "2025-11-06",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+          "retrieved_ref": "turn984740353view0",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Reporting speed is not restoration time, service uptime, mortality or infrastructure availability. No percent restoration advantage can be inferred.",
+          "supportable_wording": "Juvare reports a 30-second reporting task at Harnett County, labeled 95% faster than manual reporting. No matched public numerical result for critical-service restoration was obtained."
+        }
+      ],
+      "archived_user_result": {
+        "file": "author-held/domain_smoke/extracted/D27/BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/output/INDEPENDENT_SUMMARY.csv",
+        "sha256": "bd96b993275c25bedc6c6b246c0c0cfcdcabafffe3b1f443edce90e0d31978cc",
+        "locator": "rows BCSO_COLLATERAL_G5 and MODERN_CORRIDOR_G5",
+        "metrics": {
+          "BCSO_COLLATERAL_G5": {
+            "availability_pct": 80.83050889937215,
+            "recovery_h": 179.4,
+            "total_cost_musd": 92.70174460821798
+          },
+          "MODERN_CORRIDOR_G5": {
+            "availability_pct": 80.7414608273568,
+            "recovery_h": 178.4,
+            "total_cost_musd": 91.92867986686466
+          }
+        },
+        "conditions": "Archived independent synthetic regional-disaster evaluation",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Availability is 80.8305% versus 80.7415%; recovery takes 179.4 versus 178.4 hours and cost is higher. Comparison is with an authored design."
+      },
+      "exact_endpoint_quantitative_reference_found": false,
+      "missing_reference": "No public primary-source WebEOC number for time-integrated critical-service availability was obtained; installed-user counts are not performance evidence."
+    }
+  ],
+  "conclusion": "Quantitative public references are now documented for all ten areas, but none provides a direct matched superiority comparison with the archived user metric. No exact-task current leadership is established by these records."
+}

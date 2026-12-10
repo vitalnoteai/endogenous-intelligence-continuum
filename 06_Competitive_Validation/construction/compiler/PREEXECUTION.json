@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "vectorized_exhaustive",
+    "scalar_exhaustive",
+    "engineering_with_compiler",
+    "engineering_without_compiler_64"
+  ],
+  "catalog_size": 154,
+  "created_unix": 1796939662.4271905,
+  "families": [
+    "access",
+    "burden",
+    "recovery",
+    "joint_shifted"
+  ],
+  "numpy": "2.3.5",
+  "parity_sha256": "84d65e18bb1838c9ae891bc0b49f2ea4940035919acdf3602f9a6f428a98682d",
+  "python": "3.12.16",
+  "seeds": [
+    882001,
+    882002,
+    882003,
+    882004,
+    882005,
+    882006,
+    882007,
+    882008,
+    882009,
+    882010,
+    882011,
+    882012,
+    882013,
+    882014,
+    882015,
+    882016,
+    882017,
+    882018,
+    882019,
+    882020,
+    882021,
+    882022,
+    882023,
+    882024,
+    882025,
+    882026,
+    882027,
+    882028,
+    882029,
+    882030,
+    882031,
+    882032
+  ],
+  "source_sha256": {
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/benchmark.py": "7c6de36850c7487e4b5eb8547034b63013bda145797b64a8ffa0adcb50fde2df",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/source_math.py": "7488fcf7f8997d89d9e967ba51baa09a21a7fed30698463f826e7826ed2f2179",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/static_features.py": "46b1bf4c144ea2402679502d20e677063f8cff25c17b9c05d54e789320a89e2e",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/structural_bundles.py": "0916a6ac422bb522905716d1f768079ec5879ed3c3fdb16f8c36c6a428f1dec2",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/PROTOCOL.md": "526f3310498272d2828e117be18aa507ab223097c24990c4ae5941a60b19d440",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/run_experiment.py": "b8a3507d6976efda49dd31694e5140eba1088ccb4209b1971f64ddb1dc2d3721",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/vectorized_engine.py": "07fd0e4e6a6e33d76754463aeffc75e7d5eab45230197ae139ca0d20825cb73a"
+  },
+  "test_stream": 202,
+  "training_streams": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "workers": 4
+}

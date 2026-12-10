@@ -1,0 +1,10 @@
+{
+  "actual_native_grid_evaluation_completed": true,
+  "comparison_scope": "native-grid linear-dispatch component",
+  "completed_at_utc": "2026-12-10T20:40:44.488922+00:00",
+  "license_disposition": "LICENSE_DISPOSITION.json",
+  "public_benchmark_result_included": false,
+  "publication_state": "INTERNAL_EVALUATION_ONLY",
+  "software": "Gurobi",
+  "version": "14.0.0"
+}

@@ -1,0 +1,85 @@
+{
+  "beam_width": 22,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 813591,
+  "capacity_cases": [
+    {
+      "id": "sustained_20p4",
+      "scale": 1.2
+    },
+    {
+      "id": "sustained_24p0",
+      "scale": 1.411764705882353
+    },
+    {
+      "id": "sustained_27p2",
+      "scale": 1.6
+    },
+    {
+      "id": "sustained_37p4",
+      "scale": 2.2
+    }
+  ],
+  "capacity_guardrails": {
+    "max_physical_conservation_residual": 1e-06,
+    "max_terminal_reserve_depletion": 1e-06,
+    "max_total_critical_shortfall": 1e-06,
+    "max_total_routine_shortfall": 1e-06
+  },
+  "capacity_steps": 72,
+  "common_profile": {
+    "base_critical": 11.5,
+    "base_routine": 5.5,
+    "burden_per_m": 0.18,
+    "burden_threshold": 0.08,
+    "capacity": 24.0,
+    "capacity_loss": 1.1,
+    "charge_eff": 0.9,
+    "decay": 0.89,
+    "mobilize_cap": 7.0,
+    "mode": "instantaneous",
+    "name": "Islanded electrical microgrid",
+    "overload": 2.05,
+    "recharge_cap": 4.5,
+    "reserve_cap": 28.0,
+    "source_loss": 0.57,
+    "unit": "MWh"
+  },
+  "comparison": "Same full authored dynamics, assets and information. Common 20 s decision ceiling; actual CPU and latency measured. Methods have different search spaces and implementation costs.",
+  "decision_wall_budget_seconds": 20,
+  "discount": 0.94,
+  "forecast_horizon": 5,
+  "id": "full-state-microgrid-exact-revision-20261210-v1",
+  "information": "Current observation plus scheduled nominal five-step forecast. Stochastic future samples withheld. Sustained cases use known constant demand, no loss/surge.",
+  "limitations": [
+    "Uncalibrated authored burden, single bus and short forecast.",
+    "No voltage, frequency, transient, field or market-leadership validation.",
+    "Peak changes demand only; reserve, source, current and recharge capacities remain fixed."
+  ],
+  "methods": [
+    "native_beam",
+    "direct_original",
+    "exact_revision"
+  ],
+  "peak_interpretation": "Maximum tested fully served sustained demand subject to no reserve depletion, not a commercial/field certification. Energy conservation gives a 24 MW upper bound for this common source with no net reserve depletion.",
+  "planned_checks": "Every action uses native conservation/limit checks; every revision trajectory replays fixed in PyPSA. One preregistered five-step optimum per case compared to original exact solver after timing.",
+  "primary_endpoints": [
+    "source composite penalty",
+    "decision process CPU",
+    "sustained fully served load with no reserve depletion"
+  ],
+  "random_seeds": [
+    2028121701,
+    2028121808,
+    2028121915,
+    2028122022,
+    2028122129,
+    2028122236,
+    2028122343,
+    2028122450
+  ],
+  "random_steps": 36,
+  "scope": "Executed prototype revision versus source beam and actual HiGHS exact backend on the author synthetic microgrid; no commercial controller or electrical hardware.",
+  "solver_threads": 1,
+  "uncertainty": "Stochastic block: paired seed percentile bootstrap, 10000 draws, pointwise/descriptive. Deterministic load cases: no statistical confidence interval or pseudo-replication."
+}

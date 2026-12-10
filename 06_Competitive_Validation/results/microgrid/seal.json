@@ -1,0 +1,14 @@
+{
+  "development_sha256": "6b5c04c8ca78a28a7f32c37e31b3124d63580f8950e37d60add7f5059f00e198",
+  "protocol_sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+  "sealed_at": "2026-12-10T20:58:39.920115+00:00",
+  "source_sha256": {
+    "highs_controller.py": "482590174aa24a0bae913f54e88d8bdadb24a26ca71b7f23c7cf79e0482bc903",
+    "pypsa_adapter.py": "3d2a4558f4722adf2e21f6b6f289ca02f058996d42bb7e85006541248f7ec2de",
+    "revised_highs_controller.py": "ef60e3724638b62e73e82d83e0205f6f9a24285dca11f1ec739a7e5c6ce4d966",
+    "run_comparison.py": "d10945517e09e5416da1a10ae7e2cb87e6fb8dab756d695477a41ee7840bb445",
+    "run_revision.py": "c4006e8c06dd759d583da273a718b1b54280e262141c476810fcc03aa1ab38f4",
+    "source/systems_experiment.py": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+    "verify_revision.py": "221ebd23dc937f7719e59e76e5b513b0cecd54e813542418a8f781c3d740fd0b"
+  }
+}

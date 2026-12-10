@@ -1,0 +1,332 @@
+{
+  "interpretation": "Public files were copied byte-identically before deliberate tool path/provenance changes. Released native outputs, protocols and the newly authored adapter remain byte-identical. Original simulator source is excluded; its recorded hashes do not constitute public source verification.",
+  "files": [
+    {
+      "from": "competitive_validation/comparator_register.csv",
+      "to": "06_Competitive_Validation/peak_validation/named_target_mapping.csv",
+      "sha256": "06f27852df28fb65951abb64bdd21b594b9ef9ad6b4ebad2595735499d29f748"
+    },
+    {
+      "from": "competitive_validation/harness/benchmark_evidence.py",
+      "to": "06_Competitive_Validation/peak_validation/shared/benchmark_evidence.py",
+      "sha256": "933075f58c831b61da04e96afef361151be3b239f5902152cdc4356cfac6e33b"
+    },
+    {
+      "from": "competitive_validation/phase2/grid_matrix_reuse/persistent_highs.py",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/grid_matrix_reuse/persistent_highs.py",
+      "sha256": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+    },
+    {
+      "from": "competitive_validation/phase2/grid_matrix_reuse/PROTOCOL.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/grid_matrix_reuse/PROTOCOL.json",
+      "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048"
+    },
+    {
+      "from": "competitive_validation/phase2/grid_matrix_reuse/results/peak_capacity_raw.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+      "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/protocol.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/protocol.json",
+      "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/seal.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/seal.json",
+      "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_20p4/direct_original.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_20p4/direct_original.json",
+      "sha256": "e4cf4942a1363b76e0ff71b770d89e88d88992a6a577d5d84589d991539bbecc"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_20p4/exact_revision.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_20p4/exact_revision.json",
+      "sha256": "7d49aad321f40b1eacffe30ec0217cad792bd00ea9ae8b38efaa63b2cb72e083"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_20p4/input.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_20p4/input.json",
+      "sha256": "f742c5172803b7e976c3693000457e258dfd01484d5262268e059d493597509c"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_20p4/native_beam.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_20p4/native_beam.json",
+      "sha256": "bc46e8ae70c3816f71a7b50f93a421c7bd973a08bd4fdc0b0e5d4716fc01825b"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_24p0/direct_original.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_24p0/direct_original.json",
+      "sha256": "76cdd80320e6d6a57584ee6ee3af226d5ad54e2e63e61216517c5db2e4064787"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_24p0/exact_revision.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_24p0/exact_revision.json",
+      "sha256": "a1a07cba3a4084fd8c318fdaba35654f4fc1cec1650d31f1268bda0129dfbb84"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_24p0/input.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_24p0/input.json",
+      "sha256": "ed2b03a0f7e70542808612bacb7e979cfd175659e85c0f59faa8f6b0fd35b6e8"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_24p0/native_beam.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_24p0/native_beam.json",
+      "sha256": "a2aa7b422d3e4d2ef3d11d174907647564efcbb885c614745676b58a196798c7"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_27p2/direct_original.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_27p2/direct_original.json",
+      "sha256": "1c4815b8f0940ac3ebefe7b7397c44cedc1aa20bca0ffedd8114a3efbeefacd7"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_27p2/exact_revision.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_27p2/exact_revision.json",
+      "sha256": "5ed4a05568009ad29c7e9117d0c37c3e024207abf9e15662b6d46b72aa7147d5"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_27p2/input.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_27p2/input.json",
+      "sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_27p2/native_beam.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_27p2/native_beam.json",
+      "sha256": "e66a2d3b8936f82c57b1714ac7d703e6af6dc8a2561de8fa5643cdfb172dc69b"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_37p4/direct_original.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_37p4/direct_original.json",
+      "sha256": "46253e67787bf2e39c7015e2de79a7fba5b4c28eededabc7df39506c1119da51"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_37p4/exact_revision.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_37p4/exact_revision.json",
+      "sha256": "b0448bb48a76762626d2cfa6a9865ee1662cd1fc17c9bb5175493c89c3962f67"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_37p4/input.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_37p4/input.json",
+      "sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c"
+    },
+    {
+      "from": "competitive_validation/phase2/physical/revision_results/sustained_37p4/native_beam.json",
+      "to": "06_Competitive_Validation/peak_validation/native_evidence/physical/revision_results/sustained_37p4/native_beam.json",
+      "sha256": "d801202fb4273457cbe6543c8ab731bb26d655b544825a6d03f88392722f9009"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/README.md",
+      "to": "06_Competitive_Validation/peak_validation/README.md",
+      "sha256": "282cbca2d157ee1fe480f9caa8cb20287c7fcaef5ed4c2199cbc334e4cf04bb6"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/SOURCE_MANIFEST.json",
+      "to": "06_Competitive_Validation/peak_validation/SOURCE_MANIFEST.json",
+      "sha256": "f57743a006dd215d3f7f962dca817695f75eda09040c45f96e309e0b3fb5d5a9"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/TEST_RECEIPT.json",
+      "to": "06_Competitive_Validation/peak_validation/TEST_RECEIPT.json",
+      "sha256": "c4cf65e2949a9d03f699a524122eae46b30ba920cb6d52e8eb9703627523a49d"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/all_domain_assessment.json",
+      "to": "06_Competitive_Validation/peak_validation/all_domain_assessment.json",
+      "sha256": "9b0a71bf21190f7d0a5baa6c72a9470c8f49266b9fe9ff15df12503f709ea82b"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/build_contract_register.py",
+      "to": "06_Competitive_Validation/peak_validation/build_contract_register.py",
+      "sha256": "29e9019ad0a3ab30146b365bf3d502dc5bbb042e6212e0ad225c604958427914"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/domain_contracts.csv",
+      "to": "06_Competitive_Validation/peak_validation/domain_contracts.csv",
+      "sha256": "614828e026153d0595038e7e4906abb62cb60fcb6073ec68c8e3740947d428b5"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/domain_contracts.json",
+      "to": "06_Competitive_Validation/peak_validation/domain_contracts.json",
+      "sha256": "ff313120bb9b8db77ba5afdb7739ddd0aa4ab754692db5d1d97e859fd171c840"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/actual_source_receipts.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/actual_source_receipts.json",
+      "sha256": "48ae90d33d262166cecb19152b98f2b8813703ae2be5fb958aad6d251edf959f"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_reanalysis_contract.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_reanalysis_contract.json",
+      "sha256": "d1aca6d76f8e362082c1eba04777a0dc3fb922d1c578ff1784fe17931883d8aa"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_20p4_direct_original_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_20p4_direct_original_trace.json",
+      "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_20p4_exact_revision_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_20p4_exact_revision_trace.json",
+      "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_20p4_native_beam_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_20p4_native_beam_trace.json",
+      "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_24p0_direct_original_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_24p0_direct_original_trace.json",
+      "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_24p0_exact_revision_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_24p0_exact_revision_trace.json",
+      "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_24p0_native_beam_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_24p0_native_beam_trace.json",
+      "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_27p2_direct_original_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_27p2_direct_original_trace.json",
+      "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_27p2_exact_revision_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_27p2_exact_revision_trace.json",
+      "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_27p2_native_beam_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_27p2_native_beam_trace.json",
+      "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_37p4_direct_original_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_37p4_direct_original_trace.json",
+      "sha256": "c9840c89c7adb1308e508a78d4712e16faaa665f57e61c30e55b42ad7af8cfdc"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_37p4_exact_revision_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_37p4_exact_revision_trace.json",
+      "sha256": "53419190119be922d8ab5079a01330d37d6c065302e21776afc7f03848f943da"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d03_sustained_37p4_native_beam_trace.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d03_sustained_37p4_native_beam_trace.json",
+      "sha256": "274947a2918ca1198c25195c84e06d4acf766ac14c85061facbb0a9969fd6637"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_BCSO_selected_peak_0.75_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_BCSO_selected_peak_0.75_snapshot.json",
+      "sha256": "ee4c0e17fd23fddeafe8d3deff626646d658013ac5069ea24f66fcd395e47de1"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_BCSO_selected_peak_1.0_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_BCSO_selected_peak_1.0_snapshot.json",
+      "sha256": "83984c05c68aaa850793830b81fc8e42c8f636da31df232d3f9655f5381bca9c"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_BCSO_selected_peak_1.25_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_BCSO_selected_peak_1.25_snapshot.json",
+      "sha256": "816596e6befcbec857f478dc27f8f080c59fe5c307daa58d6d0f9fb4dd0dd90e"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_BCSO_selected_peak_1.5_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_BCSO_selected_peak_1.5_snapshot.json",
+      "sha256": "e23abf6f6eed56304b102d045b03fb17b7e662c7538a5c1a65d7c2077cdf3e5b"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_BCSO_selected_peak_2.0_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_BCSO_selected_peak_2.0_snapshot.json",
+      "sha256": "b97b849efce1245302b217f3849ecc09b1531db5bb7d93e8e7b18e046d97c914"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_authored_matched_reference_peak_0.75_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_authored_matched_reference_peak_0.75_snapshot.json",
+      "sha256": "fcf7a68b68447946198bcbe21bd6e9f7bfd5d3901131932a1e54a2cb70df980a"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.0_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.0_snapshot.json",
+      "sha256": "3fc4db7f2f446b71745eef95cf99610b361c7f75cfbe28a073e0390c6fbe7816"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.25_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.25_snapshot.json",
+      "sha256": "196a13a6a25fb2252023ebd961f297b01cfca75983e4f123dcc3b647ff66e8e6"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.5_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_authored_matched_reference_peak_1.5_snapshot.json",
+      "sha256": "883180792f6aba562c38f02e68620c028bacccfeb3b0a2e72f82c751db38a7d5"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/examples/d13_884299_authored_matched_reference_peak_2.0_snapshot.json",
+      "to": "06_Competitive_Validation/peak_validation/examples/d13_884299_authored_matched_reference_peak_2.0_snapshot.json",
+      "sha256": "a595b8310840943affb7ce1298b47ff6157c4279841b9505db2e3c5a4ca004a3"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/existing_evidence_assessment.json",
+      "to": "06_Competitive_Validation/peak_validation/existing_evidence_assessment.json",
+      "sha256": "12640a5048062e47dd428fbe34994f39836bf83b062416215ecbeb74fa9d5a4b"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/existing_evidence_assessment.md",
+      "to": "06_Competitive_Validation/peak_validation/existing_evidence_assessment.md",
+      "sha256": "87e7b049d5c96fe114937c23a054cfbeda8ee87154c0c654799123803fad4eb1"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/peak_assessor.py",
+      "to": "06_Competitive_Validation/peak_validation/peak_assessor.py",
+      "sha256": "17ef92e15ae06dd6780181f5c34a5c3402a81978ed6295b7ec7f050170a5bbae"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/reanalyse_existing.py",
+      "to": "06_Competitive_Validation/peak_validation/reanalyse_existing.py",
+      "sha256": "51ad9f3ecfec947985ae75366bf31ce36c839310d04a14a9a63a8618a92ad5b3"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/receipt.schema.json",
+      "to": "06_Competitive_Validation/peak_validation/receipt.schema.json",
+      "sha256": "a5f19bf008823503f196229a6814bd404bd760c7af883e3dc278def1fafdc249"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/software_validation.log",
+      "to": "06_Competitive_Validation/peak_validation/software_validation.log",
+      "sha256": "06d3a8613f6fa57f0e61bc4a58cc5696cf88ac4afce7b13e0d58cbe8d8a02fd1"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/test_peak_assessor.py",
+      "to": "06_Competitive_Validation/peak_validation/test_peak_assessor.py",
+      "sha256": "f36da69c55897f54183d95974ac55374ecac0038f38fbc60018ec9918044366e"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/trace.schema.json",
+      "to": "06_Competitive_Validation/peak_validation/trace.schema.json",
+      "sha256": "87fafb01cf8b442be44eb865fd9396f999a48df0f653e4bdd78bfe82758b2a8d"
+    },
+    {
+      "from": "competitive_validation/phase2/peak_validation/verify_package.py",
+      "to": "06_Competitive_Validation/peak_validation/verify_package.py",
+      "sha256": "1b2911941667296538f0c8c9ac63839adb8bf18d053a7e9edb955d63a54eab0b"
+    }
+  ],
+  "excluded_source_hashes": [
+    {
+      "source_identifier": "competitive_validation/phase2/grid_matrix_reuse/source/grid_engine.py",
+      "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "public_status": "EXCLUDED_SOURCE_HASH_ONLY"
+    },
+    {
+      "source_identifier": "competitive_validation/phase2/physical/source/systems_experiment.py",
+      "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "public_status": "EXCLUDED_SOURCE_HASH_ONLY"
+    }
+  ]
+}

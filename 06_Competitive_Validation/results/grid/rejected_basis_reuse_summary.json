@@ -1,0 +1,33 @@
+{
+  "agreement_passes": 750,
+  "all_correctness_gates_pass": false,
+  "cases": 256,
+  "claim": "No correctness-qualified acceleration established",
+  "cold_lp_calls": 2304,
+  "cold_native_model_builds": 2304,
+  "cold_simplex_iterations": 145500,
+  "cold_total_cpu_seconds": 14.510923236999965,
+  "cold_total_wall_seconds": 14.515459521029697,
+  "completed_at_utc": "2026-12-10T20:45:59.943836+00:00",
+  "limitations": "Instrumented local synthetic dispatch timing, not production deployment or market-product superiority. No retuning after holdout. No Gurobi evaluation data used.",
+  "maximum_objective_relative_difference": 2.4927062507538923e-05,
+  "maximum_primal_residual": 0.016852552911387875,
+  "maximum_solution_absolute_difference": 6.0516663326356195,
+  "paired_cpu_reduction_percent": 29.297966184258673,
+  "paired_dispatches": 768,
+  "paired_repeats": 3,
+  "persistent_lp_calls": 2304,
+  "persistent_native_basis_reuses": 1536,
+  "persistent_native_model_builds": 768,
+  "persistent_simplex_iterations": 48618,
+  "persistent_total_cpu_seconds": 10.25951785399998,
+  "persistent_total_wall_seconds": 10.26735852796628,
+  "physical_agreement_passes": 750,
+  "protocol_sha256": "6ee75db6ee4bde80be170d501286e837edd1e3dd5e3937276d667473a5bc4071",
+  "seed_cluster_bootstrap_95ci_cpu_reduction_percent": [
+    28.262205471441955,
+    30.25872571215253
+  ],
+  "seeds": 16,
+  "software": "Public upstream HiGHS 1.16.1"
+}

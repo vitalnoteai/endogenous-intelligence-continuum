@@ -1,0 +1,150 @@
+{
+  "protocol": "Battery construction v2; freeze before fresh evaluation",
+  "frozen_at_UTC": "2026-12-10T22:01:26.396537+00:00",
+  "client_date": "2026-12-10",
+  "selected_designs": {
+    "R400_690V": {
+      "name": "R400 independent PCS",
+      "strings": 4,
+      "modules_per_string": 20,
+      "cells_per_module": 20,
+      "cell_Ah": 280.0,
+      "net_discharge_kW": 250.0,
+      "charge_limit_kW": 160,
+      "pcs_channel_kVA": 127.0,
+      "pcs_dc_current_A": 143.0,
+      "pcs_dc_min_V": 1000.0,
+      "pcs_dc_max_V": 1500.0,
+      "source_ac_voltage_V": 690.0,
+      "output_ac_voltage_V": 690.0,
+      "interface_eta": 0.999,
+      "cooling_loops": 2,
+      "cooling_capacity_kW_per_loop": 16.0,
+      "pump_kW_per_active_loop": 0.226,
+      "cooling_COP": 3.3,
+      "enclosure_UA_W_per_K": 15.0,
+      "reserve_cooling_loop": true,
+      "cell_limit_A": 140.0,
+      "soc_min": 0.1,
+      "soc_max": 0.9,
+      "contact_ohm": 0.0004,
+      "wire_ohm_per_string": 0.002,
+      "contact_hold_W": 2.3,
+      "control_kW": 0.1,
+      "pcs_curve_model": "SC125HX-US {690V}",
+      "pcs_night_tare_W": 4.62,
+      "measured_efficiency_derate": 0.0
+    },
+    "Direct480": {
+      "name": "Direct480-315S",
+      "strings": 5,
+      "modules_per_string": 21,
+      "cells_per_module": 15,
+      "cell_Ah": 280.0,
+      "net_discharge_kW": 250.0,
+      "charge_limit_kW": 160,
+      "pcs_channel_kVA": 124.346,
+      "pcs_dc_current_A": 140,
+      "pcs_dc_min_V": 750,
+      "pcs_dc_max_V": 1050,
+      "source_ac_voltage_V": 480,
+      "output_ac_voltage_V": 480,
+      "interface_eta": 0.999,
+      "cooling_loops": 2,
+      "cooling_capacity_kW_per_loop": 16.0,
+      "pump_kW_per_active_loop": 0.226,
+      "cooling_COP": 3.3,
+      "enclosure_UA_W_per_K": 15.0,
+      "reserve_cooling_loop": true,
+      "cell_limit_A": 140.0,
+      "soc_min": 0.1,
+      "soc_max": 0.9,
+      "contact_ohm": 0.0004,
+      "wire_ohm_per_string": 0.002,
+      "contact_hold_W": 2.3,
+      "control_kW": 0.1,
+      "pcs_curve_model": "SI125TULT10 {480V}",
+      "pcs_night_tare_W": 0.32,
+      "measured_efficiency_derate": 0.0
+    }
+  },
+  "selection_rule": "Lowest inventory in each tested voltage/topology family that preserves at least 0.12 minimum SOC in all adverse development cases. The 1500-cell candidate failed two development service cases and was rejected.",
+  "scenarios": [
+    "normal",
+    "hot",
+    "single_fault",
+    "three_faults",
+    "concentrated_three_faults",
+    "coolant_failure",
+    "hot_three_faults",
+    "hot_concentrated_three_faults"
+  ],
+  "envelopes": {
+    "reference": {
+      "efficiency": "measured_discharge_charge_980",
+      "resistance_mohm": 0.45,
+      "overrides": {}
+    },
+    "charge_upper": {
+      "efficiency": "measured_discharge_charge_985",
+      "resistance_mohm": 0.45,
+      "overrides": {}
+    },
+    "adverse": {
+      "efficiency": "measured_discharge_charge_971",
+      "resistance_mohm": 0.65,
+      "overrides": {
+        "cooling_COP": 2.0,
+        "enclosure_UA_W_per_K": 60.0,
+        "measured_efficiency_derate": 0.005
+      }
+    }
+  },
+  "evaluation_seeds": [
+    305001,
+    305002,
+    305003,
+    305004,
+    305005,
+    305006,
+    305007,
+    305008
+  ],
+  "peak_seeds": [
+    405001,
+    405002,
+    405003,
+    405004
+  ],
+  "peak_scenarios": [
+    "normal",
+    "concentrated_three_faults",
+    "hot_concentrated_three_faults"
+  ],
+  "peak_envelopes": [
+    "reference",
+    "adverse"
+  ],
+  "block_net_kW": 250.13756878439216,
+  "duration_h": 72,
+  "dt_h": 0.125,
+  "duty": "4 h net discharge per day; 8 h recharge opportunity at 160 kW input limit; idle auxiliaries included at same AC meter; daily SOC restoration mandatory.",
+  "site": {
+    "blocks": 4,
+    "output_kW": 1000.0,
+    "output_kWh_per_day": 4000.0,
+    "AC_voltage_V": 480,
+    "controller_kW": 0.05,
+    "bus_efficiency_envelope": 0.9995,
+    "shared_bus_rating_A": 2000,
+    "thermal_resources": "No sharing credit: all four blocks retain both 16 kW thermal loops, their pumps and control power."
+  },
+  "pass_rule": "All eight guards must pass. No failed scenario excluded. RTE is never a sufficient substitute for delivery, SOC restoration or component bounds.",
+  "code_sha256": {
+    "model_v2.py": "a4b5770b40c3b05397be2b9344f08a92c97d43ef132153f201e3204050a03e17",
+    "run_validation.py": "c8a41bba1dbc05fa6eb660d937315125f50f6e14afb7ec139230d0f0039b6114",
+    "cec_curves.json": "cb661499b754c4581838b990b9c058ac7aadf3daa1785ca245ee4113e6347ddf",
+    "selected_designs.json": "517ab69fe54dc7ec4bd178f74ceb0cea20446f273c985e3f9c9770df723b5c54",
+    "test_model.py": "c27f6f5e1f465d51ab26b122e7ee56ef9c6ba80e7b8dca5fc8508eb439986d31"
+  }
+}

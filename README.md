@@ -18,6 +18,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Data dictionary and methods](05_Deposit_Metadata/Data_Dictionary_and_Methods.md) | Experimental units, file definitions, and interpretation |
 | [Reproduction guide](04_Reproduction/README.md) | Commands and expected results |
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
+| [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
 
 ## Evidence at a glance
 
@@ -28,6 +29,18 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | Domain atlas | 30 source-reported domain cases | Distinct endpoints and comparators; no pooled effect estimate |
 
 The structural identification Wilson 95% interval is 76.39–99.11%; the false-promotion interval is 0–16.11%. Zero observed false promotions does not establish a zero underlying rate. Controller reductions describe the stored severe-profile simulation runs, with only three seeds per policy.
+
+## December 2026 engineering evaluation
+
+The [new evaluation](06_Competitive_Validation/README.md) maps all thirty atlas categories to 38 attributed public reference records and adds separately dated engineering experiments. Matrix reuse reduced grid dispatch CPU by 13.84% with identical recorded decisions across 768 paired runs. An exact microgrid revision reduced mean CPU by 68.60% relative to its earlier exact implementation; all compared controllers sustained the same 24 MW for 72 simulated hours without reserve depletion. An agricultural controller repair improved its transferred irrigation rule but did not beat the strongest tuned reference in official FAO AquaCrop evaluation. Battery component constraints and adverse outcomes are retained alongside efficiency improvements.
+
+These are specific software and simulation findings. Public product figures retain their original baselines and qualifications. The addition does not establish that all thirty systems outperform current commercial leaders at peak capacity, and it preserves the original research records unchanged. See the [public comparison](06_Competitive_Validation/PUBLIC_BENCHMARK_COMPARISON.md), raw tables and reproduction commands for the evidence.
+
+## Further construction results
+
+The [construction supplement](06_Competitive_Validation/construction/README.md) adds executable resource-sizing and dispatch adapters for D02/D03/D04/D14, new independently converted battery strings, a complete localized-irrigation and native-model predictive-control construction, and exhaustive batched configuration search. It records 7,200 held-out service runs, 384 battery duty cases, 480 battery peak trials, 180 final FAO cases, and 128 construction-engine problems as separate experiments.
+
+The service additions close specified capacity failures by adding explicitly counted resources. The full irrigation construction passes its original practical improvement margin against the prespecified reference; the same-hardware controller comparison does not. Battery duty and fault constraints pass in the model, while modeled AC efficiency remains below the cited Tesla target. Batched exhaustive search preserves all 128 scalar-exhaustive selections with 99.37% less local CPU. These findings do not establish all-system market superiority. The earlier crop records also have an [additive weather-coverage correction](06_Competitive_Validation/results/crop/PHASE2_WEATHER_COVERAGE_ERRATUM.md).
 
 ## Scope and limitations
 
@@ -57,6 +70,7 @@ See the [reproduction guide](04_Reproduction/README.md) for expected outputs and
 04_Reproduction/    Recalculation scripts and archived outputs
 05_Deposit_Metadata/ Methods, rights, and provenance
   legacy/           Historical deposit metadata (reference only)
+06_Competitive_Validation/ Public comparison, new evaluations and peak-capacity evidence
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory
 SHA256SUMS.txt      Current release checksums

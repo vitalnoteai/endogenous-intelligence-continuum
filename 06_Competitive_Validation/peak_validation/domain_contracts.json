@@ -1,0 +1,3348 @@
+{
+  "schema_version": "peak-contracts/1.0",
+  "expected_domains": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30"
+  ],
+  "claim": "All 30 domains, every named required comparator, strict registered vector at sustainable peak.",
+  "status": "CONTRACT_REGISTER_NOT_EXPERIMENTAL_EVIDENCE",
+  "source_repository_reference_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+  "public_reference_row_count": 38,
+  "expected_named_comparators": [
+    {
+      "domain_id": "D01",
+      "comparator_id": "D01_C01",
+      "product_name": "GitHub Copilot coding agent"
+    },
+    {
+      "domain_id": "D02",
+      "comparator_id": "D02_C01",
+      "product_name": "Compute Engine predictive autoscaling"
+    },
+    {
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "product_name": "EcoStruxure Microgrid Advisor"
+    },
+    {
+      "domain_id": "D04",
+      "comparator_id": "D04_C01",
+      "product_name": "OpenFlows Water / WaterGEMS"
+    },
+    {
+      "domain_id": "D05",
+      "comparator_id": "D05_C01",
+      "product_name": "HEC-ResSim"
+    },
+    {
+      "domain_id": "D06",
+      "comparator_id": "D06_C01",
+      "product_name": "SmartMix"
+    },
+    {
+      "domain_id": "D07",
+      "comparator_id": "D07_C01",
+      "product_name": "Command Center"
+    },
+    {
+      "domain_id": "D08",
+      "comparator_id": "D08_C01",
+      "product_name": "HxGN OnCall Dispatch"
+    },
+    {
+      "domain_id": "D09",
+      "comparator_id": "D09_C01",
+      "product_name": "NSSP ESSENCE"
+    },
+    {
+      "domain_id": "D10",
+      "comparator_id": "D10_C01",
+      "product_name": "Inventory Optimization Service"
+    },
+    {
+      "domain_id": "D11",
+      "comparator_id": "D11_C01",
+      "product_name": "Healthy Planet / Compass Rose"
+    },
+    {
+      "domain_id": "D12",
+      "comparator_id": "D12_C01",
+      "product_name": "OPTN Kidney Paired Donation program rules"
+    },
+    {
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "product_name": "Spectrum Power Energy Management"
+    },
+    {
+      "domain_id": "D14",
+      "comparator_id": "D14_C01",
+      "product_name": "Turbonomic"
+    },
+    {
+      "domain_id": "D15",
+      "comparator_id": "D15_C01",
+      "product_name": "Megapack"
+    },
+    {
+      "domain_id": "D16",
+      "comparator_id": "D16_C01",
+      "product_name": "Opcenter Execution Semiconductor"
+    },
+    {
+      "domain_id": "D17",
+      "comparator_id": "D17_C01",
+      "product_name": "DELMIA Ortems Production Scheduler"
+    },
+    {
+      "domain_id": "D18",
+      "comparator_id": "D18_C01",
+      "product_name": "ISS Environmental Control and Life Support System"
+    },
+    {
+      "domain_id": "D19",
+      "comparator_id": "D19_C01",
+      "product_name": "AVIATAR"
+    },
+    {
+      "domain_id": "D20",
+      "comparator_id": "D20_C01",
+      "product_name": "PTV Optima"
+    },
+    {
+      "domain_id": "D21",
+      "comparator_id": "D21_C01",
+      "product_name": "TPS.live"
+    },
+    {
+      "domain_id": "D22",
+      "comparator_id": "D22_C01",
+      "product_name": "N4 Terminal Operating System"
+    },
+    {
+      "domain_id": "D23",
+      "comparator_id": "D23_C01",
+      "product_name": "Maestro"
+    },
+    {
+      "domain_id": "D24",
+      "comparator_id": "D24_C01",
+      "product_name": "WEST"
+    },
+    {
+      "domain_id": "D25",
+      "comparator_id": "D25_C01",
+      "product_name": "GrowSphere"
+    },
+    {
+      "domain_id": "D26",
+      "comparator_id": "D26_C01",
+      "product_name": "Wildfire Analyst / WFA Mobile"
+    },
+    {
+      "domain_id": "D27",
+      "comparator_id": "D27_C01",
+      "product_name": "WebEOC Nexus"
+    },
+    {
+      "domain_id": "D28",
+      "comparator_id": "D28_C01",
+      "product_name": "Network Services Platform (NSP)"
+    },
+    {
+      "domain_id": "D29",
+      "comparator_id": "D29_C01",
+      "product_name": "Cortex XSOAR"
+    },
+    {
+      "domain_id": "D30",
+      "comparator_id": "D30_C01",
+      "product_name": "Open Payment Framework"
+    },
+    {
+      "domain_id": "D30",
+      "comparator_id": "D30_C02",
+      "product_name": "Falcon Fraud Manager"
+    }
+  ],
+  "coverage_note": "31 named target implementations and 38 public reference rows are distinct counts. Multiple reports, studies and products can concern one domain; a reference row is not an executed comparator.",
+  "selection_limit": "Candidates from the existing register are named targets. Current leadership and exact whole-product task match remain unverified.",
+  "statistics": {
+    "family_alpha": 0.05,
+    "multiplicity": "Bonferroni over every registered domain/comparator/vector cell",
+    "bootstrap_replicates": 20000,
+    "bootstrap_seed": 9167301,
+    "method": "existing harness equal-weight independent-cluster percentile bootstrap; approximate inference"
+  },
+  "sources": [
+    {
+      "path": "03_Data/Thirty_Domain_Atlas.csv",
+      "sha256": "4512a6a53150f339d3c650adbf84fed07850a37e1ea277f1a219d029a4020cda"
+    },
+    {
+      "path": "06_Competitive_Validation/peak_validation/named_target_mapping.csv",
+      "sha256": "06f27852df28fb65951abb64bdd21b594b9ef9ad6b4ebad2595735499d29f748"
+    },
+    {
+      "path": "06_Competitive_Validation/public_comparison_register.csv",
+      "sha256": "3a25e0a527f3b3d1e0e4f3d9d89d9ca4077cee4bbe73dc1458e4cede103aa2e7"
+    }
+  ],
+  "domains": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "verified engineering tasks",
+      "capacity_unit": "verified engineering tasks/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 86400,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen unseen repository engineering tasks, dependency complexity and hidden tests; independent projects.",
+      "resource_constraints": "Same model/tool access, CPU/GPU, token, wall-time and inherited-development budgets.",
+      "quality_constraints_description": "Functional and security tests; novelty/duplicate rule; no hidden-test access.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "All hidden tests and regression suites after task completion.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "verified engineering tasks/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D01_C01",
+          "product_name": "GitHub Copilot coding agent",
+          "vendor": "GitHub",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+          "additional_official_source": "https://github.com/SakanaAI/AI-Scientist-v2",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Coding and research-agent tasks are partial matches. Configuration search does not establish superiority over a full scientific agent. Public source availability does not make inference free."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R001",
+          "public_product": "Claude Opus 5 with Mini-SWE-agent, Vals AI evaluation",
+          "public_measurement": "SWE-bench Verified tasks resolved: 97.0 percent of 500 benchmark tasks",
+          "source_url": "https://www.vals.ai/benchmarks/swebench",
+          "evidence_type": "PRIMARY_EVALUATOR_MEASUREMENT",
+          "conditions": "Archived board updated2026-09-01; $1.29/test, 9m37s/test, reported1.09m tokens/test. The repository has no SWE-bench run. This is benchmark-specific leadership, not all scientific invention.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "15 tests passed",
+        "secondary_result_or_comparator_from_table_5": "Task-success advantage not quantified",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "successful requests",
+      "capacity_unit": "successful requests/second",
+      "capacity_period_seconds": 1,
+      "minimum_duration_seconds": 86400,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen request-size/mix and sustained saturated arrivals with registered burst envelope.",
+      "resource_constraints": "Same host fleet, CPU/GPU/RAM, region, replicas and network; include autoscaling delay.",
+      "quality_constraints_description": "Tail latency, error fraction, availability and energy/cost ceilings.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Recovery after burst and scale-down must be observed.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "successful requests/second"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D02_C01",
+          "product_name": "Compute Engine predictive autoscaling",
+          "vendor": "Google Cloud",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://docs.cloud.google.com/compute/docs/autoscaler/predictive-autoscaling",
+          "additional_official_source": "https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/set-autoscaling",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Cloud autoscaling and a synthetic AI-service penalty are comparable only after workload and billing semantics are aligned."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R002",
+          "public_product": "Google GKE Inference Gateway Predictive Latency Boost",
+          "public_measurement": "Time-to-first-token reduction: 70 percent, up to",
+          "source_url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+          "evidence_type": "VENDOR_PRODUCT_BENCHMARK_CLAIM",
+          "conditions": "Vendor Next26 announcement; workload distribution, peak admission rate and full denominator not given in this statement. Different endpoint from authored queue penalty.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "84.8% lower composite penalty",
+        "secondary_result_or_comparator_from_table_5": "Information-matched controller tied",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "delivered MWh",
+      "capacity_unit": "MW sustained",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 259200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched islanded load shape, source availability and disturbance cases, with demand above delivered capacity.",
+      "resource_constraints": "Same generation, line limits, batteries, initial SOC, forecasts and external energy.",
+      "quality_constraints_description": "Frequency/voltage and protection limits where physical; zero energy duplication and registered ENS ceiling.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "At least 72 hours and complete registered SOC cycles.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "MW sustained"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D03_C01",
+          "product_name": "EcoStruxure Microgrid Advisor",
+          "vendor": "Schneider Electric",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "EMA V4 documentation",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+          "additional_official_source": "https://www.se.com/us/en/download/document/DOCA0369EN/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "An optimizer simulation is an engineering reference; an EcoStruxure claim requires actual product outputs."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R003",
+          "public_product": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+          "public_measurement": "Energy bill saving: [20,30] percent range",
+          "source_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+          "evidence_type": "VENDOR_EXPECTED_SYSTEM_RANGE",
+          "conditions": "Manufacturer typical-system claim; includes onsite energy assets and tariff optimization, not solely controller gain; no matched islanded demand shortage test or peak-load rate.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "75.8% lower composite penalty",
+        "secondary_result_or_comparator_from_table_5": "Equal-information controller tied",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "compliant delivered cubic metres",
+      "capacity_unit": "compliant cubic metres/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched customer-demand pattern, topology, leak/failure cases and water quality transport.",
+      "resource_constraints": "Same pumps, pipes, reservoir starting stock, source water and electricity limits.",
+      "quality_constraints_description": "Minimum pressure, potability, leakage and terminal reservoir stock.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full storage turnover and water-quality transport horizon.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "compliant cubic metres/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D04_C01",
+          "product_name": "OpenFlows Water / WaterGEMS",
+          "vendor": "Bentley Systems",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "WaterGEMS 2026 Update 1 documentation",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.bentley.com/products/openflows-water/",
+          "additional_official_source": "https://docs.bentley.com/LiveContent/web/OpenFlows%20WaterGEMS%202026%20Update%201%20Readme-v2026.1/ReadMe/en/topics/WaterGEMS_Readme/installation_requirements.html",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A hydraulic model is not automatically an autonomous controller; specify which design/operation task the product is solving."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R004",
+          "public_product": "Bentley OpenFlows WaterGEMS, Copasa Brasilandia de Minas",
+          "public_measurement": "Specific electricity use: {\"before\":0.3748,\"after\":0.229,\"calculated_reduction_percent\":38.90074706510139} kWh per cubic metre",
+          "source_url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+          "evidence_type": "VENDOR_CUSTOMER_CASE",
+          "conditions": "Vendor-published named operational case; flow capacity also+22.9%; equipment and operating changes included. No common network/pressure/demand input with source D04.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "72.1% lower composite penalty",
+        "secondary_result_or_comparator_from_table_5": "Synthetic design comparison",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "recoverable compliant cubic metres",
+      "capacity_unit": "recoverable cubic metres/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 31536000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Complete frozen hydrological year including drought, rainfall and evaporation regimes.",
+      "resource_constraints": "Same catchment, water rights, area, construction budget, pumps and initial storage.",
+      "quality_constraints_description": "Water quality, ecological releases, flood limits and no net reserve extraction.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Annual water balance and next-season reserve.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "recoverable cubic metres/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D05_C01",
+          "product_name": "HEC-ResSim",
+          "vendor": "US Army Corps of Engineers HEC",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "4.1.2 (September 2026 release listing)",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.hec.usace.army.mil/software/hec-ressim/",
+          "additional_official_source": "https://www.hec.usace.army.mil/software/hec-ressim/whats_new.aspx",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Government engineering reference, not a ranked commercial product. Water-recovery hardware needs separate physical validation."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R005",
+          "public_product": "Floating evaporation covers: primary multi-season field experiment",
+          "public_measurement": "Evaporation suppression: [50,80] percent range",
+          "source_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+          "evidence_type": "PRIMARY_PEER_REVIEWED_FIELD_STUDY",
+          "conditions": "Eight13.5m2 reservoirs,1.5m deep;91%cover;2.5years; cover type/colour mattered. Physical intervention reference, not HEC-ResSim performance or entire water-recovery system.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R006",
+          "public_product": "Los Angeles Department of Water and Power shade balls",
+          "public_measurement": "Estimated Evaporation saving estimate: 90 percent, up to",
+          "source_url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+          "evidence_type": "OPERATOR_ESTIMATE",
+          "conditions": "Agency estimate for full coverage, not measured universal suppression. Initial capital and water-quality intervention are bundled.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Energy -16.95%; evaporation -25.65%",
+        "secondary_result_or_comparator_from_table_5": "Capital cost +42.2%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "qualified cubic metres of material",
+      "capacity_unit": "qualified cubic metres/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen mix families and feedstock batches at line saturation; blind material testing.",
+      "resource_constraints": "Same plant, batch time, feedstock, curing resources, energy and capital.",
+      "quality_constraints_description": "Strength, durability, workability, rejected material, embodied emissions and cost.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Registered curing and durability follow-up, including 90-day tests where applicable.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified cubic metres/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D06_C01",
+          "product_name": "SmartMix",
+          "vendor": "Giatec Scientific",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.giatecscientific.com/products/software/smartmix/",
+          "additional_official_source": "https://www.giatecscientific.com/faq/smartmix/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A general materials claim exceeds the concrete-mix task; predicted strength is not laboratory performance."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R007",
+          "public_product": "Giatec SmartMix, Angelle Materials first batch",
+          "public_measurement": "Cement and overall cost reduction: {\"cement_percent\":27,\"overall_cost_percent\":13} percent relative reduction",
+          "source_url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+          "evidence_type": "VENDOR_NAMED_CUSTOMER_TESTIMONIAL",
+          "conditions": "Named first-batch producer testimonial published2022 and retained on current vendor pages; strength target/complete recipe/uncertainty absent. Current main page also reports around10% average material reduction on optimized first-year mixes.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Cement 427.5 to 160 kg/m^3",
+        "secondary_result_or_comparator_from_table_5": "Strength +5.3%; matched optimizer tied",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed quality-qualified patient episodes",
+      "capacity_unit": "patient episodes/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 2419200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched acuity-adjusted arrivals and downstream beds/lab/transport workload.",
+      "resource_constraints": "Same staffed beds, personnel, diagnostic capacity, equipment and clinical information.",
+      "quality_constraints_description": "Clinical safety, acuity-specific delay, mortality/readmission and no deferred care.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Complete episodes plus registered post-discharge safety horizon.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "patient episodes/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D07_C01",
+          "product_name": "Command Center",
+          "vendor": "GE HealthCare",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.gehealthcare.com/en/products/software/command-center",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Operations software does not by itself validate clinical outcome, reimbursement or whole-hospital superiority."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R008",
+          "public_product": "Johns Hopkins / GE Healthcare Capacity Command Center",
+          "public_measurement": "Reported speed of bed assignment after ED admission decision: 30 percent faster (source wording)",
+          "source_url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+          "evidence_type": "HOSPITAL_AUTHORED_PRESS_RELEASE",
+          "conditions": "Single hospital, early operational before/after report; staffing/process changes included",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Laboratory wait burden -96.2%; mean net +$2.02M/scenario",
+        "secondary_result_or_comparator_from_table_5": "Matched optimizer tied; overtime 1,784 to 119",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed qualifying emergency responses",
+      "capacity_unit": "qualifying emergency responses/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen incident locations, priority/severity mix, traffic and hospital handover delays.",
+      "resource_constraints": "Same staffed ambulances, bases, shift rules, supplies, dispatch information and travel model.",
+      "quality_constraints_description": "Priority-specific response time, clinical protocol, safe driving and crew fatigue.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full shifts, handovers and return-to-readiness cycle.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualifying emergency responses/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D08_C01",
+          "product_name": "HxGN OnCall Dispatch",
+          "vendor": "Hexagon",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://hexagon.com/company/newsroom/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+          "additional_official_source": "https://hexagon.com/en/company/newsroom/press-releases/2026/arlington-county-elevates-emergency-response-with-hexagons-ai-enhanced-cloud-based-public-safety-platform/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A CAD workflow and an optimization policy require a task-level adapter before outcome comparison."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R009",
+          "public_product": "East of England Ambulance Service NHS Trust",
+          "public_measurement": "Mean Category 1 ambulance response time: 497 seconds",
+          "source_url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+          "evidence_type": "OPERATOR_REPORTED_OPERATIONAL_RESULT",
+          "conditions": "Observed regional service performance; staffing, fleet and case-mix changes; no software attribution",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "All-call response 130.08 to 85.38 min",
+        "secondary_result_or_comparator_from_table_5": "Catastrophe still delayed",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "surveillance records resolved within detection requirements",
+      "capacity_unit": "qualified surveillance records/second",
+      "capacity_period_seconds": 1,
+      "minimum_duration_seconds": 2419200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched labelled event streams, outbreaks, missingness and adversarial false signals.",
+      "resource_constraints": "Same data latency/access, reporting sites, compute, epidemiologist time and training cutoff.",
+      "quality_constraints_description": "Detection sensitivity, specificity, alert delay and public-health false-alarm burden.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Outbreak labels and registered confirmation window.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified surveillance records/second"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D09_C01",
+          "product_name": "NSSP ESSENCE",
+          "vendor": "US Centers for Disease Control and Prevention",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.cdc.gov/nssp/php/onboarding-toolkits/essence.html",
+          "additional_official_source": "https://www.cdc.gov/nssp/php/about/how-we-conduct-syndromic-surveillance.html",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Operational government reference. Earlier alerting alone does not demonstrate lower infections."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R010",
+          "public_product": "CDC NSSP / BioSense / ESSENCE",
+          "public_measurement": "Usual ingestion latency for most emergency-department EHR data: 24 hours or less for most records",
+          "source_url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+          "evidence_type": "GOVERNMENT_OPERATIONAL_REFERENCE",
+          "conditions": "National operational data-ingestion statement; not elapsed time from outbreak onset to detection",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Alert 4.21 to 2.38 days",
+        "secondary_result_or_comparator_from_table_5": "Infections 1,955 to 2,004",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "correct medication orders fulfilled within target",
+      "capacity_unit": "qualified medication orders/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 7776000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched prescription case mix, substitutions, shortage and replenishment schedules.",
+      "resource_constraints": "Same stock, suppliers, procurement budget, pharmacists, robots and storage.",
+      "quality_constraints_description": "Wrong/late medication, cold chain, expiry, stockouts and patient harm.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Replenishment and expiry horizon; preserved terminal inventory and outstanding orders.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified medication orders/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D10_C01",
+          "product_name": "Inventory Optimization Service",
+          "vendor": "Omnicell",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.omnicell.com/central-pharmacy/inventory-optimization-service/",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Vendor service includes human expertise; a fair comparison must include staffing and turnaround time."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R011",
+          "public_product": "Omnicell Inventory Optimization Service / TidalHealth",
+          "public_measurement": "Relative decrease in stockouts: 65 percent",
+          "source_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "conditions": "Single-hospital vendor case study; existing dispensing equipment plus dedicated clinical strategist",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R012",
+          "public_product": "Omnicell Inventory Optimization Service / TidalHealth",
+          "public_measurement": "Late antibiotic administrations: 52 percent reduction",
+          "source_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "conditions": "Inventory changes and clinical staff participation",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Outage unavailable orders 355 to 48",
+        "secondary_result_or_comparator_from_table_5": "Tail readiness and cost higher",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed guideline-concordant patient care episodes",
+      "capacity_unit": "qualified care episodes/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 31536000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched longitudinal cohorts, disease severity, contact needs and missed-visit process.",
+      "resource_constraints": "Same staffing, visits, digital access, patient time, medicines and information.",
+      "quality_constraints_description": "Clinical outcomes, timely follow-up, adherence, adverse events and patient burden.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full longitudinal outcome horizon; no transfer of workload beyond observation.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified care episodes/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D11_C01",
+          "product_name": "Healthy Planet / Compass Rose",
+          "vendor": "Epic",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.epic.com/software/population-health/",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Scheduling completion is a process outcome; disease-control and patient-benefit claims need separate clinical evidence."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R013",
+          "public_product": "Epic Compass Rose / University Hospitals virtual transitions clinic",
+          "public_measurement": "Reported relative decrease in 30-day readmissions: 13 percent",
+          "source_url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+          "evidence_type": "VENDOR_AND_CUSTOMER_PROGRAM_REPORT",
+          "conditions": "Before/after clinic report with expanded multidisciplinary staffing and daily outreach",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "28-day follow-up 42.50% to 90.67%",
+        "secondary_result_or_comparator_from_table_5": "Patient time 17.71 to 18.98 min/week",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed clinically eligible transplants",
+      "capacity_unit": "eligible transplants/year",
+      "capacity_period_seconds": 31536000,
+      "minimum_duration_seconds": 31536000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen compatible donor-recipient arrivals, sensitization, priorities and logistics.",
+      "resource_constraints": "Same donor pool, allocation constraints, operating slots, transport and viability windows.",
+      "quality_constraints_description": "Compatibility, equity, discard, graft/patient survival and waiting-list harm.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "At least one-year cohort follow-up or prospectively justified clinical endpoint.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "eligible transplants/year"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D12_C01",
+          "product_name": "OPTN Kidney Paired Donation program rules",
+          "vendor": "HRSA OPTN",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+          "additional_official_source": "https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Kidney paired donation is a subtask of organ transplantation; it cannot stand in for all organ types or the whole transplant system."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R014",
+          "public_product": "National Kidney Registry",
+          "public_measurement": "Median time from exportable/ready-to-match status to transplant, by blood group: {\"A\":1.2,\"AB\":1.5,\"B\":1.4,\"O\":3.4} months",
+          "source_url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+          "evidence_type": "REGISTRY_OPERATIONAL_REPORT",
+          "conditions": "Paired and voucher kidney recipients; excludes non-KPD and waitlist transplants; completed-transplant population",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R015",
+          "public_product": "TransMedics OCS Liver / PROTECT randomized trial",
+          "public_measurement": "Early allograft dysfunction: {\"OCS_percent\":18,\"cold_storage_percent\":31} percent of liver recipients",
+          "source_url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+          "evidence_type": "MULTICENTER_RANDOMIZED_CLINICAL_TRIAL",
+          "conditions": "20 US liver transplant programs; portable normothermic preservation; no general allocation-system comparison",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Cascade transplants 721 to 809",
+        "secondary_result_or_comparator_from_table_5": "Normal completions tied at 846",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "delivered GWh",
+      "capacity_unit": "GW sustained",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 259200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched demand geography and N-1/registered contingencies at full load, with chronological dispatch.",
+      "resource_constraints": "Same generation/fuel, AC/HVDC network, storage, initial SOC, reserves and forecasts.",
+      "quality_constraints_description": "Thermal, voltage, frequency, ramp, contingency and energy-balance limits; ENS ceiling.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "At least 72 chronological hours and complete storage recovery.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "GW sustained"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D13_C01",
+          "product_name": "Spectrum Power Energy Management",
+          "vendor": "Siemens",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.siemens.com/en-us/products/spectrum-power/",
+          "additional_official_source": "https://www.siemens.com/en-us/products/gridscale-x/transmission-management/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A linear power-system model supports a bounded simulation claim; actual EMS performance requires actual EMS execution."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R016",
+          "public_product": "GE Vernova GridOS ADMS, unnamed US utility",
+          "public_measurement": "Customer minutes interrupted avoided annually: 150000000 customer-minutes per year, over",
+          "source_url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+          "evidence_type": "VENDOR_CUSTOMER_OUTCOME_CLAIM",
+          "conditions": "Vendor says over150M CMI/year and over$175M interruption-cost estimate in one year. Customer count, feeder scope and exact build absent; distribution-level result differs from source national transmission GW shortfall.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Energy-not-served 3.979 to 2.435 GWh",
+        "secondary_result_or_comparator_from_table_5": "Event losses not uniformly improved",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed SLA-qualified compute work units",
+      "capacity_unit": "qualified work units/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen heterogeneous jobs, deadlines, arrivals and resource contention at saturation.",
+      "resource_constraints": "Same hosts, accelerators, RAM, network, power cap and job information.",
+      "quality_constraints_description": "Tail completion time, errors, deadlines, thermal limits, energy and no lost jobs.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Backlog clearance and steady service across daily cycles.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified work units/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D14_C01",
+          "product_name": "Turbonomic",
+          "vendor": "IBM",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.ibm.com/products/turbonomic",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Sandbox feature coverage and custom-data access are unverified; a demonstration alone cannot establish comparative performance."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R017",
+          "public_product": "IBM Turbonomic, Evides",
+          "public_measurement": "Cloud expenditure reduction: 43 percent",
+          "source_url": "https://www.ibm.com/case-studies/evides",
+          "evidence_type": "VENDOR_NAMED_CUSTOMER_CASE",
+          "conditions": "43% total cloud-cost reduction in three months, with cloud footprint growing8%; customer estimates a25% reduction in total cloud spend attributable to the solution alone. Not a matched data-center physical energy or node-hour shortage experiment.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Unfinished work 4,537.62 to 1,939.07 node-h",
+        "secondary_result_or_comparator_from_table_5": "Corrected v1.2 -57.27%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "delivered discharge kWh",
+      "capacity_unit": "usable discharge kW sustained",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 2592000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen charge/discharge duty cycle, ambient temperature and grid-service requests.",
+      "resource_constraints": "Same cells, usable energy, inverter, cooling, grid input and initial normalized SOC.",
+      "quality_constraints_description": "Temperature, voltage, safety, efficiency, degradation and equal cycle-end SOC.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Repeated complete SOC cycles plus registered ageing horizon.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "usable discharge kW sustained"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D15_C01",
+          "product_name": "Megapack",
+          "vendor": "Tesla",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "Megapack 3 / Megablock product names observed",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.tesla.com/megapack",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A simulated Tesla-like parameter set is not a test of a Megapack; physical commercial superiority remains a distinct validation stage."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R018",
+          "public_product": "Tesla Megapack, published4-hour order configuration",
+          "public_measurement": "Round-trip efficiency: 93.7 percent",
+          "source_url": "https://www.tesla.com/megapack/design",
+          "evidence_type": "MANUFACTURER_PRODUCT_SPECIFICATION",
+          "conditions": "979kW/3916kWh per unit,480VAC; not identical to source1.147MWh cells/200kW duty/SOC window. Product ordering page gives2-hour variant92.0%; latest Megablock separately advertises up to91% at system/MV boundary. Do not mix boundaries.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Fault unmet load 164.1 to 1.78 kWh",
+        "secondary_result_or_comparator_from_table_5": "Efficiency 91.75% to 88.43%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "good wafers",
+      "capacity_unit": "good wafers/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 7776000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen process routes, recipe/product mix, rework and failures; full fab cycle.",
+      "resource_constraints": "Same tools, maintenance windows, operators, energy and work in process.",
+      "quality_constraints_description": "Yield, defect density, cycle time, contamination and no hidden WIP buildup.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full wafer completion through final electrical yield.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "good wafers/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D16_C01",
+          "product_name": "Opcenter Execution Semiconductor",
+          "vendor": "Siemens",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "2404 release documentation observed; current build not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.siemens.com/en-us/products/opcenter/execution/semiconductor/",
+          "additional_official_source": "https://resources.sw.siemens.com/en-US/fact-sheet-whats-new-in-opcenter-execution-semiconductor-2404/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "MES contains functions beyond dispatch optimization. Comparison is limited to the declared production-control task."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R019",
+          "public_product": "Applied Materials SmartFactory Real Time Scheduling and Reporting",
+          "public_measurement": "Wafer output per day increase: [10,15] percent range",
+          "source_url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+          "evidence_type": "VENDOR_PRODUCT_PERFORMANCE_CLAIM",
+          "conditions": "Vendor product performance claims; separate50% time/variability-cycle reduction and99%operator conformance. Fab capacity/node/recipe/equipment/observation window absent. Source simulated triple-disturbance5.21% gain uses a different reference.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Triple-fault good wafers 1,058.1 to 1,113.2/day",
+        "secondary_result_or_comparator_from_table_5": "Absolute daily cost increased",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "qualified finished products",
+      "capacity_unit": "qualified finished products/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen product mix, routing, changeovers, failures and order deadlines.",
+      "resource_constraints": "Same machines, staffing, materials, maintenance, energy and starting WIP.",
+      "quality_constraints_description": "Defects, safety, tardiness, scrap and terminal WIP.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full production and maintenance cycle.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified finished products/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D17_C01",
+          "product_name": "DELMIA Ortems Production Scheduler",
+          "vendor": "Dassault Systemes",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "2026 release announcement observed",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.3ds.com/products/delmia/ortems/production-scheduler",
+          "additional_official_source": "https://3dswym.3dexperience.3ds.com/post/delmia-planning-optimization/delmia-ortems-2026-is-available_3VO87NXeSqChILcBiRmDeg",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Better scheduling on one plant model does not establish whole-manufacturing-product superiority."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R020",
+          "public_product": "Dassault Syst\u00e8mes DELMIA Ortems",
+          "public_measurement": "productivity change: reported 20 percent relative increase; machine setup time change: reported 25 percent relative reduction; customer service level change: reported 40 percent relative increase",
+          "source_url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+          "evidence_type": "Vendor-published customer case study",
+          "conditions": "Glass/mirror manufacturing; planning and scheduling deployment with process changes. No matched competitor experiment or confidence intervals.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Cascade throughput 61.75 to 61.83",
+        "secondary_result_or_comparator_from_table_5": "Strong reference essentially tied",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "crew-equivalent days of complete life support",
+      "capacity_unit": "crew-equivalents sustained",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 15552000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen crew metabolic loads, water/waste profiles and fault/recovery scenarios.",
+      "resource_constraints": "Same launch mass, volume, energy, oxygen/water reserves and resupply allowance.",
+      "quality_constraints_description": "Water/air chemistry, CO2/O2 limits, microbial safety, reliability and no consumable depletion.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Closed material balance and registered consumables replacement cycle.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "crew-equivalents sustained"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D18_C01",
+          "product_name": "ISS Environmental Control and Life Support System",
+          "vendor": "NASA and ISS partners",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+          "additional_official_source": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Operational reference, not a single market product. A model of ISS requirements is not an execution of ISS hardware."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R021",
+          "public_product": "NASA ISS Environmental Control and Life Support System",
+          "public_measurement": "Total water recovery: 98 percent of collected water",
+          "source_url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+          "evidence_type": "HARDWARE_OPERATOR_DEMONSTRATION",
+          "conditions": "In-orbit system demonstration including urine/brine recovery; not overall life-support reliability",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Potable water 234.501 to 50.620 kg",
+        "secondary_result_or_comparator_from_table_5": "Electricity and dry mass increased",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "safe completed scheduled flights",
+      "capacity_unit": "qualified flights/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 2419200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched fleet rotations, routes, weather, maintenance and airport constraints.",
+      "resource_constraints": "Same aircraft, crews, spare parts, slots, reserves and operating budget.",
+      "quality_constraints_description": "Airworthiness, duty limits, completion, arrival delay and maintenance debt.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full rotation and deferred-maintenance closure.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified flights/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D19_C01",
+          "product_name": "AVIATAR",
+          "vendor": "Lufthansa Technik",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.lufthansa-technik.com/en/aviatar",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "C-MAPSS is simulated engine-prognostics data and covers only a component of airline operational reliability."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R022",
+          "public_product": "Lufthansa Technik AVIATAR Predictive Health Analytics / LATAM",
+          "public_measurement": "Reported reduction in delays and cancellations: 20 percent",
+          "source_url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+          "evidence_type": "VENDOR_CUSTOMER_OPERATIONAL_REPORT",
+          "conditions": "Airbus A320, Boeing 777 and 787 fleet announcement; early customer results",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Normal flights 11,911.12 to 12,020",
+        "secondary_result_or_comparator_from_table_5": "Weather performance worsened",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed qualified passenger trips",
+      "capacity_unit": "qualified passenger trips/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen origin-destination demand, modal mix, incidents and priority traffic.",
+      "resource_constraints": "Same roads, transit fleet, signal control, parking, crews and energy.",
+      "quality_constraints_description": "Safety, emergency access, tail travel time, emissions and no boundary congestion export.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Network inflow/outflow balance across daily cycles.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified passenger trips/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D20_C01",
+          "product_name": "PTV Optima",
+          "vendor": "PTV Group",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.ptvgroup.com/en/products/traffic-management-software-ptv-optima",
+          "additional_official_source": "https://www.ptvgroup.com/en/products/traffic-management-systems",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "PTV capabilities must be mapped to the exact control task; prediction-only outputs do not equal autonomous network control."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R023",
+          "public_product": "PTV Optima",
+          "public_measurement": "peak journey time change: up to 8 percent relative reduction",
+          "source_url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+          "evidence_type": "Vendor-reported before/after field deployment",
+          "conditions": "15-minute rolling traffic forecasts recommend signal strategies; city operators implement them. Selected junctions and peak periods.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Emergency travel -2.54%",
+        "secondary_result_or_comparator_from_table_5": "CO2 emissions increased",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "qualified train movements",
+      "capacity_unit": "qualified train movements/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen timetable, freight/passenger mix, incidents and station dwell.",
+      "resource_constraints": "Same tracks, signalling, rolling stock, crews, traction power and possession windows.",
+      "quality_constraints_description": "Headways, safety, punctuality, missed connections and terminal queue.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Complete rolling-stock and crew circulation.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified train movements/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D21_C01",
+          "product_name": "TPS.live",
+          "vendor": "Siemens Mobility / Hacon",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.mobility.siemens.com/global/en/portfolio/digital-solutions-software/train-planning/dispatching.html",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Dispatch scheduling is the declared comparison slice; network safety certification and operational integration require separate evidence."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R024",
+          "public_product": "Siemens ATO over ETCS with TPS.live and Sidytrac",
+          "public_measurement": "network capacity change: up to 30 percent relative increase; punctuality change: up to 15 percent improvement, denominator unspecified; energy consumption change: up to 30 percent relative reduction",
+          "source_url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+          "evidence_type": "Vendor solution-level potential-benefit claims",
+          "conditions": "Urban passenger rail solution bundle. Page describes prospective Hamburg deployment; values cannot be assigned to TPS.live alone or a national freight study.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Cascade on-time 87.24% to 87.53%",
+        "secondary_result_or_comparator_from_table_5": "Interval included no difference",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed qualified TEU movements",
+      "capacity_unit": "qualified TEU/hour",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 2419200,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched vessel arrivals, vessel/container mix and landside demand.",
+      "resource_constraints": "Same berths, cranes, yards, workforce, vehicles and gate/rail capacity.",
+      "quality_constraints_description": "Safety, damage, vessel turnaround, yard dwell and terminal inventory.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Complete yard turnover and vessel/gate cycle.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified TEU/hour"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D22_C01",
+          "product_name": "N4 Terminal Operating System",
+          "vendor": "Kaleris",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "N4 4.0 newsletter observed",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://kaleris.com/terminal-operating-system/kaleris-n4-tos/",
+          "additional_official_source": "https://kaleris.com/kaleris-tos-quarterly-newsletter-nov-2026/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A scheduling slice cannot stand in for all terminal operating-system functions."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R025",
+          "public_product": "Kaleris/Navis N4 and automated terminal equipment",
+          "public_measurement": "single-machine crane productivity: reported event record 43.23 container moves/hour; truck turnaround: reported mean during cited operation 13 minutes; typical container moves: reported 33 moves/hour; manual-terminal typical container moves: comparison reported without matched assets 21 moves/hour",
+          "source_url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+          "evidence_type": "Vendor-published named customer operational case study",
+          "conditions": "N4 integrated with automated cranes, vehicles and terminal systems. Equipment and staffing differ from manual terminals.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Vessel turnaround 31.22 to 17.14 h",
+        "secondary_result_or_comparator_from_table_5": "Yard dwell 29.62 to 31.42 h",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "on-time correctly fulfilled order lines",
+      "capacity_unit": "qualified order lines/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 7776000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Matched demand, suppliers, lead times, disruptions and product perishability.",
+      "resource_constraints": "Same factories, stock, warehouses, carriers, cash and procurement/energy budget.",
+      "quality_constraints_description": "Fill rate, lateness, damage, emissions, expiry and no stock/backorder depletion shift.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full replenishment cycle and terminal stock/backlog accounting.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified order lines/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D23_C01",
+          "product_name": "Maestro",
+          "vendor": "Kinaxis",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.kinaxis.com/en/solutions/platform",
+          "additional_official_source": "https://www.kinaxis.com/en/solutions/supply-chain-orchestration",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "A bounded planning test does not establish end-to-end orchestration or enterprise integration superiority."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R026",
+          "public_product": "Kinaxis Maestro component optimization",
+          "public_measurement": "average excess and obsolete inventory mitigation: reported 10 percent per customer; average value from excess plus current supply: greater than 400000 USD/customer; average value from excess on-hand components alone: greater than 250000 USD/customer",
+          "source_url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+          "evidence_type": "Vendor-published named customer case narrative",
+          "conditions": "Plans respect customer inventory, available supply, purchase budget and revenue rules; Celestica operates more than 40 locations.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Served volume 1,274.14 to 1,361.84",
+        "secondary_result_or_comparator_from_table_5": "Energy per unit +51.64%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "permit-compliant treated cubic metres",
+      "capacity_unit": "compliant cubic metres/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 7776000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen influent flow, contaminant composition, temperature and upset events.",
+      "resource_constraints": "Same tanks, biomass, aeration, pumps, reagents, power and sludge route.",
+      "quality_constraints_description": "All effluent permit limits, sludge constraints, energy and biological stability.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Hydraulic/solids retention and biomass recovery.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "compliant cubic metres/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D24_C01",
+          "product_name": "WEST",
+          "vendor": "DHI",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "2026 release download observed",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west",
+          "additional_official_source": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west/west-download-page",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Process-model comparison is conditional on model adequacy; field compliance needs a physical-plant study."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R027",
+          "public_product": "DHI WEST",
+          "public_measurement": "aeration energy reduction: greater than, model-predicted 20 percent relative reduction",
+          "source_url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+          "evidence_type": "Vendor-published calibrated-model retrofit case with subsequent field confirmation reported",
+          "conditions": "Calibrated historical plant model; extreme festival loading and cold conditions evaluated; retrofit followed by longitudinal confirmation described without raw data.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Compound-stress compliance 30.43% to 65.33%",
+        "secondary_result_or_comparator_from_table_5": "Independent alternate model disagreed",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "quality-qualified harvested tonnes",
+      "capacity_unit": "qualified tonnes/hectare-year",
+      "capacity_period_seconds": 31536000,
+      "minimum_duration_seconds": 31536000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen crop/cultivar, soil, weather, pest pressure and complete crop seasons.",
+      "resource_constraints": "Same cultivated hectares, water allocation, fertility, equipment, capital and labour.",
+      "quality_constraints_description": "Yield quality, runoff/leaching, soil health, annual cost and terminal water/soil reserve.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Complete harvest and next-season soil/water state; rate normalized by fixed hectares.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified tonnes/hectare-year"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D25_C01",
+          "product_name": "GrowSphere",
+          "vendor": "Netafim",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.netafim.com/en/digital-farming",
+          "additional_official_source": "https://www.netafim.com/en/digital-farming/faqs/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "AquaCrop is a crop model, not GrowSphere; crop-model gains do not directly prove commercial controller or field superiority."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R028",
+          "public_product": "Netafim corn drip irrigation",
+          "public_measurement": "{\"yield_gain_vs_center_pivot_up_to_pct\":20,\"same_applied_water_claim\":true,\"yield_gain_vs_furrow_up_to_pct\":40,\"water_saving_vs_furrow_up_to_pct\":50,\"nutrient_and_labor_saving_vs_furrow_up_to_pct\":30,\"advertised_yield_range_t_ha\":[15,18]}",
+          "source_url": "https://www.netafim.com/en/crop-knowledge/corn/",
+          "evidence_type": "manufacturer summary",
+          "conditions": "Upper-bound product-family claims; same-water statement pertains to center pivots. No common cultivar, grain moisture, weather, soil, season or uncertainty supplied. Not GrowSphere-only measured effect.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R029",
+          "public_product": "Netafim SDI-E, Todd Rokey farm",
+          "public_measurement": "{\"irrigated_area_acres\":127,\"corn_baseline_bu_ac\":160,\"corn_reported_bu_ac\":241,\"corn_change_calculated_pct\":50.62500000000001,\"fertilizer_cost_baseline_usd_corn_ac\":56,\"fertilizer_cost_hybrid_usd_corn_ac\":32,\"fertilizer_cost_reduction_calculated_pct\":42.85714285714286,\"soybean_baseline_bu_ac\":65,\"soybean_reported_bu_ac\":75,\"distribution_uniformity_pct\":90}",
+          "source_url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+          "evidence_type": "manufacturer case study of named commercial farm",
+          "conditions": "Subsurface drip with swine effluent, blended nutrients, no-till and management changes. Irrigation volume, exact dates, matched control assignment and uncertainty not provided. Fertilizer cost is not total lifecycle cost.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R030",
+          "public_product": "Netafim drip installed by NutraDrip at PTI",
+          "public_measurement": "{\"mean_yield_increase_bu_ac\":55.7,\"annual_increase_range_bu_ac\":[28.8,105.2],\"subsurface_vs_surface_2025_increase_bu_ac\":7.4,\"economic_value_labeled_ROI_usd_ac\":245.3}",
+          "source_url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+          "evidence_type": "installation partner summary of named field trials",
+          "conditions": "Summary does not reproduce full controls/costs/uncertainty. ROI label is retained as reported and not interpreted as audited net profit. Main yield comparator must be taken from full PTI protocol; it is not restated on this one-page source.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R031",
+          "public_product": "Netafim/NutraDrip high-management corn, PTI",
+          "public_measurement": "{\"mean_yield_increase_bu_ac\":57.6,\"additional_mean_gross_income_usd_ac\":259.7,\"highest_integrated_high_management_yield_2023_bu_ac\":403}",
+          "source_url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+          "evidence_type": "trial operator primary research page",
+          "conditions": "Intensive management, drainage, reservoir recycling, and in-season fertigation. Record yield pertains to the larger high-management program, not the isolated controller effect. Gross income is not net profit.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R032",
+          "public_product": "Subsurface drip versus mid-elevation spray application",
+          "public_measurement": "{\"total_crop_water_use_reduction_pct\":[17,18],\"yield_increase_pct\":[0,20],\"water_use_efficiency_increase_pct\":[18,46],\"higher_evaporation_under_spray_mm\":[138,151],\"large_weighing_lysimeters\":4,\"lysimeters_per_application_method\":2}",
+          "source_url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+          "evidence_type": "peer-reviewed primary study / USDA ARS research summary",
+          "conditions": "Dry Southern High Plains. Water endpoint is crop water use, not just irrigation applied. No GrowSphere algorithm is evaluated; strong public agronomic reference, not branded product head-to-head.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        },
+        {
+          "reference_id": "R033",
+          "public_product": "Netafim GrowSphere",
+          "public_measurement": "{\"reported_deployed_area_hectares_more_than\":100000}",
+          "source_url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+          "evidence_type": "manufacturer launch announcement and product pages",
+          "conditions": "Adoption metric only. Reviewed official GrowSphere pages do not supply a crop/yield/water controlled-trial denominator suitable for computing a direct performance ratio against this simulation.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Yield +1.91%; cost -2.94%",
+        "secondary_result_or_comparator_from_table_5": "Nutrient leaching +19.1%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "wildfire incident-hours meeting forecast/response requirements",
+      "capacity_unit": "concurrent qualified wildfire incidents",
+      "capacity_period_seconds": 3600,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Independent held-out fires with frozen weather, terrain, fuels and observation latency.",
+      "resource_constraints": "Same compute, sensors, forecast information and response resources; distinguish prediction from suppression.",
+      "quality_constraints_description": "Forecast accuracy/lead time or suppression outcome, safety and false alarms by exact task.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Full incident progression and registered forecast lead times.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "concurrent qualified wildfire incidents"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D26_C01",
+          "product_name": "Wildfire Analyst / WFA Mobile",
+          "vendor": "Technosylva",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://helpcenter.technosylva.com/wfa-mobile/about",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Spread forecasting and ecosystem recovery are distinct tasks. Predicted fire spread is not proof of achieved fire suppression."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R034",
+          "public_product": "Technosylva WFA-e / Cardil et al., Performance of operational fire spread models in California",
+          "public_measurement": "Mean absolute percentage error of rate-of-spread predictions: 47 percent MAPE",
+          "source_url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+          "evidence_type": "PRIMARY_PEER_REVIEWED_VALIDATION_STUDY",
+          "conditions": "Automatic simulations; fuel-type MAPE varies, including 26% shrub and about 67% timber",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Mean burned area 236.7 to 232.1 ha",
+        "secondary_result_or_comparator_from_table_5": "95% interval includes zero",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "completed priority disaster-service missions",
+      "capacity_unit": "qualified disaster missions/day",
+      "capacity_period_seconds": 86400,
+      "minimum_duration_seconds": 2592000,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen incident severity, infrastructure damage, displaced demand and restoration dependencies.",
+      "resource_constraints": "Same crews, supplies, transport, shelters, communications and budget.",
+      "quality_constraints_description": "Life safety, access, unmet essential demand, mission timeliness and no stock exhaustion.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Restoration and replenishment horizon, not report-generation latency.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified disaster missions/day"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D27_C01",
+          "product_name": "WebEOC Nexus",
+          "vendor": "Juvare",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "Nexus product name; deployed build not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.juvare.com/solutions/emergency-management-software/",
+          "additional_official_source": "https://www.juvare.com/webeoc-system-requirements/",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Emergency coordination software is not itself a complete physical restoration optimizer; task mapping must precede claims."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R035",
+          "public_product": "Juvare AI with WebEOC / Harnett County Emergency Services",
+          "public_measurement": "Training-hours reporting task duration: 30 seconds",
+          "source_url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "conditions": "Administrative data extraction; source labels reporting 95% faster",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Weighted availability 80.74% to 80.83%",
+        "secondary_result_or_comparator_from_table_5": "EMS availability and cost worsened",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "successfully delivered payload bits",
+      "capacity_unit": "qualified payload bits/second",
+      "capacity_period_seconds": 1,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen traffic mix, topology, failures, packet sizes and load geography.",
+      "resource_constraints": "Same links, spectrum, routers, power, queues, telemetry and protection configuration.",
+      "quality_constraints_description": "Loss, tail latency, jitter, SLA, convergence and no queue growth.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Sustained load and failure/recovery episodes.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified payload bits/second"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D28_C01",
+          "product_name": "Network Services Platform (NSP)",
+          "vendor": "Nokia",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "25.8 API documentation; 25.4 developer-portal guide",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.nokia.com/ip-networks/network-services-platform/",
+          "additional_official_source": "https://documentation.nokia.com/nsp/25-4/NSP_User_Guide/NetworkDeveloperPortal-A7C5CEB4.html | https://documentation.nokia.com/nsp/25-8/NSP_System_Architecture_Guide/NSP-APIs.html",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Free-lab suitability for custom topology and benchmark export must be checked; public emulator results do not equal an NSP result."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R036",
+          "public_product": "Nokia Network Services Platform (NSP)",
+          "public_measurement": "mean time to repair reduction: up to, extrapolated 71 percent relative reduction; operating cost avoidance: up to, extrapolated 65 percent relative reduction",
+          "source_url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+          "evidence_type": "Nokia-issued commissioned-study press release hosted by GlobeNewswire; primary issuer statement",
+          "conditions": "Service fulfillment, network lifecycle and service assurance. Expected benefits extrapolated from operator interviews; not a fixed topology/fault benchmark.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Delivered demand 86.993% to 88.089%",
+        "secondary_result_or_comparator_from_table_5": "Mean latency slightly increased",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "correctly resolved security events",
+      "capacity_unit": "qualified security events/second",
+      "capacity_period_seconds": 1,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen labelled benign/malicious mix, attack stages, event arrivals and evasions.",
+      "resource_constraints": "Same telemetry, tools, threat-intelligence cutoff, analyst effort, compute and authority.",
+      "quality_constraints_description": "Detection/response accuracy, time to containment, false actions and essential-service availability.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Complete incident resolution and restoration; count false positives/negatives.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified security events/second"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D29_C01",
+          "product_name": "Cortex XSOAR",
+          "vendor": "Palo Alto Networks",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+          "additional_official_source": "",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "SOAR workflow performance is a scoped task; it does not establish general threat-detection or every-cybersecurity-product superiority."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R037",
+          "public_product": "Palo Alto Networks Cortex XSOAR",
+          "public_measurement": "SOC productivity change: reported 70 percent relative increase; manual alert workload change: one cited alert episode 99 percent relative reduction",
+          "source_url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+          "evidence_type": "Vendor-published customer case with named operational testimony",
+          "conditions": "Approximately 70,000 endpoints; six-person SOC; playbooks and existing SIEM/EDR integrations. No fixed false-negative rate or controlled attack corpus disclosed.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Essential availability 97.17% to 98.65%",
+        "secondary_result_or_comparator_from_table_5": "Separate rare-event proxy sensitivity 9.8%",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "contract_status": "PROPOSED_UNEXECUTED_REQUIRES_FREEZE",
+      "claim_scope": "whole_product_peak_superiority",
+      "service_quantity_unit": "correctly finalized payment transactions",
+      "capacity_unit": "qualified finalized transactions/second",
+      "capacity_period_seconds": 1,
+      "minimum_duration_seconds": 604800,
+      "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+      "minimum_intervals": 3,
+      "full_load_min_fraction": 0.98,
+      "minimum_qualified_service_fraction": 1.0,
+      "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+      "workload": "Frozen transaction sizes, settlement deadlines, liquidity shocks and labelled fraud.",
+      "resource_constraints": "Same liquidity, rails, hardware, rules, priorities, fraud information and training cutoff.",
+      "quality_constraints_description": "Finality, reconciliation, loss, false decline, tail latency and no settlement backlog.",
+      "quality_constraints": [
+        {
+          "metric_id": "domain_quality_limits",
+          "direction": "registered",
+          "limit": null,
+          "status": "NUMERIC_LIMITS_AND_MEASUREMENT_NOT_YET_FROZEN"
+        }
+      ],
+      "followup_requirements": "Settlement finality plus registered fraud-loss realization window.",
+      "reserve_policy": "preserve_terminal",
+      "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+      "minimum_independent_clusters": 8,
+      "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+      "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+      "strict_performance_vector": [
+        {
+          "metric_id": "capacity",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "qualified finalized transactions/second"
+        },
+        {
+          "metric_id": "quality_fraction",
+          "direction": "higher",
+          "margin": 0.0,
+          "unit": "fraction",
+          "upper_bound": 1.0
+        },
+        {
+          "metric_id": "cost_per_qualified",
+          "direction": "lower",
+          "margin": 0.0,
+          "unit": "matched currency per completed qualified unit",
+          "lower_bound": 0.0
+        }
+      ],
+      "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+      "required_user_version": null,
+      "required_user_build": null,
+      "cost_unit": null,
+      "capacity_monotonicity": {
+        "status": "NOT_YET_JUSTIFIED",
+        "evidence_artifact": null
+      },
+      "frozen_metadata": null,
+      "seal": null,
+      "comparators": [
+        {
+          "comparator_id": "D30_C01",
+          "product_name": "Open Payment Framework",
+          "vendor": "FIS",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.fisglobal.com/products/open-payment-framework",
+          "additional_official_source": "https://learn.fico.com/s/certification | https://www.falconinsights.ficoanalyticcloud.com/help/GUID-7A930DF1-1BA0-41CF-AD2C-C8A383DFAC06.html",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Two distinct subtasks require separate controls. A simulated settlement policy is not an actual FIS/FICO comparison."
+        },
+        {
+          "comparator_id": "D30_C02",
+          "product_name": "Falcon Fraud Manager",
+          "vendor": "FICO",
+          "required_version": null,
+          "required_build": null,
+          "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+          "documentation_version_observed": "not_verified",
+          "leadership_status": "CANDIDATE_NOT_RANKED",
+          "leadership_evidence": null,
+          "current_as_of": "2026-12-10",
+          "whole_product_task_match": "NOT_ESTABLISHED",
+          "official_source_url": "https://www.fisglobal.com/products/open-payment-framework",
+          "additional_official_source": "https://learn.fico.com/s/certification | https://www.falconinsights.ficoanalyticcloud.com/help/GUID-7A930DF1-1BA0-41CF-AD2C-C8A383DFAC06.html",
+          "execution_status": "NOT_RUN",
+          "task_scope_note": "Two distinct subtasks require separate controls. A simulated settlement policy is not an actual FIS/FICO comparison."
+        }
+      ],
+      "public_reference_context": [
+        {
+          "reference_id": "R038",
+          "public_product": "FICO Falcon Fraud Manager plus Yap\u0131 Kredi custom analytics",
+          "public_measurement": "fraud loss change: reported 98.7 percent relative reduction over seven years; fraud attempts blocked: reported 98 percent of attempts; average transaction-analysis response: reported 4 milliseconds; false-positive ratio: approximately; denominator details not disclosed 10 reported ratio; exact denominator details not disclosed",
+          "source_url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+          "evidence_type": "Vendor-issued named customer case / award press release",
+          "conditions": "More than 40 million monetary and nonmonetary transactions/day; custom data, machine-learning scores, staffing and >1,000 rules also changed.",
+          "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+          "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+        }
+      ],
+      "archived_user_metric": {
+        "primary_modeled_result_from_table_5": "Fraud loss approximately $226k less per scenario",
+        "secondary_result_or_comparator_from_table_5": "Completion essentially tied",
+        "manuscript_table": "Table 5, pages 20-21",
+        "data_type": "reported simulated/model-based endpoint"
+      }
+    }
+  ]
+}

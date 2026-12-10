@@ -1,0 +1,58 @@
+{
+  "reviewer": "systems_construction_v2, separate agent in the same session; not independent external laboratory validation",
+  "review_status": "No blocking correctness defect found in completed service and claimed passing-peak results",
+  "frozen_source_hash_checks": {
+    "model_v2.py": true,
+    "run_validation.py": true,
+    "cec_curves.json": true,
+    "selected_designs.json": true,
+    "test_model.py": true
+  },
+  "raw_runs_sha256": "8031dc41553503489006cc2cf34e6b72a8cf5cdf1eb5eda3ce55bd5f4cfedc80",
+  "peak_runs_sha256": "63b2c359afc272e7e153e225c4b8bc796c64d8ab2783415c97bb60a954ef6496",
+  "service_cases": 384,
+  "service_cases_passing_all_guards": 384,
+  "peak_cases": 48,
+  "all_reported_passing_bounds_are_observed_passed_trials": true,
+  "maximum_service_cooling_kw": 7.807183187607036,
+  "maximum_service_step_energy_residual_kwh": 8.277822871605167e-13,
+  "maximum_service_whole_run_energy_residual_kwh": 1.0857093002414331e-11,
+  "CEC_extraction_review": "CEC_EXTRACTION_INDEPENDENT_REVIEW.json",
+  "peak_witness_record": "results/peak_witnesses.json",
+  "peak_witness_record_sha256": "f5c98a68222acdecf6066a1e0237009cba19f2af8deb762b0c7dc330bdafaa36",
+  "reported_peak_witness_maximum_cooling_kw": 8.217604978126555,
+  "findings": [
+    {
+      "topic": "Chemical energy and current law",
+      "assessment": "The quadratic SOC energy integral agrees algebraically with midpoint OCV resistance correction. Charge and discharge current roots preserve the declared terminal-power law and Joule-loss accounting."
+    },
+    {
+      "topic": "DC voltage and current bounds",
+      "assessment": "Beginning and ending terminal voltages are checked, along with per-string SOC/current and PCS channel power. The CEC voltage points are used as a tested interpolation envelope, not claimed to be a fully established manufacturer operating rating."
+    },
+    {
+      "topic": "Meter boundary",
+      "assessment": "Net block output deducts discharge auxiliaries and PCS heat-removal electricity. Grid input includes charging, idle auxiliaries and conversion/interface losses. Daily stored-energy restoration is required. Site aggregation adds both bus losses and controller electricity on discharge and all remaining hours."
+    },
+    {
+      "topic": "CEC inputs",
+      "assessment": "Independently matched all three selected measured efficiency surfaces, test-voltage/load arrays and output ratings to the archived CEC spreadsheet rows; export SHA matches. Charging efficiency remains an explicit assumption/sensitivity, not a measured CEC result."
+    },
+    {
+      "topic": "Thermal capacity",
+      "assessment": "Pump activation uses cell cooling demand before PCS heat is added; a future extension above16kW combined load could require a corrected second-pump activation rule. This does not affect the completed384 service cases (maximum7.8072kW) or the completed48 passing-peak witness reruns (reported maximum8.217605kW), each below one active16kW loop."
+    },
+    {
+      "topic": "Peak search scope",
+      "assessment": "All48 reported lower endpoints are actually observed passed trials. The bisection is a tested sustainable4h bracket for the frozen72h duty, not a formal global-capacity optimum or continuous24h discharge certification."
+    },
+    {
+      "topic": "Physical evidence limits",
+      "assessment": "Results remain constructed simulations with an assumed cell law, thermal model and charge-efficiency envelope. Published component discharge curves do not convert the full assembly into independently measured market-superiority evidence."
+    }
+  ],
+  "changes_made_to_frozen_source": false,
+  "peak_witnesses_checked": 48,
+  "all_peak_witness_guards_pass": true,
+  "all_peak_witnesses_within_one_active_loop": true
+}

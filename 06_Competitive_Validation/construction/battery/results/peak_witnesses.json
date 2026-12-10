@@ -1,0 +1,914 @@
+[
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 276.2890625,
+    "maximum_cooling_load_kW": 5.808674076141445,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 272.0703125,
+    "maximum_cooling_load_kW": 7.802839986891559,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.09375,
+    "maximum_cooling_load_kW": 5.445053702230913,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 262.05078125,
+    "maximum_cooling_load_kW": 7.367352421770912,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 265.91796875,
+    "maximum_cooling_load_kW": 5.649516765776715,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405001,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 261.69921875,
+    "maximum_cooling_load_kW": 8.183761802685712,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 276.46484375,
+    "maximum_cooling_load_kW": 5.812063627990763,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 272.24609375,
+    "maximum_cooling_load_kW": 7.808231944139973,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.26953125,
+    "maximum_cooling_load_kW": 5.473209140170083,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 262.2265625,
+    "maximum_cooling_load_kW": 7.395704023189161,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.26953125,
+    "maximum_cooling_load_kW": 5.677942530939131,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405002,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 261.875,
+    "maximum_cooling_load_kW": 8.212994410131383,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 276.46484375,
+    "maximum_cooling_load_kW": 5.813854121864294,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 272.24609375,
+    "maximum_cooling_load_kW": 7.809846901899839,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.09375,
+    "maximum_cooling_load_kW": 5.452296046525257,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 262.05078125,
+    "maximum_cooling_load_kW": 7.374509438123417,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.09375,
+    "maximum_cooling_load_kW": 5.652878083723325,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405003,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 261.69921875,
+    "maximum_cooling_load_kW": 8.189570131403844,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 276.46484375,
+    "maximum_cooling_load_kW": 5.812143908449667,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 272.24609375,
+    "maximum_cooling_load_kW": 7.808292619284088,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.26953125,
+    "maximum_cooling_load_kW": 5.476794473644568,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 262.2265625,
+    "maximum_cooling_load_kW": 7.398090847207366,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 266.26953125,
+    "maximum_cooling_load_kW": 5.682775680547863,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "R400_690V",
+    "seed": 405004,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 261.875,
+    "maximum_cooling_load_kW": 8.217604978126555,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 272.24609375,
+    "maximum_cooling_load_kW": 5.514816852534082,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 268.203125,
+    "maximum_cooling_load_kW": 7.476042295443583,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.224958855589386,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.64453125,
+    "maximum_cooling_load_kW": 7.125479344610134,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.428508856452567,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405001,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.29296875,
+    "maximum_cooling_load_kW": 7.941505754168855,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 272.24609375,
+    "maximum_cooling_load_kW": 5.514868098121945,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 268.203125,
+    "maximum_cooling_load_kW": 7.47605705037933,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.2271852005246995,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.8203125,
+    "maximum_cooling_load_kW": 7.133214226724631,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.431154953931108,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405002,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.29296875,
+    "maximum_cooling_load_kW": 7.94328095022785,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 272.421875,
+    "maximum_cooling_load_kW": 5.5190130750965185,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 268.203125,
+    "maximum_cooling_load_kW": 7.476214948496956,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.226527053405109,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.8203125,
+    "maximum_cooling_load_kW": 7.1325158245314135,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.430493618375088,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405003,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.46875,
+    "maximum_cooling_load_kW": 7.949435601666453,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "normal",
+    "envelope": "reference",
+    "passing_net_kW": 272.421875,
+    "maximum_cooling_load_kW": 5.519219647149063,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "normal",
+    "envelope": "adverse",
+    "passing_net_kW": 268.37890625,
+    "maximum_cooling_load_kW": 7.482207825394115,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.225526553469981,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.8203125,
+    "maximum_cooling_load_kW": 7.130849395895372,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "reference",
+    "passing_net_kW": 264.6875,
+    "maximum_cooling_load_kW": 5.4289990318849695,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  },
+  {
+    "candidate": "Direct480",
+    "seed": 405004,
+    "scenario": "hot_concentrated_three_faults",
+    "envelope": "adverse",
+    "passing_net_kW": 260.46875,
+    "maximum_cooling_load_kW": 7.94776840893421,
+    "one_active_loop_covers_combined_load": true,
+    "guards": {
+      "service": true,
+      "SOC": true,
+      "charge_restoration": true,
+      "electrical": true,
+      "cell_temperature": true,
+      "cooling_capacity": true,
+      "step_energy": true,
+      "total_energy": true
+    }
+  }
+]

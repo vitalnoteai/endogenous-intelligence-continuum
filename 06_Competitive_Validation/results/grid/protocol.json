@@ -1,0 +1,94 @@
+{
+  "architectures": [
+    "BCSO_selected",
+    "authored_matched_reference"
+  ],
+  "arm_order": "Alternating cold-first/persistent-first by case index plus repeat; balanced within every seed",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 889900,
+  "cache_invalidation": "SHA256 of names, shapes and float64 content of c,A_eq,A_ub,b_ub,lower,upper on every LP call",
+  "cache_scope": "Fresh adapter/model per dispatch; equality RHS updates followed by clearSolver; native matrix retained and basis discarded",
+  "cases_sha256": "a841be54684f4a1c59c5617e31d20dddc350394828d1ff91276e75a1621cbaa6",
+  "development_correctness_sha256": "ec0ebb69bfb10ec701f7c4424bc2e98005014cad7a2acf77b1354b5148263031",
+  "environment": {
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "feasibility_tolerance": 1e-05,
+  "frozen_at_utc": "2026-12-10T20:56:04.732813+00:00",
+  "id": "D13-matrix-reset-native-HiGHS-20261210-v1",
+  "no_retuning_after_holdout": true,
+  "objective_relative_tolerance": 1e-06,
+  "paired_repeats": 3,
+  "peak_load_panel": {
+    "cases": 10,
+    "duration_h_for_original_storage_bound": 24,
+    "frozen_cases_sha256": "1e0fff8c086050be1c346d45b9498337347f0e4925a5ee8432ea77cff5dc3f6a",
+    "included_in_correctness_gate": true,
+    "included_in_primary_timing": false,
+    "interpretation": "Static source dispatch under a 24h reserve-duration bound. Highest served load in this sweep is not a dynamic mission-duration or global maximum capacity certificate.",
+    "load_factors": [
+      0.75,
+      1.0,
+      1.25,
+      1.5,
+      2.0
+    ],
+    "repeats": 1,
+    "seed": 884299
+  },
+  "physical_absolute_tolerance": 1e-05,
+  "physical_relative_tolerance": 1e-06,
+  "primary_gate": "Every paired physical output agrees; every own and cross-LP primal validation passes and objectives agree; otherwise no correctness-qualified acceleration claim",
+  "primary_timing": "Paired full-dispatch process CPU seconds including source preparation, cache checks, native solves and instrumentation",
+  "scenarios_per_seed_per_architecture": 8,
+  "scope": "Dispatch implementation acceleration on unchanged archived synthetic D13 grids, not grid-architecture or market-leader superiority",
+  "seeds": [
+    884301,
+    884302,
+    884303,
+    884304,
+    884305,
+    884306,
+    884307,
+    884308,
+    884309,
+    884310,
+    884311,
+    884312,
+    884313,
+    884314,
+    884315,
+    884316
+  ],
+  "software": "Public upstream HiGHS 1.16.1",
+  "solver_options_both_arms": {
+    "dual_feasibility_tolerance": 1e-07,
+    "output_flag": false,
+    "primal_feasibility_tolerance": 1e-07,
+    "solver": "simplex",
+    "threads": 1,
+    "time_limit": 6.0
+  },
+  "source_sha256": {
+    "inputs/GEN3_BCSO_physically_reallocated_lines.csv": "21576663353745101c915ce98033eb79612671e90eab7d086ffda85c1a2532c2",
+    "inputs/GEN3_SELECTED_BCSO_resources.csv": "110e689977fe032fd22d130cf23797db7acf7b75eb66f820e03151c2b8fef761",
+    "inputs/matched_contemporary_corridors.csv": "889638392f1fccc872a3f1b8cc0fb879f9ff52c590428c2f350a44335d821c3e",
+    "inputs/matched_contemporary_resources.csv": "5ed3153f53df55ca0ef622ebf2efff5c47073ff6a59ab6d78614e978ac3ca742",
+    "inputs/ontology_v2_HVDC_links.csv": "efdeeaeb4277fef0713eba1dbb37f4317cad07c87a2815d50e8126970e47fb85",
+    "persistent_highs.py": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc",
+    "run_acceleration.py": "51062679101f2332d834360f241a07c8522f8e6d33fc17bdf939203d46e0e907",
+    "source/grid_engine.py": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+    "test_persistent_highs.py": "666fe73d8bcb3a4d549ea4cf5c73f631ec4ed7f6b44b01dbb4d7196b77bbf0b0"
+  },
+  "timing_statistics": "Total paired CPU reduction; 10000 seed-cluster bootstrap draws; wall time diagnostic",
+  "warmup": "Four routine dispatches per arm across two grids; excluded from evaluation",
+  "warmup_seed": 884200
+}

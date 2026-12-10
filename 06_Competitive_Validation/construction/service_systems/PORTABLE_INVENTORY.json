@@ -1,0 +1,122 @@
+{
+  "scope": "New adapters and patch plus generated evidence. Full underlying source and full derived engine excluded from portable bundle. No public repository write performed.",
+  "included": [
+    {
+      "path": "README.md",
+      "sha256": "1e7e65a1546d5748cfc92400895109d419bd896761fd784b4351ae30ef7a2286",
+      "bytes": 12420
+    },
+    {
+      "path": "construct_datacenter.py",
+      "sha256": "9bff8d0ef27593231f95640f7533cab219077bff92d8e7fc112c072aea13adad",
+      "bytes": 11108
+    },
+    {
+      "path": "construct_resource_services.py",
+      "sha256": "cefe2c30400068fddc144750aef5ca4110338e87839041b26a6f512346017aeb",
+      "bytes": 11685
+    },
+    {
+      "path": "prepare_sources.py",
+      "sha256": "28196aba61fa8bc2607005aa864e8b8824ece2e08cd6737ecb50b1990ed995d8",
+      "bytes": 1847
+    },
+    {
+      "path": "SOURCE_HASHES.json",
+      "sha256": "820ad8d7c664fae97ab57a8c8e9c8fab5995f48e27b8dc920019ee85171b17a3",
+      "bytes": 195
+    },
+    {
+      "path": "d14_engine.patch",
+      "sha256": "2851f929ade75badc5417ea9c07e3133c465f33fe2d1496e505404ec1b25fa21",
+      "bytes": 7076
+    },
+    {
+      "path": "source_manifest.json",
+      "sha256": "3aab7920df2f9e6d5602d81b57e54d1fda5bbfa9f8c45a94543c1bbc799207f4",
+      "bytes": 751
+    },
+    {
+      "path": "results/construction_summary.json",
+      "sha256": "374b0897a0968f7d4fc3c973d222bb8302c1585d1f8b6fa952957f1168c299b8",
+      "bytes": 4364
+    },
+    {
+      "path": "results/datacenter_added_inventory.json",
+      "sha256": "d9ef002a84ec4b99f6bbac95ca5a6fb3208b69db896eff1d7ec9ce69b5a37085",
+      "bytes": 814
+    },
+    {
+      "path": "results/datacenter_capacity_sweep.csv",
+      "sha256": "cbd2320fe5f67db4ba86e9cce917ecde2b49d815f9aa6fa6cc6fcb981de38669",
+      "bytes": 3153
+    },
+    {
+      "path": "results/datacenter_original_parity.json",
+      "sha256": "087978fd5d70e14f2bf25b88896a9b9ca91bc99935a2833c3bae3cbf279e25ea",
+      "bytes": 265
+    },
+    {
+      "path": "results/datacenter_protocol.json",
+      "sha256": "97bb0e5dc364aec4edd673e96ad7221ce33ece6d7a6755c27a6e18eeda0fb6b1",
+      "bytes": 2720
+    },
+    {
+      "path": "results/datacenter_protocol.sha256",
+      "sha256": "39084ea02f658b4fcd60c0f32de9b985dfeef0e57ec37aba36dc447a330d29d2",
+      "bytes": 65
+    },
+    {
+      "path": "results/datacenter_raw_runs.csv",
+      "sha256": "1407169ceaa008fb87becd4b3c892bc280cce6c7b04ecd27b1e39058fbcef6e1",
+      "bytes": 1550055
+    },
+    {
+      "path": "results/datacenter_same_hardware_paired.csv",
+      "sha256": "24be8bdfdd9dc994f5cd0e4c0e01597906af4209b07d8496d73554bd2e3e70c2",
+      "bytes": 14698
+    },
+    {
+      "path": "results/portable_adapter_verification.json",
+      "sha256": "aa552ef49556d43d7d06010b297b1b61c81b6c189a21e6df6e3972051b363612",
+      "bytes": 603
+    },
+    {
+      "path": "results/resource_service_capacity_sweep.csv",
+      "sha256": "48b65105a6052169b9127b4c7c198930b3e5a0bb051158e30d49d80ad75edac0",
+      "bytes": 3919
+    },
+    {
+      "path": "results/resource_service_protocol.json",
+      "sha256": "f1c066376367841c525cea7a81be91440ffb756faf791800f704ee4c0b05f9bc",
+      "bytes": 23994
+    },
+    {
+      "path": "results/resource_service_protocol.sha256",
+      "sha256": "470615b90894b4f16f1f97b3c999805628bfab80265acaa6ba23632bc0240467",
+      "bytes": 65
+    },
+    {
+      "path": "results/resource_service_raw_runs.csv",
+      "sha256": "019392896c1108fe717ddec2a074c6a226d2b99f17bd60b21593a31993135825",
+      "bytes": 279950
+    },
+    {
+      "path": "recalculate_summary.py",
+      "sha256": "85a9d366666d0927731cb0d64501fcb1068a11d77406f76ef4dc66c6c832c6c8",
+      "bytes": 4145
+    }
+  ],
+  "retained_privately": [
+    "d14_fastcore.py",
+    "source_snapshot/d14_fastcore_original.py",
+    "results/trace_*.csv",
+    "results/trace_*.csv.gz",
+    "__pycache__/",
+    "results/*execution.log"
+  ],
+  "runtime": {
+    "python": "3.12.16"
+  },
+  "source_reconstruction": "prepare_sources.py validates separately supplied original source hashes and applies d14_engine.patch"
+}

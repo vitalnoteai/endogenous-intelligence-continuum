@@ -1,0 +1,120 @@
+{
+  "files": [
+    {
+      "path": "native_evidence/physical/revision_results/sustained_20p4/native_beam.json",
+      "sha256": "bc46e8ae70c3816f71a7b50f93a421c7bd973a08bd4fdc0b0e5d4716fc01825b",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_20p4/input.json",
+      "sha256": "f742c5172803b7e976c3693000457e258dfd01484d5262268e059d493597509c",
+      "role": "input"
+    },
+    {
+      "path": "CAPACITY_ASSUMPTIONS.json",
+      "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/protocol.json",
+      "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+      "role": "original_protocol"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/seal.json",
+      "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+      "role": "original_seal"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_20p4/direct_original.json",
+      "sha256": "e4cf4942a1363b76e0ff71b770d89e88d88992a6a577d5d84589d991539bbecc",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_20p4/exact_revision.json",
+      "sha256": "7d49aad321f40b1eacffe30ec0217cad792bd00ea9ae8b38efaa63b2cb72e083",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_24p0/native_beam.json",
+      "sha256": "a2aa7b422d3e4d2ef3d11d174907647564efcbb885c614745676b58a196798c7",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_24p0/input.json",
+      "sha256": "ed2b03a0f7e70542808612bacb7e979cfd175659e85c0f59faa8f6b0fd35b6e8",
+      "role": "input"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_24p0/direct_original.json",
+      "sha256": "76cdd80320e6d6a57584ee6ee3af226d5ad54e2e63e61216517c5db2e4064787",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_24p0/exact_revision.json",
+      "sha256": "a1a07cba3a4084fd8c318fdaba35654f4fc1cec1650d31f1268bda0129dfbb84",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_27p2/native_beam.json",
+      "sha256": "e66a2d3b8936f82c57b1714ac7d703e6af6dc8a2561de8fa5643cdfb172dc69b",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_27p2/input.json",
+      "sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48",
+      "role": "input"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_27p2/direct_original.json",
+      "sha256": "1c4815b8f0940ac3ebefe7b7397c44cedc1aa20bca0ffedd8114a3efbeefacd7",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_27p2/exact_revision.json",
+      "sha256": "5ed4a05568009ad29c7e9117d0c37c3e024207abf9e15662b6d46b72aa7147d5",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_37p4/native_beam.json",
+      "sha256": "d801202fb4273457cbe6543c8ab731bb26d655b544825a6d03f88392722f9009",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_37p4/input.json",
+      "sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c",
+      "role": "input"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_37p4/direct_original.json",
+      "sha256": "46253e67787bf2e39c7015e2de79a7fba5b4c28eededabc7df39506c1119da51",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/physical/revision_results/sustained_37p4/exact_revision.json",
+      "sha256": "b0448bb48a76762626d2cfa6a9865ee1662cd1fc17c9bb5175493c89c3962f67",
+      "role": "run_output"
+    },
+    {
+      "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+      "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a"
+    }
+  ],
+  "author_held_source_hashes": [
+    {
+      "domain_id": "D03",
+      "source_identifier": "physical/source/systems_experiment.py",
+      "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    },
+    {
+      "domain_id": "D13",
+      "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+      "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    }
+  ],
+  "private_simulator_files_verified_in_public_checkout": 0,
+  "interpretation": "Listed public files are hash-verified. Author-held simulator hashes are recorded metadata, not source-byte verification. No experiments rerun."
+}

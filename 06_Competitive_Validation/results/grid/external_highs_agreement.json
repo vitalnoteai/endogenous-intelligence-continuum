@@ -1,0 +1,14 @@
+{
+  "agreement_passes": 256,
+  "cases": 256,
+  "claim": "Solver compatibility and optimal-value agreement for the same source LP; no strict-superiority conclusion",
+  "external_optimal": 256,
+  "external_software": "HiGHS1.16.1",
+  "maximum_constraints": 493,
+  "maximum_objective_relative_difference": 6.396042368159989e-16,
+  "maximum_primal_residual": 5.297096095091547e-12,
+  "maximum_variables": 222,
+  "native_architecture_comparison": "authored comparator, not commercial architecture",
+  "protocol_sha256": "a611b8a8101b6fb92a85bf54234a16f91cb49c73cb3345e4716d7bb27d93d104",
+  "source_dispatch_lp_calls": 768
+}

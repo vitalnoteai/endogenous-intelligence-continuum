@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "0ca4db1ad6e5383e912456e5c5c36005ed77daac9dd50e0f498112f4bb8b29a9",
+  "source_hashes": {
+    "compare_exact.py": "eeeede425cbceb6d062f8a4076ea4e07dbf46a449c302c94ebe632e01a852063",
+    "original/benchmark.py": "9c4446b977c15bd73e7a2b7664fff271fac2f98f2b7382bfed0b4dc57a78804d",
+    "original/structural_bundles.py": "7e5cbfbe3bf7ccd33f44f77a9a4e8a790341608ec4e2f3a43e96fba59d7d4ef5",
+    "original/static_features.py": "46b1bf4c144ea2402679502d20e677063f8cff25c17b9c05d54e789320a89e2e",
+    "original/source_math.py": "7488fcf7f8997d89d9e967ba51baa09a21a7fed30698463f826e7826ed2f2179",
+    "original/config.json": "597c016f1948e70e2206e972fca9c56f542dffaa1d44cd55829e17bb561694a6",
+    "optimized/benchmark.py": "7c6de36850c7487e4b5eb8547034b63013bda145797b64a8ffa0adcb50fde2df",
+    "optimized/structural_bundles.py": "0916a6ac422bb522905716d1f768079ec5879ed3c3fdb16f8c36c6a428f1dec2",
+    "optimized/static_features.py": "46b1bf4c144ea2402679502d20e677063f8cff25c17b9c05d54e789320a89e2e",
+    "optimized/source_math.py": "7488fcf7f8997d89d9e967ba51baa09a21a7fed30698463f826e7826ed2f2179",
+    "optimized/config.json": "597c016f1948e70e2206e972fca9c56f542dffaa1d44cd55829e17bb561694a6"
+  },
+  "frozen_before_new_seed_execution": true
+}

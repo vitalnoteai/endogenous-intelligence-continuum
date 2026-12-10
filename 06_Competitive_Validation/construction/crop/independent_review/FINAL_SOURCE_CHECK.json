@@ -1,0 +1,11 @@
+{
+  "source_matches_reviewed_revision": {
+    "run_fao_case_v3.py": true,
+    "native_mpc.py": true,
+    "weather_contract.py": true,
+    "build_climatology.py": true,
+    "development_climatology.json": true
+  },
+  "all_match": true,
+  "review_receipt_sha256": "358297e86b1aade11d3471c3c32056d55f95e7c146719fedcb484459ea5b8b13"
+}

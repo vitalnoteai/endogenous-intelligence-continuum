@@ -1,0 +1,14 @@
+{
+  "private_execution_records_sha256": "079ca6885c7ee0e2ee5bc87ddcbbcc2bd2f6400d76155bafac53d5801a69c3ae",
+  "public_csv_derived_directly_from_records": true,
+  "source_files": {
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/benchmark.py": "7c6de36850c7487e4b5eb8547034b63013bda145797b64a8ffa0adcb50fde2df",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/source_math.py": "7488fcf7f8997d89d9e967ba51baa09a21a7fed30698463f826e7826ed2f2179",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/static_features.py": "46b1bf4c144ea2402679502d20e677063f8cff25c17b9c05d54e789320a89e2e",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/compiler/optimized/structural_bundles.py": "0916a6ac422bb522905716d1f768079ec5879ed3c3fdb16f8c36c6a428f1dec2",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/PROTOCOL.md": "526f3310498272d2828e117be18aa507ab223097c24990c4ae5941a60b19d440",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/run_experiment.py": "b8a3507d6976efda49dd31694e5140eba1088ccb4209b1971f64ddb1dc2d3721",
+    "/workspace/scratch/f092e7a7efe4/competitive_validation/phase3/compiler/vectorized_engine.py": "07fd0e4e6a6e33d76754463aeffc75e7d5eab45230197ae139ca0d20825cb73a"
+  },
+  "no_full_domain_simulator_published": true
+}

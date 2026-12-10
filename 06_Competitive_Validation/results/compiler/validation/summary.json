@@ -1,0 +1,80 @@
+{
+  "status": "COMPLETED",
+  "exact_output_equal_all": true,
+  "paired_searches": 192,
+  "independent_seeds": 16,
+  "profile_families": [
+    "access",
+    "burden",
+    "recovery",
+    "joint_shifted"
+  ],
+  "methods": {
+    "engineering_with_compiler": {
+      "original_total_cpu_seconds": 44.21326394900001,
+      "optimized_total_cpu_seconds": 36.794984952000135,
+      "cpu_speedup": 1.2016111436565928,
+      "cpu_reduction_percent": 16.77840162526082,
+      "speedup_seed_cluster_bootstrap_95ci": [
+        1.1536134207297664,
+        1.2499336378077308
+      ],
+      "original_probes_per_type": 12743808,
+      "optimized_probes_per_type": 1592976,
+      "probe_reduction_percent": 87.5,
+      "paired_searches": 64,
+      "exact_output_equal": true
+    },
+    "engineering_without_compiler": {
+      "original_total_cpu_seconds": 31.211881843999905,
+      "optimized_total_cpu_seconds": 28.22961347999994,
+      "cpu_speedup": 1.1056432588463472,
+      "cpu_reduction_percent": 9.554913666870968,
+      "speedup_seed_cluster_bootstrap_95ci": [
+        1.0687888011220539,
+        1.1412659003714414
+      ],
+      "original_probes_per_type": 0,
+      "optimized_probes_per_type": 0,
+      "probe_reduction_percent": null,
+      "paired_searches": 64,
+      "exact_output_equal": true
+    },
+    "engineering_without_compiler_64": {
+      "original_total_cpu_seconds": 61.4714892880001,
+      "optimized_total_cpu_seconds": 56.51647999800009,
+      "cpu_speedup": 1.0876737066812256,
+      "cpu_reduction_percent": 8.060662507760785,
+      "speedup_seed_cluster_bootstrap_95ci": [
+        1.0556441219904846,
+        1.1198398739287512
+      ],
+      "original_probes_per_type": 0,
+      "optimized_probes_per_type": 0,
+      "probe_reduction_percent": null,
+      "paired_searches": 64,
+      "exact_output_equal": true
+    }
+  },
+  "exclusions_from_equality": [
+    "elapsed_seconds",
+    "one_step_burden_probes",
+    "one_step_queue_probes",
+    "search_cpu_seconds",
+    "search_seconds"
+  ],
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": "",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": null,
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null
+    }
+  },
+  "source_seal_sha256": "f13f89a9e8002cf0e80ba0825f8f639072d4d5faf2bd6dc8dac5e70f57504eb7",
+  "elapsed_seconds": 375.7398910109996
+}

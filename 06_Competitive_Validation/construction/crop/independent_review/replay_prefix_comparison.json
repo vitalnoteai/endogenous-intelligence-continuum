@@ -1,0 +1,56 @@
+{
+  "test": "Observed-prefix replay at day49 using original delivered net irrigation through day48 and development-only future climate",
+  "original_trace_sha256": "f19453549e24317c361b90ad9a69e042bd251672a87fce101213bee2d72b6ca7",
+  "replay_trace_sha256": "00e54d68e8f1f3e7ff5989ce170c8c1a72950ddecad643074563e35d96083534",
+  "compared_days": 48,
+  "fields": {
+    "native_tmin_c": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "native_tmax_c": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "native_rain_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "native_eto_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "delivered_net_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "thermal_gdd": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "flowering_gdd": {
+      "maximum_absolute_difference": 0,
+      "first_different_day": null
+    },
+    "canopy_cover": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "root_available_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "root_capacity_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "native_epot_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    },
+    "native_tpot_mm": {
+      "maximum_absolute_difference": 0.0,
+      "first_different_day": null
+    }
+  }
+}
