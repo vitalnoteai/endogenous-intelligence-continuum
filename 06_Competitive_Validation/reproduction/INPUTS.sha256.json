@@ -1,0 +1,20 @@
+{
+  "files": {
+    "results/crop/final_results.csv": "015d0e4cd4b40141905a63a11fab531a96e370dc2ef2c8ea17a528e96c5f5955",
+    "results/crop/protocol.json": "cf02d008733f9fa88e7c9c84a26e89e19fd76b9704cf0dff5f5389893e51f083",
+    "results/crop/protocol_seal.json": "e8b76f90123b58297344e060fcefd22007c4d40c76288187932dd2d3af327e7c",
+    "results/crop/selection_seal.json": "dc5bf9ceee211c92c963f5fe36065162ad85e671576c0e7f359f0ec300f97530",
+    "results/crop/summary.json": "985d89e3395c08c1c72c68f9fe966ba9e4dc6aa818b3d44fb033b526497cf698",
+    "results/grid/matrix_reuse_summary.json": "24a3796c50e5db092175c446c64ebdc65acfd678488acabe5bc2c4f77ec4c478",
+    "results/grid/paired_dispatches.csv": "8aae3a69ca780874decd5413689126a8056a90d163673d21dff73dfee1afe12e",
+    "results/grid/peak_capacity.csv": "da63de421a6be4fd01fbb8d0505a9f7ab20db2ea2442188679de3e45fcbf98c3",
+    "results/grid/protocol.json": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+    "results/grid/seal.json": "3327b9c4f52e61c97ab988d153803e7c3de2fb8bf4205b9ad9a5ab47af551269",
+    "results/microgrid/protocol.json": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+    "results/microgrid/seal.json": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+    "results/microgrid/stochastic_cases.csv": "af95bde47f362280affa5bc09a0d701db4f1b8a25e341125804af747c9cc0607",
+    "results/microgrid/summary.json": "2abd87df043d48a42eff99adf311c5514891eebcba33bf9e6679ad3d5a4619e1",
+    "results/microgrid/sustained_cases.csv": "2a2186c587507e3c519f6c83991e0d7bb7449a135a115250172d3abbb375eedf"
+  },
+  "scope": "Immutable public arithmetic inputs; original simulation execution is not rerun. SHA256 identifies exported CSV bytes and copied protocols/results."
+}

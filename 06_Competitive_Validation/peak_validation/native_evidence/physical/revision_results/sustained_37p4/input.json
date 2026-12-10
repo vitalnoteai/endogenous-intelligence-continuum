@@ -1,0 +1,388 @@
+{
+  "case": {
+    "id": "sustained_37p4",
+    "ordinal": 11,
+    "scale": 2.2,
+    "type": "capacity"
+  },
+  "demands": [
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    },
+    {
+      "critical": 25.3,
+      "routine": 12.100000000000001,
+      "source_factor": 1.0
+    }
+  ],
+  "profile": {
+    "base_critical": 25.3,
+    "base_routine": 12.100000000000001,
+    "burden_per_m": 0.18,
+    "burden_threshold": 0.08,
+    "capacity": 24.0,
+    "capacity_loss": 1.1,
+    "charge_eff": 0.9,
+    "decay": 0.89,
+    "mobilize_cap": 7.0,
+    "mode": "instantaneous",
+    "name": "Islanded electrical microgrid",
+    "overload": 1.0,
+    "recharge_cap": 4.5,
+    "reserve_cap": 28.0,
+    "source_loss": 1.0,
+    "unit": "MWh"
+  }
+}

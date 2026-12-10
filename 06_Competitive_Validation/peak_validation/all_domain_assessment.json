@@ -1,0 +1,2151 @@
+{
+  "schema_version": "peak-assessment/1.0",
+  "all_30_all_named_competitors_pass": false,
+  "status": "ALL_DOMAIN_PEAK_SUPERIORITY_NOT_ESTABLISHED",
+  "limitations": "File hashes establish integrity after capture. Identity, task leadership, true independence and external measurement accuracy still require credible primary records and review.",
+  "expected_domain_count": 30,
+  "registered_domain_count": 30,
+  "required_named_comparators": 31,
+  "public_reference_rows": 38,
+  "reference_rows_are_not_product_executions": true,
+  "passed_named_comparators": 0,
+  "errors": [
+    "MISSING_NAMED_COMPARATOR_RUNS"
+  ],
+  "comparisons": [
+    {
+      "domain_id": "D01",
+      "comparator_id": "D01_C01",
+      "product_name": "GitHub Copilot coding agent",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D02",
+      "comparator_id": "D02_C01",
+      "product_name": "Compute Engine predictive autoscaling",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "product_name": "EcoStruxure Microgrid Advisor",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "PEAK_EVIDENCE_INCOMPLETE:deterministic_capacity_sweep_one_model",
+        "RUN_EVIDENCE_GATES_FAILED",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [
+        {
+          "run_id": "D03_sustained_20p4_native_beam",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 20.4,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 20.4,
+              "duration_seconds": 259200.0,
+              "total_offered": 1468.8,
+              "total_served": 1468.8,
+              "total_qualified": 1468.8,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_20p4_direct_original",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 20.4,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 20.4,
+              "duration_seconds": 259200.0,
+              "total_offered": 1468.8,
+              "total_served": 1468.8,
+              "total_qualified": 1468.8,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_20p4_exact_revision",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 20.4,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 20.4,
+              "duration_seconds": 259200.0,
+              "total_offered": 1468.8,
+              "total_served": 1468.8,
+              "total_qualified": 1468.8,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_24p0_native_beam",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 24.000000000000004,
+              "duration_seconds": 259200.0,
+              "total_offered": 1728.0000000000002,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_24p0_direct_original",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 24.000000000000004,
+              "duration_seconds": 259200.0,
+              "total_offered": 1728.0000000000002,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_24p0_exact_revision",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 24.000000000000004,
+              "duration_seconds": 259200.0,
+              "total_offered": 1728.0000000000002,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_27p2_native_beam",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 27.200000000000003,
+              "duration_seconds": 259200.0,
+              "total_offered": 1958.4,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_27p2_direct_original",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 27.200000000000003,
+              "duration_seconds": 259200.0,
+              "total_offered": 1958.4,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_27p2_exact_revision",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 24.0,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 27.200000000000003,
+              "duration_seconds": 259200.0,
+              "total_offered": 1958.4,
+              "total_served": 1728.0,
+              "total_qualified": 1728.0,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 28.0
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_37p4_native_beam",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "RESERVE_DEPLETION",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 23.736435421379937,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 37.400000000000006,
+              "duration_seconds": 259200.0,
+              "total_offered": 2692.8,
+              "total_served": 1709.0233503393556,
+              "total_qualified": 1709.0233503393556,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 4.221186947819454
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_37p4_direct_original",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "comparator",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "EXECUTED_PRODUCT_IDENTITY_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "RESERVE_DEPLETION",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 23.771640326390475,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 37.400000000000006,
+              "duration_seconds": 259200.0,
+              "total_offered": 2692.8,
+              "total_served": 1711.5581035001144,
+              "total_qualified": 1711.5581035001144,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 7.011853224116745
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D03_sustained_37p4_exact_revision",
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "RECEIPT_CONTRACT_MISMATCH",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "UNSERVED_LOAD",
+              "RESERVE_DEPLETION",
+              "QUALITY_CONTRACT_UNSET"
+            ],
+            "metrics": {
+              "capacity": 23.771640326390475,
+              "capacity_unit": "MW sustained",
+              "target_offered_capacity": 37.400000000000006,
+              "duration_seconds": 259200.0,
+              "total_offered": 2692.8,
+              "total_served": 1711.5581035001144,
+              "total_qualified": 1711.5581035001144,
+              "quality_fraction": 1.0,
+              "cost_per_qualified": null,
+              "initial_backlog": 0.0,
+              "final_backlog": 0.0,
+              "backlog_slope_per_second": 0.0,
+              "initial_reserves": {
+                "battery_MWh": 28.0
+              },
+              "final_reserves": {
+                "battery_MWh": 7.011853224116771
+              }
+            }
+          },
+          "eligible_for_whole_product_evidence": false
+        }
+      ],
+      "peak_brackets": [
+        {
+          "cluster_id": "deterministic_capacity_sweep_one_model",
+          "arms": {
+            "user": {
+              "status": "NO_SUSTAINED_CAPACITY_PASS",
+              "errors": [
+                "NO_SUSTAINED_CAPACITY_PASS"
+              ]
+            },
+            "comparator": {
+              "status": "NO_SUSTAINED_CAPACITY_PASS",
+              "errors": [
+                "NO_SUSTAINED_CAPACITY_PASS"
+              ]
+            }
+          }
+        }
+      ],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D04",
+      "comparator_id": "D04_C01",
+      "product_name": "OpenFlows Water / WaterGEMS",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D05",
+      "comparator_id": "D05_C01",
+      "product_name": "HEC-ResSim",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D06",
+      "comparator_id": "D06_C01",
+      "product_name": "SmartMix",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D07",
+      "comparator_id": "D07_C01",
+      "product_name": "Command Center",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D08",
+      "comparator_id": "D08_C01",
+      "product_name": "HxGN OnCall Dispatch",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D09",
+      "comparator_id": "D09_C01",
+      "product_name": "NSSP ESSENCE",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D10",
+      "comparator_id": "D10_C01",
+      "product_name": "Inventory Optimization Service",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D11",
+      "comparator_id": "D11_C01",
+      "product_name": "Healthy Planet / Compass Rose",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D12",
+      "comparator_id": "D12_C01",
+      "product_name": "OPTN Kidney Paired Donation program rules",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "product_name": "Spectrum Power Energy Management",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "UNMATCHED_PAIRED_CLUSTER:single_static_seed_884299",
+        "RUN_EVIDENCE_GATES_FAILED",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [
+        {
+          "run_id": "D13_884299_BCSO_selected_peak_0.75",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_BCSO_selected_peak_1.0",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_BCSO_selected_peak_1.25",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_BCSO_selected_peak_1.5",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_BCSO_selected_peak_2.0",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_authored_matched_reference_peak_0.75",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_authored_matched_reference_peak_1.0",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_authored_matched_reference_peak_1.25",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_authored_matched_reference_peak_1.5",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        },
+        {
+          "run_id": "D13_884299_authored_matched_reference_peak_2.0",
+          "cluster_id": "single_static_seed_884299",
+          "system_role": "user",
+          "evidence_errors": [
+            "NOT_AN_ACTUAL_PRODUCT_RUN",
+            "COMPONENT_OR_MODEL_ONLY",
+            "UNQUALIFIED_PRODUCT_KIND",
+            "EXECUTED_VERSION_OR_BUILD_MISMATCH",
+            "NO_EXECUTED_PRODUCT_IDENTITY_ARTIFACT",
+            "UNMATCHED_WORKLOAD_FAMILY_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:workload_family_sha256",
+            "UNMATCHED_RESOURCES_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:resources_sha256",
+            "UNMATCHED_INFORMATION_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:information_sha256",
+            "UNMATCHED_MEASUREMENT_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:measurement_sha256",
+            "UNMATCHED_BUDGET_SHA256",
+            "MATCHING_MANIFEST_UNVERIFIED:budget_sha256",
+            "EXECUTION_TIME_OR_PRESEAL_UNVERIFIED",
+            "INDEPENDENT_CLUSTER_UNVERIFIED",
+            "INDEPENDENCE_ARTIFACT_MISSING",
+            "COST_UNIT_UNMATCHED"
+          ],
+          "trace": {
+            "valid_telemetry": false,
+            "sustained_pass": false,
+            "errors": [
+              "NO_CHRONOLOGICAL_TRACE"
+            ],
+            "metrics": {}
+          },
+          "eligible_for_whole_product_evidence": false
+        }
+      ],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D14",
+      "comparator_id": "D14_C01",
+      "product_name": "Turbonomic",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D15",
+      "comparator_id": "D15_C01",
+      "product_name": "Megapack",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D16",
+      "comparator_id": "D16_C01",
+      "product_name": "Opcenter Execution Semiconductor",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D17",
+      "comparator_id": "D17_C01",
+      "product_name": "DELMIA Ortems Production Scheduler",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D18",
+      "comparator_id": "D18_C01",
+      "product_name": "ISS Environmental Control and Life Support System",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D19",
+      "comparator_id": "D19_C01",
+      "product_name": "AVIATAR",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D20",
+      "comparator_id": "D20_C01",
+      "product_name": "PTV Optima",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D21",
+      "comparator_id": "D21_C01",
+      "product_name": "TPS.live",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D22",
+      "comparator_id": "D22_C01",
+      "product_name": "N4 Terminal Operating System",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D23",
+      "comparator_id": "D23_C01",
+      "product_name": "Maestro",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D24",
+      "comparator_id": "D24_C01",
+      "product_name": "WEST",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D25",
+      "comparator_id": "D25_C01",
+      "product_name": "GrowSphere",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D26",
+      "comparator_id": "D26_C01",
+      "product_name": "Wildfire Analyst / WFA Mobile",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D27",
+      "comparator_id": "D27_C01",
+      "product_name": "WebEOC Nexus",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D28",
+      "comparator_id": "D28_C01",
+      "product_name": "Network Services Platform (NSP)",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D29",
+      "comparator_id": "D29_C01",
+      "product_name": "Cortex XSOAR",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D30",
+      "comparator_id": "D30_C01",
+      "product_name": "Open Payment Framework",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    },
+    {
+      "domain_id": "D30",
+      "comparator_id": "D30_C02",
+      "product_name": "Falcon Fraud Manager",
+      "passed": false,
+      "status": "NOT_ESTABLISHED",
+      "errors": [
+        "CONTRACT_NOT_FROZEN",
+        "CONTRACT_SEAL_MISSING_OR_CHANGED",
+        "CURRENT_TASK_LEADERSHIP_NOT_DOCUMENTED",
+        "WHOLE_PRODUCT_TASK_MATCH_UNRESOLVED",
+        "EXACT_EXECUTED_VERSION_OR_BUILD_UNFROZEN",
+        "NUMERIC_QUALITY_CONTRACT_UNSET",
+        "MATCHED_INPUT_RESOURCE_BUDGET_MANIFESTS_UNFROZEN",
+        "PEAK_BRACKET_MONOTONICITY_UNJUSTIFIED",
+        "COST_UNIT_UNFROZEN",
+        "LEADERSHIP_EVIDENCE_ARTIFACT_MISSING",
+        "PEAK_BRACKET_MONOTONICITY_ARTIFACT_UNVERIFIED",
+        "NOT_RUN",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+        "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+      ],
+      "runs": [],
+      "peak_brackets": [],
+      "statistics": {
+        "passed": false,
+        "errors": [
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:capacity",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:quality_fraction",
+          "INSUFFICIENT_INDEPENDENT_CLUSTERS:cost_per_qualified"
+        ],
+        "metrics": {}
+      }
+    }
+  ]
+}

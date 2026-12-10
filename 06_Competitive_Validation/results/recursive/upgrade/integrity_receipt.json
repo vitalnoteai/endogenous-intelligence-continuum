@@ -1,0 +1,20 @@
+{
+  "protocol_matches_seal": true,
+  "runner_engine_shared_harness_and_source_hashes_match": true,
+  "all_selection_seals_match": true,
+  "all_24_arms_equal_budget": true,
+  "all_expected_cases_present": true,
+  "all_values_finite": true,
+  "counts": {
+    "candidate_selection_simulations": 1800,
+    "candidate_holdout_simulations": 2880,
+    "common_reference_baseline_simulations": 492,
+    "total_simulator_executions": 5172,
+    "arms": 24,
+    "queries_per_arm": 25,
+    "selection_simulations_per_arm": 75,
+    "development_constraint_breach_case_rows": 0,
+    "holdout_constraint_breach_case_rows": 0,
+    "commercial_products_executed": 0
+  }
+}

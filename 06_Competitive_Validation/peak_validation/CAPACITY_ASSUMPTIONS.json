@@ -1,0 +1,48 @@
+{
+  "schema_version": "public-capacity-assumptions/1.0",
+  "status": "EXPLICIT_AUTHOR_REPORTED_MODEL_ASSUMPTIONS_NOT_PUBLIC_IMPLEMENTATION_VERIFICATION",
+  "purpose": "Recalculate released run summaries and a conditional fixed-resource capacity bound without publishing or importing proprietary simulators.",
+  "author_held_sources": [
+    {
+      "domain_id": "D03",
+      "source_identifier": "physical/source/systems_experiment.py",
+      "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    },
+    {
+      "domain_id": "D13",
+      "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+      "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    }
+  ],
+  "D03": {
+    "source_capacity_MW": 24.0,
+    "initial_reserve_MWh": 28.0,
+    "charge_efficiency": 0.9,
+    "capacity_loss_per_burden_unit": 1.1,
+    "time_step_seconds": 3600,
+    "source_factor_min": 0.0,
+    "source_factor_max": 1.0,
+    "nonnegative_quantities": [
+      "burden",
+      "idle_energy",
+      "recharge_energy",
+      "mobilized_energy"
+    ],
+    "reported_balance_identity": "served + idle + (1-charge_efficiency)*charge = available_source + reserve_start - reserve_end",
+    "reported_source_bound": "available_source <= source_capacity_MW at every one-hour interval",
+    "terminal_condition": "reserve_end >= reserve_start",
+    "conditional_bound": "With the reported balance, nonnegative losses and preserved reserve, average served power <= 24 MW.",
+    "publicly_checkable": "Resource parameters, source-factor limits, observed reserve, served energy and recorded residuals in released inputs/outputs.",
+    "not_publicly_verified": "Implementation of the reported balance and all physical dynamics inside the excluded simulator."
+  },
+  "D13": {
+    "measurement_type": "Ten static dispatch snapshots, with no chronological state trajectory.",
+    "reported_duration_h_interpretation": "The source duration_h parameter constrains battery energy-to-power allocation; it is not an observed experimental duration.",
+    "publicly_checkable": "Recorded offered/served values, same-arm outputs and recorded LP primal-check results.",
+    "not_publicly_verified": "Original grid-model implementation, equations, and recomputation of LP feasibility from excluded model source."
+  }
+}

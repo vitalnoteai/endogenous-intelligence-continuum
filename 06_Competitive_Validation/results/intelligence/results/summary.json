@@ -1,0 +1,93 @@
+{
+  "arms": {
+    "compositional_frozen": {
+      "external_evaluator_calls": 2138112,
+      "mean_construction_primitive_calls": 4524,
+      "pass_rate": 1,
+      "passed": 240,
+      "sum_construction_seconds": 1.3034909349998998,
+      "tasks": 240
+    },
+    "compositional_retention": {
+      "external_evaluator_calls": 2138112,
+      "mean_construction_primitive_calls": 4524,
+      "pass_rate": 1,
+      "passed": 240,
+      "sum_construction_seconds": 1.2853189170054975,
+      "tasks": 240
+    },
+    "enumerative_frozen": {
+      "external_evaluator_calls": 1155072,
+      "mean_construction_primitive_calls": 4789.7,
+      "pass_rate": 0.2,
+      "passed": 48,
+      "sum_construction_seconds": 1.6630419829998573,
+      "tasks": 240
+    },
+    "enumerative_retention": {
+      "external_evaluator_calls": 1474560,
+      "mean_construction_primitive_calls": 5358.333333333333,
+      "pass_rate": 0.6,
+      "passed": 144,
+      "sum_construction_seconds": 1.686280157992769,
+      "tasks": 240
+    }
+  },
+  "commercial_product_comparisons": 0,
+  "comparisons": [
+    {
+      "candidate": "compositional_retention",
+      "ci95": [
+        0.4,
+        0.4
+      ],
+      "claim_status": "SUPERIOR_ON_BOUNDED_REGISTERED_METRIC",
+      "comparator": "enumerative_retention",
+      "endpoint": "heldout_exact_task_pass_rate",
+      "lower_one_sided95": 0.4,
+      "mean": 0.4,
+      "n_lineages": 16,
+      "secondary_mean_primitive_call_saving": 834.3333333333333
+    },
+    {
+      "candidate": "compositional_retention",
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "claim_status": "SUPERIORITY_NOT_ESTABLISHED",
+      "comparator": "compositional_frozen",
+      "endpoint": "heldout_exact_task_pass_rate",
+      "lower_one_sided95": 0.0,
+      "mean": 0,
+      "n_lineages": 16,
+      "secondary_mean_primitive_call_saving": 0
+    },
+    {
+      "candidate": "enumerative_retention",
+      "ci95": [
+        0.39999999999999997,
+        0.39999999999999997
+      ],
+      "claim_status": "SUPERIOR_ON_BOUNDED_REGISTERED_METRIC",
+      "comparator": "enumerative_frozen",
+      "endpoint": "heldout_exact_task_pass_rate",
+      "lower_one_sided95": 0.39999999999999997,
+      "mean": 0.39999999999999997,
+      "n_lineages": 16,
+      "secondary_mean_primitive_call_saving": -568.633333333333
+    }
+  ],
+  "external_test_inputs": 122880,
+  "independent_input_seed_lineages": 16,
+  "known_limits": [
+    "Three designer-authored mechanism families, fixed task sequence and grammar.",
+    "New input seeds do not constitute independent discovery of new mechanism families.",
+    "No evidence of general intelligence or market leadership from this experiment.",
+    "The source enumerator searches up to three callable tokens; compositional inference allows longer combinations.",
+    "Frozen-library arms intentionally ablate newly retained skills and serve as mechanism controls.",
+    "Timing is local diagnostic evidence and can be affected by concurrent load."
+  ],
+  "scope": "Authored finite program grammar; no commercial or frontier-agent comparison",
+  "tasks": 960
+}

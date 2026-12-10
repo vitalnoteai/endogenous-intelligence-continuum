@@ -1,0 +1,44 @@
+test_actual_failed_higher_load_forms_only_a_bracket (test_peak_assessor.PeakTraceTests.test_actual_failed_higher_load_forms_only_a_bracket) ... ok
+test_closed_normalized_soc_cycles_permitted (test_peak_assessor.PeakTraceTests.test_closed_normalized_soc_cycles_permitted) ... ok
+test_closed_sustained_trace_passes_physical_software_gate (test_peak_assessor.PeakTraceTests.test_closed_sustained_trace_passes_physical_software_gate) ... ok
+test_drained_reserve_is_rejected (test_peak_assessor.PeakTraceTests.test_drained_reserve_is_rejected) ... ok
+test_duration_parameter_cannot_replace_observations (test_peak_assessor.PeakTraceTests.test_duration_parameter_cannot_replace_observations) ... ok
+test_energy_stock_cannot_masquerade_as_normalized_soc (test_peak_assessor.PeakTraceTests.test_energy_stock_cannot_masquerade_as_normalized_soc) ... ok
+test_gapped_trace_rejected (test_peak_assessor.PeakTraceTests.test_gapped_trace_rejected) ... ok
+test_higher_load_not_executed_is_not_a_peak (test_peak_assessor.PeakTraceTests.test_higher_load_not_executed_is_not_a_peak) ... ok
+test_invalid_service_fractions_rejected (test_peak_assessor.PeakTraceTests.test_invalid_service_fractions_rejected) ... ok
+test_missing_quality_constraint_rejected (test_peak_assessor.PeakTraceTests.test_missing_quality_constraint_rejected) ... ok
+test_nan_rejected (test_peak_assessor.PeakTraceTests.test_nan_rejected) ... ok
+test_offered_load_cannot_be_claimed_as_served_capacity (test_peak_assessor.PeakTraceTests.test_offered_load_cannot_be_claimed_as_served_capacity) ... ok
+test_qualified_output_cannot_exceed_output (test_peak_assessor.PeakTraceTests.test_qualified_output_cannot_exceed_output) ... ok
+test_quality_violation_rejected (test_peak_assessor.PeakTraceTests.test_quality_violation_rejected) ... ok
+test_queue_growth_is_rejected (test_peak_assessor.PeakTraceTests.test_queue_growth_is_rejected) ... ok
+test_short_failed_probe_cannot_certify_upper_bracket (test_peak_assessor.PeakTraceTests.test_short_failed_probe_cannot_certify_upper_bracket) ... ok
+test_snapshot_is_not_sustained (test_peak_assessor.PeakTraceTests.test_snapshot_is_not_sustained) ... ok
+test_soc_cycles_cannot_hide_depletion (test_peak_assessor.PeakTraceTests.test_soc_cycles_cannot_hide_depletion) ... ok
+test_underload_is_rejected (test_peak_assessor.PeakTraceTests.test_underload_is_rejected) ... ok
+test_actual_whole_user_prototype_is_permitted_by_type_gate (test_peak_assessor.ReceiptAndCoverageTests.test_actual_whole_user_prototype_is_permitted_by_type_gate) ... ok
+test_altered_original_native_artifact_hash_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_altered_original_native_artifact_hash_rejected) ... ok
+test_altered_raw_trace_hash_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_altered_raw_trace_hash_rejected) ... ok
+test_comparator_cannot_substitute_a_prototype (test_peak_assessor.ReceiptAndCoverageTests.test_comparator_cannot_substitute_a_prototype) ... ok
+test_fixtures_never_empirical_pass (test_peak_assessor.ReceiptAndCoverageTests.test_fixtures_never_empirical_pass) ... ok
+test_marketing_is_not_product_execution (test_peak_assessor.ReceiptAndCoverageTests.test_marketing_is_not_product_execution) ... ok
+test_missing_domains_and_comparators_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_missing_domains_and_comparators_rejected) ... ok
+test_omitted_second_named_target_is_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_omitted_second_named_target_is_rejected) ... ok
+test_register_has_all_30_and_31_targets_and_38_context_rows (test_peak_assessor.ReceiptAndCoverageTests.test_register_has_all_30_and_31_targets_and_38_context_rows) ... ok
+test_same_native_run_cannot_be_independent_replicates (test_peak_assessor.ReceiptAndCoverageTests.test_same_native_run_cannot_be_independent_replicates) ... ok
+test_source_simulation_is_not_product_execution (test_peak_assessor.ReceiptAndCoverageTests.test_source_simulation_is_not_product_execution) ... ok
+test_unmatched_information_and_resources_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_unmatched_information_and_resources_rejected) ... ok
+test_wrong_product_build_rejected (test_peak_assessor.ReceiptAndCoverageTests.test_wrong_product_build_rejected) ... ok
+test_clear_fixture_cluster_advantage_passes_statistical_function_only (test_peak_assessor.StatisticsTests.test_clear_fixture_cluster_advantage_passes_statistical_function_only) ... ok
+test_duplicate_metric_ids_cannot_pass (test_peak_assessor.StatisticsTests.test_duplicate_metric_ids_cannot_pass) ... ok
+test_empty_vector_cannot_pass (test_peak_assessor.StatisticsTests.test_empty_vector_cannot_pass) ... ok
+test_invalid_cluster_minimum_cannot_pass (test_peak_assessor.StatisticsTests.test_invalid_cluster_minimum_cannot_pass) ... ok
+test_negative_vector_component_rejects_overall_advantage (test_peak_assessor.StatisticsTests.test_negative_vector_component_rejects_overall_advantage) ... ok
+test_repeated_cases_do_not_create_independent_clusters (test_peak_assessor.StatisticsTests.test_repeated_cases_do_not_create_independent_clusters) ... ok
+test_strict_100_percent_ceiling_is_impossible (test_peak_assessor.StatisticsTests.test_strict_100_percent_ceiling_is_impossible) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.028s
+
+OK

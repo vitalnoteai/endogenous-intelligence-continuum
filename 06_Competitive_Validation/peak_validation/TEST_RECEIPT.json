@@ -1,0 +1,21 @@
+{
+  "schema_version": "peak-software-validation/1.0",
+  "started_at": "2026-12-10T21:28:15.111757+00:00",
+  "finished_at": "2026-12-10T21:28:15.151031+00:00",
+  "python": "3.12.16",
+  "tests_run": 39,
+  "failures": 0,
+  "errors": 0,
+  "tests_passed": true,
+  "actual_source_receipts": 22,
+  "publicly_verified_native_assumption_and_trace_artifacts": 44,
+  "author_held_simulator_hashes_recorded": 2,
+  "private_simulator_files_verified_in_public_checkout": 0,
+  "artifact_integrity_errors": [],
+  "source_reanalysis": {
+    "D03": "OBSERVED_CAPACITY_TIE_CONDITIONAL_24MW_BOUND",
+    "D13": "SUSTAINED_PEAK_CAPACITY_NOT_ESTABLISHED"
+  },
+  "market_evidence_result": "ALL_DOMAIN_PEAK_SUPERIORITY_NOT_ESTABLISHED",
+  "scope": "Public files are hash-verified. Two original simulator hashes are author-held provenance, not source-byte verification. The 24 MW bound is conditional on declared model assets and balance assumptions. Software fixtures are not product evidence."
+}

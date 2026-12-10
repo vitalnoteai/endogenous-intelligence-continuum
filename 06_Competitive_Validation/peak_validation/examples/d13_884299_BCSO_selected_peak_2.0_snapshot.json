@@ -1,0 +1,19 @@
+{
+  "schema_version": "peak-trace/1.0",
+  "scope": "static_dispatch_snapshot",
+  "source_mapping": "The source duration_h controls battery bounds; this run has no sequence of state transitions.",
+  "intervals": [],
+  "snapshot": {
+    "demand_GW": 1276.0,
+    "served_GW": 973.8688649531216,
+    "unserved_GW": 302.13113504687817,
+    "generation_GW": 970.3277616000001,
+    "battery_GW": 5.449999999999999,
+    "generation_util": 1.0,
+    "max_thermal_pu": 1.0000000000000002
+  },
+  "initial_backlog": 0,
+  "initial_reserves": {},
+  "target_offered_capacity": 1276.0,
+  "cost_unit": null
+}

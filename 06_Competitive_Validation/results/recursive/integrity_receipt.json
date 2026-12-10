@@ -1,0 +1,22 @@
+{
+  "protocol_matches_seal": true,
+  "runner_matches_frozen_hash": true,
+  "source_hashes_match": true,
+  "all_48_arms_equal_budget": true,
+  "all_8_selection_seals_match": true,
+  "all_expected_cases_present": true,
+  "all_scored_values_finite": true,
+  "counts": {
+    "candidate_selection_simulations": 3600,
+    "candidate_holdout_simulations": 5760,
+    "common_evaluator_baseline_simulations": 984,
+    "total_executed_agricultural_simulations": 10344,
+    "development_lineages": 8,
+    "heldout_environment_seeds": 20,
+    "scenarios_per_seed": 3,
+    "model_variants": 2,
+    "arms_per_lineage": 6,
+    "candidate_objective_queries_per_arm": 25,
+    "candidate_selection_simulations_per_arm": 75
+  }
+}

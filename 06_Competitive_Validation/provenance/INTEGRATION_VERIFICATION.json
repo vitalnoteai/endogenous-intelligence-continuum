@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-10",
+  "baseline_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+  "branch": "research/public-benchmark-validation-20261210",
+  "original_recalculation": "PASS",
+  "original_statistics": "PASS",
+  "public_arithmetic_checks": 870,
+  "public_arithmetic_failures": 0,
+  "peak_software_tests": 39,
+  "peak_test_failures": 0,
+  "peak_public_artifacts_verified": 44,
+  "private_simulator_files_in_public_addition": 0,
+  "original_baseline_files_unchanged": {
+    "01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf": true,
+    "02_Supplement/Supplement_S1.pdf": true,
+    "03_Data/Thirty_Domain_Atlas.csv": true,
+    "03_Data/Domain_Source_Crosswalk.csv": true,
+    "03_Data/EIC/unified_comparison.json": true,
+    "03_Data/EIC/causal_discovery_validation.json": true,
+    "03_Data/EIC/trial_values.csv": true,
+    "03_Data/EIC/controller_summary_original.txt": true
+  },
+  "relative_markdown_links": "PASS",
+  "battery_cross_review": "provenance/BATTERY_RESULT_REVIEW.md",
+  "private_execution_bundle_sha256": "035667e58682df2a3ff5d077b7ecb84346359f7296c5fcdbdbd146db795d73ba",
+  "scope": "Integration and data-level verification; not independent field validation or all-market peak superiority."
+}

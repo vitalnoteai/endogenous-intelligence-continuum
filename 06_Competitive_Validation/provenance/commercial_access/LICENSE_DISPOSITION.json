@@ -1,0 +1,10 @@
+{
+  "package": "gurobipy",
+  "version": "14.0.0",
+  "license_sha256": "3779502bcfd7edf43a795b5abd9eea99a6dd7367a08ed3a8ef517eb85b3cc406",
+  "publication_state": "INTERNAL_EVALUATION_ONLY",
+  "restriction_section": "2.2",
+  "restriction_excerpt": "You will not publish any benchmark testing results on the Product.",
+  "official_package_url": "https://pypi.org/project/gurobipy/14.0.0/",
+  "disposition": "Internal solver evaluation may proceed; named benchmark results are excluded from the public research report and public evidence bundle. Binary solver not redistributed."
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — 2026-12-10
+
+- Add a sourced comparison register covering all thirty atlas domains and 38 public reference records, with original endpoints, qualifiers and comparison limits preserved.
+- Add separately dated grid, microgrid, agricultural and battery engineering evaluations, including unsuccessful revisions and unfavorable cases.
+- Define sustained useful capacity, preserve source and protocol hashes, and distinguish actual operating evidence from unmatched public product figures.
+- Add portable arithmetic and peak-evidence checks without redistributing proprietary domain simulators or restricted commercial benchmark results.
+- Preserve the original manuscript, supplement, atlas and archived experimental records byte for byte.
+
 ## 1.1.0 — 2026-11-13
 
 - Organize manuscripts, data, reproduction tools, and metadata into dedicated directories.

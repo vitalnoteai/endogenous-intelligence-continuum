@@ -1,0 +1,102 @@
+{
+  "domain_id": "D03",
+  "domain": "Electrical microgrid",
+  "contract_status": "RETROSPECTIVE_SOURCE_REANALYSIS_MODEL_ONLY",
+  "claim_scope": "whole_product_peak_superiority",
+  "service_quantity_unit": "delivered MWh",
+  "capacity_unit": "MW sustained",
+  "capacity_period_seconds": 3600,
+  "minimum_duration_seconds": 259200,
+  "duration_status": "PROPOSED_TEST_REQUIREMENT_NOT_INDUSTRY_STANDARD",
+  "minimum_intervals": 3,
+  "full_load_min_fraction": 0.98,
+  "minimum_qualified_service_fraction": 1.0,
+  "warmup_policy": "Exclude registered warmup; retain complete post-warmup observations.",
+  "workload": "Matched islanded load shape, source availability and disturbance cases, with demand above delivered capacity.",
+  "resource_constraints": "Same generation, line limits, batteries, initial SOC, forecasts and external energy.",
+  "quality_constraints_description": "Frequency/voltage and protection limits where physical; zero energy duplication and registered ENS ceiling.",
+  "quality_constraints": [
+    {
+      "metric_id": "absolute_conservation_residual",
+      "direction": "upper",
+      "limit": 1e-06,
+      "status": "ORIGINAL_SOURCE_PROTOCOL_LIMIT"
+    }
+  ],
+  "followup_requirements": "At least 72 hours and complete registered SOC cycles.",
+  "reserve_policy": "preserve_terminal",
+  "soc_cycle_exception": "Only declared normalized SOC cycles; every cycle closes without net depletion.",
+  "minimum_independent_clusters": 8,
+  "cluster_unit": "Independent workload/site/event/seed units frozen before outcomes; repeated cycles are not independent.",
+  "peak_requirement": "Observed sustained pass and actual higher-load saturation/failure bracket for each system, or independently checked analytical upper bound.",
+  "strict_performance_vector": [
+    {
+      "metric_id": "capacity",
+      "direction": "higher",
+      "margin": 0.0,
+      "unit": "MW sustained"
+    },
+    {
+      "metric_id": "quality_fraction",
+      "direction": "higher",
+      "margin": 0.0,
+      "unit": "fraction",
+      "upper_bound": 1.0
+    },
+    {
+      "metric_id": "cost_per_qualified",
+      "direction": "lower",
+      "margin": 0.0,
+      "unit": "matched currency per completed qualified unit",
+      "lower_bound": 0.0
+    }
+  ],
+  "vector_status": "CONSERVATIVE_ALL_COMPONENTS_STRICT_GOAL; no weighted aggregate and no silent relaxation to noninferiority.",
+  "required_user_version": null,
+  "required_user_build": null,
+  "cost_unit": null,
+  "capacity_monotonicity": {
+    "status": "NOT_YET_JUSTIFIED",
+    "evidence_artifact": null
+  },
+  "frozen_metadata": null,
+  "seal": null,
+  "comparators": [
+    {
+      "comparator_id": "D03_C01",
+      "product_name": "EcoStruxure Microgrid Advisor",
+      "vendor": "Schneider Electric",
+      "required_version": null,
+      "required_build": null,
+      "version_status": "EXECUTED_BUILD_NOT_VERIFIED",
+      "documentation_version_observed": "EMA V4 documentation",
+      "leadership_status": "CANDIDATE_NOT_RANKED",
+      "leadership_evidence": null,
+      "current_as_of": "2026-12-10",
+      "whole_product_task_match": "NOT_ESTABLISHED",
+      "official_source_url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+      "additional_official_source": "https://www.se.com/us/en/download/document/DOCA0369EN/",
+      "execution_status": "NOT_RUN",
+      "task_scope_note": "An optimizer simulation is an engineering reference; an EcoStruxure claim requires actual product outputs."
+    }
+  ],
+  "public_reference_context": [
+    {
+      "reference_id": "R003",
+      "public_product": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+      "public_measurement": "Energy bill saving: [20,30] percent range",
+      "source_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+      "evidence_type": "VENDOR_EXPECTED_SYSTEM_RANGE",
+      "conditions": "Manufacturer typical-system claim; includes onsite energy assets and tariff optimization, not solely controller gain; no matched islanded demand shortage test or peak-load rate.",
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "mapping_status": "REFERENCE_CONTEXT_NOT_AN_EXECUTED_TARGET_OR_AUTOMATIC_PRODUCT_EQUIVALENCE"
+    }
+  ],
+  "archived_user_metric": {
+    "primary_modeled_result_from_table_5": "75.8% lower composite penalty",
+    "secondary_result_or_comparator_from_table_5": "Equal-information controller tied",
+    "manuscript_table": "Table 5, pages 20-21",
+    "data_type": "reported simulated/model-based endpoint"
+  },
+  "numeric_gate_note": "The original protocol and present reanalysis both retain the fixed assets; no physical voltage/frequency validation exists."
+}

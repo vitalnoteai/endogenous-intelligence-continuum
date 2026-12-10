@@ -1,0 +1,189 @@
+{
+  "completed_at_utc": "2026-12-10T20:47:49.102252+00:00",
+  "calibration_cases": 900,
+  "final_cases": 120,
+  "failed_cases": 0,
+  "all_guardrails_passed": true,
+  "official_source_commit": "227bca87ee9b0e083ee262baf77908e38ba378a0",
+  "adapter_sha256": "22d9589f0ed036fafe6b8b788672649ea336ba32bcb692e5ef93ddb559e8efc2",
+  "commercial_products_executed": 0,
+  "arms": {
+    "source_rule_fixed": {
+      "mean_yield_t_ha": 5.8784213228132165,
+      "mean_gross_water_mm": 175.0,
+      "cases": 24,
+      "parameters": {
+        "policy": "source_rule",
+        "horizon": 2
+      }
+    },
+    "reserve_shortfall_tuned": {
+      "mean_yield_t_ha": 10.69606726902767,
+      "mean_gross_water_mm": 175.0,
+      "cases": 24,
+      "parameters": {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.5
+      }
+    },
+    "native_raw80": {
+      "mean_yield_t_ha": 10.624121958976348,
+      "mean_gross_water_mm": 172.77499999999998,
+      "cases": 24,
+      "parameters": {
+        "policy": "native_raw",
+        "raw_threshold": 80
+      }
+    },
+    "native_raw_tuned": {
+      "mean_yield_t_ha": 10.691540861120748,
+      "mean_gross_water_mm": 175.0,
+      "cases": 24,
+      "parameters": {
+        "policy": "native_raw",
+        "raw_threshold": 64.375
+      }
+    },
+    "native_forecast_tuned": {
+      "mean_yield_t_ha": 10.713108225586216,
+      "mean_gross_water_mm": 175.0,
+      "cases": 24,
+      "parameters": {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 60
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "native_forecast_tuned",
+      "mean_yield_difference_t_ha": -0.017040956558547354,
+      "yield_difference_95pct_ci": [
+        -0.025694979435411026,
+        -0.008576129697095796
+      ],
+      "mean_gross_water_difference_mm": 0.0,
+      "water_difference_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "yield_lower_one_sided_95pct": -0.02448819057116699,
+      "water_upper_one_sided_95pct": 0.0,
+      "joint_success": false,
+      "case_wins": 4,
+      "case_ties": 0,
+      "case_losses": 20,
+      "weather_years": 8,
+      "soil_cases": 24,
+      "year_mean_yield_differences": {
+        "1995": -0.017667032346692462,
+        "1996": -0.0010765864087124062,
+        "1997": -0.039483674174476846,
+        "1998": -0.008855847683152026,
+        "1999": -0.014883375733993157,
+        "2000": -0.03064790513064312,
+        "2001": -0.021990787089404645,
+        "2002": -0.0017224439013041604
+      }
+    },
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "native_raw_tuned",
+      "mean_yield_difference_t_ha": 0.004526407906919234,
+      "yield_difference_95pct_ci": [
+        -0.012821146433665312,
+        0.023294330102354044
+      ],
+      "mean_gross_water_difference_mm": 0.0,
+      "water_difference_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "yield_lower_one_sided_95pct": -0.010551030890953772,
+      "water_upper_one_sided_95pct": 0.0,
+      "joint_success": false,
+      "case_wins": 4,
+      "case_ties": 0,
+      "case_losses": 20,
+      "weather_years": 8,
+      "soil_cases": 24,
+      "year_mean_yield_differences": {
+        "1995": 0.04142286385032238,
+        "1996": 0.02811294249066935,
+        "1997": -0.005702808912017095,
+        "1998": -0.02240063370215199,
+        "1999": 0.041249303398429284,
+        "2000": -0.026124866317510726,
+        "2001": -0.013599730911229457,
+        "2002": -0.00674580664115787
+      }
+    },
+    {
+      "left": "source_rule_fixed",
+      "right": "native_raw80",
+      "mean_yield_difference_t_ha": -4.745700636163132,
+      "yield_difference_95pct_ci": [
+        -5.859738368086191,
+        -3.2617229605605
+      ],
+      "mean_gross_water_difference_mm": 2.225000000000017,
+      "water_difference_95pct_ci": [
+        0.0,
+        6.6750000000000504
+      ],
+      "yield_lower_one_sided_95pct": -5.733989026576744,
+      "water_upper_one_sided_95pct": 6.6750000000000504,
+      "joint_success": false,
+      "case_wins": 2,
+      "case_ties": 0,
+      "case_losses": 22,
+      "weather_years": 8,
+      "soil_cases": 24,
+      "year_mean_yield_differences": {
+        "1995": -4.276694999128881,
+        "1996": -4.758690703597645,
+        "1997": -4.862273994420234,
+        "1998": -6.654567656977264,
+        "1999": -5.765024469577152,
+        "2000": -4.916361878174816,
+        "2001": -6.5577650442333075,
+        "2002": -0.17422634319576247
+      }
+    },
+    {
+      "left": "reserve_shortfall_tuned",
+      "right": "source_rule_fixed",
+      "mean_yield_difference_t_ha": 4.817645946214452,
+      "yield_difference_95pct_ci": [
+        3.3252508700639605,
+        5.933916728129123
+      ],
+      "mean_gross_water_difference_mm": 0.0,
+      "water_difference_95pct_ci": [
+        0.0,
+        0.0
+      ],
+      "yield_lower_one_sided_95pct": 3.6074603490867574,
+      "water_upper_one_sided_95pct": 0.0,
+      "joint_success": true,
+      "case_wins": 22,
+      "case_ties": 0,
+      "case_losses": 2,
+      "weather_years": 8,
+      "soil_cases": 24,
+      "year_mean_yield_differences": {
+        "1995": 4.373280847691508,
+        "1996": 4.842912652598812,
+        "1997": 4.877341204068194,
+        "1998": 6.7761363464114455,
+        "1999": 5.76345341178106,
+        "2000": 5.0095429201553925,
+        "2001": 6.6708754457837,
+        "2002": 0.22762474122550516
+      }
+    }
+  ]
+}

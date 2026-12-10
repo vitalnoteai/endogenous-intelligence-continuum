@@ -1,0 +1,266 @@
+{
+  "title": "Primary public benchmark references: computing, energy, water and materials",
+  "as_of": "2026-12-10",
+  "selection": "Strong relevant quantitative primary-source results found; upper bounds, case results and product specifications retain their original scope. Not an exhaustive global-best certification.",
+  "records": [
+    {
+      "domain_id": "D01",
+      "product": "Claude Opus 5 with Mini-SWE-agent, Vals AI evaluation",
+      "metric": "SWE-bench Verified tasks resolved",
+      "value": 97.0,
+      "unit": "percent of 500 benchmark tasks",
+      "baseline": "Same Vals evaluator; DeepSeek V4 Pro 0813 96.4%, GPT-5.6 Sol96.2%",
+      "conditions": "Archived board updated2026-09-01; $1.29/test, 9m37s/test, reported1.09m tokens/test. The repository has no SWE-bench run. This is benchmark-specific leadership, not all scientific invention.",
+      "evidence_type": "PRIMARY_EVALUATOR_MEASUREMENT",
+      "primary_url": "https://www.vals.ai/benchmarks/swebench",
+      "source_ref": "turn762963782view1",
+      "publication_date": "2026-09-01",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "FIRST_ON_THIS_ARCHIVED_EVALUATOR_BOARD_AS_OF_2026-09-01",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {}
+    },
+    {
+      "domain_id": "D02",
+      "product": "Google GKE Inference Gateway Predictive Latency Boost",
+      "metric": "Time-to-first-token reduction",
+      "value": 70,
+      "unit": "percent, up to",
+      "baseline": "Heuristic routing versus real-time capacity-aware routing",
+      "conditions": "Vendor Next26 announcement; workload distribution, peak admission rate and full denominator not given in this statement. Different endpoint from authored queue penalty.",
+      "evidence_type": "VENDOR_PRODUCT_BENCHMARK_CLAIM",
+      "primary_url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+      "source_ref": "turn256170800search0",
+      "publication_date": "2026-04",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "status": "NEWER_RELEVANT_INFERENCE_REFERENCE_REPLACES_FEATURE_ONLY_AUTOSCALER_LISTING"
+      }
+    },
+    {
+      "domain_id": "D03",
+      "product": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+      "metric": "Energy bill saving",
+      "value": [
+        20,
+        30
+      ],
+      "unit": "percent range",
+      "baseline": "Predeployment energy bill",
+      "conditions": "Manufacturer typical-system claim; includes onsite energy assets and tariff optimization, not solely controller gain; no matched islanded demand shortage test or peak-load rate.",
+      "evidence_type": "VENDOR_EXPECTED_SYSTEM_RANGE",
+      "primary_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+      "source_ref": "turn255725105search16",
+      "publication_date": "2026",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "documented_upper_bound": 30,
+        "upper_bound_source": "https://download.se.com/files?p_Doc_Ref=E-Guide-Water&p_File_Name=EGuide_Water_sup.pdf&p_enDocType=User+guide"
+      }
+    },
+    {
+      "domain_id": "D04",
+      "product": "Bentley OpenFlows WaterGEMS, Copasa Brasilandia de Minas",
+      "metric": "Specific electricity use",
+      "value": {
+        "before": 0.3748,
+        "after": 0.229,
+        "calculated_reduction_percent": 38.90074706510139
+      },
+      "unit": "kWh per cubic metre",
+      "baseline": "Same utility before hydraulic optimization",
+      "conditions": "Vendor-published named operational case; flow capacity also+22.9%; equipment and operating changes included. No common network/pressure/demand input with source D04.",
+      "evidence_type": "VENDOR_CUSTOMER_CASE",
+      "primary_url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+      "source_ref": "turn887653944view3",
+      "publication_date": "2025-10-01",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "cost_BRL_per_m3_before": 0.3561,
+        "cost_BRL_per_m3_after": 0.2176,
+        "flow_capacity_increase_percent": 22.9
+      }
+    },
+    {
+      "domain_id": "D05",
+      "product": "Floating evaporation covers: primary multi-season field experiment",
+      "metric": "Evaporation suppression",
+      "value": [
+        50,
+        80
+      ],
+      "unit": "percent range",
+      "baseline": "Two uncovered controls versus six covered reservoirs",
+      "conditions": "Eight13.5m2 reservoirs,1.5m deep;91%cover;2.5years; cover type/colour mattered. Physical intervention reference, not HEC-ResSim performance or entire water-recovery system.",
+      "evidence_type": "PRIMARY_PEER_REVIEWED_FIELD_STUDY",
+      "primary_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+      "source_ref": "turn467670628search5",
+      "publication_date": "2021-03-15",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {}
+    },
+    {
+      "domain_id": "D05",
+      "product": "Los Angeles Department of Water and Power shade balls",
+      "metric": "Evaporation saving estimate",
+      "value": 90,
+      "unit": "percent, up to",
+      "baseline": "Fully uncovered reservoir",
+      "conditions": "Agency estimate for full coverage, not measured universal suppression. Initial capital and water-quality intervention are bundled.",
+      "evidence_type": "OPERATOR_ESTIMATE",
+      "primary_url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+      "source_ref": "turn311758168search3",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "leadership_note": "Public operational reference, not commercial software ranking"
+      }
+    },
+    {
+      "domain_id": "D06",
+      "product": "Giatec SmartMix, Angelle Materials first batch",
+      "metric": "Cement and overall cost reduction",
+      "value": {
+        "cement_percent": 27,
+        "overall_cost_percent": 13
+      },
+      "unit": "percent relative reduction",
+      "baseline": "Angelle pre-optimization mix",
+      "conditions": "Named first-batch producer testimonial published2022 and retained on current vendor pages; strength target/complete recipe/uncertainty absent. Current main page also reports around10% average material reduction on optimized first-year mixes.",
+      "evidence_type": "VENDOR_NAMED_CUSTOMER_TESTIMONIAL",
+      "primary_url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+      "source_ref": "turn255725105search8",
+      "publication_date": "2022",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "current_corroborating_url": "https://info.giatecscientific.com/smartmix-data-visibility",
+        "current_mean_material_reduction_percent": 10,
+        "current_mean_source": "https://www.giatecscientific.com/products/software/smartmix/"
+      }
+    },
+    {
+      "domain_id": "D13",
+      "product": "GE Vernova GridOS ADMS, unnamed US utility",
+      "metric": "Customer minutes interrupted avoided annually",
+      "value": 150000000,
+      "unit": "customer-minutes per year, over",
+      "baseline": "Utility estimated counterfactual interruptions",
+      "conditions": "Vendor says over150M CMI/year and over$175M interruption-cost estimate in one year. Customer count, feeder scope and exact build absent; distribution-level result differs from source national transmission GW shortfall.",
+      "evidence_type": "VENDOR_CUSTOMER_OUTCOME_CLAIM",
+      "primary_url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+      "source_ref": "turn311758168search1",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "avoided_interruption_cost_USD": 175000000,
+        "leadership_evidence": "Source cites Guidehouse Q12023 ADMS leaderboard; no2026 category-wide performance ranking established"
+      }
+    },
+    {
+      "domain_id": "D14",
+      "product": "IBM Turbonomic, Evides",
+      "metric": "Cloud expenditure reduction",
+      "value": 43,
+      "unit": "percent",
+      "baseline": "Predeployment cloud spending",
+      "conditions": "43% total cloud-cost reduction in three months, with cloud footprint growing8%; customer estimates a25% reduction in total cloud spend attributable to the solution alone. Not a matched data-center physical energy or node-hour shortage experiment.",
+      "evidence_type": "VENDOR_NAMED_CUSTOMER_CASE",
+      "primary_url": "https://www.ibm.com/case-studies/evides",
+      "source_ref": "turn561638221view2",
+      "publication_date": "2025 copyright",
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "customer_attributed_solution_only_reduction_percent": 25,
+        "cloud_footprint_increase_percent": 8
+      }
+    },
+    {
+      "domain_id": "D15",
+      "product": "Tesla Megapack, published4-hour order configuration",
+      "metric": "Round-trip efficiency",
+      "value": 93.7,
+      "unit": "percent",
+      "baseline": "Energy out divided by energy in; manufacturer stated product metric",
+      "conditions": "979kW/3916kWh per unit,480VAC; not identical to source1.147MWh cells/200kW duty/SOC window. Product ordering page gives2-hour variant92.0%; latest Megablock separately advertises up to91% at system/MV boundary. Do not mix boundaries.",
+      "evidence_type": "MANUFACTURER_PRODUCT_SPECIFICATION",
+      "primary_url": "https://www.tesla.com/megapack/design",
+      "source_ref": "turn887653944view1",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "rated_power_kW": 979,
+        "rated_energy_kWh": 3916,
+        "duration_hours": 4,
+        "two_hour_RTE_percent": 92.0,
+        "peak_boundary": "Rated four-hour product specification; no matched local hardware execution",
+        "latest_system_url": "https://www.tesla.com/megapack",
+        "latest_system_RTE_up_to_percent": 91
+      }
+    },
+    {
+      "domain_id": "D16",
+      "product": "Applied Materials SmartFactory Real Time Scheduling and Reporting",
+      "metric": "Wafer output per day increase",
+      "value": [
+        10,
+        15
+      ],
+      "unit": "percent range",
+      "baseline": "Unspecified customer predeployment dispatch",
+      "conditions": "Vendor product performance claims; separate50% time/variability-cycle reduction and99%operator conformance. Fab capacity/node/recipe/equipment/observation window absent. Source simulated triple-disturbance5.21% gain uses a different reference.",
+      "evidence_type": "VENDOR_PRODUCT_PERFORMANCE_CLAIM",
+      "primary_url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+      "source_ref": "turn561638221view0",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "product_build": "not specified unless stated in product/conditions",
+      "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+      "peak_capacity_evidence": false,
+      "direct_comparison_allowed": false,
+      "extras": {
+        "cycle_time_variability_reduction_claim_percent": 50,
+        "operator_conformance_percent": 99,
+        "secondary_planning_claim": "SmartFactory Production Control:5-10%cycle time reduction;5-10%throughput;90-95%WIPprediction",
+        "secondary_url": "https://appliedsmartfactory.com/productivity-solutions/production-control/"
+      }
+    }
+  ]
+}

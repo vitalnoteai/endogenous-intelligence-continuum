@@ -1,0 +1,1435 @@
+{
+  "receipts": [
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_20p4_native_beam",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid native_beam",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_20p4_native_beam_trace.json",
+        "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/native_beam.json",
+          "sha256": "bc46e8ae70c3816f71a7b50f93a421c7bd973a08bd4fdc0b0e5d4716fc01825b",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/input.json",
+          "sha256": "f742c5172803b7e976c3693000457e258dfd01484d5262268e059d493597509c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_20p4_direct_original",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid direct_original",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_20p4_direct_original_trace.json",
+        "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/direct_original.json",
+          "sha256": "e4cf4942a1363b76e0ff71b770d89e88d88992a6a577d5d84589d991539bbecc",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/input.json",
+          "sha256": "f742c5172803b7e976c3693000457e258dfd01484d5262268e059d493597509c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_20p4_exact_revision",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "user",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid exact_revision",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_20p4_exact_revision_trace.json",
+        "sha256": "ed92f5210db681bf1099c035db24b3e36f0dfbccc73dfc5c3197efb83f8585b6"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/exact_revision.json",
+          "sha256": "7d49aad321f40b1eacffe30ec0217cad792bd00ea9ae8b38efaa63b2cb72e083",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/input.json",
+          "sha256": "f742c5172803b7e976c3693000457e258dfd01484d5262268e059d493597509c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_24p0_native_beam",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid native_beam",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_24p0_native_beam_trace.json",
+        "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/native_beam.json",
+          "sha256": "a2aa7b422d3e4d2ef3d11d174907647564efcbb885c614745676b58a196798c7",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/input.json",
+          "sha256": "ed2b03a0f7e70542808612bacb7e979cfd175659e85c0f59faa8f6b0fd35b6e8",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_24p0_direct_original",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid direct_original",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_24p0_direct_original_trace.json",
+        "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/direct_original.json",
+          "sha256": "76cdd80320e6d6a57584ee6ee3af226d5ad54e2e63e61216517c5db2e4064787",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/input.json",
+          "sha256": "ed2b03a0f7e70542808612bacb7e979cfd175659e85c0f59faa8f6b0fd35b6e8",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_24p0_exact_revision",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "user",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid exact_revision",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_24p0_exact_revision_trace.json",
+        "sha256": "64b8dc1395ce55f4a12742c2bf96626e9b06107cf5de3bf06430f723e1c75143"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/exact_revision.json",
+          "sha256": "a1a07cba3a4084fd8c318fdaba35654f4fc1cec1650d31f1268bda0129dfbb84",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/input.json",
+          "sha256": "ed2b03a0f7e70542808612bacb7e979cfd175659e85c0f59faa8f6b0fd35b6e8",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_27p2_native_beam",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid native_beam",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_27p2_native_beam_trace.json",
+        "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/native_beam.json",
+          "sha256": "e66a2d3b8936f82c57b1714ac7d703e6af6dc8a2561de8fa5643cdfb172dc69b",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/input.json",
+          "sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_27p2_direct_original",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid direct_original",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_27p2_direct_original_trace.json",
+        "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/direct_original.json",
+          "sha256": "1c4815b8f0940ac3ebefe7b7397c44cedc1aa20bca0ffedd8114a3efbeefacd7",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/input.json",
+          "sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_27p2_exact_revision",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "user",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid exact_revision",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_27p2_exact_revision_trace.json",
+        "sha256": "50bc9e45c8f8195c87f70925db27eb862a848e5658360ae60efa187804c50ebc"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/exact_revision.json",
+          "sha256": "5ed4a05568009ad29c7e9117d0c37c3e024207abf9e15662b6d46b72aa7147d5",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/input.json",
+          "sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_37p4_native_beam",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid native_beam",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_37p4_native_beam_trace.json",
+        "sha256": "274947a2918ca1198c25195c84e06d4acf766ac14c85061facbb0a9969fd6637"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/native_beam.json",
+          "sha256": "d801202fb4273457cbe6543c8ab731bb26d655b544825a6d03f88392722f9009",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/input.json",
+          "sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_37p4_direct_original",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "comparator",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid direct_original",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_37p4_direct_original_trace.json",
+        "sha256": "c9840c89c7adb1308e508a78d4712e16faaa665f57e61c30e55b42ad7af8cfdc"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/direct_original.json",
+          "sha256": "46253e67787bf2e39c7015e2de79a7fba5b4c28eededabc7df39506c1119da51",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/input.json",
+          "sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D03_sustained_37p4_exact_revision",
+      "domain_id": "D03",
+      "comparator_id": "D03_C01",
+      "system_role": "user",
+      "system_kind": "model_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "identity": {
+        "product_name": "Authored microgrid exact_revision",
+        "version": "source revision 2026-12-10",
+        "build": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "build_hash_status": "AUTHOR_HELD_SOURCE_NOT_VERIFIED_IN_PUBLIC_CHECKOUT"
+      },
+      "author_held_source": {
+        "domain_id": "D03",
+        "source_identifier": "physical/source/systems_experiment.py",
+        "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "deterministic_capacity_sweep_one_model",
+      "independence": {
+        "status": "DETERMINISTIC_LOAD_SWEEP_NOT_INDEPENDENT_REPLICATION",
+        "unit_id": "deterministic_capacity_sweep_one_model"
+      },
+      "contract_sha256": "4b0955e3cd9b21cc4cfb26131e96ca3190b6b8685ad1bee00344199e1121fbcb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d03_sustained_37p4_exact_revision_trace.json",
+        "sha256": "53419190119be922d8ab5079a01330d37d6c065302e21776afc7f03848f943da"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/exact_revision.json",
+          "sha256": "b0448bb48a76762626d2cfa6a9865ee1662cd1fc17c9bb5175493c89c3962f67",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/input.json",
+          "sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c",
+          "role": "input"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/protocol.json",
+          "sha256": "6848b4dca0f7eca3e6a59f451e7763931120a57b05bbb5588a7e5aff2f42ad02",
+          "role": "original_protocol"
+        },
+        {
+          "path": "native_evidence/physical/revision_results/seal.json",
+          "sha256": "1855fc0608108b811f7682fcb8f8854b8e4130fe428cddd812314eae2f4d87fe",
+          "role": "original_seal"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "The comparator target remains unexecuted. These are actual native-model runs, not EcoStruxure runs."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_BCSO_selected_peak_0.75",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_BCSO_selected_peak_0.75_snapshot.json",
+        "sha256": "ee4c0e17fd23fddeafe8d3deff626646d658013ac5069ea24f66fcd395e47de1"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_BCSO_selected_peak_1.0",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_BCSO_selected_peak_1.0_snapshot.json",
+        "sha256": "83984c05c68aaa850793830b81fc8e42c8f636da31df232d3f9655f5381bca9c"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_BCSO_selected_peak_1.25",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_BCSO_selected_peak_1.25_snapshot.json",
+        "sha256": "816596e6befcbec857f478dc27f8f080c59fe5c307daa58d6d0f9fb4dd0dd90e"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_BCSO_selected_peak_1.5",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_BCSO_selected_peak_1.5_snapshot.json",
+        "sha256": "e23abf6f6eed56304b102d045b03fb17b7e662c7538a5c1a65d7c2077cdf3e5b"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_BCSO_selected_peak_2.0",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_BCSO_selected_peak_2.0_snapshot.json",
+        "sha256": "b97b849efce1245302b217f3849ecc09b1531db5bb7d93e8e7b18e046d97c914"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_authored_matched_reference_peak_0.75",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_authored_matched_reference_peak_0.75_snapshot.json",
+        "sha256": "fcf7a68b68447946198bcbe21bd6e9f7bfd5d3901131932a1e54a2cb70df980a"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_authored_matched_reference_peak_1.0",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_authored_matched_reference_peak_1.0_snapshot.json",
+        "sha256": "3fc4db7f2f446b71745eef95cf99610b361c7f75cfbe28a073e0390c6fbe7816"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_authored_matched_reference_peak_1.25",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_authored_matched_reference_peak_1.25_snapshot.json",
+        "sha256": "196a13a6a25fb2252023ebd961f297b01cfca75983e4f123dcc3b647ff66e8e6"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_authored_matched_reference_peak_1.5",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_authored_matched_reference_peak_1.5_snapshot.json",
+        "sha256": "883180792f6aba562c38f02e68620c028bacccfeb3b0a2e72f82c751db38a7d5"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    },
+    {
+      "schema_version": "peak-receipt/1.0",
+      "run_id": "D13_884299_authored_matched_reference_peak_2.0",
+      "domain_id": "D13",
+      "comparator_id": "D13_C01",
+      "system_role": "user",
+      "system_kind": "optimization_component",
+      "measurement_scope": "model_component",
+      "execution_origin": "actual_source_simulation",
+      "author_held_source": {
+        "domain_id": "D13",
+        "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+        "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+        "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+        "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+      },
+      "identity": {
+        "product_name": "Public HiGHS matrix-reset dispatch component",
+        "version": "HiGHS 1.16.1",
+        "build": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc"
+      },
+      "run_started_at": null,
+      "run_finished_at": null,
+      "cluster_id": "single_static_seed_884299",
+      "independence": {
+        "status": "STATIC_DETERMINISTIC_SWEEP",
+        "unit_id": "single_static_seed_884299"
+      },
+      "contract_sha256": "c12832f76855cb0b859714f7e69e341cb6faba6b85f78872f377ba3beaf076bb",
+      "matched": {},
+      "matched_artifacts": {},
+      "identity_artifacts": [],
+      "trace_artifact": {
+        "path": "examples/d13_884299_authored_matched_reference_peak_2.0_snapshot.json",
+        "sha256": "a595b8310840943affb7ce1298b47ff6157c4279841b9505db2e3c5a4ca004a3"
+      },
+      "native_artifacts": [
+        {
+          "path": "native_evidence/grid_matrix_reuse/results/peak_capacity_raw.json",
+          "sha256": "7c7593391196926993edbdc8d27ab7291cdfa9742d01befe7c0bb9f70ad1851a",
+          "role": "run_output"
+        },
+        {
+          "path": "native_evidence/grid_matrix_reuse/PROTOCOL.json",
+          "sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+          "role": "original_protocol"
+        },
+        {
+          "path": "CAPACITY_ASSUMPTIONS.json",
+          "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc",
+          "role": "public_resource_assumptions"
+        }
+      ],
+      "normalizer_artifact": {
+        "path": "reanalyse_existing.py",
+        "sha256": "37fde79cfa54d7a6962e9f3886024b25b7e37e527bfc3cfd3c56c84034b432d8"
+      },
+      "scope_note": "Neither arm is Siemens Spectrum Power. No chronological sustained throughput was measured."
+    }
+  ],
+  "purpose": "Actual source-derived examples; every receipt is explicitly model/component evidence and cannot qualify a market claim."
+}

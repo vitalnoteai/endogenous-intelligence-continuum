@@ -1,0 +1,9 @@
+model,start,contrast,mean_difference,ci95_low,ci95_high,lineages_favor_upgrade,total_lineages,descriptive_direction
+original,reference,upgrade_minus_ocrir_retention,0.9176118077735762,0.6419316548198726,1.2965924002987856,4,4,positive_interval
+original,reference,upgrade_minus_scipy_differential_evolution,0.0,0.0,0.0,0,4,exact_tie
+original,retained,upgrade_minus_ocrir_retention,-0.3882056449609845,-0.5478681717685376,-0.2407156908187798,0,4,negative_interval
+original,retained,upgrade_minus_scipy_differential_evolution,0.0,0.0,0.0,0,4,exact_tie
+alternative_detection,reference,upgrade_minus_ocrir_retention,-0.5460604524108457,-1.382869885608795,0.3538759829496215,1,4,inconclusive_interval
+alternative_detection,reference,upgrade_minus_scipy_differential_evolution,0.0,0.0,0.0,0,4,exact_tie
+alternative_detection,retained,upgrade_minus_ocrir_retention,-0.48420625336997725,-0.6116639841551093,-0.30545009173002174,0,4,negative_interval
+alternative_detection,retained,upgrade_minus_scipy_differential_evolution,0.0,0.0,0.0,0,4,exact_tie

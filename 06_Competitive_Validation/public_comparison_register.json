@@ -1,0 +1,1905 @@
+{
+  "title": "Public competitor evidence compared with the pinned thirty-domain research atlas",
+  "as_of": "2026-12-10",
+  "repository": "https://github.com/vitalnoteai/endogenous-intelligence-continuum",
+  "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+  "source_atlas_sha256": "4512a6a53150f339d3c650adbf84fed07850a37e1ea277f1a219d029a4020cda",
+  "selection_rule": "Strong relevant quantitative primary sources located, preserving upper bounds, dates, baselines and conditions. This is not an exhaustive current market-ranking exercise. No relative superiority is computed between unmatched studies.",
+  "domains": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "repository_result": "15 tests passed",
+      "repository_tradeoff_or_comparator": "Task-success advantage not quantified",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D01",
+          "product": "Claude Opus 5 with Mini-SWE-agent, Vals AI evaluation",
+          "metric": "SWE-bench Verified tasks resolved",
+          "value": 97.0,
+          "unit": "percent of 500 benchmark tasks",
+          "baseline": "Same Vals evaluator; DeepSeek V4 Pro 0813 96.4%, GPT-5.6 Sol96.2%",
+          "conditions": "Archived board updated2026-09-01; $1.29/test, 9m37s/test, reported1.09m tokens/test. The repository has no SWE-bench run. This is benchmark-specific leadership, not all scientific invention.",
+          "evidence_type": "PRIMARY_EVALUATOR_MEASUREMENT",
+          "primary_url": "https://www.vals.ai/benchmarks/swebench",
+          "source_ref": "turn762963782view1",
+          "publication_date": "2026-09-01",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "FIRST_ON_THIS_ARCHIVED_EVALUATOR_BOARD_AS_OF_2026-09-01",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {},
+          "normalized_display_name": "Claude Opus 5 with Mini-SWE-agent, Vals AI evaluation",
+          "normalized_display_measurement": "SWE-bench Verified tasks resolved: 97.0 percent of 500 benchmark tasks",
+          "normalized_primary_url": "https://www.vals.ai/benchmarks/swebench",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "repository_result": "84.8% lower composite penalty",
+      "repository_tradeoff_or_comparator": "Information-matched controller tied",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D02",
+          "product": "Google GKE Inference Gateway Predictive Latency Boost",
+          "metric": "Time-to-first-token reduction",
+          "value": 70,
+          "unit": "percent, up to",
+          "baseline": "Heuristic routing versus real-time capacity-aware routing",
+          "conditions": "Vendor Next26 announcement; workload distribution, peak admission rate and full denominator not given in this statement. Different endpoint from authored queue penalty.",
+          "evidence_type": "VENDOR_PRODUCT_BENCHMARK_CLAIM",
+          "primary_url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+          "source_ref": "turn256170800search0",
+          "publication_date": "2026-04",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "status": "NEWER_RELEVANT_INFERENCE_REFERENCE_REPLACES_FEATURE_ONLY_AUTOSCALER_LISTING"
+          },
+          "normalized_display_name": "Google GKE Inference Gateway Predictive Latency Boost",
+          "normalized_display_measurement": "Time-to-first-token reduction: 70 percent, up to",
+          "normalized_primary_url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "repository_result": "75.8% lower composite penalty",
+      "repository_tradeoff_or_comparator": "Equal-information controller tied",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D03",
+          "product": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+          "metric": "Energy bill saving",
+          "value": [
+            20,
+            30
+          ],
+          "unit": "percent range",
+          "baseline": "Predeployment energy bill",
+          "conditions": "Manufacturer typical-system claim; includes onsite energy assets and tariff optimization, not solely controller gain; no matched islanded demand shortage test or peak-load rate.",
+          "evidence_type": "VENDOR_EXPECTED_SYSTEM_RANGE",
+          "primary_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+          "source_ref": "turn255725105search16",
+          "publication_date": "2026",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "documented_upper_bound": 30,
+            "upper_bound_source": "https://download.se.com/files?p_Doc_Ref=E-Guide-Water&p_File_Name=EGuide_Water_sup.pdf&p_enDocType=User+guide"
+          },
+          "normalized_display_name": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+          "normalized_display_measurement": "Energy bill saving: [20,30] percent range",
+          "normalized_primary_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "repository_result": "72.1% lower composite penalty",
+      "repository_tradeoff_or_comparator": "Synthetic design comparison",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D04",
+          "product": "Bentley OpenFlows WaterGEMS, Copasa Brasilandia de Minas",
+          "metric": "Specific electricity use",
+          "value": {
+            "before": 0.3748,
+            "after": 0.229,
+            "calculated_reduction_percent": 38.90074706510139
+          },
+          "unit": "kWh per cubic metre",
+          "baseline": "Same utility before hydraulic optimization",
+          "conditions": "Vendor-published named operational case; flow capacity also+22.9%; equipment and operating changes included. No common network/pressure/demand input with source D04.",
+          "evidence_type": "VENDOR_CUSTOMER_CASE",
+          "primary_url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+          "source_ref": "turn887653944view3",
+          "publication_date": "2025-10-01",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "cost_BRL_per_m3_before": 0.3561,
+            "cost_BRL_per_m3_after": 0.2176,
+            "flow_capacity_increase_percent": 22.9
+          },
+          "normalized_display_name": "Bentley OpenFlows WaterGEMS, Copasa Brasilandia de Minas",
+          "normalized_display_measurement": "Specific electricity use: {\"before\":0.3748,\"after\":0.229,\"calculated_reduction_percent\":38.90074706510139} kWh per cubic metre",
+          "normalized_primary_url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "repository_result": "Energy -16.95%; evaporation -25.65%",
+      "repository_tradeoff_or_comparator": "Capital cost +42.2%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D05",
+          "product": "Floating evaporation covers: primary multi-season field experiment",
+          "metric": "Evaporation suppression",
+          "value": [
+            50,
+            80
+          ],
+          "unit": "percent range",
+          "baseline": "Two uncovered controls versus six covered reservoirs",
+          "conditions": "Eight13.5m2 reservoirs,1.5m deep;91%cover;2.5years; cover type/colour mattered. Physical intervention reference, not HEC-ResSim performance or entire water-recovery system.",
+          "evidence_type": "PRIMARY_PEER_REVIEWED_FIELD_STUDY",
+          "primary_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+          "source_ref": "turn467670628search5",
+          "publication_date": "2021-03-15",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {},
+          "normalized_display_name": "Floating evaporation covers: primary multi-season field experiment",
+          "normalized_display_measurement": "Evaporation suppression: [50,80] percent range",
+          "normalized_primary_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "domain_id": "D05",
+          "product": "Los Angeles Department of Water and Power shade balls",
+          "metric": "Evaporation saving estimate",
+          "value": 90,
+          "unit": "percent, up to",
+          "baseline": "Fully uncovered reservoir",
+          "conditions": "Agency estimate for full coverage, not measured universal suppression. Initial capital and water-quality intervention are bundled.",
+          "evidence_type": "OPERATOR_ESTIMATE",
+          "primary_url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+          "source_ref": "turn311758168search3",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "leadership_note": "Public operational reference, not commercial software ranking"
+          },
+          "normalized_display_name": "Los Angeles Department of Water and Power shade balls",
+          "normalized_display_measurement": "Estimated Evaporation saving estimate: 90 percent, up to",
+          "normalized_primary_url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 2
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "repository_result": "Cement 427.5 to 160 kg/m^3",
+      "repository_tradeoff_or_comparator": "Strength +5.3%; matched optimizer tied",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D06",
+          "product": "Giatec SmartMix, Angelle Materials first batch",
+          "metric": "Cement and overall cost reduction",
+          "value": {
+            "cement_percent": 27,
+            "overall_cost_percent": 13
+          },
+          "unit": "percent relative reduction",
+          "baseline": "Angelle pre-optimization mix",
+          "conditions": "Named first-batch producer testimonial published2022 and retained on current vendor pages; strength target/complete recipe/uncertainty absent. Current main page also reports around10% average material reduction on optimized first-year mixes.",
+          "evidence_type": "VENDOR_NAMED_CUSTOMER_TESTIMONIAL",
+          "primary_url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+          "source_ref": "turn255725105search8",
+          "publication_date": "2022",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "current_corroborating_url": "https://info.giatecscientific.com/smartmix-data-visibility",
+            "current_mean_material_reduction_percent": 10,
+            "current_mean_source": "https://www.giatecscientific.com/products/software/smartmix/"
+          },
+          "normalized_display_name": "Giatec SmartMix, Angelle Materials first batch",
+          "normalized_display_measurement": "Cement and overall cost reduction: {\"cement_percent\":27,\"overall_cost_percent\":13} percent relative reduction",
+          "normalized_primary_url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "repository_result": "Laboratory wait burden -96.2%; mean net +$2.02M/scenario",
+      "repository_tradeoff_or_comparator": "Matched optimizer tied; overtime 1,784 to 119",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Johns Hopkins / GE Healthcare Capacity Command Center",
+          "version_or_release": "2016 implementation; software build unstated",
+          "metric": "Reported speed of bed assignment after ED admission decision",
+          "value": 30,
+          "unit": "percent faster (source wording)",
+          "direction": "higher speed",
+          "denominator": "Number of admissions and baseline assignment minutes not supplied",
+          "baseline": "Pre-command-center hospital process",
+          "test_conditions": "Single hospital, early operational before/after report; staffing/process changes included",
+          "evidence_date": "2016-10-26",
+          "evidence_type": "HOSPITAL_AUTHORED_PRESS_RELEASE",
+          "primary_url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+          "retrieved_ref": "turn401487932search24",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Related patient-flow task; per-patient bed assignment speed is not accumulated boarding patient-shifts. No matched external test.",
+          "supportable_wording": "Johns Hopkins reported bed assignment 30% faster after implementing its command center in 2016. The archived simulation uses accumulated waiting measures and does not establish an advantage over that installation.",
+          "normalized_display_name": "Johns Hopkins / GE Healthcare Capacity Command Center",
+          "normalized_display_measurement": "Reported speed of bed assignment after ED admission decision: 30 percent faster (source wording)",
+          "normalized_primary_url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D07/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/results/BENCHMARK_RESULTS.json",
+        "sha256": "aef4107923146b460a7c3c1712a7f48e14f785a42f0b2af0212c65d8a3af211f",
+        "locator": "holdout_summary; metadata",
+        "metrics": {
+          "bcso_structural": {
+            "ed_boarding_patient_shifts": 0.0,
+            "lab_wait_test_shifts": 23.9622,
+            "ed_wait_patient_shifts": 24968.2639
+          },
+          "matched_conventional_optimizer": {
+            "ed_boarding_patient_shifts": 0.0,
+            "lab_wait_test_shifts": 23.9622,
+            "ed_wait_patient_shifts": 24968.2639
+          },
+          "standard_integrated": {
+            "ed_boarding_patient_shifts": 3094.8595,
+            "lab_wait_test_shifts": 5786.1428,
+            "ed_wait_patient_shifts": 8379.8383
+          }
+        },
+        "conditions": "32 held-out illustrative scenarios; 180 eight-hour steps each",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "BCSO and the matched conventional optimizer are identical on these reported outcomes. Measured hospital data were not used."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "repository_result": "All-call response 130.08 to 85.38 min",
+      "repository_tradeoff_or_comparator": "Catastrophe still delayed",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "East of England Ambulance Service NHS Trust",
+          "version_or_release": "May 2026 operational report",
+          "metric": "Mean Category 1 ambulance response time",
+          "value": 497,
+          "unit": "seconds",
+          "direction": "lower",
+          "denominator": "Category 1 incidents in May 2026; incident count unstated",
+          "baseline": {
+            "May_2025_seconds": 505
+          },
+          "test_conditions": "Observed regional service performance; staffing, fleet and case-mix changes; no software attribution",
+          "evidence_date": "2026-06-11",
+          "evidence_type": "OPERATOR_REPORTED_OPERATIONAL_RESULT",
+          "primary_url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+          "retrieved_ref": "turn244606752view3",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Both concern response time, but the archive's critical-call mix, geography, demand and first-response definition are unmatched.",
+          "supportable_wording": "EEAST reported an 8-minute-17-second mean Category 1 response in May 2026. This is an operational reference, not an isolated dispatch-software benchmark.",
+          "normalized_display_name": "East of England Ambulance Service NHS Trust",
+          "normalized_display_measurement": "Mean Category 1 ambulance response time: 497 seconds",
+          "normalized_primary_url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D08/BCSO_UBSRL_Emergency_Response_DEV0042/results/FINAL_INDEPENDENT_RESULT.json",
+        "sha256": "7183bfe478fa38300347bc75b815975a65135d1e6d416891dbb178fb08450517",
+        "locator": "aggregate",
+        "metrics": {
+          "Regional reserve no bypass": {
+            "n": 56,
+            "mean_response_min": 31.907258015217657,
+            "p90_response_min": 94.84097371170041,
+            "critical_mean_first_min": 32.925988281251136,
+            "critical_first_15pct": 46.765448100548724
+          },
+          "Strict advanced GPS geographic match": {
+            "n": 56,
+            "mean_response_min": 37.272087380652145,
+            "p90_response_min": 122.00497067937982,
+            "critical_mean_first_min": 37.280130633943635,
+            "critical_first_15pct": 49.21163795984725
+          }
+        },
+        "conditions": "56 archived synthetic scenario runs per architecture",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "The generated configuration improves mean response but has a lower proportion of critical responses within 15 minutes than the strict authored comparator."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "repository_result": "Alert 4.21 to 2.38 days",
+      "repository_tradeoff_or_comparator": "Infections 1,955 to 2,004",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "CDC NSSP / BioSense / ESSENCE",
+          "version_or_release": "Provider information updated September 2026",
+          "metric": "Usual ingestion latency for most emergency-department EHR data",
+          "value": 24,
+          "unit": "hours or less for most records",
+          "direction": "lower",
+          "denominator": "Most contributing ED visit records; exact fraction and delay distribution not supplied",
+          "baseline": null,
+          "test_conditions": "National operational data-ingestion statement; not elapsed time from outbreak onset to detection",
+          "evidence_date": "2026-09-01",
+          "evidence_type": "GOVERNMENT_OPERATIONAL_REFERENCE",
+          "primary_url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+          "retrieved_ref": "turn244606752view5",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Ingestion latency and outbreak detection delay have different start/end events. They cannot be divided to calculate superiority.",
+          "supportable_wording": "CDC states that NSSP receives most ED data within 24 hours. The archived model's 2.375-day emerging-outbreak detection delay measures a different process.",
+          "normalized_display_name": "CDC NSSP / BioSense / ESSENCE",
+          "normalized_display_measurement": "Usual ingestion latency for most emergency-department EHR data: 24 hours or less for most records",
+          "normalized_primary_url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D09/BCSO_UBSRL_Public_Health_Engineering_v1/output/INDEPENDENT_HOLDOUT.json",
+        "sha256": "d569c977ee27596632629f0d68500937eb775b81d045502f7eaf78beb44fb782",
+        "locator": "raw_metrics.emerging and raw_metrics.null",
+        "metrics": {
+          "Modern_eCR_NSSP_LRN_Fused": {
+            "emerging": {
+              "detection_delay_days": 4.208333333333333,
+              "false_alarms_per_100_region_days": null,
+              "measured_operating_cost_usd_day": 85478.9957153729
+            },
+            "null": {
+              "detection_delay_days": null,
+              "false_alarms_per_100_region_days": 0.009920634920634922,
+              "measured_operating_cost_usd_day": 84426.39706457926
+            }
+          },
+          "G3_01_11_mesh_fus": {
+            "emerging": {
+              "detection_delay_days": 2.375,
+              "false_alarms_per_100_region_days": null,
+              "measured_operating_cost_usd_day": 89338.96238203958
+            },
+            "null": {
+              "detection_delay_days": null,
+              "false_alarms_per_100_region_days": 0.017361111111111112,
+              "measured_operating_cost_usd_day": 88276.86135029355
+            }
+          }
+        },
+        "conditions": "24 fresh seeds, six archived scenarios; development and validation seeds disjoint",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Generated detection is earlier, but null-scenario false-alert rate is higher: 0.017361 versus 0.009921 per 100 region-days."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "repository_result": "Outage unavailable orders 355 to 48",
+      "repository_tradeoff_or_comparator": "Tail readiness and cost higher",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Omnicell Inventory Optimization Service / TidalHealth",
+          "version_or_release": "Commercial service; build and study window unstated",
+          "metric": "Relative decrease in stockouts",
+          "value": 65,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Stockout event count and medication-order denominator unstated",
+          "baseline": "TidalHealth's prior cabinet inventory workflow",
+          "test_conditions": "Single-hospital vendor case study; existing dispensing equipment plus dedicated clinical strategist",
+          "evidence_date": "Undated page retrieved 2026-12-10",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "retrieved_ref": "turn401487932search7",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Stockout events across cabinet inventory are not unavailable requests during one simulated route fault. The respective 65% and 86.48% cannot be ranked directly.",
+          "supportable_wording": "Omnicell reports 65% fewer stockouts at TidalHealth. The archived pharmacy design reports fewer unavailable requests during a specified simulated disruption; the measures have different denominators.",
+          "normalized_display_name": "Omnicell Inventory Optimization Service / TidalHealth",
+          "normalized_display_measurement": "Relative decrease in stockouts: 65 percent",
+          "normalized_primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "named_product_or_study": "Omnicell Inventory Optimization Service / TidalHealth",
+          "version_or_release": "Same case study",
+          "metric": "Late antibiotic administrations",
+          "value": 52,
+          "unit": "percent reduction",
+          "direction": "lower",
+          "denominator": "Administration count, time threshold and period unstated",
+          "baseline": "Prior administration workflow",
+          "test_conditions": "Inventory changes and clinical staff participation",
+          "evidence_date": "Undated page retrieved 2026-12-10",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "retrieved_ref": "turn725192362view2",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Related medication-timeliness endpoint; antibiotic-only clinical measure differs from simulated all-medication availability.",
+          "supportable_wording": "The same case study reports 52% fewer late antibiotic administrations; it does not provide a matched simulated-pharmacy denominator.",
+          "normalized_display_name": "Omnicell Inventory Optimization Service / TidalHealth",
+          "normalized_display_measurement": "Late antibiotic administrations: 52 percent reduction",
+          "normalized_primary_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D10/BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/RESULTS_SUMMARY.md",
+        "sha256": "84fd521aa6434be302d2f0839b1004eb3e59dd02c3515afd4d370d8d8d287beb",
+        "locator": "Day 26 central-route event and three-seed stress summary",
+        "metrics": {
+          "day26_total_requests": 2124,
+          "B0_unavailable_requests": 355,
+          "G11_unavailable_requests": 48,
+          "reported_relative_reduction_percent": 86.48,
+          "three_seed_B0_availability_percent": 97.53,
+          "three_seed_G11_availability_percent": 97.818,
+          "three_seed_B0_p95_ready_minutes": 103.0,
+          "three_seed_G11_p95_ready_minutes": 107.3
+        },
+        "conditions": "Synthetic pharmacy; primary seed 20261105 plus three-seed stress panel",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "The 86.48% result is one specific route disruption. G11 has worse three-seed p95 readiness and higher cost than B0; no prospective clinical result."
+      },
+      "public_reference_count": 2
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "repository_result": "28-day follow-up 42.50% to 90.67%",
+      "repository_tradeoff_or_comparator": "Patient time 17.71 to 18.98 min/week",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Epic Compass Rose / University Hospitals virtual transitions clinic",
+          "version_or_release": "Program presented at XGM 2025; build unstated",
+          "metric": "Reported relative decrease in 30-day readmissions",
+          "value": 13,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Enrolled post-discharge patients; N and baseline absolute rate unstated",
+          "baseline": "Pre-program outcome; exact comparison period unstated",
+          "test_conditions": "Before/after clinic report with expanded multidisciplinary staffing and daily outreach",
+          "evidence_date": "2026-10-19",
+          "evidence_type": "VENDOR_AND_CUSTOMER_PROGRAM_REPORT",
+          "primary_url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+          "retrieved_ref": "turn720961322search1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Thirty-day readmission reduction is distinct from 28-day follow-up completion or admissions per 1000 patient-years. Staffing is part of the intervention.",
+          "supportable_wording": "University Hospitals reports 13% lower 30-day readmissions in its Compass Rose-supported transitions clinic, and 50% in the DKA subgroup. The archive's follow-up-completion improvement does not establish better clinical readmission outcomes.",
+          "normalized_display_name": "Epic Compass Rose / University Hospitals virtual transitions clinic",
+          "normalized_display_measurement": "Reported relative decrease in 30-day readmissions: 13 percent",
+          "normalized_primary_url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D11/BCSO_UBSRL_Chronic_DEV0043/results/V3_FINAL_RESULTS.json",
+        "sha256": "2ca5dd5455c033d3316bf9b302d69c09cd67be2382e256d26cc362de25198050",
+        "locator": "final_holdout; trial_counts",
+        "metrics": {
+          "DEV0043_V3_CLINICAL_RESERVE_MESH": {
+            "postdischarge_followup_pct": 90.67152280650097,
+            "hospitalizations_per_1000py": 716.2916666666666,
+            "cost_annual_total": 40957721.59
+          },
+          "Enhanced_Multidisciplinary": {
+            "postdischarge_followup_pct": 45.81057193322433,
+            "hospitalizations_per_1000py": 734.3229166666667,
+            "cost_annual_total": 41924002.04
+          },
+          "Strong_Proactive_RPM": {
+            "postdischarge_followup_pct": 42.495657566198375,
+            "hospitalizations_per_1000py": 737.5208333333333,
+            "cost_annual_total": 42091924.965
+          }
+        },
+        "conditions": "Archived final holdout reports 80 evaluations; synthetic 3000-patient population and matched resource assumptions",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Modeled disease rates depend on clinical-effect assumptions; follow-up completion is a process measure."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "repository_result": "Cascade transplants 721 to 809",
+      "repository_tradeoff_or_comparator": "Normal completions tied at 846",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "National Kidney Registry",
+          "version_or_release": "Q3 2025 report, page 38; data as of 2025-10-01",
+          "metric": "Median time from exportable/ready-to-match status to transplant, by blood group",
+          "value": {
+            "A": 1.2,
+            "AB": 1.5,
+            "B": 1.4,
+            "O": 3.4
+          },
+          "unit": "months",
+          "direction": "lower",
+          "denominator": {
+            "A_transplants": 255,
+            "AB_transplants": 29,
+            "B_transplants": 108,
+            "O_transplants": 416
+          },
+          "baseline": null,
+          "test_conditions": "Paired and voucher kidney recipients; excludes non-KPD and waitlist transplants; completed-transplant population",
+          "evidence_date": "2025-10-01 data snapshot",
+          "evidence_type": "REGISTRY_OPERATIONAL_REPORT",
+          "primary_url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+          "retrieved_ref": "turn725192362view1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Registry waiting time is not transplant completion under fixed synthetic organ arrivals or transport disruptions.",
+          "supportable_wording": "The NKR reports blood-group-specific median matching-to-transplant waits of 1.2–3.4 months in its Q3 2025 snapshot. Those results do not share a denominator with the archived transplantation simulation.",
+          "normalized_display_name": "National Kidney Registry",
+          "normalized_display_measurement": "Median time from exportable/ready-to-match status to transplant, by blood group: {\"A\":1.2,\"AB\":1.5,\"B\":1.4,\"O\":3.4} months",
+          "normalized_primary_url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "named_product_or_study": "TransMedics OCS Liver / PROTECT randomized trial",
+          "version_or_release": "Trial 2016–2019; published 2022",
+          "metric": "Early allograft dysfunction",
+          "value": {
+            "OCS_percent": 18,
+            "cold_storage_percent": 31
+          },
+          "unit": "percent of liver recipients",
+          "direction": "lower",
+          "denominator": "300 randomized recipients; primary per-protocol population 293. Endpoint denominators differ between abstract and body; percentages retained as published.",
+          "baseline": "Conventional ischemic cold storage",
+          "test_conditions": "20 US liver transplant programs; portable normothermic preservation; no general allocation-system comparison",
+          "evidence_date": "2022",
+          "evidence_type": "MULTICENTER_RANDOMIZED_CLINICAL_TRIAL",
+          "primary_url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+          "retrieved_ref": "turn879069434search0",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "A clinical graft-injury endpoint; not comparable to a synthetic completed-transplant count or modeled viability proxy.",
+          "supportable_wording": "The PROTECT trial reported early allograft dysfunction in 18% with OCS Liver versus 31% with cold storage. The archived model has no corresponding observed clinical endpoint.",
+          "normalized_display_name": "TransMedics OCS Liver / PROTECT randomized trial",
+          "normalized_display_measurement": "Early allograft dysfunction: {\"OCS_percent\":18,\"cold_storage_percent\":31} percent of liver recipients",
+          "normalized_primary_url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D12/BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/results/FINAL_RESULTS.json",
+        "sha256": "dee054b1dfc854acb10b1f9868932d55de12dca806887af1e5d4f4a1a76ffba6",
+        "locator": "normal/disruption/cascade; execution parameters in sibling EXECUTION_SUMMARY.json",
+        "metrics": {
+          "winning_design": "I2_04_COL_DIS",
+          "normal": {
+            "B00_STRONG_CONTEMPORARY": 846,
+            "I2_04_COL_DIS": 846
+          },
+          "disruption": {
+            "B00_STRONG_CONTEMPORARY": 798,
+            "I2_04_COL_DIS": 824
+          },
+          "cascade": {
+            "B00_STRONG_CONTEMPORARY": 721,
+            "I2_04_COL_DIS": 809
+          },
+          "model_status": "internal synthetic engineering not clinical validation"
+        },
+        "conditions": "Primary simulation seed 2107; 1100 organs over 120 days",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Normal completion ties at 846; disruption 824 versus 798; cascade 809 versus 721. These are synthetic main-run counts, not clinical graft outcomes or averaged holdout results."
+      },
+      "public_reference_count": 2
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "repository_result": "Energy-not-served 3.979 to 2.435 GWh",
+      "repository_tradeoff_or_comparator": "Event losses not uniformly improved",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D13",
+          "product": "GE Vernova GridOS ADMS, unnamed US utility",
+          "metric": "Customer minutes interrupted avoided annually",
+          "value": 150000000,
+          "unit": "customer-minutes per year, over",
+          "baseline": "Utility estimated counterfactual interruptions",
+          "conditions": "Vendor says over150M CMI/year and over$175M interruption-cost estimate in one year. Customer count, feeder scope and exact build absent; distribution-level result differs from source national transmission GW shortfall.",
+          "evidence_type": "VENDOR_CUSTOMER_OUTCOME_CLAIM",
+          "primary_url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+          "source_ref": "turn311758168search1",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "avoided_interruption_cost_USD": 175000000,
+            "leadership_evidence": "Source cites Guidehouse Q12023 ADMS leaderboard; no2026 category-wide performance ranking established"
+          },
+          "normalized_display_name": "GE Vernova GridOS ADMS, unnamed US utility",
+          "normalized_display_measurement": "Customer minutes interrupted avoided annually: 150000000 customer-minutes per year, over",
+          "normalized_primary_url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "repository_result": "Unfinished work 4,537.62 to 1,939.07 node-h",
+      "repository_tradeoff_or_comparator": "Corrected v1.2 -57.27%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D14",
+          "product": "IBM Turbonomic, Evides",
+          "metric": "Cloud expenditure reduction",
+          "value": 43,
+          "unit": "percent",
+          "baseline": "Predeployment cloud spending",
+          "conditions": "43% total cloud-cost reduction in three months, with cloud footprint growing8%; customer estimates a25% reduction in total cloud spend attributable to the solution alone. Not a matched data-center physical energy or node-hour shortage experiment.",
+          "evidence_type": "VENDOR_NAMED_CUSTOMER_CASE",
+          "primary_url": "https://www.ibm.com/case-studies/evides",
+          "source_ref": "turn561638221view2",
+          "publication_date": "2025 copyright",
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "customer_attributed_solution_only_reduction_percent": 25,
+            "cloud_footprint_increase_percent": 8
+          },
+          "normalized_display_name": "IBM Turbonomic, Evides",
+          "normalized_display_measurement": "Cloud expenditure reduction: 43 percent",
+          "normalized_primary_url": "https://www.ibm.com/case-studies/evides",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "repository_result": "Fault unmet load 164.1 to 1.78 kWh",
+      "repository_tradeoff_or_comparator": "Efficiency 91.75% to 88.43%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D15",
+          "product": "Tesla Megapack, published4-hour order configuration",
+          "metric": "Round-trip efficiency",
+          "value": 93.7,
+          "unit": "percent",
+          "baseline": "Energy out divided by energy in; manufacturer stated product metric",
+          "conditions": "979kW/3916kWh per unit,480VAC; not identical to source1.147MWh cells/200kW duty/SOC window. Product ordering page gives2-hour variant92.0%; latest Megablock separately advertises up to91% at system/MV boundary. Do not mix boundaries.",
+          "evidence_type": "MANUFACTURER_PRODUCT_SPECIFICATION",
+          "primary_url": "https://www.tesla.com/megapack/design",
+          "source_ref": "turn887653944view1",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "rated_power_kW": 979,
+            "rated_energy_kWh": 3916,
+            "duration_hours": 4,
+            "two_hour_RTE_percent": 92.0,
+            "peak_boundary": "Rated four-hour product specification; no matched local hardware execution",
+            "latest_system_url": "https://www.tesla.com/megapack",
+            "latest_system_RTE_up_to_percent": 91
+          },
+          "normalized_display_name": "Tesla Megapack, published4-hour order configuration",
+          "normalized_display_measurement": "Round-trip efficiency: 93.7 percent",
+          "normalized_primary_url": "https://www.tesla.com/megapack/design",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "repository_result": "Triple-fault good wafers 1,058.1 to 1,113.2/day",
+      "repository_tradeoff_or_comparator": "Absolute daily cost increased",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D16",
+          "product": "Applied Materials SmartFactory Real Time Scheduling and Reporting",
+          "metric": "Wafer output per day increase",
+          "value": [
+            10,
+            15
+          ],
+          "unit": "percent range",
+          "baseline": "Unspecified customer predeployment dispatch",
+          "conditions": "Vendor product performance claims; separate50% time/variability-cycle reduction and99%operator conformance. Fab capacity/node/recipe/equipment/observation window absent. Source simulated triple-disturbance5.21% gain uses a different reference.",
+          "evidence_type": "VENDOR_PRODUCT_PERFORMANCE_CLAIM",
+          "primary_url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+          "source_ref": "turn561638221view0",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "product_build": "not specified unless stated in product/conditions",
+          "leadership_scope": "RELEVANT_REFERENCE_NOT_RANKED",
+          "peak_capacity_evidence": false,
+          "direct_comparison_allowed": false,
+          "extras": {
+            "cycle_time_variability_reduction_claim_percent": 50,
+            "operator_conformance_percent": 99,
+            "secondary_planning_claim": "SmartFactory Production Control:5-10%cycle time reduction;5-10%throughput;90-95%WIPprediction",
+            "secondary_url": "https://appliedsmartfactory.com/productivity-solutions/production-control/"
+          },
+          "normalized_display_name": "Applied Materials SmartFactory Real Time Scheduling and Reporting",
+          "normalized_display_measurement": "Wafer output per day increase: [10,15] percent range",
+          "normalized_primary_url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "repository_result": "Cascade throughput 61.75 to 61.83",
+      "repository_tradeoff_or_comparator": "Strong reference essentially tied",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D17",
+          "product": "Dassault Systèmes DELMIA Ortems",
+          "product_build": "Not stated in the performance source",
+          "study": "Ortakçı Glass planning and scheduling deployment",
+          "publication_date": "2024 (document copyright)",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "productivity change",
+              "value": 20,
+              "unit": "percent relative increase",
+              "direction": "higher",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "machine setup time change",
+              "value": 25,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "customer service level change",
+              "value": 40,
+              "unit": "percent relative increase",
+              "direction": "higher",
+              "qualifier": "reported"
+            }
+          ],
+          "baseline": "Ortakçı pre-deployment operations; absolute starting values and evaluation window not published.",
+          "conditions": "Glass/mirror manufacturing; planning and scheduling deployment with process changes. No matched competitor experiment or confidence intervals.",
+          "evidence_type": "Vendor-published customer case study",
+          "primary_url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+          "source_ref": "turn470695945view0",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "shipped_per_hour",
+            "lead_time_min",
+            "fulfillment_fraction",
+            "daily_operating_cost_usd"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "User results simulate a different factory; public productivity definition, demand mix and asset denominator are unavailable.",
+          "safe_wording": "Dassault Systèmes reports a 20% productivity increase and 25% setup-time reduction at Ortakçı following DELMIA Ortems deployment. These are customer-specific reference outcomes.",
+          "normalized_display_name": "Dassault Systèmes DELMIA Ortems",
+          "normalized_display_measurement": "productivity change: reported 20 percent relative increase; machine setup time change: reported 25 percent relative reduction; customer service level change: reported 40 percent relative increase",
+          "normalized_primary_url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "repository_result": "Potable water 234.501 to 50.620 kg",
+      "repository_tradeoff_or_comparator": "Electricity and dry mass increased",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "NASA ISS Environmental Control and Life Support System",
+          "version_or_release": "Water Recovery System with Brine Processor Assembly demonstration",
+          "metric": "Total water recovery",
+          "value": 98,
+          "unit": "percent of collected water",
+          "direction": "higher",
+          "denominator": "Collected wastewater mass; assessment duration/sample count unstated",
+          "baseline": {
+            "prior_recovery_percent_range": [
+              93,
+              94
+            ]
+          },
+          "test_conditions": "In-orbit system demonstration including urine/brine recovery; not overall life-support reliability",
+          "evidence_date": "2023-06-20",
+          "evidence_type": "HARDWARE_OPERATOR_DEMONSTRATION",
+          "primary_url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+          "retrieved_ref": "turn984740353view1",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Comparable only to mass-normalized recovery on matched feeds. Archived cumulative recovered kg and fault hours are different measures.",
+          "supportable_wording": "NASA demonstrated 98% total water recovery aboard ISS. The archived life-support designs all report the same 3930.192 kg nominal recovered water, so these records do not demonstrate a higher water-recovery fraction.",
+          "normalized_display_name": "NASA ISS Environmental Control and Life Support System",
+          "normalized_display_measurement": "Total water recovery: 98 percent of collected water",
+          "normalized_primary_url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D18/results/COMPARATIVE_SUMMARY.json",
+        "sha256": "6b8c0e8dfdfef4d7ec357ccd885896923362a1f9440f95018673f5e403cc79d6",
+        "locator": "array records by architecture; nominal and mass",
+        "metrics": {
+          "REF-MODERN-SEGMENTED": {
+            "nominal_water_recovered_kg": 3930.192,
+            "nominal_electricity_kWh": 19480.54,
+            "total_prescribed_critical_hours": 109,
+            "dry_system_mass_kg": 2874
+          },
+          "BIO-10 CARDIORENAL TRIAGE": {
+            "nominal_water_recovered_kg": 3930.192,
+            "nominal_electricity_kWh": 20706.63,
+            "total_prescribed_critical_hours": 0,
+            "dry_system_mass_kg": 3029
+          }
+        },
+        "conditions": "180-day nominal synthetic mission plus prescribed fault scenarios",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Critical-hour gain uses additional mass and electricity; baseline is ISS-style simulation, not flown ISS hardware."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "repository_result": "Normal flights 11,911.12 to 12,020",
+      "repository_tradeoff_or_comparator": "Weather performance worsened",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Lufthansa Technik AVIATAR Predictive Health Analytics / LATAM",
+          "version_or_release": "April 2025 implementation; build unstated",
+          "metric": "Reported reduction in delays and cancellations",
+          "value": 20,
+          "unit": "percent",
+          "direction": "lower",
+          "denominator": "Number of flights/events and observation period unstated; rollout described as >300 aircraft",
+          "baseline": "Previous LATAM operations; exact baseline window unstated",
+          "test_conditions": "Airbus A320, Boeing 777 and 787 fleet announcement; early customer results",
+          "evidence_date": "2025-04-08",
+          "evidence_type": "VENDOR_CUSTOMER_OPERATIONAL_REPORT",
+          "primary_url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+          "retrieved_ref": "turn336646584view4",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Completed-flight counts in synthetic regimes cannot be converted into relative delay/cancellation reduction without the same scheduled-flight denominator and definitions.",
+          "supportable_wording": "Lufthansa Technik reports 20% fewer delays and cancellations in initial LATAM AVIATAR results. The archive reports completed flights under synthetic scenarios, with mixed outcomes across stress regimes.",
+          "normalized_display_name": "Lufthansa Technik AVIATAR Predictive Health Analytics / LATAM",
+          "normalized_display_measurement": "Reported reduction in delays and cancellations: 20 percent",
+          "normalized_primary_url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D19/BCSO_UBSRL_Aviation_Reliability_Executed_v1/results/HOLDOUT_SUMMARY.json",
+        "sha256": "fc745a90e71f3441dbf1ea649ce9ae10d32df409d33fcb48cd7eb440c6f178b2",
+        "locator": "comparisons.A16_lattice_central_fusion_central",
+        "metrics": {
+          "normal": {
+            "mean_completed_flights": 12020.0,
+            "mean_baseline_completed_flights": 11911.12,
+            "mean_delta_flights": 108.88,
+            "paired_bootstrap95_delta_flights": [
+              8.74,
+              208.75
+            ]
+          },
+          "weather": {
+            "mean_completed_flights": 11642.62,
+            "mean_baseline_completed_flights": 11716.38,
+            "mean_delta_flights": -73.75,
+            "paired_bootstrap95_delta_flights": [
+              -162.13,
+              10.38
+            ]
+          },
+          "cascade": {
+            "mean_completed_flights": 11534.5,
+            "mean_baseline_completed_flights": 11511.5,
+            "mean_delta_flights": 23.0,
+            "paired_bootstrap95_delta_flights": [
+              -111.5,
+              138.62
+            ]
+          }
+        },
+        "conditions": "Eight held-out seeds, normal/weather/cascade scenarios; selected on seed 411",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Normal flights improve by 108.88, weather declines by 73.75 and cascade gain is uncertain. No blanket operational improvement."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "repository_result": "Emergency travel -2.54%",
+      "repository_tradeoff_or_comparator": "CO2 emissions increased",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D20",
+          "product": "PTV Optima",
+          "product_build": "Not stated in the performance source",
+          "study": "City of York real-time signal optimization",
+          "publication_date": "2024-06-11",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "peak journey time change",
+              "value": 8,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "up to"
+            }
+          ],
+          "baseline": "Before-versus-after operation at selected York junctions; exact before/after journey times, sample size and uncertainty not published.",
+          "conditions": "15-minute rolling traffic forecasts recommend signal strategies; city operators implement them. Selected junctions and peak periods.",
+          "evidence_type": "Vendor-reported before/after field deployment",
+          "primary_url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+          "source_ref": "turn187830838search5",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "average_completed_trip_min",
+            "intersection_delay_min_per_completed",
+            "emergency_response_mean_min"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Different road network, traveler demand and peak denominator; generic traffic travel time is not emergency-response time.",
+          "safe_wording": "PTV reports peak journey-time improvements of up to 8% in a before-and-after evaluation of selected York junctions using Optima-assisted signal management.",
+          "normalized_display_name": "PTV Optima",
+          "normalized_display_measurement": "peak journey time change: up to 8 percent relative reduction",
+          "normalized_primary_url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "repository_result": "Cascade on-time 87.24% to 87.53%",
+      "repository_tradeoff_or_comparator": "Interval included no difference",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D21",
+          "product": "Siemens ATO over ETCS with TPS.live and Sidytrac",
+          "product_build": "Not stated in the performance source",
+          "study": "Urban railway automation solution benefit claims",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "network capacity change",
+              "value": 30,
+              "unit": "percent relative increase",
+              "direction": "higher",
+              "qualifier": "up to"
+            },
+            {
+              "metric": "punctuality change",
+              "value": 15,
+              "unit": "percent improvement, denominator unspecified",
+              "direction": "higher",
+              "qualifier": "up to"
+            },
+            {
+              "metric": "energy consumption change",
+              "value": 30,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "up to"
+            }
+          ],
+          "baseline": "Baseline, punctuality definition and sample size are not specified on the solution page.",
+          "conditions": "Urban passenger rail solution bundle. Page describes prospective Hamburg deployment; values cannot be assigned to TPS.live alone or a national freight study.",
+          "evidence_type": "Vendor solution-level potential-benefit claims",
+          "primary_url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+          "source_ref": "turn470695945view2",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "on_time_pct",
+            "mean_delay_days",
+            "completion_pct",
+            "energy_gal_per_delivered_ton_mile"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Passenger-versus-freight task, infrastructure bundle, energy units and punctuality denominator differ; improvement percentages are not percentage points.",
+          "safe_wording": "Siemens advertises up to 30% greater capacity and 15% improved punctuality for an urban ATO-over-ETCS solution including TPS.live. This is a solution claim, not a matched freight-dispatch benchmark.",
+          "normalized_display_name": "Siemens ATO over ETCS with TPS.live and Sidytrac",
+          "normalized_display_measurement": "network capacity change: up to 30 percent relative increase; punctuality change: up to 15 percent improvement, denominator unspecified; energy consumption change: up to 30 percent relative reduction",
+          "normalized_primary_url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "repository_result": "Vessel turnaround 31.22 to 17.14 h",
+      "repository_tradeoff_or_comparator": "Yard dwell 29.62 to 31.42 h",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D22",
+          "product": "Kaleris/Navis N4 and automated terminal equipment",
+          "product_build": "Not stated in the performance source",
+          "study": "Qingdao New Qianwan Terminal",
+          "publication_date": "2022-09-22",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "single-machine crane productivity",
+              "value": 43.23,
+              "unit": "container moves/hour",
+              "direction": "higher",
+              "qualifier": "reported event record"
+            },
+            {
+              "metric": "truck turnaround",
+              "value": 13,
+              "unit": "minutes",
+              "direction": "lower",
+              "qualifier": "reported mean during cited operation"
+            },
+            {
+              "metric": "typical container moves",
+              "value": 33,
+              "unit": "moves/hour",
+              "direction": "higher",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "manual-terminal typical container moves",
+              "value": 21,
+              "unit": "moves/hour",
+              "direction": "higher",
+              "qualifier": "comparison reported without matched assets"
+            }
+          ],
+          "baseline": "Santos Express unloading event, 31 December 2018, 1,992 containers; typical manual-terminal comparison is a separate denominator.",
+          "conditions": "N4 integrated with automated cranes, vehicles and terminal systems. Equipment and staffing differ from manual terminals.",
+          "evidence_type": "Vendor-published named customer operational case study",
+          "primary_url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+          "source_ref": "turn470695945view3",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "sts_productivity_moves_per_crane_hr",
+            "vessel_turnaround_mean_h",
+            "mean_yard_dwell_h"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Crane-hour definitions can be aligned prospectively; terminal size, vessel mix, equipment, idle-time treatment and disturbance inputs are unmatched.",
+          "safe_wording": "Kaleris reports 43.23 container moves per hour in a specified Qingdao unloading event using N4 within an automated terminal. The result measures the combined terminal operation.",
+          "supplemental_study": {
+            "product": "Kaleris Terminal Truck Optimization (TT-O)",
+            "study": "Port of Tanjung Pelepas deployment",
+            "date": "2025",
+            "metrics": [
+              {
+                "metric": "quay crane waiting time change",
+                "value": 20,
+                "unit": "percent relative reduction",
+                "direction": "lower",
+                "qualifier": "reported"
+              },
+              {
+                "metric": "truck cycle time change",
+                "value": 13,
+                "unit": "percent relative reduction",
+                "direction": "lower",
+                "qualifier": "reported"
+              },
+              {
+                "metric": "fuel consumption change",
+                "value": 7,
+                "unit": "percent relative reduction",
+                "direction": "lower",
+                "qualifier": "reported"
+              }
+            ],
+            "conditions": "Reported within two months of TT-O deployment; product-specific version and full baselines absent. Separate from Qingdao/N4 event.",
+            "url": "https://kaleris.com/news/kaleris-and-ptp-win-top-supply-chain-for-advanced-optimization/",
+            "source_ref": "turn208523667view0",
+            "evidence_type": "Vendor/customer deployment press release"
+          },
+          "normalized_display_name": "Kaleris/Navis N4 and automated terminal equipment",
+          "normalized_display_measurement": "single-machine crane productivity: reported event record 43.23 container moves/hour; truck turnaround: reported mean during cited operation 13 minutes; typical container moves: reported 33 moves/hour; manual-terminal typical container moves: comparison reported without matched assets 21 moves/hour",
+          "normalized_primary_url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "repository_result": "Served volume 1,274.14 to 1,361.84",
+      "repository_tradeoff_or_comparator": "Energy per unit +51.64%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D23",
+          "product": "Kinaxis Maestro component optimization",
+          "product_build": "Not stated in the performance source",
+          "study": "Celestica excess-component build planning",
+          "publication_date": "2025-08-15",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "average excess and obsolete inventory mitigation",
+              "value": 10,
+              "unit": "percent per customer",
+              "direction": "higher",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "average value from excess plus current supply",
+              "value": 400000,
+              "unit": "USD/customer",
+              "direction": "higher",
+              "qualifier": "greater than"
+            },
+            {
+              "metric": "average value from excess on-hand components alone",
+              "value": 250000,
+              "unit": "USD/customer",
+              "direction": "higher",
+              "qualifier": "greater than"
+            }
+          ],
+          "baseline": "Customer excess/obsolete inventory and prior Excel/macro planning; number of evaluated customers and realized-versus-potential value split not stated.",
+          "conditions": "Plans respect customer inventory, available supply, purchase budget and revenue rules; Celestica operates more than 40 locations.",
+          "evidence_type": "Vendor-published named customer case narrative",
+          "primary_url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+          "source_ref": "turn470695945view4",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "finished_stock",
+            "raw_stock",
+            "waste",
+            "fill_rate",
+            "cash_per_served"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "User supply-flow model does not expose the same excess/obsolete inventory cohort or saleable assembly-revenue calculation.",
+          "safe_wording": "Kinaxis reports 10% average mitigation of excess and obsolete inventory per customer in Celestica’s Maestro component-optimization work.",
+          "leadership_note": "Kinaxis reports Leader recognition in Gartner’s 2026 process and discrete supply-chain planning quadrants. This verifies the vendor’s attributed claim, not best performance on every task.",
+          "leadership_url": "https://investors.kinaxis.com/news-releases/news-release-details/2026/Kinaxis-Recognized-as-a-Leader-in-the-2026-Gartner-Magic-Quadrant-Reports-for-Supply-Chain-Planning/default.aspx",
+          "leadership_ref": "turn620378480search4",
+          "normalized_display_name": "Kinaxis Maestro component optimization",
+          "normalized_display_measurement": "average excess and obsolete inventory mitigation: reported 10 percent per customer; average value from excess plus current supply: greater than 400000 USD/customer; average value from excess on-hand components alone: greater than 250000 USD/customer",
+          "normalized_primary_url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "repository_result": "Compound-stress compliance 30.43% to 65.33%",
+      "repository_tradeoff_or_comparator": "Independent alternate model disagreed",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D24",
+          "product": "DHI WEST",
+          "product_build": "Not stated in the performance source",
+          "study": "Bjergmarken wastewater plant side-stream hydrolysis retrofit",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "aeration energy reduction",
+              "value": 20,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "greater than, model-predicted"
+            }
+          ],
+          "baseline": "Existing activated-return-sludge process compared with side-stream hydrolysis at the same Danish plant.",
+          "conditions": "Calibrated historical plant model; extreme festival loading and cold conditions evaluated; retrofit followed by longitudinal confirmation described without raw data.",
+          "evidence_type": "Vendor-published calibrated-model retrofit case with subsequent field confirmation reported",
+          "primary_url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+          "source_ref": "turn781181426view0",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "gross_energy_kwh_m3",
+            "net_energy_kwh_m3",
+            "compliant_hours_pct",
+            "TN_mg_l",
+            "TP_mg_l"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "User gross/net plant energy differs from aeration-only energy. Influent, process layout, effluent requirements and baseline technology are unmatched.",
+          "safe_wording": "DHI reports that a calibrated WEST model predicted more than 20% aeration-energy savings for the Bjergmarken retrofit, with subsequent operating data described as confirming the prediction.",
+          "source_ambiguity": "The result panel says energy reduction <22%, while the main text says modeled aeration savings >20%. Preserve the >20% modeled claim; do not silently turn the panel into an exact 22% measured saving.",
+          "normalized_display_name": "DHI WEST",
+          "normalized_display_measurement": "aeration energy reduction: greater than, model-predicted 20 percent relative reduction",
+          "normalized_primary_url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "repository_result": "Yield +1.91%; cost -2.94%",
+      "repository_tradeoff_or_comparator": "Nutrient leaching +19.1%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "product_or_method": "Netafim corn drip irrigation",
+          "evidence_type": "manufacturer summary",
+          "source_url": "https://www.netafim.com/en/crop-knowledge/corn/",
+          "source_date": null,
+          "web_citation_ref": "turn162550452view1",
+          "crop": "corn",
+          "location": null,
+          "numbers": {
+            "yield_gain_vs_center_pivot_up_to_pct": 20,
+            "same_applied_water_claim": true,
+            "yield_gain_vs_furrow_up_to_pct": 40,
+            "water_saving_vs_furrow_up_to_pct": 50,
+            "nutrient_and_labor_saving_vs_furrow_up_to_pct": 30,
+            "advertised_yield_range_t_ha": [
+              15,
+              18
+            ]
+          },
+          "conditions": "Upper-bound product-family claims; same-water statement pertains to center pivots. No common cultivar, grain moisture, weather, soil, season or uncertainty supplied. Not GrowSphere-only measured effect.",
+          "normalized_display_name": "Netafim corn drip irrigation",
+          "normalized_display_measurement": "{\"yield_gain_vs_center_pivot_up_to_pct\":20,\"same_applied_water_claim\":true,\"yield_gain_vs_furrow_up_to_pct\":40,\"water_saving_vs_furrow_up_to_pct\":50,\"nutrient_and_labor_saving_vs_furrow_up_to_pct\":30,\"advertised_yield_range_t_ha\":[15,18]}",
+          "normalized_primary_url": "https://www.netafim.com/en/crop-knowledge/corn/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "product_or_method": "Netafim SDI-E, Todd Rokey farm",
+          "evidence_type": "manufacturer case study of named commercial farm",
+          "source_url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+          "source_date": null,
+          "web_citation_ref": "turn162550452view3",
+          "crop": "corn and soybean",
+          "location": "Sabetha, Kansas, USA",
+          "numbers": {
+            "irrigated_area_acres": 127,
+            "corn_baseline_bu_ac": 160,
+            "corn_reported_bu_ac": 241,
+            "corn_change_calculated_pct": 50.62500000000001,
+            "fertilizer_cost_baseline_usd_corn_ac": 56,
+            "fertilizer_cost_hybrid_usd_corn_ac": 32,
+            "fertilizer_cost_reduction_calculated_pct": 42.85714285714286,
+            "soybean_baseline_bu_ac": 65,
+            "soybean_reported_bu_ac": 75,
+            "distribution_uniformity_pct": 90
+          },
+          "conditions": "Subsurface drip with swine effluent, blended nutrients, no-till and management changes. Irrigation volume, exact dates, matched control assignment and uncertainty not provided. Fertilizer cost is not total lifecycle cost.",
+          "normalized_display_name": "Netafim SDI-E, Todd Rokey farm",
+          "normalized_display_measurement": "{\"irrigated_area_acres\":127,\"corn_baseline_bu_ac\":160,\"corn_reported_bu_ac\":241,\"corn_change_calculated_pct\":50.62500000000001,\"fertilizer_cost_baseline_usd_corn_ac\":56,\"fertilizer_cost_hybrid_usd_corn_ac\":32,\"fertilizer_cost_reduction_calculated_pct\":42.85714285714286,\"soybean_baseline_bu_ac\":65,\"soybean_reported_bu_ac\":75,\"distribution_uniformity_pct\":90}",
+          "normalized_primary_url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "product_or_method": "Netafim drip installed by NutraDrip at PTI",
+          "evidence_type": "installation partner summary of named field trials",
+          "source_url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+          "source_date": null,
+          "data_years": "2019-2025",
+          "web_citation_ref": "turn263169232view0",
+          "crop": "corn",
+          "location": "Pontiac, Illinois, USA",
+          "numbers": {
+            "mean_yield_increase_bu_ac": 55.7,
+            "annual_increase_range_bu_ac": [
+              28.8,
+              105.2
+            ],
+            "subsurface_vs_surface_2025_increase_bu_ac": 7.4,
+            "economic_value_labeled_ROI_usd_ac": 245.3
+          },
+          "conditions": "Summary does not reproduce full controls/costs/uncertainty. ROI label is retained as reported and not interpreted as audited net profit. Main yield comparator must be taken from full PTI protocol; it is not restated on this one-page source.",
+          "normalized_display_name": "Netafim drip installed by NutraDrip at PTI",
+          "normalized_display_measurement": "{\"mean_yield_increase_bu_ac\":55.7,\"annual_increase_range_bu_ac\":[28.8,105.2],\"subsurface_vs_surface_2025_increase_bu_ac\":7.4,\"economic_value_labeled_ROI_usd_ac\":245.3}",
+          "normalized_primary_url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "product_or_method": "Netafim/NutraDrip high-management corn, PTI",
+          "evidence_type": "trial operator primary research page",
+          "source_url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+          "source_date": null,
+          "data_years": "2019-2023",
+          "web_citation_ref": "turn312242726view0",
+          "crop": "corn",
+          "location": "Pontiac, Illinois, USA",
+          "numbers": {
+            "mean_yield_increase_bu_ac": 57.6,
+            "additional_mean_gross_income_usd_ac": 259.7,
+            "highest_integrated_high_management_yield_2023_bu_ac": 403
+          },
+          "conditions": "Intensive management, drainage, reservoir recycling, and in-season fertigation. Record yield pertains to the larger high-management program, not the isolated controller effect. Gross income is not net profit.",
+          "normalized_display_name": "Netafim/NutraDrip high-management corn, PTI",
+          "normalized_display_measurement": "{\"mean_yield_increase_bu_ac\":57.6,\"additional_mean_gross_income_usd_ac\":259.7,\"highest_integrated_high_management_yield_2023_bu_ac\":403}",
+          "normalized_primary_url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "product_or_method": "Subsurface drip versus mid-elevation spray application",
+          "evidence_type": "peer-reviewed primary study / USDA ARS research summary",
+          "source_url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+          "doi": "10.13031/trans.13314",
+          "source_date": "2019-10-22",
+          "data_years": [
+            2013,
+            2016
+          ],
+          "web_citation_ref": "turn263169232view1",
+          "crop": "corn",
+          "location": "Bushland, Texas, USA",
+          "numbers": {
+            "total_crop_water_use_reduction_pct": [
+              17,
+              18
+            ],
+            "yield_increase_pct": [
+              0,
+              20
+            ],
+            "water_use_efficiency_increase_pct": [
+              18,
+              46
+            ],
+            "higher_evaporation_under_spray_mm": [
+              138,
+              151
+            ],
+            "large_weighing_lysimeters": 4,
+            "lysimeters_per_application_method": 2
+          },
+          "conditions": "Dry Southern High Plains. Water endpoint is crop water use, not just irrigation applied. No GrowSphere algorithm is evaluated; strong public agronomic reference, not branded product head-to-head.",
+          "normalized_display_name": "Subsurface drip versus mid-elevation spray application",
+          "normalized_display_measurement": "{\"total_crop_water_use_reduction_pct\":[17,18],\"yield_increase_pct\":[0,20],\"water_use_efficiency_increase_pct\":[18,46],\"higher_evaporation_under_spray_mm\":[138,151],\"large_weighing_lysimeters\":4,\"lysimeters_per_application_method\":2}",
+          "normalized_primary_url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        },
+        {
+          "product_or_method": "Netafim GrowSphere",
+          "evidence_type": "manufacturer launch announcement and product pages",
+          "source_url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+          "source_date": "2026-08-13",
+          "web_citation_ref": "turn162550452view2",
+          "crop": "multiple",
+          "location": "multiple countries",
+          "numbers": {
+            "reported_deployed_area_hectares_more_than": 100000
+          },
+          "conditions": "Adoption metric only. Reviewed official GrowSphere pages do not supply a crop/yield/water controlled-trial denominator suitable for computing a direct performance ratio against this simulation.",
+          "normalized_display_name": "Netafim GrowSphere",
+          "normalized_display_measurement": "{\"reported_deployed_area_hectares_more_than\":100000}",
+          "normalized_primary_url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 6
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "repository_result": "Mean burned area 236.7 to 232.1 ha",
+      "repository_tradeoff_or_comparator": "95% interval includes zero",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Technosylva WFA-e / Cardil et al., Performance of operational fire spread models in California",
+          "version_or_release": "2023 study; operational models tested on 2019–2021 fires",
+          "metric": "Mean absolute percentage error of rate-of-spread predictions",
+          "value": 47,
+          "unit": "percent MAPE",
+          "direction": "lower",
+          "denominator": "1853 California wildfires",
+          "baseline": "Observed FireGuard rates of spread",
+          "test_conditions": "Automatic simulations; fuel-type MAPE varies, including 26% shrub and about 67% timber",
+          "evidence_date": "2023-07-07 online; November 2023 issue",
+          "evidence_type": "PRIMARY_PEER_REVIEWED_VALIDATION_STUDY",
+          "primary_url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+          "retrieved_ref": "turn244606752view2",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Prediction error is distinct from burned-area reduction under an assumed suppression intervention. 47% MAPE is not 53% accuracy.",
+          "supportable_wording": "A study of WFA-e's operational fire models reported 47% rate-of-spread MAPE across 1853 fires. The archive's burned-area result addresses simulated suppression, and its paired interval includes no improvement.",
+          "normalized_display_name": "Technosylva WFA-e / Cardil et al., Performance of operational fire spread models in California",
+          "normalized_display_measurement": "Mean absolute percentage error of rate-of-spread predictions: 47 percent MAPE",
+          "normalized_primary_url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D26/bcso_wildfire_v1/RESULTS_SUMMARY.md",
+        "sha256": "10dc6ec2c95fda06015762e99e83b8977cb1740dacbc2249d3c4446cdddc025d",
+        "locator": "Final selection paragraph",
+        "metrics": {
+          "selected": "S6_TARGETED_ECOLOGY",
+          "mean_burned_ha": 232.1,
+          "reference_mean_burned_ha": 236.7,
+          "paired_delta_ha": -4.6,
+          "bootstrap_95ci_ha": [
+            -167.1,
+            160.3
+          ],
+          "critical_sites_exposed": 0.725,
+          "reference_critical_sites_exposed": 0.625
+        },
+        "conditions": "Second held-out synthetic landscape panel; observed incident data not ingested",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "No statistically established general suppression advantage. Recovery acceleration is assumed, not observed."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "repository_result": "Weighted availability 80.74% to 80.83%",
+      "repository_tradeoff_or_comparator": "EMS availability and cost worsened",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "named_product_or_study": "Juvare AI with WebEOC / Harnett County Emergency Services",
+          "version_or_release": "November 2025 case study; build unstated",
+          "metric": "Training-hours reporting task duration",
+          "value": 30,
+          "unit": "seconds",
+          "direction": "lower",
+          "denominator": "One described reporting task; repeated-task sample count unstated",
+          "baseline": "Manual reporting described as hours, without an exact value",
+          "test_conditions": "Administrative data extraction; source labels reporting 95% faster",
+          "evidence_date": "2025-11-06",
+          "evidence_type": "VENDOR_CUSTOMER_CASE_STUDY",
+          "primary_url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+          "retrieved_ref": "turn984740353view0",
+          "current_exact_task_leadership_evidenced": false,
+          "leadership_status": "RELEVANT_REFERENCE_NOT_RANKED",
+          "comparison_compatibility": "Reporting speed is not restoration time, service uptime, mortality or infrastructure availability. No percent restoration advantage can be inferred.",
+          "supportable_wording": "Juvare reports a 30-second reporting task at Harnett County, labeled 95% faster than manual reporting. No matched public numerical result for critical-service restoration was obtained.",
+          "normalized_display_name": "Juvare AI with WebEOC / Harnett County Emergency Services",
+          "normalized_display_measurement": "Training-hours reporting task duration: 30 seconds",
+          "normalized_primary_url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "archived_source_detail": {
+        "file": "author-held/domain_smoke/extracted/D27/BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/output/INDEPENDENT_SUMMARY.csv",
+        "sha256": "bd96b993275c25bedc6c6b246c0c0cfcdcabafffe3b1f443edce90e0d31978cc",
+        "locator": "rows BCSO_COLLATERAL_G5 and MODERN_CORRIDOR_G5",
+        "metrics": {
+          "BCSO_COLLATERAL_G5": {
+            "availability_pct": 80.83050889937215,
+            "recovery_h": 179.4,
+            "total_cost_musd": 92.70174460821798
+          },
+          "MODERN_CORRIDOR_G5": {
+            "availability_pct": 80.7414608273568,
+            "recovery_h": 178.4,
+            "total_cost_musd": 91.92867986686466
+          }
+        },
+        "conditions": "Archived independent synthetic regional-disaster evaluation",
+        "evidence_type": "ARCHIVED_AUTHORED_SIMULATION_NOT_EXTERNAL_PRODUCT",
+        "caveat": "Availability is 80.8305% versus 80.7415%; recovery takes 179.4 versus 178.4 hours and cost is higher. Comparison is with an authored design."
+      },
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "repository_result": "Delivered demand 86.993% to 88.089%",
+      "repository_tradeoff_or_comparator": "Mean latency slightly increased",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D28",
+          "product": "Nokia Network Services Platform (NSP)",
+          "product_build": "Not stated in the performance source",
+          "study": "Analysys Mason commissioned IP-network automation benefit study",
+          "publication_date": "2021-10-05",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "mean time to repair reduction",
+              "value": 71,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "up to, extrapolated"
+            },
+            {
+              "metric": "operating cost avoidance",
+              "value": 65,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "up to, extrapolated"
+            }
+          ],
+          "baseline": "Manual/pre-automation domain-controller processes; more than 60 operator data points combine achieved and expected benefits.",
+          "conditions": "Service fulfillment, network lifecycle and service assurance. Expected benefits extrapolated from operator interviews; not a fixed topology/fault benchmark.",
+          "evidence_type": "Nokia-issued commissioned-study press release hosted by GlobeNewswire; primary issuer statement",
+          "primary_url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+          "source_ref": "turn208523667view2",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "delivery_pct",
+            "critical_pct",
+            "latency_ms",
+            "cash_usd"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Published MTTR relates to repair/operations workflows; source service snapshots and simulated recovery need explicit incident starts, repair completion and shared faults.",
+          "safe_wording": "Nokia’s 2021 commissioned study estimated up to 71% shorter repair time and 65% operating-cost avoidance for IP-network automation, using operator data and extrapolation.",
+          "supplemental_primary_url": "https://www.nokia.com/asset/f/206858/",
+          "supplemental_source_ref": "turn781181426view1",
+          "leadership_note": "Issuer release attributes leading market-share status to Analysys Mason in 2021; current best-in-category performance remains unverified.",
+          "normalized_display_name": "Nokia Network Services Platform (NSP)",
+          "normalized_display_measurement": "mean time to repair reduction: up to, extrapolated 71 percent relative reduction; operating cost avoidance: up to, extrapolated 65 percent relative reduction",
+          "normalized_primary_url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "repository_result": "Essential availability 97.17% to 98.65%",
+      "repository_tradeoff_or_comparator": "Separate rare-event proxy sensitivity 9.8%",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D29",
+          "product": "Palo Alto Networks Cortex XSOAR",
+          "product_build": "Not stated in the performance source",
+          "study": "Forvia Faurecia SOC automation deployment",
+          "publication_date": null,
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "SOC productivity change",
+              "value": 70,
+              "unit": "percent relative increase",
+              "direction": "higher",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "manual alert workload change",
+              "value": 99,
+              "unit": "percent relative reduction",
+              "direction": "lower",
+              "qualifier": "one cited alert episode"
+            }
+          ],
+          "baseline": "Former manual SOC processes. A new internal deployment produced nearly 20,000 alerts, of which fewer than 200 needed manual handling.",
+          "conditions": "Approximately 70,000 endpoints; six-person SOC; playbooks and existing SIEM/EDR integrations. No fixed false-negative rate or controlled attack corpus disclosed.",
+          "evidence_type": "Vendor-published customer case with named operational testimony",
+          "primary_url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+          "source_ref": "turn781181426view2",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "analyst_backlog_events",
+            "repair_labor_h",
+            "recovery_hours",
+            "availability",
+            "detection_precision"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Alert automation fraction is not detection recall, service availability or attack prevention. Productivity denominator and false-response costs are unaligned.",
+          "safe_wording": "Palo Alto Networks reports 70% higher SOC productivity at Forvia. In one nearly 20,000-alert episode, fewer than 200 alerts required manual handling through the XSOAR-supported workflow.",
+          "normalized_display_name": "Palo Alto Networks Cortex XSOAR",
+          "normalized_display_measurement": "SOC productivity change: reported 70 percent relative increase; manual alert workload change: one cited alert episode 99 percent relative reduction",
+          "normalized_primary_url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "repository_result": "Fraud loss approximately $226k less per scenario",
+      "repository_tradeoff_or_comparator": "Completion essentially tied",
+      "repository_evidence_type": "reported simulated/model-based endpoint",
+      "repository_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+      "public_references": [
+        {
+          "domain_id": "D30",
+          "product": "FICO Falcon Fraud Manager plus Yapı Kredi custom analytics",
+          "product_build": "Not stated in the performance source",
+          "study": "Yapı Kredi fraud-management program",
+          "publication_date": "2025-01-30",
+          "retrieved_at": "2026-12-10",
+          "metrics": [
+            {
+              "metric": "fraud loss change",
+              "value": 98.7,
+              "unit": "percent relative reduction over seven years",
+              "direction": "lower",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "fraud attempts blocked",
+              "value": 98,
+              "unit": "percent of attempts",
+              "direction": "higher",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "average transaction-analysis response",
+              "value": 4,
+              "unit": "milliseconds",
+              "direction": "lower",
+              "qualifier": "reported"
+            },
+            {
+              "metric": "false-positive ratio",
+              "value": 10,
+              "unit": "reported ratio; exact denominator details not disclosed",
+              "direction": "lower",
+              "qualifier": "approximately; denominator details not disclosed"
+            }
+          ],
+          "baseline": "Seven-year operational change after 2017 adoption. Previous false-positive ratios approximately 30:1 and pre-Falcon >200:1.",
+          "conditions": "More than 40 million monetary and nonmonetary transactions/day; custom data, machine-learning scores, staffing and >1,000 rules also changed.",
+          "evidence_type": "Vendor-issued named customer case / award press release",
+          "primary_url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+          "source_ref": "turn820216712view1",
+          "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+          "mapped_source_metrics": [
+            "fraud_loss_usd",
+            "fraud_detection_recall",
+            "false_positive_rate"
+          ],
+          "direct_comparison_allowed": false,
+          "direct_comparison_reason": "Real-bank fraud mix differs from synthetic labels. The 10:1 ratio is not the source false_positive_rate; 4 ms fraud analysis is not settlement latency.",
+          "safe_wording": "FICO reports a 98.7% seven-year reduction in fraud losses at Yapı Kredi, where Falcon operates with the bank’s custom analytics. The reported 4 ms response measures fraud analysis.",
+          "settlement_product": "FIS Open Payment Framework",
+          "settlement_quantitative_benchmark": "No adequately specified primary public throughput/liquidity benchmark located in this search. A third-party payment-hub table was excluded.",
+          "settlement_primary_url": "https://www.fisglobal.com/products/open-payment-framework",
+          "settlement_source_ref": "turn719948327search2",
+          "leadership_note": "FIS reports Leader placement in Gartner’s 2026 Banking Payment Hub Platforms quadrant. FICO self-describes payments-fraud leadership; these categories and tasks differ.",
+          "leadership_url": "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-named-a-leader-in-gartner-magic-quadrant-for-banking-payment-hub-platforms",
+          "leadership_ref": "turn621613731search2",
+          "normalized_display_name": "FICO Falcon Fraud Manager plus Yapı Kredi custom analytics",
+          "normalized_display_measurement": "fraud loss change: reported 98.7 percent relative reduction over seven years; fraud attempts blocked: reported 98 percent of attempts; average transaction-analysis response: reported 4 milliseconds; false-positive ratio: approximately; denominator details not disclosed 10 reported ratio; exact denominator details not disclosed",
+          "normalized_primary_url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+          "same_input_head_to_head_with_user_system": false,
+          "public_claim_is_peak_sustained_capacity": false
+        }
+      ],
+      "comparison_status": "PUBLIC_REFERENCE_CONTEXT_ONLY",
+      "peak_commercial_superiority": "NOT_ESTABLISHED",
+      "public_reference_count": 1
+    }
+  ]
+}

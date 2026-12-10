@@ -1,0 +1,788 @@
+{
+  "D03": {
+    "domain_id": "D03",
+    "scope": "SOURCE_COMPONENT_MODEL_NOT_COMMERCIAL_PRODUCT",
+    "chronological_cases": 12,
+    "hours_per_case": 72,
+    "methods": {
+      "native_beam": {
+        "status": "OBSERVED_SUSTAINABLE_CAPACITY_BRACKET",
+        "errors": [
+          "BRACKET_NOT_WHOLE_PRODUCT_EVIDENCE"
+        ],
+        "lower_tested_capacity": 24.0,
+        "upper_failed_load": 27.200000000000003,
+        "best_run_id": "D03_sustained_24p0_native_beam",
+        "upper_run_id": "D03_sustained_27p2_native_beam",
+        "metrics": {
+          "capacity": 24.0,
+          "capacity_unit": "MW sustained",
+          "target_offered_capacity": 24.000000000000004,
+          "duration_seconds": 259200.0,
+          "total_offered": 1728.0000000000002,
+          "total_served": 1728.0,
+          "total_qualified": 1728.0,
+          "quality_fraction": 1.0,
+          "cost_per_qualified": null,
+          "initial_backlog": 0.0,
+          "final_backlog": 0.0,
+          "backlog_slope_per_second": 0.0,
+          "initial_reserves": {
+            "battery_MWh": 28.0
+          },
+          "final_reserves": {
+            "battery_MWh": 28.0
+          }
+        },
+        "capacity_interpretation": "Lower is completed qualified service; upper is observed unsuccessful offered load. Exact peak is not identified."
+      },
+      "direct_original": {
+        "status": "OBSERVED_SUSTAINABLE_CAPACITY_BRACKET",
+        "errors": [
+          "BRACKET_NOT_WHOLE_PRODUCT_EVIDENCE"
+        ],
+        "lower_tested_capacity": 24.0,
+        "upper_failed_load": 27.200000000000003,
+        "best_run_id": "D03_sustained_24p0_direct_original",
+        "upper_run_id": "D03_sustained_27p2_direct_original",
+        "metrics": {
+          "capacity": 24.0,
+          "capacity_unit": "MW sustained",
+          "target_offered_capacity": 24.000000000000004,
+          "duration_seconds": 259200.0,
+          "total_offered": 1728.0000000000002,
+          "total_served": 1728.0,
+          "total_qualified": 1728.0,
+          "quality_fraction": 1.0,
+          "cost_per_qualified": null,
+          "initial_backlog": 0.0,
+          "final_backlog": 0.0,
+          "backlog_slope_per_second": 0.0,
+          "initial_reserves": {
+            "battery_MWh": 28.0
+          },
+          "final_reserves": {
+            "battery_MWh": 28.0
+          }
+        },
+        "capacity_interpretation": "Lower is completed qualified service; upper is observed unsuccessful offered load. Exact peak is not identified."
+      },
+      "exact_revision": {
+        "status": "OBSERVED_SUSTAINABLE_CAPACITY_BRACKET",
+        "errors": [
+          "BRACKET_NOT_WHOLE_PRODUCT_EVIDENCE"
+        ],
+        "lower_tested_capacity": 24.0,
+        "upper_failed_load": 27.200000000000003,
+        "best_run_id": "D03_sustained_24p0_exact_revision",
+        "upper_run_id": "D03_sustained_27p2_exact_revision",
+        "metrics": {
+          "capacity": 24.0,
+          "capacity_unit": "MW sustained",
+          "target_offered_capacity": 24.000000000000004,
+          "duration_seconds": 259200.0,
+          "total_offered": 1728.0000000000002,
+          "total_served": 1728.0,
+          "total_qualified": 1728.0,
+          "quality_fraction": 1.0,
+          "cost_per_qualified": null,
+          "initial_backlog": 0.0,
+          "final_backlog": 0.0,
+          "backlog_slope_per_second": 0.0,
+          "initial_reserves": {
+            "battery_MWh": 28.0
+          },
+          "final_reserves": {
+            "battery_MWh": 28.0
+          }
+        },
+        "capacity_interpretation": "Lower is completed qualified service; upper is observed unsuccessful offered load. Exact peak is not identified."
+      }
+    },
+    "conditional_conservation_bound_MW": 24.0,
+    "released_resource_values_consistent_with_assumption_record": true,
+    "bound_implementation_source_verified_in_public_checkout": false,
+    "author_held_source": {
+      "domain_id": "D03",
+      "source_identifier": "physical/source/systems_experiment.py",
+      "sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    },
+    "assumption_record": {
+      "path": "CAPACITY_ASSUMPTIONS.json",
+      "sha256": "85646c454b3a72142b2f83fec7d75f704012dfb22c0daa167a1614f88caa15bc"
+    },
+    "bound_derivation": "Sum [served + idle + (1-charge_eff)*charge = base + reserve_start - reserve_end]. Nonnegative idle/loss and no net reserve depletion imply average served <= average base <= fixed 24 MW.",
+    "all_methods_reach_bound": true,
+    "status": "OBSERVED_CAPACITY_TIE_CONDITIONAL_24MW_BOUND",
+    "scope_limit": "Public reanalysis recomputes released measurements and a bound conditional on the author-reported balance. Original simulator bytes remain author-held and are not verified here. No commercial controller, voltage/frequency dynamics or physical hardware. The bound changes if assets or assumptions change.",
+    "records": [
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_20p4",
+        "method": "native_beam",
+        "target_MW": 20.4,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 20.4,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 20.4,
+            "duration_seconds": 259200.0,
+            "total_offered": 1468.8,
+            "total_served": 1468.8,
+            "total_qualified": 1468.8,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/native_beam.json",
+          "sha256": "bc46e8ae70c3816f71a7b50f93a421c7bd973a08bd4fdc0b0e5d4716fc01825b"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_20p4",
+        "method": "direct_original",
+        "target_MW": 20.4,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 20.4,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 20.4,
+            "duration_seconds": 259200.0,
+            "total_offered": 1468.8,
+            "total_served": 1468.8,
+            "total_qualified": 1468.8,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/direct_original.json",
+          "sha256": "e4cf4942a1363b76e0ff71b770d89e88d88992a6a577d5d84589d991539bbecc"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_20p4",
+        "method": "exact_revision",
+        "target_MW": 20.4,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 20.4,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 20.4,
+            "duration_seconds": 259200.0,
+            "total_offered": 1468.8,
+            "total_served": 1468.8,
+            "total_qualified": 1468.8,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_20p4/exact_revision.json",
+          "sha256": "7d49aad321f40b1eacffe30ec0217cad792bd00ea9ae8b38efaa63b2cb72e083"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_24p0",
+        "method": "native_beam",
+        "target_MW": 24.000000000000004,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 24.000000000000004,
+            "duration_seconds": 259200.0,
+            "total_offered": 1728.0000000000002,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/native_beam.json",
+          "sha256": "a2aa7b422d3e4d2ef3d11d174907647564efcbb885c614745676b58a196798c7"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_24p0",
+        "method": "direct_original",
+        "target_MW": 24.000000000000004,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 24.000000000000004,
+            "duration_seconds": 259200.0,
+            "total_offered": 1728.0000000000002,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/direct_original.json",
+          "sha256": "76cdd80320e6d6a57584ee6ee3af226d5ad54e2e63e61216517c5db2e4064787"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_24p0",
+        "method": "exact_revision",
+        "target_MW": 24.000000000000004,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": true,
+          "errors": [],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 24.000000000000004,
+            "duration_seconds": 259200.0,
+            "total_offered": 1728.0000000000002,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_24p0/exact_revision.json",
+          "sha256": "a1a07cba3a4084fd8c318fdaba35654f4fc1cec1650d31f1268bda0129dfbb84"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_27p2",
+        "method": "native_beam",
+        "target_MW": 27.200000000000003,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD"
+          ],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 27.200000000000003,
+            "duration_seconds": 259200.0,
+            "total_offered": 1958.4,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/native_beam.json",
+          "sha256": "e66a2d3b8936f82c57b1714ac7d703e6af6dc8a2561de8fa5643cdfb172dc69b"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_27p2",
+        "method": "direct_original",
+        "target_MW": 27.200000000000003,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD"
+          ],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 27.200000000000003,
+            "duration_seconds": 259200.0,
+            "total_offered": 1958.4,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/direct_original.json",
+          "sha256": "1c4815b8f0940ac3ebefe7b7397c44cedc1aa20bca0ffedd8114a3efbeefacd7"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_27p2",
+        "method": "exact_revision",
+        "target_MW": 27.200000000000003,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD"
+          ],
+          "metrics": {
+            "capacity": 24.0,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 27.200000000000003,
+            "duration_seconds": 259200.0,
+            "total_offered": 1958.4,
+            "total_served": 1728.0,
+            "total_qualified": 1728.0,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 28.0
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_27p2/exact_revision.json",
+          "sha256": "5ed4a05568009ad29c7e9117d0c37c3e024207abf9e15662b6d46b72aa7147d5"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_37p4",
+        "method": "native_beam",
+        "target_MW": 37.400000000000006,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD",
+            "RESERVE_DEPLETION"
+          ],
+          "metrics": {
+            "capacity": 23.736435421379937,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 37.400000000000006,
+            "duration_seconds": 259200.0,
+            "total_offered": 2692.8,
+            "total_served": 1709.0233503393556,
+            "total_qualified": 1709.0233503393556,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 4.221186947819454
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/native_beam.json",
+          "sha256": "d801202fb4273457cbe6543c8ab731bb26d655b544825a6d03f88392722f9009"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_37p4",
+        "method": "direct_original",
+        "target_MW": 37.400000000000006,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD",
+            "RESERVE_DEPLETION"
+          ],
+          "metrics": {
+            "capacity": 23.771640326390475,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 37.400000000000006,
+            "duration_seconds": 259200.0,
+            "total_offered": 2692.8,
+            "total_served": 1711.5581035001144,
+            "total_qualified": 1711.5581035001144,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 7.011853224116745
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/direct_original.json",
+          "sha256": "46253e67787bf2e39c7015e2de79a7fba5b4c28eededabc7df39506c1119da51"
+        }
+      },
+      {
+        "domain_id": "D03",
+        "case_id": "sustained_37p4",
+        "method": "exact_revision",
+        "target_MW": 37.400000000000006,
+        "physical_capacity_trace": {
+          "valid_telemetry": true,
+          "sustained_pass": false,
+          "errors": [
+            "UNSERVED_LOAD",
+            "RESERVE_DEPLETION"
+          ],
+          "metrics": {
+            "capacity": 23.771640326390475,
+            "capacity_unit": "MW sustained",
+            "target_offered_capacity": 37.400000000000006,
+            "duration_seconds": 259200.0,
+            "total_offered": 2692.8,
+            "total_served": 1711.5581035001144,
+            "total_qualified": 1711.5581035001144,
+            "quality_fraction": 1.0,
+            "cost_per_qualified": null,
+            "initial_backlog": 0.0,
+            "final_backlog": 0.0,
+            "backlog_slope_per_second": 0.0,
+            "initial_reserves": {
+              "battery_MWh": 28.0
+            },
+            "final_reserves": {
+              "battery_MWh": 7.011853224116771
+            }
+          }
+        },
+        "native_summary_agrees": true,
+        "native_file": {
+          "path": "native_evidence/physical/revision_results/sustained_37p4/exact_revision.json",
+          "sha256": "b0448bb48a76762626d2cfa6a9865ee1662cd1fc17c9bb5175493c89c3962f67"
+        }
+      }
+    ]
+  },
+  "D13": {
+    "domain_id": "D13",
+    "scope": "STATIC_COMPONENT_MODEL_NOT_WHOLE_PRODUCT",
+    "cases": 10,
+    "all_10_recorded_checks_and_output_agreement": true,
+    "original_model_source_verified_in_public_checkout": false,
+    "author_held_source": {
+      "domain_id": "D13",
+      "source_identifier": "grid_matrix_reuse/source/grid_engine.py",
+      "sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "availability": "AUTHOR_HELD_EXCLUDED_FROM_PUBLIC_RELEASE",
+      "hash_status": "Recorded from prior owner-workspace verification; source bytes are not verified by public reanalysis"
+    },
+    "status": "SUSTAINED_PEAK_CAPACITY_NOT_ESTABLISHED",
+    "highest_tested_no_shedding_snapshot_GW": {
+      "BCSO_selected": 957.0000000000001,
+      "authored_matched_reference": 957.0000000000001
+    },
+    "two_times_offered_load_is_not_two_times_served": true,
+    "rows": [
+      {
+        "case_id": "884299_BCSO_selected_peak_0.75",
+        "architecture": "BCSO_selected",
+        "load_factor": 0.75,
+        "demand_GW": 478.50000000000006,
+        "served_GW": 478.50000000000006,
+        "unserved_GW": 0.0,
+        "generation_GW": 482.39903845671313,
+        "battery_GW": 0.0,
+        "generation_util": 0.49715060987358756,
+        "max_thermal_pu": 1.0000000000000002,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 3.481659405224491e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_BCSO_selected_peak_1.0",
+        "architecture": "BCSO_selected",
+        "load_factor": 1.0,
+        "demand_GW": 638.0,
+        "served_GW": 638.0,
+        "unserved_GW": 0.0,
+        "generation_GW": 640.8721451545061,
+        "battery_GW": 0.0,
+        "generation_util": 0.6604697613698638,
+        "max_thermal_pu": 0.7768976613747351,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 2.859934511434403e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_BCSO_selected_peak_1.25",
+        "architecture": "BCSO_selected",
+        "load_factor": 1.25,
+        "demand_GW": 797.4999999999999,
+        "served_GW": 797.4999999999999,
+        "unserved_GW": 0.0,
+        "generation_GW": 798.9646232102706,
+        "battery_GW": 0.0,
+        "generation_util": 0.8233966447510848,
+        "max_thermal_pu": 0.7156932508513096,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 1.8474111129762605e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_BCSO_selected_peak_1.5",
+        "architecture": "BCSO_selected",
+        "load_factor": 1.5,
+        "demand_GW": 957.0000000000001,
+        "served_GW": 957.0000000000001,
+        "unserved_GW": 0.0,
+        "generation_GW": 957.4840799257986,
+        "battery_GW": 0.0,
+        "generation_util": 0.9867635636302694,
+        "max_thermal_pu": 0.774958348627419,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 1.1723955140041653e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_BCSO_selected_peak_2.0",
+        "architecture": "BCSO_selected",
+        "load_factor": 2.0,
+        "demand_GW": 1276.0,
+        "served_GW": 973.8688649531216,
+        "unserved_GW": 302.13113504687817,
+        "generation_GW": 970.3277616000001,
+        "battery_GW": 5.449999999999999,
+        "generation_util": 1.0,
+        "max_thermal_pu": 1.0000000000000002,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 3.0944136142352363e-12,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_authored_matched_reference_peak_0.75",
+        "architecture": "authored_matched_reference",
+        "load_factor": 0.75,
+        "demand_GW": 478.50000000000006,
+        "served_GW": 478.50000000000006,
+        "unserved_GW": 0.0,
+        "generation_GW": 481.87870340853505,
+        "battery_GW": 0.0,
+        "generation_util": 0.4966143631858497,
+        "max_thermal_pu": 1.0000000000000002,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 1.936228954946273e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_authored_matched_reference_peak_1.0",
+        "architecture": "authored_matched_reference",
+        "load_factor": 1.0,
+        "demand_GW": 638.0,
+        "served_GW": 638.0,
+        "unserved_GW": 0.0,
+        "generation_GW": 640.6363780530404,
+        "battery_GW": 0.0,
+        "generation_util": 0.660226784603872,
+        "max_thermal_pu": 1.0,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 2.0250467969162855e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_authored_matched_reference_peak_1.25",
+        "architecture": "authored_matched_reference",
+        "load_factor": 1.25,
+        "demand_GW": 797.4999999999999,
+        "served_GW": 797.4999999999999,
+        "unserved_GW": 0.0,
+        "generation_GW": 799.8414641170551,
+        "battery_GW": 0.0,
+        "generation_util": 0.8243002991052988,
+        "max_thermal_pu": 1.0,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 1.0658141036401503e-13,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_authored_matched_reference_peak_1.5",
+        "architecture": "authored_matched_reference",
+        "load_factor": 1.5,
+        "demand_GW": 957.0000000000001,
+        "served_GW": 957.0000000000001,
+        "unserved_GW": 0.0,
+        "generation_GW": 957.423743541928,
+        "battery_GW": 0.0,
+        "generation_util": 0.9867013821836921,
+        "max_thermal_pu": 0.5409650866245153,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 8.881784197001252e-14,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      },
+      {
+        "case_id": "884299_authored_matched_reference_peak_2.0",
+        "architecture": "authored_matched_reference",
+        "load_factor": 2.0,
+        "demand_GW": 1276.0,
+        "served_GW": 974.0850535194869,
+        "unserved_GW": 301.9149464805131,
+        "generation_GW": 970.3277616,
+        "battery_GW": 5.449999999999999,
+        "generation_util": 1.0,
+        "max_thermal_pu": 1.0,
+        "same_physical_outputs": true,
+        "recorded_lp_primal_checks_pass": true,
+        "recorded_maximum_primal_residual": 5.3290705182007514e-14,
+        "source_duration_h_parameter": 24,
+        "observed_chronological_duration_hours": null,
+        "capacity_status": "STATIC_DISPATCH_SNAPSHOT_ONLY"
+      }
+    ],
+    "scope_limit": "Ten static recorded dispatch solves, not 24-hour trajectories. The author-reported duration_h=24 interpretation is a battery-energy-to-power bound. Public code compares recorded outputs and feasibility flags; it does not independently reexecute the excluded grid model. No terminal SOC trajectory, independent capacity clusters or complete grid product execution."
+  },
+  "all_domain_assessment_summary": {
+    "schema_version": "peak-assessment/1.0",
+    "all_30_all_named_competitors_pass": false,
+    "status": "ALL_DOMAIN_PEAK_SUPERIORITY_NOT_ESTABLISHED",
+    "limitations": "File hashes establish integrity after capture. Identity, task leadership, true independence and external measurement accuracy still require credible primary records and review.",
+    "expected_domain_count": 30,
+    "registered_domain_count": 30,
+    "required_named_comparators": 31,
+    "public_reference_rows": 38,
+    "reference_rows_are_not_product_executions": true,
+    "passed_named_comparators": 0,
+    "errors": [
+      "MISSING_NAMED_COMPARATOR_RUNS"
+    ]
+  }
+}
