@@ -1,0 +1,14 @@
+{
+  "domain": "D29",
+  "scope": "Benign essential-service demand, synthetic hardware outages and passive service availability. Phase 1 baseline.",
+  "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+  "designs": ["B2_MICROSEGMENTED_ZERO_TRUST", "R12_guarded_distributed_pressure_regional"],
+  "loads": [0.7, 1.0, 1.3, 1.6, 1.9],
+  "seeds": [36137, 36151, 36161, 36187, 36209, 36217, 36229, 36241],
+  "hours": 336,
+  "profiles": ["normal", "hardware_outage"],
+  "hardware_outage": "One generic simulated node unavailable during hours [112,138) and another during [120,143). All other hours use nominal hardware.",
+  "input": "Multiply the shared seeded, clipped normal hourly demand trace by each declared load. Freeze benign alert draws. Disable incident arrivals. All arms receive the same exogenous time series within each pair.",
+  "diagnostic_gate": "Mean availability at least 0.99 across 336 hours; terminal triage backlog at most 1 modeled event; following restored hardware, six consecutive hours of availability at least 0.99 within 24 hours (including all six). Report every tested load and individual gate.",
+  "quantities": "Load is a simulator demand multiplier, not transactions per second. Energy and expenses are modeled. No authentication, detection, product-throughput or global peak claim."
+}
