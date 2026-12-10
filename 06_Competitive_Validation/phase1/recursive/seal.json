@@ -1,0 +1,8 @@
+{
+  "state": "frozen_before_execution",
+  "utc": "2026-12-10T23:30:34.273964+00:00",
+  "sha256": {
+    "protocol.json": "4e84ccd0cd6e7aa40a38f9dc3d6336ef83ced8ffe1fbe9b19b6c82b151d7b28b",
+    "run.py": "d610e0502f1a408b89199967da0e150313b235a42f2865f577b21255b9fb2553"
+  }
+}
