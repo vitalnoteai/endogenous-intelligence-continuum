@@ -13,6 +13,8 @@ This addition connects the thirty-domain research atlas to named public comparis
 | [Public comparison](PUBLIC_BENCHMARK_COMPARISON.md) | All thirty atlas entries alongside quantitative public references, with source links and qualifications |
 | [Structured register](public_comparison_register.json) | 38 reference records, original metrics, baselines, conditions and evidence types |
 | [Comparison spreadsheet data](public_comparison_register.csv) | Searchable source and metric mapping |
+| [Further engineering construction](construction/README.md) | New battery, resource-service, data-center, irrigation and exhaustive-construction revisions |
+| [Weather-coverage correction](results/crop/PHASE2_WEATHER_COVERAGE_ERRATUM.md) | Preserved original records, complete-coverage crop reanalysis and new coverage guard |
 | [Integrated execution report](EXECUTION_REPORT.md) | Completed engineering changes, matched outcomes, peak requirements and unresolved conclusions |
 | [Peak-capacity evidence tools](peak_validation/README.md) | Thirty-domain contracts, 31 named targets, chronological evidence checks and actual-source reanalysis |
 | [Grid revision](results/grid/RESULTS.md) | Native-matrix reuse, fresh paired dispatches, rejected predecessors and static high-demand results |

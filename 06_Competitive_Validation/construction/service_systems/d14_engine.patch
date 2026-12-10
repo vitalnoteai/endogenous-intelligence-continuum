@@ -1,0 +1,143 @@
+--- original/fastcore.py
++++ constructed/d14_fastcore.py
+@@ -10,7 +10,7 @@
+ def plant(q, enabled, free_max, chill_max, buffer, valve, pump, cop, dry_cap, aux):
+     """Evaluate final dispatch without mutating any store. All quantities are kW."""
+     pit=0.
+-    for j in range(8): pit+=rack_power(q[j],enabled[j])
++    for j in range(len(q)): pit+=rack_power(q[j],enabled[j])
+     heat=.88*pit
+     qfree=min(heat,free_max)
+     qchill=min(max(0.,heat-qfree),chill_max)
+@@ -21,7 +21,7 @@
+     return pit,qfree,qchill,discharge,residual,facility
+ 
+ @njit(cache=True)
+-def simulate(demand,wet,events,zones,ties,flow_set,T_cool,dry_cap,chill_cap,tank_m3,valve,control,diagnostics,UPS,trace_flag=0,grid_limit=650.,grid_remaining=.16):
++def simulate(demand,wet,events,zones,ties,flow_set,T_cool,dry_cap,chill_cap,tank_m3,valve,control,diagnostics,UPS,trace_flag=0,grid_limit=650.,grid_remaining=.16,rack_count=8,ups_discharge_kw=325.,ups_charge_kw=45.):
+     # Units: 15 min step; all flows kg/s, all heat and power kW, energy kWh.
+     steps=len(demand); dt=.25
+     backlog=0.; energy_it=0.; energy_fac=0.; energy_cool=0.; completed=0.;arrived=0.
+@@ -29,11 +29,11 @@
+     buffer_cap=tank_m3*1000*4.186*6/3600
+     buffer=.75*buffer_cap;battery=UPS
+     trace=np.zeros((steps,25),dtype=np.float64)
+-    rr=8//zones
++    rr=rack_count//zones
+     for step in range(steps):
+         d=demand[step];w=wet[step]
+-        flow=np.full(8,flow_set)
+-        power=np.full(8,78.)
++        flow=np.full(rack_count,flow_set)
++        power=np.full(rack_count,78.)
+         chiller_frac=1.;grid_factor=1.;net_factor=1.
+         in_event=False
+         for e in range(events.shape[0]):
+@@ -46,8 +46,8 @@
+                 reachable=ties>0 and elapsed>=(1 if control==1 else 2)
+                 if typ==5 and elapsed<2:reachable=False
+                 if reachable:
+-                    other=8-rr
+-                    other_demand=d/64*8*other
++                    other=rack_count-rr
++                    other_demand=d/(rack_count*8)*8*other
+                     flow_needed=other_demand*.88*(1.3+7.3)/(4.186*max(.5,43-T_cool-.5))
+                     donor_spare=max(0.,other*flow_set*1.15-flow_needed)
+                     tie_limit=min(1.6,.8*ties,donor_spare)
+@@ -62,8 +62,8 @@
+                 net_factor=min(net_factor,.84 if elapsed<(1 if ties>=2 else 2) else .96)
+             elif typ==6:
+                 grid_factor=min(grid_factor,grid_remaining)
+-        caps=np.zeros(8);q=np.zeros(8);it=np.zeros(8)
+-        for j in range(8):
++        caps=np.zeros(rack_count);q=np.zeros(rack_count);it=np.zeros(rack_count)
++        for j in range(rack_count):
+             maxheat=flow[j]*4.186*max(.1,43-T_cool-.65)
+             # Exact inverse of piecewise server power model, including active-node integer overhead.
+             power_lim=maxheat/.88
+@@ -77,15 +77,15 @@
+                 if qc>kk-1-1e-10 and qc>q_power:q_power=qc
+             caps[j]=min(8.,max(0.,q_flow),q_power)*net_factor
+         total_cap=0.
+-        for j in range(8):total_cap+=caps[j]
++        for j in range(rack_count):total_cap+=caps[j]
+         needed=min(total_cap,d+backlog/dt)
+         if control==1:
+             # Organ-selective perfusion fills available high-reserve racks before activating more nodes.
+             rem=needed
+-            used=np.zeros(8)
+-            for _ in range(8):
++            used=np.zeros(rack_count)
++            for _ in range(rack_count):
+                 best=-1;best_cap=-1.
+-                for j in range(8):
++                for j in range(rack_count):
+                     if used[j]==0 and caps[j]>best_cap:best=j;best_cap=caps[j]
+                 used[best]=1
+                 q[best]=min(rem,caps[best]);rem-=q[best]
+@@ -93,20 +93,20 @@
+         else:
+             # Strong baseline water-fill, reallocation under faults, not deliberately static placement.
+             rem=needed
+-            for _ in range(9):
++            for _ in range(rack_count+1):
+                 ct=0
+-                for j in range(8):
++                for j in range(rack_count):
+                     if caps[j]>q[j]+1e-9:ct+=1
+                 if ct==0 or rem<1e-10:break
+                 delta=rem/ct;change=0.
+-                for j in range(8):
++                for j in range(rack_count):
+                     add=min(max(0.,caps[j]-q[j]),delta)
+                     q[j]+=add;change+=add
+                 rem-=change
+         # A powered rack retains 2.4 kW idle heat. If even idle is infeasible,
+         # explicitly shut it off (zero modeled IT power), rather than hiding heat.
+-        enabled=np.ones(8,dtype=np.bool_)
+-        for j in range(8):
++        enabled=np.ones(rack_count,dtype=np.bool_)
++        for j in range(rack_count):
+             if flow[j]*4.186*max(.1,43-T_cool-.65)<.88*2.4 or power[j]<2.4:
+                 enabled[j]=False;q[j]=0.
+         hybrid=min(1.,max(0.,(T_cool-w-4)/12))
+@@ -117,13 +117,13 @@
+         cop=min(7.5,max(3.8,6+.07*(T_cool-30)-.095*(w-20)))
+         aux=3.5+(.65 if diagnostics==1 else 0.)
+         grid_ceiling=grid_limit*grid_factor
+-        available=grid_ceiling+min(battery/dt,325.)
+-        zero=np.zeros(8)
++        available=grid_ceiling+min(battery/dt,ups_discharge_kw)
++        zero=np.zeros(rack_count)
+         # Fixed deterministic whole-rack shutdown policy when idle is infeasible.
+-        for j in range(8):
++        for j in range(rack_count):
+             state=plant(zero,enabled,free_max,chill_max,buffer,valve,pump,cop,dry_cap,aux)
+             if state[4]<=1e-9 and state[5]<=available+1e-9:break
+-            enabled[7-j]=False;q[7-j]=0.
++            enabled[rack_count-1-j]=False;q[rack_count-1-j]=0.
+         # Monotone bounded solve along the controller's proposed allocation.
+         # Feasible lower endpoint is retained across integer activation jumps.
+         proposal=q.copy()
+@@ -156,17 +156,17 @@
+             ef=min(charged,max(0.,free_max-q_free));ec=charged-ef
+             facility+=ec/cop+9*((q_free+ef)/max(1.,dry_cap))**3-9*(q_free/max(1.,dry_cap))**3
+             q_free+=ef;q_chill+=ec;buffer+=charged*dt
+-        battery_discharge=min(max(0.,facility-grid_ceiling),battery/dt,325.)
++        battery_discharge=min(max(0.,facility-grid_ceiling),battery/dt,ups_discharge_kw)
+         battery-=battery_discharge*dt
+         recharge=0.
+         if battery_discharge<=1e-9:
+-            recharge=min(45.,(UPS-battery)/(dt*.91),max(0.,grid_ceiling-facility))
++            recharge=min(ups_charge_kw,(UPS-battery)/(dt*.91),max(0.,grid_ceiling-facility))
+             battery+=recharge*dt*.91;facility+=recharge
+         electrical_shortfall=max(0.,facility-grid_ceiling-battery_discharge)
+         thermal_shortfall+=heat_residual*dt
+-        for j in range(8):it[j]=rack_power(q[j],enabled[j])
++        for j in range(rack_count):it[j]=rack_power(q[j],enabled[j])
+         output=0.
+-        for j in range(8):
++        for j in range(rack_count):
+             output+=q[j]
+             ret=T_cool +(.88*it[j]/(max(.01,flow[j])*4.186))
+             if ret>peak_return:peak_return=ret

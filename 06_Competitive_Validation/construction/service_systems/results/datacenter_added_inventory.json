@@ -1,0 +1,51 @@
+{
+  "original_constructed": {
+    "racks": [
+      8,
+      10
+    ],
+    "compute_nodes": [
+      64,
+      80
+    ],
+    "modeled_gpu_count": [
+      512,
+      640
+    ],
+    "zones": [
+      4,
+      10
+    ],
+    "cross_ties_per_design": [
+      1,
+      2
+    ],
+    "chiller_thermal_kw": [
+      500,
+      950
+    ],
+    "firm_grid_kw": [
+      650,
+      1000
+    ],
+    "usable_ups_kwh": [
+      520,
+      2400
+    ],
+    "ups_discharge_kw": [
+      325,
+      850
+    ],
+    "ups_charge_kw": [
+      45,
+      160
+    ],
+    "full_flow_kg_s": [
+      14.4,
+      18.0
+    ]
+  },
+  "server_only_increment_at_original_placeholder_usd_per_node": 5600000,
+  "placeholder_is_not_a_quote": true,
+  "other_added_infrastructure_costs": "Not priced; require engineering quantity takeoff and vendor quotations"
+}

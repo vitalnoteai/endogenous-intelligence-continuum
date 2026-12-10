@@ -1,0 +1,6 @@
+{
+  "success": true,
+  "verification": "Fresh temporary package rebuild exactly reproduced revised D14 engine and native shared source after hash validation",
+  "d14_reconstructed_sha256": "0085ee06ef62857f5f8a7a7b878643e935c743d99d7948444d93a53e8ae85b2d",
+  "stdout": "patching file /tmp/service_portability_ty4j77_c/competitive_validation/phase3/service_systems/d14_fastcore.py (read from /tmp/service_portability_ty4j77_c/competitive_validation/phase3/service_systems/source_snapshot/d14_fastcore_original.py)\nPrepared hash-checked source; run the two construction scripts from this directory.\n"
+}

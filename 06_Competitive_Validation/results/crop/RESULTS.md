@@ -1,5 +1,9 @@
 # Agricultural control transfer: completed external-model experiment
 
+## Weather-coverage correction added December 10, 2026
+
+The archived results below include a 2002 season whose rainfall input wrapped to 1979 after May 31. The seven complete-coverage years retain the original strongest-reference loss: corrected controller 10.646932 versus reference 10.666161 t/ha, a paired difference of −0.019229 t/ha. See the [additive correction and unchanged-record reanalysis](PHASE2_WEATHER_COVERAGE_ERRATUM.md). The original raw results and frozen selection are preserved.
+
 ## Result
 
 The official FAO AquaCrop 7.3 model was obtained and executed. A water-request component extracted from the user's D25 agricultural simulator was ported into it, a measured transfer failure was corrected, and the corrected component was evaluated against independently tuned reference policies on previously unused weather years.

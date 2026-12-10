@@ -1,0 +1,14 @@
+[
+  {
+    "regime": "normal",
+    "max_trace_difference": 1.7763568394002505e-15
+  },
+  {
+    "regime": "grid_and_chiller",
+    "max_trace_difference": 1.7763568394002505e-15
+  },
+  {
+    "regime": "network",
+    "max_trace_difference": 1.7763568394002505e-15
+  }
+]

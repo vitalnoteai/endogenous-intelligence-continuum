@@ -4,6 +4,10 @@
 **Evaluation date:** December 10, 2026
 **Original repository:** `9c0fbe073ce3776a873c9656208eeb924b6a8042`
 
+## Subsequent construction and data correction
+
+New construction results are recorded in [the construction supplement](construction/README.md). The original crop evaluation also has an [additive weather-coverage correction](results/crop/PHASE2_WEATHER_COVERAGE_ERRATUM.md): its 2002 rainfall season wraps to 1979 after May 31. Complete-coverage reanalysis uses the seven unchanged 1995–2001 cases per soil and still finds a loss to the strongest tuned reference. The eight-year figures below remain archived executed-input aggregates, not eight complete observed growing seasons.
+
 ## Outcome
 
 The research sources were recovered, executable components were tested across all thirty domains, public quantitative references were assembled for every atlas category, and targeted engineering revisions were executed on newly frozen evaluations. The work produced real implementation improvements and an agricultural transfer repair. It also identified capacity ties, performance losses and component limits that prevent an all-system commercial-superiority conclusion.

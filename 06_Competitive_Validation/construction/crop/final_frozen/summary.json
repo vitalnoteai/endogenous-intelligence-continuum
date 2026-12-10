@@ -1,0 +1,1277 @@
+{
+  "protocol_sha256": "12d229a1251c71874ce2940222ef6dff8622cf927cb5f0ae1e3d4d728eabf2c3",
+  "rows_sha256": "b38772d3cbf695b3fb18ea021609fc8a81356a0ece23ab5e24efdacd9a96a677",
+  "final_cases": 180,
+  "weather_year_clusters": 12,
+  "all_final_guards_pass": true,
+  "means": {
+    "phase2_strong_reference": {
+      "yield_part_t_ha": 10.820427204179788,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.7500000000002,
+      "elapsed_seconds": 0.22741381066670227,
+      "planning_replans": 0.0,
+      "planning_rollouts": 0.0,
+      "minimum_case_yield_t_ha": 8.886560989886961,
+      "all_guards_pass": true
+    },
+    "refreshed_strong_reference": {
+      "yield_part_t_ha": 10.80821915033608,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.7500000000002,
+      "elapsed_seconds": 0.21379359855533644,
+      "planning_replans": 0.0,
+      "planning_rollouts": 0.0,
+      "minimum_case_yield_t_ha": 8.902731517721346,
+      "all_guards_pass": true
+    },
+    "phenology_construction": {
+      "yield_part_t_ha": 10.850421143508552,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.7500000000002,
+      "elapsed_seconds": 0.22075673616665073,
+      "planning_replans": 0.0,
+      "planning_rollouts": 0.0,
+      "minimum_case_yield_t_ha": 8.85686947490479,
+      "all_guards_pass": true
+    },
+    "localized_native_construction": {
+      "yield_part_t_ha": 10.995835279374338,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.7500000000002,
+      "elapsed_seconds": 0.27026499694420636,
+      "planning_replans": 0.0,
+      "planning_rollouts": 0.0,
+      "minimum_case_yield_t_ha": 8.811273867526584,
+      "all_guards_pass": true
+    },
+    "localized_mpc_construction": {
+      "yield_part_t_ha": 10.990923905127385,
+      "gross_irrigation_mm": 174.65166666666667,
+      "irrigation_mm": 162.42604999999998,
+      "elapsed_seconds": 23.490770021083133,
+      "planning_replans": 5.027777777777778,
+      "planning_rollouts": 50.27777777777778,
+      "minimum_case_yield_t_ha": 9.115341386748522,
+      "all_guards_pass": true
+    }
+  },
+  "comparisons": [
+    {
+      "name": "controller_same_hardware",
+      "left": "localized_mpc_construction",
+      "right": "localized_native_construction",
+      "contrasts": {
+        "yield_part_t_ha": {
+          "mean": -0.0049113742469486755,
+          "ci95_two_sided": [
+            -0.0811660100427131,
+            0.08749398830768963
+          ],
+          "lower_one_sided_95": -0.07065509124031215,
+          "upper_one_sided_95": 0.0695263834606856,
+          "paired_year_means": {
+            "1981": -0.04461996953881039,
+            "1982": -0.1916831846212883,
+            "1983": -0.000976676617219378,
+            "1984": -0.014502119257782553,
+            "1985": -0.0742000327840433,
+            "1987": 0.39182923729567126,
+            "1988": 0.15333987964399873,
+            "1989": -0.07526681095006833,
+            "1991": 0.05154503379185312,
+            "1992": -0.04312079535740251,
+            "1993": -0.027270899764785028,
+            "1994": -0.1840101528035074
+          }
+        },
+        "gross_irrigation_mm": {
+          "mean": -0.3483333333333307,
+          "ci95_two_sided": [
+            -0.9788888888888851,
+            0.0
+          ],
+          "lower_one_sided_95": -0.8466666666666711,
+          "upper_one_sided_95": 0.0,
+          "paired_year_means": {
+            "1981": 0.0,
+            "1982": 0.0,
+            "1983": 0.0,
+            "1984": 0.0,
+            "1985": 0.0,
+            "1987": 0.0,
+            "1988": -3.3866666666666845,
+            "1989": 0.0,
+            "1991": 0.0,
+            "1992": -0.7933333333332845,
+            "1993": 0.0,
+            "1994": 0.0
+          }
+        }
+      },
+      "qualified_original_margin": false,
+      "individual_cases_won": 9,
+      "individual_cases_lost": 27,
+      "worst_case": {
+        "year": 1994,
+        "soil": "ClayLoam",
+        "yield_difference_t_ha": -0.3223438141266559
+      },
+      "case_differences": [
+        {
+          "year": 1981,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.051627821753561065
+        },
+        {
+          "year": 1981,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.07295367823621923
+        },
+        {
+          "year": 1981,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.15518576509908932
+        },
+        {
+          "year": 1982,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.07375364883524149
+        },
+        {
+          "year": 1982,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.2594351020873713
+        },
+        {
+          "year": 1982,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.24186080294125212
+        },
+        {
+          "year": 1983,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.15857959095512442
+        },
+        {
+          "year": 1983,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.3078214110274242
+        },
+        {
+          "year": 1983,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.15217184992395794
+        },
+        {
+          "year": 1984,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.0413896743468527
+        },
+        {
+          "year": 1984,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.23273424965304024
+        },
+        {
+          "year": 1984,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.2348509330795352
+        },
+        {
+          "year": 1985,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.03471070852741498
+        },
+        {
+          "year": 1985,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.11896472798271951
+        },
+        {
+          "year": 1985,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.06892466184199542
+        },
+        {
+          "year": 1987,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.12089294387059901
+        },
+        {
+          "year": 1987,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.9587148170306001
+        },
+        {
+          "year": 1987,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.09587995098581459
+        },
+        {
+          "year": 1988,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.04095030509473929
+        },
+        {
+          "year": 1988,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.510818047367227
+        },
+        {
+          "year": 1988,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.09174871352997016
+        },
+        {
+          "year": 1989,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.08871197259947294
+        },
+        {
+          "year": 1989,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.03526849866498516
+        },
+        {
+          "year": 1989,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.10181996158574691
+        },
+        {
+          "year": 1991,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.007202056733346396
+        },
+        {
+          "year": 1991,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.35487868996208505
+        },
+        {
+          "year": 1991,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.1930415318531793
+        },
+        {
+          "year": 1992,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.0112848005798174
+        },
+        {
+          "year": 1992,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.06416374041786099
+        },
+        {
+          "year": 1992,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.05391384507452912
+        },
+        {
+          "year": 1993,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.02364688688736649
+        },
+        {
+          "year": 1993,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.01502310801893536
+        },
+        {
+          "year": 1993,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.04314270438805323
+        },
+        {
+          "year": 1994,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.14141376435539854
+        },
+        {
+          "year": 1994,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.08827287992846777
+        },
+        {
+          "year": 1994,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.3223438141266559
+        }
+      ]
+    },
+    {
+      "name": "localized_hardware_and_retuning",
+      "left": "localized_native_construction",
+      "right": "refreshed_strong_reference",
+      "contrasts": {
+        "yield_part_t_ha": {
+          "mean": 0.18761612903825486,
+          "ci95_two_sided": [
+            0.07676034984794658,
+            0.27885260007729623
+          ],
+          "lower_one_sided_95": 0.09851501934978021,
+          "upper_one_sided_95": 0.2658252394457959,
+          "paired_year_means": {
+            "1981": 0.22906438930059578,
+            "1982": 0.38093606471434605,
+            "1983": 0.14959043886717951,
+            "1984": 0.28131319417868106,
+            "1985": 0.28429885182672265,
+            "1987": -0.2757965300155014,
+            "1988": 0.009857313744952615,
+            "1989": 0.33496146854201864,
+            "1991": 0.28317293458725956,
+            "1992": 0.0719301024827459,
+            "1993": 0.1338204560685939,
+            "1994": 0.36824486416146424
+          }
+        },
+        "gross_irrigation_mm": {
+          "mean": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.0
+          ],
+          "lower_one_sided_95": 0.0,
+          "upper_one_sided_95": 0.0,
+          "paired_year_means": {
+            "1981": 0.0,
+            "1982": 0.0,
+            "1983": 0.0,
+            "1984": 0.0,
+            "1985": 0.0,
+            "1987": 0.0,
+            "1988": 0.0,
+            "1989": 0.0,
+            "1991": 0.0,
+            "1992": 0.0,
+            "1993": 0.0,
+            "1994": 0.0
+          }
+        }
+      },
+      "qualified_original_margin": false,
+      "individual_cases_won": 33,
+      "individual_cases_lost": 3,
+      "worst_case": {
+        "year": 1987,
+        "soil": "SandyLoam",
+        "yield_difference_t_ha": -0.8136442835306887
+      },
+      "case_differences": [
+        {
+          "year": 1981,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.14130770877529564
+        },
+        {
+          "year": 1981,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.33204828222646476
+        },
+        {
+          "year": 1981,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.2138371769000269
+        },
+        {
+          "year": 1982,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.30526508599854907
+        },
+        {
+          "year": 1982,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.47204497111454735
+        },
+        {
+          "year": 1982,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.3654981370299417
+        },
+        {
+          "year": 1983,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.1636568127177327
+        },
+        {
+          "year": 1983,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.10548572225004271
+        },
+        {
+          "year": 1983,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.17962878163376317
+        },
+        {
+          "year": 1984,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.2891056249716719
+        },
+        {
+          "year": 1984,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.21471899502226321
+        },
+        {
+          "year": 1984,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.34011496254210805
+        },
+        {
+          "year": 1985,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.13833983331896071
+        },
+        {
+          "year": 1985,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.49860439131135337
+        },
+        {
+          "year": 1985,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.21595233084985388
+        },
+        {
+          "year": 1987,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.02708124964880021
+        },
+        {
+          "year": 1987,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.8136442835306887
+        },
+        {
+          "year": 1987,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.013335943132984696
+        },
+        {
+          "year": 1988,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.07933057691581524
+        },
+        {
+          "year": 1988,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.14993167648561112
+        },
+        {
+          "year": 1988,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.10017304080465372
+        },
+        {
+          "year": 1989,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.12870482962171437
+        },
+        {
+          "year": 1989,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.7251742239158823
+        },
+        {
+          "year": 1989,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.15100535208845933
+        },
+        {
+          "year": 1991,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.254458305142526
+        },
+        {
+          "year": 1991,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.23890324405788377
+        },
+        {
+          "year": 1991,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.35615725456136893
+        },
+        {
+          "year": 1992,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.055547755684948186
+        },
+        {
+          "year": 1992,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.07817471248118935
+        },
+        {
+          "year": 1992,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.08206783928210015
+        },
+        {
+          "year": 1993,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.029233480903197773
+        },
+        {
+          "year": 1993,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.31454364186187256
+        },
+        {
+          "year": 1993,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.05768424544071138
+        },
+        {
+          "year": 1994,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.25076569718863695
+        },
+        {
+          "year": 1994,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.504284656842815
+        },
+        {
+          "year": 1994,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.34968423845294083
+        }
+      ]
+    },
+    {
+      "name": "phenology_same_hardware",
+      "left": "phenology_construction",
+      "right": "refreshed_strong_reference",
+      "contrasts": {
+        "yield_part_t_ha": {
+          "mean": 0.042201993172471454,
+          "ci95_two_sided": [
+            0.01706011674355686,
+            0.0682878562318385
+          ],
+          "lower_one_sided_95": 0.021057655436485915,
+          "upper_one_sided_95": 0.06408308746055662,
+          "paired_year_means": {
+            "1981": 0.09317567887757683,
+            "1982": -0.02598922390464864,
+            "1983": 0.06019446488060017,
+            "1984": 0.01483024864369161,
+            "1985": 0.01897631398050592,
+            "1987": 0.12533527606419112,
+            "1988": 0.008387266122693285,
+            "1989": 0.059448806437889225,
+            "1991": 0.10196944672999149,
+            "1992": -0.011447351108406187,
+            "1993": 0.008397043316510514,
+            "1994": 0.05314594802906214
+          }
+        },
+        "gross_irrigation_mm": {
+          "mean": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.0
+          ],
+          "lower_one_sided_95": 0.0,
+          "upper_one_sided_95": 0.0,
+          "paired_year_means": {
+            "1981": 0.0,
+            "1982": 0.0,
+            "1983": 0.0,
+            "1984": 0.0,
+            "1985": 0.0,
+            "1987": 0.0,
+            "1988": 0.0,
+            "1989": 0.0,
+            "1991": 0.0,
+            "1992": 0.0,
+            "1993": 0.0,
+            "1994": 0.0
+          }
+        }
+      },
+      "qualified_original_margin": false,
+      "individual_cases_won": 28,
+      "individual_cases_lost": 7,
+      "worst_case": {
+        "year": 1984,
+        "soil": "ClayLoam",
+        "yield_difference_t_ha": -0.05732367990698073
+      },
+      "case_differences": [
+        {
+          "year": 1981,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.04989247115145723
+        },
+        {
+          "year": 1981,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.17863376230319084
+        },
+        {
+          "year": 1981,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.05100080317808242
+        },
+        {
+          "year": 1982,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.0
+        },
+        {
+          "year": 1982,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.04586204281655526
+        },
+        {
+          "year": 1982,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.03210562889739066
+        },
+        {
+          "year": 1983,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.010447668605788607
+        },
+        {
+          "year": 1983,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.18239024230335232
+        },
+        {
+          "year": 1983,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.01225451626734042
+        },
+        {
+          "year": 1984,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.023239066063986513
+        },
+        {
+          "year": 1984,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.12505349190204207
+        },
+        {
+          "year": 1984,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": -0.05732367990698073
+        },
+        {
+          "year": 1985,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.02717661611239741
+        },
+        {
+          "year": 1985,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.012715452940526006
+        },
+        {
+          "year": 1985,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.017036872888594345
+        },
+        {
+          "year": 1987,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.04212585759294818
+        },
+        {
+          "year": 1987,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.3011672102970664
+        },
+        {
+          "year": 1987,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.03271276030255876
+        },
+        {
+          "year": 1988,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.010542715651874701
+        },
+        {
+          "year": 1988,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.006179270395662684
+        },
+        {
+          "year": 1988,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.008439812320542472
+        },
+        {
+          "year": 1989,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.0035451646961845995
+        },
+        {
+          "year": 1989,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.17303497923511557
+        },
+        {
+          "year": 1989,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.0017662753823675104
+        },
+        {
+          "year": 1991,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.03186790462538447
+        },
+        {
+          "year": 1991,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.23866076806696768
+        },
+        {
+          "year": 1991,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.035379667497622336
+        },
+        {
+          "year": 1992,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.007687111331325269
+        },
+        {
+          "year": 1992,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.04776225723780492
+        },
+        {
+          "year": 1992,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.00573309258126109
+        },
+        {
+          "year": 1993,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.007216878140292593
+        },
+        {
+          "year": 1993,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.006154248216626357
+        },
+        {
+          "year": 1993,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.024128500025865307
+        },
+        {
+          "year": 1994,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.029097053969211473
+        },
+        {
+          "year": 1994,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.08032346075794372
+        },
+        {
+          "year": 1994,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.050017329360031226
+        }
+      ]
+    },
+    {
+      "name": "mpc_complete_construction",
+      "left": "localized_mpc_construction",
+      "right": "refreshed_strong_reference",
+      "contrasts": {
+        "yield_part_t_ha": {
+          "mean": 0.1827047547913062,
+          "ci95_two_sided": [
+            0.13865530852207095,
+            0.22600789105892644
+          ],
+          "lower_one_sided_95": 0.14547074946842975,
+          "upper_one_sided_95": 0.21964125922806046,
+          "paired_year_means": {
+            "1981": 0.18444441976178538,
+            "1982": 0.18925288009305774,
+            "1983": 0.14861376224996015,
+            "1984": 0.2668110749208985,
+            "1985": 0.21009881904267935,
+            "1987": 0.11603270728016983,
+            "1988": 0.16319719338895133,
+            "1989": 0.2596946575919503,
+            "1991": 0.33471796837911266,
+            "1992": 0.02880930712534339,
+            "1993": 0.10654955630380887,
+            "1994": 0.18423471135795685
+          }
+        },
+        "gross_irrigation_mm": {
+          "mean": -0.3483333333333307,
+          "ci95_two_sided": [
+            -0.9788888888888851,
+            0.0
+          ],
+          "lower_one_sided_95": -0.8466666666666711,
+          "upper_one_sided_95": 0.0,
+          "paired_year_means": {
+            "1981": 0.0,
+            "1982": 0.0,
+            "1983": 0.0,
+            "1984": 0.0,
+            "1985": 0.0,
+            "1987": 0.0,
+            "1988": -3.3866666666666845,
+            "1989": 0.0,
+            "1991": 0.0,
+            "1992": -0.7933333333332845,
+            "1993": 0.0,
+            "1994": 0.0
+          }
+        }
+      },
+      "qualified_original_margin": true,
+      "individual_cases_won": 36,
+      "individual_cases_lost": 0,
+      "worst_case": {
+        "year": 1983,
+        "soil": "Loam",
+        "yield_difference_t_ha": 0.005077221762608275
+      },
+      "case_differences": [
+        {
+          "year": 1981,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.08967988702173457
+        },
+        {
+          "year": 1981,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.405001960462684
+        },
+        {
+          "year": 1981,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.05865141180093758
+        },
+        {
+          "year": 1982,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.23151143716330758
+        },
+        {
+          "year": 1982,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.21260986902717605
+        },
+        {
+          "year": 1982,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.1236373340886896
+        },
+        {
+          "year": 1983,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.005077221762608275
+        },
+        {
+          "year": 1983,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.41330713327746693
+        },
+        {
+          "year": 1983,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.027456931709805232
+        },
+        {
+          "year": 1984,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.24771595062481921
+        },
+        {
+          "year": 1984,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.44745324467530345
+        },
+        {
+          "year": 1984,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.10526402946257285
+        },
+        {
+          "year": 1985,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.10362912479154573
+        },
+        {
+          "year": 1985,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.37963966332863386
+        },
+        {
+          "year": 1985,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.14702766900785846
+        },
+        {
+          "year": 1987,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.0938116942217988
+        },
+        {
+          "year": 1987,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.1450705334999114
+        },
+        {
+          "year": 1987,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.10921589411879928
+        },
+        {
+          "year": 1988,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.12028088201055454
+        },
+        {
+          "year": 1988,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.3608863708816159
+        },
+        {
+          "year": 1988,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.008424327274683563
+        },
+        {
+          "year": 1989,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.039992857022241424
+        },
+        {
+          "year": 1989,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.6899057252508971
+        },
+        {
+          "year": 1989,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.04918539050271242
+        },
+        {
+          "year": 1991,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.2472562484091796
+        },
+        {
+          "year": 1991,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.5937819340199688
+        },
+        {
+          "year": 1991,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.16311572270818964
+        },
+        {
+          "year": 1992,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.044262955105130786
+        },
+        {
+          "year": 1992,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.014010972063328353
+        },
+        {
+          "year": 1992,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.02815399420757103
+        },
+        {
+          "year": 1993,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.005586594015831281
+        },
+        {
+          "year": 1993,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.2995205338429372
+        },
+        {
+          "year": 1993,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.014541541052658147
+        },
+        {
+          "year": 1994,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.10935193283323841
+        },
+        {
+          "year": 1994,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.4160117769143472
+        },
+        {
+          "year": 1994,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.027340424326284918
+        }
+      ]
+    },
+    {
+      "name": "localized_vs_phase2_strongest",
+      "left": "localized_native_construction",
+      "right": "phase2_strong_reference",
+      "contrasts": {
+        "yield_part_t_ha": {
+          "mean": 0.17540807519454815,
+          "ci95_two_sided": [
+            0.06492798696469183,
+            0.26639225207170536
+          ],
+          "lower_one_sided_95": 0.08503870061417294,
+          "upper_one_sided_95": 0.25407904349838284,
+          "paired_year_means": {
+            "1981": 0.1886194084220746,
+            "1982": 0.3970281169582712,
+            "1983": 0.12592865486064633,
+            "1984": 0.2541307047843115,
+            "1985": 0.29783472221386376,
+            "1987": -0.3057908322625706,
+            "1988": 0.017299280135366857,
+            "1989": 0.29185315833755315,
+            "1991": 0.21975078972880446,
+            "1992": 0.0964193644241232,
+            "1993": 0.1561567777190239,
+            "1994": 0.36566675701310974
+          }
+        },
+        "gross_irrigation_mm": {
+          "mean": 0.0,
+          "ci95_two_sided": [
+            0.0,
+            0.0
+          ],
+          "lower_one_sided_95": 0.0,
+          "upper_one_sided_95": 0.0,
+          "paired_year_means": {
+            "1981": 0.0,
+            "1982": 0.0,
+            "1983": 0.0,
+            "1984": 0.0,
+            "1985": 0.0,
+            "1987": 0.0,
+            "1988": 0.0,
+            "1989": 0.0,
+            "1991": 0.0,
+            "1992": 0.0,
+            "1993": 0.0,
+            "1994": 0.0
+          }
+        }
+      },
+      "qualified_original_margin": false,
+      "individual_cases_won": 33,
+      "individual_cases_lost": 3,
+      "worst_case": {
+        "year": 1987,
+        "soil": "SandyLoam",
+        "yield_difference_t_ha": -0.8882393396484645
+      },
+      "case_differences": [
+        {
+          "year": 1981,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.12352109888512253
+        },
+        {
+          "year": 1981,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.2440890186987268
+        },
+        {
+          "year": 1981,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.19824810768237455
+        },
+        {
+          "year": 1982,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.30526508599854907
+        },
+        {
+          "year": 1982,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.48821549894893224
+        },
+        {
+          "year": 1982,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.3976037659273324
+        },
+        {
+          "year": 1983,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.1795186541942453
+        },
+        {
+          "year": 1983,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.016317080984752153
+        },
+        {
+          "year": 1983,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.1819502294029416
+        },
+        {
+          "year": 1984,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.31234469103565843
+        },
+        {
+          "year": 1984,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.08627631791646628
+        },
+        {
+          "year": 1984,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.3637711054008097
+        },
+        {
+          "year": 1985,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.13833983331896071
+        },
+        {
+          "year": 1985,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.5392120024727767
+        },
+        {
+          "year": 1985,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.21595233084985388
+        },
+        {
+          "year": 1987,
+          "soil": "Loam",
+          "yield_difference_t_ha": -0.04169555448135931
+        },
+        {
+          "year": 1987,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.8882393396484645
+        },
+        {
+          "year": 1987,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.012562397342112064
+        },
+        {
+          "year": 1988,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.07850012878038015
+        },
+        {
+          "year": 1988,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": -0.1267753291789333
+        },
+        {
+          "year": 1988,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.10017304080465372
+        },
+        {
+          "year": 1989,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.13061811563854953
+        },
+        {
+          "year": 1989,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.5922471590821488
+        },
+        {
+          "year": 1989,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.15269420029196112
+        },
+        {
+          "year": 1991,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.27751298708025374
+        },
+        {
+          "year": 1991,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.04631920922514965
+        },
+        {
+          "year": 1991,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.33542017288101
+        },
+        {
+          "year": 1992,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.05758145814997384
+        },
+        {
+          "year": 1992,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.1460033781345036
+        },
+        {
+          "year": 1992,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.08567325698789219
+        },
+        {
+          "year": 1993,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.040098911286621686
+        },
+        {
+          "year": 1993,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.3502423415570046
+        },
+        {
+          "year": 1993,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.07812908031344534
+        },
+        {
+          "year": 1994,
+          "soil": "Loam",
+          "yield_difference_t_ha": 0.2968114129151562
+        },
+        {
+          "year": 1994,
+          "soil": "SandyLoam",
+          "yield_difference_t_ha": 0.44409556911864456
+        },
+        {
+          "year": 1994,
+          "soil": "ClayLoam",
+          "yield_difference_t_ha": 0.3560932890055284
+        }
+      ]
+    }
+  ],
+  "commercial_comparator_executed": false
+}

@@ -1,0 +1,148 @@
+{
+  "domains_constructed": [
+    "D02",
+    "D03",
+    "D04",
+    "D14"
+  ],
+  "d14_runs": 5760,
+  "resource_service_runs": 1440,
+  "d14_64_same_hardware_input_energy_reduction_pct": 1.031338991524955,
+  "d14_64_same_hardware_energy_reduction_seed_cluster_ci95_pct": [
+    1.0311624586763846,
+    1.0315201357859878
+  ],
+  "d14_64_same_hardware_energy_bootstrap": {
+    "rng": "numpy.random.default_rng PCG64",
+    "rng_seed": 831003,
+    "replicates": 20000,
+    "resample_units": "24 seed clusters; each contains all eight matched environmental regimes",
+    "clusters_per_resample": 24,
+    "sampling": "with replacement, paired candidate/reference cluster indices",
+    "statistic": "100 * (1 - sum(candidate metered grid-input kWh) / sum(matched-reference metered grid-input kWh))",
+    "not_used": "mean of per-case percentage reductions",
+    "interval": "percentile bootstrap; NumPy quantile at0.025 and0.975, default linear interpolation",
+    "seed_order": [
+      821003,
+      822012,
+      823021,
+      824030,
+      825039,
+      826048,
+      827057,
+      828066,
+      829075,
+      830084,
+      831093,
+      832102,
+      833111,
+      834120,
+      835129,
+      836138,
+      837147,
+      838156,
+      839165,
+      840174,
+      841183,
+      842192,
+      843201,
+      844210
+    ],
+    "candidate_energy_kwh_by_seed": [
+      396482.81327215536,
+      396652.9023102875,
+      396543.97767202876,
+      396360.2940441004,
+      396665.09512660076,
+      396574.84746033064,
+      396509.31213779765,
+      396616.0576802481,
+      396587.54568773217,
+      396458.4008985761,
+      396697.379335694,
+      396734.1920630529,
+      396567.0205326507,
+      396747.6268319574,
+      396459.71195894806,
+      396774.5901407014,
+      396864.2117697768,
+      396387.6208187334,
+      396643.53080115165,
+      396502.43833472213,
+      396783.8994549079,
+      397088.2164416793,
+      396829.71728777036,
+      396629.6421765105
+    ],
+    "reference_energy_kwh_by_seed": [
+      400616.71840546717,
+      400785.4971362614,
+      400675.9630509529,
+      400491.1580675897,
+      400796.36733544036,
+      400710.101704334,
+      400644.4161496958,
+      400750.101503011,
+      400720.14690922434,
+      400593.7521263513,
+      400830.1595282307,
+      400867.6219653024,
+      400699.05914966424,
+      400882.83131723705,
+      400591.77564742207,
+      400910.0881890869,
+      400998.4217282967,
+      400520.28654421546,
+      400775.98361357144,
+      400633.16607265844,
+      400916.4116863118,
+      401222.9438047094,
+      400962.3827845859,
+      400763.5758107795
+    ],
+    "input_file": "datacenter_same_hardware_paired.csv",
+    "input_sha256": "24be8bdfdd9dc994f5cd0e4c0e01597906af4209b07d8496d73554bd2e3e70c2",
+    "numpy_version": "2.3.5"
+  },
+  "d14_64_energy_reduction_every_seed_regime": true,
+  "d14_max_battery_residual_kwh": 0.0,
+  "d14_max_heat_residual_kw": 9.999894245993346e-10,
+  "d14_max_electrical_shortfall_kw": 1.0000462680181954e-09,
+  "resource_max_conservation_residual": 5.684341886080802e-14,
+  "d14_all_run_full_service_tested_loads": {
+    "constructed_hardware_strong_waterfill": [
+      32.0,
+      40.0,
+      48.0,
+      56.0,
+      64.0
+    ],
+    "constructed_reserve_dispatch": [
+      32.0,
+      40.0,
+      48.0,
+      56.0,
+      64.0
+    ],
+    "original_retained_lean": []
+  },
+  "resource_original_peak_optimistic_service_bound": {
+    "D02": {
+      "minimum_fraction": 0.5162709864421123,
+      "maximum_fraction": 0.5483059555196218,
+      "assumptions": "Zero burden, complete initial-reserve consumption, perfect information; source-inflow plus initial stock is an optimistic conservation upper bound."
+    },
+    "D03": {
+      "minimum_fraction": 0.5486290020990362,
+      "maximum_fraction": 0.5862083921809975,
+      "assumptions": "Zero burden, complete initial-reserve consumption, perfect information; source-inflow plus initial stock is an optimistic conservation upper bound."
+    },
+    "D04": {
+      "minimum_fraction": 0.5578008919260042,
+      "maximum_fraction": 0.5934625528912768,
+      "assumptions": "Zero burden, complete initial-reserve consumption, perfect information; source-inflow plus initial stock is an optimistic conservation upper bound."
+    }
+  },
+  "named_market_systems_executed": [],
+  "universal_market_superiority_established": false
+}

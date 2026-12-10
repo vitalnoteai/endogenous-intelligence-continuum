@@ -1,0 +1,155 @@
+{
+  "service_case_count": 384,
+  "service_cases_passed": 384,
+  "peak_case_count": 48,
+  "peak_simulation_count": 480,
+  "groups": [
+    {
+      "candidate": "R400_690V",
+      "envelope": "reference",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 1.8474111129762605e-13,
+      "net_RTE_range": [
+        0.9266316706496894,
+        0.9285452781538369
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9871711246549477,
+        0.9876967694993003
+      ],
+      "minimum_SOC": 0.14441170641133835,
+      "maximum_cell_temperature_C": 32.20686800516731,
+      "minimum_pcs_voltage_V": 1058.7877404160115,
+      "maximum_pcs_voltage_V": 1321.4392605855357,
+      "maximum_current_A": 53.48525527278332,
+      "minimum_thermal_margin_kW": 10.683602892814758,
+      "maximum_whole_run_energy_error_kWh": 9.691802915767767e-12
+    },
+    {
+      "candidate": "R400_690V",
+      "envelope": "charge_upper",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 1.7408297026122455e-13,
+      "net_RTE_range": [
+        0.932641126377849,
+        0.934572855614071
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9871360840206712,
+        0.987664302610363
+      ],
+      "minimum_SOC": 0.14441172574907746,
+      "maximum_cell_temperature_C": 32.20685475425897,
+      "minimum_pcs_voltage_V": 1058.787741854686,
+      "maximum_pcs_voltage_V": 1321.8562935700334,
+      "maximum_current_A": 53.48525451682235,
+      "minimum_thermal_margin_kW": 10.683613001518218,
+      "maximum_whole_run_energy_error_kWh": 8.29913915367797e-12
+    },
+    {
+      "candidate": "R400_690V",
+      "envelope": "adverse",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 3.090860900556436e-13,
+      "net_RTE_range": [
+        0.8861503746101675,
+        0.8935389341144016
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9820091597317151,
+        0.9827453549950182
+      ],
+      "minimum_SOC": 0.13156926573476924,
+      "maximum_cell_temperature_C": 33.813801739214476,
+      "minimum_pcs_voltage_V": 1054.0361161812432,
+      "maximum_pcs_voltage_V": 1323.7428257507922,
+      "maximum_current_A": 54.50570411157017,
+      "minimum_thermal_margin_kW": 8.192816812392964,
+      "maximum_whole_run_energy_error_kWh": 9.094947017729282e-12
+    },
+    {
+      "candidate": "Direct480",
+      "envelope": "reference",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 1.6342482922482304e-13,
+      "net_RTE_range": [
+        0.9259624911112744,
+        0.9280317516789688
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9866952130037931,
+        0.9871137216886697
+      ],
+      "minimum_SOC": 0.14144789577683062,
+      "maximum_cell_temperature_C": 32.41995854278438,
+      "minimum_pcs_voltage_V": 840.2693589680849,
+      "maximum_pcs_voltage_V": 1040.7663337976167,
+      "maximum_current_A": 53.91230152631172,
+      "minimum_thermal_margin_kW": 10.800893194590508,
+      "maximum_whole_run_energy_error_kWh": 1.0857093002414331e-11
+    },
+    {
+      "candidate": "Direct480",
+      "envelope": "charge_upper",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 1.9539925233402755e-13,
+      "net_RTE_range": [
+        0.9319633958010191,
+        0.934050991315412
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9866604464851872,
+        0.987081916527882
+      ],
+      "minimum_SOC": 0.1414479217580762,
+      "maximum_cell_temperature_C": 32.419940770573874,
+      "minimum_pcs_voltage_V": 840.2693605136241,
+      "maximum_pcs_voltage_V": 1041.097255213412,
+      "maximum_current_A": 53.912300497029825,
+      "minimum_thermal_margin_kW": 10.800909052331605,
+      "maximum_whole_run_energy_error_kWh": 8.412825991399586e-12
+    },
+    {
+      "candidate": "Direct480",
+      "envelope": "adverse",
+      "n": 64,
+      "passed": 64,
+      "net_output_kWh_min": 3001.650825412711,
+      "unserved_kWh_max": 2.2382096176443156e-13,
+      "net_RTE_range": [
+        0.8856160645994118,
+        0.892836727333953
+      ],
+      "DC_RTE_ex_aux_range": [
+        0.9815049613428326,
+        0.9820855321824385
+      ],
+      "minimum_SOC": 0.12866868844986806,
+      "maximum_cell_temperature_C": 34.040979373737194,
+      "minimum_pcs_voltage_V": 836.4686813779515,
+      "maximum_pcs_voltage_V": 1042.5824440212318,
+      "maximum_current_A": 54.94193599129392,
+      "minimum_thermal_margin_kW": 8.306243865319866,
+      "maximum_whole_run_energy_error_kWh": 1.0231815394945443e-11
+    }
+  ],
+  "assembly_case_count": 48,
+  "assembly_pass_count": 48,
+  "all_runs_accounted": true,
+  "hashes": {
+    "representative_traces.json": "f6bb32c87a7e71a8d56eb236b97622fa9af45a9f89e224a248df5aaa90eb3cd3",
+    "assembly_runs.json": "dcfdea89b3e696bfec0f40cbaf35adebe166fad514e6fe9100fe398fbc576d20",
+    "peak_runs.jsonl": "63b2c359afc272e7e153e225c4b8bc796c64d8ab2783415c97bb60a954ef6496",
+    "raw_runs.jsonl": "8031dc41553503489006cc2cf34e6b72a8cf5cdf1eb5eda3ce55bd5f4cfedc80"
+  }
+}

@@ -34,3 +34,13 @@ python 04_Reproduction/verify_release.py
 ```
 
 Review the Git diff before committing regenerated metadata. Historical inventories under `05_Deposit_Metadata/legacy/` describe an earlier source deposit and intentionally remain unchanged.
+
+## Further construction arithmetic
+
+The subsequent construction record has its own raw-output checks. Use Python 3.12 and NumPy 2.3.5, then run from the repository root:
+
+```sh
+python 06_Competitive_Validation/construction/recalculate_construction.py --output /tmp/construction_check.json
+```
+
+This recalculates compiler comparisons, crop weather corrections, service-capacity pass criteria, battery energy/assembly arithmetic and the frozen final crop intervals. It does not execute proprietary simulators or commercial products.

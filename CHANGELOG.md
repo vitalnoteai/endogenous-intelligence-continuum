@@ -2,6 +2,11 @@
 
 ## Unreleased — 2026-12-10
 
+- Add further constructed D02/D03/D04/D14 resource and dispatch revisions, independently converted battery strings, and a complete localized-irrigation/MPC construction with frozen evaluations.
+- Add exhaustive batched construction with unchanged finite-model selections and 99.37% lower search CPU, plus source hashes and recorded negative utility findings.
+- Add 3,335 independent arithmetic checks for the new outputs; preserve all failures and commercial-comparison limitations.
+- Add an explicit rainfall-coverage correction to the earlier FAO experiment without replacing its raw records or selection.
+
 - Add a sourced comparison register covering all thirty atlas domains and 38 public reference records, with original endpoints, qualifiers and comparison limits preserved.
 - Add separately dated grid, microgrid, agricultural and battery engineering evaluations, including unsuccessful revisions and unfavorable cases.
 - Define sustained useful capacity, preserve source and protocol hashes, and distinguish actual operating evidence from unmatched public product figures.

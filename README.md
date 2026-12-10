@@ -36,6 +36,12 @@ The [new evaluation](06_Competitive_Validation/README.md) maps all thirty atlas 
 
 These are specific software and simulation findings. Public product figures retain their original baselines and qualifications. The addition does not establish that all thirty systems outperform current commercial leaders at peak capacity, and it preserves the original research records unchanged. See the [public comparison](06_Competitive_Validation/PUBLIC_BENCHMARK_COMPARISON.md), raw tables and reproduction commands for the evidence.
 
+## Further construction results
+
+The [construction supplement](06_Competitive_Validation/construction/README.md) adds executable resource-sizing and dispatch adapters for D02/D03/D04/D14, new independently converted battery strings, a complete localized-irrigation and native-model predictive-control construction, and exhaustive batched configuration search. It records 7,200 held-out service runs, 384 battery duty cases, 480 battery peak trials, 180 final FAO cases, and 128 construction-engine problems as separate experiments.
+
+The service additions close specified capacity failures by adding explicitly counted resources. The full irrigation construction passes its original practical improvement margin against the prespecified reference; the same-hardware controller comparison does not. Battery duty and fault constraints pass in the model, while modeled AC efficiency remains below the cited Tesla target. Batched exhaustive search preserves all 128 scalar-exhaustive selections with 99.37% less local CPU. These findings do not establish all-system market superiority. The earlier crop records also have an [additive weather-coverage correction](06_Competitive_Validation/results/crop/PHASE2_WEATHER_COVERAGE_ERRATUM.md).
+
 ## Scope and limitations
 
 These are synthetic, internally authored computational studies. The controller experiments were not blinded or preregistered and do not benchmark frontier intelligence systems. Counterfactual planning uses more simulated work than reactive control. Equal skill counts do not establish increased skill acquisition.
