@@ -1,0 +1,19 @@
+{
+  "domain": "D30",
+  "purpose": "Phase 1 identification of incumbent settlement and fraud-screening differences under equal modeled information.",
+  "source_archive": "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+  "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+  "member": "code/financial_engine.py",
+  "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+  "architectures": ["baseline_rtgs_lsm", "G3_recovery_mesh"],
+  "signals": ["base", "consortium"],
+  "seeds": [240031, 240037, 240041, 240043, 240047, 240049, 240059, 240061],
+  "scenarios": ["normal", "surge", "liquidity_shock", "counterparty_default", "fraud_attack", "congestion", "repeated_shocks", "hub_outage", "funding_delay", "imbalanced", "boundary_below", "boundary_near", "boundary_above"],
+  "case": "64 native 15-minute intervals and 16 banks. Within each scenario and seed, use identical arrivals, liquidity, total nominal link units and global processing ceiling. Preserve each design's network topology, reserve policy, fees and fixed modeled cost.",
+  "intervention": "Only the financial_engine.DESIGNS[architecture]['contagion_gate'] flag changes between information arms. It selects the signal at the native 0.76 fraud-screening threshold. The native pair is baseline_rtgs_lsm/base versus G3_recovery_mesh/consortium.",
+  "contrasts": ["native_pair", "equal_base", "equal_consortium"],
+  "endpoints": ["fraud_loss_usd", "legitimate_finalized", "false_positive_rate", "latency_p95_min", "terminal_backlog", "estimated_total_cost_usd", "recovered_in_window", "terminal_reserve_usd"],
+  "uncertainty": "For each scenario separately report mean paired G3 minus reference and two-sided Student t intervals over eight seed differences (95%, descriptive, no familywise adjustment). No pooling across stress types, no superiority decision.",
+  "integrity": "Fail on unbalanced money, negative balance, duplicate finality, wrong terminal flow counts, inconsistent legitimate-finalized count or differing input digest within a pair. Preserve each scalar endpoint on every arm including losses and recovery timeouts.",
+  "qualification": "Finite 16-hour simulations, authored reference design, simulated signals and dollar losses. No real bank, fraud product, fully priced sensing pipeline, independent evaluation or sustainable multi-day capacity contract."
+}
