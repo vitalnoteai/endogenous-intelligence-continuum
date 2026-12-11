@@ -1,0 +1,41 @@
+{
+  "id": "D02_D03_D04_causal_feasibility_boundary_v1",
+  "date": "2026-12-11",
+  "phase": "Phase I conditional mathematical limit and mechanism intervention",
+  "prior_evidence": "Baseline results on 12 paired cases per domain are known. The registered comparison cannot serve and restore fully on any original case. The new proof, workload boundary and crossed control observations are prospective diagnostics.",
+  "domains": [
+    "D02",
+    "D03",
+    "D04"
+  ],
+  "use_prior_seeds": "all 12 as published",
+  "fresh_seeds": [
+    820901,
+    820902,
+    820903,
+    820904,
+    820905,
+    820906,
+    820907,
+    820908,
+    820909,
+    820910,
+    820911,
+    820912
+  ],
+  "steps": 36,
+  "scope": "Given a native physical transition, constant equipment, full opening stock and zero opening burden, serve all critical and routine work in the interval offered. This is an additional strict zero-wait diagnostic for D02. At each of the last four closes require full stock and burden loss within the original profile's recovery threshold. No dilution of any existing competitive test. No claim of infinite-horizon sustainability.",
+  "hypothesis": "An online rule minimizing withdrawal to the exact shortage after base service and maximizing spare-only recharge yields the greatest feasible stock and least burden componentwise after every fully served prefix for the continuous native plant. This property gives the exact common-demand scaling boundary up to an interval bracket. A counterexample is a feasible alternative with strictly more reserve or strictly lower burden after a common prefix, or a fully qualifying path above the certified limit.",
+  "design": "On every trace independently, scale both classes together. Hold source and equipment fixed. Bracket maximum qualifying continuous demand by bisection to 1e-9 in load factor. Verify monotone induction and the first failed stock, burden or rate constraint at the upper endpoint. Replay 99% of the lower endpoint as the same preselected workload in four cells. All controllers see current demand, current state and the same four scheduled forecasts with no realized future observations. The factor sets offered work, never an input to the new policy beyond those ordinary demands. Include the unchanged nominal workload as an adversarial check of the feasibility boundary.",
+  "factors": [
+    "original action grid versus same grid augmented with the continuous rule for each state",
+    "original width-22 five-step forecast minimizer versus smallest adequate withdrawal and greatest spare-only recharge in the available actions"
+  ],
+  "shortfall_fallback": "When no available action provides complete immediate service, choose the lowest critical then routine deficit, breaking ties by greatest closing stock, least burden and sorted action. A shortfall remains disqualifying.",
+  "protections": "Reconcile all source, idle, charge loss, stock and burden balances with the original transition in each cell. Track service by class, integrated queue or immediate loss, charge loss, reserve, wear and maximum wear in the final four intervals. Every cell retains its individual resource and service record. No weighted compensation.",
+  "margin": "A decisive causal rescue on a case requires full service and restoration under the intervention and failure of an otherwise matched control, plus no additional equipment, nominal source, stored starting resource or future realized information. Record adverse changes in resource flow. Compare the same four cells on previously seen and fresh cases separately. No product superiority decision.",
+  "numerical_tolerance": 1e-7,
+  "bracket_width": 1e-9,
+  "diagnostic_fraction": 0.99,
+  "persistence_steps": 4
+}
