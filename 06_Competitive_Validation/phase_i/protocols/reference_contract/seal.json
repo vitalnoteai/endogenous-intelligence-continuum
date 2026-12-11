@@ -1,0 +1,18 @@
+{
+  "scope": "pre-evaluation, ingredient-only workload commitment",
+  "files": {
+    "inputs.py": "419fd4bb4bcf812612999cf466aa7bf53fcd69a17544fab80fdb43e89574483b",
+    "protocol.json": "48326e7df545b03600d0ea0f944e20a9849b3f41e42641ee4a42082a81a64cd8",
+    "worker.py": "3d99ace1c7e486a614c5c6d8f5871456927a3298d5a871481084dfb7ff0e0909",
+    "evaluate.py": "4cdcc745880b820a1e4e4742c95dc36ff925ead7634b19b8dc8e2c2010e8edb2"
+  },
+  "workload_sha256": "4da14f0d5282f576ebe459d761cded3ae5188566c6e2e4c840a1d2ec788ffca8",
+  "canonical_corpus_rows_compared": 425,
+  "retained_rows": 102,
+  "retained_groups": 102,
+  "excluded_external_ids": [
+    15
+  ],
+  "external_predictions_generated": 0,
+  "external_strengths_scored": 0
+}
