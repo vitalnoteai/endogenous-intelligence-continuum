@@ -1,5 +1,11 @@
 # Dependencies of the terminal resource meters
 
+## Direct observations at return
+
+Two replays of both arms in all 30 systems gave the same [observation payload](observed/observations.json.gz). The monitor recorded 8,302,684 call events, checked typed projection paths for 194 domain–meter pairs and resolved eleven previously ambiguous return shapes. Six length and five summation checks reconstructed the reductions. Of 165 domain–meter pairs with calls indexed in the terminal function, all 165 had at least one matching call site in each arm. Only 62 had every such site witnessed in both. These counts include the three profiles sharing one implementation. A call site does not prove that its result affected the reading. Unseen branches, mutation and internals of called libraries remain open.
+
+Run `python -B observed/check.py` for the [offline audit](observed/findings.json) or `python -B observed/observe.py $bundle` with the original archive and CPython 3.14.3. The second command runs the registered cases and compares the decompressed observations.
+
 The [resource meter registry](../resource_accounting/meters.py) defines 194 domain–meter pairs across 30 systems. This index traces each published extractor backward from the registered function’s possible returns. D02, D03 and D04 share a kernel and five extraction paths. Their units and operating readings remain tied to each domain separately. The analysis produced 184 distinct function–meter slices across 28 kernel files.
 
 | Meter root | Domain–meter pairs |

@@ -31,10 +31,16 @@ def review(records):
     if runtime["dependency_payload_sha256"] != dependencies["payload_sha256"]:
         raise ValueError("Runtime observation uses another dependency index")
     executed = by_domain(runtime["domains"])
+    calls = read("resource_dependencies/observed/findings.json")
+    witnesses = by_domain(calls["domains"])
+    scope = read("causal_bindings/paired_scope.json")
+    lineage = read("mechanisms/lineage.json")
+    equations = [s["id"] for doc in lineage["documents"].values() for s in doc["sections"]]
+    paired = by_domain(scope["domains"])
     transplant = read("matched_tests/d12_transport/scope.json")
     domains = set(historical)
     if len(domains) != 30 or any(set(source) != domains for source in
-                                 (accounts, bindings, contracts, designs, limits, executed)):
+                                 (accounts, bindings, contracts, designs, limits, executed, witnesses, paired)):
         raise ValueError("Per-domain exit evidence is missing")
     opposing = {d for d, r in historical.items() if r["mechanism_diagnostic"]["opposing_directions_in_this_pair"]}
     followups = {d for d, r in historical.items() if r["registered_followup_diagnostic"]}
@@ -57,6 +63,32 @@ def review(records):
         "D23": ["input_matches/remaining/d23/protocol.json", "input_matches/remaining/d23/findings.json"],
         "D24": ["field_anchors/observations.json.gz"],
     }
+    artifacts.extend(["resource_dependencies/observed/findings.json", "causal_bindings/paired_scope.json",
+                      "mechanisms/registry.json", "mechanisms/lineage.json"])
+    for ids, path in [
+        ("D01 D03 D04", "mechanisms/reuse/results.json"),
+        ("D02 D03 D04", "mechanisms/results.json"),
+        ("D02 D03 D04", "mechanisms/reachability/results.json"),
+        ("D02 D03 D04", "matched_tests/reserve_dispatch/findings.json"),
+        ("D02 D03 D04", "matched_tests/reserve_dispatch/feasibility/results.json"),
+        ("D05", "matched_tests/d05_nile/summary.json"),
+        ("D05", "matched_tests/d05_frontier/summary.json"),
+        ("D05 D24", "field_costs/results.json"),
+        ("D06", "matched_tests/d06_predictions/certificate.json"),
+        ("D14", "cooling/results.json"),
+        ("D15", "matched_tests/d15_transfer/summary.json"),
+        ("D16", "fab_balance/results.json"),
+        ("D17 D23", "obligation_clearance/findings.json"),
+        ("D21", "freight/findings.json"),
+        ("D24", "field_costs/d24_mechanism/results.json"),
+        ("D25", "water_timing/results.json"),
+        ("D25", "water_timing/transfer/results.json"),
+        ("D25", "water_timing/stage/results.json"),
+        ("D28 D30", "causal_followup/findings.json"),
+        ("D30", "causal_followup/d30_timing/findings.json"),
+    ]:
+        for domain in ids.split():
+            specific.setdefault(domain, []).append(path)
     rows = []
     distinct_streams = 0
     changed_streams = 0
@@ -64,6 +96,9 @@ def review(records):
     shared_workloads = 0
     for d, record in historical.items():
         acc, binding, contract, limit = accounts[d], bindings[d], contracts[d], limits[d]
+        if (paired[d]["BCSOR:024_original"] != binding["profile"]["BCSOR:024"]
+                or len(witnesses[d]["meters"]) != acc["meter_count"]):
+            raise ValueError(d + " conditional evidence differs from the source panel")
         if (binding["kernel_sha256"] != record["kernel_sha256"]
                 or limit["registered_kernel_sha256"] != record["kernel_sha256"]
                 or limit["source_archive_sha256"] != record["archive_sha256"]
@@ -107,6 +142,8 @@ def review(records):
             "domain": d, "system": record["name"], "causal_intervention": binding["intervention"],
             "directional_proposition_falsifier": binding["falsifier"],
             "causal_relation_on_original_input_evidence": binding["profile"]["BCSOR:024"],
+            "conditional_model_contrast": paired[d],
+            "observed_resource_dependencies": witnesses[d],
             "mediation_on_original_input_evidence": binding["BCSOR:026_mediation"],
             "targeted_opposing_endpoint_diagnostic": diagnostic, "native_input_observations": inputs,
             "resource_boundary": acc["operating_boundary"], "native_resource_accounts": acc["native_accounts"],
@@ -142,6 +179,15 @@ def review(records):
         "additional_input_observer_domains": observed_domains, "additional_input_streams": distinct_streams,
         "additional_input_streams_differing": changed_streams, "native_resource_bindings": ledger["domain_meter_bindings"],
         "native_accounting_checks": ledger["native_accounting_checks"],
+        "conditional_model_contrasts": scope["conditional_counts"],
+        "mathematical_sources": {
+            "explicit_E_definitions": sum(k.startswith("E") for k in equations),
+            "explicit_HNS_definitions": sum(k.startswith("HNS-") for k in equations),
+            "unrecovered_definitions": lineage["missing_explicit_definitions"],
+            "frozen_C10_sha256": lineage["frozen_C10_sha256"],
+            "recursive_runtime_sha256": lineage["runtime_sha256"],
+        },
+        "instrumented_call_counts": calls["counts"],
         "failed_native_accounting_checks": ledger["failed_native_accounting_checks"],
         "resource_bindings_with_runtime_or_opaque_dependencies": dependencies["meters_with_opaque_or_runtime_flags"],
         "whole_system_protocols_frozen": sum(row["whole_system_protocol_frozen"] for row in rows),

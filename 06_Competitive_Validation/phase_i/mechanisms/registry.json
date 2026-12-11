@@ -1,0 +1,354 @@
+{
+  "recovery_section": {
+    "domains": [
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "source": "mechanisms/reachability/section.py",
+    "symbol": "backward",
+    "arguments": "system, initial, start, recovery",
+    "source_sha256": "a8ecf6e1d178bd7a11f72d907b0db96edf32b638bb0448aee0c220eb1c971cc2",
+    "verifier": "mechanisms/reachability/section.py",
+    "verifier_sha256": "a8ecf6e1d178bd7a11f72d907b0db96edf32b638bb0448aee0c220eb1c971cc2",
+    "kernels": {
+      "D02": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D03": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D04": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+    },
+    "requires": [
+      "dispatch"
+    ],
+    "invariant": "minimum pre-step stock equals max(0, required close + release - usable spare charge)",
+    "limit": "fixed demand suffix, given opening wear, immediate service, single continuous store",
+    "work_unit": "exact prefix and reverse scans",
+    "evidence": "mechanisms/reachability/results.json",
+    "evidence_sha256": "c0e42333e44ee951ee03235d04d1492c13dbe789084d0a452c4149b1e61c9ae1",
+    "stage": "development",
+    "admitted": false
+  },
+  "projection": {
+    "domains": [
+      "D01",
+      "D03",
+      "D04"
+    ],
+    "source": "mechanisms/reuse/study.py",
+    "symbol": "solve",
+    "arguments": "rows, axes, verify",
+    "source_sha256": "6259ebe224fce174e8720377600c1200c0ec82db143c8d44db09c1df4982f81a",
+    "verifier": "mechanisms/reuse/study.py",
+    "verifier_sha256": "6259ebe224fce174e8720377600c1200c0ec82db143c8d44db09c1df4982f81a",
+    "kernels": {
+      "D01": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "D03": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D04": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+    },
+    "requires": [
+      "capacity"
+    ],
+    "invariant": "monotone grid, min and max answers equal or enumerate",
+    "limit": "unguarded reuse fails when charging binds",
+    "work_unit": "plant evaluations and distinct designs",
+    "evidence": "mechanisms/reuse/results.json",
+    "evidence_sha256": "99687f7f2889ec5504e5c4db4e5273836326c406d9fc2c6dab9c9376691c8856",
+    "stage": "development",
+    "admitted": false
+  },
+  "dispatch": {
+    "domains": [
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "source": "matched_tests/reserve_dispatch/feasibility/boundary.py",
+    "symbol": "continuous",
+    "arguments": "p, state, demand",
+    "source_sha256": "b6fa110b40e84b0fe2edbcb841becef22e054b0f73b7d6e1c7b1b671e95f5aff",
+    "verifier": "matched_tests/reserve_dispatch/feasibility/check.py",
+    "verifier_sha256": "8d108fcec398de6514a3f02290df5a32f5d2ea0b80872c0dafe7971dc03e4dd8",
+    "kernels": {
+      "D02": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D03": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D04": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+    },
+    "requires": [],
+    "invariant": "R_next=R-release+efficiency*charge, B_next=decay*B+beta*release",
+    "limit": "one store, no simultaneous release and charge, immediate service, nonnegative coefficients",
+    "work_unit": "one dispatch per interval",
+    "evidence": "matched_tests/reserve_dispatch/feasibility/results.json",
+    "evidence_sha256": "94f0be1db7ce99409fa7f4015a0c5a78c1fe6025724c471aee54536a3f026cd2",
+    "stage": "development",
+    "admitted": false
+  },
+  "capacity": {
+    "domains": [
+      "D02",
+      "D03",
+      "D04"
+    ],
+    "source": "mechanisms/search.py",
+    "symbol": "minimum",
+    "arguments": "case, vector",
+    "source_sha256": "7773243f282d7675663da343c2f069846637ec3ecc1f1e9ca663927ea98aafc9",
+    "verifier": "mechanisms/check.py",
+    "verifier_sha256": "e035652d9e718cefe63f8b67692fc8019c047d6fe6373caf47f69671465772dd",
+    "kernels": {
+      "D02": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D03": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "D04": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+    },
+    "requires": [
+      "dispatch"
+    ],
+    "invariant": "every offered unit served, full closing stock and bounded wear at all four terminal checks",
+    "limit": "gain is a required transformation, installation unverified",
+    "work_unit": "72 designs per profile and 24 paired traces",
+    "evidence": "mechanisms/results.json",
+    "evidence_sha256": "7036fe09a8a31b7c4361e8352aa0efb89ebd71218916b1ae3b8a9a072cae191a",
+    "stage": "development",
+    "admitted": false
+  },
+  "carryover": {
+    "domains": [
+      "D05"
+    ],
+    "source": "matched_tests/d05_frontier/frontier.py",
+    "symbol": "certificate",
+    "arguments": "index",
+    "source_sha256": "bb35c31bcdb62e3b97ebbc10dd4392cc21246242d7448fa973cd1bdbbab524b1",
+    "verifier": "matched_tests/d05_frontier/check.py",
+    "verifier_sha256": "c5eeca2052b31f700256cb8ff02dd896ccd371f0ec0c230d95584874e6cc435e",
+    "kernels": {
+      "D05": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a"
+    },
+    "requires": [],
+    "invariant": "fresh flow, losses, draw, storage, spill, fixed closing floor",
+    "limit": "required process rates have no hardware proof",
+    "work_unit": "annual reservoir balances",
+    "evidence": "matched_tests/d05_frontier/summary.json",
+    "evidence_sha256": "d4d8f4ecd321a4a5b729200a0b71b692aa99f32e3290a03e54f6bfed56e8336a",
+    "stage": "development",
+    "admitted": false
+  },
+  "prediction_ceiling": {
+    "domains": [
+      "D06"
+    ],
+    "source": "matched_tests/d06_predictions/check.py",
+    "symbol": "analyze",
+    "arguments": "",
+    "source_sha256": "3098afa50da3114b9b46d473c58feaacebf6d91ceb7ae24331d0d4e3ab87ca68",
+    "verifier": "matched_tests/d06_predictions/check.py",
+    "verifier_sha256": "3098afa50da3114b9b46d473c58feaacebf6d91ceb7ae24331d0d4e3ab87ca68",
+    "kernels": {
+      "D06": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17"
+    },
+    "requires": [],
+    "invariant": "absolute MAE advantage <= mean absolute prediction difference",
+    "limit": "same labels, grouped weights and frozen predictors only",
+    "work_unit": "102 paired predictions",
+    "evidence": "matched_tests/d06_predictions/certificate.json",
+    "evidence_sha256": "a27f752eaf1eedb71932d4ff0afe72755fa75680104e5eee6452096941894b6f",
+    "stage": "development",
+    "admitted": false
+  },
+  "rack_slots": {
+    "domains": [
+      "D14"
+    ],
+    "source": "cooling/dispatch.py",
+    "symbol": "project",
+    "arguments": "equal, peak, step",
+    "source_sha256": "9d08f0beb0c1324fcf07a8ef1195295c9978919ee888be2c0e856f743067814d",
+    "verifier": "cooling/check.py",
+    "verifier_sha256": "6db5604111ae968e827f09e57c114b44edb7878015027fa5c94a671abce90e1e",
+    "kernels": {
+      "D14": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00"
+    },
+    "requires": [],
+    "invariant": "sum of assigned work fixed under peak ceiling",
+    "limit": "eight interchangeable racks, temperature can increase",
+    "work_unit": "up to 65 slot bounds per interval",
+    "evidence": "cooling/results.json",
+    "evidence_sha256": "6a8570a064aad4196408e948a3139b31dc8ae71b7396325af9088864ef77fd46",
+    "stage": "development",
+    "admitted": false
+  },
+  "string_headroom": {
+    "domains": [
+      "D15"
+    ],
+    "source": "matched_tests/d15_transfer/redistribute.py",
+    "symbol": "dispatch",
+    "arguments": "v, floor, slots",
+    "source_sha256": "6d9235ea06aa2793923df7527f0e4988c475f0542f3227e6cb0f0d676800a5a2",
+    "verifier": "matched_tests/d15_transfer/check.py",
+    "verifier_sha256": "291b15b3cd634401fe361fac1383e5741d180a0eca242bd00a7d9a7078725fe1",
+    "kernels": {
+      "D15": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7"
+    },
+    "requires": [],
+    "invariant": "per-module charge, thermal and energy accounts",
+    "limit": "voltage integration changes two feasibility conclusions",
+    "work_unit": "quarter-hour steps and string bisections",
+    "evidence": "matched_tests/d15_transfer/summary.json",
+    "evidence_sha256": "acdf048bd46099e415b3d850fb84f51c5ac3ea74b463059ab6c3e30dd83fdf24",
+    "stage": "development",
+    "admitted": false
+  },
+  "equipment": {
+    "domains": [
+      "D16"
+    ],
+    "source": "fab_balance/sizing.py",
+    "symbol": "optimize",
+    "arguments": "tools, visits, uniform=False",
+    "source_sha256": "75916860399ab9ad0edea8b31680f5167c9f66f083e429cedfb411c067035067",
+    "verifier": "fab_balance/check.py",
+    "verifier_sha256": "bf084d31d68e076d712b73e9c7b9270ef10240e3f066d9754a41312f55291d19",
+    "kernels": {
+      "D16": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9"
+    },
+    "requires": [],
+    "invariant": "n_i >= ceil(q / rate_i), common purchase, count and connected power ceilings",
+    "limit": "nominal tool ceiling cannot certify disturbed yield",
+    "work_unit": "integer rate breakpoints",
+    "evidence": "fab_balance/results.json",
+    "evidence_sha256": "370ce3f54d29b13ab34750e8178e80c46977544e1542d8a1ec6352f0321e3a6b",
+    "stage": "development",
+    "admitted": false
+  },
+  "carrier_return": {
+    "domains": [
+      "D17"
+    ],
+    "source": "obligation_clearance/account.py",
+    "symbol": "manufacturing",
+    "arguments": "",
+    "source_sha256": "7803ae53605849be79f2a7c2443bb2ae4cbb84ae5c97412b0f17e7dd6eb6815b",
+    "verifier": "obligation_clearance/account.py",
+    "verifier_sha256": "7803ae53605849be79f2a7c2443bb2ae4cbb84ae5c97412b0f17e7dd6eb6815b",
+    "kernels": {
+      "D17": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5"
+    },
+    "requires": [],
+    "invariant": "price the entire cohort through completion and account for carrier return",
+    "limit": "carrier restoration remains open",
+    "work_unit": "cohorts and price cases",
+    "evidence": "obligation_clearance/findings.json",
+    "evidence_sha256": "689d6a14334cdddb8756e9906be94871cf0387e215a0b470fc044e8766684c63",
+    "stage": "development",
+    "admitted": false
+  },
+  "clearance": {
+    "domains": [
+      "D23"
+    ],
+    "source": "obligation_clearance/account.py",
+    "symbol": "window",
+    "arguments": "rows, days, left, right",
+    "source_sha256": "7803ae53605849be79f2a7c2443bb2ae4cbb84ae5c97412b0f17e7dd6eb6815b",
+    "verifier": "obligation_clearance/account.py",
+    "verifier_sha256": "7803ae53605849be79f2a7c2443bb2ae4cbb84ae5c97412b0f17e7dd6eb6815b",
+    "kernels": {
+      "D23": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3"
+    },
+    "requires": [],
+    "invariant": "price completed, waiting and moving work through the common cutoff",
+    "limit": "inventory restoration remains open",
+    "work_unit": "daily ledger and price cases",
+    "evidence": "obligation_clearance/findings.json",
+    "evidence_sha256": "689d6a14334cdddb8756e9906be94871cf0387e215a0b470fc044e8766684c63",
+    "stage": "development",
+    "admitted": false
+  },
+  "freight": {
+    "domains": [
+      "D21"
+    ],
+    "source": "freight/run.py",
+    "symbol": "prioritize",
+    "arguments": "module, v, policy",
+    "source_sha256": "d55cd4bc89c54c6561d6387550de45f42596b35da4cd0e06f2fed22f73121519",
+    "verifier": "freight/check.py",
+    "verifier_sha256": "dbc6069ec338b1344f0ab76f8c892cb9f71468ca9514d05ebede93ea1c3352b7",
+    "kernels": {
+      "D21": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7"
+    },
+    "requires": [],
+    "invariant": "offered = delivered + moving + waiting",
+    "limit": "earlier final clearance can worsen cutoff service",
+    "work_unit": "trains and days",
+    "evidence": "freight/findings.json",
+    "evidence_sha256": "91fc2995d9c1a8ece592e8bbd7f4d560e2cfc05c8fd9bac87b87c46af85d4a19",
+    "stage": "development",
+    "admitted": false
+  },
+  "transfer_duty": {
+    "domains": [
+      "D24"
+    ],
+    "source": "field_costs/d24_mechanism/check.py",
+    "symbol": "overhead",
+    "arguments": "points, a, b",
+    "source_sha256": "3a7a1ed6ee42ed38b9184a163e8147f40c01b6f3f9311ca6c54d0984f2d287b9",
+    "verifier": "field_costs/d24_mechanism/check.py",
+    "verifier_sha256": "3a7a1ed6ee42ed38b9184a163e8147f40c01b6f3f9311ca6c54d0984f2d287b9",
+    "kernels": {
+      "D24": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa"
+    },
+    "requires": [],
+    "invariant": "duty divided by efficiency plus overhead",
+    "limit": "modeled efficiency, no plant qualification",
+    "work_unit": "hourly balances",
+    "evidence": "field_costs/d24_mechanism/results.json",
+    "evidence_sha256": "e004fa8958fab07006b00fd787c9f0b58b247b2784b6deb2e831958ed4c291c5",
+    "stage": "development",
+    "admitted": false
+  },
+  "calendar": {
+    "domains": [
+      "D25"
+    ],
+    "source": "water_timing/transfer/schedule.py",
+    "symbol": "schedule",
+    "arguments": "p, year, arm, weather",
+    "source_sha256": "73754c2332ada985163a94d7b21956cf41108716d64e7194a9f8812cfa735619",
+    "verifier": "water_timing/transfer/check.py",
+    "verifier_sha256": "5ece824c6c811ff260db9bec0e1ac9180d81f37428cd79a8bf8d04456a97784d",
+    "kernels": {
+      "D25": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7"
+    },
+    "requires": [],
+    "invariant": "0 <= withdrawal <= cap, sum planned depths = opening budget",
+    "limit": "early termination can change applied volume",
+    "work_unit": "110 decisions, seven prior weather days",
+    "evidence": "water_timing/transfer/results.json",
+    "evidence_sha256": "58f2b7fa5e84007701096457b12545ab5099da591cd75938a6feb5682d79be59",
+    "stage": "development",
+    "admitted": false
+  },
+  "settlement": {
+    "domains": [
+      "D30"
+    ],
+    "source": "causal_followup/d30_timing/run.py",
+    "symbol": "plan_batch",
+    "arguments": "balances, items, tick, stats",
+    "source_sha256": "386889bec64d4dd5248548c40cfef0e07ba9429f244080f1fdf4fee3bc56f6d9",
+    "verifier": "causal_followup/d30_timing/check.py",
+    "verifier_sha256": "0359746ba3fbfc38a5ec9a03505989bcb19f06546c9c0f79d387387c343de717",
+    "kernels": {
+      "D30": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f"
+    },
+    "requires": [],
+    "invariant": "preserve funded balances and obligations",
+    "limit": "rejected on delay and available cash",
+    "work_unit": "instruction intervals",
+    "evidence": "causal_followup/d30_timing/findings.json",
+    "evidence_sha256": "479fbfc17351abd924d9ddc90a03eae72b305211748efda7244db3e74e1f3e51",
+    "stage": "development",
+    "admitted": false
+  }
+}

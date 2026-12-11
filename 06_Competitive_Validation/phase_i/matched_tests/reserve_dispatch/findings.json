@@ -1,0 +1,3302 @@
+{
+  "measurement_payload_sha256": "32a755f8d76b50aae33bf085cd41204e585dd1ce9c9eb66f7c9ef8c23644cfd1",
+  "domains": {
+    "D02": {
+      "unit": "request-hours",
+      "mean_advantage": -25.989479724254437,
+      "paired_95_interval": [
+        -32.85125336029293,
+        -19.127706088215945
+      ],
+      "margin": 5,
+      "critical_margin_pass": false,
+      "all_protections_pass": false,
+      "fully_served_stock_restored_pairs": 0,
+      "physical_impossibility_witnesses": 12,
+      "strict_forecast_score_gaps": 151,
+      "cases": [
+        {
+          "seed": 410271,
+          "native": {
+            "critical_exposure": 33.75216714078223,
+            "routine_exposure": 1050.621408310647,
+            "second_surge_exposure": 10.31198169347796,
+            "critical_served": 247.49809824266416,
+            "routine_served": 66.77096631805449,
+            "mobilized": 23.224999999999994,
+            "recharged": 5.225,
+            "burden_area": 101.22118464031384,
+            "score": 354.55526359288507,
+            "idle": 4.604600256684549,
+            "charge_loss": 0.2750000000000003,
+            "final_queue": 59.90030035051599,
+            "final_reserve": 0.0,
+            "final_burden": 1.0759118027396015,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.0021462625896546683,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.024008722530950877,
+                "different_first_action": true
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.0013438381653898546,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.00033828576784600273,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 1.1408658577848172,
+                "different_first_action": false
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 7.790933231701246,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 29.547138977234916,
+            "routine_exposure": 1063.125018460407,
+            "second_surge_exposure": 6.059420479483453,
+            "critical_served": 247.49809824266413,
+            "routine_served": 65.53753765488509,
+            "mobilized": 24.586687189576054,
+            "recharged": 6.586687189576053,
+            "burden_area": 104.88159905815132,
+            "score": 344.2171182663695,
+            "idle": 4.604600256684549,
+            "charge_loss": 0.3466677468197926,
+            "final_queue": 61.133729013685404,
+            "final_reserve": 0.0,
+            "final_burden": 1.5092125640502958,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 374.1693649112347,
+            "source_at_zero_burden": 337.20096303893,
+            "unavoidable_gap_full_restoration": 36.968401872304696,
+            "unavoidable_gap_if_stock_exhausted": 18.968401872304696
+          },
+          "paired_advantage": -4.205028163547311,
+          "native_protected_regressions": [
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410272,
+          "native": {
+            "critical_exposure": 42.947445742756294,
+            "routine_exposure": 658.9047153688994,
+            "second_surge_exposure": 26.095708008731147,
+            "critical_served": 235.32468900648735,
+            "routine_served": 82.83424173913589,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 86.86271934822616,
+            "score": 298.2915676659414,
+            "idle": 4.9255518908129705,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 46.113217925620255,
+            "final_reserve": 0.0,
+            "final_burden": 1.0438596409864391,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.011536326438672972,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.1700088377872273,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.18611730779974245,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.18953010912876067,
+                "different_first_action": true
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 1.1730334224562,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.669708239681249,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.04848058624668283,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.04753821677388714,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.03596530006453946,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.07637672070776347,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.07637672070776702,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.07637672070776702,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.390375312471932,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 18.88543586734249,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 17.22085661585369,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 8.8575251142096,
+            "routine_exposure": 649.1922129685132,
+            "second_surge_exposure": 6.320933338163581,
+            "critical_served": 235.32468900648738,
+            "routine_served": 86.63274649509428,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 77.78851354232556,
+            "score": 186.36796153310436,
+            "idle": 4.9255518908129705,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.31471316966187,
+            "final_reserve": 0.0,
+            "final_burden": 2.5210559349702577,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 364.2721486712435,
+            "source_at_zero_burden": 336.0892721310425,
+            "unavoidable_gap_full_restoration": 28.182876540200994,
+            "unavoidable_gap_if_stock_exhausted": 10.182876540200994
+          },
+          "paired_advantage": -34.08992062854669,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410273,
+          "native": {
+            "critical_exposure": 15.394353654196856,
+            "routine_exposure": 725.8324712584925,
+            "second_surge_exposure": 9.329839929529719,
+            "critical_served": 230.2955603741866,
+            "routine_served": 83.16545368975883,
+            "mobilized": 20.085142667344478,
+            "recharged": 2.0851426673444764,
+            "burden_area": 86.836233737631,
+            "score": 229.7291613022605,
+            "idle": 11.793978961644338,
+            "charge_loss": 0.10974435091286729,
+            "final_queue": 46.38523630197222,
+            "final_reserve": 0.0,
+            "final_burden": 1.044500012215776,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.00448996897211984,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.12054225668790863,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.12054225668791219,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.12054225668790863,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.1888921557807386,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 2.6240149195660756,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 1.7660843692189374,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.13685890226937047,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.05363699037018321,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.05625911945346118,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.04781560775679594,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.04781560775679594,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.212002577014605,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 17.93208932309024,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 17.8643842935032,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 3.8470895431691154,
+            "routine_exposure": 743.780449712836,
+            "second_surge_exposure": 0.9268226473690184,
+            "critical_served": 230.2955603741866,
+            "routine_served": 83.22774857602629,
+            "mobilized": 20.944482939344788,
+            "recharged": 4.18,
+            "burden_area": 84.03108787951898,
+            "score": 193.99649350173047,
+            "idle": 11.793978961644338,
+            "charge_loss": 0.22000000000000022,
+            "final_queue": 46.32294141570479,
+            "final_reserve": 1.235517060655214,
+            "final_burden": 2.1506530319086665,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 359.84625036591774,
+            "source_at_zero_burden": 338.2497615176522,
+            "unavoidable_gap_full_restoration": 21.59648884826555,
+            "unavoidable_gap_if_stock_exhausted": 3.596488848265551
+          },
+          "paired_advantage": -11.54726411102774,
+          "native_protected_regressions": [
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure",
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410274,
+          "native": {
+            "critical_exposure": 66.37441692610093,
+            "routine_exposure": 640.1138984275195,
+            "second_surge_exposure": 37.43933373102158,
+            "critical_served": 238.1222128435765,
+            "routine_served": 73.15064623600037,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 87.9185829719112,
+            "score": 365.9937604579072,
+            "idle": 11.405483399063506,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 51.93045928649585,
+            "final_reserve": 0.0,
+            "final_burden": 0.8719748650377154,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.030237374821474816,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.1912563391993114,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.18922794178818592,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.12008315098617395,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.2076225110292711,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 2.024402696359992,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.2500734990740874,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.17264835298259484,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.03875738763466785,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.05586807410702832,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.009644455802646945,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.02075961989775621,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.1280527187196405,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 17.277410783744454,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 15.952937830031324,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 32.76818256648622,
+            "routine_exposure": 652.8538475165169,
+            "second_surge_exposure": 16.366053679930715,
+            "critical_served": 238.1222128435765,
+            "routine_served": 74.29695144087032,
+            "mobilized": 21.134999999999998,
+            "recharged": 3.135,
+            "burden_area": 85.72804831583294,
+            "score": 262.724294119323,
+            "idle": 11.405483399063506,
+            "charge_loss": 0.16500000000000017,
+            "final_queue": 50.78415408162588,
+            "final_reserve": 0.0,
+            "final_burden": 2.018399111376034,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 363.20331836607266,
+            "source_at_zero_burden": 336.12512139711475,
+            "unavoidable_gap_full_restoration": 27.07819696895791,
+            "unavoidable_gap_if_stock_exhausted": 9.078196968957911
+          },
+          "paired_advantage": -33.60623435961472,
+          "native_protected_regressions": [
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410275,
+          "native": {
+            "critical_exposure": 55.343492394625486,
+            "routine_exposure": 622.4706233162636,
+            "second_surge_exposure": 30.565599491019462,
+            "critical_served": 234.2290323585358,
+            "routine_served": 81.63075459551449,
+            "mobilized": 20.090000000000003,
+            "recharged": 2.09,
+            "burden_area": 86.88161561175606,
+            "score": 328.17003831510044,
+            "idle": 8.544220035970232,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.88818076737781,
+            "final_reserve": 0.0,
+            "final_burden": 1.0407835050629666,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 9,
+                "beam_minus_minimum": 0.009095803017192594,
+                "different_first_action": false
+              },
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.007823529912908356,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.15928872611227618,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.1855366771801812,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.18971355849180682,
+                "different_first_action": true
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 1.1433085257316655,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.530251996064564,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.11967091608615732,
+                "different_first_action": true
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.04575733591337894,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.032656685060182156,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.07719337098901491,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.07719337098901491,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.0771933709890078,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.403905298032111,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 18.9372529764532,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 17.212439639738932,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 19.60615054229696,
+            "routine_exposure": 616.7063948986696,
+            "second_surge_exposure": 9.086334792197118,
+            "critical_served": 234.22903235853576,
+            "routine_served": 85.07386575632684,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 78.65640561648213,
+            "score": 212.63684597811368,
+            "idle": 8.544220035970232,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 39.44506960656547,
+            "final_reserve": 0.0,
+            "final_burden": 2.3797711787122084,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 358.7479677214281,
+            "source_at_zero_burden": 337.41670654843,
+            "unavoidable_gap_full_restoration": 21.331261172998097,
+            "unavoidable_gap_if_stock_exhausted": 3.331261172998097
+          },
+          "paired_advantage": -35.73734185232853,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410276,
+          "native": {
+            "critical_exposure": 53.90594284518751,
+            "routine_exposure": 653.5660832871837,
+            "second_surge_exposure": 34.50362591748981,
+            "critical_served": 236.9475572436404,
+            "routine_served": 79.02833161204688,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 88.67420781716739,
+            "score": 332.58830299134706,
+            "idle": 10.137686613416992,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 45.777521541455684,
+            "final_reserve": 0.0,
+            "final_burden": 0.7489661692983319,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.03206477558602572,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.19009938017104844,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.11892619195791099,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.11892619195791099,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.2848518298592637,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.110618148303587,
+                "different_first_action": true
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.001302461095050944,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.011376322401545735,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.011376322401545735,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 5.433837322243328,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 16.13557197297658,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 14.714824230014926,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 23.954512657339578,
+            "routine_exposure": 644.065176782019,
+            "second_surge_exposure": 15.6913451594154,
+            "critical_served": 236.9475572436404,
+            "routine_served": 82.14668746676791,
+            "mobilized": 20.089999999999996,
+            "recharged": 2.09,
+            "burden_area": 81.22480216422265,
+            "score": 234.15643039549306,
+            "idle": 10.137686613416992,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.65916568673461,
+            "final_reserve": 0.0,
+            "final_burden": 1.9616601128009619,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 361.75341039714294,
+            "source_at_zero_burden": 339.8766624623371,
+            "unavoidable_gap_full_restoration": 21.87674793480585,
+            "unavoidable_gap_if_stock_exhausted": 3.8767479348058487
+          },
+          "paired_advantage": -29.951430187847933,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410277,
+          "native": {
+            "critical_exposure": 52.90016996652385,
+            "routine_exposure": 824.854052160195,
+            "second_surge_exposure": 32.79390593459299,
+            "critical_served": 237.9623532345716,
+            "routine_served": 67.89736218837405,
+            "mobilized": 23.45760782021333,
+            "recharged": 5.45760782021333,
+            "burden_area": 101.90785625379385,
+            "score": 365.17513821112556,
+            "idle": 8.346568817918838,
+            "charge_loss": 0.28724251685333346,
+            "final_queue": 59.47126253156103,
+            "final_reserve": 0.0,
+            "final_burden": 1.1399362879157255,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.03023737482147837,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.188799265890232,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.11762607767709632,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.11762607767709454,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.1884278079154189,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.1272337136273194,
+                "different_first_action": true
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 1.5479870402313587,
+                "different_first_action": false
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 8.457337267671505,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 28.01118478840374,
+            "routine_exposure": 777.1519434197887,
+            "second_surge_exposure": 18.412827101211214,
+            "critical_served": 237.96235323457165,
+            "routine_served": 73.84039327205222,
+            "mobilized": 21.134999999999998,
+            "recharged": 3.135,
+            "burden_area": 86.49294403879588,
+            "score": 274.28097127322576,
+            "idle": 8.346568817918838,
+            "charge_loss": 0.16500000000000017,
+            "final_queue": 53.52823144788287,
+            "final_reserve": 0.0,
+            "final_burden": 1.893881202986719,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 365.3309779545067,
+            "source_at_zero_burden": 332.76997794543394,
+            "unavoidable_gap_full_restoration": 32.56100000907276,
+            "unavoidable_gap_if_stock_exhausted": 14.561000009072757
+          },
+          "paired_advantage": -24.88898517812011,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410278,
+          "native": {
+            "critical_exposure": 47.06517946839759,
+            "routine_exposure": 425.8319521787538,
+            "second_surge_exposure": 25.875667092777203,
+            "critical_served": 228.18657627771492,
+            "routine_served": 88.66555887217969,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 86.88311149798163,
+            "score": 262.8633230464689,
+            "idle": 9.25060200242483,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 36.73956857165822,
+            "final_reserve": 0.0,
+            "final_burden": 1.0405399887006659,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 9,
+                "beam_minus_minimum": 0.01858124510600412,
+                "different_first_action": true
+              },
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.01878762907681164,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.09060284762148818,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.09796103847479287,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.10962138240627617,
+                "different_first_action": true
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.20116056064583887,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.17776623953257165,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 2.7606215668466323,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.014113108907672256,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.06596159334181806,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.04477593520125822,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.04587052549280202,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.573346153514084,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 18.948202741172604,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 18.15186333670512,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.529414586076465,
+            "routine_exposure": 382.0354582904837,
+            "second_surge_exposure": 2.904879637072902,
+            "critical_served": 228.1865762777149,
+            "routine_served": 97.3303405387683,
+            "mobilized": 18.0,
+            "recharged": 0.0,
+            "burden_area": 65.08818862779778,
+            "score": 113.72209957022122,
+            "idle": 9.25060200242483,
+            "charge_loss": 0.0,
+            "final_queue": 28.07478690506963,
+            "final_reserve": 0.0,
+            "final_burden": 3.0088995257073363,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 353.5917037215528,
+            "source_at_zero_burden": 339.11606289566055,
+            "unavoidable_gap_full_restoration": 14.475640825892242,
+            "unavoidable_gap_if_stock_exhausted": 0.0
+          },
+          "paired_advantage": -42.535764882321125,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410279,
+          "native": {
+            "critical_exposure": 40.1852795617731,
+            "routine_exposure": 698.5331929307363,
+            "second_surge_exposure": 26.328992137071744,
+            "critical_served": 235.1353427087126,
+            "routine_served": 80.82586226965454,
+            "mobilized": 20.090000000000003,
+            "recharged": 2.09,
+            "burden_area": 88.74368602167546,
+            "score": 300.4137223166718,
+            "idle": 11.085231837874407,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 45.80771995236339,
+            "final_reserve": 0.0,
+            "final_burden": 0.7376557639132995,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.02971326225751625,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.17561207337010742,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.11809939655598356,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.11809939655598356,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.23762854744249395,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.1204474865915373,
+                "different_first_action": true
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.009348584506202684,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 5.1785591431041667e-05,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.00036169275850284066,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 5.505232777572161,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 16.040348667643308,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 13.583050351752902,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 13.914929840172597,
+            "routine_exposure": 686.6969015489169,
+            "second_surge_exposure": 7.960021938788913,
+            "critical_served": 235.1353427087126,
+            "routine_served": 83.85997619577996,
+            "mobilized": 20.089999999999996,
+            "recharged": 2.09,
+            "burden_area": 81.4955249759314,
+            "score": 212.76619428974126,
+            "idle": 11.085231837874407,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.773606026238,
+            "final_reserve": 0.0,
+            "final_burden": 1.9175889574065168,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 361.7689249307306,
+            "source_at_zero_burden": 340.83860770903595,
+            "unavoidable_gap_full_restoration": 20.930317221694622,
+            "unavoidable_gap_if_stock_exhausted": 2.9303172216946223
+          },
+          "paired_advantage": -26.270349721600503,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410280,
+          "native": {
+            "critical_exposure": 36.65607560166006,
+            "routine_exposure": 632.0750039026931,
+            "second_surge_exposure": 26.141555405279234,
+            "critical_served": 237.5476522673885,
+            "routine_served": 80.20577459726663,
+            "mobilized": 20.090000000000007,
+            "recharged": 2.09,
+            "burden_area": 88.63959238508889,
+            "score": 276.16877570278837,
+            "idle": 7.675930882646195,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 43.827047536115614,
+            "final_reserve": 0.0,
+            "final_burden": 0.7546012396366951,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.053715553113951486,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.18698631884955397,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.18925554640644116,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.11808235819329838,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 1.056418577314897,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.325046106479199,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.0029071175900838853,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.0005093693551678768,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.00012009270371038383,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.0008387788973998056,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 5.5606598619239485,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 16.13013463270598,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 13.671836067409686,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 7.671199961765043,
+            "routine_exposure": 613.0108853381563,
+            "second_surge_exposure": 5.735578563158908,
+            "critical_served": 237.5476522673885,
+            "routine_served": 84.08143101909835,
+            "mobilized": 20.090000000000003,
+            "recharged": 2.09,
+            "burden_area": 79.38107982182426,
+            "score": 177.2000467552514,
+            "idle": 7.675930882646195,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 39.9513911142839,
+            "final_reserve": 0.0,
+            "final_burden": 2.261800959237914,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 361.58047440077075,
+            "source_at_zero_burden": 339.1779545596641,
+            "unavoidable_gap_full_restoration": 22.402519841106653,
+            "unavoidable_gap_if_stock_exhausted": 4.402519841106653
+          },
+          "paired_advantage": -28.98487563989502,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        },
+        {
+          "seed": 410281,
+          "native": {
+            "critical_exposure": 25.717260447882968,
+            "routine_exposure": 633.1188328680211,
+            "second_surge_exposure": 15.527264426256949,
+            "critical_served": 233.2702570209119,
+            "routine_served": 82.90194178226072,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 86.33202499572243,
+            "score": 240.8267855398758,
+            "idle": 10.996197481898546,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.404031836007576,
+            "final_reserve": 0.0,
+            "final_burden": 1.1302517448823903,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 9,
+                "beam_minus_minimum": 0.009901196586399763,
+                "different_first_action": false
+              },
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.011536326438672972,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.16345602194561337,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.18113776952025162,
+                "different_first_action": true
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.19110338669088378,
+                "different_first_action": true
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 1.027303563117563,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 2.1570634595623694,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.46437630079894987,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.08737653046276961,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.03326470988955066,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.08263467287033777,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.08263467287034132,
+                "different_first_action": false
+              },
+              {
+                "step": 21,
+                "beam_minus_minimum": 0.08263467287034132,
+                "different_first_action": false
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 6.485172551516158,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 19.2565372920973,
+                "different_first_action": true
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 17.150322108275546,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 3.4136201085890896,
+            "routine_exposure": 616.4188942237188,
+            "second_surge_exposure": 1.4981045606769552,
+            "critical_served": 233.27025702091188,
+            "routine_served": 87.06722327039618,
+            "mobilized": 19.345845062624765,
+            "recharged": 2.09,
+            "burden_area": 74.12022615881972,
+            "score": 162.15615104737822,
+            "idle": 10.996197481898546,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 38.23875034787216,
+            "final_reserve": 0.7441549373752352,
+            "final_burden": 2.555776312175968,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 358.5762306391802,
+            "source_at_zero_burden": 339.9510346553736,
+            "unavoidable_gap_full_restoration": 18.625195983806634,
+            "unavoidable_gap_if_stock_exhausted": 0.6251959838066341
+          },
+          "paired_advantage": -22.303640339293878,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure",
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410282,
+          "native": {
+            "critical_exposure": 21.207945311091212,
+            "routine_exposure": 678.0516750506289,
+            "second_surge_exposure": 11.214490963861486,
+            "critical_served": 232.05467328093653,
+            "routine_served": 75.13555810104563,
+            "mobilized": 22.18,
+            "recharged": 4.18,
+            "burden_area": 95.86078240812816,
+            "score": 239.9022601070324,
+            "idle": 11.600201408964812,
+            "charge_loss": 0.22000000000000022,
+            "final_queue": 48.599389731792684,
+            "final_reserve": 0.0,
+            "final_burden": 1.1587098405372758,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.03023737482147837,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.18873732779720953,
+                "different_first_action": true
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.11954137238785734,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.11954137238785734,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.3505933903769254,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 3.192788073296409,
+                "different_first_action": true
+              },
+              {
+                "step": 22,
+                "beam_minus_minimum": 1.3299378376278952,
+                "different_first_action": false
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 8.27452823430123,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 3.455023684181505,
+            "routine_exposure": 633.9109349338368,
+            "second_surge_exposure": 2.5098618715585133,
+            "critical_served": 232.0546732809364,
+            "routine_served": 81.41325677914793,
+            "mobilized": 20.09,
+            "recharged": 2.09,
+            "burden_area": 79.76833556599489,
+            "score": 169.93789413007414,
+            "idle": 11.600201408964812,
+            "charge_loss": 0.11000000000000011,
+            "final_queue": 42.32169105369037,
+            "final_reserve": 0.0,
+            "final_burden": 2.1987593264659457,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 355.7896211137748,
+            "source_at_zero_burden": 335.1031789152796,
+            "unavoidable_gap_full_restoration": 20.686442198495172,
+            "unavoidable_gap_if_stock_exhausted": 2.686442198495172
+          },
+          "paired_advantage": -17.752921626909707,
+          "native_protected_regressions": [
+            "routine_exposure",
+            "burden_area",
+            "final_queue",
+            "second_surge_exposure"
+          ]
+        }
+      ]
+    },
+    "D03": {
+      "unit": "MWh",
+      "mean_advantage": 0.0,
+      "paired_95_interval": [
+        0.0,
+        0.0
+      ],
+      "margin": 11.5,
+      "critical_margin_pass": false,
+      "all_protections_pass": false,
+      "fully_served_stock_restored_pairs": 0,
+      "physical_impossibility_witnesses": 12,
+      "strict_forecast_score_gaps": 80,
+      "cases": [
+        {
+          "seed": 410271,
+          "native": {
+            "critical_exposure": 17.666850426062627,
+            "routine_exposure": 137.70064592699768,
+            "second_surge_exposure": 0.7443351922843071,
+            "critical_served": 517.1200961931504,
+            "routine_served": 61.35420169504168,
+            "mobilized": 55.10273262958333,
+            "recharged": 52.44528586546996,
+            "burden_area": 72.69064381127393,
+            "score": 65.57052691094142,
+            "idle": 12.257794204102957,
+            "charge_loss": 5.827253985052218,
+            "final_queue": 0.0,
+            "final_reserve": 25.342553235886644,
+            "final_burden": 2.160136015825692,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.01771453902857001,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.03258001507918262,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.09940557949734874,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.03542907805714357,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.01781994672795939,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.04367489851567408,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 17.666850426062627,
+            "routine_exposure": 137.70064592699768,
+            "second_surge_exposure": 0.7443351922843071,
+            "critical_served": 517.1200961931504,
+            "routine_served": 61.35420169504168,
+            "mobilized": 55.10273262958333,
+            "recharged": 52.44528586546996,
+            "burden_area": 72.69064381127393,
+            "score": 65.57052691094142,
+            "idle": 12.257794204102957,
+            "charge_loss": 5.827253985052218,
+            "final_queue": 0.0,
+            "final_reserve": 25.342553235886644,
+            "final_burden": 2.160136015825692,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 733.8417942412524,
+            "source_at_zero_burden": 671.4854578882271,
+            "unavoidable_gap_full_restoration": 62.35633635302531,
+            "unavoidable_gap_if_stock_exhausted": 34.35633635302531,
+            "critical_rate_gap": 13.451417529327433,
+            "total_rate_gap": 35.04306690262433
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410272,
+          "native": {
+            "critical_exposure": 4.687704755099784,
+            "routine_exposure": 114.5295347101911,
+            "second_surge_exposure": 4.354836021408172,
+            "critical_served": 504.33142880614514,
+            "routine_served": 88.10218762013996,
+            "mobilized": 39.75157570017068,
+            "recharged": 36.073573674359714,
+            "burden_area": 48.46570380168768,
+            "score": 35.49728692226882,
+            "idle": 25.38161068493549,
+            "charge_loss": 4.0081748527066345,
+            "final_queue": 0.0,
+            "final_reserve": 24.321997974189035,
+            "final_burden": 2.049501357129303,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.023933371833605666,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.035135422046991494,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.12131437350813101,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.05060622203895715,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.687704755099784,
+            "routine_exposure": 114.5295347101911,
+            "second_surge_exposure": 4.354836021408172,
+            "critical_served": 504.33142880614514,
+            "routine_served": 88.10218762013996,
+            "mobilized": 39.75157570017068,
+            "recharged": 36.073573674359714,
+            "burden_area": 48.46570380168768,
+            "score": 35.49728692226882,
+            "idle": 25.38161068493549,
+            "charge_loss": 4.0081748527066345,
+            "final_queue": 0.0,
+            "final_reserve": 24.321997974189035,
+            "final_burden": 2.049501357129303,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 711.650855891576,
+            "source_at_zero_burden": 669.2032226271305,
+            "unavoidable_gap_full_restoration": 42.447633264445585,
+            "unavoidable_gap_if_stock_exhausted": 14.447633264445585,
+            "critical_rate_gap": 0.0,
+            "total_rate_gap": 25.512537904775527
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410273,
+          "native": {
+            "critical_exposure": 7.025771534492289,
+            "routine_exposure": 114.22495358570777,
+            "second_surge_exposure": 2.24369417891981,
+            "critical_served": 490.50853906062315,
+            "routine_served": 89.35470211558395,
+            "mobilized": 44.01047559621247,
+            "recharged": 44.01047559621247,
+            "burden_area": 58.31551819691206,
+            "score": 39.60715648551106,
+            "idle": 26.661490319945408,
+            "charge_loss": 4.890052844023607,
+            "final_queue": 0.0,
+            "final_reserve": 28.0,
+            "final_burden": 1.6934591074808094,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.05369846312382265,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.0350979005742742,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.019506428517437335,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 7.025771534492289,
+            "routine_exposure": 114.22495358570777,
+            "second_surge_exposure": 2.24369417891981,
+            "critical_served": 490.50853906062315,
+            "routine_served": 89.35470211558395,
+            "mobilized": 44.01047559621247,
+            "recharged": 44.01047559621247,
+            "burden_area": 58.31551819691206,
+            "score": 39.60715648551106,
+            "idle": 26.661490319945408,
+            "charge_loss": 4.890052844023607,
+            "final_queue": 0.0,
+            "final_reserve": 28.0,
+            "final_burden": 1.6934591074808094,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 701.113966296407,
+            "source_at_zero_burden": 673.6990493385504,
+            "unavoidable_gap_full_restoration": 27.41491695785669,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 2.5044836516922793,
+            "total_rate_gap": 24.305650779644854
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410274,
+          "native": {
+            "critical_exposure": 10.682576983673094,
+            "routine_exposure": 123.27996738687321,
+            "second_surge_exposure": 10.682576983673094,
+            "critical_served": 502.6799105750163,
+            "routine_served": 73.2760555770494,
+            "mobilized": 57.189100036386385,
+            "recharged": 45.36036214806799,
+            "burden_area": 72.239199993185,
+            "score": 54.8536978557795,
+            "idle": 23.665972966757906,
+            "charge_loss": 5.040040238674222,
+            "final_queue": 0.0,
+            "final_reserve": 16.171262111681614,
+            "final_burden": 2.637894390223821,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.028975486312211363,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.006700946784594208,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.15431453558887398,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.18367412958024332,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.20416871172671236,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.10431764948571498,
+                "different_first_action": false
+              },
+              {
+                "step": 34,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 35,
+                "beam_minus_minimum": 0.04628552088297955,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 10.682576983673094,
+            "routine_exposure": 123.27996738687321,
+            "second_surge_exposure": 10.682576983673094,
+            "critical_served": 502.6799105750163,
+            "routine_served": 73.2760555770494,
+            "mobilized": 57.189100036386385,
+            "recharged": 45.36036214806799,
+            "burden_area": 72.239199993185,
+            "score": 54.8536978557795,
+            "idle": 23.665972966757906,
+            "charge_loss": 5.040040238674222,
+            "final_queue": 0.0,
+            "final_reserve": 16.171262111681614,
+            "final_burden": 2.637894390223821,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 709.918510522612,
+            "source_at_zero_burden": 669.3946776324367,
+            "unavoidable_gap_full_restoration": 40.5238328901753,
+            "unavoidable_gap_if_stock_exhausted": 12.5238328901753,
+            "critical_rate_gap": 0.04605262856866332,
+            "total_rate_gap": 29.88815029245477
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410275,
+          "native": {
+            "critical_exposure": 10.742720118591176,
+            "routine_exposure": 95.82433931367116,
+            "second_surge_exposure": 4.473516024926159,
+            "critical_served": 493.81026722563905,
+            "routine_served": 99.8482733994453,
+            "mobilized": 42.21419689934003,
+            "recharged": 35.211385598096825,
+            "burden_area": 51.24211180776214,
+            "score": 44.743294301727055,
+            "idle": 27.360207966179008,
+            "charge_loss": 3.912376177566313,
+            "final_queue": 0.0,
+            "final_reserve": 20.997188698756794,
+            "final_burden": 2.2044080258734495,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.018766036287412025,
+                "different_first_action": false
+              },
+              {
+                "step": 28,
+                "beam_minus_minimum": 0.009419594097098027,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.10241659046774565,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.1954543791048664,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.1909207599428555,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.017714539028572673,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 34,
+                "beam_minus_minimum": 0.04957117729058602,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 10.742720118591176,
+            "routine_exposure": 95.82433931367116,
+            "second_surge_exposure": 4.473516024926159,
+            "critical_served": 493.81026722563905,
+            "routine_served": 99.8482733994453,
+            "mobilized": 42.21419689934003,
+            "recharged": 35.211385598096825,
+            "burden_area": 51.24211180776214,
+            "score": 44.743294301727055,
+            "idle": 27.360207966179008,
+            "charge_loss": 3.912376177566313,
+            "final_queue": 0.0,
+            "final_reserve": 20.997188698756794,
+            "final_burden": 2.2044080258734495,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 700.2256000573467,
+            "source_at_zero_burden": 671.869787627664,
+            "unavoidable_gap_full_restoration": 28.355812429682715,
+            "unavoidable_gap_if_stock_exhausted": 0.35581242968271454,
+            "critical_rate_gap": 5.009771754276354,
+            "total_rate_gap": 28.46723704127529
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410276,
+          "native": {
+            "critical_exposure": 7.366919850657133,
+            "routine_exposure": 109.2470664265715,
+            "second_surge_exposure": 6.847594802866915,
+            "critical_served": 503.8982471611423,
+            "routine_served": 86.8764171003611,
+            "mobilized": 45.62143213714725,
+            "recharged": 40.98614358293446,
+            "burden_area": 57.10583508362834,
+            "score": 42.491997296118974,
+            "idle": 25.629174804357923,
+            "charge_loss": 4.554015953659384,
+            "final_queue": 0.0,
+            "final_reserve": 23.364711445787208,
+            "final_burden": 2.1687819387498735,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 10,
+                "beam_minus_minimum": 0.017714539028572673,
+                "different_first_action": false
+              },
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.03723957012662105,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.03328547312518815,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.1804410712307174,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.03542907805714357,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 7.366919850657133,
+            "routine_exposure": 109.2470664265715,
+            "second_surge_exposure": 6.847594802866915,
+            "critical_served": 503.8982471611423,
+            "routine_served": 86.8764171003611,
+            "mobilized": 45.62143213714725,
+            "recharged": 40.98614358293446,
+            "burden_area": 57.10583508362834,
+            "score": 42.491997296118974,
+            "idle": 25.629174804357923,
+            "charge_loss": 4.554015953659384,
+            "final_queue": 0.0,
+            "final_reserve": 23.364711445787208,
+            "final_burden": 2.1687819387498735,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 707.388650538732,
+            "source_at_zero_burden": 676.7533249246742,
+            "unavoidable_gap_full_restoration": 30.63532561405782,
+            "unavoidable_gap_if_stock_exhausted": 2.6353256140578196,
+            "critical_rate_gap": 3.339486522575598,
+            "total_rate_gap": 28.467998230450263
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410277,
+          "native": {
+            "critical_exposure": 9.271649901198565,
+            "routine_exposure": 133.5722295819862,
+            "second_surge_exposure": 7.934901334505124,
+            "critical_served": 504.8691196636395,
+            "routine_served": 66.57846640648324,
+            "mobilized": 57.4297204485929,
+            "recharged": 48.09799812838629,
+            "burden_area": 73.69741901020649,
+            "score": 53.831353506049346,
+            "idle": 16.87395829285162,
+            "charge_loss": 5.344222014265142,
+            "final_queue": 0.0,
+            "final_reserve": 18.668277679793384,
+            "final_burden": 2.5063298759820345,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 20,
+                "beam_minus_minimum": 0.05457893631602051,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.08115057267295,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.29202525542932634,
+                "different_first_action": true
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.1934659117887767,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.10431764948571498,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 34,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 35,
+                "beam_minus_minimum": 0.02364197173304383,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 9.271649901198565,
+            "routine_exposure": 135.2970122139728,
+            "second_surge_exposure": 7.934901334505124,
+            "critical_served": 504.8691196636395,
+            "routine_served": 64.85368377449663,
+            "mobilized": 57.4297204485929,
+            "recharged": 49.65030249717424,
+            "burden_area": 73.69741901020649,
+            "score": 53.60466778870253,
+            "idle": 16.87395829285162,
+            "charge_loss": 5.516700277463803,
+            "final_queue": 0.0,
+            "final_reserve": 20.220582048581335,
+            "final_burden": 2.5063298759820345,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 714.2914655533075,
+            "source_at_zero_burden": 662.6442421046798,
+            "unavoidable_gap_full_restoration": 51.64722344862764,
+            "unavoidable_gap_if_stock_exhausted": 23.647223448627642,
+            "critical_rate_gap": 1.9779459653558362,
+            "total_rate_gap": 30.178867547807364
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410278,
+          "native": {
+            "critical_exposure": 4.04153561414951,
+            "routine_exposure": 85.66853174329978,
+            "second_surge_exposure": 4.04153561414951,
+            "critical_served": 489.11740347951786,
+            "routine_served": 111.39666852558835,
+            "mobilized": 32.759378253082474,
+            "recharged": 28.351237999218174,
+            "burden_area": 37.839938702053566,
+            "score": 28.552607552866878,
+            "idle": 36.551845724032994,
+            "charge_loss": 3.150137555468685,
+            "final_queue": 0.0,
+            "final_reserve": 23.591859746135693,
+            "final_burden": 1.948645874526913,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.017714539028572673,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.06977450327941703,
+                "different_first_action": true
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.03542907805714268,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.039496013477807956,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.04153561414951,
+            "routine_exposure": 86.15185011701601,
+            "second_surge_exposure": 4.04153561414951,
+            "critical_served": 489.11740347951786,
+            "routine_served": 110.91335015187214,
+            "mobilized": 32.759378253082474,
+            "recharged": 28.786224535562773,
+            "burden_area": 37.839938702053566,
+            "score": 28.489085709464167,
+            "idle": 36.551845724032994,
+            "charge_loss": 3.1984693928403067,
+            "final_queue": 0.0,
+            "final_reserve": 24.026846282480292,
+            "final_burden": 1.948645874526913,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 690.2241393625555,
+            "source_at_zero_burden": 675.2883371410229,
+            "unavoidable_gap_full_restoration": 14.93580222153264,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 0.16618160347420385,
+            "total_rate_gap": 19.782809283638315
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410279,
+          "native": {
+            "critical_exposure": 5.875936726900857,
+            "routine_exposure": 112.0639559836086,
+            "second_surge_exposure": 1.104996691874934,
+            "critical_served": 501.1164769280538,
+            "routine_served": 86.93167322241959,
+            "mobilized": 47.972528338040725,
+            "recharged": 41.488941058154474,
+            "burden_area": 60.31158020098866,
+            "score": 41.572821475860586,
+            "idle": 28.64330395982479,
+            "charge_loss": 4.609882339794942,
+            "final_queue": 0.0,
+            "final_reserve": 21.516412720113763,
+            "final_burden": 2.248068852515256,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.041098025807909,
+                "different_first_action": false
+              },
+              {
+                "step": 29,
+                "beam_minus_minimum": 0.09987964790837012,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.192143940191281,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.1043176494857132,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 33,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 34,
+                "beam_minus_minimum": 0.04039417831704073,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 5.875936726900857,
+            "routine_exposure": 112.0639559836086,
+            "second_surge_exposure": 1.104996691874934,
+            "critical_served": 501.1164769280538,
+            "routine_served": 86.93167322241959,
+            "mobilized": 47.972528338040725,
+            "recharged": 41.488941058154474,
+            "burden_area": 60.31158020098866,
+            "score": 41.572821475860586,
+            "idle": 28.64330395982479,
+            "charge_loss": 4.609882339794942,
+            "final_queue": 0.0,
+            "final_reserve": 21.516412720113763,
+            "final_burden": 2.248068852515256,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 705.9880428609829,
+            "source_at_zero_burden": 678.6876116535277,
+            "unavoidable_gap_full_restoration": 27.300431207455176,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 2.67796356837529,
+            "total_rate_gap": 29.233192399874163
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410280,
+          "native": {
+            "critical_exposure": 5.680338683486408,
+            "routine_exposure": 99.5013810699918,
+            "second_surge_exposure": 4.933868240036684,
+            "critical_served": 508.24249664251624,
+            "routine_served": 95.40733942532314,
+            "mobilized": 38.623599382955796,
+            "recharged": 37.638473294950614,
+            "burden_area": 48.91210236868869,
+            "score": 34.727685506689305,
+            "idle": 16.726284219446786,
+            "charge_loss": 4.182052588327845,
+            "final_queue": 0.0,
+            "final_reserve": 27.01487391199482,
+            "final_burden": 1.7661984588497612,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.03600479265262724,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.030442188690944505,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.010129861867109735,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 5.680338683486408,
+            "routine_exposure": 99.5013810699918,
+            "second_surge_exposure": 4.933868240036684,
+            "critical_served": 508.24249664251624,
+            "routine_served": 95.40733942532314,
+            "mobilized": 38.623599382955796,
+            "recharged": 37.638473294950614,
+            "burden_area": 48.91210236868869,
+            "score": 34.727685506689305,
+            "idle": 16.726284219446786,
+            "charge_loss": 4.182052588327845,
+            "final_queue": 0.0,
+            "final_reserve": 27.01487391199482,
+            "final_burden": 1.7661984588497612,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 708.8315558213176,
+            "source_at_zero_burden": 675.4335410884318,
+            "unavoidable_gap_full_restoration": 33.39801473288583,
+            "unavoidable_gap_if_stock_exhausted": 5.398014732885827,
+            "critical_rate_gap": 1.3677795460444955,
+            "total_rate_gap": 20.839881723012553
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410281,
+          "native": {
+            "critical_exposure": 4.741523660044578,
+            "routine_exposure": 91.91239156186194,
+            "second_surge_exposure": 1.6290389436811168,
+            "critical_served": 499.4433207559365,
+            "routine_served": 104.9969955525597,
+            "mobilized": 35.39559002953331,
+            "recharged": 33.13049215812971,
+            "burden_area": 44.39729628698365,
+            "score": 30.479845484351547,
+            "idle": 24.19740068421924,
+            "charge_loss": 3.681165795347744,
+            "final_queue": 0.0,
+            "final_reserve": 25.734902128596403,
+            "final_burden": 1.6713523749975232,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.04120348326881862,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.741523660044578,
+            "routine_exposure": 91.91239156186194,
+            "second_surge_exposure": 1.6290389436811168,
+            "critical_served": 499.4433207559365,
+            "routine_served": 104.9969955525597,
+            "mobilized": 35.39559002953331,
+            "recharged": 33.13049215812971,
+            "burden_area": 44.39729628698365,
+            "score": 30.479845484351547,
+            "idle": 24.19740068421924,
+            "charge_loss": 3.681165795347744,
+            "final_queue": 0.0,
+            "final_reserve": 25.734902128596403,
+            "final_burden": 1.6713523749975232,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 701.0942315304027,
+            "source_at_zero_burden": 677.0523232198443,
+            "unavoidable_gap_full_restoration": 24.04190831055837,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 1.9755606648801987,
+            "total_rate_gap": 17.664569801582548
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410282,
+          "native": {
+            "critical_exposure": 4.748574891606708,
+            "routine_exposure": 116.51213363940981,
+            "second_surge_exposure": 4.3355798362649836,
+            "critical_served": 497.67357301386136,
+            "routine_served": 77.92849866933608,
+            "mobilized": 43.1137219189902,
+            "recharged": 41.28625874895106,
+            "burden_area": 56.72160501245188,
+            "score": 37.92742433837499,
+            "idle": 28.429431424827655,
+            "charge_loss": 4.587362083216783,
+            "final_queue": 0.0,
+            "final_reserve": 26.172536829960862,
+            "final_burden": 1.7090937011781249,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.04457937468998807,
+                "different_first_action": false
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.009708302500235355,
+                "different_first_action": false
+              },
+              {
+                "step": 30,
+                "beam_minus_minimum": 0.017714539028570897,
+                "different_first_action": false
+              },
+              {
+                "step": 31,
+                "beam_minus_minimum": 0.017714539028571785,
+                "different_first_action": false
+              },
+              {
+                "step": 32,
+                "beam_minus_minimum": 0.008250358920240064,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.748574891606708,
+            "routine_exposure": 116.51213363940981,
+            "second_surge_exposure": 4.3355798362649836,
+            "critical_served": 497.67357301386136,
+            "routine_served": 77.92849866933608,
+            "mobilized": 43.1137219189902,
+            "recharged": 41.28625874895106,
+            "burden_area": 56.72160501245188,
+            "score": 37.92742433837499,
+            "idle": 28.429431424827655,
+            "charge_loss": 4.587362083216783,
+            "final_queue": 0.0,
+            "final_reserve": 26.172536829960862,
+            "final_burden": 1.7090937011781249,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 696.8627802142141,
+            "source_at_zero_burden": 667.305164463604,
+            "unavoidable_gap_full_restoration": 29.557615750610125,
+            "unavoidable_gap_if_stock_exhausted": 1.5576157506101254,
+            "critical_rate_gap": 1.6424958386025068,
+            "total_rate_gap": 21.725229439604835
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        }
+      ]
+    },
+    "D04": {
+      "unit": "m3",
+      "mean_advantage": 0.0,
+      "paired_95_interval": [
+        0.0,
+        0.0
+      ],
+      "margin": 51,
+      "critical_margin_pass": false,
+      "all_protections_pass": false,
+      "fully_served_stock_restored_pairs": 0,
+      "physical_impossibility_witnesses": 12,
+      "strict_forecast_score_gaps": 57,
+      "cases": [
+        {
+          "seed": 410271,
+          "native": {
+            "critical_exposure": 57.55438766214222,
+            "routine_exposure": 426.77828629804947,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2314.109462562194,
+            "routine_served": 550.4000565737803,
+            "mobilized": 218.6019635817578,
+            "recharged": 65.45,
+            "burden_area": 128.59436426712102,
+            "score": 56.84539389035055,
+            "idle": 45.894138356262964,
+            "charge_loss": 11.550000000000002,
+            "final_queue": 0.0,
+            "final_reserve": 51.84803641824217,
+            "final_burden": 4.42420679162043,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.010162494749537565,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.04516389030961587,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.13991325245004926,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.10255033328829644,
+                "different_first_action": false
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 0.007767456321997379,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 57.55438766214222,
+            "routine_exposure": 426.77828629804947,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2314.109462562194,
+            "routine_served": 550.4000565737803,
+            "mobilized": 218.6019635817578,
+            "recharged": 65.45,
+            "burden_area": 128.59436426712102,
+            "score": 56.84539389035055,
+            "idle": 45.894138356262964,
+            "charge_loss": 11.550000000000002,
+            "final_queue": 0.0,
+            "final_reserve": 51.84803641824217,
+            "final_burden": 4.42420679162043,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3348.842193096166,
+            "source_at_zero_burden": 3029.5590246090305,
+            "unavoidable_gap_full_restoration": 319.2831684871353,
+            "unavoidable_gap_if_stock_exhausted": 114.2831684871353,
+            "critical_rate_gap": 49.448925784722576,
+            "total_rate_gap": 136.80056479420102
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410272,
+          "native": {
+            "critical_exposure": 2.458324723215881,
+            "routine_exposure": 403.53560317016405,
+            "second_surge_exposure": 2.458324723215881,
+            "critical_served": 2254.930876287524,
+            "routine_served": 591.2019428150975,
+            "mobilized": 167.48392913822437,
+            "recharged": 66.99138082541454,
+            "burden_area": 84.1953582122048,
+            "score": 23.320891378073426,
+            "idle": 94.55841130847932,
+            "charge_loss": 11.82200838095551,
+            "final_queue": 0.0,
+            "final_reserve": 104.5074516871901,
+            "final_burden": 4.468129756386162,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.02882424260769567,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.07675500351489939,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.12328413218563394,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.21154889928272702,
+                "different_first_action": false
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 0.027754526916965228,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 2.458324723215881,
+            "routine_exposure": 408.9439477266082,
+            "second_surge_exposure": 2.458324723215881,
+            "critical_served": 2254.930876287524,
+            "routine_served": 585.7935982586533,
+            "mobilized": 167.48392913822437,
+            "recharged": 66.99138082541454,
+            "burden_area": 84.1953582122048,
+            "score": 23.274194499073072,
+            "idle": 99.96675586492347,
+            "charge_loss": 11.822008380955507,
+            "final_queue": 0.0,
+            "final_reserve": 104.5074516871901,
+            "final_burden": 4.468129756386162,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3252.126746996,
+            "source_at_zero_burden": 3019.4478702364645,
+            "unavoidable_gap_full_restoration": 232.67887675953534,
+            "unavoidable_gap_if_stock_exhausted": 27.678876759535342,
+            "critical_rate_gap": 0.0,
+            "total_rate_gap": 96.4827453423664
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410273,
+          "native": {
+            "critical_exposure": 13.189976307555852,
+            "routine_exposure": 376.66551201820664,
+            "second_surge_exposure": 1.3440484789035594,
+            "critical_served": 2193.266531549043,
+            "routine_served": 622.7255250608616,
+            "mobilized": 177.92105331983686,
+            "recharged": 84.15,
+            "burden_area": 102.71473422755916,
+            "score": 33.59875370669354,
+            "idle": 94.3049341021991,
+            "charge_loss": 14.850000000000003,
+            "final_queue": 0.0,
+            "final_reserve": 111.22894668016315,
+            "final_burden": 3.7475610787753495,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.04124340840949836,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.10397151075201583,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.16124874970738734,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.11697993515169447,
+                "different_first_action": false
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 0.0038796394811417834,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 13.189976307555852,
+            "routine_exposure": 387.4138436147455,
+            "second_surge_exposure": 1.3440484789035594,
+            "critical_served": 2193.266531549043,
+            "routine_served": 611.9771934643229,
+            "mobilized": 177.92105331983686,
+            "recharged": 93.5,
+            "burden_area": 102.71473422755916,
+            "score": 33.12609332482801,
+            "idle": 94.05326569873793,
+            "charge_loss": 16.500000000000004,
+            "final_queue": 0.0,
+            "final_reserve": 120.57894668016311,
+            "final_burden": 3.7475610787753495,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3205.847544935667,
+            "source_at_zero_burden": 3039.2070010047128,
+            "unavoidable_gap_full_restoration": 166.6405439309542,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 5.866662382865869,
+            "total_rate_gap": 92.79457256352525
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410274,
+          "native": {
+            "critical_exposure": 14.445847634989292,
+            "routine_exposure": 424.36479436662046,
+            "second_surge_exposure": 14.445847634989292,
+            "critical_served": 2262.205184147025,
+            "routine_served": 540.5465910926359,
+            "mobilized": 232.35802220241948,
+            "recharged": 95.56039135040646,
+            "burden_area": 120.55905041468779,
+            "score": 33.00432971158059,
+            "idle": 96.41898288033198,
+            "charge_loss": 16.863598473601144,
+            "final_queue": 0.0,
+            "final_reserve": 68.20236914798689,
+            "final_burden": 5.916503014104332,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.03161984293733022,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.1377696833841271,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.1988758966746058,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.06581822649284819,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 14.445847634989292,
+            "routine_exposure": 426.4397392331995,
+            "second_surge_exposure": 14.445847634989292,
+            "critical_served": 2262.205184147025,
+            "routine_served": 538.4716462260569,
+            "mobilized": 232.35802220241948,
+            "recharged": 95.56039135040646,
+            "burden_area": 120.55905041468779,
+            "score": 32.9700968500016,
+            "idle": 98.49392774691093,
+            "charge_loss": 16.863598473601144,
+            "final_queue": 0.0,
+            "final_reserve": 68.20236914798689,
+            "final_burden": 5.916503014104332,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3241.5624172412704,
+            "source_at_zero_burden": 3019.986075282806,
+            "unavoidable_gap_full_restoration": 221.57634195846458,
+            "unavoidable_gap_if_stock_exhausted": 16.57634195846458,
+            "critical_rate_gap": 0.0,
+            "total_rate_gap": 105.22807307156981
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410275,
+          "native": {
+            "critical_exposure": 22.115677187575457,
+            "routine_exposure": 366.055968452778,
+            "second_surge_exposure": 1.9030274475874336,
+            "critical_served": 2215.467136252054,
+            "routine_served": 594.5186757752483,
+            "mobilized": 181.9942309356736,
+            "recharged": 99.32960858659011,
+            "burden_area": 92.13789069523777,
+            "score": 29.968023725985812,
+            "idle": 103.16987028771182,
+            "charge_loss": 17.528754456457087,
+            "final_queue": 0.0,
+            "final_reserve": 122.33537765091651,
+            "final_burden": 4.806453233842772,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 12,
+                "beam_minus_minimum": 0.028103017961298438,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.021892864532585765,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.14234827729963806,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.07658440893916119,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.017704555839103797,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 22.115677187575457,
+            "routine_exposure": 364.83440593924524,
+            "second_surge_exposure": 1.9030274475874336,
+            "critical_served": 2215.467136252054,
+            "routine_served": 595.740238288781,
+            "mobilized": 181.9942309356736,
+            "recharged": 99.32960858659011,
+            "burden_area": 92.13789069523777,
+            "score": 29.83138493564068,
+            "idle": 101.94830777417904,
+            "charge_loss": 17.528754456457087,
+            "final_queue": 0.0,
+            "final_reserve": 122.33537765091651,
+            "final_burden": 4.806453233842772,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3198.1574576676558,
+            "source_at_zero_burden": 3031.4158330913174,
+            "unavoidable_gap_full_restoration": 166.74162457633838,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 17.074429782873395,
+            "total_rate_gap": 109.73936723261465
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "routine_exposure"
+          ]
+        },
+        {
+          "seed": 410276,
+          "native": {
+            "critical_exposure": 12.866519615393443,
+            "routine_exposure": 360.1786806565618,
+            "second_surge_exposure": 12.866519615393443,
+            "critical_served": 2254.4833514804127,
+            "routine_served": 602.6093293847434,
+            "mobilized": 189.7864714353998,
+            "recharged": 84.33809101783756,
+            "burden_area": 99.52587524397963,
+            "score": 30.700866514617292,
+            "idle": 87.93962766314206,
+            "charge_loss": 14.883192532559573,
+            "final_queue": 0.0,
+            "final_reserve": 99.55161958243774,
+            "final_burden": 4.75309356886604,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.046066102828377975,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.046349269453000996,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.10633159214334853,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.07279823113590922,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.14749530807746236,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 12.866519615393443,
+            "routine_exposure": 361.58886143475024,
+            "second_surge_exposure": 12.866519615393443,
+            "critical_served": 2254.4833514804127,
+            "routine_served": 601.1991486065551,
+            "mobilized": 189.7864714353998,
+            "recharged": 84.33809101783753,
+            "burden_area": 99.52587524397963,
+            "score": 30.377345505520193,
+            "idle": 89.34980844133041,
+            "charge_loss": 14.883192532559567,
+            "final_queue": 0.0,
+            "final_reserve": 99.55161958243774,
+            "final_burden": 4.75309356886604,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3230.1378811371114,
+            "source_at_zero_burden": 3053.489962161034,
+            "unavoidable_gap_full_restoration": 176.64791897607756,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 7.396909122501214,
+            "total_rate_gap": 108.44317049158566
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410277,
+          "native": {
+            "critical_exposure": 13.766353970381914,
+            "routine_exposure": 420.1817087293839,
+            "second_surge_exposure": 13.766353970381914,
+            "critical_served": 2266.336189317161,
+            "routine_served": 562.3762533958296,
+            "mobilized": 234.35156639201603,
+            "recharged": 65.45,
+            "burden_area": 127.49703870477443,
+            "score": 39.01372179921635,
+            "idle": 62.210958744155754,
+            "charge_loss": 11.550000000000002,
+            "final_queue": 0.0,
+            "final_reserve": 36.09843360798395,
+            "final_burden": 5.522904595899738,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 13,
+                "beam_minus_minimum": 0.00016954686616665882,
+                "different_first_action": true
+              },
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.036531362410441304,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.05326841664760629,
+                "different_first_action": true
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.010172718025873273,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.04648280352063505,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.1126294820622471,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 13.766353970381914,
+            "routine_exposure": 466.9042984236262,
+            "second_surge_exposure": 13.766353970381914,
+            "critical_served": 2266.336189317161,
+            "routine_served": 515.6536637015873,
+            "mobilized": 234.35156639201603,
+            "recharged": 105.16420124010592,
+            "burden_area": 127.49703870477443,
+            "score": 35.52248169110577,
+            "idle": 62.210958744155754,
+            "charge_loss": 18.558388454136345,
+            "final_queue": 0.0,
+            "final_reserve": 75.81263484808984,
+            "final_burden": 5.522904595899738,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3262.6605054127563,
+            "source_at_zero_burden": 2989.717516693767,
+            "unavoidable_gap_full_restoration": 272.94298871898945,
+            "unavoidable_gap_if_stock_exhausted": 67.94298871898945,
+            "critical_rate_gap": 0.0,
+            "total_rate_gap": 115.54654358491652
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410278,
+          "native": {
+            "critical_exposure": 4.245239212033624,
+            "routine_exposure": 313.72343049846177,
+            "second_surge_exposure": 4.245239212033624,
+            "critical_served": 2182.8074472033613,
+            "routine_served": 653.6875526397166,
+            "mobilized": 129.15383665619652,
+            "recharged": 60.665764533161315,
+            "burden_area": 59.36022794156187,
+            "score": 17.850813066983708,
+            "idle": 151.49213297380044,
+            "charge_loss": 10.705723152910823,
+            "final_queue": 0.0,
+            "final_reserve": 136.51192787696476,
+            "final_burden": 3.8645314445832932,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.041704029942480236,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 4.245239212033624,
+            "routine_exposure": 313.72343049846177,
+            "second_surge_exposure": 4.245239212033624,
+            "critical_served": 2182.8074472033613,
+            "routine_served": 653.6875526397166,
+            "mobilized": 129.15383665619652,
+            "recharged": 60.665764533161315,
+            "burden_area": 59.36022794156187,
+            "score": 17.850813066983708,
+            "idle": 151.49213297380044,
+            "charge_loss": 10.705723152910823,
+            "final_queue": 0.0,
+            "final_reserve": 136.51192787696476,
+            "final_burden": 3.8645314445832932,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3154.463669553573,
+            "source_at_zero_burden": 3046.7457464904082,
+            "unavoidable_gap_full_restoration": 107.71792306316456,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 0.0,
+            "total_rate_gap": 71.7220765089335
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410279,
+          "native": {
+            "critical_exposure": 12.083878555830282,
+            "routine_exposure": 415.49880776425954,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2236.3172602617947,
+            "routine_served": 561.388826519879,
+            "mobilized": 192.09281580035486,
+            "recharged": 114.52237922238903,
+            "burden_area": 104.7513067028791,
+            "score": 30.460658361294897,
+            "idle": 111.3109703597603,
+            "charge_loss": 20.20983162748042,
+            "final_queue": 0.0,
+            "final_reserve": 127.42956342203416,
+            "final_burden": 4.508577934214792,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 14,
+                "beam_minus_minimum": 0.0007594047879013743,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.0441006070040082,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.04427370586246582,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.16475226685158884,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.0600375588965365,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.02781545202654767,
+                "different_first_action": true
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 12.083878555830282,
+            "routine_exposure": 430.4916055529874,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2236.3172602617947,
+            "routine_served": 546.3960287311511,
+            "mobilized": 192.09281580035486,
+            "recharged": 118.41317229651867,
+            "burden_area": 104.7513067028791,
+            "score": 29.009692499184567,
+            "idle": 121.72636453186506,
+            "charge_loss": 20.896442169973888,
+            "final_queue": 0.0,
+            "final_reserve": 131.32035649616387,
+            "final_burden": 4.508577934214792,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3225.2887731017636,
+            "source_at_zero_burden": 3062.166182605144,
+            "unavoidable_gap_full_restoration": 163.12259049661952,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 6.615316694533902,
+            "total_rate_gap": 110.40666383215618
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": [
+            "final_reserve"
+          ]
+        },
+        {
+          "seed": 410280,
+          "native": {
+            "critical_exposure": 5.888272083918565,
+            "routine_exposure": 371.42840910670185,
+            "second_surge_exposure": 5.888272083918565,
+            "critical_served": 2273.2477802313983,
+            "routine_served": 585.3962187793895,
+            "mobilized": 157.78035485801047,
+            "recharged": 96.99378437340957,
+            "burden_area": 84.15686972153577,
+            "score": 23.120578475344796,
+            "idle": 63.712401803767264,
+            "charge_loss": 17.11655018354287,
+            "final_queue": 0.0,
+            "final_reserve": 144.21342951539907,
+            "final_burden": 3.8449896892184148,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.02252491161415482,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.02295120297954112,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.12770171227784344,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.10862629149711767,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 5.888272083918565,
+            "routine_exposure": 371.6625791120153,
+            "second_surge_exposure": 5.888272083918565,
+            "critical_served": 2273.2477802313983,
+            "routine_served": 585.1620487740761,
+            "mobilized": 157.78035485801047,
+            "recharged": 96.99378437340953,
+            "burden_area": 84.15686972153577,
+            "score": 22.851609793734422,
+            "idle": 63.94657180908079,
+            "charge_loss": 17.116550183542863,
+            "final_queue": 0.0,
+            "final_reserve": 144.21342951539907,
+            "final_burden": 3.8449896892184148,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3235.9606802014077,
+            "source_at_zero_burden": 3047.341328581363,
+            "unavoidable_gap_full_restoration": 188.61935162004465,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 0.6661433669141985,
+            "total_rate_gap": 77.28127240092424
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410281,
+          "native": {
+            "critical_exposure": 6.394207590878025,
+            "routine_exposure": 358.3195824128996,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2229.555971993038,
+            "routine_served": 608.3264997851703,
+            "mobilized": 146.368891969437,
+            "recharged": 89.74744774176082,
+            "burden_area": 78.74319169927104,
+            "score": 21.34626545612828,
+            "idle": 99.35437349900839,
+            "charge_loss": 15.837784895604857,
+            "final_queue": 0.0,
+            "final_reserve": 148.37855577232386,
+            "final_burden": 3.5162474185131725,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 11,
+                "beam_minus_minimum": 0.022593199231516703,
+                "different_first_action": true
+              },
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.022480680716451706,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.14549200823246577,
+                "different_first_action": false
+              },
+              {
+                "step": 17,
+                "beam_minus_minimum": 0.21074897389684955,
+                "different_first_action": true
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.07284001647508243,
+                "different_first_action": false
+              },
+              {
+                "step": 19,
+                "beam_minus_minimum": 0.15718754139925828,
+                "different_first_action": true
+              },
+              {
+                "step": 23,
+                "beam_minus_minimum": 0.025041608950848726,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 6.394207590878025,
+            "routine_exposure": 358.9826728666291,
+            "second_surge_exposure": 0.0,
+            "critical_served": 2229.555971993038,
+            "routine_served": 607.6634093314407,
+            "mobilized": 146.368891969437,
+            "recharged": 89.74744774176084,
+            "burden_area": 78.74319169927104,
+            "score": 21.188134666921187,
+            "idle": 100.01746395273793,
+            "charge_loss": 15.837784895604859,
+            "final_queue": 0.0,
+            "final_reserve": 148.37855577232386,
+            "final_burden": 3.5162474185131725,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3202.596261781986,
+            "source_at_zero_burden": 3054.4297689347372,
+            "unavoidable_gap_full_restoration": 148.16649284724872,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 3.6081926862976985,
+            "total_rate_gap": 62.631438371768425
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        },
+        {
+          "seed": 410282,
+          "native": {
+            "critical_exposure": 9.05742896160882,
+            "routine_exposure": 390.9720808421329,
+            "second_surge_exposure": 9.05742896160882,
+            "critical_served": 2219.0755747930757,
+            "routine_served": 563.5546595826198,
+            "mobilized": 153.42864755546316,
+            "recharged": 85.35213919446883,
+            "burden_area": 86.7254331116619,
+            "score": 25.88401675394702,
+            "idle": 106.0460778843008,
+            "charge_loss": 15.062142210788622,
+            "final_queue": 0.0,
+            "final_reserve": 136.92349163900565,
+            "final_burden": 3.370901651087592,
+            "fully_served_and_stock_restored": false,
+            "forecast_disagreements": [
+              {
+                "step": 15,
+                "beam_minus_minimum": 0.04572959590154957,
+                "different_first_action": false
+              },
+              {
+                "step": 16,
+                "beam_minus_minimum": 0.12972645189620247,
+                "different_first_action": false
+              },
+              {
+                "step": 18,
+                "beam_minus_minimum": 0.07297046370987736,
+                "different_first_action": false
+              },
+              {
+                "step": 24,
+                "beam_minus_minimum": 0.017203794911488934,
+                "different_first_action": false
+              }
+            ]
+          },
+          "exact": {
+            "critical_exposure": 9.05742896160882,
+            "routine_exposure": 390.9720808421329,
+            "second_surge_exposure": 9.05742896160882,
+            "critical_served": 2219.0755747930757,
+            "routine_served": 563.5546595826198,
+            "mobilized": 153.42864755546316,
+            "recharged": 85.35213919446883,
+            "burden_area": 86.7254331116619,
+            "score": 25.88401675394702,
+            "idle": 106.0460778843008,
+            "charge_loss": 15.062142210788622,
+            "final_queue": 0.0,
+            "final_reserve": 136.92349163900565,
+            "final_burden": 3.370901651087592,
+            "fully_served_and_stock_restored": false
+          },
+          "lower_bounds": {
+            "offered": 3182.659744179438,
+            "source_at_zero_burden": 3010.706462176997,
+            "unavoidable_gap_full_restoration": 171.95328200244103,
+            "unavoidable_gap_if_stock_exhausted": 0.0,
+            "critical_rate_gap": 2.0345593519854077,
+            "total_rate_gap": 81.30035454484026
+          },
+          "paired_advantage": 0.0,
+          "native_protected_regressions": []
+        }
+      ]
+    }
+  }
+}

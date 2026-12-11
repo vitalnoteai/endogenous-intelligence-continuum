@@ -1,0 +1,1416 @@
+{
+  "payload_sha256": "cf64556edf05ad03e11bee37e9e4e81ef4b2aee965b93de1458dd1cbc058b7e4",
+  "budget": {
+    "machines": 114,
+    "purchase_usd": 4480000000,
+    "tool_kw": 19680
+  },
+  "nominal_rate_bounds_wafers_day": {
+    "balanced": 1541.43,
+    "original": 1460.302105263158,
+    "uniform": 1509.29546625
+  },
+  "historical_inventory": [
+    {
+      "minimum_pipeline_inventory": 91446.30473642786,
+      "above_pipeline_floor": 0.0
+    },
+    {
+      "minimum_pipeline_inventory": 91446.30473642786,
+      "above_pipeline_floor": 0.0
+    }
+  ],
+  "panels": {
+    "normal": {
+      "summary": {
+        "balanced": {
+          "mean_changes": {
+            "energy_mwh_day": -4.0068000000000366,
+            "kwh_per_good_wafer": -3.378056119149202,
+            "cost_usd_per_good_wafer": -27.230206377695975,
+            "operational_cost_musd_day": -0.032298454219177465,
+            "wip_avg": 0.0,
+            "wip_max": 0.0,
+            "backlog_wafers": 0.0,
+            "cycle_time_days": 0.0,
+            "material_loss_t_day": 0.0,
+            "yield_pct": 0.0,
+            "good_wpd": 0.0
+          },
+          "paired_95_good_wpd": [
+            0.0,
+            0.0
+          ],
+          "primary_pass": false,
+          "regressions": {},
+          "all_protected": true
+        },
+        "uniform": {
+          "mean_changes": {
+            "energy_mwh_day": -0.4452000000002272,
+            "kwh_per_good_wafer": -0.37533956879457264,
+            "cost_usd_per_good_wafer": -7.1960694688019275,
+            "operational_cost_musd_day": -0.008535444684932317,
+            "wip_avg": 0.0,
+            "wip_max": 0.0,
+            "backlog_wafers": 0.0,
+            "cycle_time_days": 0.0,
+            "material_loss_t_day": 0.0,
+            "yield_pct": 0.0,
+            "good_wpd": 0.0
+          },
+          "paired_95_good_wpd": [
+            0.0,
+            0.0
+          ],
+          "primary_pass": false,
+          "regressions": {},
+          "all_protected": true
+        }
+      },
+      "cases": [
+        {
+          "seed": 651001,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.0068000000010215,
+                "kwh_per_good_wafer": -3.376339811202115,
+                "cost_usd_per_good_wafer": -27.216371373787297,
+                "operational_cost_musd_day": -0.032298454219182204,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44519999999874926,
+                "kwh_per_good_wafer": -0.375148867910184,
+                "cost_usd_per_good_wafer": -7.192413321366985,
+                "operational_cost_musd_day": -0.008535444684936166,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651002,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": -7.275957614183426e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": -7.275957614183426e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": -7.275957614183426e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006800000000112,
+                "kwh_per_good_wafer": -3.3922001299711155,
+                "cost_usd_per_good_wafer": -27.34421997607842,
+                "operational_cost_musd_day": -0.032298454219176875,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44520000000329674,
+                "kwh_per_good_wafer": -0.3769111255548978,
+                "cost_usd_per_good_wafer": -7.226199603065652,
+                "operational_cost_musd_day": -0.008535444684923732,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651003,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006799999998748,
+                "kwh_per_good_wafer": -3.3951232381928094,
+                "cost_usd_per_good_wafer": -27.367782888401962,
+                "operational_cost_musd_day": -0.032298454219167994,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44519999999965876,
+                "kwh_per_good_wafer": -0.37723591535450396,
+                "cost_usd_per_good_wafer": -7.232426524433322,
+                "operational_cost_musd_day": -0.00853544468492018,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651004,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 0.0
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 0.0
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 0.0
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006800000001476,
+                "kwh_per_good_wafer": -3.3822519736729646,
+                "cost_usd_per_good_wafer": -27.26402878340741,
+                "operational_cost_musd_day": -0.032298454219176875,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44520000000238724,
+                "kwh_per_good_wafer": -0.37580577485482536,
+                "cost_usd_per_good_wafer": -7.205007644948637,
+                "operational_cost_musd_day": -0.008535444684932614,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651005,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006799999998748,
+                "kwh_per_good_wafer": -3.3863796247619575,
+                "cost_usd_per_good_wafer": -27.297301407397754,
+                "operational_cost_musd_day": -0.03229845421918043,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.4452000000019325,
+                "kwh_per_good_wafer": -0.37626440275312234,
+                "cost_usd_per_good_wafer": -7.213800531436391,
+                "operational_cost_musd_day": -0.008535444684937943,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651006,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.0067999999992026,
+                "kwh_per_good_wafer": -3.3682691201063335,
+                "cost_usd_per_good_wafer": -27.151314259172977,
+                "operational_cost_musd_day": -0.03229845421918043,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.4452000000001135,
+                "kwh_per_good_wafer": -0.3742521244564614,
+                "cost_usd_per_good_wafer": -7.175220814279783,
+                "operational_cost_musd_day": -0.008535444684937943,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651007,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 0.0
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 0.0
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 0.0
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006800000000112,
+                "kwh_per_good_wafer": -3.37657513010231,
+                "cost_usd_per_good_wafer": -27.218268258267017,
+                "operational_cost_musd_day": -0.03229845421918043,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44519999999965876,
+                "kwh_per_good_wafer": -0.3751750144556354,
+                "cost_usd_per_good_wafer": -7.1929146070424395,
+                "operational_cost_musd_day": -0.008535444684930837,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651008,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 0.0
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 0.0
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 0.0
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006799999998748,
+                "kwh_per_good_wafer": -3.374613947620219,
+                "cost_usd_per_good_wafer": -27.202459342768634,
+                "operational_cost_musd_day": -0.03229845421916622,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.4452000000001135,
+                "kwh_per_good_wafer": -0.37495710529105963,
+                "cost_usd_per_good_wafer": -7.188736818135112,
+                "operational_cost_musd_day": -0.008535444684927285,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651009,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006800000002386,
+                "kwh_per_good_wafer": -3.37016366589296,
+                "cost_usd_per_good_wafer": -27.16658602224561,
+                "operational_cost_musd_day": -0.03229845421918043,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44520000000056825,
+                "kwh_per_good_wafer": -0.3744626295438138,
+                "cost_usd_per_good_wafer": -7.179256651043943,
+                "operational_cost_musd_day": -0.008535444684937943,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651010,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": -1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": -1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": -1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006799999999657,
+                "kwh_per_good_wafer": -3.363796205378776,
+                "cost_usd_per_good_wafer": -27.11525849607824,
+                "operational_cost_musd_day": -0.03229845421918043,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.4451999999982945,
+                "kwh_per_good_wafer": -0.37375513392976245,
+                "cost_usd_per_good_wafer": -7.165692433466575,
+                "operational_cost_musd_day": -0.008535444684937943,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651011,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 1.4551915228366852e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006800000000567,
+                "kwh_per_good_wafer": -3.3861647276055464,
+                "cost_usd_per_good_wafer": -27.295569140751468,
+                "operational_cost_musd_day": -0.032298454219182204,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.445199999999204,
+                "kwh_per_good_wafer": -0.37624052528894936,
+                "cost_usd_per_good_wafer": -7.213342748970717,
+                "operational_cost_musd_day": -0.008535444684941496,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651012,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": -2.9103830456733704e-11
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.006799999999657,
+                "kwh_per_good_wafer": -3.364795855283319,
+                "cost_usd_per_good_wafer": -27.123316583994892,
+                "operational_cost_musd_day": -0.0322984542191751,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.44519999999874926,
+                "kwh_per_good_wafer": -0.3738662061416562,
+                "cost_usd_per_good_wafer": -7.167821927433579,
+                "operational_cost_musd_day": -0.008535444684923732,
+                "wip_avg": 0.0,
+                "wip_max": 0.0,
+                "backlog_wafers": 0.0,
+                "cycle_time_days": 0.0,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0,
+                "good_wpd": 0.0
+              },
+              "regressions": []
+            }
+          }
+        }
+      ]
+    },
+    "native_disturbances": {
+      "summary": {
+        "balanced": {
+          "mean_changes": {
+            "energy_mwh_day": -3.542249716305643,
+            "kwh_per_good_wafer": -10.170106753530225,
+            "cost_usd_per_good_wafer": -54.01185634606971,
+            "operational_cost_musd_day": -0.032254321942224884,
+            "wip_avg": -1987.1831278989,
+            "wip_max": -3183.434345486705,
+            "backlog_wafers": -2199.7078083363813,
+            "cycle_time_days": -1.513791723472978,
+            "material_loss_t_day": 0.0,
+            "yield_pct": 0.00040637245489113144,
+            "good_wpd": 4.540219529487255
+          },
+          "paired_95_good_wpd": [
+            -6.553344765943112,
+            15.633783824917622
+          ],
+          "primary_pass": false,
+          "regressions": {
+            "yield_pct": 7,
+            "kwh_per_good_wafer": 3,
+            "cost_usd_per_good_wafer": 3,
+            "backlog_wafers": 2,
+            "wip_max": 1
+          },
+          "all_protected": false
+        },
+        "uniform": {
+          "mean_changes": {
+            "energy_mwh_day": 0.06394743780257765,
+            "kwh_per_good_wafer": -19.877384953369376,
+            "cost_usd_per_good_wafer": -80.99754484764094,
+            "operational_cost_musd_day": -0.008487075678341357,
+            "wip_avg": -2134.3190012494765,
+            "wip_max": -3052.8563391234798,
+            "backlog_wafers": -3439.272431012227,
+            "cycle_time_days": -1.6248048994455881,
+            "material_loss_t_day": 0.0,
+            "yield_pct": 1.1526489320345945e-05,
+            "good_wpd": 12.51911003130607
+          },
+          "paired_95_good_wpd": [
+            2.132180529726609,
+            22.90603953288553
+          ],
+          "primary_pass": false,
+          "regressions": {
+            "yield_pct": 6,
+            "kwh_per_good_wafer": 2,
+            "cost_usd_per_good_wafer": 2,
+            "energy_mwh_day": 6,
+            "wip_max": 2,
+            "backlog_wafers": 2
+          },
+          "all_protected": false
+        }
+      },
+      "cases": [
+        {
+          "seed": 651001,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 2596.996183248353
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 10048.18216894861
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92737.67930729542,
+              "above_pipeline_floor": 4423.87657332173
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -4.75887220267532,
+                "kwh_per_good_wafer": -47.28114437512636,
+                "cost_usd_per_good_wafer": -187.40876823540657,
+                "operational_cost_musd_day": -0.03236990107842175,
+                "wip_avg": -1675.7823294307163,
+                "wip_max": -2351.1146929017123,
+                "backlog_wafers": -7451.185985700256,
+                "cycle_time_days": -1.1724710645963938,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0025029088268126998,
+                "good_wpd": 27.78404748513526
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.23252101985599438,
+                "kwh_per_good_wafer": -37.28098366670406,
+                "cost_usd_per_good_wafer": -144.48371519038756,
+                "operational_cost_musd_day": -0.008515240181814931,
+                "wip_avg": -2209.7052011622873,
+                "wip_max": -4658.6647995675885,
+                "backlog_wafers": -5624.30559562688,
+                "cycle_time_days": -1.6014673281480896,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.004365190921447493,
+                "good_wpd": 23.70762257763863
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651002,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": 10603.513458447575
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": 6983.653669246531
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91828.81856033843,
+              "above_pipeline_floor": 5575.709254996269
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -5.1081984029860905,
+                "kwh_per_good_wafer": 36.96522847981146,
+                "cost_usd_per_good_wafer": 125.0198896101092,
+                "operational_cost_musd_day": -0.03240308706746298,
+                "wip_avg": -1935.8489759168733,
+                "wip_max": -866.718431746558,
+                "backlog_wafers": 3619.859789201044,
+                "cycle_time_days": -1.4890002930508075,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0021141709513869955,
+                "good_wpd": -25.60014509230882
+              },
+              "regressions": [
+                "kwh_per_good_wafer",
+                "cost_usd_per_good_wafer",
+                "backlog_wafers",
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -1.6465938086475944,
+                "kwh_per_good_wafer": 4.740340130515733,
+                "cost_usd_per_good_wafer": 15.355906079521446,
+                "operational_cost_musd_day": -0.008649577096754513,
+                "wip_avg": -2230.4324553701445,
+                "wip_max": -1105.6752726781706,
+                "backlog_wafers": -1407.9444142502616,
+                "cycle_time_days": -1.6903841060185414,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.00028326789841059963,
+                "good_wpd": -3.8706594024633887
+              },
+              "regressions": [
+                "kwh_per_good_wafer",
+                "cost_usd_per_good_wafer",
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651003,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 4861.646973162729
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 6910.761715276909
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92272.42851543818,
+              "above_pipeline_floor": 5247.2419307301025
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.807615211243956,
+                "kwh_per_good_wafer": -8.629418352938501,
+                "cost_usd_per_good_wafer": -47.39781254691661,
+                "operational_cost_musd_day": -0.03227953166424413,
+                "wip_avg": -1774.2772499847197,
+                "wip_max": -3481.9669479019212,
+                "backlog_wafers": -2049.1147421141795,
+                "cycle_time_days": -1.3683106620742649,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0021417845187983175,
+                "good_wpd": 3.367053140856342
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.5126978867456273,
+                "kwh_per_good_wafer": -26.04825908927046,
+                "cost_usd_per_good_wafer": -101.78041757639858,
+                "operational_cost_musd_day": -0.008541856984173535,
+                "wip_avg": -2249.042953029464,
+                "wip_max": -3083.953087867849,
+                "backlog_wafers": -1663.5197845468065,
+                "cycle_time_days": -1.6977971692652432,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.004915805504822401,
+                "good_wpd": 16.19883687784818
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651004,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 5763.475562877837
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 8536.582391810414
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92017.20614045589,
+              "above_pipeline_floor": 10164.987246879988
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -2.784635048664768,
+                "kwh_per_good_wafer": -25.185607590398376,
+                "cost_usd_per_good_wafer": -111.93409334220996,
+                "operational_cost_musd_day": -0.03218234854880109,
+                "wip_avg": -907.339851852681,
+                "wip_max": 7.171282123657875,
+                "backlog_wafers": -2773.1068289325776,
+                "cycle_time_days": -0.677665256736276,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0005765290225525632,
+                "good_wpd": 14.110775429427349
+              },
+              "regressions": [
+                "wip_max",
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 1.2292301194993343,
+                "kwh_per_good_wafer": -10.975709010264154,
+                "cost_usd_per_good_wafer": -51.744096803983666,
+                "operational_cost_musd_day": -0.008376373823578476,
+                "wip_avg": -264.19337734491273,
+                "wip_max": 737.6460152535728,
+                "backlog_wafers": 1628.4048550695734,
+                "cycle_time_days": -0.24609996583012617,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0016927429008006811,
+                "good_wpd": 7.4009538751749915
+              },
+              "regressions": [
+                "energy_mwh_day",
+                "wip_max",
+                "backlog_wafers",
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651005,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 10287.815760471814
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 10383.893990347016
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91071.54047177301,
+              "above_pipeline_floor": 3576.5609345026314
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -2.79654797170906,
+                "kwh_per_good_wafer": 13.031134902975055,
+                "cost_usd_per_good_wafer": 29.093876129654745,
+                "operational_cost_musd_day": -0.032183480276486875,
+                "wip_avg": -1545.3627470554202,
+                "wip_max": -4987.301597031372,
+                "backlog_wafers": -96.07822987520194,
+                "cycle_time_days": -1.226881545156175,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.0006429845645214982,
+                "good_wpd": -9.264894708338943
+              },
+              "regressions": [
+                "kwh_per_good_wafer",
+                "cost_usd_per_good_wafer",
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 0.5469359538515164,
+                "kwh_per_good_wafer": -36.75262856237623,
+                "cost_usd_per_good_wafer": -145.00385775617178,
+                "operational_cost_musd_day": -0.008441191769321676,
+                "wip_avg": -1427.8780537146813,
+                "wip_max": -5353.553379035613,
+                "backlog_wafers": -6807.333055844385,
+                "cycle_time_days": -1.0547264952772082,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.00010429450713900223,
+                "good_wpd": 22.89760822678022
+              },
+              "regressions": [
+                "energy_mwh_day",
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651006,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 6414.794327920696
+            },
+            "original": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 7653.206809714247
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 90509.81061241514,
+              "above_pipeline_floor": 2603.9267357033095
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -2.6377732173309596,
+                "kwh_per_good_wafer": -10.154850314844907,
+                "cost_usd_per_good_wafer": -56.720997795234325,
+                "operational_cost_musd_day": -0.032168396674814304,
+                "wip_avg": -2809.547389239917,
+                "wip_max": -5141.736528649664,
+                "backlog_wafers": -1238.4124817935517,
+                "cycle_time_days": -2.1797229613228097,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.006925210799650472,
+                "good_wpd": 4.912827578883025
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 0.34268929034124085,
+                "kwh_per_good_wafer": -24.644754145880825,
+                "cost_usd_per_good_wafer": -99.40380608592659,
+                "operational_cost_musd_day": -0.008460595202349097,
+                "wip_avg": -2829.0703497417853,
+                "wip_max": -3201.221698272144,
+                "backlog_wafers": -5049.280074010938,
+                "cycle_time_days": -2.1801375718597455,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.006334731396975712,
+                "good_wpd": 15.64870153040124
+              },
+              "regressions": [
+                "energy_mwh_day",
+                "yield_pct"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651007,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 6584.461783905223
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 10462.003938716385
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92159.30970216745,
+              "above_pipeline_floor": 1988.1297660667624
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -2.4114032182878873,
+                "kwh_per_good_wafer": -27.17315510454432,
+                "cost_usd_per_good_wafer": -120.47532838414645,
+                "operational_cost_musd_day": -0.03214689152491346,
+                "wip_avg": -2073.4927381797897,
+                "wip_max": -2207.079022393824,
+                "backlog_wafers": -3877.5421548111626,
+                "cycle_time_days": -1.6176047875521107,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0032599376367414834,
+                "good_wpd": 15.715667972198844
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 1.482536915232231,
+                "kwh_per_good_wafer": -58.38130729187583,
+                "cost_usd_per_good_wafer": -228.07423436109912,
+                "operational_cost_musd_day": -0.008352309677983172,
+                "wip_avg": -2503.156660149427,
+                "wip_max": -1844.2725918036886,
+                "backlog_wafers": -8473.874172649623,
+                "cycle_time_days": -1.9611420983536476,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.00027277167764339083,
+                "good_wpd": 37.99166198212606
+              },
+              "regressions": [
+                "energy_mwh_day"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651008,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 6444.546812747765
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 1878.572871446202
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92237.2579437921,
+              "above_pipeline_floor": 6217.230985410963
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.0167751828230394,
+                "kwh_per_good_wafer": 38.629642228276,
+                "cost_usd_per_good_wafer": 125.06787519359568,
+                "operational_cost_musd_day": -0.03220440186155393,
+                "wip_avg": -2248.3774265201355,
+                "wip_max": -4996.87040789309,
+                "backlog_wafers": 4565.973941301563,
+                "cycle_time_days": -1.7112523399411543,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.00745711216420375,
+                "good_wpd": -25.79577632823498
+              },
+              "regressions": [
+                "kwh_per_good_wafer",
+                "cost_usd_per_good_wafer",
+                "backlog_wafers"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 1.1772388337417397,
+                "kwh_per_good_wafer": 38.76720614854594,
+                "cost_usd_per_good_wafer": 132.74405233601556,
+                "operational_cost_musd_day": -0.008381312995730639,
+                "wip_avg": -3484.565567863683,
+                "wip_max": -6227.521599378306,
+                "backlog_wafers": 4338.658113964761,
+                "cycle_time_days": -2.7017750808696377,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0060615818125882015,
+                "good_wpd": -23.660455797174336
+              },
+              "regressions": [
+                "energy_mwh_day",
+                "kwh_per_good_wafer",
+                "cost_usd_per_good_wafer",
+                "backlog_wafers"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651009,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": 3778.202939902156
+            },
+            "original": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": 8708.108508700752
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 91311.25792006581,
+              "above_pipeline_floor": 3778.2029399021703
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.822717760255273,
+                "kwh_per_good_wafer": -20.717631913105834,
+                "cost_usd_per_good_wafer": -92.12962098396656,
+                "operational_cost_musd_day": -0.0322809664064021,
+                "wip_avg": -3621.0565840399067,
+                "wip_max": -6909.151228549352,
+                "backlog_wafers": -4929.9055687985965,
+                "cycle_time_days": -2.7226490083937023,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.008837755903456923,
+                "good_wpd": 10.788109119933324
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": 0.10578405571823168,
+                "kwh_per_good_wafer": -17.233162462791825,
+                "cost_usd_per_good_wafer": -71.31881613683072,
+                "operational_cost_musd_day": -0.008483101199640686,
+                "wip_avg": -3578.217215464465,
+                "wip_max": -7611.671182307589,
+                "backlog_wafers": -4929.905568798582,
+                "cycle_time_days": -2.6893680004396145,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0027423822126309005,
+                "good_wpd": 10.709649368803184
+              },
+              "regressions": [
+                "energy_mwh_day"
+              ]
+            }
+          }
+        },
+        {
+          "seed": 651010,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": 5192.702805911598
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": 6125.502706205298
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92064.35474574268,
+              "above_pipeline_floor": 5192.702805911613
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.6983366697727433,
+                "kwh_per_good_wafer": -9.065450947293812,
+                "cost_usd_per_good_wafer": -49.31163135493534,
+                "operational_cost_musd_day": -0.0322691502028043,
+                "wip_avg": -1576.7570424745645,
+                "wip_max": -4456.056712158417,
+                "backlog_wafers": -932.7999002936995,
+                "cycle_time_days": -1.2041516083723707,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0005097425414106738,
+                "good_wpd": 3.776338331003899
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.37396220615528364,
+                "kwh_per_good_wafer": -2.8428606908664733,
+                "cost_usd_per_good_wafer": -16.59444099033317,
+                "operational_cost_musd_day": -0.00852867709451921,
+                "wip_avg": -1526.8189916504052,
+                "wip_max": -3716.3494667646883,
+                "backlog_wafers": -932.7999002936849,
+                "cycle_time_days": -1.1650665134710465,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0038573680139961652,
+                "good_wpd": 1.603430590638709
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651011,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 4010.667062944398
+            },
+            "original": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 10771.748782250346
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 93289.55142535854,
+              "above_pipeline_floor": 3402.501631130246
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.855245376244966,
+                "kwh_per_good_wafer": -48.165777641551585,
+                "cost_usd_per_good_wafer": -193.73984322795332,
+                "operational_cost_musd_day": -0.03228405652991739,
+                "wip_avg": -1979.6703248282429,
+                "wip_max": -2000.324705577441,
+                "backlog_wafers": -6761.081719305948,
+                "cycle_time_days": -1.4692366278663798,
+                "material_loss_t_day": 0.0,
+                "yield_pct": -0.002878890862362482,
+                "good_wpd": 27.54950296741822
+              },
+              "regressions": [
+                "yield_pct"
+              ]
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -0.17294622196277487,
+                "kwh_per_good_wafer": -49.00849378622911,
+                "cost_usd_per_good_wafer": -188.21546950607353,
+                "operational_cost_musd_day": -0.00850958057601936,
+                "wip_avg": -1639.9220826393284,
+                "wip_max": -1873.632609165943,
+                "backlog_wafers": -7369.2471511201,
+                "cycle_time_days": -1.2084898470362333,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.0009009991424164809,
+                "good_wpd": 30.055903147528852
+              },
+              "regressions": []
+            }
+          }
+        },
+        {
+          "seed": 651012,
+          "inventory": {
+            "balanced": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": 2649.5817614830157
+            },
+            "original": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": 7122.681580397024
+            },
+            "uniform": {
+              "minimum_pipeline_inventory": 92659.29364972143,
+              "above_pipeline_floor": 2142.5591563572234
+            }
+          },
+          "versus_original": {
+            "balanced": {
+              "changes": {
+                "energy_mwh_day": -3.808876333673652,
+                "kwh_per_good_wafer": -14.294250413621512,
+                "cost_usd_per_good_wafer": -68.20582121542702,
+                "operational_cost_musd_day": -0.0322796514708763,
+                "wip_avg": -1698.6848752638325,
+                "wip_max": -810.0631531607651,
+                "backlog_wafers": -4473.099818914008,
+                "cycle_time_days": -1.3265545266132932,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.002594400758965776,
+                "good_wpd": 7.1391284578735394
+              },
+              "regressions": []
+            },
+            "uniform": {
+              "changes": {
+                "energy_mwh_day": -1.1783247713860874,
+                "kwh_per_good_wafer": -18.86800701323523,
+                "cost_usd_per_good_wafer": -73.45164218002355,
+                "operational_cost_musd_day": -0.008605091538210985,
+                "wip_avg": -1668.8251068631362,
+                "wip_max": 1304.5936021062516,
+                "backlog_wafers": -4980.1224240398005,
+                "cycle_time_days": -1.3012046167779232,
+                "material_loss_t_day": 0.0,
+                "yield_pct": 0.003999248142164902,
+                "good_wpd": 11.546067398370496
+              },
+              "regressions": [
+                "wip_max"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

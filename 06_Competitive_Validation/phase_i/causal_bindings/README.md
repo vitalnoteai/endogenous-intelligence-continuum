@@ -1,5 +1,9 @@
 # RC-2.2 causal bindings for native probes
 
+## Conditional effects with additional input observations
+
+The [conditional replay](paired_scope.json) preserves the original BCSOR:024 judgments and adds a separate test under the recorded exogenous controls. Twelve additional cases qualify for the local contrast. Across 30 systems the selected scalar changed in 17, stayed within tolerance in seven and remained unidentified in six. D01, D06, D13, D21 and D29 changed the offered task, specification or load. D26 repeated an unchanged case. Terminal instrumentation reproduced the original scalars in all 30. These contrasts do not establish full mediation or field causality. Run `python -B paired_scope.py` to check them.
+
 Thirty recorded probe pairs support a numerical test of two explicit response hypotheses per domain. Of the 30 primary hypotheses, 23 held and seven failed on their fixture. A failure on either selected endpoint reopened the stated alternative explanation in 17 domains. The seven primary failures came from D02, D08, D09, D14, D23, D27 and D30. These are retrospective engineering hypotheses. The original probe protocols fixed the interventions before their execution.
 
 The [domain results](results.json) identify each intervention, units, reference and probe values, numerical tolerance, provenance, domain-specific falsifier and the next observation that would distinguish competing explanations. Each row also identifies the missing reserve, critical-obligation and safety evidence. The [canonical definitions](canonical_definitions.json) came from the exact registered D17 archive inside the owner bundle. Its canonical payload SHA-256 is `97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1`.

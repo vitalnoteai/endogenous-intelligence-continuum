@@ -42,6 +42,14 @@
       "path": "protocols/transfer/protocol.json",
       "sha256": "979828cf45d32e98dfc14a463eab024ef109ca7657fe001492c05c6de0bc969b"
     },
+    "D01_development_transfer": {
+      "path": "mechanisms/reuse/results.json",
+      "sha256": "99687f7f2889ec5504e5c4db4e5273836326c406d9fc2c6dab9c9376691c8856"
+    },
+    "D06_fixed_prediction_ceiling": {
+      "path": "matched_tests/d06_predictions/certificate.json",
+      "sha256": "a27f752eaf1eedb71932d4ff0afe72755fa75680104e5eee6452096941894b6f"
+    },
     "D06_unscored_external_prediction": {
       "path": "protocols/reference_contract/protocol.json",
       "sha256": "48326e7df545b03600d0ea0f944e20a9849b3f41e42641ee4a42082a81a64cd8"
@@ -69,6 +77,66 @@
     "additional_input_streams_differing": 7,
     "native_resource_bindings": 194,
     "native_accounting_checks": 98,
+    "conditional_model_contrasts": {
+      "UNKNOWN": 6,
+      "FALSE": 7,
+      "TRUE": 17
+    },
+    "mathematical_sources": {
+      "explicit_E_definitions": 172,
+      "explicit_HNS_definitions": 24,
+      "unrecovered_definitions": [
+        "E81",
+        "E82",
+        "E83",
+        "E84",
+        "E85",
+        "E86",
+        "E87",
+        "E88",
+        "E89",
+        "E90",
+        "E91",
+        "E92",
+        "E93",
+        "E94",
+        "E95",
+        "E96",
+        "E97",
+        "E98",
+        "E99",
+        "E100",
+        "E101",
+        "E102",
+        "E103",
+        "E104",
+        "E105",
+        "E106",
+        "E107",
+        "E108",
+        "E109",
+        "E110",
+        "E111",
+        "E112",
+        "E113",
+        "E114",
+        "E115",
+        "E116",
+        "E117",
+        "E118"
+      ],
+      "frozen_C10_sha256": "6499b2999fb5d270301a32d8b62888c09406b8521109ff26924abd199cabed9d",
+      "recursive_runtime_sha256": "6bc8bfab63d7d9bddb2dbed78f93962ea8f3a66700efc6fa141558e359b913c3"
+    },
+    "instrumented_call_counts": {
+      "observed_call_events": 8302684,
+      "bindings": 194,
+      "with_function_call_sites": 165,
+      "with_paired_target_witness": 165,
+      "all_indexed_call_sites_observed_in_each_arm": 62,
+      "with_resolved_return_shape": 11,
+      "with_reducer_check": 11
+    },
     "failed_native_accounting_checks": 0,
     "resource_bindings_with_runtime_or_opaque_dependencies": 177,
     "whole_system_protocols_frozen": 0,
@@ -79,12 +147,20 @@
       "competitive_definitions": "Open. Frozen components and local incumbent measurements exist. Whole-system builds, matched inputs, economic boundaries and practical margins are unresolved by domain."
     },
     "artifacts_sha256": {
+      "causal_bindings/paired_scope.json": "0ae8491418ad980b3f27e3f00ec1f3cf25917f824fd56c5d8cf1b4610fb85746",
       "causal_bindings/results.json": "991f763a21c21146c51e2c1caa81439f41f2ed2690ea331cd8b0a6b3cebcf2a1",
       "causal_experiments/findings.json": "fa27d38bf0583944618f65a61d503ce8b1cae687bfac7e2b2b97dbf5dab0a254",
+      "causal_followup/d30_timing/findings.json": "479fbfc17351abd924d9ddc90a03eae72b305211748efda7244db3e74e1f3e51",
+      "causal_followup/findings.json": "b8a4fe75e7295bb641f03dd07c27a2370f6c4515b0efefa621b6f23b3cfe0aaa",
+      "cooling/results.json": "6a8570a064aad4196408e948a3139b31dc8ae71b7396325af9088864ef77fd46",
       "diagnostics/manufacturing/results/report.json": "2befda6f78166cd336ce1c954870dbef8251e6fa19f03e3bb984a2d2981fdbfd",
       "diagnostics/materials/results.json": "feee23e92fcd9274a88194c2a69fb0a685aaff146e51a9fe4722992940533026",
       "diagnostics/reservoir/results.json": "592aeabcf88cb7d6e3b10e92b80495c0e004f0264f22de4e090a3d11ab7c6136",
+      "fab_balance/results.json": "370ce3f54d29b13ab34750e8178e80c46977544e1542d8a1ec6352f0321e3a6b",
       "field_anchors/observations.json.gz": "635c83444e0cdad8398e56257f51fe21bf766abc1210ca8780739c13b697c134",
+      "field_costs/d24_mechanism/results.json": "e004fa8958fab07006b00fd787c9f0b58b247b2784b6deb2e831958ed4c291c5",
+      "field_costs/results.json": "8715fbb3c4a97254e254adb1fa7221c844474fa66bb6385d252b42eb3e0fbc67",
+      "freight/findings.json": "91fc2995d9c1a8ece592e8bbd7f4d560e2cfc05c8fd9bac87b87c46af85d4a19",
       "input_matches/records/D06.json": "c78b99346c67fa60eeec0c1304f44243e247bc6ef33a2d5ca3c957a47769c297",
       "input_matches/records/D13.json": "7254fa4fd8676d75e3d936cff356a8371e8912846e8f070fc42688ba5bba5d4c",
       "input_matches/records/D14.json": "6ee457be9cc3c813536008354c61892b004d6185b33f95bca04cf544cb53a510",
@@ -105,11 +181,22 @@
       "input_matches/remaining/records/D23.json": "29799fcb49da03ff0954f4dd3562ca33e2abe92af8e87a90e6b94379fcb4785e",
       "input_matches/remaining/records/D26.json": "90e5fdd8c89a42c5ee773cb273e21941511dfe6782005d56553d741730e19859",
       "input_matches/remaining/records/D29.json": "ae587f5784b9ec7c1fe4a8690234d684954a35f7f0f73ab0540e755adc7470ac",
+      "matched_tests/d05_frontier/summary.json": "d4d8f4ecd321a4a5b729200a0b71b692aa99f32e3290a03e54f6bfed56e8336a",
+      "matched_tests/d05_nile/summary.json": "210fe287eeb71cf5ea3a2b538afaf58c3e742909d114cea70d0c1c25f87a41fe",
       "matched_tests/d05_ressim/fresh.json": "d0e92b46a60feb700706a3db06f6a6efb8fef138c160235ff496a0150e1ccfbd",
+      "matched_tests/d06_predictions/certificate.json": "a27f752eaf1eedb71932d4ff0afe72755fa75680104e5eee6452096941894b6f",
       "matched_tests/d12_transport/scope.json": "51316f8b6cb1eefb2caede0098f02a06124776cf4d8464d23c90ef8034f6d3d5",
       "matched_tests/d13/certificate.json": "25646c65643c28b80e73402726521042745a4c598cf9ab1b23f4bf106fed7bf2",
       "matched_tests/d13/protocol.json": "d83492e97255ab22f9a7a7662a812840e5469f686119afce7878a18c727d0e35",
+      "matched_tests/d15_transfer/summary.json": "acdf048bd46099e415b3d850fb84f51c5ac3ea74b463059ab6c3e30dd83fdf24",
+      "matched_tests/reserve_dispatch/feasibility/results.json": "94f0be1db7ce99409fa7f4015a0c5a78c1fe6025724c471aee54536a3f026cd2",
+      "matched_tests/reserve_dispatch/findings.json": "5d22d4c466c60ed43a1789e52f27f2c0c35f6f9570f15d434a3dce57c8df3ee6",
       "matched_tests/whole_system_gaps.json": "21b39715145c0dc5645c478effcde51e81541c53636013d7b11b2234383db725",
+      "mechanisms/lineage.json": "3a0d090ec3c6b6c458b60902e632f69ced4392377e6ad79c7b7404dbbe6c9b18",
+      "mechanisms/reachability/results.json": "c0e42333e44ee951ee03235d04d1492c13dbe789084d0a452c4149b1e61c9ae1",
+      "mechanisms/registry.json": "9a9859b40139677b4b1e2f36b9ceab9fcdc95cabb2c4144f25590349c341ce63",
+      "mechanisms/results.json": "7036fe09a8a31b7c4361e8352aa0efb89ebd71218916b1ae3b8a9a072cae191a",
+      "mechanisms/reuse/results.json": "99687f7f2889ec5504e5c4db4e5273836326c406d9fc2c6dab9c9376691c8856",
       "models/observations/D01.json": "30f64830abcaae99b1ad9f86d3686eb93e48e2c0b299af51a2fd30ec13d306d7",
       "models/observations/D02.json": "15fe06349ba53951d801c8c159952b6886618028da073d7dcf99438909a88731",
       "models/observations/D03.json": "33add72724095bc0d51e545310a4ad5b12b3f556b8d71da9729173c8596e4ea6",
@@ -141,6 +228,7 @@
       "native_models/central/records/D18.json": "f9338dfaac3fa24495b45bec0e8774d236b58c202285f99015332f5c7bd818c7",
       "native_models/normal/D28.json": "c426dd66feec7658de3fe7365e95565437376b606f11b9d37601e84c56b68b7d",
       "native_models/normal/D30.json": "c62ed5e9d845e0ea2322e27bef3e27dff51885009632153e43389a48d8d2c16e",
+      "obligation_clearance/findings.json": "689d6a14334cdddb8756e9906be94871cf0387e215a0b470fc044e8766684c63",
       "protocols/access/pysam_battery/input_power_measured/result.json": "afe3d08029b298b9c5452fec91d0c45236c481315194cd914a0bd95b7d933dd9",
       "protocols/d11_hba1c_margin.json": "2806200bcf8aab9fa50e67ef3e9ee16b75a2d7939877fb2768ac2fe0e72ac3ed",
       "protocols/domains.json": "b6aa2e45a88ca0416c62e8d057cc801bc8a46ffd1f5d958e4e23a347f7507085",
@@ -178,8 +266,12 @@
       "resource_accounting/readings/D28.json": "99b333d93be7a98b5e5dddc6af0a1499bcee99cab2b913b78761a1c0e14d886b",
       "resource_accounting/readings/D29.json": "27925b7bc33f3199d41beb798987e9fc1c63e8cc2e0045f9e6506b2635941036",
       "resource_accounting/readings/D30.json": "ceb8debdc503b27c2d9dcbd09b4d1868d382f7fe7dcd892ca7251ea721a2f015",
+      "resource_dependencies/observed/findings.json": "83e18e26b566cdb43a97c8ef411f8153e84d54faab914be34535798c2da424d6",
       "resource_dependencies/runtime/summary.json": "3fa1d4e0d032867fed1831d04714290c5bb3b60b8a0f3d62662d013c5f51a5f2",
-      "resource_dependencies/summary.json": "269a5cc05d952fc5ef6699d70660c28d89b9e0918dba8fe00fe85f890fe888bf"
+      "resource_dependencies/summary.json": "269a5cc05d952fc5ef6699d70660c28d89b9e0918dba8fe00fe85f890fe888bf",
+      "water_timing/results.json": "d66d29b6116d212f190c74d0596ef7cdb5eef3308a3ca1db4daa441587c89a93",
+      "water_timing/stage/results.json": "d5d254898800e7e06d968ec01b7028fdebc1ffa69c486bca8476d5237b6fb212",
+      "water_timing/transfer/results.json": "58f2b7fa5e84007701096457b12545ab5099da591cd75938a6feb5682d79be59"
     },
     "domains": [
       {
@@ -188,6 +280,48 @@
         "causal_intervention": "Change the offline arithmetic prompt",
         "directional_proposition_falsifier": "A paired answer_contains_expected_value change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D01",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/remaining/records/D01.json",
+          "input_evidence_sha256": "e22fba647674de54f5c474eb81738e687227a66218d925226fa5104e3f90b720",
+          "intervention": "Change the offline arithmetic prompt",
+          "metric": "answer_contains_expected_value",
+          "primary_difference": 0,
+          "declared_controls": [],
+          "exclusion": "different arithmetic request",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D01",
+          "meters": {
+            "len:trace.actions": {
+              "indexed_call_sites": 25,
+              "observed_in_both": 13,
+              "different_target_sets": 0,
+              "unseen_in_both": 12
+            },
+            "trace.state_projection.action_budget_initial": {
+              "indexed_call_sites": 25,
+              "observed_in_both": 13,
+              "different_target_sets": 0,
+              "unseen_in_both": 12
+            },
+            "trace.state_projection.remaining_action_budget": {
+              "indexed_call_sites": 25,
+              "observed_in_both": 13,
+              "different_target_sets": 0,
+              "unseen_in_both": 12
+            }
+          },
+          "call_sites_by_arm": [
+            14,
+            14
+          ],
+          "opaque_call_sites_in_meter_function": 25
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -238,6 +372,7 @@
           "models/observations/D01.json",
           "resource_accounting/readings/D01.json",
           "protocols/transfer/protocol.json",
+          "mechanisms/reuse/results.json",
           "input_matches/remaining/records/D01.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -249,6 +384,60 @@
         "causal_intervention": "Halve per-step service reserve mobilization",
         "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "FALSE",
+        "conditional_model_contrast": {
+          "domain": "D02",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D02.json",
+          "input_evidence_sha256": "15fe06349ba53951d801c8c159952b6886618028da073d7dcf99438909a88731",
+          "intervention": "Halve per-step service reserve mobilization",
+          "metric": "critical_missed",
+          "primary_difference": 0.0,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "FALSE",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D02",
+          "meters": {
+            "len:demands": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.capacity": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.charge_eff": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.mobilize_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.reserve_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            7,
+            7
+          ],
+          "opaque_call_sites_in_meter_function": 6
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -292,7 +481,11 @@
         "practical_margin_gap": "The declared application latency budget and a user-valued reduction beyond that budget are missing.",
         "supporting_receipts": [
           "models/observations/D02.json",
-          "resource_accounting/readings/D02.json"
+          "resource_accounting/readings/D02.json",
+          "mechanisms/results.json",
+          "mechanisms/reachability/results.json",
+          "matched_tests/reserve_dispatch/findings.json",
+          "matched_tests/reserve_dispatch/feasibility/results.json"
         ],
         "whole_system_protocol_frozen": false,
         "whole_system_independently_qualified": false
@@ -303,6 +496,60 @@
         "causal_intervention": "Halve per-step grid reserve mobilization",
         "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D03",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D03.json",
+          "input_evidence_sha256": "33add72724095bc0d51e545310a4ad5b12b3f556b8d71da9729173c8596e4ea6",
+          "intervention": "Halve per-step grid reserve mobilization",
+          "metric": "critical_missed",
+          "primary_difference": 7.257030383880966,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D03",
+          "meters": {
+            "len:demands": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.capacity": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.charge_eff": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.mobilize_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.reserve_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            7,
+            7
+          ],
+          "opaque_call_sites_in_meter_function": 6
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -351,6 +598,11 @@
         "supporting_receipts": [
           "models/observations/D03.json",
           "resource_accounting/readings/D03.json",
+          "mechanisms/reuse/results.json",
+          "mechanisms/results.json",
+          "mechanisms/reachability/results.json",
+          "matched_tests/reserve_dispatch/findings.json",
+          "matched_tests/reserve_dispatch/feasibility/results.json",
           "causal_experiments/findings.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -362,6 +614,60 @@
         "causal_intervention": "Halve per-step water reserve mobilization",
         "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D04",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D04.json",
+          "input_evidence_sha256": "6d5dd7ecb9748dc1f6d65d7aa30bb05c6c14f4ef38b62bd7baf93eaf30be3a12",
+          "intervention": "Halve per-step water reserve mobilization",
+          "metric": "critical_missed",
+          "primary_difference": 31.043599293849596,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D04",
+          "meters": {
+            "len:demands": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.capacity": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.charge_eff": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.mobilize_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "p.reserve_cap": {
+              "indexed_call_sites": 6,
+              "observed_in_both": 6,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            7,
+            7
+          ],
+          "opaque_call_sites_in_meter_function": 6
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -410,6 +716,11 @@
         "supporting_receipts": [
           "models/observations/D04.json",
           "resource_accounting/readings/D04.json",
+          "mechanisms/reuse/results.json",
+          "mechanisms/results.json",
+          "mechanisms/reachability/results.json",
+          "matched_tests/reserve_dispatch/findings.json",
+          "matched_tests/reserve_dispatch/feasibility/results.json",
           "causal_experiments/findings.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -421,6 +732,60 @@
         "causal_intervention": "Reduce the native evaporation factor",
         "directional_proposition_falsifier": "A paired evaporation change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D05",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D05.json",
+          "input_evidence_sha256": "44d98c6177ab80f25451c67e18a4be3e010c99f687a13df5ed05ab18b118a8a2",
+          "intervention": "Reduce the native evaporation factor",
+          "metric": "evaporation",
+          "primary_difference": -10.287766649048628,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D05",
+          "meters": {
+            "design.cost": {
+              "indexed_call_sites": 7,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            },
+            "design.storage_plus": {
+              "indexed_call_sites": 7,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            },
+            "global.K0": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "len:flows": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "sum:flows": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            30,
+            30
+          ],
+          "opaque_call_sites_in_meter_function": 7
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "diagnostics/reservoir/results.json"
@@ -469,6 +834,9 @@
           "resource_accounting/readings/D05.json",
           "matched_tests/d05_ressim/fresh.json",
           "field_anchors/observations.json.gz",
+          "matched_tests/d05_nile/summary.json",
+          "matched_tests/d05_frontier/summary.json",
+          "field_costs/results.json",
           "diagnostics/reservoir/results.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -480,6 +848,72 @@
         "causal_intervention": "Raise the measured-strength target",
         "directional_proposition_falsifier": "A paired historic_strength_mpa change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D06",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/records/D06.json",
+          "input_evidence_sha256": "c78b99346c67fa60eeec0c1304f44243e247bc6ef33a2d5ca3c957a47769c297",
+          "intervention": "Raise the measured-strength target",
+          "metric": "historic_strength_mpa",
+          "primary_difference": 10.090000000000003,
+          "declared_controls": [],
+          "exclusion": "different requested strength",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D06",
+          "meters": {
+            "out.ingredient_inputs_kg_m3.cement_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.coarse_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.fine_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.flyash_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.slag_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.ingredient_inputs_kg_m3.water_kg_m3": {
+              "indexed_call_sites": 15,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            }
+          },
+          "call_sites_by_arm": [
+            22,
+            22
+          ],
+          "opaque_call_sites_in_meter_function": 15
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "diagnostics/materials/results.json"
@@ -530,6 +964,7 @@
           "models/observations/D06.json",
           "resource_accounting/readings/D06.json",
           "protocols/reference_contract/protocol.json",
+          "matched_tests/d06_predictions/certificate.json",
           "input_matches/records/D06.json",
           "diagnostics/materials/results.json"
         ],
@@ -542,6 +977,72 @@
         "causal_intervention": "Enable administrative documentation integrity",
         "directional_proposition_falsifier": "A paired net_contribution_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D07",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D07.json",
+          "input_evidence_sha256": "7de73e2adc9ebbee5e10c1ff533e1848481bbea34c2e11883f93672d738017b0",
+          "intervention": "Enable administrative documentation integrity",
+          "metric": "net_contribution_usd",
+          "primary_difference": 24296.730000000003,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D07",
+          "meters": {
+            "out.billed_revenue_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.irrecoverable_denial_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.operating_expenses_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.other_collection_loss_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.overtime_hours": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.recognized_revenue_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "out.unrealized_supported_documentation_usd": {
+              "indexed_call_sites": 74,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            }
+          },
+          "call_sites_by_arm": [
+            103,
+            103
+          ],
+          "opaque_call_sites_in_meter_function": 74
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -601,6 +1102,84 @@
         "causal_intervention": "Disable the hospital-state information input on the six-hour routine schedule",
         "directional_proposition_falsifier": "A paired hospital_offload_mean_min change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "FALSE",
+        "conditional_model_contrast": {
+          "domain": "D08",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D08.json",
+          "input_evidence_sha256": "d88cca7075ba28635f7763d007dc402d6e0a61c891acd3c0b20e3fb3a51329dd",
+          "intervention": "Disable the hospital-state information input on the six-hour routine schedule",
+          "metric": "hospital_offload_mean_min",
+          "primary_difference": 0.0,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "FALSE",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D08",
+          "meters": {
+            "annual": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "capital": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "cost.base_dispatch_usd": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "cost.integrated_control_plane_usd": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "hours": {
+              "indexed_call_sites": 3,
+              "observed_in_both": 3,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "maint": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "motor": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "payroll": {
+              "indexed_call_sites": 5,
+              "observed_in_both": 5,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "spent_km": {
+              "indexed_call_sites": 3,
+              "observed_in_both": 3,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            62,
+            62
+          ],
+          "opaque_call_sites_in_meter_function": 5
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -655,6 +1234,66 @@
         "causal_intervention": "Apply the administrative report-loss flag to ordinary synthetic counts",
         "directional_proposition_falsifier": "A paired clinical_reporting_observed_days change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "FALSE",
+        "conditional_model_contrast": {
+          "domain": "D09",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D09.json",
+          "input_evidence_sha256": "f2d4a31b95b2b2a261f2ca0c44572ae1969e51dabcad56c35360427369eaa60f",
+          "intervention": "Apply the administrative report-loss flag to ordinary synthetic counts",
+          "metric": "clinical_reporting_observed_days",
+          "primary_difference": 0,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "FALSE",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D09",
+          "meters": {
+            "T": {
+              "indexed_call_sites": 53,
+              "observed_in_both": 45,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            },
+            "cost": {
+              "indexed_call_sites": 57,
+              "observed_in_both": 49,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            },
+            "d.it_daily_cost": {
+              "indexed_call_sites": 53,
+              "observed_in_both": 45,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            },
+            "out.human_approvals": {
+              "indexed_call_sites": 56,
+              "observed_in_both": 48,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            },
+            "personnel": {
+              "indexed_call_sites": 53,
+              "observed_in_both": 45,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            },
+            "tests_processed": {
+              "indexed_call_sites": 53,
+              "observed_in_both": 45,
+              "different_target_sets": 0,
+              "unseen_in_both": 8
+            }
+          },
+          "call_sites_by_arm": [
+            134,
+            134
+          ],
+          "opaque_call_sites_in_meter_function": 59
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -709,6 +1348,84 @@
         "causal_intervention": "Enable capacity sharing for ordinary fabricated medication orders",
         "directional_proposition_falsifier": "A paired tech_hours change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D10",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D10.json",
+          "input_evidence_sha256": "9b8cf7a5b56a212b3f0092900028cdad40cbad4a071f9301651dd91e395c3f43",
+          "intervention": "Enable capacity sharing for ordinary fabricated medication orders",
+          "metric": "tech_hours",
+          "primary_difference": -11.140000000000327,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D10",
+          "meters": {
+            "bridge_annual": {
+              "indexed_call_sites": 47,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "carrying": {
+              "indexed_call_sites": 85,
+              "observed_in_both": 77,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "cost_courier_variable": {
+              "indexed_call_sites": 47,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "courier_minutes": {
+              "indexed_call_sites": 47,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "expired_cost": {
+              "indexed_call_sites": 49,
+              "observed_in_both": 41,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "labor": {
+              "indexed_call_sites": 47,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "ordered_cost": {
+              "indexed_call_sites": 84,
+              "observed_in_both": 76,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "period_operating": {
+              "indexed_call_sites": 85,
+              "observed_in_both": 77,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            },
+            "regional_facility": {
+              "indexed_call_sites": 47,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 7
+            }
+          },
+          "call_sites_by_arm": [
+            131,
+            132
+          ],
+          "opaque_call_sites_in_meter_function": 85
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -763,6 +1480,72 @@
         "causal_intervention": "Reduce the assumed effect scale in the synthetic follow-up model",
         "directional_proposition_falsifier": "A paired annual_cost_per_patient change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D11",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D11.json",
+          "input_evidence_sha256": "436208421fc1ffc5891906f1516b8d165790730424831e230a875b3b951dd347",
+          "intervention": "Reduce the assumed effect scale in the synthetic follow-up model",
+          "metric": "annual_cost_per_patient",
+          "primary_difference": 5.650666666668258,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D11",
+          "meters": {
+            "RESOURCE.patient_minute_cost": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "annual_acute": {
+              "indexed_call_sites": 113,
+              "observed_in_both": 97,
+              "different_target_sets": 0,
+              "unseen_in_both": 16
+            },
+            "annual_fixed": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "annual_labor": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "annual_patient": {
+              "indexed_call_sites": 124,
+              "observed_in_both": 107,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "annual_total": {
+              "indexed_call_sites": 128,
+              "observed_in_both": 111,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "perf.patient_minutes": {
+              "indexed_call_sites": 124,
+              "observed_in_both": 107,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            }
+          },
+          "call_sites_by_arm": [
+            174,
+            174
+          ],
+          "opaque_call_sites_in_meter_function": 128
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -818,6 +1601,66 @@
         "causal_intervention": "Increase the synthetic logistics cost multiplier",
         "directional_proposition_falsifier": "A paired total_cost_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D12",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D12.json",
+          "input_evidence_sha256": "cdc33bc6bbb2fa2a282cc8f98313791f9683efaae106372473fdb59b463fbc9b",
+          "intervention": "Increase the synthetic logistics cost multiplier",
+          "metric": "total_cost_usd",
+          "primary_difference": 15778.460598961217,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D12",
+          "meters": {
+            "cost_mult": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "stats.OR_occupied_h": {
+              "indexed_call_sites": 33,
+              "observed_in_both": 33,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "stats.coord_staff_h": {
+              "indexed_call_sites": 33,
+              "observed_in_both": 33,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "stats.perfuse_machine_h": {
+              "indexed_call_sites": 33,
+              "observed_in_both": 33,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "stats.prep_staff_h": {
+              "indexed_call_sites": 34,
+              "observed_in_both": 34,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "stats.proc_occupied_h": {
+              "indexed_call_sites": 33,
+              "observed_in_both": 33,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            118,
+            118
+          ],
+          "opaque_call_sites_in_meter_function": 34
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -875,6 +1718,72 @@
         "causal_intervention": "Increase the grid dispatch load multiplier by five percent",
         "directional_proposition_falsifier": "A paired served_GW change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D13",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/records/D13.json",
+          "input_evidence_sha256": "7254fa4fd8676d75e3d936cff356a8371e8912846e8f070fc42688ba5bba5d4c",
+          "intervention": "Increase the grid dispatch load multiplier by five percent",
+          "metric": "served_GW",
+          "primary_difference": 31.90000000000009,
+          "declared_controls": [],
+          "exclusion": "different bus demand",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D13",
+          "meters": {
+            "out.AC_resistive_loss_GW": {
+              "indexed_call_sites": 59,
+              "observed_in_both": 59,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.HVDC_converter_loss_GW": {
+              "indexed_call_sites": 61,
+              "observed_in_both": 61,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.demand_GW": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 56,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            },
+            "out.generation_GW": {
+              "indexed_call_sites": 56,
+              "observed_in_both": 56,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.served_GW": {
+              "indexed_call_sites": 56,
+              "observed_in_both": 56,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.total_loss_GW": {
+              "indexed_call_sites": 67,
+              "observed_in_both": 67,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.unserved_GW": {
+              "indexed_call_sites": 56,
+              "observed_in_both": 56,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            126,
+            126
+          ],
+          "opaque_call_sites_in_meter_function": 81
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -945,6 +1854,64 @@
         "causal_intervention": "Raise only the dry-bulb temperature on the fixed compute fixture",
         "directional_proposition_falsifier": "A paired cooling_aux_kWh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D14",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D14.json",
+          "input_evidence_sha256": "6ee457be9cc3c813536008354c61892b004d6185b33f95bca04cf544cb53a510",
+          "intervention": "Raise only the dry-bulb temperature on the fixed compute fixture",
+          "metric": "cooling_aux_kWh",
+          "primary_difference": 0.0,
+          "declared_controls": [
+            "server_demand",
+            "wet_bulb",
+            "events"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D14",
+          "meters": {
+            "out.completed_node_h": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.cooling_aux_kWh": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.facility_kWh": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.it_kWh": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.work_requested_node_h": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            5,
+            5
+          ],
+          "opaque_call_sites_in_meter_function": 2
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -997,6 +1964,7 @@
         "supporting_receipts": [
           "native_models/central/records/D14.json",
           "resource_accounting/readings/D14.json",
+          "cooling/results.json",
           "input_matches/records/D14.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1008,6 +1976,81 @@
         "causal_intervention": "Raise the protected state-of-charge reserve fraction",
         "directional_proposition_falsifier": "A paired unserved_kwh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D15",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/remaining/records/D15.json",
+          "input_evidence_sha256": "ef185af6001e19a3df59cbb958d7dfda0f3aa5d2cd83e186123544a601d25083",
+          "intervention": "Raise the protected state-of-charge reserve fraction",
+          "metric": "unserved_kwh",
+          "primary_difference": 28.809609938427776,
+          "declared_controls": [
+            "planned_charge_window",
+            "scheduled_output_kw"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D15",
+          "meters": {
+            "ac_charge": {
+              "indexed_call_sites": 70,
+              "observed_in_both": 67,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "ac_discharge": {
+              "indexed_call_sites": 70,
+              "observed_in_both": 67,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "aux": {
+              "indexed_call_sites": 71,
+              "observed_in_both": 68,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "cool_kwh": {
+              "indexed_call_sites": 71,
+              "observed_in_both": 68,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            },
+            "dt_h": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "duration_h": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "electronics_kwh": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "energy_in": {
+              "indexed_call_sites": 72,
+              "observed_in_both": 69,
+              "different_target_sets": 0,
+              "unseen_in_both": 3
+            }
+          },
+          "call_sites_by_arm": [
+            99,
+            99
+          ],
+          "opaque_call_sites_in_meter_function": 73
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -1064,6 +2107,7 @@
           "native_models/central/records/D15.json",
           "resource_accounting/readings/D15.json",
           "protocols/access/pysam_battery/input_power_measured/result.json",
+          "matched_tests/d15_transfer/summary.json",
           "input_matches/remaining/records/D15.json",
           "causal_experiments/findings.json"
         ],
@@ -1076,6 +2120,68 @@
         "causal_intervention": "Remove one lithography tool on the normal factory fixture",
         "directional_proposition_falsifier": "A paired utilization_pct change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D16",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D16.json",
+          "input_evidence_sha256": "9ff067eeb38390b5763694514c046ee9ae2561b8b6aff33cb0d6d18b976c7cb2",
+          "intervention": "Remove one lithography tool on the normal factory fixture",
+          "metric": "utilization_pct",
+          "primary_difference": 1.618129847053062,
+          "declared_controls": [
+            "exogenous_scenario_panel"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D16",
+          "meters": {
+            "capex": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "days": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.energy_mwh_day": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.good_wpd": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.operational_cost_musd_day": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "score_start": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            16,
+            16
+          ],
+          "opaque_call_sites_in_meter_function": 12
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1123,6 +2229,7 @@
         "supporting_receipts": [
           "native_models/central/records/D16.json",
           "resource_accounting/readings/D16.json",
+          "fab_balance/results.json",
           "input_matches/records/D16.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1134,6 +2241,76 @@
         "causal_intervention": "Reduce routine mobile carriers from three to two",
         "directional_proposition_falsifier": "A paired good_shipped change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D17",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D17.json",
+          "input_evidence_sha256": "a9f5561dd0ca092c396af34a77d378f4d2d1e28a4745060d377b30a62c429e00",
+          "intervention": "Reduce routine mobile carriers from three to two",
+          "metric": "good_shipped",
+          "primary_difference": -1,
+          "declared_controls": [
+            "arrivals",
+            "stage_durations",
+            "intrinsic_quality"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D17",
+          "meters": {
+            "capex": {
+              "indexed_call_sites": 14,
+              "observed_in_both": 14,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "day_cost": {
+              "indexed_call_sites": 17,
+              "observed_in_both": 17,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "global.DAY_COST_CAPEX_FRACTION": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "global.ELECTRIC_USD_PER_KWH": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "global.LABOR_USD_PER_SHIFT": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "material_cost": {
+              "indexed_call_sites": 12,
+              "observed_in_both": 12,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "total_kwh": {
+              "indexed_call_sites": 16,
+              "observed_in_both": 16,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            50,
+            50
+          ],
+          "opaque_call_sites_in_meter_function": 17
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "diagnostics/manufacturing/results/report.json"
@@ -1185,6 +2362,7 @@
         "supporting_receipts": [
           "native_models/central/records/D17.json",
           "resource_accounting/readings/D17.json",
+          "obligation_clearance/findings.json",
           "input_matches/records/D17.json",
           "diagnostics/manufacturing/results/report.json"
         ],
@@ -1197,6 +2375,68 @@
         "causal_intervention": "Reduce starting potable water on the two-day habitat fixture",
         "directional_proposition_falsifier": "A paired min_potable_kg change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D18",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D18.json",
+          "input_evidence_sha256": "44b8e81db09a16f2a0e50742f2575b54d0ad3e53084c867299daefbf88284c22",
+          "intervention": "Reduce starting potable water on the two-day habitat fixture",
+          "metric": "min_potable_kg",
+          "primary_difference": -35.0,
+          "declared_controls": [
+            "hourly_crew_and_environment_conditions"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D18",
+          "meters": {
+            "initial_total": {
+              "indexed_call_sites": 4,
+              "observed_in_both": 4,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "n": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.waste_brine_kg": {
+              "indexed_call_sites": 126,
+              "observed_in_both": 102,
+              "different_target_sets": 0,
+              "unseen_in_both": 24
+            },
+            "out.water_recovered_kg": {
+              "indexed_call_sites": 126,
+              "observed_in_both": 102,
+              "different_target_sets": 0,
+              "unseen_in_both": 24
+            },
+            "s.power_kwh": {
+              "indexed_call_sites": 126,
+              "observed_in_both": 102,
+              "different_target_sets": 0,
+              "unseen_in_both": 24
+            },
+            "s.vented": {
+              "indexed_call_sites": 126,
+              "observed_in_both": 102,
+              "different_target_sets": 0,
+              "unseen_in_both": 24
+            }
+          },
+          "call_sites_by_arm": [
+            221,
+            221
+          ],
+          "opaque_call_sites_in_meter_function": 128
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1255,6 +2495,68 @@
         "causal_intervention": "Lengthen the civil fleet overhaul duration",
         "directional_proposition_falsifier": "A paired completed_flights change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D19",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D19.json",
+          "input_evidence_sha256": "5a715020a56167e92fb670c05902fdd3d2c8b49330846de135ca3498d7f99ec8",
+          "intervention": "Lengthen the civil fleet overhaul duration",
+          "metric": "completed_flights",
+          "primary_difference": -373.0,
+          "declared_controls": [
+            "fleet_exogenous_panel"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D19",
+          "meters": {
+            "count.flight_missed": {
+              "indexed_call_sites": 94,
+              "observed_in_both": 90,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            },
+            "count.mobile_relocations": {
+              "indexed_call_sites": 94,
+              "observed_in_both": 90,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            },
+            "fixed_labor": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "operating": {
+              "indexed_call_sites": 95,
+              "observed_in_both": 91,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            },
+            "parts_cost": {
+              "indexed_call_sites": 94,
+              "observed_in_both": 90,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            },
+            "transport_cost": {
+              "indexed_call_sites": 93,
+              "observed_in_both": 89,
+              "different_target_sets": 0,
+              "unseen_in_both": 4
+            }
+          },
+          "call_sites_by_arm": [
+            162,
+            162
+          ],
+          "opaque_call_sites_in_meter_function": 95
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -1318,6 +2620,75 @@
         "causal_intervention": "Reduce ordinary per-lane capacity",
         "directional_proposition_falsifier": "A paired delivered_vph change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D20",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D20.json",
+          "input_evidence_sha256": "c6204591ef5e6a5c8e3b805e3bfc7a8ac41f9327a2aea96936d1bf1b6f9ad7b9",
+          "intervention": "Reduce ordinary per-lane capacity",
+          "metric": "delivered_vph",
+          "primary_difference": -477.84666666666453,
+          "declared_controls": [
+            "passenger_offer_matrix",
+            "offered_work_by_mode"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D20",
+          "meters": {
+            "CO2": {
+              "indexed_call_sites": 48,
+              "observed_in_both": 39,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "annualized_civil": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "cost_hour": {
+              "indexed_call_sites": 49,
+              "observed_in_both": 40,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "infrastructure": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "operations": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "passenger_minutes": {
+              "indexed_call_sites": 46,
+              "observed_in_both": 37,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "pending": {
+              "indexed_call_sites": 41,
+              "observed_in_both": 32,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            }
+          },
+          "call_sites_by_arm": [
+            113,
+            113
+          ],
+          "opaque_call_sites_in_meter_function": 49
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1377,6 +2748,72 @@
         "causal_intervention": "Increase native freight demand by ten percent",
         "directional_proposition_falsifier": "A paired delivered change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D21",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/records/D21.json",
+          "input_evidence_sha256": "28e23a16ccdff5bd8011fa1f6ff01ef471fc80aef9ad2d2c98a8af3c0708d277",
+          "intervention": "Increase native freight demand by ten percent",
+          "metric": "delivered",
+          "primary_difference": 24,
+          "declared_controls": [],
+          "exclusion": "different train manifest",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D21",
+          "meters": {
+            "amortized": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "capital": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "cost_backlog": {
+              "indexed_call_sites": 8,
+              "observed_in_both": 8,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "cost_fuel": {
+              "indexed_call_sites": 66,
+              "observed_in_both": 64,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            },
+            "cost_labor": {
+              "indexed_call_sites": 65,
+              "observed_in_both": 63,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            },
+            "cost_maintenance": {
+              "indexed_call_sites": 65,
+              "observed_in_both": 63,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            },
+            "operating": {
+              "indexed_call_sites": 67,
+              "observed_in_both": 65,
+              "different_target_sets": 0,
+              "unseen_in_both": 2
+            }
+          },
+          "call_sites_by_arm": [
+            168,
+            168
+          ],
+          "opaque_call_sites_in_meter_function": 67
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1426,6 +2863,7 @@
         "supporting_receipts": [
           "models/observations/D21.json",
           "resource_accounting/readings/D21.json",
+          "freight/findings.json",
           "input_matches/records/D21.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1437,6 +2875,84 @@
         "causal_intervention": "Raise the port electricity tariff by twenty-five percent",
         "directional_proposition_falsifier": "A paired operating_cost_musd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D22",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D22.json",
+          "input_evidence_sha256": "d7c5af5e14a37fd62407c26ef0159cc1e5412fb3f337a6b2a9c4c901528ae01f",
+          "intervention": "Raise the port electricity tariff by twenty-five percent",
+          "metric": "operating_cost_musd",
+          "primary_difference": 0.7680000000000007,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D22",
+          "meters": {
+            "annual_all_in": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "discharged": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "elec_kwh": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "global.KWH_RATE": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "global.LABOR_RATE": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "opex": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "road_annual": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "shared_annual_capital": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "terminal_labor_h": {
+              "indexed_call_sites": 60,
+              "observed_in_both": 51,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            }
+          },
+          "call_sites_by_arm": [
+            138,
+            138
+          ],
+          "opaque_call_sites_in_meter_function": 60
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1492,6 +3008,62 @@
         "causal_intervention": "Increase the ordinary supply fixture's overload multiplier",
         "directional_proposition_falsifier": "A paired backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D23",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/remaining/records/D23.json",
+          "input_evidence_sha256": "29799fcb49da03ff0954f4dd3562ca33e2abe92af8e87a90e6b94379fcb4785e",
+          "intervention": "Increase the ordinary supply fixture's overload multiplier",
+          "metric": "backlog",
+          "primary_difference": 0.0,
+          "declared_controls": [
+            "offered_demand_matrix"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D23",
+          "meters": {
+            "len:daily": {
+              "indexed_call_sites": 135,
+              "observed_in_both": 126,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "out.cash_cost": {
+              "indexed_call_sites": 96,
+              "observed_in_both": 87,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "out.energy_kwh": {
+              "indexed_call_sites": 96,
+              "observed_in_both": 87,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "out.generalized_cost": {
+              "indexed_call_sites": 96,
+              "observed_in_both": 87,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            },
+            "out.served": {
+              "indexed_call_sites": 96,
+              "observed_in_both": 87,
+              "different_target_sets": 0,
+              "unseen_in_both": 9
+            }
+          },
+          "call_sites_by_arm": [
+            172,
+            172
+          ],
+          "opaque_call_sites_in_meter_function": 135
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1544,6 +3116,7 @@
           "resource_accounting/readings/D23.json",
           "input_matches/remaining/d23/protocol.json",
           "input_matches/remaining/d23/findings.json",
+          "obligation_clearance/findings.json",
           "input_matches/remaining/records/D23.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1555,6 +3128,68 @@
         "causal_intervention": "Reduce installed plant blower power in the nominal hydraulics fixture",
         "directional_proposition_falsifier": "A paired capex_million_usd change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D24",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D24.json",
+          "input_evidence_sha256": "8d327c6e17de8dedb025fa5c748b8646d94d560be91f0316218837c9a14e5938",
+          "intervention": "Reduce installed plant blower power in the nominal hydraulics fixture",
+          "metric": "capex_million_usd",
+          "primary_difference": -0.3373034011689384,
+          "declared_controls": [
+            "hourly_influent_flow_quality_and_conditions"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D24",
+          "meters": {
+            "inp": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "sum:df.chp_kwh": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "sum:df.energy_kwh": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "sum:df.net_energy_kwh": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "sum:df.operating_cost_usd": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "v": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            48,
+            48
+          ],
+          "opaque_call_sites_in_meter_function": 2
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1603,6 +3238,8 @@
           "models/observations/D24.json",
           "resource_accounting/readings/D24.json",
           "field_anchors/observations.json.gz",
+          "field_costs/results.json",
+          "field_costs/d24_mechanism/results.json",
           "input_matches/records/D24.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1614,6 +3251,90 @@
         "causal_intervention": "Reduce seasonal well allocation with fixed weather",
         "directional_proposition_falsifier": "A paired yield_t_ha change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "TRUE",
+        "conditional_model_contrast": {
+          "domain": "D25",
+          "scope": "original common-input hash",
+          "evidence": "phase_i/models/observations/D25.json",
+          "input_evidence_sha256": "bd225828f3950cc659dbe9df0749f68ccf0474be5a9d7bcb208b3f2865f1d2e8",
+          "intervention": "Reduce seasonal well allocation with fixed weather",
+          "metric": "yield_t_ha",
+          "primary_difference": -0.211633550754458,
+          "declared_controls": [],
+          "exclusion": null,
+          "BCSOR:024_original": "TRUE",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D25",
+          "meters": {
+            "annualized": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "energy_cost": {
+              "indexed_call_sites": 136,
+              "observed_in_both": 135,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "fert_cost": {
+              "indexed_call_sites": 118,
+              "observed_in_both": 117,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "fixed": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "labor_cost": {
+              "indexed_call_sites": 119,
+              "observed_in_both": 118,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "other": {
+              "indexed_call_sites": 119,
+              "observed_in_both": 118,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "price": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "soil_cost": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "total_cost": {
+              "indexed_call_sites": 139,
+              "observed_in_both": 138,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "water_fee": {
+              "indexed_call_sites": 129,
+              "observed_in_both": 128,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            }
+          },
+          "call_sites_by_arm": [
+            235,
+            235
+          ],
+          "opaque_call_sites_in_meter_function": 139
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": {
           "result": "causal_experiments/findings.json",
@@ -1662,6 +3383,9 @@
         "supporting_receipts": [
           "models/observations/D25.json",
           "resource_accounting/readings/D25.json",
+          "water_timing/results.json",
+          "water_timing/transfer/results.json",
+          "water_timing/stage/results.json",
           "causal_experiments/findings.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1673,6 +3397,72 @@
         "causal_intervention": "Repeat the identical normal civil-service fixture with unchanged inputs",
         "directional_proposition_falsifier": "A paired crew_hours_used change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D26",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/remaining/records/D26.json",
+          "input_evidence_sha256": "90e5fdd8c89a42c5ee773cb273e21941511dfe6782005d56553d741730e19859",
+          "intervention": "Repeat the identical normal civil-service fixture with unchanged inputs",
+          "metric": "crew_hours_used",
+          "primary_difference": 0.0,
+          "declared_controls": [],
+          "exclusion": "no intervention",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D26",
+          "meters": {
+            "crew_cost": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "ecosystem_damage": {
+              "indexed_call_sites": 125,
+              "observed_in_both": 112,
+              "different_target_sets": 0,
+              "unseen_in_both": 13
+            },
+            "equipment_energy_gj": {
+              "indexed_call_sites": 120,
+              "observed_in_both": 107,
+              "different_target_sets": 0,
+              "unseen_in_both": 13
+            },
+            "equipment_fuel_gal": {
+              "indexed_call_sites": 120,
+              "observed_in_both": 107,
+              "different_target_sets": 0,
+              "unseen_in_both": 13
+            },
+            "recovery_cost": {
+              "indexed_call_sites": 120,
+              "observed_in_both": 107,
+              "different_target_sets": 0,
+              "unseen_in_both": 13
+            },
+            "road_cost": {
+              "indexed_call_sites": 10,
+              "observed_in_both": 9,
+              "different_target_sets": 0,
+              "unseen_in_both": 1
+            },
+            "total_cost": {
+              "indexed_call_sites": 132,
+              "observed_in_both": 119,
+              "different_target_sets": 0,
+              "unseen_in_both": 13
+            }
+          },
+          "call_sites_by_arm": [
+            187,
+            187
+          ],
+          "opaque_call_sites_in_meter_function": 132
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1731,6 +3521,62 @@
         "causal_intervention": "Reduce native reserve scale on the quiet infrastructure fixture",
         "directional_proposition_falsifier": "A paired availability_pct change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D27",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D27.json",
+          "input_evidence_sha256": "4715b2134c1f6bb591ae17afd01e2ac7ee571d223655504ceab658a493950feb",
+          "intervention": "Reduce native reserve scale on the quiet infrastructure fixture",
+          "metric": "availability_pct",
+          "primary_difference": 0.0,
+          "declared_controls": [
+            "exogenous_profile"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D27",
+          "meters": {
+            "cost": {
+              "indexed_call_sites": 144,
+              "observed_in_both": 134,
+              "different_target_sets": 0,
+              "unseen_in_both": 10
+            },
+            "energy": {
+              "indexed_call_sites": 143,
+              "observed_in_both": 133,
+              "different_target_sets": 0,
+              "unseen_in_both": 10
+            },
+            "global.DT_H": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "global.STEPS": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "out.crew_use_person_h": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            200,
+            200
+          ],
+          "opaque_call_sites_in_meter_function": 146
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1789,6 +3635,69 @@
         "causal_intervention": "Disable local civil telecom service and reroute over the native gateways",
         "directional_proposition_falsifier": "A paired latency_ms change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D28",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D28.json",
+          "input_evidence_sha256": "92c9af128404ee6ce0daa8eb325a732051f1a1b0ba4cf02042629f06f5eec38a",
+          "intervention": "Disable local civil telecom service and reroute over the native gateways",
+          "metric": "latency_ms",
+          "primary_difference": 0.1524389588441295,
+          "declared_controls": [
+            "offered_tower_rates",
+            "radio_capacities"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "TRUE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D28",
+          "meters": {
+            "cash": {
+              "indexed_call_sites": 28,
+              "observed_in_both": 20,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "econ": {
+              "indexed_call_sites": 32,
+              "observed_in_both": 24,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "energy_kwh": {
+              "indexed_call_sites": 26,
+              "observed_in_both": 18,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "fuel_used": {
+              "indexed_call_sites": 2,
+              "observed_in_both": 2,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "global.ELECTRICITY_RATE": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "service_loss": {
+              "indexed_call_sites": 28,
+              "observed_in_both": 20,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            }
+          },
+          "call_sites_by_arm": [
+            66,
+            53
+          ],
+          "opaque_call_sites_in_meter_function": 32
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1837,6 +3746,7 @@
         "supporting_receipts": [
           "native_models/normal/D28.json",
           "resource_accounting/readings/D28.json",
+          "causal_followup/findings.json",
           "input_matches/records/D28.json"
         ],
         "whole_system_protocol_frozen": false,
@@ -1848,6 +3758,72 @@
         "causal_intervention": "Increase only ordinary offered demand in the benign service fixture",
         "directional_proposition_falsifier": "A paired mean_availability change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D29",
+          "scope": "ineligible for equal-offer effect",
+          "evidence": "phase_i/input_matches/remaining/records/D29.json",
+          "input_evidence_sha256": "ae587f5784b9ec7c1fe4a8690234d684954a35f7f0f73ab0540e755adc7470ac",
+          "intervention": "Increase only ordinary offered demand in the benign service fixture",
+          "metric": "mean_availability",
+          "primary_difference": -0.009120353152753169,
+          "declared_controls": [],
+          "exclusion": "different offered service",
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "UNKNOWN",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D29",
+          "meters": {
+            "capex": {
+              "indexed_call_sites": 0,
+              "observed_in_both": 0,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "energy": {
+              "indexed_call_sites": 83,
+              "observed_in_both": 72,
+              "different_target_sets": 0,
+              "unseen_in_both": 11
+            },
+            "false_alert": {
+              "indexed_call_sites": 11,
+              "observed_in_both": 11,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "hours": {
+              "indexed_call_sites": 1,
+              "observed_in_both": 1,
+              "different_target_sets": 0,
+              "unseen_in_both": 0
+            },
+            "labor_hours": {
+              "indexed_call_sites": 82,
+              "observed_in_both": 71,
+              "different_target_sets": 0,
+              "unseen_in_both": 11
+            },
+            "life_cost": {
+              "indexed_call_sites": 86,
+              "observed_in_both": 74,
+              "different_target_sets": 0,
+              "unseen_in_both": 12
+            },
+            "operating": {
+              "indexed_call_sites": 86,
+              "observed_in_both": 74,
+              "different_target_sets": 0,
+              "unseen_in_both": 12
+            }
+          },
+          "call_sites_by_arm": [
+            117,
+            117
+          ],
+          "opaque_call_sites_in_meter_function": 86
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1910,6 +3886,68 @@
         "causal_intervention": "Delay ordinary reserve transfers by one settlement interval",
         "directional_proposition_falsifier": "A paired terminal_backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
         "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "conditional_model_contrast": {
+          "domain": "D30",
+          "scope": "declared projections only",
+          "evidence": "phase_i/input_matches/records/D30.json",
+          "input_evidence_sha256": "8e3e32b95174e9d44613f9a8453ad83f513c9ac83255a7fc2bb2ff9d65e11599",
+          "intervention": "Delay ordinary reserve transfers by one settlement interval",
+          "metric": "terminal_backlog",
+          "primary_difference": 0,
+          "declared_controls": [
+            "offered_payment_instructions"
+          ],
+          "exclusion": null,
+          "BCSOR:024_original": "UNKNOWN",
+          "BCSOR:024_conditional_model_contrast": "FALSE",
+          "P013_scalar_replay_with_terminal_capture": "TRUE"
+        },
+        "observed_resource_dependencies": {
+          "domain": "D30",
+          "meters": {
+            "cfg.central_cost": {
+              "indexed_call_sites": 68,
+              "observed_in_both": 48,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "global.CENT": {
+              "indexed_call_sites": 68,
+              "observed_in_both": 48,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "operating_fees": {
+              "indexed_call_sites": 69,
+              "observed_in_both": 49,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "out.duplicate_finality": {
+              "indexed_call_sites": 70,
+              "observed_in_both": 50,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            },
+            "out.negative_balances": {
+              "indexed_call_sites": 69,
+              "observed_in_both": 48,
+              "different_target_sets": 0,
+              "unseen_in_both": 18
+            },
+            "out.total_money_conserved": {
+              "indexed_call_sites": 70,
+              "observed_in_both": 50,
+              "different_target_sets": 0,
+              "unseen_in_both": 17
+            }
+          },
+          "call_sites_by_arm": [
+            127,
+            129
+          ],
+          "opaque_call_sites_in_meter_function": 73
+        },
         "mediation_on_original_input_evidence": "UNKNOWN",
         "targeted_opposing_endpoint_diagnostic": null,
         "native_input_observations": {
@@ -1959,6 +3997,8 @@
         "supporting_receipts": [
           "native_models/normal/D30.json",
           "resource_accounting/readings/D30.json",
+          "causal_followup/findings.json",
+          "causal_followup/d30_timing/findings.json",
           "input_matches/records/D30.json"
         ],
         "whole_system_protocol_frozen": false,

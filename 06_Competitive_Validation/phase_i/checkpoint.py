@@ -62,6 +62,19 @@ def verify_instruments():
         ("input_matches/remaining/d23/check.py",),
         ("field_anchors/assess.py",), ("native_limits/check.py",),
         ("matched_tests/d05_ressim/check.py",), ("matched_tests/d13/verify.py",),
+        ("resource_dependencies/observed/check.py",), ("causal_bindings/paired_scope.py",),
+        ("matched_tests/reserve_dispatch/check.py",), ("matched_tests/reserve_dispatch/feasibility/check.py",),
+        ("matched_tests/d05_nile/check.py",), ("matched_tests/d05_frontier/check.py",),
+        ("matched_tests/d06_predictions/check.py",), ("matched_tests/d15_transfer/check.py",),
+        ("field_costs/check.py",), ("field_costs/d24_mechanism/check.py",),
+        ("cooling/check.py",), ("fab_balance/check.py",), ("freight/check.py",),
+        ("obligation_clearance/account.py",), ("obligation_clearance/test_account.py",),
+        ("causal_followup/check.py",), ("causal_followup/d30_timing/check.py",),
+        ("water_timing/check.py",), ("water_timing/transfer/check.py",),
+        ("water_timing/stage/check.py",),
+        ("mechanisms/reachability/section.py",),
+        ("mechanisms/lineage.py",),
+        ("mechanisms/check.py",), ("mechanisms/reuse/study.py",), ("mechanisms/registry.py",),
     ]
     for name, *args in commands:
         script = HERE / name
@@ -203,6 +216,8 @@ def build():
             "named_comparators_reviewed": len(access),
             "component_evidence": {name: evidence_file(HERE / path) for name, path in {
                 "D01_transfer_design": "protocols/transfer/protocol.json",
+                "D01_development_transfer": "mechanisms/reuse/results.json",
+                "D06_fixed_prediction_ceiling": "matched_tests/d06_predictions/certificate.json",
                 "D06_unscored_external_prediction": "protocols/reference_contract/protocol.json",
                 "D11_clinical_margin": "protocols/d11_hba1c_margin.json",
                 "D15_upstream_battery_dispatch": "protocols/access/pysam_battery/measured/result.json",

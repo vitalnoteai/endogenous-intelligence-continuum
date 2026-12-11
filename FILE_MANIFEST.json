@@ -1,7 +1,7 @@
 {
   "release": "1.1.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 755,
+  "file_count": 902,
   "files": [
     {
       "path": ".gitattributes",
@@ -1645,8 +1645,8 @@
     },
     {
       "path": "06_Competitive_Validation/phase_i/README.md",
-      "sha256": "f02e183c1610963f8f53d4ed3774500eb6b861e3ac12d794aa737902795d0aa0",
-      "bytes": 12963
+      "sha256": "05a3040aa29589db83b6767c2bcf780025f9554b77d3706eccbec9d815a5e206",
+      "bytes": 17194
     },
     {
       "path": "06_Competitive_Validation/phase_i/archive_census.py",
@@ -1655,8 +1655,8 @@
     },
     {
       "path": "06_Competitive_Validation/phase_i/causal_bindings/README.md",
-      "sha256": "56627f6cd8a9b292684b16c9e77410e9e6cd60ec68b7799eca1ff52d1de38ef8",
-      "bytes": 7006
+      "sha256": "67546cbd7129129c8c73bd2be08b8a2d56ed3b99fb135cf1ecc28ebf9283326d",
+      "bytes": 7684
     },
     {
       "path": "06_Competitive_Validation/phase_i/causal_bindings/canonical_definitions.json",
@@ -1677,6 +1677,16 @@
       "path": "06_Competitive_Validation/phase_i/causal_bindings/evaluate.py",
       "sha256": "7683f701353eedc2aa29c42b8df4260fff084f414b6dfdcb76ff74d09f693d81",
       "bytes": 15078
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_bindings/paired_scope.json",
+      "sha256": "0ae8491418ad980b3f27e3f00ec1f3cf25917f824fd56c5d8cf1b4610fb85746",
+      "bytes": 19518
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_bindings/paired_scope.py",
+      "sha256": "9e6cb08227499d8f5f61f2da6ec2e66e3976b7fd436ba9387045f12fc9f0e9c9",
+      "bytes": 5678
     },
     {
       "path": "06_Competitive_Validation/phase_i/causal_bindings/pathways.py",
@@ -1814,14 +1824,139 @@
       "bytes": 1391
     },
     {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/D28.json.gz",
+      "sha256": "bc10fd47719cead99e259ba6640e99350aaf30c396fcd414c284d549ddb1cc20",
+      "bytes": 6050
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/D30.json.gz",
+      "sha256": "68b91b5bb0887fffdc5d444d4a6b38835c342beae67578908bb5dddda65a38e3",
+      "bytes": 55258
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/README.md",
+      "sha256": "f5fadf70256cdca350f5f11cf4fa93bb801afd792998b7c947bf07e6d29e6cec",
+      "bytes": 4971
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/capture.py",
+      "sha256": "e302c8d2eb9764b0d7dcfc696c68a5a9864cef6eeeddda78cfd4a8b3c400eb95",
+      "bytes": 10404
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/check.py",
+      "sha256": "2173c6c2f709e258a11df3206448bdc37fad6259396c26e755d2980b7a5c6764",
+      "bytes": 12299
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/README.md",
+      "sha256": "30327b29822459cc295ebf20dbff5a77bb99992c0dbcad2a46427df5ba25d420",
+      "bytes": 4106
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/amount_only.json.gz",
+      "sha256": "86cd92f5983892bdeac6154aa1fdb0501204af0a565ec7b559912ff129e33676",
+      "bytes": 57897
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/amount_only_cpu.json",
+      "sha256": "ded30b3ab1d9b3e9c061f4403771e43f1202b5b99b77dc40d551261e349cd252",
+      "bytes": 1758
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/check.py",
+      "sha256": "0359746ba3fbfc38a5ec9a03505989bcb19f06546c9c0f79d387387c343de717",
+      "bytes": 6846
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/findings.json",
+      "sha256": "479fbfc17351abd924d9ddc90a03eae72b305211748efda7244db3e74e1f3e51",
+      "bytes": 97419
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/native.json.gz",
+      "sha256": "a8b932640b020e232f4d2f2c03b94ca52d16413b9ea6524d50851c28f20e6043",
+      "bytes": 57395
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/native_cpu.json",
+      "sha256": "32e0d8b2a56689e7647508cb479e986609c8c1c4b310c5a3e0135b1c6457de30",
+      "bytes": 1758
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/protocol.json",
+      "sha256": "8d552fd7d9c1fbb199e84fb8cf88c5c4f6c2b3605e8e89b5e86006ec27833da3",
+      "bytes": 3644
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/receiver_aware.json.gz",
+      "sha256": "1320959c98e1c092891031874fcd563b687c87c619ac0bf0cc630fae4417f966",
+      "bytes": 58112
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/receiver_aware_cpu.json",
+      "sha256": "208686bb7d2f3bb29a6fb5bc2b14bd7ecb92abb6e7fe3dff6450afc72bb9eb52",
+      "bytes": 1828
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/d30_timing/run.py",
+      "sha256": "386889bec64d4dd5248548c40cfef0e07ba9429f244080f1fdf4fee3bc56f6d9",
+      "bytes": 8439
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/findings.json",
+      "sha256": "b8a4fe75e7295bb641f03dd07c27a2370f6c4515b0efefa621b6f23b3cfe0aaa",
+      "bytes": 61835
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/causal_followup/protocol.json",
+      "sha256": "7c941345a43af21d36bbd2e5be1665e118f9e88e05d12d88c7a09723ff521ee2",
+      "bytes": 5347
+    },
+    {
       "path": "06_Competitive_Validation/phase_i/checkpoint.json",
-      "sha256": "89239de09f48b6381dee4061facf6826405cfc4b4be1b1ba2b85a7502e4bd37e",
-      "bytes": 216845
+      "sha256": "4b21ede28c4f22c33ddd06acdafcc2ced1dd59b466e2e6307ffe78fa1668c314",
+      "bytes": 290877
     },
     {
       "path": "06_Competitive_Validation/phase_i/checkpoint.py",
-      "sha256": "83ac07ed1f776fa9a2c33276005844aaf2744f9de7ef99de4b0f257cfe7dc923",
-      "bytes": 13769
+      "sha256": "d01d268ddfde9899a7bf28af425be0ba6c77661ab162b13b293323bed26b41a0",
+      "bytes": 14953
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/README.md",
+      "sha256": "532b554317bb6148dd3d0c78bcca441b6dd66798c3ca0adf352dfa18f338d8c9",
+      "bytes": 8241
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/check.py",
+      "sha256": "6db5604111ae968e827f09e57c114b44edb7878015027fa5c94a671abce90e1e",
+      "bytes": 17267
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/dispatch.py",
+      "sha256": "9d08f0beb0c1324fcf07a8ef1195295c9978919ee888be2c0e856f743067814d",
+      "bytes": 1222
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/native.json.gz",
+      "sha256": "7dbb59338e00622f2f8de5a3bbd29f74a494e3e5b0e6d744bf6a79ec702ca930",
+      "bytes": 3250605
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/protocol.json",
+      "sha256": "f3941b3ac6fbd95d0d43eb97c797d47870d33ff7cede1e3fe577038ed5bf20f7",
+      "bytes": 6243
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/results.json",
+      "sha256": "6a8570a064aad4196408e948a3139b31dc8ae71b7396325af9088864ef77fd46",
+      "bytes": 520794
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/cooling/run.py",
+      "sha256": "33a41385e49180eccb30bca71fbcbc687445b11d8c3e7a9f037473db9b0fa2f1",
+      "bytes": 8178
     },
     {
       "path": "06_Competitive_Validation/phase_i/diagnostic_questions.py",
@@ -1910,8 +2045,43 @@
     },
     {
       "path": "06_Competitive_Validation/phase_i/exit_review.py",
-      "sha256": "32d2c0fbfcfcf6d43eb702023b300d411640f88e6f1c20da9fe38c232c62d735",
-      "bytes": 10345
+      "sha256": "57c3151d9fdcae206ca71a084fc2f14565f8d8256759101705f30e6037c3de83",
+      "bytes": 13045
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/README.md",
+      "sha256": "7e9d144153874454fa5c03f903e94081fbf2c7e53b7ad10daf6ab407fe6ad079",
+      "bytes": 1942
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/check.py",
+      "sha256": "bf084d31d68e076d712b73e9c7b9270ef10240e3f066d9754a41312f55291d19",
+      "bytes": 6884
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/measure.py",
+      "sha256": "a1ce7aaa7d6068810919deab10b3094e8167e9825fd291a7f449b5a5cb6afa3b",
+      "bytes": 3571
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/observations.json.gz",
+      "sha256": "d22aba4b709cffe0c306bc2f09d9d274194021cd240c3b1f6a97ba132ac4642e",
+      "bytes": 114765
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/protocol.json",
+      "sha256": "dfc5e338df62cdf4273d1d3bb203d0b7f3184711b6d67a0d98b022d162377370",
+      "bytes": 2819
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/results.json",
+      "sha256": "370ce3f54d29b13ab34750e8178e80c46977544e1542d8a1ec6352f0321e3a6b",
+      "bytes": 51895
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/fab_balance/sizing.py",
+      "sha256": "75916860399ab9ad0edea8b31680f5167c9f66f083e429cedfb411c067035067",
+      "bytes": 1413
     },
     {
       "path": "06_Competitive_Validation/phase_i/field_anchors/DC_FY2022_NPDES_DMRS_LIMITS.zip",
@@ -1957,6 +2127,96 @@
       "path": "06_Competitive_Validation/phase_i/field_anchors/usbr_mead_eom.html.gz",
       "sha256": "1a1bf0ce24a9c0d0894af4fafa31856237cdd3db53511b1f40c2cfa7da01fae8",
       "bytes": 9173
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/README.md",
+      "sha256": "563d0969d43f0aa018ffaed266f2bcfb2118e38715c3125d2cfbbe2acc1bddfc",
+      "bytes": 8332
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/check.py",
+      "sha256": "0412db0bf5d26aaf5826788ea1fb1aa4db4c24ff34c8cf7172e5737a5d9b9880",
+      "bytes": 11896
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/README.md",
+      "sha256": "c3e229cbc05b36c7d726d6674b6e2f6c29f0465b3c7b52203cbf05bd5504d240",
+      "bytes": 6908
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/check.py",
+      "sha256": "3a7a1ed6ee42ed38b9184a163e8147f40c01b6f3f9311ca6c54d0984f2d287b9",
+      "bytes": 11097
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/native.json.gz",
+      "sha256": "5a21639a7b6994f4749e006ce1c6ef9922835a1767fd1bd5e28215cd2c3a5e1f",
+      "bytes": 837838
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/protocol.json",
+      "sha256": "9ce6686f17ab2e3e884448757949c161486e47af5c25ab4ebf0c3166c6db05f6",
+      "bytes": 4820
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/results.json",
+      "sha256": "e004fa8958fab07006b00fd787c9f0b58b247b2784b6deb2e831958ed4c291c5",
+      "bytes": 124321
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/d24_mechanism/run.py",
+      "sha256": "a5d54fdbacc1f9b992213fa60871806e8f6352cc7d92324de3880966e1473703",
+      "bytes": 8480
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/extract.py",
+      "sha256": "1b6e0b7a7301c4c48195f2c31057543048339b6760f93e9b6ecbaf68acd5d534",
+      "bytes": 6972
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/official_records.json",
+      "sha256": "506c96add51b1d0c54152f374d87fbea0237078dcfa397c4958c29f625f8b1b2",
+      "bytes": 14271
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/protocol.json",
+      "sha256": "417901c8e4f09317e860e4157f3c94ca1cf31a30d125c739e3e447b5ae69f4ab",
+      "bytes": 4769
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/field_costs/results.json",
+      "sha256": "8715fbb3c4a97254e254adb1fa7221c844474fa66bb6385d252b42eb3e0fbc67",
+      "bytes": 9974
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/README.md",
+      "sha256": "eb2e1658c69d0122e2ca9d4de10145aeced6690c4c295f48d190b57c36033e3c",
+      "bytes": 3207
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/check.py",
+      "sha256": "dbc6069ec338b1344f0ab76f8c892cb9f71468ca9514d05ebede93ea1c3352b7",
+      "bytes": 12243
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/findings.json",
+      "sha256": "91fc2995d9c1a8ece592e8bbd7f4d560e2cfc05c8fd9bac87b87c46af85d4a19",
+      "bytes": 137371
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/native.json.gz",
+      "sha256": "1644c61b4647964cd9f91113a6c9d46760d34a19551d7af9e0edd64b7a2de9b5",
+      "bytes": 318666
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/protocol.json",
+      "sha256": "af30a2c7a49dbbcdf68bde0a13dee6ded864d78cc44189f00460a7ef21442272",
+      "bytes": 4330
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/freight/run.py",
+      "sha256": "d55cd4bc89c54c6561d6387550de45f42596b35da4cd0e06f2fed22f73121519",
+      "bytes": 6624
     },
     {
       "path": "06_Competitive_Validation/phase_i/input_evidence/measurements.json",
@@ -2119,6 +2379,91 @@
       "bytes": 163190
     },
     {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/README.md",
+      "sha256": "ccf8be27e46cfc4a00b0dd6a5905dfe826e11b72ccfef67c74e9a9f0493edeed",
+      "bytes": 7132
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/check.py",
+      "sha256": "c5eeca2052b31f700256cb8ff02dd896ccd371f0ec0c230d95584874e6cc435e",
+      "bytes": 6785
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/frontier.py",
+      "sha256": "bb35c31bcdb62e3b97ebbc10dd4392cc21246242d7448fa973cd1bdbbab524b1",
+      "bytes": 7359
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/probe.py",
+      "sha256": "84c748f5823529948a45e8bb3a2ba2d9f9f7a8ff111654df51f928d336d74587",
+      "bytes": 3201
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/protocol.json",
+      "sha256": "9ff70540db675ffaa5fc39e6e1d25a21fcf9ce6cf1c4d161f7775d1e284fd67c",
+      "bytes": 5789
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/runs.json.gz",
+      "sha256": "77e15522e2f227e533f4f648a90591ed47ced39e5e6ba94f4e82c12e3d60f8ed",
+      "bytes": 74481
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_frontier/summary.json",
+      "sha256": "d4d8f4ecd321a4a5b729200a0b71b692aa99f32e3290a03e54f6bfed56e8336a",
+      "bytes": 11463
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/README.md",
+      "sha256": "97df2a7430913c9633727c0cccfcd686a1e18ebcc989aca6be08eabd1465ead0",
+      "bytes": 4855
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/check.py",
+      "sha256": "a129d9fde1ee5bd87a9cba4830ed59b8e748dc0415c7581c4251d740ca7b40f7",
+      "bytes": 10795
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/first_accounting_pass.json.gz",
+      "sha256": "61915a7c1df251536b8fac1178565975944fc5cfee739eb05a0d800c7925858b",
+      "bytes": 100288
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/hydrology.py",
+      "sha256": "0368d75277550058c7661fd7fa9cf018549be901bf9f2d1e2e857605877b9798",
+      "bytes": 4999
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/inputs.json",
+      "sha256": "a8a15c82607a6bdb45cf49f54e7089e5844491748a3bd0f5ffeaff8cc35a9246",
+      "bytes": 3727
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/prepare.py",
+      "sha256": "5a0ccfdb6191c2cc6617260c90333c1f8d79aa5493f1b70a0c75ebacdde03f39",
+      "bytes": 2587
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/protocol.json",
+      "sha256": "64b07d1865cd71e76a0f1af10ebd3f6a9d679c3de88a23cfc5b505a0005c362d",
+      "bytes": 7185
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/runs.json.gz",
+      "sha256": "f2d2c7e9de749e9eaf8fb2f4be1d1685943c334a4e41993a89af955d3b85ad7b",
+      "bytes": 100303
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/study.py",
+      "sha256": "414206eae4c95cdd360368b9e4daea4e12342f7fb7fbc06392bd1a8f2f799d3b",
+      "bytes": 6733
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d05_nile/summary.json",
+      "sha256": "210fe287eeb71cf5ea3a2b538afaf58c3e742909d114cea70d0c1c25f87a41fe",
+      "bytes": 4686
+    },
+    {
       "path": "06_Competitive_Validation/phase_i/matched_tests/d05_ressim/OutletRecords.java",
       "sha256": "889fc62ea9e3e127e9756ebd62366a37c69b273981f7a8da7182340eb3393480",
       "bytes": 2296
@@ -2152,6 +2497,31 @@
       "path": "06_Competitive_Validation/phase_i/matched_tests/d05_ressim/replay.py",
       "sha256": "c671cd886dd038b2463830ce99e9ea9dd092b67b0f1c4f52f448f4a67643e6b9",
       "bytes": 6530
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d06_predictions/README.md",
+      "sha256": "9fee27b17d543d276bb53d60be3ffd490ca55594e40b1a04a2eaf078a38e5ef9",
+      "bytes": 2178
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d06_predictions/certificate.json",
+      "sha256": "a27f752eaf1eedb71932d4ff0afe72755fa75680104e5eee6452096941894b6f",
+      "bytes": 457
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d06_predictions/check.py",
+      "sha256": "3098afa50da3114b9b46d473c58feaacebf6d91ceb7ae24331d0d4e3ab87ca68",
+      "bytes": 3958
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d06_predictions/predictions.json",
+      "sha256": "8150fa3d2d0582b6b6d42c0267bb97b3ad9819515e34a748d430a696f5107955",
+      "bytes": 7341
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d06_predictions/repeat.json",
+      "sha256": "a4073fae8ed9651d0fb703c47f6da601d6fbaaec4507b7401e23113dc8b58e56",
+      "bytes": 7343
     },
     {
       "path": "06_Competitive_Validation/phase_i/matched_tests/d12_transport/README.md",
@@ -2209,9 +2579,209 @@
       "bytes": 5435
     },
     {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/README.md",
+      "sha256": "f14210b878f939ef0029aae73bc71ecdb114a36158ead22a64aa6ce14e5a8d80",
+      "bytes": 5698
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/check.py",
+      "sha256": "291b15b3cd634401fe361fac1383e5741d180a0eca242bd00a7d9a7078725fe1",
+      "bytes": 14520
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/probe.py",
+      "sha256": "c073546f0c0999daa0aee7ec9b04acce1ad1d085808e3cf191ef90aced7c3b15",
+      "bytes": 6710
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/protocol.json",
+      "sha256": "2987f570f65f8be2e0798ce7f86cde1c229d6fbfd7aa3a7ca2f33eff8005b0a2",
+      "bytes": 5460
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/redistribute.py",
+      "sha256": "6d9235ea06aa2793923df7527f0e4988c475f0542f3227e6cb0f0d676800a5a2",
+      "bytes": 6312
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/redistributed.json.gz",
+      "sha256": "c4dd96759b350d71a74c0ff8afde54e7959a1296de0a6e9d8e2c2e5f99a83d53",
+      "bytes": 288866
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/redistribution.json",
+      "sha256": "bc65d5ccc1352291071769d249f040757a0d0b968707cb54f95ae801b4499aab",
+      "bytes": 2280
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/runs.json.gz",
+      "sha256": "1e22da9fce344b825ba24f0b74254d8fbeaedaff9f8ae1a570154662e9bc3920",
+      "bytes": 737671
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/d15_transfer/summary.json",
+      "sha256": "acdf048bd46099e415b3d850fb84f51c5ac3ea74b463059ab6c3e30dd83fdf24",
+      "bytes": 108503
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/README.md",
+      "sha256": "c060f1cddf6fc05bd52a2005db03185266abca27ec77f48fd3eb3ec31b53679d",
+      "bytes": 4015
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/check.py",
+      "sha256": "7b9840467b6c476581d093823ccb77ecdbcc66a7bbef6d3fd8a1125991a40f37",
+      "bytes": 9275
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/execute.py",
+      "sha256": "cbba3248cfd6b060b33722c98f9b79f2faed2a795334258ffa8054b4730e2c6d",
+      "bytes": 5309
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/boundary.py",
+      "sha256": "b6fa110b40e84b0fe2edbcb841becef22e054b0f73b7d6e1c7b1b671e95f5aff",
+      "bytes": 2818
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/check.py",
+      "sha256": "8d108fcec398de6514a3f02290df5a32f5d2ea0b80872c0dafe7971dc03e4dd8",
+      "bytes": 7810
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/measure.py",
+      "sha256": "0a2c2f320e8b75357049c30714cdc3a37b2682403dca715b71b48f68f5c58982",
+      "bytes": 4520
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/protocol.json",
+      "sha256": "6ad236fbded9ba717928f54dc620107c46a88acb569174b69fa41f49d02bc668",
+      "bytes": 3725
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/results.json",
+      "sha256": "94f0be1db7ce99409fa7f4015a0c5a78c1fe6025724c471aee54536a3f026cd2",
+      "bytes": 285262
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/feasibility/traces.json.gz",
+      "sha256": "6d0876c5cd45508a5b8e63c056440a482360e7dc15a07f975257b1412582c8a3",
+      "bytes": 287257
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/findings.json",
+      "sha256": "5d22d4c466c60ed43a1789e52f27f2c0c35f6f9570f15d434a3dce57c8df3ee6",
+      "bytes": 122617
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/measurements.json.gz",
+      "sha256": "139aecb18b3a8dfa2d381d259f08c0c62ea321ef33d53760205ab59fbde57cd1",
+      "bytes": 152182
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/protocol.json",
+      "sha256": "36342c3d3d5971eb184e489251f795ab585cefdaed73f273e6cee15021f4a5a6",
+      "bytes": 3815
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/matched_tests/reserve_dispatch/reference.py",
+      "sha256": "200cb42ebb149fa83e87b8f64430f22761aa14fca71fb8d8ed3d3ef1adac8d10",
+      "bytes": 3509
+    },
+    {
       "path": "06_Competitive_Validation/phase_i/matched_tests/whole_system_gaps.json",
       "sha256": "21b39715145c0dc5645c478effcde51e81541c53636013d7b11b2234383db725",
       "bytes": 35286
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/README.md",
+      "sha256": "4b71577674ea675e6de37d38aab49b842bc0c0c46cd94bb3cf4fd3659ea69e5a",
+      "bytes": 8668
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/check.py",
+      "sha256": "e035652d9e718cefe63f8b67692fc8019c047d6fe6373caf47f69671465772dd",
+      "bytes": 4392
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/lineage.json",
+      "sha256": "3a0d090ec3c6b6c458b60902e632f69ced4392377e6ad79c7b7404dbbe6c9b18",
+      "bytes": 40311
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/lineage.py",
+      "sha256": "31c044473c5af5db39e84612c1627f92e427a3302d9312aad5b7547f50d3199a",
+      "bytes": 5589
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/protocol.json",
+      "sha256": "c5841aca01f51933147fc37a1984f0462455df5e04bdff5a50384201c312165c",
+      "bytes": 2094
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reachability/protocol.json",
+      "sha256": "7d4db4f760b2e0e7bb253aa91b79627afaac0d649356977ac37a65a6f48930c2",
+      "bytes": 1596
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reachability/results.json",
+      "sha256": "c0e42333e44ee951ee03235d04d1492c13dbe789084d0a452c4149b1e61c9ae1",
+      "bytes": 1419
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reachability/section.py",
+      "sha256": "a8ecf6e1d178bd7a11f72d907b0db96edf32b638bb0448aee0c220eb1c971cc2",
+      "bytes": 4607
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reachability/sections.json.gz",
+      "sha256": "794649980d387f593b682f25bab2a282b61ceac6e8c64611ff82dd43e227a3a3",
+      "bytes": 124452
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/registry.json",
+      "sha256": "9a9859b40139677b4b1e2f36b9ceab9fcdc95cabb2c4144f25590349c341ce63",
+      "bytes": 14617
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/registry.py",
+      "sha256": "c92e2c95359983cc01d82c4bafd2188c7c59e6be77fc1c9452f3d6200ad55aab",
+      "bytes": 7520
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/results.json",
+      "sha256": "7036fe09a8a31b7c4361e8352aa0efb89ebd71218916b1ae3b8a9a072cae191a",
+      "bytes": 172075
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reuse/inputs.json",
+      "sha256": "d9d225282eaf0fa85203ff28324d36ecbff7b92e562605760c73c9c10d76ea61",
+      "bytes": 112843
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reuse/protocol.json",
+      "sha256": "01b4f914ee3c3aecf9a8fb7996a57b91b3c0c04698bf101b2fbd178ab07a1801",
+      "bytes": 1805
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reuse/results.json",
+      "sha256": "99687f7f2889ec5504e5c4db4e5273836326c406d9fc2c6dab9c9376691c8856",
+      "bytes": 37451
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/reuse/study.py",
+      "sha256": "6259ebe224fce174e8720377600c1200c0ec82db143c8d44db09c1df4982f81a",
+      "bytes": 6276
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/search.json.gz",
+      "sha256": "47a6cfa6b051f06dc8d1c0c8a806ac1798b5f61cf0074e370d4fc6599bc0f3ac",
+      "bytes": 33384
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/mechanisms/search.py",
+      "sha256": "7773243f282d7675663da343c2f069846637ec3ecc1f1e9ca663927ea98aafc9",
+      "bytes": 3472
     },
     {
       "path": "06_Competitive_Validation/phase_i/models/bindings.py",
@@ -2734,6 +3304,56 @@
       "bytes": 2570
     },
     {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/D17.json.gz",
+      "sha256": "e090cd073fef689ab920bb33b3b314da53ecc3346e8ecb403f4f5e80b9d11baa",
+      "bytes": 1909
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/D23.json.gz",
+      "sha256": "ba695eab3cdac8b8af898aa6af5e84e7f7ef38a1902a78c81e060a1165474787",
+      "bytes": 156476
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/D23_fractional.json.gz",
+      "sha256": "e1081dc3babaf58537f4216f5780261569415232cd5be4123045fc23bcc2fcb1",
+      "bytes": 1045
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/README.md",
+      "sha256": "471c6e1a0ae999c78aea15574b35699e940f0e3132c06be02171bec4aad30cf0",
+      "bytes": 5532
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/account.py",
+      "sha256": "7803ae53605849be79f2a7c2443bb2ae4cbb84ae5c97412b0f17e7dd6eb6815b",
+      "bytes": 15725
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/capture.py",
+      "sha256": "07c96eb9b495e9ddccf19f2ac3a7c7c7df259eed8057b146e096eb2985be3f8d",
+      "bytes": 10854
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/findings.json",
+      "sha256": "689d6a14334cdddb8756e9906be94871cf0387e215a0b470fc044e8766684c63",
+      "bytes": 41786
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/ledger.json.gz",
+      "sha256": "7c6934efbbb244af46a68b1b4f5a53207d43689d09eec1993958d587fbc5c403",
+      "bytes": 55000
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/protocol.json",
+      "sha256": "62efce637b14e333f1edab911f680d87d97dce0c092b0ac745737e799600f976",
+      "bytes": 6662
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/obligation_clearance/test_account.py",
+      "sha256": "213bb62e41c841abf4fbfe7bee3512e4c07d5b0e73aa8f986bf3aeb09158597f",
+      "bytes": 4443
+    },
+    {
       "path": "06_Competitive_Validation/phase_i/ontology/README.md",
       "sha256": "5316aa6a61e7d1c9cf15a8fb9d27b12e7f5610dec66044dcca241a3075e4aac2",
       "bytes": 6093
@@ -3190,8 +3810,8 @@
     },
     {
       "path": "06_Competitive_Validation/phase_i/resource_dependencies/README.md",
-      "sha256": "e3c141bb72da10fdd8d75c7a0abb449392c9922fd03c3d67763becd9533d86df",
-      "bytes": 7946
+      "sha256": "6a19cd572342f70f972f48aab490f9f37ff664fdcef452375a73442263a32088",
+      "bytes": 8963
     },
     {
       "path": "06_Competitive_Validation/phase_i/resource_dependencies/build.py",
@@ -3209,6 +3829,26 @@
       "bytes": 687398
     },
     {
+      "path": "06_Competitive_Validation/phase_i/resource_dependencies/observed/check.py",
+      "sha256": "a862a275dfb57f92c58edd74d77c74b642a9df17cf02ff84a7d6d357bd4ecfd4",
+      "bytes": 5039
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/resource_dependencies/observed/findings.json",
+      "sha256": "83e18e26b566cdb43a97c8ef411f8153e84d54faab914be34535798c2da424d6",
+      "bytes": 39915
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/resource_dependencies/observed/observations.json.gz",
+      "sha256": "edddf0ee9319c26c5c770cb63878705b3960b9eeb1ba323764392a43c566ef26",
+      "bytes": 48899
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/resource_dependencies/observed/observe.py",
+      "sha256": "dde9890e297103cd6138e962da95f83c9d1bcc3b54648deee5ea0a4ef03032fe",
+      "bytes": 5251
+    },
+    {
       "path": "06_Competitive_Validation/phase_i/resource_dependencies/runtime/check.py",
       "sha256": "3862f9b3460be737776a28a462230298b27f7e75f271100c7e49d163ad0929ca",
       "bytes": 4782
@@ -3220,8 +3860,8 @@
     },
     {
       "path": "06_Competitive_Validation/phase_i/resource_dependencies/runtime/run.py",
-      "sha256": "d15cb794aea5fa2f13846e55ab935fe538eba94cf4e34d57a87963eb79911339",
-      "bytes": 6348
+      "sha256": "400ea0e31aaf3d28749109e58776979cbcf4ae83b7fa0c9277e12144121d954a",
+      "bytes": 6363
     },
     {
       "path": "06_Competitive_Validation/phase_i/resource_dependencies/runtime/summary.json",
@@ -3287,6 +3927,101 @@
       "path": "06_Competitive_Validation/phase_i/source_inventory/profiles.py",
       "sha256": "de8c31fcc2515aeb0bc021f1242daaa6a4a6ba53407f7ec5e4a394e27784da65",
       "bytes": 13013
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/README.md",
+      "sha256": "f5792e8030628a9e3bf2ad2d0c4992ee0292c3612d7a5593764fd03deaf1e914",
+      "bytes": 5286
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/check.py",
+      "sha256": "d32a8177b6e5120f6061e9d602d96f369931e8ca10756c832b654f2d04dd5652",
+      "bytes": 7120
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/measure.py",
+      "sha256": "2d30b4ccaf7ec4effdce8042e2787bee9cbe4815934a59b9f7523b965c757843",
+      "bytes": 3472
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/observations.json.gz",
+      "sha256": "5605dcb38c6f1aff2cde614f6e3af3930ca182a7cfe51405ca45bbb8a280d4b2",
+      "bytes": 316267
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/protocol.json",
+      "sha256": "a3866abed9f4933aa29f468b2c060e0f562ad31abc99a8aa14a006eaed0089ec",
+      "bytes": 2825
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/results.json",
+      "sha256": "d66d29b6116d212f190c74d0596ef7cdb5eef3308a3ca1db4daa441587c89a93",
+      "bytes": 176912
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/stage/check.py",
+      "sha256": "845645ca789ce983b05fef25c442993ebe3a78dc8eb4926eae2e221acb371d55",
+      "bytes": 4049
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/stage/daily.json.gz",
+      "sha256": "c1e68240d8ecea5a22e72b57b8e69f8744da77addcd45c469219625a87b2f556",
+      "bytes": 635091
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/stage/protocol.json",
+      "sha256": "7e999439d26e7f71a5afb28aceb5394365924e2c8383c2c13970aa23f9cfb9a4",
+      "bytes": 1556
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/stage/results.json",
+      "sha256": "d5d254898800e7e06d968ec01b7028fdebc1ffa69c486bca8476d5237b6fb212",
+      "bytes": 99254
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/stage/run_stage.py",
+      "sha256": "7d26adaa2c06277272f17c6ed37c2505b6ce7c34798d9e5947945a2c3b45bf9b",
+      "bytes": 3863
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/check.py",
+      "sha256": "5ece824c6c811ff260db9bec0e1ac9180d81f37428cd79a8bf8d04456a97784d",
+      "bytes": 4561
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/protocol.json",
+      "sha256": "a2624b7ed30ee6930a934ccdbd39a8a2caa4bfb976cc5e586728c6e37ff7f4a3",
+      "bytes": 2086
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/results.json",
+      "sha256": "58f2b7fa5e84007701096457b12545ab5099da591cd75938a6feb5682d79be59",
+      "bytes": 77950
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/run.py",
+      "sha256": "c01ae9313fb77557407d2697011d80a653070f56d9587d78985bcbd7e8ad06ab",
+      "bytes": 3778
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/schedule.py",
+      "sha256": "73754c2332ada985163a94d7b21956cf41108716d64e7194a9f8812cfa735619",
+      "bytes": 1099
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/transfer/seasons.json.gz",
+      "sha256": "7cfc66d21c055c5e603d5da7282b999001a0668dab547171abcdecfb27e151d8",
+      "bytes": 1574797
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/weather.json.gz",
+      "sha256": "5470e99ebc303701cd1dcd7b48a62998bacce0eb638064189f2dcbb12dbec22a",
+      "bytes": 39157
+    },
+    {
+      "path": "06_Competitive_Validation/phase_i/water_timing/weather.py",
+      "sha256": "525ef09a7e181ed85ad92f816d03d83027913a0ef26700fe9418d0a773da2dc2",
+      "bytes": 1665
     },
     {
       "path": "06_Competitive_Validation/provenance/ARITHMETIC_NEGATIVE_CHECK.json",

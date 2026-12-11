@@ -1,0 +1,17 @@
+{
+  "recipes": 102,
+  "equal_weight_groups": 102,
+  "upper_bound_mean_absolute_error_advantage_mpa": 2.7373010811252247,
+  "upper_bound_exact_fraction_mpa": "157178278644194335/57420895248973824",
+  "margin_mpa": 3.5,
+  "required_lower_endpoint_provably_unattainable": true,
+  "acceptance_rule_disagreement_ids": [
+    31,
+    55,
+    56,
+    78
+  ],
+  "external_strengths_scored": 0,
+  "independent_custody": false,
+  "whole_system_qualification": false
+}

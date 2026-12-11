@@ -1,0 +1,2456 @@
+{
+  "payload": "f538954460379a852217dd50bf332006322bf4ba8ff816e26b7960e67a0005a8",
+  "paired": {
+    "MaizeGDD": {
+      "calendar_early": {
+        "mean_t_ha": 3.810103406346771,
+        "simultaneous_interval": [
+          2.2576451340478685,
+          5.227037747757304
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2003",
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2007",
+          "2012",
+          "2013",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "calendar_uniform": {
+        "mean_t_ha": 0.9423763027328826,
+        "simultaneous_interval": [
+          0.4541253895483811,
+          1.399449380374023
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2007",
+          "2012",
+          "2013",
+          "2015",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "calendar_reverse": {
+        "mean_t_ha": 2.125383592595866,
+        "simultaneous_interval": [
+          1.1734778924293678,
+          3.024289443105887
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2013",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "calendar_shuffle": {
+        "mean_t_ha": 0.9260427735992338,
+        "simultaneous_interval": [
+          0.4228214076223377,
+          1.4195807910822698
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2010",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "feedback_uniform": {
+        "mean_t_ha": -0.07973428339370729,
+        "simultaneous_interval": [
+          -1.1153456896982747,
+          0.40354106475583507
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "feedback_calendar": {
+        "mean_t_ha": -1.02211058612659,
+        "simultaneous_interval": [
+          -2.299831050876179,
+          -0.3599551225990467
+        ],
+        "missing": [
+          "2008",
+          "2009"
+        ],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018"
+        ],
+        "eligible": false
+      }
+    },
+    "MaizeChampionGDD": {
+      "calendar_early": {
+        "mean_t_ha": 5.270138109293454,
+        "simultaneous_interval": [
+          3.3853300787577907,
+          7.18683584292303
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2003",
+          "2006",
+          "2007",
+          "2012",
+          "2016",
+          "2017"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2010",
+          "2011",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018"
+        ],
+        "eligible": false
+      },
+      "calendar_uniform": {
+        "mean_t_ha": 1.2879097196107858,
+        "simultaneous_interval": [
+          0.7924854336236642,
+          1.8271974417026602
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "calendar_reverse": {
+        "mean_t_ha": 2.744400354823724,
+        "simultaneous_interval": [
+          1.87972212620251,
+          3.472101426718301
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2003",
+          "2012"
+        ],
+        "short": [
+          "2003",
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2007",
+          "2008",
+          "2011",
+          "2014",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "calendar_shuffle": {
+        "mean_t_ha": 1.3905304402873242,
+        "simultaneous_interval": [
+          0.7931719028838083,
+          2.0896769934521675
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2003",
+          "2012"
+        ],
+        "short": [
+          "2003",
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2007",
+          "2008",
+          "2010",
+          "2011",
+          "2014",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "eligible": false
+      },
+      "feedback_uniform": {
+        "mean_t_ha": 0.4401124166833695,
+        "simultaneous_interval": [
+          0.08182236555761574,
+          0.821876329518401
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2010",
+          "2011",
+          "2012",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018"
+        ],
+        "eligible": false
+      },
+      "feedback_calendar": {
+        "mean_t_ha": -0.8477973029274163,
+        "simultaneous_interval": [
+          -1.3313399386218245,
+          -0.43645895279534086
+        ],
+        "missing": [],
+        "unequal_irrigation": [
+          "2012"
+        ],
+        "short": [
+          "2012"
+        ],
+        "adverse_resources": [
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018"
+        ],
+        "eligible": false
+      }
+    }
+  },
+  "cases": {
+    "MaizeGDD": {
+      "2003": {
+        "early": {
+          "days": 92,
+          "dry": 0.1570265035512844,
+          "irrigation": 175.0,
+          "terminal": 360.9052995264736,
+          "runoff": 1.109233428808705,
+          "deep": 25.0175481880083,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 163,
+          "dry": 5.935631992996047,
+          "irrigation": 175.00000000000014,
+          "terminal": 330.4461164355423,
+          "runoff": 0.4563628806538587,
+          "deep": 8.757464548317317,
+          "after_last_application": 53,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 163,
+          "dry": 7.646938621798174,
+          "irrigation": 174.9999999999994,
+          "terminal": 315.06216276551015,
+          "runoff": 0.4315429101951606,
+          "deep": 4.995640487298168,
+          "after_last_application": 53,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 163,
+          "dry": 4.7294058981014855,
+          "irrigation": 175.00000000000068,
+          "terminal": 350.1366773734821,
+          "runoff": 0.91126660672735,
+          "deep": 14.780716696197294,
+          "after_last_application": 53,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 163,
+          "dry": 5.67672468176285,
+          "irrigation": 175.00000000000003,
+          "terminal": 333.5346218809647,
+          "runoff": 0.4385441015336155,
+          "deep": 7.508367304375488,
+          "after_last_application": 53,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 117,
+          "dry": 2.2248455394246403,
+          "irrigation": 175.0,
+          "terminal": 323.9488869036207,
+          "runoff": 8.093320594233734e-05,
+          "deep": 7.467653398357677,
+          "after_last_application": 7,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2004": {
+        "early": {
+          "days": 180,
+          "dry": 14.207520751644774,
+          "irrigation": 175.0,
+          "terminal": 394.3111393457031,
+          "runoff": 12.4842284104422,
+          "deep": 25.519597189227536,
+          "after_last_application": 131,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 180,
+          "dry": 14.48725534653045,
+          "irrigation": 175.00000000000014,
+          "terminal": 425.7629206354674,
+          "runoff": 14.434697372928028,
+          "deep": 58.026185614270425,
+          "after_last_application": 70,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 180,
+          "dry": 14.410311173144573,
+          "irrigation": 174.9999999999994,
+          "terminal": 445.2663400531436,
+          "runoff": 16.426166641251665,
+          "deep": 69.64213407203164,
+          "after_last_application": 70,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 180,
+          "dry": 14.459969185263708,
+          "irrigation": 175.00000000000068,
+          "terminal": 409.4728009242091,
+          "runoff": 14.273825054843012,
+          "deep": 45.20418983995888,
+          "after_last_application": 70,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 180,
+          "dry": 14.476731222051487,
+          "irrigation": 175.0,
+          "terminal": 430.41835919252117,
+          "runoff": 14.191805287117997,
+          "deep": 57.87341067383628,
+          "after_last_application": 70,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 180,
+          "dry": 14.514966452420673,
+          "irrigation": 174.99999999999994,
+          "terminal": 431.61938185730725,
+          "runoff": 15.241431291904021,
+          "deep": 41.747941781410155,
+          "after_last_application": 70,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        }
+      },
+      "2005": {
+        "early": {
+          "days": 147,
+          "dry": 7.756301442918104,
+          "irrigation": 175.0,
+          "terminal": 291.68789020283606,
+          "runoff": 12.900797720247192,
+          "deep": 147.95505767349314,
+          "after_last_application": 98,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 149,
+          "dry": 10.400125293799308,
+          "irrigation": 175.00000000000014,
+          "terminal": 283.7127920360066,
+          "runoff": 7.543174380076087,
+          "deep": 108.14000668597556,
+          "after_last_application": 39,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 153,
+          "dry": 11.77261078094012,
+          "irrigation": 174.9999999999994,
+          "terminal": 281.36352967291657,
+          "runoff": 7.488554144558169,
+          "deep": 96.75963795477449,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 147,
+          "dry": 9.02417639551672,
+          "irrigation": 175.00000000000068,
+          "terminal": 287.06219000823984,
+          "runoff": 8.740095232123247,
+          "deep": 122.76933664136614,
+          "after_last_application": 37,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 149,
+          "dry": 10.624517920390554,
+          "irrigation": 174.99999999999991,
+          "terminal": 283.31852259334005,
+          "runoff": 7.624289660087459,
+          "deep": 104.65623899100203,
+          "after_last_application": 39,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 147,
+          "dry": 10.771546038097794,
+          "irrigation": 175.00000000000003,
+          "terminal": 281.7382253583873,
+          "runoff": 7.5610425372853305,
+          "deep": 104.01834719687291,
+          "after_last_application": 37,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2006": {
+        "early": {
+          "days": 153,
+          "dry": 10.9696963530644,
+          "irrigation": 175.0,
+          "terminal": 315.45994878805806,
+          "runoff": 0.9021764526017853,
+          "deep": 2.391026464767887,
+          "after_last_application": 104,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 153,
+          "dry": 13.206545740188291,
+          "irrigation": 175.00000000000014,
+          "terminal": 334.7904265236916,
+          "runoff": 0.20435320830818976,
+          "deep": 0.0,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 153,
+          "dry": 13.311296095242477,
+          "irrigation": 174.9999999999994,
+          "terminal": 365.2734423092397,
+          "runoff": 0.12795707040917778,
+          "deep": 0.0,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 153,
+          "dry": 12.524256902078099,
+          "irrigation": 175.00000000000068,
+          "terminal": 322.09558471173585,
+          "runoff": 0.37424810699846006,
+          "deep": 0.0,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 153,
+          "dry": 13.254416064044298,
+          "irrigation": 174.99999999999974,
+          "terminal": 338.46939964231416,
+          "runoff": 0.23174172418594186,
+          "deep": 0.0,
+          "after_last_application": 43,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 153,
+          "dry": 12.984220513861695,
+          "irrigation": 174.99999999999986,
+          "terminal": 326.2495982966166,
+          "runoff": 0.29637066256847183,
+          "deep": 0.0,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2007": {
+        "early": {
+          "days": 145,
+          "dry": 7.886276626102121,
+          "irrigation": 175.0,
+          "terminal": 300.75865058550306,
+          "runoff": 17.90406088555988,
+          "deep": 117.59853110563168,
+          "after_last_application": 96,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 145,
+          "dry": 10.795563755679177,
+          "irrigation": 175.00000000000014,
+          "terminal": 287.56845063746124,
+          "runoff": 16.566971842386103,
+          "deep": 88.67643082411817,
+          "after_last_application": 35,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 145,
+          "dry": 11.995666820110102,
+          "irrigation": 174.9999999999994,
+          "terminal": 292.86609283443,
+          "runoff": 16.736855043626196,
+          "deep": 79.30118859697073,
+          "after_last_application": 35,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 143,
+          "dry": 9.3156435505623,
+          "irrigation": 175.00000000000068,
+          "terminal": 292.77097984948335,
+          "runoff": 16.97626267074442,
+          "deep": 99.37734880248658,
+          "after_last_application": 33,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 145,
+          "dry": 10.728054251954076,
+          "irrigation": 175.00000000000006,
+          "terminal": 287.87327054151535,
+          "runoff": 16.762105621063853,
+          "deep": 88.84774111920521,
+          "after_last_application": 35,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 145,
+          "dry": 11.127754636060594,
+          "irrigation": 175.00000000000003,
+          "terminal": 284.8271416589917,
+          "runoff": 16.538733185857442,
+          "deep": 85.60620835947466,
+          "after_last_application": 35,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        }
+      },
+      "2008": {
+        "early": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        },
+        "uniform": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        },
+        "calendar": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        },
+        "reverse": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        },
+        "shuffle": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        },
+        "feedback": {
+          "failure": "not enough growing degree days in simulation (1674.755) to reach maturity (1700.0)"
+        }
+      },
+      "2009": {
+        "early": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        },
+        "uniform": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        },
+        "calendar": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        },
+        "reverse": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        },
+        "shuffle": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        },
+        "feedback": {
+          "failure": "not enough growing degree days in simulation (1604.96) to reach maturity (1700.0)"
+        }
+      },
+      "2010": {
+        "early": {
+          "days": 157,
+          "dry": 10.679186724383095,
+          "irrigation": 175.0,
+          "terminal": 296.53876472082726,
+          "runoff": 5.158172314772608,
+          "deep": 60.93450690058686,
+          "after_last_application": 108,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 157,
+          "dry": 12.9858951927569,
+          "irrigation": 175.00000000000014,
+          "terminal": 299.40816737663573,
+          "runoff": 2.7039352601343256,
+          "deep": 28.498591832115903,
+          "after_last_application": 47,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 157,
+          "dry": 13.63242049999442,
+          "irrigation": 174.9999999999994,
+          "terminal": 317.0536447103,
+          "runoff": 2.6321165973447616,
+          "deep": 21.30608020586773,
+          "after_last_application": 47,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 157,
+          "dry": 11.861997202572605,
+          "irrigation": 175.00000000000068,
+          "terminal": 294.57497465922995,
+          "runoff": 3.179197617313399,
+          "deep": 41.60769187386031,
+          "after_last_application": 47,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 157,
+          "dry": 13.119365596676886,
+          "irrigation": 174.99999999999994,
+          "terminal": 300.4166322594239,
+          "runoff": 2.0021219136488777,
+          "deep": 30.303171120434865,
+          "after_last_application": 47,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 157,
+          "dry": 13.221166496337574,
+          "irrigation": 174.9999999999999,
+          "terminal": 296.2892622095487,
+          "runoff": 2.5870369847482166,
+          "deep": 25.147378160119423,
+          "after_last_application": 47,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2011": {
+        "early": {
+          "days": 159,
+          "dry": 9.235561311941405,
+          "irrigation": 175.0,
+          "terminal": 294.15230238553175,
+          "runoff": 19.48718273752422,
+          "deep": 130.78582240504565,
+          "after_last_application": 110,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 159,
+          "dry": 11.798669101509933,
+          "irrigation": 175.00000000000014,
+          "terminal": 290.34539038548235,
+          "runoff": 13.204232354341217,
+          "deep": 102.86463306229223,
+          "after_last_application": 49,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 159,
+          "dry": 12.68529854285895,
+          "irrigation": 174.9999999999994,
+          "terminal": 301.7334171105671,
+          "runoff": 10.032857370460697,
+          "deep": 91.36300412634692,
+          "after_last_application": 49,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 159,
+          "dry": 10.6440782186961,
+          "irrigation": 175.00000000000068,
+          "terminal": 289.9118177591278,
+          "runoff": 16.901688809056413,
+          "deep": 114.96637287739338,
+          "after_last_application": 49,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 159,
+          "dry": 11.97145706943523,
+          "irrigation": 174.99999999999983,
+          "terminal": 291.4312891739906,
+          "runoff": 15.080856420657886,
+          "deep": 101.21017009576738,
+          "after_last_application": 49,
+          "max_balance_error_mm": 2.8421709430404007e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 159,
+          "dry": 11.84316447870489,
+          "irrigation": 175.00000000000003,
+          "terminal": 290.21660092428846,
+          "runoff": 11.031824382285631,
+          "deep": 100.29383102959333,
+          "after_last_application": 49,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2012": {
+        "early": {
+          "days": 80,
+          "dry": 0.10080034574998889,
+          "irrigation": 175.0,
+          "terminal": 364.60496873109105,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 31,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 81,
+          "dry": 0.11000270944261317,
+          "irrigation": 128.86363636363643,
+          "terminal": 365.3293772363321,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "calendar": {
+          "days": 83,
+          "dry": 0.14431827390055788,
+          "irrigation": 110.16295025728951,
+          "terminal": 364.3396251128784,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": true
+        },
+        "reverse": {
+          "days": 81,
+          "dry": 0.11514373263948073,
+          "irrigation": 152.36706689536916,
+          "terminal": 363.5550945110317,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": true
+        },
+        "shuffle": {
+          "days": 82,
+          "dry": 0.13139323242517362,
+          "irrigation": 136.93825042881633,
+          "terminal": 363.6638322343234,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "feedback": {
+          "days": 81,
+          "dry": 0.11242594710725176,
+          "irrigation": 149.95388506002854,
+          "terminal": 364.03731390932404,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": true
+        }
+      },
+      "2013": {
+        "early": {
+          "days": 131,
+          "dry": 6.164879841587435,
+          "irrigation": 175.0,
+          "terminal": 297.5822249628174,
+          "runoff": 4.413617229632614,
+          "deep": 58.00320995298233,
+          "after_last_application": 82,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 148,
+          "dry": 10.210905869088231,
+          "irrigation": 175.00000000000014,
+          "terminal": 301.46085910028376,
+          "runoff": 4.413817740667983,
+          "deep": 39.281509326533254,
+          "after_last_application": 38,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 148,
+          "dry": 11.577054150459698,
+          "irrigation": 174.9999999999994,
+          "terminal": 301.4088573525489,
+          "runoff": 4.43161776410832,
+          "deep": 34.713743222121145,
+          "after_last_application": 38,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 133,
+          "dry": 7.339552830225199,
+          "irrigation": 175.00000000000068,
+          "terminal": 291.39363587048103,
+          "runoff": 4.413617229632614,
+          "deep": 44.904210861002326,
+          "after_last_application": 23,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 148,
+          "dry": 10.29972634336911,
+          "irrigation": 174.99999999999986,
+          "terminal": 300.8840866756342,
+          "runoff": 4.514380344855337,
+          "deep": 38.13517861518894,
+          "after_last_application": 38,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 148,
+          "dry": 10.035433658141827,
+          "irrigation": 175.00000000000014,
+          "terminal": 301.2759821952636,
+          "runoff": 4.432706930911891,
+          "deep": 38.21572966564075,
+          "after_last_application": 38,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        }
+      },
+      "2014": {
+        "early": {
+          "days": 165,
+          "dry": 10.97157016245268,
+          "irrigation": 175.0,
+          "terminal": 310.86454526022084,
+          "runoff": 5.974005433045304,
+          "deep": 101.40396665184764,
+          "after_last_application": 116,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 165,
+          "dry": 13.802889634842174,
+          "irrigation": 175.00000000000014,
+          "terminal": 310.99051635043594,
+          "runoff": 5.451591480822308,
+          "deep": 75.4850837862969,
+          "after_last_application": 55,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 165,
+          "dry": 14.265830413777866,
+          "irrigation": 174.9999999999994,
+          "terminal": 335.8582412142455,
+          "runoff": 4.718379233435539,
+          "deep": 63.40533489355506,
+          "after_last_application": 55,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 165,
+          "dry": 12.598224501584177,
+          "irrigation": 175.00000000000068,
+          "terminal": 307.6910150051466,
+          "runoff": 5.878921927994039,
+          "deep": 90.1787561529372,
+          "after_last_application": 55,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 165,
+          "dry": 13.720067706529418,
+          "irrigation": 174.99999999999994,
+          "terminal": 310.6519738540544,
+          "runoff": 5.3935742869974685,
+          "deep": 76.728858652322,
+          "after_last_application": 55,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 165,
+          "dry": 13.985261112734094,
+          "irrigation": 175.00000000000006,
+          "terminal": 314.0212473468993,
+          "runoff": 5.4250542797225325,
+          "deep": 73.95413249375488,
+          "after_last_application": 55,
+          "max_balance_error_mm": 2.8421709430404007e-13,
+          "short_window": false
+        }
+      },
+      "2015": {
+        "early": {
+          "days": 154,
+          "dry": 6.722716774362897,
+          "irrigation": 175.0,
+          "terminal": 349.77338457871315,
+          "runoff": 22.781566748168732,
+          "deep": 205.02921946730058,
+          "after_last_application": 105,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 154,
+          "dry": 10.739126299884298,
+          "irrigation": 175.00000000000014,
+          "terminal": 294.3741576182736,
+          "runoff": 16.63823106597306,
+          "deep": 149.3539196248246,
+          "after_last_application": 44,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 154,
+          "dry": 12.290003358109232,
+          "irrigation": 174.9999999999994,
+          "terminal": 290.1769934038252,
+          "runoff": 13.844959832499013,
+          "deep": 133.73664949177635,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 154,
+          "dry": 9.483768930710136,
+          "irrigation": 175.00000000000068,
+          "terminal": 295.34716945535376,
+          "runoff": 18.995740279977298,
+          "deep": 169.18693612962178,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 154,
+          "dry": 10.941841896857188,
+          "irrigation": 175.0,
+          "terminal": 291.44226288675844,
+          "runoff": 13.755576685601056,
+          "deep": 153.24817952487405,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 154,
+          "dry": 11.574027981444486,
+          "irrigation": 175.00000000000009,
+          "terminal": 287.78582870651553,
+          "runoff": 13.459461904021923,
+          "deep": 136.42256831486844,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.8421709430404007e-13,
+          "short_window": false
+        }
+      },
+      "2016": {
+        "early": {
+          "days": 153,
+          "dry": 7.869217612036386,
+          "irrigation": 175.0,
+          "terminal": 318.4035125273542,
+          "runoff": 4.765730794152236,
+          "deep": 73.43771530279155,
+          "after_last_application": 104,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 153,
+          "dry": 11.30461745442713,
+          "irrigation": 175.00000000000014,
+          "terminal": 300.2863010803431,
+          "runoff": 2.965200992296758,
+          "deep": 38.201092675009,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 153,
+          "dry": 12.80203051756151,
+          "irrigation": 174.9999999999994,
+          "terminal": 301.29151609219446,
+          "runoff": 2.8860261780626355,
+          "deep": 29.068585441196742,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 153,
+          "dry": 9.69714994030431,
+          "irrigation": 175.00000000000068,
+          "terminal": 303.3000827195851,
+          "runoff": 3.150146963996991,
+          "deep": 49.70925526155244,
+          "after_last_application": 43,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 153,
+          "dry": 11.109365808685565,
+          "irrigation": 175.00000000000006,
+          "terminal": 302.2933502116114,
+          "runoff": 2.969250966703872,
+          "deep": 42.28414427903668,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 153,
+          "dry": 11.482015324910954,
+          "irrigation": 175.00000000000003,
+          "terminal": 299.0871532567821,
+          "runoff": 2.8951450100862504,
+          "deep": 33.174661056158264,
+          "after_last_application": 43,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2017": {
+        "early": {
+          "days": 154,
+          "dry": 5.924222150686954,
+          "irrigation": 175.0,
+          "terminal": 378.321132338833,
+          "runoff": 1.9760804729705137,
+          "deep": 52.15536945682371,
+          "after_last_application": 105,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 154,
+          "dry": 9.435795220379923,
+          "irrigation": 175.00000000000014,
+          "terminal": 354.8532851050569,
+          "runoff": 1.7380565190590678,
+          "deep": 30.65702427441554,
+          "after_last_application": 44,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 154,
+          "dry": 11.275962447328498,
+          "irrigation": 174.9999999999994,
+          "terminal": 350.3364496662644,
+          "runoff": 2.09846718138727,
+          "deep": 23.923688504875273,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 154,
+          "dry": 7.713155863912127,
+          "irrigation": 175.00000000000068,
+          "terminal": 365.3047409173655,
+          "runoff": 1.6172269585765557,
+          "deep": 38.202767917025604,
+          "after_last_application": 44,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 154,
+          "dry": 9.376206413660809,
+          "irrigation": 175.00000000000003,
+          "terminal": 358.0953697676122,
+          "runoff": 1.7988308166681721,
+          "deep": 29.56611849689552,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 154,
+          "dry": 10.018459685948915,
+          "irrigation": 174.9999999999999,
+          "terminal": 338.62488874279427,
+          "runoff": 1.28421580658555,
+          "deep": 30.120652997508028,
+          "after_last_application": 44,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        }
+      },
+      "2018": {
+        "early": {
+          "days": 132,
+          "dry": 9.585610023146456,
+          "irrigation": 175.0,
+          "terminal": 288.49604987851086,
+          "runoff": 13.34761451565442,
+          "deep": 118.79654788522932,
+          "after_last_application": 83,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 141,
+          "dry": 13.165742462697944,
+          "irrigation": 175.00000000000014,
+          "terminal": 290.37475452790983,
+          "runoff": 8.590787775239772,
+          "deep": 91.18796560871418,
+          "after_last_application": 31,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 141,
+          "dry": 13.762292617256595,
+          "irrigation": 174.9999999999994,
+          "terminal": 309.02282149389396,
+          "runoff": 7.704404317859602,
+          "deep": 82.60497716847753,
+          "after_last_application": 31,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 140,
+          "dry": 12.310140863974203,
+          "irrigation": 175.00000000000068,
+          "terminal": 281.65640566782554,
+          "runoff": 10.169410773065557,
+          "deep": 101.30739680161813,
+          "after_last_application": 30,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 141,
+          "dry": 13.177567274250856,
+          "irrigation": 175.00000000000009,
+          "terminal": 291.30881535411766,
+          "runoff": 8.373467242094048,
+          "deep": 92.63438029256712,
+          "after_last_application": 31,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 141,
+          "dry": 13.367198241515128,
+          "irrigation": 174.99999999999991,
+          "terminal": 292.5703848477043,
+          "runoff": 7.684929185725374,
+          "deep": 90.12001715671308,
+          "after_last_application": 31,
+          "max_balance_error_mm": 3.410605131648481e-13,
+          "short_window": false
+        }
+      }
+    },
+    "MaizeChampionGDD": {
+      "2003": {
+        "early": {
+          "days": 83,
+          "dry": 0.0,
+          "irrigation": 175.0,
+          "terminal": 272.4235175274485,
+          "runoff": 1.109233428808705,
+          "deep": 25.017548188008263,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 146,
+          "dry": 3.179865650128011,
+          "irrigation": 175.00000000000014,
+          "terminal": 284.4188515689488,
+          "runoff": 0.5134100890072113,
+          "deep": 8.757464548317268,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 146,
+          "dry": 3.8385804972128925,
+          "irrigation": 174.9999999999994,
+          "terminal": 269.8408580548295,
+          "runoff": 0.4315429101951606,
+          "deep": 4.9956173621224975,
+          "after_last_application": 36,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 88,
+          "dry": 0.13564746356699955,
+          "irrigation": 157.83018867924574,
+          "terminal": 264.81987147240613,
+          "runoff": 0.3618290736849408,
+          "deep": 14.78071669619718,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "shuffle": {
+          "days": 87,
+          "dry": 0.11193686451246714,
+          "irrigation": 135.97770154373927,
+          "terminal": 270.28968873826466,
+          "runoff": 0.007001191338454885,
+          "deep": 7.508367304202451,
+          "after_last_application": 0,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": true
+        },
+        "feedback": {
+          "days": 146,
+          "dry": 3.6840966147574936,
+          "irrigation": 175.0,
+          "terminal": 276.457495140898,
+          "runoff": 0.5495184662483517,
+          "deep": 7.467624305844247,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2004": {
+        "early": {
+          "days": 156,
+          "dry": 13.040209352678584,
+          "irrigation": 175.0,
+          "terminal": 237.97933032943865,
+          "runoff": 4.115514439206903,
+          "deep": 22.501366018352726,
+          "after_last_application": 107,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 156,
+          "dry": 14.079750264775116,
+          "irrigation": 175.00000000000014,
+          "terminal": 247.9336122279987,
+          "runoff": 7.087650068034447,
+          "deep": 54.230813124235986,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 156,
+          "dry": 14.28497000804788,
+          "irrigation": 174.9999999999994,
+          "terminal": 256.69724950600005,
+          "runoff": 7.775361084292784,
+          "deep": 67.01782441220259,
+          "after_last_application": 46,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 156,
+          "dry": 13.701340799372215,
+          "irrigation": 175.00000000000068,
+          "terminal": 242.52394453956688,
+          "runoff": 5.905466474649781,
+          "deep": 42.03207047554754,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 156,
+          "dry": 14.154633142514365,
+          "irrigation": 175.0,
+          "terminal": 249.63476886447916,
+          "runoff": 6.299689135218789,
+          "deep": 54.676776579763185,
+          "after_last_application": 46,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 156,
+          "dry": 14.244783510209626,
+          "irrigation": 174.99999999999994,
+          "terminal": 250.03769345834692,
+          "runoff": 6.107331132638237,
+          "deep": 38.92307866673584,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2005": {
+        "early": {
+          "days": 144,
+          "dry": 4.239781155054532,
+          "irrigation": 175.0,
+          "terminal": 261.4547691425683,
+          "runoff": 12.907082108134496,
+          "deep": 147.81343635707339,
+          "after_last_application": 95,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 144,
+          "dry": 7.350858645481119,
+          "irrigation": 175.00000000000014,
+          "terminal": 227.0981338020499,
+          "runoff": 7.367687592096846,
+          "deep": 107.90501081013898,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 144,
+          "dry": 9.29348181451839,
+          "irrigation": 174.9999999999994,
+          "terminal": 217.14447726281395,
+          "runoff": 7.166649112401539,
+          "deep": 96.48688167359708,
+          "after_last_application": 34,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 144,
+          "dry": 5.928865995549299,
+          "irrigation": 175.00000000000068,
+          "terminal": 240.82525496262664,
+          "runoff": 8.78996861610598,
+          "deep": 122.29538879674713,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 144,
+          "dry": 7.834764196557668,
+          "irrigation": 174.99999999999991,
+          "terminal": 222.4722145928899,
+          "runoff": 7.389129703726643,
+          "deep": 104.54537888162652,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 144,
+          "dry": 8.600356430875143,
+          "irrigation": 175.00000000000003,
+          "terminal": 214.5923031518305,
+          "runoff": 7.079476316825684,
+          "deep": 103.74668166885918,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2006": {
+        "early": {
+          "days": 103,
+          "dry": 2.9154590862221252,
+          "irrigation": 175.0,
+          "terminal": 241.23909352787393,
+          "runoff": 0.757639089786827,
+          "deep": 2.3910264638548804,
+          "after_last_application": 54,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 137,
+          "dry": 11.715334345072229,
+          "irrigation": 175.00000000000014,
+          "terminal": 223.83401084837777,
+          "runoff": 0.26241185515647714,
+          "deep": 0.0,
+          "after_last_application": 27,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 137,
+          "dry": 12.694689134410963,
+          "irrigation": 174.9999999999994,
+          "terminal": 229.35751941530697,
+          "runoff": 0.12795707040917778,
+          "deep": 0.0,
+          "after_last_application": 27,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 137,
+          "dry": 10.600073788067869,
+          "irrigation": 175.00000000000068,
+          "terminal": 221.56419735180663,
+          "runoff": 0.571225604799487,
+          "deep": 0.0,
+          "after_last_application": 27,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 137,
+          "dry": 11.877407713036664,
+          "irrigation": 174.99999999999974,
+          "terminal": 224.37548108469954,
+          "runoff": 0.23174172418594186,
+          "deep": 0.0,
+          "after_last_application": 27,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 137,
+          "dry": 11.30136900922597,
+          "irrigation": 174.99999999999986,
+          "terminal": 220.4327020704493,
+          "runoff": 0.4182459990701116,
+          "deep": 0.0,
+          "after_last_application": 27,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2007": {
+        "early": {
+          "days": 86,
+          "dry": 0.17808087902173725,
+          "irrigation": 175.0,
+          "terminal": 264.89277490411996,
+          "runoff": 16.523699991265538,
+          "deep": 116.55060706485493,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 139,
+          "dry": 7.743804091205603,
+          "irrigation": 175.00000000000014,
+          "terminal": 235.36666673904153,
+          "runoff": 16.787244869683988,
+          "deep": 86.95837642017732,
+          "after_last_application": 29,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 139,
+          "dry": 9.769427698134768,
+          "irrigation": 174.9999999999994,
+          "terminal": 224.96519909490652,
+          "runoff": 16.490647593711113,
+          "deep": 77.62984606446996,
+          "after_last_application": 29,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 139,
+          "dry": 6.148524165148349,
+          "irrigation": 175.00000000000068,
+          "terminal": 249.8079008339887,
+          "runoff": 16.97626267074442,
+          "deep": 97.68658178631196,
+          "after_last_application": 29,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 139,
+          "dry": 7.563006075294121,
+          "irrigation": 175.00000000000006,
+          "terminal": 239.04119849509442,
+          "runoff": 16.901213863034208,
+          "deep": 87.21919716210476,
+          "after_last_application": 29,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 139,
+          "dry": 9.020979934184444,
+          "irrigation": 175.00000000000003,
+          "terminal": 218.87721522735654,
+          "runoff": 16.632756016350914,
+          "deep": 83.74722071439597,
+          "after_last_application": 29,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2008": {
+        "early": {
+          "days": 156,
+          "dry": 6.301671140793298,
+          "irrigation": 175.0,
+          "terminal": 296.33412159748275,
+          "runoff": 6.19800447605789,
+          "deep": 71.03561972849809,
+          "after_last_application": 107,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 156,
+          "dry": 11.510854699022115,
+          "irrigation": 175.00000000000014,
+          "terminal": 251.6630885890564,
+          "runoff": 6.103049003929071,
+          "deep": 37.07358097426827,
+          "after_last_application": 46,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 156,
+          "dry": 12.986698783844401,
+          "irrigation": 174.9999999999994,
+          "terminal": 248.76385874082956,
+          "runoff": 6.698740592591129,
+          "deep": 29.571852147530834,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 156,
+          "dry": 10.253971797612168,
+          "irrigation": 175.00000000000068,
+          "terminal": 251.03319817040597,
+          "runoff": 5.9160293404967135,
+          "deep": 46.637475391179116,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 156,
+          "dry": 11.622113148320599,
+          "irrigation": 175.00000000000009,
+          "terminal": 249.42980656094224,
+          "runoff": 5.901721993539028,
+          "deep": 37.983970290132305,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 156,
+          "dry": 12.171770756551611,
+          "irrigation": 175.00000000000006,
+          "terminal": 241.2754767702293,
+          "runoff": 5.901721993539028,
+          "deep": 34.22637807122178,
+          "after_last_application": 46,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2009": {
+        "early": {
+          "days": 172,
+          "dry": 10.741921338125087,
+          "irrigation": 175.0,
+          "terminal": 236.77439475702622,
+          "runoff": 4.175568865804036,
+          "deep": 120.95631549572649,
+          "after_last_application": 123,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 172,
+          "dry": 13.922404610636697,
+          "irrigation": 175.00000000000014,
+          "terminal": 243.5292696213571,
+          "runoff": 2.8804515690949533,
+          "deep": 67.77684261474882,
+          "after_last_application": 62,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 172,
+          "dry": 14.538882928713171,
+          "irrigation": 174.9999999999994,
+          "terminal": 264.5487800708773,
+          "runoff": 2.9665159346312944,
+          "deep": 57.11855306367129,
+          "after_last_application": 62,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 172,
+          "dry": 12.513882155975534,
+          "irrigation": 175.00000000000068,
+          "terminal": 237.0256538259446,
+          "runoff": 3.237450590637165,
+          "deep": 85.28734906589058,
+          "after_last_application": 62,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 172,
+          "dry": 13.968021074619475,
+          "irrigation": 174.9999999999999,
+          "terminal": 244.3820169442256,
+          "runoff": 2.995057497066216,
+          "deep": 67.37541311099108,
+          "after_last_application": 62,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 172,
+          "dry": 14.16309962156013,
+          "irrigation": 174.99999999999994,
+          "terminal": 247.89988687878545,
+          "runoff": 2.85310325636329,
+          "deep": 63.06147889024286,
+          "after_last_application": 62,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2010": {
+        "early": {
+          "days": 144,
+          "dry": 8.646148906673007,
+          "irrigation": 175.0,
+          "terminal": 233.8885446252121,
+          "runoff": 5.612164558447117,
+          "deep": 57.504368730618665,
+          "after_last_application": 95,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 144,
+          "dry": 11.469361687639665,
+          "irrigation": 175.00000000000014,
+          "terminal": 226.3449689487351,
+          "runoff": 2.3109950916283757,
+          "deep": 24.668017166147298,
+          "after_last_application": 34,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 144,
+          "dry": 12.767637281628696,
+          "irrigation": 174.9999999999994,
+          "terminal": 227.270978253464,
+          "runoff": 2.484673988127328,
+          "deep": 17.49918014217717,
+          "after_last_application": 34,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 144,
+          "dry": 10.13816655100076,
+          "irrigation": 175.00000000000068,
+          "terminal": 227.13216522441436,
+          "runoff": 3.0279663136660013,
+          "deep": 37.85991538361073,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 144,
+          "dry": 11.629235939422399,
+          "irrigation": 174.99999999999994,
+          "terminal": 225.8795619938406,
+          "runoff": 1.8645053640291789,
+          "deep": 26.236007948704426,
+          "after_last_application": 34,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 144,
+          "dry": 11.757438876503002,
+          "irrigation": 174.9999999999999,
+          "terminal": 219.78785172720004,
+          "runoff": 2.1696214929150512,
+          "deep": 20.95653053611807,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        }
+      },
+      "2011": {
+        "early": {
+          "days": 146,
+          "dry": 7.481470943170722,
+          "irrigation": 175.0,
+          "terminal": 226.11194745951607,
+          "runoff": 19.48718273752422,
+          "deep": 127.92004815747883,
+          "after_last_application": 97,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 146,
+          "dry": 10.295610319486679,
+          "irrigation": 175.00000000000014,
+          "terminal": 216.40500237700158,
+          "runoff": 13.199888599316406,
+          "deep": 98.88399554853694,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 146,
+          "dry": 11.694365792732249,
+          "irrigation": 174.9999999999994,
+          "terminal": 213.59899391908056,
+          "runoff": 10.032857370460697,
+          "deep": 87.4862983261567,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 146,
+          "dry": 8.87212769094899,
+          "irrigation": 175.00000000000068,
+          "terminal": 219.46348295722962,
+          "runoff": 16.903599868396622,
+          "deep": 111.1549421567149,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 146,
+          "dry": 10.606254953892478,
+          "irrigation": 174.99999999999983,
+          "terminal": 215.6742605265542,
+          "runoff": 15.047649066213612,
+          "deep": 97.53422786663117,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 146,
+          "dry": 10.464269474682789,
+          "irrigation": 175.00000000000003,
+          "terminal": 214.97582990414674,
+          "runoff": 11.000830247356937,
+          "deep": 96.37312191776806,
+          "after_last_application": 36,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2012": {
+        "early": {
+          "days": 73,
+          "dry": 0.0,
+          "irrigation": 175.0,
+          "terminal": 275.95905093475295,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 24,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 74,
+          "dry": 0.0,
+          "irrigation": 117.72727272727279,
+          "terminal": 279.56984180838293,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "calendar": {
+          "days": 76,
+          "dry": 0.06495217180536877,
+          "irrigation": 93.35334476843883,
+          "terminal": 280.2682863302183,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "reverse": {
+          "days": 73,
+          "dry": 0.0,
+          "irrigation": 146.12349914236736,
+          "terminal": 278.06327300381093,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "shuffle": {
+          "days": 74,
+          "dry": 0.0,
+          "irrigation": 122.59005145797583,
+          "terminal": 279.82741255718645,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "feedback": {
+          "days": 74,
+          "dry": 0.0,
+          "irrigation": 140.26940961151647,
+          "terminal": 279.10046931667614,
+          "runoff": 0.0,
+          "deep": 0.0,
+          "after_last_application": 0,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": true
+        }
+      },
+      "2013": {
+        "early": {
+          "days": 130,
+          "dry": 4.997828500827228,
+          "irrigation": 175.0,
+          "terminal": 227.0963708677578,
+          "runoff": 4.413617229632614,
+          "deep": 57.86448386468156,
+          "after_last_application": 81,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 132,
+          "dry": 6.848776023948536,
+          "irrigation": 175.00000000000014,
+          "terminal": 216.73171924180278,
+          "runoff": 4.413617229632614,
+          "deep": 39.15958066185202,
+          "after_last_application": 22,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 141,
+          "dry": 8.962940976321912,
+          "irrigation": 174.9999999999994,
+          "terminal": 233.94079784969375,
+          "runoff": 4.389949806211252,
+          "deep": 34.57369240517671,
+          "after_last_application": 31,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 129,
+          "dry": 5.6281043075254535,
+          "irrigation": 175.00000000000068,
+          "terminal": 221.70243711433852,
+          "runoff": 4.413617229632614,
+          "deep": 44.79279932827743,
+          "after_last_application": 19,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 132,
+          "dry": 6.9125539249717365,
+          "irrigation": 174.99999999999986,
+          "terminal": 216.080335867463,
+          "runoff": 4.413617229632614,
+          "deep": 38.01009103939294,
+          "after_last_application": 22,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 130,
+          "dry": 6.47770970121056,
+          "irrigation": 175.00000000000014,
+          "terminal": 218.01178748723171,
+          "runoff": 4.413617229632614,
+          "deep": 38.08773169252481,
+          "after_last_application": 20,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        }
+      },
+      "2014": {
+        "early": {
+          "days": 150,
+          "dry": 8.958880808836952,
+          "irrigation": 175.0,
+          "terminal": 240.42743908060464,
+          "runoff": 5.817138839481383,
+          "deep": 96.34112524782263,
+          "after_last_application": 101,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 150,
+          "dry": 12.637774686061789,
+          "irrigation": 175.00000000000014,
+          "terminal": 225.00944117015405,
+          "runoff": 5.421555958648685,
+          "deep": 69.68730607392536,
+          "after_last_application": 40,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 150,
+          "dry": 13.856756630994363,
+          "irrigation": 174.9999999999994,
+          "terminal": 225.7791230899732,
+          "runoff": 4.701349314971726,
+          "deep": 56.93389962552674,
+          "after_last_application": 40,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 150,
+          "dry": 10.904253816916922,
+          "irrigation": 175.00000000000068,
+          "terminal": 229.59358676096977,
+          "runoff": 5.844218295488625,
+          "deep": 84.99769429396004,
+          "after_last_application": 40,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 150,
+          "dry": 12.500001533899395,
+          "irrigation": 174.99999999999994,
+          "terminal": 225.98142657716463,
+          "runoff": 5.468973102359951,
+          "deep": 71.17796745999844,
+          "after_last_application": 40,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 150,
+          "dry": 12.956689432802895,
+          "irrigation": 175.00000000000006,
+          "terminal": 223.48183756985432,
+          "runoff": 5.308690389875765,
+          "deep": 67.94163323904044,
+          "after_last_application": 40,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2015": {
+        "early": {
+          "days": 147,
+          "dry": 4.028598579424236,
+          "irrigation": 175.0,
+          "terminal": 279.61078122570717,
+          "runoff": 22.949904278086173,
+          "deep": 204.90635216215958,
+          "after_last_application": 98,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 147,
+          "dry": 8.236821064851286,
+          "irrigation": 175.00000000000014,
+          "terminal": 225.62199788180132,
+          "runoff": 16.88928723589178,
+          "deep": 149.34515223486017,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 147,
+          "dry": 9.358110569026852,
+          "irrigation": 174.9999999999994,
+          "terminal": 229.7710349256697,
+          "runoff": 15.882761877003778,
+          "deep": 133.71339861583562,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 147,
+          "dry": 6.183745520807554,
+          "irrigation": 175.00000000000068,
+          "terminal": 228.66352218480702,
+          "runoff": 19.891676082325287,
+          "deep": 168.85867747461376,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 147,
+          "dry": 8.518193909424667,
+          "irrigation": 175.0,
+          "terminal": 224.08047325943127,
+          "runoff": 13.573587935952732,
+          "deep": 153.16012982726437,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 147,
+          "dry": 9.22404859782451,
+          "irrigation": 175.00000000000009,
+          "terminal": 224.0428419275833,
+          "runoff": 13.700023239266383,
+          "deep": 136.27453347896366,
+          "after_last_application": 37,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      },
+      "2016": {
+        "early": {
+          "days": 87,
+          "dry": 0.1849160870676084,
+          "irrigation": 175.0,
+          "terminal": 264.5769079179286,
+          "runoff": 4.906819348389173,
+          "deep": 73.50003405149634,
+          "after_last_application": 38,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 144,
+          "dry": 7.188040106061364,
+          "irrigation": 175.00000000000014,
+          "terminal": 245.89241468467847,
+          "runoff": 2.965200992296758,
+          "deep": 38.22414962219644,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 144,
+          "dry": 10.132427342531182,
+          "irrigation": 174.9999999999994,
+          "terminal": 229.3606456756316,
+          "runoff": 2.8860261780626355,
+          "deep": 29.050845260946275,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 144,
+          "dry": 5.3313449992721464,
+          "irrigation": 175.00000000000068,
+          "terminal": 264.79964398267896,
+          "runoff": 3.1592580648575446,
+          "deep": 49.82400046195475,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 144,
+          "dry": 7.40324328272901,
+          "irrigation": 175.00000000000006,
+          "terminal": 245.18771835207767,
+          "runoff": 2.969250966703872,
+          "deep": 42.304210518000076,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 144,
+          "dry": 8.53305030225247,
+          "irrigation": 175.00000000000003,
+          "terminal": 234.23341088752989,
+          "runoff": 2.8951450100862504,
+          "deep": 33.17989278635755,
+          "after_last_application": 34,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        }
+      },
+      "2017": {
+        "early": {
+          "days": 88,
+          "dry": 0.19684825120296598,
+          "irrigation": 175.0,
+          "terminal": 263.50319151613445,
+          "runoff": 1.4558487881390696,
+          "deep": 52.16275980566954,
+          "after_last_application": 39,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": true
+        },
+        "uniform": {
+          "days": 143,
+          "dry": 5.328821938517475,
+          "irrigation": 175.00000000000014,
+          "terminal": 279.4273961839551,
+          "runoff": 1.617785170415768,
+          "deep": 30.62029132689517,
+          "after_last_application": 33,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 143,
+          "dry": 6.844842213163249,
+          "irrigation": 174.9999999999994,
+          "terminal": 273.65573996173526,
+          "runoff": 2.1616321989887517,
+          "deep": 23.878250359449474,
+          "after_last_application": 33,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 143,
+          "dry": 3.8294163412215583,
+          "irrigation": 175.00000000000068,
+          "terminal": 280.7200371378699,
+          "runoff": 1.2782237578542945,
+          "deep": 38.17364634277931,
+          "after_last_application": 33,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 143,
+          "dry": 5.135737378085898,
+          "irrigation": 175.00000000000003,
+          "terminal": 284.6834322046078,
+          "runoff": 1.663469504021808,
+          "deep": 29.535105378839205,
+          "after_last_application": 33,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 143,
+          "dry": 5.578103375937347,
+          "irrigation": 174.9999999999999,
+          "terminal": 265.71490190482507,
+          "runoff": 1.2782237578542945,
+          "deep": 30.073015912268687,
+          "after_last_application": 33,
+          "max_balance_error_mm": 1.1368683772161603e-13,
+          "short_window": false
+        }
+      },
+      "2018": {
+        "early": {
+          "days": 125,
+          "dry": 7.1116171393828225,
+          "irrigation": 175.0,
+          "terminal": 216.644857258549,
+          "runoff": 13.46902742216321,
+          "deep": 118.30349372238031,
+          "after_last_application": 76,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "uniform": {
+          "days": 138,
+          "dry": 11.231008270515904,
+          "irrigation": 175.00000000000014,
+          "terminal": 209.83793994505285,
+          "runoff": 8.495497729722905,
+          "deep": 91.05037503885723,
+          "after_last_application": 28,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "calendar": {
+          "days": 138,
+          "dry": 12.25687807408982,
+          "irrigation": 174.9999999999994,
+          "terminal": 214.25513638391652,
+          "runoff": 7.528089967527296,
+          "deep": 82.45725236419479,
+          "after_last_application": 28,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        },
+        "reverse": {
+          "days": 131,
+          "dry": 9.265770847010764,
+          "irrigation": 175.00000000000068,
+          "terminal": 214.21473901054546,
+          "runoff": 9.793420898550114,
+          "deep": 101.60357730262213,
+          "after_last_application": 21,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "shuffle": {
+          "days": 138,
+          "dry": 11.26005173529803,
+          "irrigation": 175.00000000000009,
+          "terminal": 209.1965044519549,
+          "runoff": 8.164918527595793,
+          "deep": 92.51262151963002,
+          "after_last_application": 28,
+          "max_balance_error_mm": 2.2737367544323206e-13,
+          "short_window": false
+        },
+        "feedback": {
+          "days": 138,
+          "dry": 11.60311943175951,
+          "irrigation": 174.99999999999991,
+          "terminal": 208.70037267842693,
+          "runoff": 7.589639140208507,
+          "deep": 89.98074444321965,
+          "after_last_application": 28,
+          "max_balance_error_mm": 1.7053025658242404e-13,
+          "short_window": false
+        }
+      }
+    }
+  }
+}

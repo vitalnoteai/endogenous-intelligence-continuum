@@ -97,7 +97,7 @@ def trace(bundle, domain, arm):
     return dict(zip(labels, sites, strict=True))
 
 
-def run(bundle):
+def run(bundle, worker=__file__):
     with bundle.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != capture.run_native.P["owner_archive_sha256"]:
             raise ValueError("Owner bundle mismatch")
@@ -111,7 +111,7 @@ def run(bundle):
             arms = ["reference", "probe"] if d in capture.run_native.P["cases"] else ["both"]
             for arm in arms:
                 out = Path(scratch) / (d + arm + ".json")
-                subprocess.run([sys.executable, "-B", __file__, str(bundle), "--worker", d, arm, str(out)],
+                subprocess.run([sys.executable, "-B", worker, str(bundle), "--worker", d, arm, str(out)],
                                check=True, env=env, timeout=600)
                 row.update(capture.read(out))
             rows.append(row)
