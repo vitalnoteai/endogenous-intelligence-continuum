@@ -1,0 +1,22 @@
+{
+  "intent": "Separate price changes from physical service, and separately test the reporting horizon for fixed overhead.",
+  "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "seed": 314159,
+  "prior_information": "The earlier six-day D12 and base labor-price D22 paired aggregate results are known. Source inspection found a fixed 120/365 allocation in D12 and separate electricity, labor and per-box charges in D22. This is a registered accounting diagnostic on those incumbent models.",
+  "D12": {
+    "offer_count": 40,
+    "nominal_cohort_days": [6, 120],
+    "variable_cost_multipliers": [1, 1.1],
+    "matched": "Within each cohort, replay identical organ offers, original selected design and normal scenario. Compare complete original cost, source-accumulated accepted-case costs, annual overlay, applied period overhead, source service counts, operating-room and staff use.",
+    "falsifiers": "A variable cost ratio other than 1.1 beyond floating roundoff, a changed overhead across any cell, different offers or changed resource use within a price comparison falsifies the associated pricing or invariance hypothesis.",
+    "sensitivity": "Show what the overhead would be under a distinct allocation of nominal cohort days divided by 365. A difference is a time-boundary sensitivity and carries no claim about the correct commercial contract."
+  },
+  "D22": {
+    "electricity_rate_factors": [1, 1.25],
+    "labor_rate_factors": [1, 1.1],
+    "matched": "Use the registered selected configuration, the same first generated manifest and seed, and the original undisturbed full-year plus tail simulator. Keep equipment, service rules, tariffs outside the perturbed component and the per-box charge fixed.",
+    "falsifiers": "Reconcile original OPEX to labor hours times labor rate, energy times electricity rate and per-box charges. Changes in physical resources or departures on the identical manifest, or a non-additive tariff interaction, refute pure price attribution on these cells."
+  },
+  "numerical_tolerances": {"money_usd": 0.000001, "physical_absolute": 1e-8, "relative": 1e-12},
+  "scope": "Model prices and resource consumption only. No deployed tariff, financial return, clinical decision or competitive superiority endpoint."
+}
