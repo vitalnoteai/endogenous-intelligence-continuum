@@ -1,0 +1,9 @@
+{
+  "scope": "Additional prospective diagnostic after reviewing the unmodified publisher example. The first experiment's frozen source and results are preserved.",
+  "observed_problem": "The source comment describes choice 3 as custom dispatch and notes prior testing under 7.1.0. The 8.0.0 Battery module reference defines choice 3 as ManualDispatch, and choice 2 as InputBatteryPower for both meter positions.",
+  "documentation": "https://nrel-pysam.readthedocs.io/en/latest/modules/Battery.html#PySAM.Battery.Battery.BatteryDispatch.batt_dispatch_choice",
+  "one_change": "Replace exactly one literal assignment in the hash-pinned published Python example, battery.BatteryDispatch.batt_dispatch_choice = 3, with battery.BatteryDispatch.batt_dispatch_choice = 2. Keep every other byte, initial setting, duration, waveform, evaluator and wheel unchanged.",
+  "endpoint": "Report the original preregistered direction-specific annual AC command, realization, unmet and excess quantities, terminal and initial state and the complete hourly trace. Require matching waveform fingerprints across the two dispatch settings and exact replay in two fresh processes. No assumed success threshold for tracking or superiority.",
+  "baseline_protocol_sha256": "339b8290683fabd759bbfde3f92dc0219177827ec4518381f6973a8c9abda471",
+  "external_competitive_acceptance": false
+}
