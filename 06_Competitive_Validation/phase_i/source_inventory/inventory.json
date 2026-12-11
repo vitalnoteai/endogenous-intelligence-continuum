@@ -1,0 +1,4804 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "Authenticated static source metadata. No simulation or competitor execution is performed.",
+  "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "bundle_bytes": 183539316,
+  "public_inputs_sha256": {
+    "execution_registry.csv": "552e6d4c958d1032262ccf7c31dc3d03d8bf2afa81f4511f979b2ac55463d942",
+    "Thirty_Domain_Atlas.csv": "4512a6a53150f339d3c650adbf84fed07850a37e1ea277f1a219d029a4020cda",
+    "Domain_Source_Crosswalk.csv": "69db1d3470c117996c78c8345a6e540c71db18a3a51ceb95adb1476ff8d1edb5"
+  },
+  "ontology": {
+    "release": "BCSO-UBSRL-RC-2.2",
+    "canonical_payload_sha256": "97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1",
+    "terms": {
+      "BCSO:0004": "System boundary",
+      "BCSO:0265": "Causal transport test",
+      "P005": "ReserveAdequate",
+      "P006": "EvidenceSufficient",
+      "P009": "Recovered",
+      "P013": "ReplayValid",
+      "P018": "MechanismMatched"
+    },
+    "use": "Reference vocabulary for evidence appraisal. No native binding, predicate execution, conformance or transfer follows from the association."
+  },
+  "historical_handoff": {
+    "file_manifest_sha256": "f57bfb9a7c31371addff4b59cf399e3f71ad1a876058879f96f4f4c2200c5054",
+    "declared_archives": [
+      {
+        "domain_id": "D24",
+        "archive_sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056",
+        "matches_registered_archive": false
+      },
+      {
+        "domain_id": "D25",
+        "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+        "matches_registered_archive": true
+      },
+      {
+        "domain_id": "D28",
+        "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+        "matches_registered_archive": true
+      },
+      {
+        "domain_id": "D29",
+        "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+        "matches_registered_archive": true
+      },
+      {
+        "domain_id": "D30",
+        "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+        "matches_registered_archive": true
+      }
+    ],
+    "separate_master_audit_sha256": "f777851f6d7aa205fbf7ccb1ded3c535451700a83222a07f7c1dd7a86a7b01ef",
+    "master_audit_sections": [
+      "archive_integrity",
+      "limitations",
+      "recomputed_evidence",
+      "research_status",
+      "source_member_provenance"
+    ],
+    "conclusion": "The earlier handoff identifies five simulator archives, including the D24 packaging variant. The separate master evidence audit indexes evidence. The newly supplied bundle establishes original archive and kernel identity for all 30 registrations."
+  },
+  "domains": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+      "kernel_member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/agent.py",
+      "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "atlas_source_document": "BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "scope": "Offline agent request, memory interface and finite action budget",
+      "named_definitions_available_in_kernel": 4,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "Agent.__init__",
+          "defined_line": 18,
+          "visible_parameters": [
+            "self",
+            "ontology",
+            "memory",
+            "llm"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "Agent.ask",
+          "defined_line": 75,
+          "visible_parameters": [
+            "self",
+            "user"
+          ],
+          "direct_calls_within_selection": [
+            "Agent._offline"
+          ]
+        },
+        {
+          "name": "Agent._offline",
+          "defined_line": 44,
+          "visible_parameters": [
+            "self",
+            "user",
+            "trace"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "user",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 25,
+            "parameter": 24,
+            "string_key_or_label": 91
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "memory",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 20,
+            "name": 20,
+            "parameter": 18
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "trace",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 78,
+            "parameter": 24,
+            "string_key_or_label": 124
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "action_budget_initial",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 82
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "remaining_action_budget",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 120
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "trace",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 78,
+            "parameter": 24,
+            "string_key_or_label": 124
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        ".llm",
+        ".memory",
+        ".ontology",
+        ".tools",
+        "__future__",
+        "datetime",
+        "json",
+        "pathlib",
+        "re",
+        "uuid"
+      ],
+      "evidence_gap": "This kernel alone does not demonstrate improvement on unseen engineering problems."
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "kernel_member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "atlas_source_document": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "scope": "Shared profile-based transition, reserve and demand model",
+      "shared_profile": {
+        "index": 0,
+        "name": "AI service operations",
+        "unit": "requests",
+        "mode": "queued",
+        "source_line": 40
+      },
+      "named_definitions_available_in_kernel": 12,
+      "named_definitions_in_view": 10,
+      "procedures": [
+        {
+          "name": "signal",
+          "defined_line": 78,
+          "visible_parameters": [
+            "p",
+            "t",
+            "rng",
+            "noiseless"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "transition",
+          "defined_line": 92,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "a"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "available_actions",
+          "defined_line": 129,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "stage_score",
+          "defined_line": 148,
+          "visible_parameters": [
+            "p",
+            "o"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "decide",
+          "defined_line": 159,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "policy"
+          ],
+          "direct_calls_within_selection": [
+            "predictive_search"
+          ]
+        },
+        {
+          "name": "predictive_search",
+          "defined_line": 181,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "horizon",
+            "beam_width"
+          ],
+          "direct_calls_within_selection": [
+            "available_actions",
+            "signal",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "simulate",
+          "defined_line": 204,
+          "visible_parameters": [
+            "p",
+            "demands",
+            "policy",
+            "record"
+          ],
+          "direct_calls_within_selection": [
+            "decide",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "sample_demands",
+          "defined_line": 243,
+          "visible_parameters": [
+            "p",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "signal"
+          ]
+        },
+        {
+          "name": "upgrade",
+          "defined_line": 248,
+          "visible_parameters": [
+            "p",
+            "capacity_pct",
+            "reserve_pct",
+            "refill_pct",
+            "wear_pct"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "paired_mean_ci",
+          "defined_line": 268,
+          "visible_parameters": [
+            "values",
+            "seed",
+            "rounds"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 47
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 48
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 49
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.burden",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 50
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 54
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 55
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.capacity",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 25
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.reserve_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 26
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.recharge_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 28
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "final_reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "string_key_or_label": 236
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 250
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "csv",
+        "dataclasses",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "statistics",
+        "typing"
+      ],
+      "evidence_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence."
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "kernel_member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "atlas_source_document": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "scope": "Shared profile-based transition, reserve and demand model",
+      "shared_profile": {
+        "index": 1,
+        "name": "Islanded electrical microgrid",
+        "unit": "MWh",
+        "mode": "instantaneous",
+        "source_line": 41
+      },
+      "named_definitions_available_in_kernel": 12,
+      "named_definitions_in_view": 10,
+      "procedures": [
+        {
+          "name": "signal",
+          "defined_line": 78,
+          "visible_parameters": [
+            "p",
+            "t",
+            "rng",
+            "noiseless"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "transition",
+          "defined_line": 92,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "a"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "available_actions",
+          "defined_line": 129,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "stage_score",
+          "defined_line": 148,
+          "visible_parameters": [
+            "p",
+            "o"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "decide",
+          "defined_line": 159,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "policy"
+          ],
+          "direct_calls_within_selection": [
+            "predictive_search"
+          ]
+        },
+        {
+          "name": "predictive_search",
+          "defined_line": 181,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "horizon",
+            "beam_width"
+          ],
+          "direct_calls_within_selection": [
+            "available_actions",
+            "signal",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "simulate",
+          "defined_line": 204,
+          "visible_parameters": [
+            "p",
+            "demands",
+            "policy",
+            "record"
+          ],
+          "direct_calls_within_selection": [
+            "decide",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "sample_demands",
+          "defined_line": 243,
+          "visible_parameters": [
+            "p",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "signal"
+          ]
+        },
+        {
+          "name": "upgrade",
+          "defined_line": 248,
+          "visible_parameters": [
+            "p",
+            "capacity_pct",
+            "reserve_pct",
+            "refill_pct",
+            "wear_pct"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "paired_mean_ci",
+          "defined_line": 268,
+          "visible_parameters": [
+            "values",
+            "seed",
+            "rounds"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 47
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 48
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 49
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.burden",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 50
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 54
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 55
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.capacity",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 25
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.reserve_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 26
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.recharge_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 28
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "final_reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "string_key_or_label": 236
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 250
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "csv",
+        "dataclasses",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "statistics",
+        "typing"
+      ],
+      "evidence_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence."
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "kernel_member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "atlas_source_document": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "scope": "Shared profile-based transition, reserve and demand model",
+      "shared_profile": {
+        "index": 2,
+        "name": "Water distribution network",
+        "unit": "m3",
+        "mode": "instantaneous",
+        "source_line": 42
+      },
+      "named_definitions_available_in_kernel": 12,
+      "named_definitions_in_view": 10,
+      "procedures": [
+        {
+          "name": "signal",
+          "defined_line": 78,
+          "visible_parameters": [
+            "p",
+            "t",
+            "rng",
+            "noiseless"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "transition",
+          "defined_line": 92,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "a"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "available_actions",
+          "defined_line": 129,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "stage_score",
+          "defined_line": 148,
+          "visible_parameters": [
+            "p",
+            "o"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "decide",
+          "defined_line": 159,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "policy"
+          ],
+          "direct_calls_within_selection": [
+            "predictive_search"
+          ]
+        },
+        {
+          "name": "predictive_search",
+          "defined_line": 181,
+          "visible_parameters": [
+            "p",
+            "s",
+            "d",
+            "t",
+            "horizon",
+            "beam_width"
+          ],
+          "direct_calls_within_selection": [
+            "available_actions",
+            "signal",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "simulate",
+          "defined_line": 204,
+          "visible_parameters": [
+            "p",
+            "demands",
+            "policy",
+            "record"
+          ],
+          "direct_calls_within_selection": [
+            "decide",
+            "stage_score",
+            "transition"
+          ]
+        },
+        {
+          "name": "sample_demands",
+          "defined_line": 243,
+          "visible_parameters": [
+            "p",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "signal"
+          ]
+        },
+        {
+          "name": "upgrade",
+          "defined_line": 248,
+          "visible_parameters": [
+            "p",
+            "capacity_pct",
+            "reserve_pct",
+            "refill_pct",
+            "wear_pct"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "paired_mean_ci",
+          "defined_line": 268,
+          "visible_parameters": [
+            "values",
+            "seed",
+            "rounds"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 47
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.q_routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 48
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 49
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.burden",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 50
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.critical",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 54
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Demand.routine",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 55
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.capacity",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 25
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.reserve_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 26
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Profile.recharge_cap",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "declared_class_field": 28
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "final_reserve",
+          "unit": "profile_unit",
+          "unit_basis": "shared native profile label; analyst mapping to quantity",
+          "occurrence_lines": {
+            "string_key_or_label": 236
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 250
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "csv",
+        "dataclasses",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "statistics",
+        "typing"
+      ],
+      "evidence_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence."
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+      "kernel_member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+      "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "atlas_source_document": "BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "scope": "Aggregate freshwater storage, recovery, allocation and energy",
+      "named_definitions_available_in_kernel": 10,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "inflows",
+          "defined_line": 56,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "allocate",
+          "defined_line": 60,
+          "visible_parameters": [
+            "raw_budget",
+            "needs",
+            "eta",
+            "credit"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "step",
+          "defined_line": 80,
+          "visible_parameters": [
+            "st",
+            "inflow",
+            "design",
+            "reserve",
+            "quality_index",
+            "stress"
+          ],
+          "direct_calls_within_selection": [
+            "allocate"
+          ]
+        },
+        {
+          "name": "quality_series",
+          "defined_line": 146,
+          "visible_parameters": [
+            "n",
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 149,
+          "visible_parameters": [
+            "flows",
+            "design",
+            "reserve",
+            "quality",
+            "stress",
+            "rows"
+          ],
+          "direct_calls_within_selection": [
+            "quality_series",
+            "step"
+          ]
+        },
+        {
+          "name": "dominates",
+          "defined_line": 183,
+          "visible_parameters": [
+            "a",
+            "b",
+            "keys",
+            "tol"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "State.reservoir",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 50
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.reclaimed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 51
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.flex_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 52
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.burden",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 53
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Design.reuse_cap",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 28
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Design.storage_plus",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 32
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "raw_budget",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 104,
+            "parameter": 60
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "energy_gwh",
+          "unit": "GWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 168,
+            "string_key_or_label": 168
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "discharge_1e8_m3",
+          "unit": "1e8_m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 58
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "ending_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 164
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "pathlib"
+      ],
+      "evidence_gap": "These reservoir endpoints do not establish a matched operational reservoir controller comparison."
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "kernel_member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+      "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "atlas_source_document": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "scope": "Historical material selection and grouped prediction",
+      "named_definitions_available_in_kernel": 11,
+      "named_definitions_in_view": 11,
+      "procedures": [
+        {
+          "name": "dataset",
+          "defined_line": 27,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "metrics",
+          "defined_line": 34,
+          "visible_parameters": [
+            "X"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "physical_gates",
+          "defined_line": 50,
+          "visible_parameters": [
+            "X"
+          ],
+          "direct_calls_within_selection": [
+            "metrics"
+          ]
+        },
+        {
+          "name": "exact_recipe_key",
+          "defined_line": 57,
+          "visible_parameters": [
+            "X"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "split_groups",
+          "defined_line": 61,
+          "visible_parameters": [
+            "df",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "exact_recipe_key"
+          ]
+        },
+        {
+          "name": "fit_strength_models",
+          "defined_line": 75,
+          "visible_parameters": [
+            "df",
+            "tr",
+            "va"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "select_from_pool",
+          "defined_line": 101,
+          "visible_parameters": [
+            "X",
+            "candidate_indices",
+            "pred",
+            "target",
+            "policy",
+            "margin"
+          ],
+          "direct_calls_within_selection": [
+            "metrics",
+            "physical_gates"
+          ]
+        },
+        {
+          "name": "comparative_trial",
+          "defined_line": 124,
+          "visible_parameters": [
+            "df",
+            "model",
+            "margin",
+            "test_idx",
+            "episodes",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "metrics",
+            "select_from_pool"
+          ]
+        },
+        {
+          "name": "measured_dominance",
+          "defined_line": 146,
+          "visible_parameters": [
+            "df"
+          ],
+          "direct_calls_within_selection": [
+            "metrics",
+            "physical_gates"
+          ]
+        },
+        {
+          "name": "run",
+          "defined_line": 165,
+          "visible_parameters": [
+            "output"
+          ],
+          "direct_calls_within_selection": [
+            "comparative_trial",
+            "dataset",
+            "exact_recipe_key",
+            "fit_strength_models",
+            "measured_dominance",
+            "metrics",
+            "split_groups"
+          ]
+        },
+        {
+          "name": "recommend",
+          "defined_line": 219,
+          "visible_parameters": [
+            "target_mpa",
+            "priority",
+            "data_bank"
+          ],
+          "direct_calls_within_selection": [
+            "metrics",
+            "physical_gates"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "candidate_indices",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 102,
+            "parameter": 101
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "pred",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 126,
+            "parameter": 101
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "margin",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 104,
+            "parameter": 101
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "test_idx",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 126,
+            "parameter": 124
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "binder_kg_m3",
+          "unit": "kg/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 53,
+            "string_key_or_label": 41
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "cement_kg_m3",
+          "unit": "kg/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 19
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "water_kg_m3",
+          "unit": "kg/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 142,
+            "keyword_argument": 136,
+            "string_key_or_label": 19
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "historic_strength_mpa",
+          "unit": "MPa",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 233
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost_proxy_usd_m3",
+          "unit": "USD/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 228,
+            "string_key_or_label": 45
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "gwp_proxy_kgco2e_m3",
+          "unit": "kgCO2e/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 227,
+            "string_key_or_label": 46
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "base64",
+        "csv",
+        "dataclasses",
+        "datetime",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pandas",
+        "pathlib",
+        "sklearn",
+        "sklearn.ensemble",
+        "sklearn.metrics",
+        "sklearn.model_selection",
+        "sklearn.neighbors",
+        "sklearn.pipeline",
+        "sklearn.preprocessing",
+        "typing"
+      ],
+      "evidence_gap": "Measured historical strength and proxy economic or environmental endpoints have distinct evidentiary status. The selector has no physical trajectory."
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "kernel_member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "atlas_source_document": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "scope": "Aggregate hospital operations, queues, resources and finances",
+      "named_definitions_available_in_kernel": 10,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "environmental_sequence",
+          "defined_line": 128,
+          "visible_parameters": [
+            "seed",
+            "steps",
+            "stress"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "_draw_ordered",
+          "defined_line": 147,
+          "visible_parameters": [
+            "state",
+            "demand",
+            "design",
+            "late"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "_clamp",
+          "defined_line": 163,
+          "visible_parameters": [
+            "x",
+            "lo",
+            "hi"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 165,
+          "visible_parameters": [
+            "design",
+            "environment",
+            "return_trace",
+            "params"
+          ],
+          "direct_calls_within_selection": [
+            "_clamp",
+            "_draw_ordered"
+          ]
+        },
+        {
+          "name": "score",
+          "defined_line": 326,
+          "visible_parameters": [
+            "m",
+            "baseline"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "enumerate_designs",
+          "defined_line": 351,
+          "visible_parameters": [
+            "budget"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "State.ward",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 36
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.icu",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 37
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.ed_queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 38
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.lab_queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 41
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.auth_queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 42
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "State.doc_queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 43
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Weather.arrivals",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 53
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "State.supplies",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 44
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "State.reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 47
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "State.staff_burden",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 46
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Totals.overtime_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 71
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "net_contribution_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 338
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "operating_expenses_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 336
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "facilities_disruption_shifts",
+          "unit": "shifts",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 187,
+            "name": 76,
+            "string_key_or_label": 335
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        ".cdi",
+        "__future__",
+        "dataclasses",
+        "itertools",
+        "math",
+        "random",
+        "typing"
+      ],
+      "evidence_gap": "Hospital-specific calibration, observed staffing trajectories and independent operational validation remain distinct from the model."
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+      "kernel_member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+      "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "atlas_source_document": "BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "scope": "Ambulance demand, service resources and response times",
+      "named_definitions_available_in_kernel": 2,
+      "named_definitions_in_view": 2,
+      "procedures": [
+        {
+          "name": "simulate",
+          "defined_line": 13,
+          "visible_parameters": [
+            "seed",
+            "hours",
+            "detail"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "execute",
+          "defined_line": 162,
+          "visible_parameters": [],
+          "direct_calls_within_selection": [
+            "simulate"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 15,
+            "parameter": 13,
+            "string_key_or_label": 143
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "load",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 135
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 98,
+            "string_key_or_label": 203
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "ambulance_capital_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 137
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "loaded_annual_fte_usd",
+          "unit": "USD/year",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 136
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "mean_response_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 144
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "p90_response_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 144
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "hospital_offload_mean_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 153
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "csv",
+        "hashlib",
+        "heapq",
+        "itertools",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "statistics",
+        "sys"
+      ],
+      "evidence_gap": "Real incident-level response, deployment feasibility and validated site-specific costs require independent inputs."
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+      "kernel_member": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+      "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "atlas_source_document": "BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "scope": "Public-health service staffing, ordinary workflow queues and operating cost only",
+      "named_definitions_available_in_kernel": 6,
+      "named_definitions_in_view": 1,
+      "procedures": [
+        {
+          "name": "sim",
+          "defined_line": 141,
+          "visible_parameters": [
+            "d",
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 85,
+            "parameter": 84,
+            "string_key_or_label": 276
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "daily_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 151
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "baseline_mean_annual_FTE_cost_usd",
+          "unit": "USD/year",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 21
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "network_fixed_daily_usd",
+          "unit": "USD/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 22
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "investigator_backlog_day_mean",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 286
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "measured_operating_cost_usd_day",
+          "unit": "USD/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 290
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib"
+      ],
+      "evidence_gap": "The service-resource inventory does not establish real operating costs or site-calibrated queue performance."
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+      "kernel_member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+      "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "atlas_source_document": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "scope": "Pharmacy inventory and staff/logistics capacity",
+      "named_definitions_available_in_kernel": 13,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "inventory_snapshot",
+          "defined_line": 259,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "dispatch_graph",
+          "defined_line": 261,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "eval_run",
+          "defined_line": 285,
+          "visible_parameters": [
+            "scenario",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "inventory_snapshot"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "Request.time",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 205
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Request.ward",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 205
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Request.priority",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 205
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "stock",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 235
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "courier_hours_allocated",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 541
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "pharmacist_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 540
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "staff_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 537
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "availability_pct",
+          "unit": "%",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 532
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "p95_ready_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 534
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "recovery_hours_after_supply_restored",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 548
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "heapq",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "random",
+        "sqlite3"
+      ],
+      "evidence_gap": "Site demand, realized labor, courier conditions and observed recovery need independent validation."
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+      "kernel_member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+      "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "atlas_source_document": "BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "scope": "Care delivery scheduling and nursing workload",
+      "named_definitions_available_in_kernel": 6,
+      "named_definitions_in_view": 4,
+      "procedures": [
+        {
+          "name": "source_trace",
+          "defined_line": 81,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "random_panel",
+          "defined_line": 113,
+          "visible_parameters": [
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 131,
+          "visible_parameters": [
+            "arch",
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": [
+            "random_panel"
+          ]
+        },
+        {
+          "name": "objective",
+          "defined_line": 380,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 391,
+            "name": 97,
+            "parameter": 96,
+            "string_key_or_label": 347
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "initial_reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 109
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "effective_rn_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 337
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "productive_hours_weekly_per_fte",
+          "unit": "h/week/FTE",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 22
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "unused_rn_capacity_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 237
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "patient_burden_minutes_per_patient_week",
+          "unit": "min/patient/week",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 356
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "csv",
+        "dataclasses",
+        "functools",
+        "hashlib",
+        "json",
+        "numpy",
+        "pathlib"
+      ],
+      "evidence_gap": "A modeled care workload and its resource index do not supply independent patient-outcome validation."
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+      "kernel_member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+      "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "atlas_source_document": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "scope": "Clinical service logistics, staffing and transportation",
+      "named_definitions_available_in_kernel": 13,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "transport_time",
+          "defined_line": 257,
+          "visible_parameters": [
+            "d",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 285,
+          "visible_parameters": [
+            "design",
+            "scenario"
+          ],
+          "direct_calls_within_selection": [
+            "transport_time"
+          ]
+        },
+        {
+          "name": "save_rows",
+          "defined_line": 508,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 623,
+            "name": 195,
+            "parameter": 194,
+            "string_key_or_label": 608
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 623,
+            "name": 519,
+            "parameter": 194,
+            "string_key_or_label": 608
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "staff_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 482
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "transport_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 470,
+            "keyword_argument": 308,
+            "name": 123
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "postoperative_nursing_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 314,
+            "name": 139
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "total_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 485
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "excess_backlog_persistence_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 606
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "bisect",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "pathlib",
+        "random",
+        "sqlite3",
+        "statistics"
+      ],
+      "evidence_gap": "Actual transplant-network operating conditions, resource use and observed recovery require independent evidence."
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+      "kernel_member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+      "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "atlas_source_document": "BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "scope": "Electrical supply, power flow and energy adequacy",
+      "named_definitions_available_in_kernel": 18,
+      "named_definitions_in_view": 7,
+      "procedures": [
+        {
+          "name": "build_grid",
+          "defined_line": 241,
+          "visible_parameters": [
+            "nodes",
+            "mode",
+            "params",
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "directed_incidence",
+          "defined_line": 267,
+          "visible_parameters": [
+            "n",
+            "lines"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "operating_point",
+          "defined_line": 272,
+          "visible_parameters": [
+            "grid",
+            "scenario",
+            "time_h",
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "dispatch",
+          "defined_line": 311,
+          "visible_parameters": [
+            "grid",
+            "scenario",
+            "time_h",
+            "seed",
+            "return_detail"
+          ],
+          "direct_calls_within_selection": [
+            "directed_incidence",
+            "operating_point"
+          ]
+        },
+        {
+          "name": "ac_check",
+          "defined_line": 422,
+          "visible_parameters": [
+            "grid",
+            "detail"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "evaluate",
+          "defined_line": 514,
+          "visible_parameters": [
+            "grid",
+            "bank_seed",
+            "fast"
+          ],
+          "direct_calls_within_selection": [
+            "dispatch"
+          ]
+        },
+        {
+          "name": "eligible_ac",
+          "defined_line": 574,
+          "visible_parameters": [
+            "grid",
+            "scenarios"
+          ],
+          "direct_calls_within_selection": [
+            "ac_check",
+            "dispatch"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "Grid.nodes",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 40
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Grid.lines",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 41
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "load",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 275,
+            "string_key_or_label": 441
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "capacity_GW",
+          "unit": "GW",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 351,
+            "string_key_or_label": 255
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "storage_GWh",
+          "unit": "GWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 104,
+            "string_key_or_label": 132
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "fuel_cost_USD_MWh",
+          "unit": "USD/MWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 336,
+            "string_key_or_label": 130
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "EENS_GWh",
+          "unit": "GWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 392
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "AC_min_V_pu",
+          "unit": "pu",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 479
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "os",
+        "pandas",
+        "pathlib",
+        "scipy.linalg",
+        "scipy.optimize",
+        "scipy.sparse",
+        "scipy.sparse.csgraph"
+      ],
+      "evidence_gap": "Network mapping, dispatch constraints and matched operational/AC feasibility need case-specific verification."
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "archive_sha256": "0b077d491ea33b5c3be11b72d207494078b5f3a0c779181035aed14100c57bb2",
+      "kernel_member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/datacenter_engine.py",
+      "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "atlas_source_document": "BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "scope": "Compute infrastructure power, cooling, backlog and recovery",
+      "named_definitions_available_in_kernel": 18,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "capex",
+          "defined_line": 181,
+          "visible_parameters": [
+            "a"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "fast_evaluate",
+          "defined_line": 248,
+          "visible_parameters": [
+            "a",
+            "s"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "evaluate",
+          "defined_line": 252,
+          "visible_parameters": [
+            "a",
+            "s",
+            "collect"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "recovery_episodes",
+          "defined_line": 210,
+          "visible_parameters": [
+            "s",
+            "arr"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "aggregate",
+          "defined_line": 261,
+          "visible_parameters": [
+            "a",
+            "scenarios"
+          ],
+          "direct_calls_within_selection": [
+            "capex",
+            "fast_evaluate"
+          ]
+        },
+        {
+          "name": "score",
+          "defined_line": 274,
+          "visible_parameters": [
+            "m"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "Scenario.demand",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 82
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Scenario.ambient",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 83
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog_node_h",
+          "unit": "node*h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 192
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Architecture.flow_kg_s",
+          "unit": "kg/s",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 66
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Architecture.reservoir_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 70
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "UPS_kWh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 193
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "p95_recovery_minutes",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 240,
+            "string_key_or_label": 190
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "facility_kWh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 190
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "five_year_total_cost_USD",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 393
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "csv",
+        "dataclasses",
+        "fastcore",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "random",
+        "statistics"
+      ],
+      "evidence_gap": "Equivalent useful workload, cooling environment and a calibrated hardware energy trace require independent measurement."
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+      "kernel_member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+      "kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "atlas_source_document": "BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "scope": "Battery energy, electrical load and lifecycle cost",
+      "named_definitions_available_in_kernel": 17,
+      "named_definitions_in_view": 5,
+      "procedures": [
+        {
+          "name": "simulate",
+          "defined_line": 136,
+          "visible_parameters": [
+            "a",
+            "scenario",
+            "seed",
+            "duration_h",
+            "dt_h",
+            "event_module"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "fault_recovery",
+          "defined_line": 279,
+          "visible_parameters": [
+            "a"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "score",
+          "defined_line": 314,
+          "visible_parameters": [
+            "r",
+            "hard_fault",
+            "hot",
+            "mc"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "lifecycle_financials",
+          "defined_line": 322,
+          "visible_parameters": [
+            "configuration",
+            "normal"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "sensitivity_checks",
+          "defined_line": 363,
+          "visible_parameters": [
+            "a",
+            "b"
+          ],
+          "direct_calls_within_selection": [
+            "simulate"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "demand_kw",
+          "unit": "kW",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 372
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "reserve_frac",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 68,
+            "name": 43,
+            "string_key_or_label": 406
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "nominal_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 415
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "capex_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 277
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "electricity_price_usd_kwh",
+          "unit": "USD/kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 341
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "delivered_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 277
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "repair_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 283
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "lcos_usd_mwh",
+          "unit": "USD/MWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 343
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "sqlite3",
+        "statistics"
+      ],
+      "evidence_gap": "Cycle aging, lifecycle economics and duty-cycle matching require external measurements."
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+      "kernel_member": "build_semiconductor.py",
+      "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "atlas_source_document": "BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "scope": "Wafer flow, equipment budget and energy",
+      "named_definitions_available_in_kernel": 10,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "design",
+          "defined_line": 119,
+          "visible_parameters": [
+            "name",
+            "genes",
+            "typ"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "scenarios",
+          "defined_line": 138,
+          "visible_parameters": [
+            "seed",
+            "days"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate_fast",
+          "defined_line": 147,
+          "visible_parameters": [
+            "d",
+            "seed",
+            "days",
+            "score_start",
+            "stress",
+            "normal_only",
+            "compartment_effectiveness"
+          ],
+          "direct_calls_within_selection": [
+            "scenarios"
+          ]
+        },
+        {
+          "name": "simulate",
+          "defined_line": 167,
+          "visible_parameters": [
+            "d",
+            "seed",
+            "days",
+            "score_start",
+            "stress",
+            "normal_only",
+            "compartment_effectiveness"
+          ],
+          "direct_calls_within_selection": [
+            "simulate_fast"
+          ]
+        },
+        {
+          "name": "aggregate",
+          "defined_line": 170,
+          "visible_parameters": [
+            "design",
+            "seeds",
+            "days",
+            "score_start",
+            "stress",
+            "normal"
+          ],
+          "direct_calls_within_selection": [
+            "simulate"
+          ]
+        },
+        {
+          "name": "objective",
+          "defined_line": 176,
+          "visible_parameters": [
+            "x"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 228,
+            "name": 149,
+            "parameter": 138
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog_wafers",
+          "unit": "wafers",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 162
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "stage_budget",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 223
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "per_tool_power_kw",
+          "unit": "kW",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 129
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost_usd_per_good_wafer",
+          "unit": "USD/good_wafer",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 161
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "energy_mwh_day",
+          "unit": "MWh/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 160
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "argparse",
+        "collections",
+        "csv",
+        "fast_kernel",
+        "functools",
+        "hashlib",
+        "heapq",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "random",
+        "statistics"
+      ],
+      "evidence_gap": "Matched line recipes, machine availability and factory observations are needed for physical throughput and cost validation."
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+      "kernel_member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+      "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "atlas_source_document": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "scope": "Civil manufacturing throughput, labor, machine energy and lead time",
+      "named_definitions_available_in_kernel": 19,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "construct",
+          "defined_line": 102,
+          "visible_parameters": [
+            "name",
+            "spacing",
+            "gap",
+            "offset",
+            "style",
+            "strategy",
+            "mechanism_ids"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "workload",
+          "defined_line": 127,
+          "visible_parameters": [
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run_bench",
+          "defined_line": 361,
+          "visible_parameters": [
+            "trials",
+            "out"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 180,
+            "name": 128,
+            "parameter": 127,
+            "string_key_or_label": 327
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "machine_availability",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 384
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "labor_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 340
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "maintenance_staffed_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 340
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "installed_capex_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 344
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "p90_lead_time_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 382
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost_per_good_usd",
+          "unit": "USD/good",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 385
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "total_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 312
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "heapq",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "pathlib",
+        "random",
+        "sqlite3",
+        "statistics"
+      ],
+      "evidence_gap": "Factory-calibrated task times, hardware reliability and realized output costs remain external evidence."
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "archive_sha256": "62cd2b6613d6f7895e8de37c975c8fe5850a14ecf1967170c54fc5d0f0a40f30",
+      "kernel_member": "spacecraft_engine.py",
+      "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "atlas_source_document": "BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "scope": "Habitat electrical power, thermal comfort, water and reserve accounting",
+      "named_definitions_available_in_kernel": 14,
+      "named_definitions_in_view": 5,
+      "procedures": [
+        {
+          "name": "architecture_mass",
+          "defined_line": 112,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "initial_state",
+          "defined_line": 157,
+          "visible_parameters": [
+            "days"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "total_mass",
+          "defined_line": 171,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run",
+          "defined_line": 213,
+          "visible_parameters": [
+            "scenario",
+            "days",
+            "seed",
+            "save_trace"
+          ],
+          "direct_calls_within_selection": [
+            "architecture_mass",
+            "initial_state",
+            "total_mass"
+          ]
+        },
+        {
+          "name": "validate_rules",
+          "defined_line": 588,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 564,
+            "name": 179,
+            "parameter": 178
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 648,
+            "keyword_argument": 564,
+            "name": 630,
+            "parameter": 157
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "potable_reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 129
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "electricity_kWh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 574,
+            "string_key_or_label": 652
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "max_power_kW",
+          "unit": "kW",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 678
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "comfort_outside_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 566
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "recovery_after_fault_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 579
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "csv",
+        "dataclasses",
+        "functools",
+        "hashlib",
+        "json",
+        "math",
+        "matplotlib.patches",
+        "matplotlib.pyplot",
+        "numpy",
+        "os",
+        "pathlib",
+        "random"
+      ],
+      "evidence_gap": "Human-rated validation, physical hardware parity and measured mission-level reserves remain external."
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+      "kernel_member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+      "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "atlas_source_document": "BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "scope": "Civil fleet maintenance scheduling, repair and availability",
+      "named_definitions_available_in_kernel": 6,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "generate_designs",
+          "defined_line": 62,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "random_inputs",
+          "defined_line": 191,
+          "visible_parameters": [
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 202,
+          "visible_parameters": [
+            "design",
+            "scenario",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "random_inputs"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 475,
+            "name": 192,
+            "parameter": 191,
+            "string_key_or_label": 438
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 154,
+            "name": 54
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "technician_hours_used",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 448
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "courier_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 449
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "mean_repair_cycle_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 443
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "fleet_availability_pct",
+          "unit": "%",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 455
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "collections",
+        "dataclasses",
+        "heapq",
+        "itertools",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "sqlite3"
+      ],
+      "evidence_gap": "Real shop queues, fleet mix and maintenance records are needed for operational validation."
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+      "kernel_member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+      "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "atlas_source_document": "BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "scope": "Civil urban traffic, lane capacity and travel time",
+      "named_definitions_available_in_kernel": 17,
+      "named_definitions_in_view": 5,
+      "procedures": [
+        {
+          "name": "lane_km",
+          "defined_line": 78,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "make_arch",
+          "defined_line": 136,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run_scenario",
+          "defined_line": 241,
+          "visible_parameters": [
+            "arch",
+            "scenario",
+            "seed",
+            "detail"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "objective",
+          "defined_line": 399,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "flow_lanes",
+          "defined_line": 407,
+          "visible_parameters": [],
+          "direct_calls_within_selection": [
+            "lane_km"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 384,
+            "name": 150,
+            "parameter": 112
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "demand",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 80
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "budget_lane_km",
+          "unit": "lane*km",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 72
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "total_lane_capacity",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 373
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "average_completed_trip_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 386
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "throughput_pct",
+          "unit": "%",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 385
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "annualized_civic_cost_usd_per_day",
+          "unit": "USD/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 394
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "csv",
+        "dataclasses",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "os",
+        "pathlib",
+        "random",
+        "scipy.sparse",
+        "scipy.sparse.csgraph",
+        "scipy.spatial"
+      ],
+      "evidence_gap": "Consistent network demand, mode mix, queue initialization and measured congestion are required for an independent comparison."
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+      "kernel_member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+      "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "atlas_source_document": "BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "scope": "Civil railway freight service, delivery costs and reserves",
+      "named_definitions_available_in_kernel": 11,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "generate_demands",
+          "defined_line": 43,
+          "visible_parameters": [
+            "seed",
+            "days"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "build_graph",
+          "defined_line": 187,
+          "visible_parameters": [
+            "design"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 205,
+          "visible_parameters": [
+            "design",
+            "seed",
+            "scenario",
+            "days",
+            "save_trace"
+          ],
+          "direct_calls_within_selection": [
+            "build_graph",
+            "generate_demands"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 345,
+            "name": 44,
+            "parameter": 43
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 332
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 226
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "accessible_reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 334,
+            "name": 328
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "labor_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 356
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "fuel_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 356
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "cost_per_delivered_train_usd",
+          "unit": "USD/train",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 355
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "end_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 349
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "functools",
+        "hashlib",
+        "heapq",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "pathlib",
+        "sqlite3"
+      ],
+      "evidence_gap": "Field capacity, train paths and measured demand must be matched to independent railway operations."
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "archive_sha256": "c58d3febf5501ce440c3e4e1e477efc475a8d62ec204da795000de2abda35dd1",
+      "kernel_member": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+      "kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "atlas_source_document": "BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "scope": "Commercial maritime port handling, staff and equipment",
+      "named_definitions_available_in_kernel": 10,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "generate",
+          "defined_line": 128,
+          "visible_parameters": [
+            "name",
+            "version",
+            "motifs"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "manifests",
+          "defined_line": 190,
+          "visible_parameters": [
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 207,
+          "visible_parameters": [
+            "arch",
+            "manifest",
+            "disturbance",
+            "detail"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 496,
+            "name": 503,
+            "parameter": 190
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "vessel_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 410
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "yard_machine_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 215,
+            "string_key_or_label": 439
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "crane_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 215
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "labor_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 439
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "reserve_state",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 218,
+            "string_key_or_label": 401
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "opex_usd_per_box",
+          "unit": "USD/box",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 442
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "stable_recovery_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 221
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "throughput_million_teu_annual",
+          "unit": "million_TEU/year",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 436
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "collections",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "heapq",
+        "json",
+        "math",
+        "matplotlib",
+        "matplotlib.pyplot",
+        "pathlib",
+        "random",
+        "statistics"
+      ],
+      "evidence_gap": "A real terminal's vessel schedule, yard capacity and realized operating expenditure remain independent evidence."
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+      "kernel_member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+      "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "atlas_source_document": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "scope": "Commercial supply-chain availability, backlog and energy",
+      "named_definitions_available_in_kernel": 8,
+      "named_definitions_in_view": 2,
+      "procedures": [
+        {
+          "name": "build_config",
+          "defined_line": 64,
+          "visible_parameters": [
+            "seed"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run",
+          "defined_line": 112,
+          "visible_parameters": [
+            "config",
+            "seed",
+            "days"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 285,
+            "parameter": 35,
+            "string_key_or_label": 77
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 281
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog_essential",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 275
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "reserve_days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 78,
+            "parameter": 64,
+            "string_key_or_label": 78
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "energy_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 280
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "availability",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 144
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "estimated_backlog_days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 281
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "heapq",
+        "itertools",
+        "math",
+        "networkx",
+        "numpy"
+      ],
+      "evidence_gap": "Physical logistics traces, freight contracts and independent fulfillment baselines require verification."
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "archive_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+      "kernel_member": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+      "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "atlas_source_document": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "scope": "Municipal hydraulics, power, overflow and treatment-plant costs",
+      "named_definitions_available_in_kernel": 12,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "capex",
+          "defined_line": 99,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "hydraulic_graph",
+          "defined_line": 109,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "fixed_point_boundary",
+          "defined_line": 153,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 279,
+          "visible_parameters": [
+            "scenario",
+            "seed",
+            "days",
+            "retain_series"
+          ],
+          "direct_calls_within_selection": [
+            "summarize"
+          ]
+        },
+        {
+          "name": "summarize",
+          "defined_line": 371,
+          "visible_parameters": [
+            "df"
+          ],
+          "direct_calls_within_selection": [
+            "capex"
+          ]
+        },
+        {
+          "name": "score",
+          "defined_line": 395,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "Plant.lanes",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 27
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Plant.eq_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 28
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "inflow_m3_d",
+          "unit": "m3/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 519
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "overflow_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "attribute": 377,
+            "string_key_or_label": 357
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Plant.blower_kw",
+          "unit": "kW",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 37
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Plant.membrane_area_m2",
+          "unit": "m2",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 41
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "accessible_hydraulic_reserve_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 366
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "net_energy_kwh_m3",
+          "unit": "kWh/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 383
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "throughput_m3_d",
+          "unit": "m3/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 376
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "annualized_full_cost_usd_m3",
+          "unit": "USD/m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 388
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "copy",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pandas",
+        "pathlib",
+        "scipy.optimize"
+      ],
+      "evidence_gap": "Actual field calibration and matched influent, actuator constraints and cost definitions are independent of source identity."
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "kernel_member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+      "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "atlas_source_document": "BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "scope": "Agricultural water storage, irrigation delivery, yield and finance",
+      "named_definitions_available_in_kernel": 5,
+      "named_definitions_in_view": 4,
+      "procedures": [
+        {
+          "name": "weather",
+          "defined_line": 43,
+          "visible_parameters": [
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "annuity",
+          "defined_line": 77,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run",
+          "defined_line": 79,
+          "visible_parameters": [
+            "arch",
+            "forcing"
+          ],
+          "direct_calls_within_selection": [
+            "annuity"
+          ]
+        },
+        {
+          "name": "physical_blueprint",
+          "defined_line": 310,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "pond_inventory_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 259
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "well_remaining_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 288,
+            "string_key_or_label": 259
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "water_request_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 259
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Architecture.pump_m3_d",
+          "unit": "m3/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 21
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Architecture.feeder_m3_d",
+          "unit": "m3/day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 21
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Architecture.pipe_head_m",
+          "unit": "m",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 24
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "source_withdrawal_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 259
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "water_delivered_m3",
+          "unit": "m3",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 259
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "yield_t_ha",
+          "unit": "t/ha",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 288
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "csv",
+        "dataclasses",
+        "json",
+        "math",
+        "numpy",
+        "pathlib"
+      ],
+      "evidence_gap": "A matched external crop model requires the same weather, soil, calendar, water budget and yield accounting."
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+      "kernel_member": "bcso_wildfire_v1/code/wildfire_engine.py",
+      "kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "atlas_source_document": "BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "scope": "Civil emergency-service staffing, observation and response times",
+      "named_definitions_available_in_kernel": 9,
+      "named_definitions_in_view": 1,
+      "procedures": [
+        {
+          "name": "simulate",
+          "defined_line": 247,
+          "visible_parameters": [
+            "design",
+            "scenario",
+            "seed",
+            "days"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "attribute": 550,
+            "keyword_argument": 506,
+            "name": 138,
+            "parameter": 137
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "days",
+          "unit": "day",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 252,
+            "parameter": 247
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "available_reserve",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 447
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "crew_hours_used",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 511
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "mean_detection_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 508
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "first_response_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 509
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "operating_and_damage_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 518
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "argparse",
+        "csv",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "os",
+        "pathlib",
+        "scipy.ndimage",
+        "sqlite3",
+        "sys"
+      ],
+      "evidence_gap": "Measured dispatch, staffing and incident outcomes are external to the service-resource accounting."
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "archive_sha256": "2b351d41e5ab2b33e805857cbc158a0966e250d54c203dfa5fe8cdd5981d244a",
+      "kernel_member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+      "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "atlas_source_document": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "scope": "Regional civil infrastructure availability, service continuity and repair resources",
+      "named_definitions_available_in_kernel": 9,
+      "named_definitions_in_view": 2,
+      "procedures": [
+        {
+          "name": "configuration",
+          "defined_line": 101,
+          "visible_parameters": [
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "run",
+          "defined_line": 196,
+          "visible_parameters": [
+            "d",
+            "scenario",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "configuration"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "seed",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 203,
+            "parameter": 54,
+            "string_key_or_label": 358
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 331
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "Design.budget_musd",
+          "unit": "million_USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 90
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "hospital_capacity",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 303
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "energy_mwh",
+          "unit": "MWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 374
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "availability_pct",
+          "unit": "%",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 359
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "service_outage_hours",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 368
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "response_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 322
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "copy",
+        "dataclasses",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "scipy.spatial"
+      ],
+      "evidence_gap": "Measured cross-service demand, interdependency and restoration times remain external calibration."
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "kernel_member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "atlas_source_document": "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "scope": "Civil telecom capacity allocation, energy, wear and service delivery",
+      "named_definitions_available_in_kernel": 9,
+      "named_definitions_in_view": 6,
+      "procedures": [
+        {
+          "name": "normalize_design",
+          "defined_line": 29,
+          "visible_parameters": [
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "generate",
+          "defined_line": 98,
+          "visible_parameters": [],
+          "direct_calls_within_selection": [
+            "normalize_design"
+          ]
+        },
+        {
+          "name": "max_minflow",
+          "defined_line": 183,
+          "visible_parameters": [
+            "targets"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "evaluate",
+          "defined_line": 208,
+          "visible_parameters": [
+            "d",
+            "seed"
+          ],
+          "direct_calls_within_selection": [
+            "max_minflow"
+          ]
+        },
+        {
+          "name": "fold_boundary",
+          "defined_line": 295,
+          "visible_parameters": [],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "evolve_state",
+          "defined_line": 304,
+          "visible_parameters": [
+            "d"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "wear",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 220,
+            "parameter": 171
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "alpha_per_h",
+          "unit": "1/h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 301
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "beta_per_h",
+          "unit": "1/h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 301
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "capex_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 95
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "energy_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 277,
+            "string_key_or_label": 289
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "gen_fuel_liters",
+          "unit": "L",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 292
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "delivered_gbps",
+          "unit": "Gbit/s",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 284
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "delivery_pct",
+          "unit": "%",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 284
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "latency_ms",
+          "unit": "ms",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "name": 275,
+            "string_key_or_label": 286
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "networkx",
+        "numpy",
+        "pathlib",
+        "scipy.optimize",
+        "sys"
+      ],
+      "evidence_gap": "Physical link/service calibration, topology parity and independent field performance require verification."
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "kernel_member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+      "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "atlas_source_document": "BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "scope": "Passive availability, ordinary demand, hardware capacity, queues, operating cost and energy only",
+      "named_definitions_available_in_kernel": 6,
+      "named_definitions_in_view": 1,
+      "procedures": [
+        {
+          "name": "simulate",
+          "defined_line": 184,
+          "visible_parameters": [
+            "design",
+            "env",
+            "trace"
+          ],
+          "direct_calls_within_selection": []
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "load",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 179,
+            "parameter": 159
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 189
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 327
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "hour",
+          "unit": "h",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 323
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "capacity",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "name": 291
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "energy_kwh",
+          "unit": "kWh",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 357
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "service_availability",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 327
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "operating_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 359
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "dataclasses",
+        "hashlib",
+        "json",
+        "math",
+        "numpy",
+        "pathlib",
+        "sqlite3"
+      ],
+      "evidence_gap": "This view covers ordinary service availability. Real hardware availability and service traces require independent evidence."
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "kernel_member": "code/financial_engine.py",
+      "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "atlas_source_document": "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "scope": "Ordinary financial settlement workload, queuing, balances and reserves",
+      "named_definitions_available_in_kernel": 9,
+      "named_definitions_in_view": 3,
+      "procedures": [
+        {
+          "name": "make_workload",
+          "defined_line": 65,
+          "visible_parameters": [
+            "seed",
+            "scenario"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "make_network",
+          "defined_line": 99,
+          "visible_parameters": [
+            "design"
+          ],
+          "direct_calls_within_selection": []
+        },
+        {
+          "name": "simulate",
+          "defined_line": 129,
+          "visible_parameters": [
+            "design",
+            "scenario",
+            "seed",
+            "retain_events"
+          ],
+          "direct_calls_within_selection": [
+            "make_network",
+            "make_workload"
+          ]
+        }
+      ],
+      "quantities": [
+        {
+          "role": "input_or_state",
+          "identifier": "Tx.tick",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "declared_class_field": 29
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "Tx.cents",
+          "unit": "cent",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "declared_class_field": 29
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "terminal_backlog",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 269
+          }
+        },
+        {
+          "role": "input_or_state",
+          "identifier": "queue",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "string_key_or_label": 264
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "total_locked_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 257
+          }
+        },
+        {
+          "role": "resource",
+          "identifier": "total_reserve_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "string_key_or_label": 257
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "latency_p95_min",
+          "unit": "min",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 269
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "estimated_total_cost_usd",
+          "unit": "USD",
+          "unit_basis": "unit indicated by source identifier",
+          "occurrence_lines": {
+            "keyword_argument": 269
+          }
+        },
+        {
+          "role": "observable",
+          "identifier": "total_money_conserved",
+          "unit": null,
+          "unit_basis": "unspecified in inventory",
+          "occurrence_lines": {
+            "keyword_argument": 269
+          }
+        }
+      ],
+      "visible_imported_modules": [
+        "__future__",
+        "collections",
+        "dataclasses",
+        "hashlib",
+        "hmac",
+        "itertools",
+        "math",
+        "numpy",
+        "typing"
+      ],
+      "evidence_gap": "Settlement timing, economic assumptions and ledger conservation still require matched external validation."
+    }
+  ],
+  "counts": {
+    "domains": 30,
+    "distinct_archives": 28,
+    "distinct_kernels": 28,
+    "procedure_entries": 140,
+    "quantity_role_entries": 253,
+    "direct_call_entries": 80
+  }
+}

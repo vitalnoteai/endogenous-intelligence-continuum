@@ -1,0 +1,58 @@
+{
+  "source_urls_and_sha256": {
+    "rdatasets": [
+      "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/cc03c29690889dbe83089f5206e2422db8c3f71f/csv/datasets/Nile.csv",
+      "d0452bea38c61e796a4eeb950bf91d20fb5c7f13d5822eadf5990fe54f9c8d07"
+    ],
+    "statsmodels": [
+      "https://raw.githubusercontent.com/statsmodels/statsmodels/64d50197fbdde6d093552bd6450ad1af024e3099/statsmodels/datasets/nile/nile.csv",
+      "88e97bea7249e5832a85e41aec6ce4b8f7b1b14aae930c8363da7f193286b598"
+    ],
+    "uci": [
+      "https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip",
+      "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7"
+    ]
+  },
+  "source_reader": "xlrd 2.0.2",
+  "native_member_sha256": {
+    "D05": "f7a8b1c6c204952ed7a08c8de2f8bdc2d24d09f7482d8bfe8933e1169a53ca84",
+    "D06": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c"
+  },
+  "D05": {
+    "rows": 100,
+    "years": [
+      1871,
+      1970
+    ],
+    "unit": "100 million m3/year",
+    "complete_pairs_match": {
+      "rdatasets": true,
+      "statsmodels": true
+    },
+    "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Nile.html"
+  },
+  "D06": {
+    "all_uci_rows": 1030,
+    "uci_28_day_rows": 425,
+    "owner_28_day_rows": 425,
+    "exact_row_order_matches": 0,
+    "exact_multiset_matches": 0,
+    "rows_within_half_display_unit_after_row_alignment": 425,
+    "classification_changes_at_native_probe_targets_mpa": {
+      "35": 0,
+      "40": 0
+    },
+    "column_max_absolute_differences_in_published_order": {
+      "cement_kg_m3": 0.05000000000001137,
+      "slag_kg_m3": 0.05000000000000426,
+      "flyash_kg_m3": 0.05000000000001137,
+      "water_kg_m3": 0.05000000000001137,
+      "superplasticizer_kg_m3": 0.05000000000000071,
+      "coarse_kg_m3": 0.03999999999996362,
+      "fine_kg_m3": 0.05000000000006821,
+      "strength_mpa": 0.004966160000002162
+    },
+    "uci_doi": "https://doi.org/10.24432/C5PK67"
+  },
+  "scope": "Historical physical observations used as inputs. This audit measures source agreement."
+}

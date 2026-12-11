@@ -1,0 +1,19 @@
+{
+  "status": "frozen_endpoint_component_only",
+  "domain_id": "D11",
+  "bounded_population": "Adults with type 2 diabetes under a comparable longitudinal care and monitoring protocol.",
+  "endpoint": "Arm mean six-month change from baseline in standardized HbA1c, in percentage points. Use the same assay basis and enrollment window in both arms.",
+  "direction": "lower",
+  "estimand": "Reference change minus candidate change in HbA1c percentage points. Positive values favor the candidate.",
+  "meaningful_superiority_margin": 0.5,
+  "unit": "HbA1c percentage points",
+  "decision_rule": "Require the lower bound of a paired two-sided 95% interval to exceed 0.5 percentage points. A tie at 0.5 fails.",
+  "basis": "NICE NG28, evidence review C on continuous glucose monitoring in adults with type 2 diabetes, Table 9 (identified minimum important differences). The full guideline also identifies a difference of 0.5 percentage points as clinically important. The six-month endpoint is a prospective design choice.",
+  "source_urls": [
+    "https://www.nice.org.uk/guidance/ng28/evidence/c-continuous-glucose-monitoring-in-adults-with-type-2-diabetes-pdf-11013297805#page=56",
+    "https://www.nice.org.uk/guidance/ng28/evidence/full-guideline-pdf-78671532569#page=32"
+  ],
+  "transfer_limits": "This margin governs an actual HbA1c endpoint only. Simulated follow-up participation, readmission, medication adherence or patient time cannot measure it.",
+  "still_open": ["Audited outcome assay and censoring rules", "Independent, ethically approved design for comparable paired units and causal interpretation", "Case mix, treatment rights, patient burden and resources", "Comparator version and strength", "Safety floors including severe hypoglycemia", "Power and clustering", "Capacity, operational endpoint and economic margins"],
+  "novel_observations_examined": 0
+}

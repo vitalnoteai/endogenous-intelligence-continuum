@@ -1,0 +1,88 @@
+[
+  {
+    "url": "https://www.fico.com/en/products/fico-falcon-fraud-manager",
+    "registry_roles": [
+      [
+        "D30",
+        "additional_provider_page"
+      ]
+    ],
+    "observed_at_utc": "2026-12-11T02:01:39+00:00",
+    "status": 200,
+    "final_url": "https://www.fico.com/en/products/fico-falcon-fraud-manager",
+    "content_type": "text/html",
+    "content_length_header": "212",
+    "sample_bytes": 212,
+    "complete_body": true,
+    "sampled_sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d",
+    "page_title": "",
+    "page_markers": []
+  },
+  {
+    "url": "https://www.fisglobal.com/products/open-payment-framework",
+    "registry_roles": [
+      [
+        "D30",
+        "retry_original"
+      ]
+    ],
+    "observed_at_utc": "2026-12-11T02:01:39+00:00",
+    "status": null,
+    "error": "The read operation timed out"
+  },
+  {
+    "url": "https://docs.github.com/en/copilot/get-started/plans",
+    "registry_roles": [
+      [
+        "D01",
+        "additional_plan_page"
+      ]
+    ],
+    "observed_at_utc": "2026-12-11T02:01:39+00:00",
+    "status": 200,
+    "final_url": "https://docs.github.com/en/copilot/get-started/plans",
+    "content_type": "text/html",
+    "content_length_header": "1103481",
+    "sample_bytes": 262144,
+    "complete_body": false,
+    "sampled_sha256": "5456fddd8cdb841380f941b45fbef0abd7b209d00793edf92277e48a7e119bab",
+    "page_title": "Plans for GitHub Copilot - GitHub Docs",
+    "page_markers": []
+  },
+  {
+    "url": "https://www.ibm.com/products/turbonomic/pricing",
+    "registry_roles": [
+      [
+        "D14",
+        "additional_plan_page"
+      ]
+    ],
+    "observed_at_utc": "2026-12-11T02:01:39+00:00",
+    "status": 200,
+    "final_url": "https://www.ibm.com/products/turbonomic/pricing",
+    "content_type": "text/html",
+    "content_length_header": null,
+    "sample_bytes": 262144,
+    "complete_body": false,
+    "sampled_sha256": "5b5a4d1f9d5315f8918078367dc8255a24c16224b576baf87d912cdefb22ddd2",
+    "page_title": "Purchase Options | Application Resource Management - IBM Turbonomic",
+    "page_markers": [
+      "pricing",
+      "support",
+      "documentation"
+    ]
+  },
+  {
+    "url": "https://hexagon.com/about/news-media/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+    "registry_roles": [
+      [
+        "D08",
+        "canonical_announcement"
+      ]
+    ],
+    "observed_at_utc": "2026-12-11T02:01:39+00:00",
+    "status": 403,
+    "final_url": "https://hexagon.com/about/news-media/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+    "error": "Forbidden"
+  }
+]

@@ -1,0 +1,673 @@
+{
+  "inventory_sha256": "d961c57d2c1f995374137cc7a1caac183162f3f6def573f8746c52c7c8395b46",
+  "scope": "One exact source witness and outstanding evidence requests per domain. The evidence requests are proposed domain-specific engineering questions. Other native simulations can report additional quantities.",
+  "rows": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "remaining_action_budget",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "string_key_or_label": 120
+        }
+      },
+      "reserve_profile_evidence_needed": "Budget replenishment, accessibility and exhaustion policy across unseen tasks",
+      "safety_evidence_needed": "Bounded authority and independent checks of tool-use outcomes",
+      "critical_obligation_evidence_needed": "Per-request corrective actions, deadlines and closure",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "observable_in_native_schema": {
+        "role": "input_or_state",
+        "identifier": "State.reserve",
+        "unit": "profile_unit",
+        "unit_basis": "shared native profile label; analyst mapping to quantity",
+        "occurrence_lines": {
+          "declared_class_field": 49
+        }
+      },
+      "reserve_profile_evidence_needed": "Accessible service capacity by queue class and restoration interval",
+      "safety_evidence_needed": "Service isolation and acceptable degradation under peak demand",
+      "critical_obligation_evidence_needed": "Critical request deadlines, cancellation authority and completion",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "observable_in_native_schema": {
+        "role": "input_or_state",
+        "identifier": "State.reserve",
+        "unit": "profile_unit",
+        "unit_basis": "shared native profile label; analyst mapping to quantity",
+        "occurrence_lines": {
+          "declared_class_field": 49
+        }
+      },
+      "reserve_profile_evidence_needed": "Deliverable electrical reserve by node, dispatch time and recharge horizon",
+      "safety_evidence_needed": "Voltage, frequency and operating-limit observations throughout recovery",
+      "critical_obligation_evidence_needed": "Unserved critical load, dispatch deadlines and restoration sign-off",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "observable_in_native_schema": {
+        "role": "input_or_state",
+        "identifier": "State.reserve",
+        "unit": "profile_unit",
+        "unit_basis": "shared native profile label; analyst mapping to quantity",
+        "occurrence_lines": {
+          "declared_class_field": 49
+        }
+      },
+      "reserve_profile_evidence_needed": "Usable water by location, pressure, routing and replenishment time",
+      "safety_evidence_needed": "Pressure and potability evidence throughout the service horizon",
+      "critical_obligation_evidence_needed": "Critical demand shortfalls and verified restoration",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "observable_in_native_schema": {
+        "role": "input_or_state",
+        "identifier": "State.reservoir",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "declared_class_field": 50
+        }
+      },
+      "reserve_profile_evidence_needed": "Reachable usable storage under withdrawal and replenishment constraints",
+      "safety_evidence_needed": "Monitored downstream service and water-quality limits",
+      "critical_obligation_evidence_needed": "Water delivery commitments and verified clearance",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "observable_in_native_schema": {
+        "role": "observable",
+        "identifier": "historic_strength_mpa",
+        "unit": "MPa",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 233
+        }
+      },
+      "reserve_profile_evidence_needed": "Feasible material and screening capacity under supply uncertainty",
+      "safety_evidence_needed": "Independent verification of product-specific physical acceptance criteria",
+      "critical_obligation_evidence_needed": "Quality holds, release authority and clearance",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "State.supplies",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "declared_class_field": 44
+        }
+      },
+      "reserve_profile_evidence_needed": "Usable staff and supplies by ward, travel time and replenishment",
+      "safety_evidence_needed": "Patient-care, staffing and escalation limits during recovery",
+      "critical_obligation_evidence_needed": "Care handoffs, pending work, deadlines and closure",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "observable_in_native_schema": {
+        "role": "observable",
+        "identifier": "hospital_offload_mean_min",
+        "unit": "min",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 153
+        }
+      },
+      "reserve_profile_evidence_needed": "Reachable staffed transport capacity after the modeled shift",
+      "safety_evidence_needed": "Service safety and continuity across all dispatch regions",
+      "critical_obligation_evidence_needed": "High-priority handoff evidence and overdue escalations",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "observable_in_native_schema": {
+        "role": "observable",
+        "identifier": "investigator_backlog_day_mean",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "string_key_or_label": 286
+        }
+      },
+      "reserve_profile_evidence_needed": "Eligible administrative review capacity and scheduling horizon",
+      "safety_evidence_needed": "Independent data-quality, privacy and appropriate review evidence",
+      "critical_obligation_evidence_needed": "Routine reporting backlogs with owners, due dates and dispositions",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "pharmacist_hours",
+        "unit": "h",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 540
+        }
+      },
+      "reserve_profile_evidence_needed": "Available staff and ordinary inventory by location and resupply time",
+      "safety_evidence_needed": "Independently observed dispensing quality and review coverage",
+      "critical_obligation_evidence_needed": "Order verification queues, deadlines and authorized disposition",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "effective_rn_hours",
+        "unit": "h",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 337
+        }
+      },
+      "reserve_profile_evidence_needed": "Accessible staff time across patient panels and future shifts",
+      "safety_evidence_needed": "Independent clinical oversight and workload-safety evidence",
+      "critical_obligation_evidence_needed": "Due follow-ups and recorded completion or authorized deferral",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "staff_hours",
+        "unit": "h",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 482
+        }
+      },
+      "reserve_profile_evidence_needed": "Reachable logistics and operating staff at the required time",
+      "safety_evidence_needed": "Independent evidence of clinical and transport safeguards",
+      "critical_obligation_evidence_needed": "Allocation and transfer confirmations with provenance",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "storage_GWh",
+        "unit": "GWh",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "attribute": 104,
+          "string_key_or_label": 132
+        }
+      },
+      "reserve_profile_evidence_needed": "Available generation and storage at contingently reachable buses",
+      "safety_evidence_needed": "Voltage, frequency and equipment-limit evidence for the full horizon",
+      "critical_obligation_evidence_needed": "Unserved critical demand and restoration confirmations",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "UPS_kWh",
+        "unit": "kWh",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 193
+        }
+      },
+      "reserve_profile_evidence_needed": "Deliverable backup power, cooling capacity and replenishment horizon",
+      "safety_evidence_needed": "Electrical and thermal margins over the full operating interval",
+      "critical_obligation_evidence_needed": "Pending maintenance, workload recovery and deadline escalation",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "nominal_kwh",
+        "unit": "kWh",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 415
+        }
+      },
+      "reserve_profile_evidence_needed": "Usable reserve conditional on state of charge, temperature and recharge",
+      "safety_evidence_needed": "Electrical and thermal limits across repeated operating cycles",
+      "critical_obligation_evidence_needed": "Maintenance and protective-trip disposition records",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "stage_budget",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "name": 223
+        }
+      },
+      "reserve_profile_evidence_needed": "Available bottleneck equipment, spares and service technicians",
+      "safety_evidence_needed": "Independent evidence of process quality and worker protection",
+      "critical_obligation_evidence_needed": "Lot holds, equipment exceptions and authorized release",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "maintenance_staffed_hours",
+        "unit": "h",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 340
+        }
+      },
+      "reserve_profile_evidence_needed": "Available labor and equipment across shifts and routable work cells",
+      "safety_evidence_needed": "Shop-floor personnel protection and independent quality acceptance",
+      "critical_obligation_evidence_needed": "Repair orders and delayed jobs with signed closure",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "potable_reserve",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "string_key_or_label": 129
+        }
+      },
+      "reserve_profile_evidence_needed": "Deliverable onboard reserves and replenishment by mission horizon",
+      "safety_evidence_needed": "Independently verified habitat limits and critical service margins",
+      "critical_obligation_evidence_needed": "Crew-service exceptions with authority, deadlines and disposition",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "technician_hours_used",
+        "unit": "h",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 448
+        }
+      },
+      "reserve_profile_evidence_needed": "Available certified staff, spares and reachable shop capacity",
+      "safety_evidence_needed": "Independent inspection and airworthiness release evidence",
+      "critical_obligation_evidence_needed": "Maintenance deferrals, deadlines and release-to-service records",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "total_lane_capacity",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "name": 373
+        }
+      },
+      "reserve_profile_evidence_needed": "Usable route capacity by service class, location and time",
+      "safety_evidence_needed": "Multimodal safety and access constraints across recovery",
+      "critical_obligation_evidence_needed": "Road closures and service restoration commitments",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "accessible_reserve",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "keyword_argument": 334,
+          "name": 328
+        }
+      },
+      "reserve_profile_evidence_needed": "Available train paths, crews and terminal capacity over the horizon",
+      "safety_evidence_needed": "Operational separation and infrastructure-limit verification",
+      "critical_obligation_evidence_needed": "Shipment and service restoration obligations with deadlines",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "reserve_state",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "name": 218,
+          "string_key_or_label": 401
+        }
+      },
+      "reserve_profile_evidence_needed": "Reachable berth, yard, staffing and crane capacity at each interval",
+      "safety_evidence_needed": "Terminal handling and personnel safety validation",
+      "critical_obligation_evidence_needed": "Vessel and container handling commitments with dispositions",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "reserve_days",
+        "unit": "day",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "name": 78,
+          "parameter": 64,
+          "string_key_or_label": 78
+        }
+      },
+      "reserve_profile_evidence_needed": "Site-specific inventory, substitution and replenishment lead times",
+      "safety_evidence_needed": "Independent continuity and product-handling safeguards",
+      "critical_obligation_evidence_needed": "Outstanding critical orders and delivery or authorized cancellation",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "accessible_hydraulic_reserve_m3",
+        "unit": "m3",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 366
+        }
+      },
+      "reserve_profile_evidence_needed": "Routable peak flow capacity with mobilization and refill constraints",
+      "safety_evidence_needed": "Independent process safety and effluent-limit compliance over the horizon",
+      "critical_obligation_evidence_needed": "Unresolved overflow and service corrections with deadlines",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "observable_in_native_schema": {
+        "role": "input_or_state",
+        "identifier": "well_remaining_m3",
+        "unit": "m3",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "keyword_argument": 288,
+          "string_key_or_label": 259
+        }
+      },
+      "reserve_profile_evidence_needed": "Accessible seasonal water by location, pump limits and recharge time",
+      "safety_evidence_needed": "Verified water-use and environmental operating limits",
+      "critical_obligation_evidence_needed": "Irrigation delivery obligations and authorized adjustments",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "available_reserve",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "name": 447
+        }
+      },
+      "reserve_profile_evidence_needed": "Available civil response staff and restoration logistics by interval",
+      "safety_evidence_needed": "Personnel and ecological safety evidence throughout recovery",
+      "critical_obligation_evidence_needed": "Civil response handoffs and recovery work orders",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "hospital_capacity",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "name": 303
+        }
+      },
+      "reserve_profile_evidence_needed": "Accessible repair crews, services and material resupply by region",
+      "safety_evidence_needed": "Independent evidence of protection of essential service users",
+      "critical_obligation_evidence_needed": "Priority civil restoration commitments and overdue escalations",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "gen_fuel_liters",
+        "unit": "L",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 292
+        }
+      },
+      "reserve_profile_evidence_needed": "Site-accessible backup energy and deliverable transport capacity",
+      "safety_evidence_needed": "Independent continuity and safe electrical operating margins",
+      "critical_obligation_evidence_needed": "Unresolved service restorations and verified acknowledgments",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "observable_in_native_schema": {
+        "role": "observable",
+        "identifier": "service_availability",
+        "unit": null,
+        "unit_basis": "unspecified in inventory",
+        "occurrence_lines": {
+          "string_key_or_label": 327
+        }
+      },
+      "reserve_profile_evidence_needed": "Reachable ordinary compute and power reserves, replenishment and mobilization horizon",
+      "safety_evidence_needed": "Independent hardware/service safety and robustness evidence at peak demand",
+      "critical_obligation_evidence_needed": "Complete critical service-work ledger with deadlines, disposition and escalation",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established.",
+      "separate_native_observation_binding": "service_assessment.json binds the native service_availability field to the archived availability column for 80 modeled hardware fixtures, with a narrower profile and use."
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "observable_in_native_schema": {
+        "role": "resource",
+        "identifier": "total_reserve_usd",
+        "unit": "USD",
+        "unit_basis": "unit indicated by source identifier",
+        "occurrence_lines": {
+          "string_key_or_label": 257
+        }
+      },
+      "reserve_profile_evidence_needed": "Deliverable liquidity by counterparty, settlement window and replenishment",
+      "safety_evidence_needed": "Independent financial controls and settlement finality evidence",
+      "critical_obligation_evidence_needed": "Outstanding transfers, deadlines and authorized final dispositions",
+      "P005_whole_system": "UNKNOWN",
+      "P006_whole_system": "UNKNOWN",
+      "P008_whole_system": "UNKNOWN",
+      "P009_whole_system": "UNKNOWN",
+      "status_basis": "Schema witness and source identity only for this map. Complete whole-system profiles and their validated observations have not been established."
+    }
+  ]
+}

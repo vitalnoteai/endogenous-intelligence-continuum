@@ -1,0 +1,66 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 78274560,
+        "process_cpu_ns": 0,
+        "wall_ns": 22316000
+      },
+      "metrics": {
+        "estimated_cost_proxy_usd_m3": 83.21,
+        "estimated_gwp_proxy_kgco2e_m3": 189.08,
+        "historic_strength_mpa": 39.16,
+        "row": 104,
+        "target_mpa": 35.0,
+        "water_binder_ratio": 0.422
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "ingredient_inputs_kg_m3",
+        "qualification",
+        "status"
+      ]
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 78127104,
+        "process_cpu_ns": 0,
+        "wall_ns": 10225800
+      },
+      "metrics": {
+        "estimated_cost_proxy_usd_m3": 78.55,
+        "estimated_gwp_proxy_kgco2e_m3": 206.94,
+        "historic_strength_mpa": 49.25,
+        "row": 91,
+        "target_mpa": 40.0,
+        "water_binder_ratio": 0.475
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "ingredient_inputs_kg_m3",
+        "qualification",
+        "status"
+      ]
+    }
+  ],
+  "definition": [
+    "Concrete selection",
+    "Raise the required strength from 35 to 40 MPa using the same historical recipe bank."
+  ],
+  "domain": "D06",
+  "failures": [],
+  "inner_archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+  "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+  "probe_minus_reference": {
+    "estimated_cost_proxy_usd_m3": -4.659999999999997,
+    "estimated_gwp_proxy_kgco2e_m3": 17.859999999999985,
+    "historic_strength_mpa": 10.090000000000003,
+    "row": -13,
+    "target_mpa": 5.0,
+    "water_binder_ratio": 0.05299999999999999
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

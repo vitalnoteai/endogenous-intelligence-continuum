@@ -1,0 +1,1086 @@
+{
+  "checked_local_date": "2026-12-10",
+  "timezone": "America/Chicago",
+  "scope": "All 31 named comparators. The historical mapping combines D30's two products; its additional FICO URLs are attached to the Falcon row. HTTP status is from the bounded direct probe. A null status records a transport timeout. Separately identified public-reader corroboration does not replace a failed direct probe.",
+  "status": "31 targets reviewed, no new whole-system comparison frozen or executed",
+  "rows": [
+    {
+      "domain_id": "D01",
+      "target_id": "D01_C01",
+      "domain": "Ontology-engineered AI agent",
+      "target": "GitHub Copilot coding agent",
+      "registered_official_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "reviewed_product_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "direct_product_http": 200,
+      "access_class": "Hosted coding agent",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "GitHub documents cloud-agent functionality and plan access. The Vals SWE-bench board evaluated a different model/agent pairing.",
+      "acquisition_and_matching_requirement": "Bind an entitled model, agent release, tool permissions, spend and fresh blinded engineering problems.",
+      "registered_access_route": "Existing authorized Copilot entitlement and isolated benchmark repository; no subscription purchase authorized.",
+      "additional_registered_sources": [
+        {
+          "url": "https://github.com/SakanaAI/AI-Scientist-v2",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.vals.ai/benchmarks/swebench",
+          "name": "Claude Opus 5 with Mini-SWE-agent, Vals AI evaluation",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Sakana AI-Scientist-v2 research implementation",
+        "url": "https://github.com/SakanaAI/AI-Scientist-v2",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D02",
+      "target_id": "D02_C01",
+      "domain": "AI service operations",
+      "target": "Compute Engine predictive autoscaling",
+      "registered_official_url": "https://docs.cloud.google.com/compute/docs/autoscaler/predictive-autoscaling",
+      "reviewed_product_url": "https://docs.cloud.google.com/compute/docs/autoscaler/predictive-autoscaling",
+      "direct_product_http": 200,
+      "access_class": "Managed cloud service",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Google documents predictive autoscaling and its CLI configuration. The registered latency release concerns GKE Inference Gateway.",
+      "acquisition_and_matching_requirement": "A cloud project, fixed instance template and quota, identical service stream, and measured compute and billing are needed.",
+      "registered_access_route": "Existing authorized project and cost-capped test resources; public CLI/API documentation available.",
+      "additional_registered_sources": [
+        {
+          "url": "https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/set-autoscaling",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+          "name": "Google GKE Inference Gateway Predictive Latency Boost",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Kubernetes Horizontal Pod Autoscaler",
+        "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D03",
+      "target_id": "D03_C01",
+      "domain": "Electrical microgrid",
+      "target": "EcoStruxure Microgrid Advisor",
+      "registered_official_url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+      "reviewed_product_url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+      "direct_product_http": 200,
+      "access_class": "Provider product and guide",
+      "version_context": "EMA V4 user guide",
+      "exact_runnable_target_version": null,
+      "evidence_review": "The EMAV4 guide documents a release family. Schneider’s reported deployment combines control and physical assets.",
+      "acquisition_and_matching_requirement": "Obtain a runnable site controller, tariff, battery/SOC and outage traces. The public PyPSA package has a separate optimization scope.",
+      "registered_access_route": "Authorized existing installation or witnessed operator export; public V4 guide available.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.se.com/us/en/download/document/DOCA0369EN/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+          "name": "Schneider Electric EcoStruxure Microgrid Advisor with microgrid assets",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "PyPSA power-system optimization",
+        "url": "https://github.com/PyPSA/PyPSA",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D04",
+      "target_id": "D04_C01",
+      "domain": "Water distribution",
+      "target": "OpenFlows Water / WaterGEMS",
+      "registered_official_url": "https://www.bentley.com/products/openflows-water/",
+      "reviewed_product_url": "https://www.bentley.com/products/openflows-water/",
+      "direct_product_http": 200,
+      "access_class": "Provider product and installation guide",
+      "version_context": "WaterGEMS 2026 Update 1 installation documentation",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Bentley’s case text confirms the Brasilândia energy measurements despite the page title referring to Chihuahua. They are site-specific published results.",
+      "acquisition_and_matching_requirement": "Obtain licensed WaterGEMS, exact build, network and controls, demand/pressure traces and full-cost boundary.",
+      "registered_access_route": "Existing licensed installation or witnessed engineer run; import shared network inputs and export hydraulic/operating results.",
+      "additional_registered_sources": [
+        {
+          "url": "https://docs.bentley.com/LiveContent/web/OpenFlows%20WaterGEMS%202026%20Update%201%20Readme-v2026.1/ReadMe/en/topics/WaterGEMS_Readme/installation_requirements.html",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+          "name": "Bentley OpenFlows WaterGEMS, Copasa Brasilandia de Minas",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "EPA EPANET",
+        "url": "https://www.epa.gov/water-research/epanet",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D05",
+      "target_id": "D05_C01",
+      "domain": "Aquatic reservoir and water recovery",
+      "target": "HEC-ResSim",
+      "registered_official_url": "https://www.hec.usace.army.mil/software/hec-ressim/",
+      "reviewed_product_url": "https://www.hec.usace.army.mil/software/hec-ressim/",
+      "direct_product_http": 200,
+      "access_class": "Public versioned executable and examples",
+      "version_context": "HEC-ResSim 4.1.2 portable package",
+      "exact_runnable_target_version": "4.1.2",
+      "evidence_review": "USACE explicitly permits no-charge use. Its 4.1.2 portable Windows package includes example watersheds. Field and municipal shade-cover sources address a different intervention.",
+      "acquisition_and_matching_requirement": "The reference needs a common river network, operating rules, storage/release constraints and independently matched hydrology. The existing native API attempt produced no fresh official hydrograph.",
+      "registered_access_route": "Public software/download and example models; platform compatibility must be checked.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.hec.usace.army.mil/software/hec-ressim/whats_new.aspx",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+          "name": "Floating evaporation covers: primary multi-season field experiment",
+          "http": 403
+        },
+        {
+          "url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+          "name": "Los Angeles Department of Water and Power shade balls",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "USACE HEC-ResSim",
+        "url": "https://www.hec.usace.army.mil/software/hec-ressim/downloads.aspx",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D06",
+      "target_id": "D06_C01",
+      "domain": "Advanced materials design",
+      "target": "SmartMix",
+      "registered_official_url": "https://www.giatecscientific.com/products/software/smartmix/",
+      "reviewed_product_url": "https://www.giatecscientific.com/products/software/smartmix/",
+      "direct_product_http": 200,
+      "access_class": "Provider product, demonstration and customer result",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Giatec describes SmartMix and an Angelle Materials batch. Vendor case information does not identify a transferable predictor or release.",
+      "acquisition_and_matching_requirement": "Obtain an authorized product build and feature/data parity. The sealed D06 LightGBM predictor panel is limited to reported lab strength.",
+      "registered_access_route": "Authorized producer account or witnessed batch of recommendations; data supplied through an agreed mix/strength schema.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.giatecscientific.com/faq/smartmix/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+          "name": "Giatec SmartMix, Angelle Materials first batch",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "SciPy differential_evolution / MILP",
+        "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D07",
+      "target_id": "D07_C01",
+      "domain": "Hospital Nervous System",
+      "target": "Command Center",
+      "registered_official_url": "https://www.gehealthcare.com/en/products/software/command-center",
+      "reviewed_product_url": "https://www.gehealthcare.com/en/products/software/command-center",
+      "direct_product_http": 200,
+      "access_class": "Provider product and hospital-reported case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "GE’s product description and the Johns Hopkins launch report describe a command-center deployment.",
+      "acquisition_and_matching_requirement": "Obtain deployed queueing policies, clinical data rights, rosters, case mix and outcomes under equal staffing.",
+      "registered_access_route": "Licensed institution test environment or witnessed retrospective replay of deidentified event logs.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+          "name": "Johns Hopkins / GE Healthcare Capacity Command Center",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D08",
+      "target_id": "D08_C01",
+      "domain": "Regional emergency medical services",
+      "target": "HxGN OnCall Dispatch",
+      "registered_official_url": "https://hexagon.com/company/newsroom/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+      "reviewed_product_url": "https://hexagon.com/company/newsroom/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+      "direct_product_http": 403,
+      "access_class": "Provider procurement announcement",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Hexagon’s Kitsap selection announcement is available through an alternate public reading. The NHS source reports trust-level ambulance times.",
+      "acquisition_and_matching_requirement": "Bind a HxGN build, lawful offline dispatch environment, common incident/fleet replay, and acuity-specific outcomes.",
+      "registered_access_route": "Authorized CAD test tenant or emergency-service partner replay; no live dispatch.",
+      "additional_registered_sources": [
+        {
+          "url": "https://hexagon.com/en/company/newsroom/press-releases/2026/arlington-county-elevates-emergency-response-with-hexagons-ai-enhanced-cloud-based-public-safety-platform/",
+          "http": 403
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+          "name": "East of England Ambulance Service NHS Trust",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D09",
+      "target_id": "D09_C01",
+      "domain": "Public-health surveillance",
+      "target": "NSSP ESSENCE",
+      "registered_official_url": "https://www.cdc.gov/nssp/php/onboarding-toolkits/essence.html",
+      "reviewed_product_url": "https://www.cdc.gov/nssp/php/onboarding-toolkits/essence.html",
+      "direct_product_http": 403,
+      "access_class": "Controlled public-health platform",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "The CDC describes ESSENCE as a BioSense access tool. Its public documentation provides onboarding and secure-interface guidance.",
+      "acquisition_and_matching_requirement": "Required public-health access and an approved, deidentified offline case panel with fixed alert and review criteria remain unverified.",
+      "registered_access_route": "Approved ESSENCE account and data access, or approved operator execution on a shared nonidentifying time series.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.cdc.gov/nssp/php/about/how-we-conduct-syndromic-surveillance.html",
+          "http": 403
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+          "name": "CDC NSSP / BioSense / ESSENCE",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "R surveillance / Farrington outbreak detector",
+        "url": "https://cran.r-project.org/web/packages/surveillance/index.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D10",
+      "target_id": "D10_C01",
+      "domain": "Hospital pharmacy",
+      "target": "Inventory Optimization Service",
+      "registered_official_url": "https://www.omnicell.com/central-pharmacy/inventory-optimization-service/",
+      "reviewed_product_url": "https://www.omnicell.com/central-pharmacy/inventory-optimization-service/",
+      "direct_product_http": 200,
+      "access_class": "Provider product and facility case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Omnicell describes the inventory service and publishes TidalHealth’s site case. The two quantitative register entries share one URL.",
+      "acquisition_and_matching_requirement": "Bind a deployable service, matching formulary, order/shortage intervals, pharmacy staff and inventory valuation.",
+      "registered_access_route": "Authorized pharmacy installation or witnessed retrospective service run; record expert labor.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+          "name": "Omnicell Inventory Optimization Service / TidalHealth",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D11",
+      "target_id": "D11_C01",
+      "domain": "Longitudinal chronic disease management",
+      "target": "Healthy Planet / Compass Rose",
+      "registered_official_url": "https://www.epic.com/software/population-health/",
+      "reviewed_product_url": "https://www.epic.com/software/population-health/",
+      "direct_product_http": 200,
+      "access_class": "Provider platform and customer program report",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Epic documents population health and reports results for a transitions clinic with multidisciplinary outreach.",
+      "acquisition_and_matching_requirement": "Bind the Epic configuration, equivalent treatment and outreach rights, patient burden, independent cohorts and assay outcomes.",
+      "registered_access_route": "Licensed institutional test environment or witnessed replay of deidentified care-management work lists.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+          "name": "Epic Compass Rose / University Hospitals virtual transitions clinic",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D12",
+      "target_id": "D12_C01",
+      "domain": "Organ transplantation",
+      "target": "OPTN Kidney Paired Donation program rules",
+      "registered_official_url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+      "reviewed_product_url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+      "direct_product_http": 403,
+      "access_class": "Public effective policy; operational program access separate",
+      "version_context": "OPTN policy compilation effective November 18, 2026 (document, not solver)",
+      "exact_runnable_target_version": null,
+      "evidence_review": "The official policy PDF indexed on the check date identifies Policy 13 and the November 18, 2026 effective compilation. The original overview URL also resolved to a generic HRSA portal via an alternate reader. The NKR report and liver-perfusion trial measure separate interventions.",
+      "acquisition_and_matching_requirement": "Pin the policy PDF bytes and authorized program implementation, independent feasible donor-pair instances, fulfillment and equity. A public policy alone does not execute matching.",
+      "registered_access_route": "Public rules; production systems and patient data require authorized institutional access.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf",
+          "http": 403
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+          "name": "National Kidney Registry",
+          "http": 200
+        },
+        {
+          "url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+          "name": "TransMedics OCS Liver / PROTECT randomized trial",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Published OPTN kidney paired donation rules plus exact MILP",
+        "url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+        "http": 403
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D13",
+      "target_id": "D13_C01",
+      "domain": "National electrical power grid v2",
+      "target": "Spectrum Power Energy Management",
+      "registered_official_url": "https://www.siemens.com/en-us/products/spectrum-power/",
+      "reviewed_product_url": "https://www.siemens.com/en-us/products/spectrum-power/",
+      "direct_product_http": 200,
+      "access_class": "Provider grid-management platform",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Siemens describes Spectrum Power; the registered GridOS operational case belongs to GE. The public PyPSA release exposes a separate optimization interface.",
+      "acquisition_and_matching_requirement": "Bind authorized Spectrum Power software and a matching, offline AC network, contingencies, allowed interventions, limits and tariffs.",
+      "registered_access_route": "Authorized utility/test installation or witnessed hardware-in-the-loop run.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.siemens.com/en-us/products/gridscale-x/transmission-management/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+          "name": "GE Vernova GridOS ADMS, unnamed US utility",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "PyPSA power-system optimization",
+        "url": "https://github.com/PyPSA/PyPSA",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D14",
+      "target_id": "D14_C01",
+      "domain": "Data-center infrastructure v1.2",
+      "target": "Turbonomic",
+      "registered_official_url": "https://www.ibm.com/products/turbonomic",
+      "reviewed_product_url": "https://www.ibm.com/products/turbonomic",
+      "direct_product_http": 200,
+      "access_class": "Provider commercial trial or licensed deployment",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "IBM publishes trial/pricing routes and a customer case for Evides. No tenant was provisioned in this audit.",
+      "acquisition_and_matching_requirement": "Use an authorized trial or entitlement, validate duration and scope, then bind clusters, placement rights, metering and billing.",
+      "registered_access_route": "Official sandbox and free-trial routes advertised; inspect existing authorized sandbox first, without submitting sales contact or accepting charges.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.ibm.com/case-studies/evides",
+          "name": "IBM Turbonomic, Evides",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Kubernetes Horizontal Pod Autoscaler",
+        "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D15",
+      "target_id": "D15_C01",
+      "domain": "Battery energy storage",
+      "target": "Megapack",
+      "registered_official_url": "https://www.tesla.com/megapack",
+      "reviewed_product_url": "https://www.tesla.com/megapack",
+      "direct_product_http": 403,
+      "access_class": "Physical product and published specification",
+      "version_context": "Megapack product family; deployed hardware/firmware revision unpinned",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Tesla’s Megapack page is available through an alternate public reader; a physical Megapack and its controls are different from a simulation package.",
+      "acquisition_and_matching_requirement": "Bind hardware/controller revision, AC metering boundary, duration, temperature, cycle aging and installed costs. PySAM provides a public battery model.",
+      "registered_access_route": "Authorized operator performance data, matched physical bench, or witnessed hardware-in-the-loop controller session.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.tesla.com/megapack/design",
+          "name": "Tesla Megapack, published4-hour order configuration",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "SAM / PySAM battery model",
+        "url": "https://nrel-pysam.readthedocs.io/en/latest/modules/Battery.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D16",
+      "target_id": "D16_C01",
+      "domain": "Semiconductor fabrication",
+      "target": "Opcenter Execution Semiconductor",
+      "registered_official_url": "https://www.siemens.com/en-us/products/opcenter/execution/semiconductor/",
+      "reviewed_product_url": "https://www.siemens.com/en-us/products/opcenter/execution/semiconductor/",
+      "direct_product_http": 200,
+      "access_class": "Provider platform and version-specific release sheet",
+      "version_context": "Opcenter Execution Semiconductor 2404 release sheet",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Siemens documents Opcenter Execution Semiconductor 2404. The quantitative scheduling reference describes Applied Materials SmartFactory.",
+      "acquisition_and_matching_requirement": "Obtain a licensed MES/scheduler, routings, tools, lots, maintenance timelines, yield and equivalent dispatch rights.",
+      "registered_access_route": "Authorized MES test environment, fab partner replay or witnessed dispatch output.",
+      "additional_registered_sources": [
+        {
+          "url": "https://resources.sw.siemens.com/en-US/fact-sheet-whats-new-in-opcenter-execution-semiconductor-2404/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+          "name": "Applied Materials SmartFactory Real Time Scheduling and Reporting",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D17",
+      "target_id": "D17_C01",
+      "domain": "Autonomous manufacturing",
+      "target": "DELMIA Ortems Production Scheduler",
+      "registered_official_url": "https://www.3ds.com/products/delmia/ortems/production-scheduler",
+      "reviewed_product_url": "https://www.3ds.com/products/delmia/ortems/production-scheduler",
+      "direct_product_http": 200,
+      "access_class": "Provider scheduler and release announcement",
+      "version_context": "DELMIA Ortems 2026 release announcement",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Dassault publishes its Ortems scheduler description, a 2026 release announcement and a customer PDF. These identify a release family and site evidence.",
+      "acquisition_and_matching_requirement": "Obtain versioned scheduler execution, factory calendars, job routes, setups, energy and labor budgets, and held-out disruption days.",
+      "registered_access_route": "Licensed installation or authorized evaluation/witnessed schedule export.",
+      "additional_registered_sources": [
+        {
+          "url": "https://3dswym.3dexperience.3ds.com/post/delmia-planning-optimization/delmia-ortems-2026-is-available_3VO87NXeSqChILcBiRmDeg",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+          "name": "Dassault Systèmes DELMIA Ortems",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D18",
+      "target_id": "D18_C01",
+      "domain": "Spacecraft life support",
+      "target": "ISS Environmental Control and Life Support System",
+      "registered_official_url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+      "reviewed_product_url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+      "direct_product_http": 200,
+      "access_class": "Agency flight-system and operational result",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "NASA documents ISS ECLSS and reports its on-orbit water-recovery milestone. This is primary operational evidence from NASA.",
+      "acquisition_and_matching_requirement": "Bind a facility or validated executable with the same crew load, feed, purity, recovery cycle, resupply, dry mass and energy.",
+      "registered_access_route": "Public subsystem requirements/results; partner bench data or witnessed physical test required for hardware comparison.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+          "name": "NASA ISS Environmental Control and Life Support System",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "NASA ECLSS requirements plus mass/energy-balance reference",
+        "url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D19",
+      "target_id": "D19_C01",
+      "domain": "Aviation maintenance reliability",
+      "target": "AVIATAR",
+      "registered_official_url": "https://www.lufthansa-technik.com/en/aviatar",
+      "reviewed_product_url": "https://www.lufthansa-technik.com/en/aviatar",
+      "direct_product_http": 200,
+      "access_class": "Provider digital service and customer deployment",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Lufthansa Technik describes AVIATAR and a LATAM deployment; resulting fleet changes depend on local operations.",
+      "acquisition_and_matching_requirement": "Obtain an approved offline model snapshot, common aircraft and maintenance programs, schedules, parts and weather.",
+      "registered_access_route": "Authorized airline account or witnessed replay of timestamped maintenance data.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+          "name": "Lufthansa Technik AVIATAR Predictive Health Analytics / LATAM",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "NASA C-MAPSS simulated engine data",
+        "url": "https://data.nasa.gov/dataset/c-mapss-aircraft-engine-simulator-data",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D20",
+      "target_id": "D20_C01",
+      "domain": "Urban transportation",
+      "target": "PTV Optima",
+      "registered_official_url": "https://www.ptvgroup.com/en/products/traffic-management-software-ptv-optima",
+      "reviewed_product_url": "https://www.ptvgroup.com/en/products/traffic-management-software-ptv-optima",
+      "direct_product_http": 200,
+      "access_class": "Provider traffic-management product and city case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "PTV describes Optima and a York signal-optimization case. Site/software effects are intertwined.",
+      "acquisition_and_matching_requirement": "Acquire an entitled build, identical model/network, OD traces, detector availability, emergency rights, staff and energy rates.",
+      "registered_access_route": "Authorized test tenant or witnessed API/export run on a fixed network.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.ptvgroup.com/en/products/traffic-management-systems",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+          "name": "PTV Optima",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Eclipse SUMO / TraCI",
+        "url": "https://eclipse.dev/sumo/docs/TraCI/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D21",
+      "target_id": "D21_C01",
+      "domain": "National railway freight",
+      "target": "TPS.live",
+      "registered_official_url": "https://www.mobility.siemens.com/global/en/portfolio/digital-solutions-software/train-planning/dispatching.html",
+      "reviewed_product_url": "https://www.mobility.siemens.com/global/en/portfolio/digital-solutions-software/train-planning/dispatching.html",
+      "direct_product_http": 200,
+      "access_class": "Provider dispatch platform and combined-system case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Siemens describes TPS.live dispatching; the urban ATO example bundles signaling and additional systems.",
+      "acquisition_and_matching_requirement": "Obtain a freight-capable setup, blocks, trains, safety separation, crews and yards, and the same disturbance calendar.",
+      "registered_access_route": "Authorized rail-operator/test environment or witnessed timetable replay.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+          "name": "Siemens ATO over ETCS with TPS.live and Sidytrac",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D22",
+      "target_id": "D22_C01",
+      "domain": "Maritime port logistics",
+      "target": "N4 Terminal Operating System",
+      "registered_official_url": "https://kaleris.com/terminal-operating-system/kaleris-n4-tos/",
+      "reviewed_product_url": "https://kaleris.com/terminal-operating-system/kaleris-n4-tos/",
+      "direct_product_http": 200,
+      "access_class": "Provider TOS and release-family newsletter",
+      "version_context": "N4 4.0.38 (October 2026) and 4.0.39 (December 2026 schedule); deployed and available patch unverified",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Kaleris describes N4, publishes a 4.0 newsletter and reports an automated Qingdao terminal case.",
+      "acquisition_and_matching_requirement": "Bind the licensed TOS and terminal interface, berth/crane/gate calendars, equipment and labor, and equivalent demands.",
+      "registered_access_route": "Authorized terminal test environment or witnessed work-order replay; current deployed build must be captured.",
+      "additional_registered_sources": [
+        {
+          "url": "https://kaleris.com/kaleris-tos-quarterly-newsletter-nov-2026/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+          "name": "Kaleris/Navis N4 and automated terminal equipment",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D23",
+      "target_id": "D23_C01",
+      "domain": "Global supply chain",
+      "target": "Maestro",
+      "registered_official_url": "https://www.kinaxis.com/en/solutions/platform",
+      "reviewed_product_url": "https://www.kinaxis.com/en/solutions/platform",
+      "direct_product_http": 200,
+      "access_class": "Provider orchestration platform and case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Kinaxis describes Maestro and illustrates excess-inventory reductions for component optimization.",
+      "acquisition_and_matching_requirement": "Obtain a configured service, identical network, supplier lead times and order/disruption records, plus service and cost accounting.",
+      "registered_access_route": "Authorized sandbox or witnessed planning run with shared anonymized demand/inventory/lead-time files.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.kinaxis.com/en/solutions/supply-chain-orchestration",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+          "name": "Kinaxis Maestro component optimization",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D24",
+      "target_id": "D24_C01",
+      "domain": "Municipal wastewater treatment",
+      "target": "WEST",
+      "registered_official_url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west",
+      "reviewed_product_url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west",
+      "direct_product_http": 200,
+      "access_class": "Versioned provider installer route; sign-in and licensing",
+      "version_context": "WEST 2026 Windows release listing",
+      "exact_runnable_target_version": null,
+      "evidence_review": "DHI publicly links the WEST 2026 Windows release; its page requires portal sign-in before software downloads and describes licensed-mode activation. The Bjergmarken case reports plant-specific energy outcomes.",
+      "acquisition_and_matching_requirement": "Confirm an authorized suitable entitlement, process library/version, aligned influent and storage, permit limits, energy and lifecycle cost.",
+      "registered_access_route": "Official installer publicly offered; actual execution license or authorized witnessed run required.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west/west-download-page",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+          "name": "DHI WEST",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "BSM2-Python wastewater benchmark model",
+        "url": "https://bsm2-python.readthedocs.io/user_guide/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D25",
+      "target_id": "D25_C01",
+      "domain": "Agricultural production",
+      "target": "GrowSphere",
+      "registered_official_url": "https://www.netafim.com/en/digital-farming",
+      "reviewed_product_url": "https://www.netafim.com/en/digital-farming",
+      "direct_product_http": 200,
+      "access_class": "Provider hardware/software platform and field studies",
+      "version_context": "GrowSphere FLEX product name, controller build unverified",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Netafim describes GrowSphere. Irrigation field studies concern different equipment and regions. One registered PDF URL now resolves to NutraDrip’s generic homepage.",
+      "acquisition_and_matching_requirement": "Obtain an authorized controller and matched soil/crop/weather, equivalent irrigation rights, season replication and leaching/economic endpoints.",
+      "registered_access_route": "Existing grower/controller account or witnessed recommendations on a shared field dataset.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.netafim.com/en/digital-farming/faqs/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.netafim.com/en/crop-knowledge/corn/",
+          "name": "Netafim corn drip irrigation",
+          "http": 200
+        },
+        {
+          "url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+          "name": "Netafim SDI-E, Todd Rokey farm",
+          "http": 200
+        },
+        {
+          "url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+          "name": "Netafim drip installed by NutraDrip at PTI",
+          "http": 200
+        },
+        {
+          "url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+          "name": "Netafim/NutraDrip high-management corn, PTI",
+          "http": 200
+        },
+        {
+          "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+          "name": "Subsurface drip versus mid-elevation spray application",
+          "http": 200
+        },
+        {
+          "url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+          "name": "Netafim GrowSphere",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "FAO AquaCrop",
+        "url": "https://github.com/un-fao/fao-AquaCrop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D26",
+      "target_id": "D26_C01",
+      "domain": "Wildfire and ecosystem recovery",
+      "target": "Wildfire Analyst / WFA Mobile",
+      "registered_official_url": "https://helpcenter.technosylva.com/wfa-mobile/about",
+      "reviewed_product_url": "https://helpcenter.technosylva.com/wfa-mobile/about",
+      "direct_product_http": 200,
+      "access_class": "Provider help and published research",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Technosylva’s WFA Mobile help describes the product. The registered California paper concerns an operational spread-model study; its publisher URL denied the direct check.",
+      "acquisition_and_matching_requirement": "For offline archival evaluation, bind lawful versioned forecast outputs, event-level independent splits, lead time and measurement boundaries.",
+      "registered_access_route": "Authorized desktop/mobile account or witnessed forecast export on a fixed landscape.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+          "name": "Technosylva WFA-e / Cardil et al., Performance of operational fire spread models in California",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "US Forest Service FlamMap with FARSITE",
+        "url": "https://research.fs.usda.gov/firelab/products/dataandtools/flammap",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D27",
+      "target_id": "D27_C01",
+      "domain": "Regional disaster infrastructure",
+      "target": "WebEOC Nexus",
+      "registered_official_url": "https://www.juvare.com/solutions/emergency-management-software/",
+      "reviewed_product_url": "https://www.juvare.com/solutions/emergency-management-software/",
+      "direct_product_http": 200,
+      "access_class": "Provider platform and system requirements",
+      "version_context": "Nexus product name only",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Juvare describes WebEOC Nexus and reports an AI-assisted county reporting workflow. This gives implementation context.",
+      "acquisition_and_matching_requirement": "Bind an authorized environment with the same offline exercise, mission and roster constraints, service restoration and cost.",
+      "registered_access_route": "Authorized exercise/test tenant or witnessed tabletop replay using synthetic infrastructure incidents.",
+      "additional_registered_sources": [
+        {
+          "url": "https://www.juvare.com/webeoc-system-requirements/",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+          "name": "Juvare AI with WebEOC / Harnett County Emergency Services",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Google OR-Tools CP-SAT / routing",
+        "url": "https://developers.google.com/optimization/scheduling/job_shop",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D28",
+      "target_id": "D28_C01",
+      "domain": "Telecommunications",
+      "target": "Network Services Platform (NSP)",
+      "registered_official_url": "https://www.nokia.com/ip-networks/network-services-platform/",
+      "reviewed_product_url": "https://www.nokia.com/ip-networks/network-services-platform/",
+      "direct_product_http": 200,
+      "access_class": "Provider platform and release-specific API documentation",
+      "version_context": "NSP 25.8 API guide and 25.4 developer portal guide",
+      "exact_runnable_target_version": null,
+      "evidence_review": "Nokia documents release-specific APIs; the press-release mirror reporting operations-model estimates denied direct access. A documentation/API version is distinct from an installed platform.",
+      "acquisition_and_matching_requirement": "Obtain an authorized isolated NSP environment, licensed module versions, comparable topology, provisioning rights, customer demand and full resource accounting.",
+      "registered_access_route": "Official developer portal offers free registration and reservable free shared NSP labs; no lab reserved or credentials supplied.",
+      "additional_registered_sources": [
+        {
+          "url": "https://documentation.nokia.com/nsp/25-4/NSP_User_Guide/NetworkDeveloperPortal-A7C5CEB4.html",
+          "http": 200
+        },
+        {
+          "url": "https://documentation.nokia.com/nsp/25-8/NSP_System_Architecture_Guide/NSP-APIs.html",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+          "name": "Nokia Network Services Platform (NSP)",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "Mininet network emulator",
+        "url": "https://mininet.org/walkthrough/",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D29",
+      "target_id": "D29_C01",
+      "domain": "Cybersecurity and essential digital services",
+      "target": "Cortex XSOAR",
+      "registered_official_url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+      "reviewed_product_url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+      "direct_product_http": 200,
+      "access_class": "Provider defensive orchestration platform and customer case",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "Palo Alto Networks describes the product and publishes a customer workflow result. This provides site-level evidence for benign automation.",
+      "acquisition_and_matching_requirement": "Use an authorized isolated deployment and prerecorded benign tickets, identical human approvals, service restoration and cost measures.",
+      "registered_access_route": "Authorized test tenant or witnessed benign alert replay; mocked response integrations only.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+          "name": "Palo Alto Networks Cortex XSOAR",
+          "http": 200
+        }
+      ],
+      "registered_public_reference": {
+        "name": "StackStorm Orquesta workflows",
+        "url": "https://docs.stackstorm.com/workflows.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D30",
+      "target_id": "D30_C01",
+      "domain": "Financial transactions and liquidity",
+      "target": "Open Payment Framework",
+      "registered_official_url": "https://www.fisglobal.com/products/open-payment-framework",
+      "reviewed_product_url": "https://www.fisglobal.com/products/open-payment-framework",
+      "direct_product_http": null,
+      "access_class": "Provider payment-processing platform",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "The registered FIS request timed out in the direct check. An alternate public reader returned the vendor’s enterprise-payments product page.",
+      "acquisition_and_matching_requirement": "Obtain an authorized offline settlement engine, common accounts, liquidity rights, finality rules, fees and cutoffs.",
+      "registered_access_route": "Authorized payment test environment and/or witnessed offline fraud-scoring batch; no real transaction submission.",
+      "additional_registered_sources": [],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+          "name": "FICO Falcon Fraud Manager plus Yapı Kredi custom analytics",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "SciPy differential_evolution / MILP",
+        "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    },
+    {
+      "domain_id": "D30",
+      "target_id": "D30_C02",
+      "domain": "Financial transactions and liquidity",
+      "target": "Falcon Fraud Manager",
+      "registered_official_url": "https://www.fisglobal.com/products/open-payment-framework",
+      "reviewed_product_url": "https://www.fico.com/en/products/fico-falcon-fraud-manager",
+      "direct_product_http": 200,
+      "access_class": "Provider fraud-screening service and product help",
+      "version_context": null,
+      "exact_runnable_target_version": null,
+      "evidence_review": "FICO describes Falcon Fraud Manager; its learning and model-help pages are accessible. The Yapı Kredi issuer release denied direct access.",
+      "acquisition_and_matching_requirement": "Obtain an authorized isolated Falcon build, lawful labeled events, identical features/decision rights, false-decline costs and settlement treatment.",
+      "registered_access_route": "Authorized payment test environment and/or witnessed offline fraud-scoring batch; no real transaction submission.",
+      "additional_registered_sources": [
+        {
+          "url": "https://learn.fico.com/s/certification",
+          "http": 200
+        },
+        {
+          "url": "https://www.falconinsights.ficoanalyticcloud.com/help/GUID-7A930DF1-1BA0-41CF-AD2C-C8A383DFAC06.html",
+          "http": 200
+        }
+      ],
+      "registered_numeric_evidence": [
+        {
+          "url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+          "name": "FICO Falcon Fraud Manager plus Yapı Kredi custom analytics",
+          "http": 403
+        }
+      ],
+      "registered_public_reference": {
+        "name": "SciPy differential_evolution / MILP",
+        "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+        "http": 200
+      },
+      "new_primary_scope_frozen": false,
+      "new_comparative_measurements": 0
+    }
+  ]
+}

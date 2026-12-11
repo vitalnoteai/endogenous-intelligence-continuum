@@ -1,0 +1,2196 @@
+{
+  "method": "Uncredentialed GET, one outstanding request per host, four total, seven-second socket timeout, maximum 256 KiB sampled per response. Markers describe returned bytes. HTTP success alone makes no product or availability claim.",
+  "registry_sha256": {
+    "named_target_mapping.csv": "06f27852df28fb65951abb64bdd21b594b9ef9ad6b4ebad2595735499d29f748",
+    "public_comparison_register.json": "536cc10282e39c0ee12a686767f6be36de01b99da1e721cf960b047959b95032"
+  },
+  "checks": [
+    {
+      "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "registry_roles": [
+        [
+          "D01",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:49+00:00",
+      "status": 200,
+      "final_url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+      "content_type": "text/html",
+      "content_length_header": "614532",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "e08ba25f2fafd76e63cbcc4bca2adf2dab5ee78fb541597caf48a9df936e3dc3",
+      "page_title": "About GitHub Copilot agents - GitHub Docs",
+      "page_markers": []
+    },
+    {
+      "url": "https://github.com/SakanaAI/AI-Scientist-v2",
+      "registry_roles": [
+        [
+          "D01",
+          "additional_official_source"
+        ],
+        [
+          "D01",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:49+00:00",
+      "status": 200,
+      "final_url": "https://github.com/SakanaAI/AI-Scientist-v2",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "4686bab520cf6c99976ad71a23d4d9457f98dfd1ad31d868c12ace66ac8b66bb",
+      "page_title": "GitHub - SakanaAI/AI-Scientist-v2: The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search · GitHub",
+      "page_markers": [
+        "pricing",
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://docs.cloud.google.com/compute/docs/autoscaler/predictive-autoscaling",
+      "registry_roles": [
+        [
+          "D02",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:49+00:00",
+      "status": 200,
+      "final_url": "https://docs.cloud.google.com/compute/docs/autoscaler/predictive-autoscaling",
+      "content_type": "text/html",
+      "content_length_header": "398394",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "36efb856014bafa7ef5bfdab819202a30464df9716f49cb38299092126e823d6",
+      "page_title": "Scaling based on predictions | Compute Engine | Google Cloud Documentation",
+      "page_markers": [
+        "login",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/set-autoscaling",
+      "registry_roles": [
+        [
+          "D02",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/set-autoscaling",
+      "content_type": "text/html",
+      "content_length_header": "449538",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "beac7d95cf0d82661a507d90489c2de3e2526efc5f42462790d58606b0a8411a",
+      "page_title": "gcloud compute instance-groups managed set-autoscaling | Google Cloud SDK | Google Cloud Documentation",
+      "page_markers": [
+        "login",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+      "registry_roles": [
+        [
+          "D02",
+          "public_reference_url"
+        ],
+        [
+          "D14",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+      "content_type": "text/html",
+      "content_length_header": "561389",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "55d23c5becb478a5402ce5d8545a42dfcb74d6d0fdb21b06f867a1cff485eb0a",
+      "page_title": "Horizontal Pod Autoscaling | Kubernetes",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+      "registry_roles": [
+        [
+          "D03",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://www.se.com/us/en/work/products/explore/ecostruxure-microgrid-advisor/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "d72bf41ee1da79b4c166f424fbe42d8b9d21c172891cbd9ca94edc27962e90ce",
+      "page_title": "EcoStruxure™ Microgrid Advisor | Schneider Electric United States",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.se.com/us/en/download/document/DOCA0369EN/",
+      "registry_roles": [
+        [
+          "D03",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://www.se.com/us/en/download/document/DOCA0369EN/",
+      "content_type": "text/html",
+      "content_length_header": "46419",
+      "sample_bytes": 46419,
+      "complete_body": true,
+      "sampled_sha256": "f0fdca90198b21b2b9e09d7128a3ed164fa211b82e4966a8a097ef4ea97d8188",
+      "page_title": "EMAV4 Web Application User Guide | Schneider Electric",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://github.com/PyPSA/PyPSA",
+      "registry_roles": [
+        [
+          "D03",
+          "public_reference_url"
+        ],
+        [
+          "D13",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://github.com/PyPSA/PyPSA",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "15057060aa7b136636252811f12c5e62abf09fb001598a1fafd0c32a54283ec8",
+      "page_title": "GitHub - PyPSA/PyPSA: PyPSA: Python for Power System Analysis · GitHub",
+      "page_markers": [
+        "pricing",
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.bentley.com/products/openflows-water/",
+      "registry_roles": [
+        [
+          "D04",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:50+00:00",
+      "status": 200,
+      "final_url": "https://www.bentley.com/en/products/openflows-water/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "933f07c21d15d6772fa01a35fb83dfd1da873c86ff943913b11806cbf8ef471e",
+      "page_title": "Water Distribution Modeling Software | OpenFlows Water",
+      "page_markers": [
+        "login"
+      ]
+    },
+    {
+      "url": "https://docs.bentley.com/LiveContent/web/OpenFlows%20WaterGEMS%202026%20Update%201%20Readme-v2026.1/ReadMe/en/topics/WaterGEMS_Readme/installation_requirements.html",
+      "registry_roles": [
+        [
+          "D04",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:51+00:00",
+      "status": 200,
+      "final_url": "https://docs.bentley.com/LiveContent/web/OpenFlows%20WaterGEMS%202026%20Update%201%20Readme-v2026.1/ReadMe/en/topics/WaterGEMS_Readme/installation_requirements.html",
+      "content_type": "text/html",
+      "content_length_header": "75416",
+      "sample_bytes": 75416,
+      "complete_body": true,
+      "sampled_sha256": "dafc102b58d59579d9dbdceb797ad09c37313544d333b779c7cbefaa289e0ef3",
+      "page_title": "Installation Requirements",
+      "page_markers": [
+        "download"
+      ]
+    },
+    {
+      "url": "https://www.epa.gov/water-research/epanet",
+      "registry_roles": [
+        [
+          "D04",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:51+00:00",
+      "status": 200,
+      "final_url": "https://www.epa.gov/water-research/epanet",
+      "content_type": "text/html",
+      "content_length_header": "77839",
+      "sample_bytes": 77839,
+      "complete_body": true,
+      "sampled_sha256": "6ce01ee57cae101a9d8ac0adc36537b962762503f03a77814576b2ef65773353",
+      "page_title": "EPANET | US EPALockPrimary navigationOpen Sidenav MenuClose Sidenav Menuexpand or collapse the child menuexpand or collapse the child menuexpand or collapse the child menuexpand or",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.hec.usace.army.mil/software/hec-ressim/",
+      "registry_roles": [
+        [
+          "D05",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:51+00:00",
+      "status": 200,
+      "final_url": "https://www.hec.usace.army.mil/software/hec-ressim/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 20882,
+      "complete_body": true,
+      "sampled_sha256": "9f105f86341bdeb0e327a2b82ea09dcf3fe2768ea41b115bd9eb0d2d5ca3e6dd",
+      "page_title": "HEC-ResSim",
+      "page_markers": [
+        "download",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.hec.usace.army.mil/software/hec-ressim/whats_new.aspx",
+      "registry_roles": [
+        [
+          "D05",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:51+00:00",
+      "status": 200,
+      "final_url": "https://www.hec.usace.army.mil/software/hec-ressim/whats_new.aspx",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 25609,
+      "complete_body": true,
+      "sampled_sha256": "452f356e82df474bdbdbb1d070ef470551f4aa0607faad01c63b8aa3954386f2",
+      "page_title": "HEC-ResSim What's New",
+      "page_markers": [
+        "download",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.hec.usace.army.mil/software/hec-ressim/downloads.aspx",
+      "registry_roles": [
+        [
+          "D05",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://www.hec.usace.army.mil/software/hec-ressim/downloads.aspx",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 24530,
+      "complete_body": true,
+      "sampled_sha256": "c6b5cad31f098a43c2de813cb9f7c6caa95a3b9b0e83618f37c9817f5aa32fde",
+      "page_title": "HEC-ResSim Downloads",
+      "page_markers": [
+        "download",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.giatecscientific.com/products/software/smartmix/",
+      "registry_roles": [
+        [
+          "D06",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:51+00:00",
+      "status": 200,
+      "final_url": "https://www.giatecscientific.com/products/software/smartmix/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "24c5b57da4de47ef50dde0840513b45567792b379c825778676f9d345d2c85f0",
+      "page_title": "Giatec SmartMix™ | AI Concrete Quality Control Software",
+      "page_markers": [
+        "download",
+        "demo",
+        "pricing",
+        "login",
+        "support",
+        "case",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.giatecscientific.com/faq/smartmix/",
+      "registry_roles": [
+        [
+          "D06",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://www.giatecscientific.com/faq/smartmix/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "5c683be7dc76a53e1127e4325976db14b18199c4bbdba0eac019de248c84f959",
+      "page_title": "SmartMix Concrete QC Software FAQs | Giatec",
+      "page_markers": []
+    },
+    {
+      "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+      "registry_roles": [
+        [
+          "D06",
+          "public_reference_url"
+        ],
+        [
+          "D30",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+      "content_type": "text/html",
+      "content_length_header": "76681",
+      "sample_bytes": 76681,
+      "complete_body": true,
+      "sampled_sha256": "7d60e82eb4a25a289e33dd36c53e873a692bb04694161209f43c702d55832bc0",
+      "page_title": "Optimization and root finding (scipy.optimize) — SciPy v1.18.0 Manual",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.gehealthcare.com/en/products/software/command-center",
+      "registry_roles": [
+        [
+          "D07",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://www.gehealthcare.com/en/products/software/command-center",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "b90aae7222f95a1b133625f95e005a68ebab7b2a3c586f62f3afa42160a9aa8a",
+      "page_title": "Command Center",
+      "page_markers": [
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "registry_roles": [
+        [
+          "D07",
+          "public_reference_url"
+        ],
+        [
+          "D08",
+          "public_reference_url"
+        ],
+        [
+          "D10",
+          "public_reference_url"
+        ],
+        [
+          "D11",
+          "public_reference_url"
+        ],
+        [
+          "D16",
+          "public_reference_url"
+        ],
+        [
+          "D17",
+          "public_reference_url"
+        ],
+        [
+          "D21",
+          "public_reference_url"
+        ],
+        [
+          "D22",
+          "public_reference_url"
+        ],
+        [
+          "D23",
+          "public_reference_url"
+        ],
+        [
+          "D27",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "content_type": "text/html",
+      "content_length_header": "554184",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "ccf438ddfdf8683e715911ceb3db24caa9e35694505282d39be1e80d1a0d7a68",
+      "page_title": "The Job Shop Problem | OR-Tools | Google for DevelopersGoogleGoogle",
+      "page_markers": [
+        "login"
+      ]
+    },
+    {
+      "url": "https://hexagon.com/company/newsroom/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+      "registry_roles": [
+        [
+          "D08",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 403,
+      "final_url": "https://hexagon.com/company/newsroom/press-releases/2026/kitsap-911-selects-hxgn-oncall-dispatch",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://hexagon.com/en/company/newsroom/press-releases/2026/arlington-county-elevates-emergency-response-with-hexagons-ai-enhanced-cloud-based-public-safety-platform/",
+      "registry_roles": [
+        [
+          "D08",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 403,
+      "final_url": "https://hexagon.com/en/company/newsroom/press-releases/2026/arlington-county-elevates-emergency-response-with-hexagons-ai-enhanced-cloud-based-public-safety-platform/",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.cdc.gov/nssp/php/onboarding-toolkits/essence.html",
+      "registry_roles": [
+        [
+          "D09",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 403,
+      "final_url": "https://www.cdc.gov/nssp/php/onboarding-toolkits/essence.html",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.cdc.gov/nssp/php/about/how-we-conduct-syndromic-surveillance.html",
+      "registry_roles": [
+        [
+          "D09",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 403,
+      "final_url": "https://www.cdc.gov/nssp/php/about/how-we-conduct-syndromic-surveillance.html",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://cran.r-project.org/web/packages/surveillance/index.html",
+      "registry_roles": [
+        [
+          "D09",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://cran.r-project.org/web/packages/surveillance/index.html",
+      "content_type": "text/html",
+      "content_length_header": "19309",
+      "sample_bytes": 19309,
+      "complete_body": true,
+      "sampled_sha256": "aa899335200b6b14f66ccf1d3e0877d29b7026a985324022ec55d1710cd2a6a8",
+      "page_title": "CRAN: Package surveillance",
+      "page_markers": [
+        "download",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.omnicell.com/central-pharmacy/inventory-optimization-service/",
+      "registry_roles": [
+        [
+          "D10",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:52+00:00",
+      "status": 200,
+      "final_url": "https://www.omnicell.com/central-pharmacy/inventory-optimization-service/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 196624,
+      "complete_body": true,
+      "sampled_sha256": "39c7d41e190f52fcd4afacb90a3658dacdecde5b2ca3a00a0156c9cfb2f418d8",
+      "page_title": "Inventory Optimization Service | Omnicell",
+      "page_markers": [
+        "download",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://www.epic.com/software/population-health/",
+      "registry_roles": [
+        [
+          "D11",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 200,
+      "final_url": "https://www.epic.com/software/population-health/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "2fe693e45ec40b0751df7de0f4d24b0608b42a7709c2e702ce0150d3a33e7f23",
+      "page_title": "Visit EpicShareVisit Epic ResearchVisit CosmosVisit MyChartLearn about the technologies available for integration with EpicVisit UserWebVisit ShowroomVisit Epic.comVisit EpicShareV",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+      "registry_roles": [
+        [
+          "D12",
+          "official_source_url"
+        ],
+        [
+          "D12",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 403,
+      "final_url": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf",
+      "registry_roles": [
+        [
+          "D12",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 403,
+      "final_url": "https://www.hrsa.gov/sites/default/files/hrsa/optn/optn_policies.pdf",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.siemens.com/en-us/products/spectrum-power/",
+      "registry_roles": [
+        [
+          "D13",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 200,
+      "final_url": "https://www.siemens.com/en-us/products/spectrum-power/",
+      "content_type": "text/html",
+      "content_length_header": "54582",
+      "sample_bytes": 54582,
+      "complete_body": true,
+      "sampled_sha256": "4128dfd7220a43fc4bfcb19d4934d0eedc41b036a73f8e11df9e32b77de6a188",
+      "page_title": "Spectrum Power Advanced Grid Management | Siemens",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.siemens.com/en-us/products/gridscale-x/transmission-management/",
+      "registry_roles": [
+        [
+          "D13",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:54+00:00",
+      "status": 200,
+      "final_url": "https://www.siemens.com/en-us/products/spectrum-power/energy-management/",
+      "content_type": "text/html",
+      "content_length_header": "407926",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "11adfb6f4165fc9310817c24c844f43b20b68fe5549ea0e99e5aecf00b270ed2",
+      "page_title": "Spectrum Power Energy Management | Siemens",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.ibm.com/products/turbonomic",
+      "registry_roles": [
+        [
+          "D14",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 200,
+      "final_url": "https://www.ibm.com/products/turbonomic",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "40012c85e91652f223e3e1fa6ee4ed8eff012a5d3a159c6488b3f802cd779407",
+      "page_title": "IBM Turbonomic",
+      "page_markers": [
+        "demo",
+        "trial",
+        "pricing"
+      ]
+    },
+    {
+      "url": "https://www.tesla.com/megapack",
+      "registry_roles": [
+        [
+          "D15",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 403,
+      "final_url": "https://www.tesla.com/megapack",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://nrel-pysam.readthedocs.io/en/latest/modules/Battery.html",
+      "registry_roles": [
+        [
+          "D15",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:53+00:00",
+      "status": 200,
+      "final_url": "https://nrel-pysam.readthedocs.io/en/latest/modules/Battery.html",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "e263a03f9b3823f7d714395c154017a3201047777797850d3a63ca1842373a6a",
+      "page_title": "Battery — NLR-PySAM 8.0.0 documentation",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.siemens.com/en-us/products/opcenter/execution/semiconductor/",
+      "registry_roles": [
+        [
+          "D16",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://www.siemens.com/en-us/products/opcenter/execution/semiconductor/",
+      "content_type": "text/html",
+      "content_length_header": "494894",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "ccf2fc55a4832739bc89a19e9f615c695bfcf7d6f1c6e005328a4ca8a7e07e60",
+      "page_title": "Opcenter Execution Semiconductor | Siemens",
+      "page_markers": []
+    },
+    {
+      "url": "https://resources.sw.siemens.com/en-US/fact-sheet-whats-new-in-opcenter-execution-semiconductor-2404/",
+      "registry_roles": [
+        [
+          "D16",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:54+00:00",
+      "status": 200,
+      "final_url": "https://resources.sw.siemens.com/en-US/fact-sheet-whats-new-in-opcenter-execution-semiconductor-2404/",
+      "content_type": "text/html",
+      "content_length_header": "207403",
+      "sample_bytes": 207403,
+      "complete_body": true,
+      "sampled_sha256": "4fd602962ede1dfb91d3d6cfb68117ca5401412b1cbda805f4691d0744edc50d",
+      "page_title": "What’s new in Opcenter Execution Semiconductor 2404 | Siemens",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.3ds.com/products/delmia/ortems/production-scheduler",
+      "registry_roles": [
+        [
+          "D17",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://www.3ds.com/products/delmia/ortems/production-scheduler",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "769d6699997685d9ccf60321d80ede850f2c943a3bd634b53de17f2c462cced8",
+      "page_title": "Manufacturing Production Scheduler Software | Dassault SystèmesHome",
+      "page_markers": [
+        "download",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://3dswym.3dexperience.3ds.com/post/delmia-planning-optimization/delmia-ortems-2026-is-available_3VO87NXeSqChILcBiRmDeg",
+      "registry_roles": [
+        [
+          "D17",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://3dswym.3dexperience.3ds.com/post/delmia-planning-optimization/delmia-ortems-2026-is-available_3VO87NXeSqChILcBiRmDeg",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 20656,
+      "complete_body": true,
+      "sampled_sha256": "df2e757e17e92e5710ee391990ea649248e35761a30e8645921285a6a9014e66",
+      "page_title": "DELMIA Ortems 2026 is Available | Dassault Systèmes®",
+      "page_markers": [
+        "download",
+        "login",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+      "registry_roles": [
+        [
+          "D18",
+          "official_source_url"
+        ],
+        [
+          "D18",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://www.nasa.gov/reference/environmental-control-and-life-support-systems-eclss/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "53f73330865bfa29b3977fd1de9b69fb88b24b67f05b104d364c8b0402793655",
+      "page_title": "Environmental Control and Life Support Systems (ECLSS) - NASA",
+      "page_markers": [
+        "download"
+      ]
+    },
+    {
+      "url": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+      "registry_roles": [
+        [
+          "D18",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://www.nasa.gov/reference/jsc-life-support-subsystems/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "8dbf3707179052bd936807bff525d10dcb531708a7fab8f6ea0bc6d3218aa24a",
+      "page_title": "Life Support Subsystems - NASA",
+      "page_markers": [
+        "demo"
+      ]
+    },
+    {
+      "url": "https://www.lufthansa-technik.com/en/aviatar",
+      "registry_roles": [
+        [
+          "D19",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:55+00:00",
+      "status": 200,
+      "final_url": "https://www.lufthansa-technik.com/en/aviatar",
+      "content_type": "text/html",
+      "content_length_header": "23354",
+      "sample_bytes": 23354,
+      "complete_body": true,
+      "sampled_sha256": "10ced89fb57cb8d48156ba9c4475198069276f0cc3955818034583675b74afe4",
+      "page_title": "AVIATAR – Digital Operations Suite | Lufthansa Technik",
+      "page_markers": []
+    },
+    {
+      "url": "https://data.nasa.gov/dataset/c-mapss-aircraft-engine-simulator-data",
+      "registry_roles": [
+        [
+          "D19",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:56+00:00",
+      "status": 200,
+      "final_url": "https://data.nasa.gov/dataset/c-mapss-aircraft-engine-simulator-data",
+      "content_type": "text/html",
+      "content_length_header": "42882",
+      "sample_bytes": 42882,
+      "complete_body": true,
+      "sampled_sha256": "a9ac052a39e4ff2c873038e3f61f2683c8d0acbbe571fd33351a7d860c610948",
+      "page_title": "C-MAPSS Aircraft Engine Simulator Data - Dataset - NASA Open Data Portal",
+      "page_markers": [
+        "download"
+      ]
+    },
+    {
+      "url": "https://www.ptvgroup.com/en/products/traffic-management-software-ptv-optima",
+      "registry_roles": [
+        [
+          "D20",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:56+00:00",
+      "status": 200,
+      "final_url": "https://www.ptvgroup.com/en/products/traffic-management-software-ptv-optima",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "6e0333ff0f0d7ebc5faa2228e58b1d0c57e0b8b93fee07289c20212226a42e2e",
+      "page_title": "Traffic Management Software PTV Optima",
+      "page_markers": [
+        "download",
+        "demo",
+        "trial",
+        "pricing",
+        "login"
+      ]
+    },
+    {
+      "url": "https://www.ptvgroup.com/en/products/traffic-management-systems",
+      "registry_roles": [
+        [
+          "D20",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:57+00:00",
+      "status": 200,
+      "final_url": "https://www.ptvgroup.com/en/products/traffic-management-systems",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "315159b8c5945cd8e38760056515ce5e1a4414030d635879f08c272424a7f1d4",
+      "page_title": "Intelligent traffic management systems for mobility of the future",
+      "page_markers": [
+        "download",
+        "demo",
+        "trial",
+        "pricing",
+        "login"
+      ]
+    },
+    {
+      "url": "https://eclipse.dev/sumo/docs/TraCI/",
+      "registry_roles": [
+        [
+          "D20",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:56+00:00",
+      "status": 200,
+      "final_url": "https://eclipse.dev/sumo/docs/TraCI/",
+      "content_type": "text/html",
+      "content_length_header": "40639",
+      "sample_bytes": 40639,
+      "complete_body": true,
+      "sampled_sha256": "fc37e8fb12f57da9617ea58565670b7a866d9231350f54d024bda7f9e759f3e2",
+      "page_title": "TraCI - SUMO Documentation",
+      "page_markers": [
+        "download",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.mobility.siemens.com/global/en/portfolio/digital-solutions-software/train-planning/dispatching.html",
+      "registry_roles": [
+        [
+          "D21",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:57+00:00",
+      "status": 200,
+      "final_url": "https://www.mobility.siemens.com/global/en/portfolio/digital-solutions-software/train-planning/dispatching.html",
+      "content_type": "text/html",
+      "content_length_header": "370829",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "7cff6521dcd5c9faac70e281019ad756e58bd2b51396f65345b00e6718a3cc1f",
+      "page_title": "TPS.live – Dispatching - Siemens Mobility Global",
+      "page_markers": []
+    },
+    {
+      "url": "https://kaleris.com/terminal-operating-system/kaleris-n4-tos/",
+      "registry_roles": [
+        [
+          "D22",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:57+00:00",
+      "status": 200,
+      "final_url": "https://kaleris.com/terminal-operating-system/kaleris-n4-tos/",
+      "content_type": "text/html",
+      "content_length_header": "237174",
+      "sample_bytes": 237174,
+      "complete_body": true,
+      "sampled_sha256": "330747db8716988d08d7a9459c4b8e0a03cc512abba9d90345bc49d840039b2b",
+      "page_title": "Kaleris N4 TOS - Kaleris",
+      "page_markers": [
+        "download",
+        "demo",
+        "login",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://kaleris.com/kaleris-tos-quarterly-newsletter-nov-2026/",
+      "registry_roles": [
+        [
+          "D22",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:58+00:00",
+      "status": 200,
+      "final_url": "https://kaleris.com/kaleris-tos-quarterly-newsletter-nov-2026/",
+      "content_type": "text/html",
+      "content_length_header": "212518",
+      "sample_bytes": 212518,
+      "complete_body": true,
+      "sampled_sha256": "477d4e67273fd8d76353aacf7bbc57cbf590d36d9bf54e58f933f6baea5a00b7",
+      "page_title": "Kaleris TOS Quarterly Newsletter - Nov 2026 - Kaleris",
+      "page_markers": [
+        "login",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://www.kinaxis.com/en/solutions/platform",
+      "registry_roles": [
+        [
+          "D23",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:58+00:00",
+      "status": 200,
+      "final_url": "https://www.kinaxis.com/en/solutions/platform",
+      "content_type": "text/html",
+      "content_length_header": "141304",
+      "sample_bytes": 141304,
+      "complete_body": true,
+      "sampled_sha256": "8e85099aad264d3b99eb5406f13a570c462845ec986a576bbd3b654ab7fe4568",
+      "page_title": "Meet Maestro, the AI-powered orchestration platf | Kinaxis",
+      "page_markers": [
+        "demo",
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.kinaxis.com/en/solutions/supply-chain-orchestration",
+      "registry_roles": [
+        [
+          "D23",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:58+00:00",
+      "status": 200,
+      "final_url": "https://www.kinaxis.com/en/solutions/supply-chain-orchestration",
+      "content_type": "text/html",
+      "content_length_header": "114625",
+      "sample_bytes": 114625,
+      "complete_body": true,
+      "sampled_sha256": "4fc9264a6da1bf9513765781d05a87dfff14f7861773f926f747d28c9030a0aa",
+      "page_title": "Supply Chain Orchestration | Kinaxis",
+      "page_markers": [
+        "demo",
+        "login",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west",
+      "registry_roles": [
+        [
+          "D24",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:58+00:00",
+      "status": 200,
+      "final_url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west",
+      "content_type": "text/html",
+      "content_length_header": "425144",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "d7cd070a219612bde1bf29c50845dbb4fad1cd48925761f116e53f738e589850",
+      "page_title": "WEST | Wastewater Process Modelling Software",
+      "page_markers": [
+        "download",
+        "pricing",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west/west-download-page",
+      "registry_roles": [
+        [
+          "D24",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://www.dhigroup.com/technologies/mikepoweredbydhi/west/west-download-page",
+      "content_type": "text/html",
+      "content_length_header": "290703",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "61187e3b1863478c4a39a6048f4bea5a16a0fafa459b6bd68015e9226e0f1e88",
+      "page_title": "Download WEST | Installation - DHI Group",
+      "page_markers": [
+        "download",
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://bsm2-python.readthedocs.io/user_guide/",
+      "registry_roles": [
+        [
+          "D24",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:59+00:00",
+      "status": 200,
+      "final_url": "https://bsm2-python.readthedocs.io/user_guide/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 230094,
+      "complete_body": true,
+      "sampled_sha256": "e6866d22eddba4347c521992af91224484ea9d4e36211dd3aed9146f74305fd7",
+      "page_title": "User guide - BSM2-Python",
+      "page_markers": [
+        "case",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.netafim.com/en/digital-farming",
+      "registry_roles": [
+        [
+          "D25",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:57:59+00:00",
+      "status": 200,
+      "final_url": "https://www.netafim.com/en/digital-farming",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 184568,
+      "complete_body": true,
+      "sampled_sha256": "5cb66c204dca3c77075411da0079840266b06d07ac5514945b17c7ea963d70e9",
+      "page_title": "GrowSphere™ – The OS for Precision Irrigation & Fertigation | Digital Farming | Netafim",
+      "page_markers": [
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.netafim.com/en/digital-farming/faqs/",
+      "registry_roles": [
+        [
+          "D25",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://www.netafim.com/en/digital-farming/faqs/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 128688,
+      "complete_body": true,
+      "sampled_sha256": "0db8fd00f6832ad3f9f9f8b90f27cda4d7c26f173e77e86f295181c494ef7c65",
+      "page_title": "GrowSphere™ FAQs",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://github.com/un-fao/fao-AquaCrop",
+      "registry_roles": [
+        [
+          "D25",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://github.com/un-fao/fao-AquaCrop",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 221044,
+      "complete_body": true,
+      "sampled_sha256": "fc58a76c9d656e9c6ec404fba6c87bc9d3f139c84558ac70269bad6cdc79dfb0",
+      "page_title": "GitHub - un-fao/fao-AquaCrop: FAO AquaCrop website available here: · GitHub",
+      "page_markers": [
+        "download",
+        "pricing",
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://helpcenter.technosylva.com/wfa-mobile/about",
+      "registry_roles": [
+        [
+          "D26",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://helpcenter.technosylva.com/wfa-mobile/about",
+      "content_type": "text/html",
+      "content_length_header": "31671",
+      "sample_bytes": 31671,
+      "complete_body": true,
+      "sampled_sha256": "7d83bf137866abc07154ebf580ea038d05049208e7eb7205bf412406e2e7bea8",
+      "page_title": "About | WFA Mobile | Technosylva Help Center",
+      "page_markers": [
+        "download",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://research.fs.usda.gov/firelab/products/dataandtools/flammap",
+      "registry_roles": [
+        [
+          "D26",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://research.fs.usda.gov/firelab/products/dataandtools/flammap",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 115429,
+      "complete_body": true,
+      "sampled_sha256": "15d6e74eacc664e6d139c60773d795ccced385a7eae2a031fef0aa53a86bce2d",
+      "page_title": "FlamMap | US Forest Service Research and DevelopmentLock",
+      "page_markers": [
+        "download",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.juvare.com/solutions/emergency-management-software/",
+      "registry_roles": [
+        [
+          "D27",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:00+00:00",
+      "status": 200,
+      "final_url": "https://www.juvare.com/solutions/emergency-management-software/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "4e66abc5ff1d54339ac629a9a81c9fc302af41b99d428ce40cb438ce2500fd8d",
+      "page_title": "Emergency Management Software to Command Every Incident",
+      "page_markers": [
+        "demo",
+        "login"
+      ]
+    },
+    {
+      "url": "https://www.juvare.com/webeoc-system-requirements/",
+      "registry_roles": [
+        [
+          "D27",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": 200,
+      "final_url": "https://www.juvare.com/webeoc-system-requirements/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "cddac48556d93bfb145dd2f90e953b5140906f3b49e711350fbb09efbeccdb59",
+      "page_title": "WebEOC System Requirements | Juvare | Emergency Preparedness & Response Solution",
+      "page_markers": [
+        "demo",
+        "login"
+      ]
+    },
+    {
+      "url": "https://www.nokia.com/ip-networks/network-services-platform/",
+      "registry_roles": [
+        [
+          "D28",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:01+00:00",
+      "status": 200,
+      "final_url": "https://www.nokia.com/ip-networks/network-services-platform/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "52c3eba70cddc2f2c714d249517c5d6a83bbe4dccb9d7cb726c50502a4ad75ec",
+      "page_title": "Network Services Platform | Nokia",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://documentation.nokia.com/nsp/25-4/NSP_User_Guide/NetworkDeveloperPortal-A7C5CEB4.html",
+      "registry_roles": [
+        [
+          "D28",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:01+00:00",
+      "status": 200,
+      "final_url": "https://documentation.nokia.com/nsp/25-4/NSP_User_Guide/NetworkDeveloperPortal-A7C5CEB4.html",
+      "content_type": "text/html",
+      "content_length_header": "16569",
+      "sample_bytes": 16569,
+      "complete_body": true,
+      "sampled_sha256": "b76b7f59012378afaa77b60953286f4ade6e5a7028e19e7aee0106472843084a",
+      "page_title": "Network Developer Portal",
+      "page_markers": [
+        "download",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://documentation.nokia.com/nsp/25-8/NSP_System_Architecture_Guide/NSP-APIs.html",
+      "registry_roles": [
+        [
+          "D28",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": 200,
+      "final_url": "https://documentation.nokia.com/nsp/25-8/NSP_System_Architecture_Guide/NSP-APIs.html",
+      "content_type": "text/html",
+      "content_length_header": "12324",
+      "sample_bytes": 12324,
+      "complete_body": true,
+      "sampled_sha256": "17a43dad5fb53e8b528a76640f63567bce23842fccb2608b207e733a2213315b",
+      "page_title": "NSP APIs",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://mininet.org/walkthrough/",
+      "registry_roles": [
+        [
+          "D28",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": 200,
+      "final_url": "https://mininet.org/walkthrough/",
+      "content_type": "text/html",
+      "content_length_header": "45071",
+      "sample_bytes": 45071,
+      "complete_body": true,
+      "sampled_sha256": "3bc6423c12895b01498e6983f695853f58a9152a7d992ece8bbb38c300840754",
+      "page_title": "Mininet Walkthrough - Mininet",
+      "page_markers": [
+        "download",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+      "registry_roles": [
+        [
+          "D29",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": 200,
+      "final_url": "https://www.paloaltonetworks.com/cortex/cortex-xsoar",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "6d365c764f2d43a04de8231923bc65e275e05d1ba5d64edad9007d89c83fdfae",
+      "page_title": "Optimize Operations with Cortex XSOAR - Palo Alto Networks",
+      "page_markers": []
+    },
+    {
+      "url": "https://docs.stackstorm.com/workflows.html",
+      "registry_roles": [
+        [
+          "D29",
+          "public_reference_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": 200,
+      "final_url": "https://docs.stackstorm.com/workflows.html",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 11234,
+      "complete_body": true,
+      "sampled_sha256": "e1d4c1cd313a9814befdda6e0079dfce38ce7f5c63e987774c831ae658ebc0dd",
+      "page_title": "Workflows — StackStorm 3.9.0 documentation",
+      "page_markers": [
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.fisglobal.com/products/open-payment-framework",
+      "registry_roles": [
+        [
+          "D30",
+          "official_source_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:02+00:00",
+      "status": null,
+      "error": "The read operation timed out"
+    },
+    {
+      "url": "https://learn.fico.com/s/certification",
+      "registry_roles": [
+        [
+          "D30",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:03+00:00",
+      "status": 200,
+      "final_url": "https://learn.fico.com/s/certification",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 123086,
+      "complete_body": true,
+      "sampled_sha256": "a0167e52cf84b485b64b463803caded373ed8d1e7e2c4ec6066dd2516e6e2792",
+      "page_title": "FICO Learning Portal",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.falconinsights.ficoanalyticcloud.com/help/GUID-7A930DF1-1BA0-41CF-AD2C-C8A383DFAC06.html",
+      "registry_roles": [
+        [
+          "D30",
+          "additional_official_source"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:03+00:00",
+      "status": 200,
+      "final_url": "https://www.falconinsights.ficoanalyticcloud.com/help/GUID-7A930DF1-1BA0-41CF-AD2C-C8A383DFAC06.html",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 17103,
+      "complete_body": true,
+      "sampled_sha256": "78ed01e06e769154f44207ba835d0f37d3e3debd48081b59123c1492d351e7c1",
+      "page_title": "Model Basics",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.vals.ai/benchmarks/swebench",
+      "registry_roles": [
+        [
+          "D01",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:03+00:00",
+      "status": 200,
+      "final_url": "https://www.vals.ai/benchmarks/swebench",
+      "content_type": "text/html",
+      "content_length_header": "609510",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "4af9835a57c4313f696b8f184787c0f7036744a6b886de21e0f668f3e902c00d",
+      "page_title": "SWE-bench Verified Leaderboard and Methodology | Vals AI",
+      "page_markers": []
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+      "registry_roles": [
+        [
+          "D02",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:03+00:00",
+      "status": 200,
+      "final_url": "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26?hl=en",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 203323,
+      "complete_body": true,
+      "sampled_sha256": "e7828666746b2ab66ec8ec53a68d8d41a3b11fafdca880a5fff248ea44db06cb",
+      "page_title": "What’s new in GKE at Next 26 | Google Cloud Blog",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+      "registry_roles": [
+        [
+          "D03",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:04+00:00",
+      "status": 200,
+      "final_url": "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "d65d8c8cff2adafe8c507f42ddd374146e2bb661749d6047fa11f93e4422ebc5",
+      "page_title": "Energy transformation – Smarter, cleaner, electrified | Schneider Electric",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+      "registry_roles": [
+        [
+          "D04",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:04+00:00",
+      "status": 200,
+      "final_url": "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "2fa7436bba83f38aa6fe4c203ade95d71390bca692fce8be700ad4c4c5aaf28e",
+      "page_title": "Chihuahua Water Optimization Case Study | Bentley",
+      "page_markers": [
+        "login",
+        "case"
+      ]
+    },
+    {
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+      "registry_roles": [
+        [
+          "D05",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:04+00:00",
+      "status": 403,
+      "final_url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+      "registry_roles": [
+        [
+          "D05",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:04+00:00",
+      "status": 200,
+      "final_url": "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 209281,
+      "complete_body": true,
+      "sampled_sha256": "4f7dcd0499a5555df5572dc707136a0ba00519dcb2d5f7e2aff9c87f986b29a4",
+      "page_title": "Videos and Fact Sheets | Los Angeles Department of Water and Power",
+      "page_markers": [
+        "login",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+      "registry_roles": [
+        [
+          "D06",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:04+00:00",
+      "status": 200,
+      "final_url": "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "25e36a18e8fafc954849eadff86c59fac37a8c478d10724bda6e025e71976e62",
+      "page_title": "Giatec Launches SmartMix™ AI-Powered Software at NRMCA Conference",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+      "registry_roles": [
+        [
+          "D07",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:05+00:00",
+      "status": 200,
+      "final_url": "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 105964,
+      "complete_body": true,
+      "sampled_sha256": "4b3d1b41c5d5a6916eafb95a6eaf0c5e6ca7d136dbd380c5db56232ed29ed820",
+      "page_title": "The Johns Hopkins Hospital Launches Capacity Command Center to Enhance Hospital Operations | Newswise",
+      "page_markers": [
+        "download",
+        "demo",
+        "pricing",
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+      "registry_roles": [
+        [
+          "D08",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:05+00:00",
+      "status": 200,
+      "final_url": "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 45389,
+      "complete_body": true,
+      "sampled_sha256": "d219f24571938ba8a4795676e14fe44e907b7514601de56d9e8c8c206e688fc3",
+      "page_title": "Ambulances getting to patients faster | EEAST",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+      "registry_roles": [
+        [
+          "D09",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:05+00:00",
+      "status": 403,
+      "final_url": "https://www.cdc.gov/nssp/hcp/about/index.html",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+      "registry_roles": [
+        [
+          "D10",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:05+00:00",
+      "status": 200,
+      "final_url": "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 92089,
+      "complete_body": true,
+      "sampled_sha256": "8e3c1540ee766bdcbd2510e354c6ab265f743d76ef6e4cce191c679a22485a5e",
+      "page_title": "Inventory Optimization Transforms TidalHealth’s Pharmacy Operations | Case Study | Omnicell",
+      "page_markers": [
+        "download",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+      "registry_roles": [
+        [
+          "D11",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:06+00:00",
+      "status": 200,
+      "final_url": "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions",
+      "content_type": "text/html",
+      "content_length_header": "55595",
+      "sample_bytes": 55595,
+      "complete_body": true,
+      "sampled_sha256": "28d6964429279154db679b730863de94314a8a75d14a0a4ceca4d10cfecf7177",
+      "page_title": "EpicShare | Share & Learn | How a Virtual Transitions of Care Clinic Is Helping Reduce Readmissions",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+      "registry_roles": [
+        [
+          "D12",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:07+00:00",
+      "status": 200,
+      "final_url": "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+      "content_type": "application/pdf",
+      "content_length_header": "3409904",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "6b6040ee9a2d9f701117e33488abd99b890d6d1f977335e801be064f3626ab38"
+    },
+    {
+      "url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+      "registry_roles": [
+        [
+          "D12",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:07+00:00",
+      "status": 403,
+      "final_url": "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+      "registry_roles": [
+        [
+          "D13",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:07+00:00",
+      "status": 200,
+      "final_url": "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 189058,
+      "complete_body": true,
+      "sampled_sha256": "c0c442f4e80433e3baa9b6befbfff4fdfc555871a03e282d4d6c477c37f5e230",
+      "page_title": "Advanced Distribution Management System (ADMS) Software | GE Vernova",
+      "page_markers": [
+        "trial",
+        "support",
+        "documentation"
+      ]
+    },
+    {
+      "url": "https://www.ibm.com/case-studies/evides",
+      "registry_roles": [
+        [
+          "D14",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://www.ibm.com/case-studies/evides",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 254845,
+      "complete_body": true,
+      "sampled_sha256": "6ae0ee853e8c7868fa68bab8480cf0037e58c89867140564d8e879ba0d1518a2",
+      "page_title": "Evides | IBM",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.tesla.com/megapack/design",
+      "registry_roles": [
+        [
+          "D15",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 403,
+      "final_url": "https://www.tesla.com/megapack/design",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+      "registry_roles": [
+        [
+          "D16",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "84190e3698f25e8247752f5326ef317848d071c92dca119e0c5bb400899c87fb",
+      "page_title": "Real-Time Scheduling & Reporting For Semiconductor Manufacturing",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+      "registry_roles": [
+        [
+          "D17",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+      "content_type": "application/pdf",
+      "content_length_header": "4843965",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "b9daef2c1e7348d1a3e8ec7f2411638de9149c2b385e3b713768def48dc6dad5"
+    },
+    {
+      "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+      "registry_roles": [
+        [
+          "D18",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "8672249d0f44e299028069aea12b3bba312f71f1f5b2f0248cc579102c47b851",
+      "page_title": "NASA Achieves Water Recovery Milestone on International Space Station - NASA",
+      "page_markers": [
+        "demo"
+      ]
+    },
+    {
+      "url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+      "registry_roles": [
+        [
+          "D19",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+      "content_type": "text/html",
+      "content_length_header": "16388",
+      "sample_bytes": 16388,
+      "complete_body": true,
+      "sampled_sha256": "cbbea63c23d19d7e7d7330eaa85f8907b6c44826b40fe77f3278f2437e3f78b1",
+      "page_title": "LATAM opts for Lufthansa Technik’s digital platform AVIATAR",
+      "page_markers": []
+    },
+    {
+      "url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+      "registry_roles": [
+        [
+          "D20",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:08+00:00",
+      "status": 200,
+      "final_url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 83931,
+      "complete_body": true,
+      "sampled_sha256": "503eef3830609cef38c5b07bc43eb8756acafebcecba52a5de2f161e2f0039df",
+      "page_title": "PTV Optima extension: York tackles traffic with Real-Time Signal optimization",
+      "page_markers": [
+        "download",
+        "demo",
+        "trial",
+        "pricing",
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+      "registry_roles": [
+        [
+          "D21",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:09+00:00",
+      "status": 200,
+      "final_url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+      "content_type": "text/html",
+      "content_length_header": "370869",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "94f4bcd615d5879fa0ff4342d2b17a1ed7d965b43035f81c170760877c3e30e3",
+      "page_title": "Maximized network capacity for urban transport thanks to ATO over ETCS - Siemens Mobility Global",
+      "page_markers": []
+    },
+    {
+      "url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+      "registry_roles": [
+        [
+          "D22",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:09+00:00",
+      "status": 200,
+      "final_url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+      "content_type": "text/html",
+      "content_length_header": "166661",
+      "sample_bytes": 166661,
+      "complete_body": true,
+      "sampled_sha256": "084497842b4e907f35c21c65dd948b18681d03df66a5b7082d6874f1f815c1b4",
+      "page_title": "Qingdao New Qianwan Terminal - case study - Kaleris - Supply Chain Execution Software",
+      "page_markers": [
+        "login",
+        "support",
+        "case"
+      ]
+    },
+    {
+      "url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+      "registry_roles": [
+        [
+          "D23",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:09+00:00",
+      "status": 200,
+      "final_url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+      "content_type": "text/html",
+      "content_length_header": "114609",
+      "sample_bytes": 114609,
+      "complete_body": true,
+      "sampled_sha256": "cf5039ec6eeb02475716a6e5cfa866a252634e47fd3318fb8874bec46cb9bd8f",
+      "page_title": "From excess inventory to could-be-built: A | Kinaxis Blog",
+      "page_markers": [
+        "demo",
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+      "registry_roles": [
+        [
+          "D24",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:09+00:00",
+      "status": 200,
+      "final_url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+      "content_type": "text/html",
+      "content_length_header": "304733",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "b2b6481f413c20423ad9867f34e13c9a7213ab807b616c33bba1b0b83cce4733",
+      "page_title": "Increasing energy efficiency in Bjergmarken WWTP",
+      "page_markers": [
+        "download",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.netafim.com/en/crop-knowledge/corn/",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:09+00:00",
+      "status": 200,
+      "final_url": "https://www.netafim.com/en/crop-knowledge/corn/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 215601,
+      "complete_body": true,
+      "sampled_sha256": "e134bdfce3f460256ab0601d4ef635e7cc1c02514d77a8bb57c07d56e8c67965",
+      "page_title": "Increase Corn Yield Using Drip Irrigation | Netafim",
+      "page_markers": [
+        "download",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:10+00:00",
+      "status": 200,
+      "final_url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+      "content_type": "application/pdf",
+      "content_length_header": "2324447",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "5ad68726aa3b6ea054643bba64d21c9cf41c0e3a3e18c479e5dff33c549c3dd1"
+    },
+    {
+      "url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:10+00:00",
+      "status": 200,
+      "final_url": "https://www.nutradrip.com/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 111988,
+      "complete_body": true,
+      "sampled_sha256": "631f9e2d66c524a225ea766c647eb95fd667e1f23044c4fef4cc8176ccfd8b28",
+      "page_title": "Subsurface Drip Irrigation Systems for Midwest Farmers | NutraDrip",
+      "page_markers": [
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:10+00:00",
+      "status": 200,
+      "final_url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "3eb6261a95ea8965e6a9cc53c11bfb210d17c3e4f8291e41429894afdc9397a9",
+      "page_title": "Multi-Year High Management Corn Study | Precision Planting | Upgrade Your Farm Equipment",
+      "page_markers": [
+        "download",
+        "login",
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:10+00:00",
+      "status": 200,
+      "final_url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+      "content_type": "text/html",
+      "content_length_header": "32949",
+      "sample_bytes": 32949,
+      "complete_body": true,
+      "sampled_sha256": "39d0396e679cc7d5e39f59c52e3cca2b10c8304a30af1a6529fb86b4aaf0f9a5",
+      "page_title": "Publication : USDA ARSResearch : USDA ARSLock",
+      "page_markers": [
+        "support"
+      ]
+    },
+    {
+      "url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+      "registry_roles": [
+        [
+          "D25",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 200,
+      "final_url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 132130,
+      "complete_body": true,
+      "sampled_sha256": "cdb1e1dce6c95ecb83d96be61f1b8ac359d3d64807eb09879a5e196385116589",
+      "page_title": "Orbia Netafim Launches GrowSphere™ FLEX to Scale Digital Farming for Smallholders and Mid-Sized Farmers",
+      "page_markers": [
+        "download",
+        "support"
+      ]
+    },
+    {
+      "url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+      "registry_roles": [
+        [
+          "D26",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 403,
+      "final_url": "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+      "registry_roles": [
+        [
+          "D27",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 200,
+      "final_url": "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/",
+      "content_type": "text/html",
+      "content_length_header": null,
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "78e9db5609541082abac65d1850e018a2184a69fd6322b25d06bd26b7b26b2eb",
+      "page_title": "How Harnett County Emergency Services Uses Juvare AI to Optimize Operations and Save Resources | Juvare | Emergency Preparedness & Response Solution",
+      "page_markers": [
+        "demo",
+        "login"
+      ]
+    },
+    {
+      "url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+      "registry_roles": [
+        [
+          "D28",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 403,
+      "final_url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+      "error": "Forbidden"
+    },
+    {
+      "url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+      "registry_roles": [
+        [
+          "D29",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 200,
+      "final_url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+      "content_type": "text/html",
+      "content_length_header": "478984",
+      "sample_bytes": 262144,
+      "complete_body": false,
+      "sampled_sha256": "24bf28b5da5fe6a2f92e1b1e8063c6e467fa46164bb359b4db51ddef438d3e43",
+      "page_title": "Forvia Faurecia puts security automation in the driving seat with Palo Alto Networks - Palo Alto Networks",
+      "page_markers": []
+    },
+    {
+      "url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+      "registry_roles": [
+        [
+          "D30",
+          "registered_evidence_url"
+        ]
+      ],
+      "observed_at_utc": "2026-12-11T01:58:11+00:00",
+      "status": 403,
+      "final_url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+      "error": "Forbidden"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "8bbaf5b2b0239b923de7d67333e93fac0aa0e44b0f9da22208f2fc33077e5d3d",
+      "metrics": {
+        "annual_cost_per_patient": 29235.37466666667,
+        "assumed_treatment_effect_scale": 1.0,
+        "clinician_utilization_pct": 3.828125,
+        "end_reserve_index": 0.7322990566463468,
+        "n": 120,
+        "patient_burden_minutes_per_patient_week": 27.958333333333332,
+        "rn_utilization_pct": 7.664930555555557,
+        "weeks": 6
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 5,
+        "observed_line_sites": 216,
+        "primary_code_objects": 12,
+        "primary_line_sites": 273
+      }
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "8bbaf5b2b0239b923de7d67333e93fac0aa0e44b0f9da22208f2fc33077e5d3d",
+      "metrics": {
+        "annual_cost_per_patient": 29241.02533333334,
+        "assumed_treatment_effect_scale": 0.75,
+        "clinician_utilization_pct": 3.9375,
+        "end_reserve_index": 0.7227591186623901,
+        "n": 120,
+        "patient_burden_minutes_per_patient_week": 28.6375,
+        "rn_utilization_pct": 7.738715277777778,
+        "weeks": 6
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 5,
+        "observed_line_sites": 216,
+        "primary_code_objects": 12,
+        "primary_line_sites": 273
+      }
+    }
+  ],
+  "definition": [
+    "Follow-up operations",
+    "Scale the native model's assumed intervention effects from 1 to 0.75 in a 120-person, six-week synthetic fixture."
+  ],
+  "domain": "D11",
+  "failures": [],
+  "inner_archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+  "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+  "probe_minus_reference": {
+    "annual_cost_per_patient": 5.650666666668258,
+    "assumed_treatment_effect_scale": -0.25,
+    "clinician_utilization_pct": 0.109375,
+    "end_reserve_index": -0.009539937983956692,
+    "n": 0,
+    "patient_burden_minutes_per_patient_week": 0.6791666666666671,
+    "rn_utilization_pct": 0.07378472222222054,
+    "weeks": 0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

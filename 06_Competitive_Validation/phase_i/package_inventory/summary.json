@@ -1,0 +1,29 @@
+{
+  "csv_members": 695,
+  "dependency_declarations": 27,
+  "direct_files_across_registered_archives": 2220,
+  "files_across_distinct_containers": 3209,
+  "files_scanned_for_registered_product_names": 1373,
+  "hashed_files": 3209,
+  "product_name_hits_by_file": {
+    "HEC-ResSim": 7
+  },
+  "python_members": 727,
+  "python_parse_errors": 0,
+  "skipped_members": 0,
+  "syntax_counts_across_members": {
+    "assert_sites": 788,
+    "call_sites": 57374,
+    "classes": 411,
+    "comparison_sites": 10425,
+    "distinct_import_statements_targets": 4857,
+    "distinct_loaded_or_bound_names_and_attributes": 61102,
+    "distinct_syntactic_call_targets": 26426,
+    "functions": 4894,
+    "if_or_conditional_expression_sites": 6894,
+    "iteration_sites": 9958
+  },
+  "uncompressed_catalog_sha256": "db2e491f5d9c2dc988767d870ceb9c3c22354b54b0aac7abfde7ac34eb205bd2",
+  "unique_containers": 51,
+  "unreadable_containers": 0
+}

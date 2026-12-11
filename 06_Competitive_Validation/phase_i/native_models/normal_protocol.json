@@ -1,0 +1,4 @@
+{
+  "D28": {"seed":7801, "case":"bcso_G4_41, normal event, t=0, wear=0, same generated design and load.", "reference":"Original evaluate with force_nolocal false.", "contrast":"Set existing force_nolocal true. The source disables both tower-local cache consumption and routed cache-site service, using the gateways instead.", "archived_control":"All numeric fields of the registered normal snapshot."},
+  "D30": {"seed":240031, "case":"G3 recovery mesh, normal workload, native consortium signal, 64 intervals, same liquidity, fees, workload seed and layout.", "reference":"Native reserve transfer delay of zero intervals.", "contrast":"Set the existing reserve delay to one 15-minute interval with all other settings fixed.", "archived_control":"All comparable scalar fields of the registered native normal arm, including final reserve and legitimate finalized payments. Verify aggregate money, finality and nonnegative balances."}
+}

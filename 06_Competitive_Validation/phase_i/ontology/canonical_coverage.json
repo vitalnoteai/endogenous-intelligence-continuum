@@ -1,0 +1,1257 @@
+{
+  "canonical_payload_sha256": "97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1",
+  "object_id": "BCSO-UBSRL-RC-2.2",
+  "coverage_scope": "Bindings and checks apply only to this adapter and its declared materialized evidence. Unassessed records have no established use here. This inventory is not a release-wide conformance test.",
+  "relations": [
+    {
+      "id": "BCSOR:001",
+      "label": "has part / part of",
+      "canonical_record_sha256_sorted_json": "a4867893c37ec52080cd3f651e6e335514c18998674bb4dea31f23a361426b3a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:002",
+      "label": "has process / process of",
+      "canonical_record_sha256_sorted_json": "fb0aa826ed07a43591263deec903ed547ad6da86a05f35dd0bb22544c82563d7",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:003",
+      "label": "participates in",
+      "canonical_record_sha256_sorted_json": "fb9cbef0bbce4ea11992b50148e55d0829e2cecd55878a79f4f2879a843a664b",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:004",
+      "label": "has function / function of",
+      "canonical_record_sha256_sorted_json": "5836d69fa83eaeb67d166fd6670522927242f828da51f5e67396708961ee47d1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:005",
+      "label": "realized in",
+      "canonical_record_sha256_sorted_json": "2b54a7fda24fc6ab9b93a51ee1607ba0f5331c054831d1915de73806bdbc3eab",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:006",
+      "label": "has state",
+      "canonical_record_sha256_sorted_json": "edaab7297122edf59849f9caff73bc7de311af450fdaddedb00417be01d1506c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:007",
+      "label": "has state variable",
+      "canonical_record_sha256_sorted_json": "28e5cae8c7d194b79366d4e62cea2358f93ad85c7565c68ceab193fff98fe3d2",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:008",
+      "label": "has target",
+      "canonical_record_sha256_sorted_json": "e08186d7f4df139eb57001598b551eecea246dfd2eb2fae58086ebcc60ba02f4",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:009",
+      "label": "regulated by",
+      "canonical_record_sha256_sorted_json": "faa7e9b2e990dfd627619a1e2c515ee9a51c8ad726a5817b5686d6bfa11a3b00",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:010",
+      "label": "sensed by",
+      "canonical_record_sha256_sorted_json": "e42df0d87307ae57101d948deb28638e50e195898e5c4b5a3cfe333c7235ed81",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:011",
+      "label": "estimated by",
+      "canonical_record_sha256_sorted_json": "f753ae1c79864a13c603b191eed60c72343613dbb404cb6b93269e0d316c7bbe",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:012",
+      "label": "controlled by",
+      "canonical_record_sha256_sorted_json": "d7b7e8723a732bd9122679bd087726e01d849fb89d1c9880d047728f920710b6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:013",
+      "label": "acts through",
+      "canonical_record_sha256_sorted_json": "765074784bf550bf8fceec8e309a23a650f40452687d92e0b24ef7a26925f06f",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:014",
+      "label": "feeds back to",
+      "canonical_record_sha256_sorted_json": "47511260d7e3cfe245933dcef24e8e423b2ac2f37ff69c8215cb50de7d68f540",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:015",
+      "label": "consumes",
+      "canonical_record_sha256_sorted_json": "8d6876df6d901a93d48dffdab9cd826384a99bef500c7ec8883ada32b97ef9cb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:016",
+      "label": "draws on reserve",
+      "canonical_record_sha256_sorted_json": "8b272bf14d58da56494dc6a286b06bca59f75d7e8fe78f176b443291c9194de3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:017",
+      "label": "replenishes",
+      "canonical_record_sha256_sorted_json": "bcda77b9e91855cfb231801034cb27e9eb808147b496d2bb935d7e9b82e9bf62",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:018",
+      "label": "constrained by",
+      "canonical_record_sha256_sorted_json": "833d22083eec80a91cc6fa2fc23f5a0e1c5367103d08319c7d149fdd9aa79b89",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:019",
+      "label": "perturbed by",
+      "canonical_record_sha256_sorted_json": "0cadbb1253b16ab95810e4a3100a3183545f9e5245aaff97e8e9b81fcda773eb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:020",
+      "label": "responds to",
+      "canonical_record_sha256_sorted_json": "6fdeee55e1801141633b09eb2e907ef6fc98b15c2eaf067bb953ea4b1cd30aa0",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:021",
+      "label": "compensates for",
+      "canonical_record_sha256_sorted_json": "11a4af9c0dffafe1e88f1e3e822278684180cb6897b5646c68a4bd9e5703f286",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:022",
+      "label": "increases burden on",
+      "canonical_record_sha256_sorted_json": "d42a2fe4f6545c8bd35a97e30ef7defae46f6788296c1bb8c7760cc98821f0b1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:023",
+      "label": "depletes",
+      "canonical_record_sha256_sorted_json": "57e57c385927e6dd267201d3b69394baad2997bbc8ac9181b9929c41ec85122b",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:024",
+      "label": "causes",
+      "canonical_record_sha256_sorted_json": "bcec837c3d59f773a0b751a7780e9bf94bff77a98cd1b194e6633f113ffa4bc7",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:025",
+      "label": "contributes to",
+      "canonical_record_sha256_sorted_json": "047ca35f80de181a3f8385cbfe76b604ec8df86570e79d5919d3e49a56f8e2fb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:026",
+      "label": "mediated by",
+      "canonical_record_sha256_sorted_json": "32e13b01b98d189183723af863d99564210fa70f93665833658bad1eba7580f1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:027",
+      "label": "moderated by",
+      "canonical_record_sha256_sorted_json": "0f3e7b4179be7247a47954191afdd819c73803e6cb39ab4602a8340035f64ae3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:028",
+      "label": "manifests as",
+      "canonical_record_sha256_sorted_json": "2c471b8855f8028998f128df3e9273a765a86129eb893b163af16d3299498f97",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:029",
+      "label": "evidence for",
+      "canonical_record_sha256_sorted_json": "b76a9691d75f340b2df36b53e68508f9d29d29aba4d3bca4eaa8aa00f9f032b5",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "The 80 computed windows provide evidence for each truth value of the narrow service criterion."
+    },
+    {
+      "id": "BCSOR:030",
+      "label": "evidence against",
+      "canonical_record_sha256_sorted_json": "5abe60a8af515036b2bfcf58774dc19ee3a504399c495b49993c7ab49a1d4500",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:031",
+      "label": "has provenance",
+      "canonical_record_sha256_sorted_json": "2964bcb1e530b9560f8ef872908e4599368c88d6e8af5dcb11d1304366b55eda",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "Each assessment links the native trace, aggregate, adapter, environment and frozen protocol by digest."
+    },
+    {
+      "id": "BCSOR:032",
+      "label": "has uncertainty",
+      "canonical_record_sha256_sorted_json": "cc4f3115768a62979bb99c6e3ce3db1f5c757f6a43a7dd20abbec0fe67415745",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:033",
+      "label": "conflicts with",
+      "canonical_record_sha256_sorted_json": "3ceab12d3490454c94fc6bc2a83987c092090564c4318d3a645f1d3f4904061b",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:034",
+      "label": "updates belief in",
+      "canonical_record_sha256_sorted_json": "5a5c67ff8e2b8515f6332c479ecb53ae930622e47c8dc1e50916910ecc4e9ecc",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:035",
+      "label": "discriminates among",
+      "canonical_record_sha256_sorted_json": "62521f3bcad9f8c399b6386ff30b01838abf83403f1a83fba678ca8b00fb78db",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:036",
+      "label": "diagnoses",
+      "canonical_record_sha256_sorted_json": "15d3b1fdacf57e07bae9bfd42ab8db47ed372e97f9631938b73565f5d3491beb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:037",
+      "label": "has severity",
+      "canonical_record_sha256_sorted_json": "7b7a5a1f738a65b150449877671d8d620ff0dc2f64bf69763efe63acf12ce71c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:038",
+      "label": "has prognosis",
+      "canonical_record_sha256_sorted_json": "2cb1fec6c98a26ca99bf8d36399a0b9ae1ceb625f7b4ec791c1a8f26a05b4acc",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:039",
+      "label": "targets",
+      "canonical_record_sha256_sorted_json": "841be98478c27d37c96c7f9e2c7c6a90c23a780b25d72ca8d03495c9ca999cc2",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:040",
+      "label": "justified by",
+      "canonical_record_sha256_sorted_json": "24d97900c25e8c61e0afed694d9005657a2f9e28b849b9a0884896a9a88e6401",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:041",
+      "label": "requires precondition",
+      "canonical_record_sha256_sorted_json": "b38dc10876223a55a113b416bf9f28d3b834b4940282d634b9dc1159842f6582",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:042",
+      "label": "contraindicated by",
+      "canonical_record_sha256_sorted_json": "1c1c2809cc12187b76d148003f9cb30a01b0c4bb6692c73fdcc399d70956387a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:043",
+      "label": "interacts with",
+      "canonical_record_sha256_sorted_json": "c83cd7b1b1669bb3def95250f04fc77e6e7e2300ad68ecfa2c3ebcf1d9517266",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:044",
+      "label": "precedes / follows",
+      "canonical_record_sha256_sorted_json": "13bf3edf5c183fbb221a1e64a099f02545e831e9a9002f904296b9c34c3d10e3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:045",
+      "label": "requires prior completion of",
+      "canonical_record_sha256_sorted_json": "10997c04af1a9e582d2d92e1c2f7e51edaac95332af99950da06b875df8fdaf8",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:046",
+      "label": "expected to produce",
+      "canonical_record_sha256_sorted_json": "af7e01b94e3850ab933acccb57507da45b5875817ace3a7bbab7ed7d21c99b2d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:047",
+      "label": "produced observed response",
+      "canonical_record_sha256_sorted_json": "a5d0788662327fe0a2e765a975a5710ff45c574589487b5ac8291cb544eb7457",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:048",
+      "label": "has adverse effect",
+      "canonical_record_sha256_sorted_json": "d84aa44de7a4f65fd0d1dc93252fa9faae5141ae8dba6dec9423a87527949ecb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:049",
+      "label": "meets response criterion",
+      "canonical_record_sha256_sorted_json": "0223714114ad3280029c976862ec0791da24ae75ad1437afe6ff2f60317db4de",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:050",
+      "label": "meets recovery criterion",
+      "canonical_record_sha256_sorted_json": "fb2baca72c8858086f8ff53a7998faebf027bc25fde263a6aea785dd436cf925",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "The 32 qualifying trajectories meet the bounded service persistence criterion; each has a recorded interval."
+    },
+    {
+      "id": "BCSOR:051",
+      "label": "recurs after",
+      "canonical_record_sha256_sorted_json": "8695217d0bbfe132459fb80a1a9cf1d6371d9ea296a2433d5838cee6592c7aa1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:052",
+      "label": "reduces recurrence risk",
+      "canonical_record_sha256_sorted_json": "080b92fb10ccad835956e82dc891be61f06ec1757620cb74bebaa6071a8f4a13",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:053",
+      "label": "authorized by",
+      "canonical_record_sha256_sorted_json": "8ac0737b353c6fb5206769a87ecc3caa1209a48f1cec83ce9406973a878faca6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:054",
+      "label": "performed by",
+      "canonical_record_sha256_sorted_json": "41b57a09e7dfc5eebf6a849b99fc8b63d4f6843ca12ff1e5801e65ca230ed076",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:055",
+      "label": "reviewed by",
+      "canonical_record_sha256_sorted_json": "9a028d8b249b1ba6adc4b42e1f7a6f66cc791885065ea4f636dd2cb106cfe724",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:056",
+      "label": "overridden by",
+      "canonical_record_sha256_sorted_json": "4218a21637e19fa930e0a8cfbfab078a55e2f4ea01c0ed566e0ec87b2b27ed6c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:057",
+      "label": "escalates to",
+      "canonical_record_sha256_sorted_json": "e220bb76d989a2cc98827b48ad39830d2d1a8765ee03cb1c5a4709e1b3abce30",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:058",
+      "label": "handed off to",
+      "canonical_record_sha256_sorted_json": "984f87da2b27d18aad5d2e6441f9dbe415f9bb8805248ca67421f888810348a6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:059",
+      "label": "governed by",
+      "canonical_record_sha256_sorted_json": "4a9284701384f48092b6b322033d3654361854f89e72829e5877584ab58099e3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:060",
+      "label": "recorded in",
+      "canonical_record_sha256_sorted_json": "a4187a4954f2c18abfc4691e23c1a589b92dedc4527f46d365d3682f905d921c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:061",
+      "label": "supports code",
+      "canonical_record_sha256_sorted_json": "d39ac0781f689888d0a9153a791f0c001a5c116dafca453b0ff3fa6874e500ce",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:062",
+      "label": "supports claim",
+      "canonical_record_sha256_sorted_json": "ff93c12f49cb32f6322d0d4963384d0fd29a9c6ced8fb9aeb20ee9174fdf7378",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:063",
+      "label": "evaluated under",
+      "canonical_record_sha256_sorted_json": "91cf041f4c8a0c245bfdf0e2c877eb8db3bff9c4efe8aa77ba01e6e93ef944cd",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:064",
+      "label": "maps to",
+      "canonical_record_sha256_sorted_json": "d07c75d47970added95806f74e02f02821e6ee9cb65c21892b9ff0de91d7b989",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:065",
+      "label": "has mapping type",
+      "canonical_record_sha256_sorted_json": "7763ed82076aefa1db45541fc38105fac86cb3b183918a970a910c61bb3cec3d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:066",
+      "label": "has boundary condition",
+      "canonical_record_sha256_sorted_json": "31dc34dbf54ab9350eb4799cbb21187038123d168fc8f5c0ed0a91d07752c6ac",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:067",
+      "label": "has counterexample",
+      "canonical_record_sha256_sorted_json": "587db47fb164bad4dc4a14d86853d4597cd7792efd6411170804d6b418a92923",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:068",
+      "label": "valid in domain profile",
+      "canonical_record_sha256_sorted_json": "8b51577e4a9d970bde416d59afc6f987a2c50d942c37bc4a8cb47d64ee3b82f5",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:069",
+      "label": "starts at / ends at",
+      "canonical_record_sha256_sorted_json": "3731ae9222f7a20a06001273925a6f66597aaab0fe9991024e9e9ecaa7f83d97",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "Every qualifying service interval has explicit inclusive start and exclusive end hour boundaries."
+    },
+    {
+      "id": "BCSOR:070",
+      "label": "persists for",
+      "canonical_record_sha256_sorted_json": "af13266500418f8fc3ee9cce2be9004bf282315034e8f10beaed2c278fb6c351",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "Each qualifying trajectory witnesses six consecutive observed hours at the required service level."
+    },
+    {
+      "id": "BCSOR:071",
+      "label": "has latency",
+      "canonical_record_sha256_sorted_json": "ee5ee68303dc28e6c951d4e7b29ef3518381478423ae88b11e86c47ff0c4c39d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:072",
+      "label": "has trend",
+      "canonical_record_sha256_sorted_json": "e3ba8e41a928ddda32ea888529574e1fc2cf7bd513d4f4efd537eb7b6aba901c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:073",
+      "label": "changes at rate",
+      "canonical_record_sha256_sorted_json": "2be1f9e1118d7e70a9a29877d01de551ced2ffbfc435136462b7e794d39b12ba",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:074",
+      "label": "observes",
+      "canonical_record_sha256_sorted_json": "2e71b781f07351e533895b95914bf56f7ea4f5b19bdfd4288905c8b8d90091e6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:075",
+      "label": "has result",
+      "canonical_record_sha256_sorted_json": "cef54c8b4a6d3e60d7a07f36d7df87043271462c90ec28c1a9edbb745af0e09e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:076",
+      "label": "uses procedure",
+      "canonical_record_sha256_sorted_json": "3dd657276a071191acb6e4e82aa1aa7054e1e682473486271df2723981aeb3b3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:077",
+      "label": "has quantity kind",
+      "canonical_record_sha256_sorted_json": "24fe5c952877388fc0dfe513d553b974aa1659480c4cfa7ccf87433b14473e4d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:078",
+      "label": "has quantity value",
+      "canonical_record_sha256_sorted_json": "cbc711b172592520f82512bbeac56f49133340baf67bf14f6c06e1d262cc6a79",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "Each hour contributes a recorded finite scalar representing modeled availability."
+    },
+    {
+      "id": "BCSOR:079",
+      "label": "has unit",
+      "canonical_record_sha256_sorted_json": "e4cbbb3436be0d883af3e7453eeac105ea40e38c38a9681974fb4eab67efa1db",
+      "status": "witnessed_in_D29_fixture",
+      "basis": "The availability value and floor use the same dimensionless fraction. The time axis uses hour bins."
+    },
+    {
+      "id": "BCSOR:080",
+      "label": "has scale",
+      "canonical_record_sha256_sorted_json": "7f2fa3c8f8ff7c4115152ab93af5a4788464a42fa4d45c54ca5a8207cf1954da",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:081",
+      "label": "has measurement uncertainty",
+      "canonical_record_sha256_sorted_json": "a91d6551a6ec32874b4a33eaa7f0e7c55b3fba60ee634cbe8caef793c601e27d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:082",
+      "label": "has reference interval",
+      "canonical_record_sha256_sorted_json": "5c9376d4b386352548b8c91adf6ae1f1d30f8f7de8fa0642379e265f5fa1dd80",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:083",
+      "label": "has calibration state",
+      "canonical_record_sha256_sorted_json": "4b0ff0b326640fa3904fb0ee1128916fcc67f46573773ff7b231ba7749aefbb0",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:084",
+      "label": "has causal role",
+      "canonical_record_sha256_sorted_json": "4ffb06fd91fe346e899334f765b376a064588ec9bb83fcaa655bab61cfd089f2",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:085",
+      "label": "has estimand",
+      "canonical_record_sha256_sorted_json": "68315a07db21c832957f906a60e5edcf0225e9e1dd52a5652b022acbb6693bbd",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:086",
+      "label": "depends on assumption",
+      "canonical_record_sha256_sorted_json": "3a1c888b49ba01fcc7358a7be022d07fdabe8fe1b814528e4617617d523df87a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:087",
+      "label": "transported to",
+      "canonical_record_sha256_sorted_json": "6f73b5ed40cf0df5debfcdc9cb99a72ae10482c63eb59dc4ee74daa4bfdb9098",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:088",
+      "label": "has objective",
+      "canonical_record_sha256_sorted_json": "48e6c796bd26b9caf12e119da91dd1a0125430d1c116896d0a1bf17577f500f5",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:089",
+      "label": "has utility",
+      "canonical_record_sha256_sorted_json": "9f61a427630aaa967cb8352a954d1eacf3941fa1b4d0b1175c544c59a23d63a7",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:090",
+      "label": "has loss",
+      "canonical_record_sha256_sorted_json": "3dbf20fe7cf83f5b14cd969d13db203c062e74dd4dcabecff85ec71ca180dfe8",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:091",
+      "label": "has preference",
+      "canonical_record_sha256_sorted_json": "f283e85e9de83f67e5dbd7dd0214202c0894b3a7f6bffdf859f0e2a025795b13",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:092",
+      "label": "has risk tolerance",
+      "canonical_record_sha256_sorted_json": "759372c13949304b4c5ef66514df7066fada994f02caef97f788e0a9ba2b49f4",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:093",
+      "label": "uses decision rule",
+      "canonical_record_sha256_sorted_json": "6a294b2d8852e2dacc7a6f82fd613e468dc5cbb12a2cb3407a6422e22a697152",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:094",
+      "label": "valid at scale",
+      "canonical_record_sha256_sorted_json": "52d8c5ed2255d17236c3d647fe8b18f71091467fe6d293ea526449a1e9595f4a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:095",
+      "label": "aggregated by",
+      "canonical_record_sha256_sorted_json": "8f9828c0aa68115dec81366af992770b1689c0313a8ccb054639a9bc55293142",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:096",
+      "label": "decomposed by",
+      "canonical_record_sha256_sorted_json": "de559a0e19f2929310ff87b13b02243709bc5c5e20d998f9078704be5c901926",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:097",
+      "label": "coupled to",
+      "canonical_record_sha256_sorted_json": "07dc69e0014f9d7be74c0429b5759a2d1a71cd5c0f144d041d57f5da3257a7fd",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:098",
+      "label": "has hazard",
+      "canonical_record_sha256_sorted_json": "9650a32be16c4dd1c4646327d33598f66fadcfccb55219f59bedd246b276d7c1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:099",
+      "label": "mitigated by",
+      "canonical_record_sha256_sorted_json": "292d06cafc00c3de4750eb3d7eb4c2b002327684045b99b4f72e1f28b0d959b2",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "BCSOR:100",
+      "label": "supported by safety case",
+      "canonical_record_sha256_sorted_json": "7a15237bc857f50265f8fb2e06622d65b5be656deaf07ff63b5c938140ca3c24",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    }
+  ],
+  "constraints": [
+    {
+      "id": "A01",
+      "label": "Contextualized identity",
+      "canonical_record_sha256_sorted_json": "7791e4c4fedec2f26d52fcb3ed6b8e4333fea5b2c81bdca698c320c3ba9d1ba3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A02",
+      "label": "State-time binding",
+      "canonical_record_sha256_sorted_json": "2585508058b069bb17034685dc97cf5dba279a5453a987ec6db2394c0acfd57d",
+      "status": "partially_exercised_in_adapter",
+      "basis": "Each native observation is joined to its case and hour."
+    },
+    {
+      "id": "A03",
+      "label": "Observation-state separation",
+      "canonical_record_sha256_sorted_json": "2e16eef7b6f8c5032891fbaf51463f6ec1fa0031aa304a821643a94446ffbf2f",
+      "status": "partially_exercised_in_adapter",
+      "basis": "The observed availability field enters the service criterion. Latent viability and safety remain separately unknown."
+    },
+    {
+      "id": "A04",
+      "label": "Targeted regulation",
+      "canonical_record_sha256_sorted_json": "3d90a9d43c78522385328951ffc7dd73c4914f852b2f1be4c9c0ee76a3f8586e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A05",
+      "label": "Action is not success",
+      "canonical_record_sha256_sorted_json": "59d991de3e32ac6dac60acea59cfa1f5e615c173b0bd63102bc93f7179a11769",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A06",
+      "label": "Reserve contextuality",
+      "canonical_record_sha256_sorted_json": "711463086a6f47424e5001d2b986d5df81fe28153ba2864816a5230d942ccad6",
+      "status": "partially_exercised_in_adapter",
+      "basis": "P005 requires five profile-specific pieces of reserve evidence and remains unknown for D29."
+    },
+    {
+      "id": "A07",
+      "label": "Compensation distinction",
+      "canonical_record_sha256_sorted_json": "1a1a09b7126194b3cf608f25a22f0c60b4e58a4ccdf4e84cb7686b5895b996c6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A08",
+      "label": "Health beyond output",
+      "canonical_record_sha256_sorted_json": "8cf770ff61c32ac2249b7e776f1f1cf72ea650e6ab172582425c40aec2199831",
+      "status": "partially_exercised_in_adapter",
+      "basis": "P009 does not follow from an output-only recovery gate."
+    },
+    {
+      "id": "A09",
+      "label": "Many-to-many manifestation",
+      "canonical_record_sha256_sorted_json": "a130c97e80106a447109989a329b5109c2ebab492d412343005770442783941b",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A10",
+      "label": "Mechanism/evidence distinction",
+      "canonical_record_sha256_sorted_json": "c5a1025bbb24ac9c2106d343783cd1202c0212ee160964a3fc6b2f538c625d4a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A11",
+      "label": "Differential preservation",
+      "canonical_record_sha256_sorted_json": "6f3976a3dd57ae9f545657bb6a58504a715352a71761238a1420ba341750519c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A12",
+      "label": "Uncertainty explicitness",
+      "canonical_record_sha256_sorted_json": "914715b688ffe2e1f2c5b278bd817ea7cb7b3548f05f88aaa791e660aab4bcf8",
+      "status": "partially_exercised_in_adapter",
+      "basis": "Unknown prerequisites propagate and the reported threshold margin is evaluated for the archived numerical use."
+    },
+    {
+      "id": "A13",
+      "label": "Provenance requirement",
+      "canonical_record_sha256_sorted_json": "41634261ed53d479a4da58d51bc1ccce8693feee002e10c43025bc9eb696c76a",
+      "status": "partially_exercised_in_adapter",
+      "basis": "Native input, source-registration and ontology digests are checked."
+    },
+    {
+      "id": "A14",
+      "label": "Causal-claim burden",
+      "canonical_record_sha256_sorted_json": "523eb9a2878d9625e4b65d5397905e4a01d9edfecd7b108658a8d8ca22de4c10",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A15",
+      "label": "Association non-equivalence",
+      "canonical_record_sha256_sorted_json": "eede32c85f8010c72efedbc1f052bdec5b772a3b2d716b6fe2f0d6cbb0b921cd",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A16",
+      "label": "Intervention rationale",
+      "canonical_record_sha256_sorted_json": "e97499cd65efa6e2243ca9de1cd3317b854be72b11034f0525213f033697d22c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A17",
+      "label": "Precondition enforcement",
+      "canonical_record_sha256_sorted_json": "5cfa00a3315bde3b1ffe9443c215b3322dd9c3b0a2203daec91e9753c3701ba4",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A18",
+      "label": "Contraindication precedence",
+      "canonical_record_sha256_sorted_json": "26a89b0ed055a6c67f669b386530079dba6ea3c42b56455c4224f28dc6bf24f8",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A19",
+      "label": "Sequence semantics",
+      "canonical_record_sha256_sorted_json": "4dafd0ca7a3271ecd1709c8f81e85c791b8a30513e5ee8f3a8e5cae6911404f9",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A20",
+      "label": "Nonresponse reassessment",
+      "canonical_record_sha256_sorted_json": "ca4863b17469299d887a739e5d364864875e50b9de1ab38e48c4f2809d06593e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A21",
+      "label": "Adverse response monitoring",
+      "canonical_record_sha256_sorted_json": "d17851c610cf803eb921fb1fb8d11f7482d56271b47356242aca771e71ef406e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A22",
+      "label": "Recovery persistence",
+      "canonical_record_sha256_sorted_json": "eea093dff421743f846d92dc86b4bd791802ece6eb27b26183b8e5718a376acf",
+      "status": "partially_exercised_in_adapter",
+      "basis": "The case profile requires a complete six-hour window. Missing evidence cannot be silently treated as success."
+    },
+    {
+      "id": "A23",
+      "label": "Recovery burden test",
+      "canonical_record_sha256_sorted_json": "948550d6366c185e1b9c1740150104e0f832966a750928b686d4dfcb555cc055",
+      "status": "partially_exercised_in_adapter",
+      "basis": "The burden prerequisite appears in P009 and is unknown in the service fixture."
+    },
+    {
+      "id": "A24",
+      "label": "Handoff sufficiency",
+      "canonical_record_sha256_sorted_json": "9a774ac8f20a146c239fbd364381ede06a8c0f4000a25d88c1ad253f1ace0eeb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A25",
+      "label": "Authority before mutation",
+      "canonical_record_sha256_sorted_json": "02f26c5b927f31d6ce3cc5ed78eb552c2e32297678994418be0ebb1a38d237fe",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A26",
+      "label": "Audit reconstructability",
+      "canonical_record_sha256_sorted_json": "1c22205d24916756be63866807ac1a60d2ba0650042b2387858abc97bb80fd4e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A27",
+      "label": "External reuse",
+      "canonical_record_sha256_sorted_json": "c16beb2f8c44168524f9c442c5dec2c96eb6c8ab6351199e654e3da41c15c25d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A28",
+      "label": "Typed mapping",
+      "canonical_record_sha256_sorted_json": "543bf012564bbc7faf2ea27a38ab72236e7e9f062945540e2b4d3687aa77a19e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A29",
+      "label": "Target-domain validation",
+      "canonical_record_sha256_sorted_json": "549c55aa5e4acf76358f5c767c67c08f68ebba806e7d098217864c6421063e78",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A30",
+      "label": "Counterexample obligation",
+      "canonical_record_sha256_sorted_json": "2ff6c7cb8a6897107bcb79216268ba50128bcc1a1d35c600b6d782a627aa1a65",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A31",
+      "label": "Boundary-condition obligation",
+      "canonical_record_sha256_sorted_json": "72d17eaaa4acc53a7909bd392382bdb02426e8552503c7ca77cd89b514c9ae6d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A32",
+      "label": "Safety priority",
+      "canonical_record_sha256_sorted_json": "c6d997a3c86bb77f41a436f7889c4f85f0cf204b618ddcc1f063a98f998ddfde",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A33",
+      "label": "No hidden semantic mutation",
+      "canonical_record_sha256_sorted_json": "73ea649be907e2dcee03cb39dca43f7d266446a8410e638fd97424842bde1f7e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A34",
+      "label": "Semantic determinacy",
+      "canonical_record_sha256_sorted_json": "b4f949a264dc48281a97e57e27f714765ceda2d676eb9e0378bd222260bf7119",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A35",
+      "label": "Version provenance",
+      "canonical_record_sha256_sorted_json": "b695c1408220cac84b12e3f408456732a802bf96959aa740b119efafc63f8c86",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A36",
+      "label": "Reversibility awareness",
+      "canonical_record_sha256_sorted_json": "f1a1c4ac73bee38a321147b5ea648e3b8886ed7c3096a3c9617596c39bdf8ec6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A37",
+      "label": "Multi-scale consistency",
+      "canonical_record_sha256_sorted_json": "b275ac608effce61d6c10093d57d01e65a7e87910814e7b438f5b302ee2035c8",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A38",
+      "label": "Goal plurality",
+      "canonical_record_sha256_sorted_json": "5f81b4e7d911521825af108842f0da3292294ea6fc39a9583cc015161cb41493",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A39",
+      "label": "Model-error allowance",
+      "canonical_record_sha256_sorted_json": "d143084346cfb3f464b57bc24f710184acc71acdbc82d706ece351edfe1b10eb",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A40",
+      "label": "Falsifiability",
+      "canonical_record_sha256_sorted_json": "54400715e09f9f0883234a2d9f24828046d7daad7f2e3ba7e271cfb387e45a60",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A41",
+      "label": "Observation act/result separation",
+      "canonical_record_sha256_sorted_json": "b9c422d7bfdab30221f5ac6e508afa3854cbe1632e576c0948bd364d67f8fecf",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A42",
+      "label": "Measurement determinacy",
+      "canonical_record_sha256_sorted_json": "9fd4190202527f719d5956a00c528904f0a2ba774b4eb9e1f816bedad8ac1360",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A43",
+      "label": "Unit compatibility",
+      "canonical_record_sha256_sorted_json": "268deb3af28213a26298da5089e2c3ca4113a6c4b95bef4ff309e46e3b37bf93",
+      "status": "partially_exercised_in_adapter",
+      "basis": "The explicit threshold check uses fractions on both sides. Input outside [0,1] is rejected."
+    },
+    {
+      "id": "A44",
+      "label": "Procedure dependence",
+      "canonical_record_sha256_sorted_json": "56ef8fe22aa4bd6d6e5e9c76a66587376d782297f945614d6da1972445a9930c",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A45",
+      "label": "Reference contextuality",
+      "canonical_record_sha256_sorted_json": "d1e2fef95afcc67894c4e9e03cd0c6dea9b749281bafbe552fc39b1650dfea1a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A46",
+      "label": "Outcome realization distinction",
+      "canonical_record_sha256_sorted_json": "c99f67686dfb8e8057789eb74706dbb4a661b52f95a9f5ae43db57fb1fee7653",
+      "status": "partially_exercised_in_adapter",
+      "basis": "The fixed service specification, observed trajectory and assessed criterion are distinct records."
+    },
+    {
+      "id": "A47",
+      "label": "Recovery process/state distinction",
+      "canonical_record_sha256_sorted_json": "e22688b1e3ca4b7f07613df8caa6edf7bf5d92983a078da9a94e69d188d3fb86",
+      "status": "partially_exercised_in_adapter",
+      "basis": "Local elapsed-time evidence, apparent recovery and recovered-state truth are distinct outputs."
+    },
+    {
+      "id": "A48",
+      "label": "Causal role contextuality",
+      "canonical_record_sha256_sorted_json": "a0a0af4923639c241f14550b46d8e9b2666beb82fcf5a48a55ac86470eeed822",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A49",
+      "label": "Estimand declaration",
+      "canonical_record_sha256_sorted_json": "f3914086bb90180b2be64bd1ea527896259935e391478fa2e44eb9fecde9e34d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A50",
+      "label": "Transportability burden",
+      "canonical_record_sha256_sorted_json": "7132c2d1bea27772e04aa275271a198f77a1a2fdeba61d035a6a54953643ff73",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A51",
+      "label": "Decision objective explicitness",
+      "canonical_record_sha256_sorted_json": "675cd46f46e46e3cae69783eae8798d033892748c9f3b51a164882111cc1f21d",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A52",
+      "label": "Value plurality",
+      "canonical_record_sha256_sorted_json": "01ae465ac8cb435c617e161686151c2770a8440af04da0ccfbce4437593d7dd5",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A53",
+      "label": "Scale binding",
+      "canonical_record_sha256_sorted_json": "42ad9906c15d688d4d50aeb26e94584ceb4e708729a37e992708f2578d9f01b6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A54",
+      "label": "Aggregation transparency",
+      "canonical_record_sha256_sorted_json": "ff7d0c2347cdb85b079e3d2a53ad2c58a9f0b69f3ec5bf3eb8e8b88530e9fcef",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A55",
+      "label": "Network reserve semantics",
+      "canonical_record_sha256_sorted_json": "46db1b92a2fa2f9d073ccb9bb4a89bee8ca5a2ac39562888ca8915cc67b8b3a4",
+      "status": "partially_exercised_in_adapter",
+      "basis": "P005 explicitly retains the topology/accessibility and mobilization-time obligations."
+    },
+    {
+      "id": "A56",
+      "label": "Regime awareness",
+      "canonical_record_sha256_sorted_json": "7d089c07e1e1711a51775374ca648f5ebed8a4ce5688df7b44d8e6249ca53cf6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A57",
+      "label": "Hazard primacy",
+      "canonical_record_sha256_sorted_json": "fea777616d53c4656277b4aec513939d8a789c37d8469ddd890be21b12fa1706",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A58",
+      "label": "Adversarial distinction",
+      "canonical_record_sha256_sorted_json": "636fb006db5a75e0bc69d5878f517e7b20970e4f0128710232ea6dcd235058f5",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A59",
+      "label": "Maturity-gated use",
+      "canonical_record_sha256_sorted_json": "687c325d390cd6fa8dd1c4bdad44e6264114bf894aa82184f6960989d677ab32",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "A60",
+      "label": "Executable validation",
+      "canonical_record_sha256_sorted_json": "5aa577ffd1fcb7069f26e500b7fa4858039d46aabd0ebc46f2b9eb72071e11c7",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    }
+  ],
+  "predicates": [
+    {
+      "id": "P001",
+      "label": "Viable",
+      "canonical_record_sha256_sorted_json": "53f858fb4126db969004ba95cb30918cc39a9480167ff2ee1c4db60791cb9948",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P002",
+      "label": "Compensated",
+      "canonical_record_sha256_sorted_json": "ae07bcb0a61e147517a70bc73e609bad54ab7d013e22a9e690c5205c24065c61",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P003",
+      "label": "StrainedCompensation",
+      "canonical_record_sha256_sorted_json": "ed6a41f7d7f1c16da88bdff31eebffb03f3bbe2f263f4fcd0a15ba58a2299ad8",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P004",
+      "label": "Decompensated",
+      "canonical_record_sha256_sorted_json": "bba19be5d928bcb8e82573c9a56646e2f94288fc6545840f8698fcf9d5a2967e",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P005",
+      "label": "ReserveAdequate",
+      "canonical_record_sha256_sorted_json": "f213d43d625b4e3c4d49d3fbe84c6656981404ac2ba3d82f3a2ff6b76edac040",
+      "status": "scoped_executable_binding",
+      "basis": "See predicates.py and service_assessment.json for required inputs, proposed use and truth."
+    },
+    {
+      "id": "P006",
+      "label": "EvidenceSufficient",
+      "canonical_record_sha256_sorted_json": "7b39655c8480a3ad705b2b96afd7c1d599680938403fa1936071cd32579aab40",
+      "status": "scoped_executable_binding",
+      "basis": "See predicates.py and service_assessment.json for required inputs, proposed use and truth."
+    },
+    {
+      "id": "P007",
+      "label": "ActionAdmissible",
+      "canonical_record_sha256_sorted_json": "1d557882fca734008b43bba8cec0e6f4fcf918c7aed2221e9273101ec4c381a3",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P008",
+      "label": "ObligationsResolved",
+      "canonical_record_sha256_sorted_json": "14a644f196a535b293f04dba0741224ae5e50c05255e45baba2538a3db120032",
+      "status": "scoped_executable_binding",
+      "basis": "See predicates.py and service_assessment.json for required inputs, proposed use and truth."
+    },
+    {
+      "id": "P009",
+      "label": "Recovered",
+      "canonical_record_sha256_sorted_json": "fa9aac4399a76fe6fd84cf9e99e3171216daa5d3b8e25ef67370799910886dcc",
+      "status": "scoped_executable_binding",
+      "basis": "See predicates.py and service_assessment.json for required inputs, proposed use and truth."
+    },
+    {
+      "id": "P010",
+      "label": "ApparentRecovery",
+      "canonical_record_sha256_sorted_json": "0e73407507087cb16ef88a2c841d1bc5f205a4da6e386f7d620622514281c712",
+      "status": "scoped_executable_binding",
+      "basis": "See predicates.py and service_assessment.json for required inputs, proposed use and truth."
+    },
+    {
+      "id": "P011",
+      "label": "Recurrence",
+      "canonical_record_sha256_sorted_json": "431d408716084d75e181d64d4fb577973086d016648f6d9f067b91f52025923a",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P012",
+      "label": "MappingEntitled",
+      "canonical_record_sha256_sorted_json": "549645a68b19c28677be67235fc182c4ed7378b7146a2c15b869c2eb86d07c42",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P013",
+      "label": "ReplayValid",
+      "canonical_record_sha256_sorted_json": "930cf69c85a341f51008ef6efd8834e857ffc1d3af144d102b164275501f4395",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P014",
+      "label": "VersionClosed",
+      "canonical_record_sha256_sorted_json": "023f95973642d18351dbfe96ab8a55f1c4b3ef32af1458373ceb1444e2c872b1",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P015",
+      "label": "NoSilentSemanticLoss",
+      "canonical_record_sha256_sorted_json": "751c9ff3048c204d3ea7ee507b31ae084cb07521372a6aecd220b7652ae1c7d0",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P016",
+      "label": "SafeAbstentionRequired",
+      "canonical_record_sha256_sorted_json": "263bf7b1fd43c12ecb69ec15a4e8d7e2d13d212cc433d00519e11b9f9f61cab6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P017",
+      "label": "ReassessmentRequired",
+      "canonical_record_sha256_sorted_json": "37a5b80582eb65a04f61b1a4e9619f84ca0673b3a497ba4e8dda373b3a5a6240",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    },
+    {
+      "id": "P018",
+      "label": "MechanismMatched",
+      "canonical_record_sha256_sorted_json": "7eae476feac46833f6f8be362dee9110599bd18577e4340c4b68ef1eeee517b6",
+      "status": "unassessed",
+      "basis": "No instance or conformance check is asserted by this bounded adapter."
+    }
+  ]
+}

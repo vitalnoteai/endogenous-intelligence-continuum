@@ -1,0 +1,125 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "metrics": {
+        "annualized_capital_cost_period_usd": 33136219.178082194,
+        "backlog_cost_usd": 8670.0,
+        "completion_pct": 86.87872763419483,
+        "cost_per_delivered_train_usd": 199800.58377071313,
+        "created": 503,
+        "delivered": 437,
+        "end_backlog": 0,
+        "energy_gal_per_delivered_ton_mile": 0.002507001778418844,
+        "freight_tons": 3496000,
+        "fuel_cost_usd": 51399362.729719445,
+        "fuel_gal": 13706496.727925159,
+        "labor_cost_usd": 2588603.199999991,
+        "late_or_unserved": 101,
+        "maintenance_cost_usd": 180000.0,
+        "mean_delay_days": 3.848970251716247,
+        "moved_train_legs": 1294,
+        "on_time_pct": 79.92047713717695,
+        "p90_delay_days": 6.0,
+        "pending_in_transit": 66,
+        "resource_cap_miles": 190000.0,
+        "route_miles": 12668.6,
+        "safety_gate_violations": 0,
+        "seed": 314159,
+        "ton_miles": 5467286400.0,
+        "total_cost_usd": 87312855.10780163
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "id",
+        "scenario",
+        "trace"
+      ],
+      "primary_kernel_scope": {
+        "entered_code_objects": 33,
+        "observed_line_sites": 276,
+        "primary_code_objects": 35,
+        "primary_line_sites": 313
+      }
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "metrics": {
+        "annualized_capital_cost_period_usd": 33136219.178082194,
+        "backlog_cost_usd": 18360.0,
+        "completion_pct": 83.81818181818181,
+        "cost_per_delivered_train_usd": 199421.44330599395,
+        "created": 550,
+        "delivered": 461,
+        "end_backlog": 0,
+        "energy_gal_per_delivered_ton_mile": 0.002579605275981041,
+        "freight_tons": 3688000,
+        "fuel_cost_usd": 55783226.32598101,
+        "fuel_gal": 14875527.020261621,
+        "labor_cost_usd": 2815479.8599999934,
+        "late_or_unserved": 135,
+        "maintenance_cost_usd": 180000.0,
+        "mean_delay_days": 3.9262472885032538,
+        "moved_train_legs": 1410,
+        "on_time_pct": 75.45454545454545,
+        "p90_delay_days": 6.0,
+        "pending_in_transit": 89,
+        "resource_cap_miles": 190000.0,
+        "route_miles": 12668.6,
+        "safety_gate_violations": 0,
+        "seed": 314159,
+        "ton_miles": 5766590400.0,
+        "total_cost_usd": 91933285.3640632
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "id",
+        "scenario",
+        "trace"
+      ],
+      "primary_kernel_scope": {
+        "entered_code_objects": 33,
+        "observed_line_sites": 276,
+        "primary_code_objects": 35,
+        "primary_line_sites": 313
+      }
+    }
+  ],
+  "definition": [
+    "Freight rail service",
+    "Increase the native demand multiplier from 1 to 1.1 over eight days and four flush days."
+  ],
+  "domain": "D21",
+  "failures": [],
+  "inner_archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+  "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+  "probe_minus_reference": {
+    "annualized_capital_cost_period_usd": 0.0,
+    "backlog_cost_usd": 9690.0,
+    "completion_pct": -3.0605458160130183,
+    "cost_per_delivered_train_usd": -379.1404647191812,
+    "created": 47,
+    "delivered": 24,
+    "end_backlog": 0,
+    "energy_gal_per_delivered_ton_mile": 7.260349756219682e-05,
+    "freight_tons": 192000,
+    "fuel_cost_usd": 4383863.596261568,
+    "fuel_gal": 1169030.292336462,
+    "labor_cost_usd": 226876.66000000248,
+    "late_or_unserved": 34,
+    "maintenance_cost_usd": 0.0,
+    "mean_delay_days": 0.07727703678700681,
+    "moved_train_legs": 116,
+    "on_time_pct": -4.465931682631492,
+    "p90_delay_days": 0.0,
+    "pending_in_transit": 23,
+    "resource_cap_miles": 0.0,
+    "route_miles": 0.0,
+    "safety_gate_violations": 0,
+    "seed": 0,
+    "ton_miles": 299304000.0,
+    "total_cost_usd": 4620430.256261572
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

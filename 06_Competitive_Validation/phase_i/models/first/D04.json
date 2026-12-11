@@ -1,0 +1,85 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "94f08327f73e6c702f169bc89e2284deacbe53d6a06c5766ad5038bdf9666eb4",
+      "metrics": {
+        "burden_area": 63.53172408488909,
+        "critical_area": 3.827502363383232,
+        "critical_missed": 3.827502363383232,
+        "critical_served": 2151.371640881341,
+        "final_burden": 2.5954220063846685,
+        "final_critical_queue": 0.0,
+        "final_reserve": 205.0,
+        "final_routine_queue": 0.0,
+        "mobilized": 114.34938586466625,
+        "recharged": 114.3493858646663,
+        "recovery_step": 32,
+        "reserve_below_20pct": 0,
+        "routine_area": 390.42432622324185,
+        "routine_missed": 390.42432622324185,
+        "routine_served": 615.8879728835882,
+        "score": 18.847621326273238,
+        "second_hit_critical": 3.827502363383232
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "trajectory"
+      ]
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "94f08327f73e6c702f169bc89e2284deacbe53d6a06c5766ad5038bdf9666eb4",
+      "metrics": {
+        "burden_area": 43.57059074596333,
+        "critical_area": 34.87110165723283,
+        "critical_missed": 34.87110165723283,
+        "critical_served": 2120.3280415874915,
+        "final_burden": 1.7151727458748063,
+        "final_critical_queue": 0.0,
+        "final_reserve": 205.0,
+        "final_routine_queue": 0.0,
+        "mobilized": 77.41753343135002,
+        "recharged": 77.41753343135002,
+        "recovery_step": 30,
+        "reserve_below_20pct": 0,
+        "routine_area": 334.1795457313788,
+        "routine_missed": 334.1795457313788,
+        "routine_served": 672.1327533754513,
+        "score": 25.571762615427396,
+        "second_hit_critical": 20.39506850229445
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "trajectory"
+      ]
+    }
+  ],
+  "definition": [
+    "Water distribution reserve mobilization",
+    "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."
+  ],
+  "domain": "D04",
+  "failures": [],
+  "inner_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+  "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "probe_minus_reference": {
+    "burden_area": -19.961133338925762,
+    "critical_area": 31.043599293849596,
+    "critical_missed": 31.043599293849596,
+    "critical_served": -31.04359929384964,
+    "final_burden": -0.8802492605098622,
+    "final_critical_queue": 0.0,
+    "final_reserve": 0.0,
+    "final_routine_queue": 0.0,
+    "mobilized": -36.93185243331622,
+    "recharged": -36.93185243331628,
+    "recovery_step": -2,
+    "reserve_below_20pct": 0,
+    "routine_area": -56.244780491863025,
+    "routine_missed": -56.244780491863025,
+    "routine_served": 56.24478049186314,
+    "score": 6.724141289154158,
+    "second_hit_critical": 16.567566138911218
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

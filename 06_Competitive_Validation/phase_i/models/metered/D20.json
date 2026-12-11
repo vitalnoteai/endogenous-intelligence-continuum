@@ -1,0 +1,117 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 88231936,
+        "process_cpu_ns": 375000000,
+        "wall_ns": 365944800
+      },
+      "metrics": {
+        "annualized_civic_cost_usd_per_day": 339890.04019927187,
+        "average_completed_trip_min": 8.256503883128326,
+        "blocked_corrridors": 0,
+        "bus_passenger_reliability": 0.9938381840693263,
+        "bus_served_pct": 100.0,
+        "delivered_vph": 23901.830933333036,
+        "emergency_response_mean_min": 9.536428601440024,
+        "emergency_response_p90_min": 16.174539113929914,
+        "emissions_kg_co2_per_h": 24619.85301063027,
+        "freight_trip_min": 8.342323107259483,
+        "generalized_trip_min": 9.92896772575501,
+        "intersection_delay_min_per_completed": 1.1981713069513384,
+        "max_physical_utilization": 1.000000000000012,
+        "network_vehicle_km_h": 120702.34000325581,
+        "operating_and_user_cost_usd_per_h": 117357.79659808046,
+        "peak_queued_vehicle_equivalents": 454.8332533332743,
+        "pedestrian_access_25min_fraction": 0.32450331125827814,
+        "pedestrian_weighted_walk_min": 26.712417752156338,
+        "pending_vph": 699.7434666665758,
+        "road_utilization": 0.37525055915399996,
+        "seed": 314159,
+        "throughput_pct": 97.15569639857443,
+        "total_demand_vph": 24601.574399999612
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "family",
+        "label",
+        "scenario"
+      ]
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 87949312,
+        "process_cpu_ns": 359375000,
+        "wall_ns": 362154900
+      },
+      "metrics": {
+        "annualized_civic_cost_usd_per_day": 339890.04019927187,
+        "average_completed_trip_min": 8.232366002635052,
+        "blocked_corrridors": 0,
+        "bus_passenger_reliability": 0.9930298850096696,
+        "bus_served_pct": 100.0,
+        "delivered_vph": 23423.98426666637,
+        "emergency_response_mean_min": 9.58309134594724,
+        "emergency_response_p90_min": 16.299296882065423,
+        "emissions_kg_co2_per_h": 23920.577412013772,
+        "freight_trip_min": 8.387228610573759,
+        "generalized_trip_min": 11.047953825061082,
+        "intersection_delay_min_per_completed": 1.2231713881818869,
+        "max_physical_utilization": 1.0000000000000124,
+        "network_vehicle_km_h": 117295.83793820257,
+        "operating_and_user_cost_usd_per_h": 127668.75013862537,
+        "peak_queued_vehicle_equivalents": 765.4335866666063,
+        "pedestrian_access_25min_fraction": 0.32450331125827814,
+        "pedestrian_weighted_walk_min": 26.712417752156338,
+        "pending_vph": 1177.5901333332404,
+        "road_utilization": 0.40472329685931896,
+        "seed": 314159,
+        "throughput_pct": 95.21335458378931,
+        "total_demand_vph": 24601.574399999612
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "family",
+        "label",
+        "scenario"
+      ]
+    }
+  ],
+  "definition": [
+    "Passenger traffic service",
+    "Change modeled per-lane capacity to 90 percent in the same routine network and seed."
+  ],
+  "domain": "D20",
+  "failures": [],
+  "inner_archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+  "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+  "probe_minus_reference": {
+    "annualized_civic_cost_usd_per_day": 0.0,
+    "average_completed_trip_min": -0.024137880493274366,
+    "blocked_corrridors": 0,
+    "bus_passenger_reliability": -0.0008082990596567363,
+    "bus_served_pct": 0.0,
+    "delivered_vph": -477.84666666666453,
+    "emergency_response_mean_min": 0.0466627445072163,
+    "emergency_response_p90_min": 0.12475776813550965,
+    "emissions_kg_co2_per_h": -699.2755986164993,
+    "freight_trip_min": 0.04490550331427556,
+    "generalized_trip_min": 1.1189860993060723,
+    "intersection_delay_min_per_completed": 0.02500008123054842,
+    "max_physical_utilization": 4.440892098500626e-16,
+    "network_vehicle_km_h": -3406.5020650532388,
+    "operating_and_user_cost_usd_per_h": 10310.953540544913,
+    "peak_queued_vehicle_equivalents": 310.600333333332,
+    "pedestrian_access_25min_fraction": 0.0,
+    "pedestrian_weighted_walk_min": 0.0,
+    "pending_vph": 477.84666666666453,
+    "road_utilization": 0.029472737705318997,
+    "seed": 0,
+    "throughput_pct": -1.9423418147851237,
+    "total_demand_vph": 0.0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

@@ -1,0 +1,1867 @@
+{
+  "phase": "I",
+  "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "authenticated_systems": 30,
+  "distinct_registered_archives": 28,
+  "source_inventory_counts": {
+    "domains": 30,
+    "distinct_archives": 28,
+    "distinct_kernels": 28,
+    "procedure_entries": 140,
+    "quantity_role_entries": 253,
+    "direct_call_entries": 80
+  },
+  "registered_kernel_index": {
+    "unique_kernels": 28,
+    "domain_bindings": 30,
+    "ast_nodes": 163657,
+    "scoped_symbols": 15814,
+    "indexed_occurrences": 57218,
+    "independent_span_multisets_matched": 28,
+    "uncompressed_index_sha256": "25d755f0574d95cb2ad76bac217456ebd8119a6b00ad0a812858ded4fe417aaf"
+  },
+  "catalog_files_hashed": 3209,
+  "catalog_containers": 51,
+  "ontology_coverage": {
+    "relations": {
+      "total": 100,
+      "with_bounded_evidence": 7
+    },
+    "constraints": {
+      "total": 60,
+      "with_bounded_evidence": 12
+    },
+    "predicates": {
+      "total": 18,
+      "with_bounded_evidence": 5
+    }
+  },
+  "named_comparators_reviewed": 31,
+  "component_evidence": {
+    "D01_transfer_design": {
+      "path": "protocols/transfer/protocol.json",
+      "sha256": "979828cf45d32e98dfc14a463eab024ef109ca7657fe001492c05c6de0bc969b"
+    },
+    "D06_unscored_external_prediction": {
+      "path": "protocols/reference_contract/protocol.json",
+      "sha256": "48326e7df545b03600d0ea0f944e20a9849b3f41e42641ee4a42082a81a64cd8"
+    },
+    "D11_clinical_margin": {
+      "path": "protocols/d11_hba1c_margin.json",
+      "sha256": "2806200bcf8aab9fa50e67ef3e9ee16b75a2d7939877fb2768ac2fe0e72ac3ed"
+    },
+    "D15_upstream_battery_dispatch": {
+      "path": "protocols/access/pysam_battery/measured/result.json",
+      "sha256": "ed454ae6a3332ea673acb4826855a41cbdd4b82f0c7d8945dfde7fb772b7e9c4"
+    },
+    "D15_upstream_corrected_dispatch": {
+      "path": "protocols/access/pysam_battery/input_power_measured/result.json",
+      "sha256": "afe3d08029b298b9c5452fec91d0c45236c481315194cd914a0bd95b7d933dd9"
+    }
+  },
+  "bounded_native_pairs": 30,
+  "frozen_whole_system_protocols": 0,
+  "named_whole_system_comparator_passes": 0,
+  "decision": "Phase I open. Completeness of material mechanisms, resources and deficiencies is unproven and whole-system protocols are unresolved.",
+  "diagnostic_use": "Interpret observed directions jointly as hypotheses about dependencies. Keep endpoints, protected constraints and missing observations separate. The domain-level native pairs support local directions. The D06 follow-up separately tests finite-bank dominance in a specified two-proxy projection.",
+  "evidence_scope": "Source-authenticated native diagnostics and reproducible arithmetic. Physical observations used as inputs are identified separately. Controlled simulation outputs are model-scoped.",
+  "domains": [
+    {
+      "domain": "D01",
+      "name": "Ontology-engineered AI agent",
+      "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+      "native_case_receipt": "models/observations/D01.json",
+      "native_case_receipt_sha256": "30f64830abcaae99b1ad9f86d3686eb93e48e2c0b299af51a2fd30ec13d306d7",
+      "native_replay_host_meter": {
+        "path": "models/metered/D01.json",
+        "sha256": "93e3b4b3b775256f22185e3c300d33e71f1e398942a2ffdcd5a5541fad82cc48"
+      },
+      "source_inventory_scope": "Offline agent request, memory interface and finite action budget",
+      "source_inventory_gap": "This kernel alone does not demonstrate improvement on unseen engineering problems.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "GitHub Copilot coding agent"
+      ],
+      "competitor_access_record_ids": [
+        "D01_C01"
+      ],
+      "competitive_definition_still_needed": "Independent labs must define a material gain for each unseen problem family and equal model, tool and human budgets.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "answer_contains_expected_value",
+            "direction": "higher",
+            "reference": true,
+            "probe": true,
+            "change": 0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Arithmetic routing",
+        "discriminating_measurement_or_intervention": "Vary operation structure at fixed answer magnitude and check the returned value and work separately."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D02",
+      "name": "AI service operations",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "native_case_receipt": "models/observations/D02.json",
+      "native_case_receipt_sha256": "15fe06349ba53951d801c8c159952b6886618028da073d7dcf99438909a88731",
+      "native_replay_host_meter": {
+        "path": "models/metered/D02.json",
+        "sha256": "e437b06c470b7c5fca3f6acf2d5cd9a63eb18c1383dfa12d2e4ee81118a31d8d"
+      },
+      "source_inventory_scope": "Shared profile-based transition, reserve and demand model",
+      "source_inventory_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Compute Engine predictive autoscaling"
+      ],
+      "competitor_access_record_ids": [
+        "D02_C01"
+      ],
+      "competitive_definition_still_needed": "The declared application latency budget and a user-valued reduction beyond that budget are missing.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "final_critical_queue",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "final_routine_queue",
+            "direction": "lower",
+            "reference": 42.3640608910184,
+            "probe": 41.65219887005037,
+            "change": -0.7118620209680273,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "burden_area",
+            "direction": "lower",
+            "reference": 86.99767307933551,
+            "probe": 85.2740019507195,
+            "change": -1.7236711286160187,
+            "observed_direction": "favorable"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Reserve delivery versus deferred requests",
+        "discriminating_measurement_or_intervention": "Separate request arrivals from queue discharge and time-stamp each unit of reserve delivered."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D03",
+      "name": "Electrical microgrid",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "native_case_receipt": "models/observations/D03.json",
+      "native_case_receipt_sha256": "33add72724095bc0d51e545310a4ad5b12b3f556b8d71da9729173c8596e4ea6",
+      "native_replay_host_meter": {
+        "path": "models/metered/D03.json",
+        "sha256": "dc9648c119c7e73987e088447b589d276908079a991026cd749a12ca75113995"
+      },
+      "source_inventory_scope": "Shared profile-based transition, reserve and demand model",
+      "source_inventory_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "EcoStruxure Microgrid Advisor"
+      ],
+      "competitor_access_record_ids": [
+        "D03_C01"
+      ],
+      "competitive_definition_still_needed": "A site's tariff, degradation accounting and material cost saving per MWh require agreement.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "critical_missed",
+            "direction": "lower",
+            "reference": 3.5687630705407543,
+            "probe": 10.82579345442172,
+            "change": 7.257030383880966,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "burden_area",
+            "direction": "lower",
+            "reference": 38.99563253215039,
+            "probe": 26.185385532611896,
+            "change": -12.810246999538492,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "reserve_below_20pct",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Mobilization rate limits access to stored energy",
+        "discriminating_measurement_or_intervention": "Hold stored energy and critical demand fixed, sweep mobilization rate and check whether lost service and delivery burden decouple."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D04",
+      "name": "Water distribution",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "native_case_receipt": "models/observations/D04.json",
+      "native_case_receipt_sha256": "6d5dd7ecb9748dc1f6d65d7aa30bb05c6c14f4ef38b62bd7baf93eaf30be3a12",
+      "native_replay_host_meter": {
+        "path": "models/metered/D04.json",
+        "sha256": "b88cce4572198c5cb6272bacc6833127db51921c444f01bd9f1778f29f6bed75"
+      },
+      "source_inventory_scope": "Shared profile-based transition, reserve and demand model",
+      "source_inventory_gap": "Profile calibration and equivalence to real physical or service networks require independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "OpenFlows Water / WaterGEMS"
+      ],
+      "competitor_access_record_ids": [
+        "D04_C01"
+      ],
+      "competitive_definition_still_needed": "Independent utilities must justify the kWh saving against annualized control and metering costs.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "critical_missed",
+            "direction": "lower",
+            "reference": 3.827502363383232,
+            "probe": 34.87110165723283,
+            "change": 31.043599293849596,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "burden_area",
+            "direction": "lower",
+            "reference": 63.53172408488909,
+            "probe": 43.57059074596333,
+            "change": -19.961133338925762,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "reserve_below_20pct",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Stored water may be inaccessible during peak demand",
+        "discriminating_measurement_or_intervention": "Hold total supply fixed and measure delivery through each constrained connection and terminal storage."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D05",
+      "name": "Aquatic reservoir and water recovery",
+      "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+      "native_case_receipt": "models/observations/D05.json",
+      "native_case_receipt_sha256": "44d98c6177ab80f25451c67e18a4be3e010c99f687a13df5ed05ab18b118a8a2",
+      "native_replay_host_meter": {
+        "path": "models/metered/D05.json",
+        "sha256": "49f709fa54ccfa6c54d6c33ebe06ee5ed6e23ba6da18d852aa9be23c130a8a17"
+      },
+      "source_inventory_scope": "Aggregate freshwater storage, recovery, allocation and energy",
+      "source_inventory_gap": "These reservoir endpoints do not establish a matched operational reservoir controller comparison.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "HEC-ResSim"
+      ],
+      "competitor_access_record_ids": [
+        "D05_C01"
+      ],
+      "competitive_definition_still_needed": "Cover efficacy and operating policy need separate benchmark versions, evaporation meters and economic break-even margins.",
+      "canonical_payload_present": false,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "evaporation",
+            "direction": "lower",
+            "reference": 51.686333245243134,
+            "probe": 41.398566596194506,
+            "change": -10.287766649048628,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "human_deficit",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "eco_deficit",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "model_cost",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.3999999999999999,
+            "change": 0.3999999999999999,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Avoided evaporation can become spill at a full reservoir",
+        "discriminating_measurement_or_intervention": "Perturb evaporation and headroom independently on identical inflows and reconcile avoided loss to delivered water, spill and terminal storage."
+      },
+      "registered_followup_diagnostic": {
+        "protocol": {
+          "path": "diagnostics/reservoir/protocol.json",
+          "sha256": "dfaea86e97c3c0c462f0147085292058401640f758f1c9bf3379c764a60f3242"
+        },
+        "result": {
+          "path": "diagnostics/reservoir/results.json",
+          "sha256": "592aeabcf88cb7d6e3b10e92b80495c0e004f0264f22de4e090a3d11ab7c6136"
+        }
+      }
+    },
+    {
+      "domain": "D06",
+      "name": "Advanced materials design",
+      "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "native_case_receipt": "models/observations/D06.json",
+      "native_case_receipt_sha256": "3ad71682edec61189336b98c160de379a6068cadd33cfb0d391f72e02066458b",
+      "native_replay_host_meter": {
+        "path": "models/metered/D06.json",
+        "sha256": "3a513a89c0a72c2cc98afde6e9f56e3d4dcbefe6b09d87d9af176318b9831703"
+      },
+      "source_inventory_scope": "Historical material selection and grouped prediction",
+      "source_inventory_gap": "Measured historical strength and proxy economic or environmental endpoints have distinct evidentiary status. The selector has no physical trajectory.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "SmartMix"
+      ],
+      "competitor_access_record_ids": [
+        "D06_C01"
+      ],
+      "competitive_definition_still_needed": "Historical cement differences do not supply a carbon MID. Bind feedstock inventories, verified emissions factors and a procurement materiality criterion.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "estimated_cost_proxy_usd_m3",
+            "direction": "lower",
+            "reference": 83.21,
+            "probe": 78.55,
+            "change": -4.659999999999997,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "estimated_gwp_proxy_kgco2e_m3",
+            "direction": "lower",
+            "reference": 189.08,
+            "probe": 206.94,
+            "change": 17.859999999999985,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Recipe identity changes with the strength requirement",
+        "discriminating_measurement_or_intervention": "Match actual strength and durability, then distinguish material substitution from crossing the original acceptance threshold."
+      },
+      "registered_followup_diagnostic": {
+        "protocol": {
+          "path": "diagnostics/materials/protocol.json",
+          "sha256": "1883c15834e628d1cbe6647866c10c83979a68963f8d4de19c61410256ac1812"
+        },
+        "result": {
+          "path": "diagnostics/materials/results.json",
+          "sha256": "feee23e92fcd9274a88194c2a69fb0a685aaff146e51a9fe4722992940533026"
+        }
+      }
+    },
+    {
+      "domain": "D07",
+      "name": "Hospital Nervous System",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "native_case_receipt": "models/observations/D07.json",
+      "native_case_receipt_sha256": "7de73e2adc9ebbee5e10c1ff533e1848481bbea34c2e11883f93672d738017b0",
+      "native_replay_host_meter": {
+        "path": "models/metered/D07.json",
+        "sha256": "a0c86c1dbb45c73f9cc7072b3cca968e5ec451c71c7dce9c45f99f8cd0f7b1df"
+      },
+      "source_inventory_scope": "Aggregate hospital operations, queues, resources and finances",
+      "source_inventory_gap": "Hospital-specific calibration, observed staffing trajectories and independent operational validation remain distinct from the model.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Command Center"
+      ],
+      "competitor_access_record_ids": [
+        "D07_C01"
+      ],
+      "competitive_definition_still_needed": "A hospital must set a consequential wait reduction under the same staffing and safety commitments.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "operating_expenses_usd",
+            "direction": "lower",
+            "reference": 1775555.46,
+            "probe": 1794755.46,
+            "change": 19200.0,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "ed_wait_patient_shifts",
+            "direction": "lower",
+            "reference": 406.436,
+            "probe": 406.436,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "irrecoverable_denial_usd",
+            "direction": "lower",
+            "reference": 101929.48,
+            "probe": 76025.01,
+            "change": -25904.47,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "safety_exposure_index",
+            "direction": "lower",
+            "reference": 7.827,
+            "probe": 7.827,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Documentation, care flow and revenue recognition have different mechanisms",
+        "discriminating_measurement_or_intervention": "Hold delivered care fixed and reconcile eligible claims, payments, staff time and patient-level outcomes separately."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D08",
+      "name": "Regional emergency medical services",
+      "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+      "native_case_receipt": "models/observations/D08.json",
+      "native_case_receipt_sha256": "d88cca7075ba28635f7763d007dc402d6e0a61c891acd3c0b20e3fb3a51329dd",
+      "native_replay_host_meter": {
+        "path": "models/metered/D08.json",
+        "sha256": "5fa7a5aea7256cc138f5c153d6dba8b0a448bcc0c505c242fa85847f7fcae843"
+      },
+      "source_inventory_scope": "Ambulance demand, service resources and response times",
+      "source_inventory_gap": "Real incident-level response, deployment feasibility and validated site-specific costs require independent inputs.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "HxGN OnCall Dispatch"
+      ],
+      "competitor_access_record_ids": [
+        "D08_C01"
+      ],
+      "competitive_definition_still_needed": "Dispatch service targets and clinically meaningful stratum-specific reductions need local adoption.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "p90_response_min",
+            "direction": "lower",
+            "reference": 38.11962200972604,
+            "probe": 38.11962200972604,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "ed_wait_mean_min",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "hospital_offload_mean_min",
+            "direction": "lower",
+            "reference": 12.045454545454545,
+            "probe": 12.045454545454545,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "five_year_cost_musd",
+            "direction": "lower",
+            "reference": 114.3409362794527,
+            "probe": 114.3409362794527,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Hospital-state information may be inactive in short normal operation",
+        "discriminating_measurement_or_intervention": "Verify a decision received changed hospital information and follow the same calls to emergency-department handover."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D09",
+      "name": "Public-health surveillance",
+      "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+      "native_case_receipt": "models/observations/D09.json",
+      "native_case_receipt_sha256": "f2d4a31b95b2b2a261f2ca0c44572ae1969e51dabcad56c35360427369eaa60f",
+      "native_replay_host_meter": {
+        "path": "models/metered/D09.json",
+        "sha256": "c210eaa7aaa5f2271f4f884ca94395ebf0f53f0dc8c83005ca042bda74a7ee76"
+      },
+      "source_inventory_scope": "Public-health service staffing, ordinary workflow queues and operating cost only",
+      "source_inventory_gap": "The service-resource inventory does not establish real operating costs or site-calibrated queue performance.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "NSSP ESSENCE"
+      ],
+      "competitor_access_record_ids": [
+        "D09_C01"
+      ],
+      "competitive_definition_still_needed": "Independent public-health programs must select event definition, evidence cutoff and material lead-time gain.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "mean_lab_backlog",
+            "direction": "lower",
+            "reference": 3231.785714285714,
+            "probe": 3231.785714285714,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "investigator_backlog_day_mean",
+            "direction": "lower",
+            "reference": 0.142857142857143,
+            "probe": 0.142857142857143,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "measured_operating_cost_usd_day",
+            "direction": "lower",
+            "reference": 90647.94944553165,
+            "probe": 90647.94944553165,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Report loss may not bind on the chosen administrative days",
+        "discriminating_measurement_or_intervention": "Count submitted and received records at distinct boundaries and verify the switch changed those counts before interpreting a null."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D10",
+      "name": "Hospital pharmacy",
+      "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+      "native_case_receipt": "models/observations/D10.json",
+      "native_case_receipt_sha256": "9b8cf7a5b56a212b3f0092900028cdad40cbad4a071f9301651dd91e395c3f43",
+      "native_replay_host_meter": {
+        "path": "models/metered/D10.json",
+        "sha256": "153c5c5b06aab8323d23b9379e41ce5c9e38481a08956da6fce1531bdfe55d64"
+      },
+      "source_inventory_scope": "Pharmacy inventory and staff/logistics capacity",
+      "source_inventory_gap": "Site demand, realized labor, courier conditions and observed recovery need independent validation.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Inventory Optimization Service"
+      ],
+      "competitor_access_record_ids": [
+        "D10_C01"
+      ],
+      "competitive_definition_still_needed": "A pharmacy must bind inventory valuation, supply cycle and marginal savings that pay for the workflow.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "on_time_pct",
+            "direction": "higher",
+            "reference": 92.76803158580267,
+            "probe": 92.76904916965158,
+            "change": 0.0010175838489061562,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "tech_hours",
+            "direction": "lower",
+            "reference": 3987.34,
+            "probe": 3976.2,
+            "change": -11.140000000000327,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "period_operating_cost_usd",
+            "direction": "lower",
+            "reference": 2898969.76,
+            "probe": 2898969.76,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "p95_ready_min",
+            "direction": "lower",
+            "reference": 104.95000000001164,
+            "probe": 104.95000000001164,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Capacity sharing changes order waits and technician workload",
+        "discriminating_measurement_or_intervention": "Trace each transfer on matched orders and meter receiving staff, inventory obligations and subsequent availability."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D11",
+      "name": "Longitudinal chronic disease management",
+      "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+      "native_case_receipt": "models/observations/D11.json",
+      "native_case_receipt_sha256": "436208421fc1ffc5891906f1516b8d165790730424831e230a875b3b951dd347",
+      "native_replay_host_meter": {
+        "path": "models/metered/D11.json",
+        "sha256": "2c6cf00a2e5997311b89ff8d68510ff4b03a835708435a596cbf66df2862a04f"
+      },
+      "source_inventory_scope": "Care delivery scheduling and nursing workload",
+      "source_inventory_gap": "A modeled care workload and its resource index do not supply independent patient-outcome validation.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Healthy Planet / Compass Rose"
+      ],
+      "competitor_access_record_ids": [
+        "D11_C01"
+      ],
+      "competitive_definition_still_needed": "The bounded HbA1c margin is pinned separately. No clinical assay, independent paired clinic allocation, equivalent treatment rights, comparator build or other mandatory margins are bound.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "annual_cost_per_patient",
+            "direction": "lower",
+            "reference": 29235.37466666667,
+            "probe": 29241.02533333334,
+            "change": 5.650666666668258,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "patient_burden_minutes_per_patient_week",
+            "direction": "lower",
+            "reference": 27.958333333333332,
+            "probe": 28.6375,
+            "change": 0.6791666666666671,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "An assumed effect scale can alter workload and modeled cost",
+        "discriminating_measurement_or_intervention": "Hold scheduling actions fixed and test the assumption against independently observed outcomes and patient time."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D12",
+      "name": "Organ transplantation",
+      "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+      "native_case_receipt": "models/observations/D12.json",
+      "native_case_receipt_sha256": "cdc33bc6bbb2fa2a282cc8f98313791f9683efaae106372473fdb59b463fbc9b",
+      "native_replay_host_meter": {
+        "path": "models/metered/D12.json",
+        "sha256": "1b300e2ae629fb8299e99e55a4918c4367ce96cc3534851e48e01d41322c536e"
+      },
+      "source_inventory_scope": "Clinical service logistics, staffing and transportation",
+      "source_inventory_gap": "Actual transplant-network operating conditions, resource use and observed recovery require independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "OPTN Kidney Paired Donation program rules"
+      ],
+      "competitor_access_record_ids": [
+        "D12_C01"
+      ],
+      "competitive_definition_still_needed": "Clinical specialty review must bind the organ and material ischemia reduction. Matching and perfusion are distinct comparisons.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "transplanted",
+            "direction": "higher",
+            "reference": 24,
+            "probe": 24,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "total_cost_usd",
+            "direction": "lower",
+            "reference": 238825.70188002283,
+            "probe": 254604.16247898404,
+            "change": 15778.460598961217,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "mean_transit_h",
+            "direction": "lower",
+            "reference": 4.671398066826385,
+            "probe": 4.671398066826385,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "staff_hours",
+            "direction": "lower",
+            "reference": 331.962,
+            "probe": 331.962,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "An accounting parameter may affect price without affecting logistics",
+        "discriminating_measurement_or_intervention": "Hold offers and assignments fixed; compare volume, transit hours and costs against a separately metered transport change."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D13",
+      "name": "National electrical power grid v2",
+      "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+      "native_case_receipt": "native_models/central/records/D13.json",
+      "native_case_receipt_sha256": "73599cddbf5f410914ff93e2317e2093c7537eb66f2b01705e1a868dfb5deda6",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Electrical supply, power flow and energy adequacy",
+      "source_inventory_gap": "Network mapping, dispatch constraints and matched operational/AC feasibility need case-specific verification.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Spectrum Power Energy Management"
+      ],
+      "competitor_access_record_ids": [
+        "D13_C01"
+      ],
+      "competitive_definition_still_needed": "Market settlement prices, redispatch costs, baseline build and materiality require binding to the selected grid.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "unserved_GW",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "operating_cost_MUSD_h",
+            "direction": "lower",
+            "reference": 32.80208130139971,
+            "probe": 34.6803715373154,
+            "change": 1.878290235915692,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "total_loss_GW",
+            "direction": "lower",
+            "reference": 2.1308322582510937,
+            "probe": 2.025542569790232,
+            "change": -0.10528968846086162,
+            "observed_direction": "favorable"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Serving higher demand changes both output and variable cost",
+        "discriminating_measurement_or_intervention": "Compare costs at identical fully served demand and isolate losses, generation cost and saturated lines."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D14",
+      "name": "Data-center infrastructure v1.2",
+      "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "archive_sha256": "0b077d491ea33b5c3be11b72d207494078b5f3a0c779181035aed14100c57bb2",
+      "native_case_receipt": "native_models/central/records/D14.json",
+      "native_case_receipt_sha256": "da4291fd06535088d8cace6e143511ff66437c32433d0ba49b95bc2cf274c764",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Compute infrastructure power, cooling, backlog and recovery",
+      "source_inventory_gap": "Equivalent useful workload, cooling environment and a calibrated hardware energy trace require independent measurement.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Turbonomic"
+      ],
+      "competitor_access_record_ids": [
+        "D14_C01"
+      ],
+      "competitive_definition_still_needed": "Need fixed job equivalence, facility metering and economically consequential per-job saving.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "unmet_node_h",
+            "direction": "lower",
+            "reference": 1.7763568394002505e-15,
+            "probe": 1.7763568394002505e-15,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "peak_queue_node_h",
+            "direction": "lower",
+            "reference": 1.7763568394002505e-15,
+            "probe": 1.7763568394002505e-15,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "facility_kWh",
+            "direction": "lower",
+            "reference": 2137.296538586792,
+            "probe": 2137.296538586792,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "thermal_shortfall_kWh",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 0.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Dry-bulb input may be disconnected from the native thermal path",
+        "discriminating_measurement_or_intervention": "Trace the input into the thermal calculation and vary wet and dry bulb independently against paired cooling measurements."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D15",
+      "name": "Battery energy storage",
+      "kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+      "native_case_receipt": "native_models/central/records/D15.json",
+      "native_case_receipt_sha256": "ef2eab36e518d184dc4f32a50aecc511d9ae44d5193099d2291c0cd207f2d111",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Battery energy, electrical load and lifecycle cost",
+      "source_inventory_gap": "Cycle aging, lifecycle economics and duty-cycle matching require external measurements.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Megapack"
+      ],
+      "competitor_access_record_ids": [
+        "D15_C01"
+      ],
+      "competitive_definition_still_needed": "Meter uncertainty, load duration, replacement cost and economically material efficiency gain require registration.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "unserved_kwh",
+            "direction": "lower",
+            "reference": 0.0,
+            "probe": 28.809609938427776,
+            "change": 28.809609938427776,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "aux_kwh",
+            "direction": "lower",
+            "reference": 12.75679369151243,
+            "probe": 12.623058388190422,
+            "change": -0.13373530332200723,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "safety_limit_violations",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "The protected state-of-charge floor changes accessible energy",
+        "discriminating_measurement_or_intervention": "Distinguish energy held in reserve from power-limited delivery and confirm reserve restoration at the same service requirement."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D16",
+      "name": "Semiconductor fabrication",
+      "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+      "native_case_receipt": "native_models/central/records/D16.json",
+      "native_case_receipt_sha256": "d83a74e02c1c0f54d0eace9565e91c915dce20cc25aaead27826cbe42f229bae",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Wafer flow, equipment budget and energy",
+      "source_inventory_gap": "Matched line recipes, machine availability and factory observations are needed for physical throughput and cost validation.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Opcenter Execution Semiconductor"
+      ],
+      "competitor_access_record_ids": [
+        "D16_C01"
+      ],
+      "competitive_definition_still_needed": "A fab must price cycle time at its bottleneck and set a reproducibility margin across lot mixes.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "good_wpd",
+            "direction": "higher",
+            "reference": 781.4112026986212,
+            "probe": 781.4112026986212,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "energy_mwh_day",
+            "direction": "lower",
+            "reference": 2184.1844813394837,
+            "probe": 2167.9795412485387,
+            "change": -16.204940090945,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "cycle_time_days",
+            "direction": "lower",
+            "reference": 72.0,
+            "probe": 72.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "backlog_wafers",
+            "direction": "lower",
+            "reference": 91446.30473642786,
+            "probe": 91446.30473642786,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Tool capacity may be slack or the short horizon may hide deferred wafers",
+        "discriminating_measurement_or_intervention": "Track identical lots through clearance and repeat across loads with maintenance, WIP and quality included."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D17",
+      "name": "Autonomous manufacturing",
+      "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+      "native_case_receipt": "native_models/central/records/D17.json",
+      "native_case_receipt_sha256": "5fecd9ebe4965f5a230bc2c61adb4621c0e63bc5ee890d3e57f32c1e5117fe17",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Civil manufacturing throughput, labor, machine energy and lead time",
+      "source_inventory_gap": "Factory-calibrated task times, hardware reliability and realized output costs remain external evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "DELMIA Ortems Production Scheduler"
+      ],
+      "competitor_access_record_ids": [
+        "D17_C01"
+      ],
+      "competitive_definition_still_needed": "Delivery penalties, line-specific takt and the minimum business-relevant tardiness gain are open.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "good_shipped",
+            "direction": "higher",
+            "reference": 73,
+            "probe": 72,
+            "change": -1,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "cost_per_good_usd",
+            "direction": "lower",
+            "reference": 71.14129626356286,
+            "probe": 71.5392081409247,
+            "change": 0.3979118773618353,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "daily_operating_cost_usd",
+            "direction": "lower",
+            "reference": 5193.314627240089,
+            "probe": 5150.822986146579,
+            "change": -42.491641093510225,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "kwh_per_good",
+            "direction": "lower",
+            "reference": 3.184070161607905,
+            "probe": 3.2291226148930736,
+            "change": 0.0450524532851686,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Removing a carrier can defer a shipment beyond the accounting window",
+        "discriminating_measurement_or_intervention": "Follow the same arriving jobs through shipment and reconcile residual work, labor, transport time and energy."
+      },
+      "registered_followup_diagnostic": {
+        "protocol": {
+          "path": "diagnostics/manufacturing/protocol.json",
+          "sha256": "4e0fc38fdeb39b2e478c4864f82435b22c5140d6c6dbe6cf5ea72c3398f03fda"
+        },
+        "result": {
+          "path": "diagnostics/manufacturing/results/report.json",
+          "sha256": "2befda6f78166cd336ce1c954870dbef8251e6fa19f03e3bb984a2d2981fdbfd"
+        }
+      }
+    },
+    {
+      "domain": "D18",
+      "name": "Spacecraft life support",
+      "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "archive_sha256": "62cd2b6613d6f7895e8de37c975c8fe5850a14ecf1967170c54fc5d0f0a40f30",
+      "native_case_receipt": "native_models/central/records/D18.json",
+      "native_case_receipt_sha256": "f9338dfaac3fa24495b45bec0e8774d236b58c202285f99015332f5c7bd818c7",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Habitat electrical power, thermal comfort, water and reserve accounting",
+      "source_inventory_gap": "Human-rated validation, physical hardware parity and measured mission-level reserves remain external.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "ISS Environmental Control and Life Support System"
+      ],
+      "competitor_access_record_ids": [
+        "D18_C01"
+      ],
+      "competitive_definition_still_needed": "Mission-specific launch equivalent-mass conversion, quality hold and measurable resupply advantage remain undefined.",
+      "canonical_payload_present": false,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "critical_hours",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "electricity_kWh",
+            "direction": "lower",
+            "reference": 231.39,
+            "probe": 231.39,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "min_potable_kg",
+            "direction": "higher",
+            "reference": 349.402,
+            "probe": 314.402,
+            "change": -35.0,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Starting water stock can be mistaken for replenishment performance",
+        "discriminating_measurement_or_intervention": "Close the mass balance over a full duty cycle and separate initial inventory from water recovered."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D19",
+      "name": "Aviation maintenance reliability",
+      "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+      "native_case_receipt": "models/observations/D19.json",
+      "native_case_receipt_sha256": "0d1dcc9ef09d2299259afcfd00d3b974e90bc7502132234460fcfb088123c435",
+      "native_replay_host_meter": {
+        "path": "models/metered/D19.json",
+        "sha256": "b0217b666a24056977a5aafdbff7b02176657e2f33a149a486b510030914bbb8"
+      },
+      "source_inventory_scope": "Civil fleet maintenance scheduling, repair and availability",
+      "source_inventory_gap": "Real shop queues, fleet mix and maintenance records are needed for operational validation.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "AVIATAR"
+      ],
+      "competitor_access_record_ids": [
+        "D19_C01"
+      ],
+      "competitive_definition_still_needed": "Operator schedule valuation and minimum practically significant delay reduction by route require binding.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "fleet_availability_pct",
+            "direction": "higher",
+            "reference": 69.209,
+            "probe": 67.133,
+            "change": -2.0760000000000076,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "non_delay_operating_cost_usd",
+            "direction": "lower",
+            "reference": 21152137.0,
+            "probe": 19363186.0,
+            "change": -1788951.0,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "total_operating_and_delay_cost_usd",
+            "direction": "lower",
+            "reference": 58531737.0,
+            "probe": 59279186.0,
+            "change": 747449.0,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "Maintenance spending can reappear as delay or deferred repair",
+        "discriminating_measurement_or_intervention": "Reconcile saved repair costs with delay, outstanding work, downstream flight service and fleet readiness."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D20",
+      "name": "Urban transportation",
+      "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+      "native_case_receipt": "models/observations/D20.json",
+      "native_case_receipt_sha256": "1980eef6056b9bff624593d240b27fd729e5f2055891b80cc66b29dce55e24a6",
+      "native_replay_host_meter": {
+        "path": "models/metered/D20.json",
+        "sha256": "061d2a107e8ebfdf30af2839bd844e5b3311f6f7d84faf38e9bb6421afbc09d4"
+      },
+      "source_inventory_scope": "Civil urban traffic, lane capacity and travel time",
+      "source_inventory_gap": "Consistent network demand, mode mix, queue initialization and measured congestion are required for an independent comparison.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "PTV Optima"
+      ],
+      "competitor_access_record_ids": [
+        "D20_C01"
+      ],
+      "competitive_definition_still_needed": "A city must freeze passenger weights, emergency service thresholds, reference policies and time-value margin.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "delivered_vph",
+            "direction": "higher",
+            "reference": 23901.830933333036,
+            "probe": 23423.98426666637,
+            "change": -477.84666666666453,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "peak_queued_vehicle_equivalents",
+            "direction": "lower",
+            "reference": 454.8332533332743,
+            "probe": 765.4335866666063,
+            "change": 310.600333333332,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "operating_and_user_cost_usd_per_h",
+            "direction": "lower",
+            "reference": 117357.79659808046,
+            "probe": 127668.75013862537,
+            "change": 10310.953540544913,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Lane capacity may shift delay to unserved or queued trips",
+        "discriminating_measurement_or_intervention": "Follow all offered trips, including trips waiting outside the modeled network, until clearance or censoring."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D21",
+      "name": "National railway freight",
+      "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+      "native_case_receipt": "models/observations/D21.json",
+      "native_case_receipt_sha256": "fba5dd8256c2c7ad42cb5ca6e713537aac5a0623c242f5953a73e1acf63848c3",
+      "native_replay_host_meter": {
+        "path": "models/metered/D21.json",
+        "sha256": "9fe0ef0ff89d0dff7479ba6fe85b47d660f73a97d63a7cfe5fc63a456f2fe80a"
+      },
+      "source_inventory_scope": "Civil railway freight service, delivery costs and reserves",
+      "source_inventory_gap": "Field capacity, train paths and measured demand must be matched to independent railway operations.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "TPS.live"
+      ],
+      "competitor_access_record_ids": [
+        "D21_C01"
+      ],
+      "competitive_definition_still_needed": "Freight service contracts must establish which lateness increment has economic consequences.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "end_backlog",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "late_or_unserved",
+            "direction": "lower",
+            "reference": 101,
+            "probe": 135,
+            "change": 34,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "total_cost_usd",
+            "direction": "lower",
+            "reference": 87312855.10780163,
+            "probe": 91933285.3640632,
+            "change": 4620430.256261572,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Higher demand changes fleet occupancy, queues and costs",
+        "discriminating_measurement_or_intervention": "Compare identical manifests and follow late and in-transit trains through the clearance window."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D22",
+      "name": "Maritime port logistics",
+      "kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "archive_sha256": "c58d3febf5501ce440c3e4e1e477efc475a8d62ec204da795000de2abda35dd1",
+      "native_case_receipt": "models/observations/D22.json",
+      "native_case_receipt_sha256": "d7c5af5e14a37fd62407c26ef0159cc1e5412fb3f337a6b2a9c4c901528ae01f",
+      "native_replay_host_meter": {
+        "path": "models/metered/D22.json",
+        "sha256": "11421b5336c74e008a3efb8de6411fcc4460ddf23662bc3477c752fa469cfa3b"
+      },
+      "source_inventory_scope": "Commercial maritime port handling, staff and equipment",
+      "source_inventory_gap": "A real terminal's vessel schedule, yard capacity and realized operating expenditure remain independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "N4 Terminal Operating System"
+      ],
+      "competitor_access_record_ids": [
+        "D22_C01"
+      ],
+      "competitive_definition_still_needed": "Commercial demurrage bands, cutoffs and minimum material dwell decrease require a terminal partner.",
+      "canonical_payload_present": false,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "electricity_mwh",
+            "direction": "lower",
+            "reference": 19182.7,
+            "probe": 19182.7,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "operating_cost_musd",
+            "direction": "lower",
+            "reference": 32.509,
+            "probe": 33.277,
+            "change": 0.7680000000000007,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "vessel_turnaround_p95_h",
+            "direction": "lower",
+            "reference": 29,
+            "probe": 29,
+            "change": 0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Price can change the cost of fixed physical work",
+        "discriminating_measurement_or_intervention": "Use the same boxes, service and energy at two tariffs; test engineering efficiency separately at one tariff."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D23",
+      "name": "Global supply chain",
+      "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+      "native_case_receipt": "models/observations/D23.json",
+      "native_case_receipt_sha256": "6b2bf54a70e04d706d45b4670d64a2e304ab6817e5653889d34d5dacec66415a",
+      "native_replay_host_meter": {
+        "path": "models/metered/D23.json",
+        "sha256": "b352e8752bb47a6bb21f46c161f9029da2f2503a747001b1e2479b687b8cdcbd"
+      },
+      "source_inventory_scope": "Commercial supply-chain availability, backlog and energy",
+      "source_inventory_gap": "Physical logistics traces, freight contracts and independent fulfillment baselines require verification.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Maestro"
+      ],
+      "competitor_access_record_ids": [
+        "D23_C01"
+      ],
+      "competitive_definition_still_needed": "Bind product mix, lost-sales accounting and a material landed-cost reduction at equal service.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "fill_rate",
+            "direction": "higher",
+            "reference": 0.751466861628501,
+            "probe": 0.751466861628501,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "backlog_essential",
+            "direction": "lower",
+            "reference": 1119.3532414481556,
+            "probe": 1119.3532414481556,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "energy_per_served",
+            "direction": "lower",
+            "reference": 575.7883067524306,
+            "probe": 575.7883067524306,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "cash_per_served",
+            "direction": "lower",
+            "reference": 930.2780534158912,
+            "probe": 930.2780534158912,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "A load multiplier may be inactive during routine operation",
+        "discriminating_measurement_or_intervention": "Trace effective demand at the service boundary before attributing equal costs and delivery to resilience."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D24",
+      "name": "Municipal wastewater treatment",
+      "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "archive_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+      "native_case_receipt": "models/observations/D24.json",
+      "native_case_receipt_sha256": "583ce2d1dcb4f6cd132b0cf45392efa1954bc87fe54e452cdde9203b05074d9e",
+      "native_replay_host_meter": {
+        "path": "models/metered/D24.json",
+        "sha256": "6e5c8790e531e44cf71ce1341891cc743192dbe4667bc2b8e7879e3c42f5c594"
+      },
+      "source_inventory_scope": "Municipal hydraulics, power, overflow and treatment-plant costs",
+      "source_inventory_gap": "Actual field calibration and matched influent, actuator constraints and cost definitions are independent of source identity.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "WEST"
+      ],
+      "competitor_access_record_ids": [
+        "D24_C01"
+      ],
+      "competitive_definition_still_needed": "The plant-specific permit, energy boundary, tariff and meaningful annual savings are open.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "compliant_hours_pct",
+            "direction": "higher",
+            "reference": 2.083333333333333,
+            "probe": 2.083333333333333,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "NH4_N_mg_l",
+            "direction": "lower",
+            "reference": 6.12560890140363,
+            "probe": 6.12560890140363,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "gross_energy_kwh_m3",
+            "direction": "lower",
+            "reference": 0.2697257608210636,
+            "probe": 0.2697257608210636,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "annualized_full_cost_usd_m3",
+            "direction": "lower",
+            "reference": 0.5704554912236973,
+            "probe": 0.5692541366441916,
+            "change": -0.0012013545795057645,
+            "observed_direction": "favorable"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Aeration power may be slack in the nominal fixture",
+        "discriminating_measurement_or_intervention": "Match influent and terminal plant inventories, then measure actual aeration, effluent and sludge across full residence times."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D25",
+      "name": "Agricultural production",
+      "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "native_case_receipt": "models/observations/D25.json",
+      "native_case_receipt_sha256": "bd225828f3950cc659dbe9df0749f68ccf0474be5a9d7bcb208b3f2865f1d2e8",
+      "native_replay_host_meter": {
+        "path": "models/metered/D25.json",
+        "sha256": "242bb92d47cf90c43e7b47c39822be8279c540e2105da8e6b2b0936594fd9f60"
+      },
+      "source_inventory_scope": "Agricultural water storage, irrigation delivery, yield and finance",
+      "source_inventory_gap": "A matched external crop model requires the same weather, soil, calendar, water budget and yield accounting.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "GrowSphere"
+      ],
+      "competitor_access_record_ids": [
+        "D25_C01"
+      ],
+      "competitive_definition_still_needed": "Regional crop prices, leaching thresholds and material net margin require registration.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "yield_t_ha",
+            "direction": "higher",
+            "reference": 9.724044262897552,
+            "probe": 9.512410712143094,
+            "change": -0.211633550754458,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "energy_kwh",
+            "direction": "lower",
+            "reference": 46590.76321697379,
+            "probe": 39082.63194796622,
+            "change": -7508.131269007572,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "nitrogen_leached_kg",
+            "direction": "lower",
+            "reference": 602.7403940494798,
+            "probe": 582.42823615238,
+            "change": -20.312157897099837,
+            "observed_direction": "favorable"
+          },
+          {
+            "endpoint": "lifecycle_annual_cost_usd",
+            "direction": "lower",
+            "reference": 210324.52332347035,
+            "probe": 206258.96327833316,
+            "change": -4065.5600451371865,
+            "observed_direction": "favorable"
+          }
+        ],
+        "opposing_directions_in_this_pair": true,
+        "possible_explanation_to_test": "The timing and accessibility of water can link yield and resource loss",
+        "discriminating_measurement_or_intervention": "Hold water and nutrient budgets fixed; vary timing and measure crop-stage deficit, leaching, harvest and terminal soil stock."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D26",
+      "name": "Wildfire and ecosystem recovery",
+      "kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+      "native_case_receipt": "models/observations/D26.json",
+      "native_case_receipt_sha256": "487b93691407b824e8d92416caef097d944b29d334c111ccd9199978a5f379ad",
+      "native_replay_host_meter": {
+        "path": "models/metered/D26.json",
+        "sha256": "4e6a4c4ff52b303b4ad9df17621c958e844e9f80b18e9e033ac7e936c646712d"
+      },
+      "source_inventory_scope": "Civil emergency-service staffing, observation and response times",
+      "source_inventory_gap": "Measured dispatch, staffing and incident outcomes are external to the service-resource accounting.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Wildfire Analyst / WFA Mobile"
+      ],
+      "competitor_access_record_ids": [
+        "D26_C01"
+      ],
+      "competitive_definition_still_needed": "Bind mapping resolution, perimeter uncertainty and consequential forecast-error reduction with an independent evaluator.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "burned_ha",
+            "direction": "lower",
+            "reference": 7.0,
+            "probe": 7.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "operating_and_damage_cost_usd",
+            "direction": "lower",
+            "reference": 1040728,
+            "probe": 1040728,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "restoration_months_80pct",
+            "direction": "lower",
+            "reference": 179.4,
+            "probe": 179.4,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "A deterministic repeat controls for run drift",
+        "discriminating_measurement_or_intervention": "Use independently observed event cohorts before attributing a restoration difference to the system."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D27",
+      "name": "Regional disaster infrastructure",
+      "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "archive_sha256": "2b351d41e5ab2b33e805857cbc158a0966e250d54c203dfa5fe8cdd5981d244a",
+      "native_case_receipt": "models/observations/D27.json",
+      "native_case_receipt_sha256": "c644c1da660892af21e3bda4075d8bec5cea2d109b324a22564c27dc9e27ebe8",
+      "native_replay_host_meter": {
+        "path": "models/metered/D27.json",
+        "sha256": "d3c4bfde7f754c070f0f338b187ec80cf33b3dbe9a45dcaf08ea0b986be11988"
+      },
+      "source_inventory_scope": "Regional civil infrastructure availability, service continuity and repair resources",
+      "source_inventory_gap": "Measured cross-service demand, interdependency and restoration times remain external calibration.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "WebEOC Nexus"
+      ],
+      "competitor_access_record_ids": [
+        "D27_C01"
+      ],
+      "competitive_definition_still_needed": "Participating jurisdictions must select scored services, equity floors and consequential outage-duration margins.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "availability_pct",
+            "direction": "higher",
+            "reference": 99.66088989818094,
+            "probe": 99.66088989818094,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "service_outage_hours",
+            "direction": "lower",
+            "reference": 0.8138642443657496,
+            "probe": 0.8138642443657496,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "total_cost_musd",
+            "direction": "lower",
+            "reference": 92.4496484470995,
+            "probe": 92.4670484755423,
+            "change": 0.017400028442793314,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "crew_use_person_h",
+            "direction": "lower",
+            "reference": 26880.0,
+            "probe": 26880.0,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Reserve may be slack under quiet demand",
+        "discriminating_measurement_or_intervention": "Trace receipt at end users, crew commitments and terminal stocks before interpreting unchanged availability."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D28",
+      "name": "Telecommunications",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "native_case_receipt": "native_models/normal/D28.json",
+      "native_case_receipt_sha256": "c426dd66feec7658de3fe7365e95565437376b606f11b9d37601e84c56b68b7d",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Civil telecom capacity allocation, energy, wear and service delivery",
+      "source_inventory_gap": "Physical link/service calibration, topology parity and independent field performance require verification.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Network Services Platform (NSP)"
+      ],
+      "competitor_access_record_ids": [
+        "D28_C01"
+      ],
+      "competitive_definition_still_needed": "Class SLAs, service mix and economically meaningful latency improvements must be fixed before evaluation.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "latency_ms",
+            "direction": "lower",
+            "reference": 17.83014669387422,
+            "probe": 17.98258565271835,
+            "change": 0.1524389588441295,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "transport_peak_utilization",
+            "direction": "lower",
+            "reference": 0.623525,
+            "probe": 0.7604,
+            "change": 0.13687499999999997,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "cash_usd",
+            "direction": "lower",
+            "reference": 6248.0322696,
+            "probe": 6248.0322696,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "delivered_gbps",
+            "direction": "higher",
+            "reference": 9.29775,
+            "probe": 9.29775,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Local and remote traffic can consume the same cache rating",
+        "discriminating_measurement_or_intervention": "Reconcile both uses against the one physical site limit as well as each link and gateway; verify delivered payload and latency separately."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D29",
+      "name": "Cybersecurity and essential digital services",
+      "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "native_case_receipt": "models/observations/D29.json",
+      "native_case_receipt_sha256": "9a86298253bcfe5a8f617caeac7d8ab436ee2258ac895a4cd0d0346209ba04da",
+      "native_replay_host_meter": {
+        "path": "models/metered/D29.json",
+        "sha256": "d4810442484595fa87e6a3f6e9b7b2f5d47c727d8a51886384b505b67f0871d9"
+      },
+      "source_inventory_scope": "Passive availability, ordinary demand, hardware capacity, queues, operating cost and energy only",
+      "source_inventory_gap": "This view covers ordinary service availability. Real hardware availability and service traces require independent evidence.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Cortex XSOAR"
+      ],
+      "competitor_access_record_ids": [
+        "D29_C01"
+      ],
+      "competitive_definition_still_needed": "Independent benign workflow labels, reserve staffing and meaningful time saved with preserved user service are open.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "mean_availability",
+            "direction": "higher",
+            "reference": 0.9989945070440982,
+            "probe": 0.989874153891345,
+            "change": -0.009120353152753169,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "terminal_queue",
+            "direction": "lower",
+            "reference": 0,
+            "probe": 0,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "energy_kwh",
+            "direction": "lower",
+            "reference": 111756.36947906921,
+            "probe": 117125.92642697628,
+            "change": 5369.556947907069,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "operating_cost_usd",
+            "direction": "lower",
+            "reference": 117104.94342186037,
+            "probe": 117910.37696404645,
+            "change": 805.4335421860742,
+            "observed_direction": "adverse"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Ordinary demand can exhaust compute before service recovery",
+        "discriminating_measurement_or_intervention": "Repeat benign demand and hardware restoration with matched resources, tracking required service, terminal backlog and reserve."
+      },
+      "registered_followup_diagnostic": null
+    },
+    {
+      "domain": "D30",
+      "name": "Financial transactions and liquidity",
+      "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "native_case_receipt": "native_models/normal/D30.json",
+      "native_case_receipt_sha256": "c62ed5e9d845e0ea2322e27bef3e27dff51885009632153e43389a48d8d2c16e",
+      "native_replay_host_meter": {
+        "path": "native_models/meter/receipt.json",
+        "sha256": "39bcb944a6b25270497302a2477ca1182ea479c1b7128911eb6ff1c007dedbbf"
+      },
+      "source_inventory_scope": "Ordinary financial settlement workload, queuing, balances and reserves",
+      "source_inventory_gap": "Settlement timing, economic assumptions and ledger conservation still require matched external validation.",
+      "whole_system_protocol_frozen": false,
+      "competitor_candidates": [
+        "Open Payment Framework",
+        "Falcon Fraud Manager"
+      ],
+      "competitor_access_record_ids": [
+        "D30_C01",
+        "D30_C02"
+      ],
+      "competitive_definition_still_needed": "Jurisdiction-specific finality, funding prices, false-decline valuation and practical margin for each comparator remain unset.",
+      "canonical_payload_present": true,
+      "native_predicate_execution": "UNKNOWN",
+      "mechanism_diagnostic": {
+        "directionally_interpreted_observations": [
+          {
+            "endpoint": "legitimate_finalized",
+            "direction": "higher",
+            "reference": 8650,
+            "probe": 8650,
+            "change": 0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "queue_integral",
+            "direction": "lower",
+            "reference": 48,
+            "probe": 49,
+            "change": 1,
+            "observed_direction": "adverse"
+          },
+          {
+            "endpoint": "estimated_total_cost_usd",
+            "direction": "lower",
+            "reference": 1266478.7000000002,
+            "probe": 1266478.7000000002,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          },
+          {
+            "endpoint": "latency_p95_min",
+            "direction": "lower",
+            "reference": 3.4,
+            "probe": 3.4,
+            "change": 0.0,
+            "observed_direction": "unchanged"
+          }
+        ],
+        "opposing_directions_in_this_pair": false,
+        "possible_explanation_to_test": "Reserve timing can change waiting even when all payments settle",
+        "discriminating_measurement_or_intervention": "Hold payment sequence, signal access and liquidity prices fixed and compare timed debits, finality, queues and reserves."
+      },
+      "registered_followup_diagnostic": null
+    }
+  ]
+}

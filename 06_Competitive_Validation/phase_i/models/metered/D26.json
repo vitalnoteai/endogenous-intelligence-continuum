@@ -1,0 +1,61 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 68001792,
+        "process_cpu_ns": 171875000,
+        "wall_ns": 183890100
+      },
+      "metrics": {
+        "asset_exposure_sites": 0,
+        "burned_ha": 7.0,
+        "crew_hours_used": 11.2,
+        "equipment_energy_gj": 97.7,
+        "operating_and_damage_cost_usd": 1040728,
+        "remaining_ha": 3129.0,
+        "restoration_months_80pct": 179.4
+      },
+      "nonscalar_or_nonfinite_fields": []
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 67649536,
+        "process_cpu_ns": 156250000,
+        "wall_ns": 170924900
+      },
+      "metrics": {
+        "asset_exposure_sites": 0,
+        "burned_ha": 7.0,
+        "crew_hours_used": 11.2,
+        "equipment_energy_gj": 97.7,
+        "operating_and_damage_cost_usd": 1040728,
+        "remaining_ha": 3129.0,
+        "restoration_months_80pct": 179.4
+      },
+      "nonscalar_or_nonfinite_fields": []
+    }
+  ],
+  "definition": [
+    "Ecosystem recovery accounting",
+    "Replay the same native normal one-day case twice with no changed inputs as a reproducibility control; retain only aggregate environmental, service and cost endpoints."
+  ],
+  "domain": "D26",
+  "failures": [],
+  "inner_archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+  "kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+  "probe_minus_reference": {
+    "asset_exposure_sites": 0,
+    "burned_ha": 0.0,
+    "crew_hours_used": 0.0,
+    "equipment_energy_gj": 0.0,
+    "operating_and_damage_cost_usd": 0,
+    "remaining_ha": 0.0,
+    "restoration_months_80pct": 0.0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}
