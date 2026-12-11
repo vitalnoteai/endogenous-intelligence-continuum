@@ -1,0 +1,29 @@
+{
+  "id": "D01-retained-axes-1",
+  "scope": "Development only. The earlier D02,D03,D04 panels and charge-axis ties have been seen. This is a test of safe computational reuse, never independent discovery or admission.",
+  "training": "On D02 alone, learn the largest subset of resource axes collapsed without changing any common design's required upper gain on the registered bisection grid. Save the learned grouping to the historical D01 temporary Memory. Fresh D01 instance retrieves by its offline recall action. No network or user memory.",
+  "target": [
+    "D03",
+    "D04"
+  ],
+  "seeds": [
+    930710,
+    930711,
+    930712,
+    930713,
+    930714,
+    930715,
+    930716,
+    930717,
+    930718,
+    930719,
+    930720,
+    930721
+  ],
+  "conditions": [
+    "native",
+    "charge_limited"
+  ],
+  "change": "Charge-limited uses one tenth the native recharge rating. Identical original offers and source across arms. Treat the 12 traces jointly for every common design. Five periods, 36 steps per period, carry stock and burden. No final data.",
+  "controls": "Enumerate every design without memory. Compare to learned projection with and without a strongest-corner disproof attempt, and a generic widest-axis monotone corner test that assumes all axes collapsible and falls back to full enumeration if bounds differ. Exact equality of all 72 common upper gain requirements at the registered dyadic resolution per panel is mandatory. Use identical plant evaluator, grid, tolerances, maximum 72 designs, deterministic cache and no future information. Record actual evaluate calls including fallback, rejected projections and wrong answers. Count selection and offline memory overhead separately. No claim of efficiency if a generic control achieves lower costs. No commercial or holdout result."
+}
