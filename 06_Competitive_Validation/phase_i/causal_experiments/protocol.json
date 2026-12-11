@@ -1,0 +1,50 @@
+{
+  "id": "phase-i-matched-mechanism-controls-v1",
+  "selection": "All seven checkpoint domains with opposing endpoint signs that lack the previously run D05/D06/D17 diagnostic. D02 did not have opposing signs.",
+  "seeds": [314159, 314160, 314161],
+  "source": "Use the authenticated registered kernel for each ID from the supplied 28-archive bundle, existing default design and original policy. This protocol fixes outcome-free settings before any new run. Seed 314159's published endpoints were already known.",
+  "common": "Enumerate every predeclared combination once per seed. Preserve numerical outcomes, signed per-step, per-node or per-link changes from the native reference within each seed, including ties, missing states and counterexamples. A counterfactual factor is a diagnostic perturbation, never a candidate improvement. Do not pool repeated deterministic inputs as independent evidence.",
+  "D03_D04": {
+    "design": "Existing microgrid and water instantaneous-service profiles, native ontology_mpc, full original demand sequences. Hold initial reserve at profile reserve_cap and initial burden at zero in all cells.",
+    "grid": {"mobilize_capacity_fraction": [0.5, 0.75, 1.0], "burden_generated_per_unit_fraction": [0.0, 1.0]},
+    "reference": [1.0, 1.0],
+    "explanations": "The discharge-rate cap strands usable stock at periods of unmet critical demand. Alternatively the difference depends entirely on modeled mobilization burden and its influence on policy.",
+    "measure": "Per-step exogenous arrivals and source fraction, primary capacity, opening/closing reserve, actual charge and discharge, critical/routine service and miss, and burden. Reconcile both class balances and reserve recurrence within 1e-7 native units per step. Count critical misses with residual opening stock and a saturated discharge cap. If halving the cap still worsens missed critical service at zero burden coefficient, burden alone fails to explain the result. If no interval with a miss meets the stranded-stock condition, direct cap saturation lacks support."
+  },
+  "D07": {
+    "design": "Original 30-shift surge administrative workload, unaltered clinical model, same sequence and initial state; toggle only the documentation administration module and denial-effect multiplier.",
+    "grid": {"documentation_integrity_enabled": [false, true], "denial_effectiveness": [0.0, 0.5, 1.0]},
+    "reference": [false, 1.0],
+    "explanations": "Protected payment loss falls through the denial-prevention pathway, or the difference reflects other documentation, service-volume or staffing pathways. Fixed program expense can rise independently.",
+    "measure": "Shift-level arrivals, admissions, discharges, occupancy, queues, expenses, billed revenue, supported increments and actual modeled denial loss. Require zero native patient-flow violations. Sum currency traces within half a cent per rounded shift plus half a cent on the rounded total. Contrast enabled-minus-disabled separately at each effectiveness, with patient flow, expense and valid claims kept separate. Report any remaining denial benefit at zero explicit prevention effectiveness and any changed patient flow."
+  },
+  "D13": {
+    "design": "Fixed homeostatic topology generated with seed 314159, routine hour-zero snapshots; operating seed varies across the three blocks. Hold generators, lines, initial reserves and cost curve fixed. Only load and renewable availability multipliers change.",
+    "grid": {"load_multiplier": [1.0, 1.025, 1.05], "renewable_fraction_multiplier": [0.9, 1.0]},
+    "reference": [1.0, 1.0],
+    "explanations": "A lower reported loss at higher served demand can reflect redispatch and rerouting, a particular modeled loss component, or a residual from the iterative approximation. Uniform proportional flow growth on unchanged lines predicts no fall in squared AC-flow magnitude on each loaded corridor.",
+    "measure": "Record nodal load, generation, shed, storage, allocated loss, AC line flows and HVDC flows by native IDs, cost and both native loss components. Within each renewable stratum compare high vs low load, class totals and counts of declining absolute corridor flows. Reconcile nodal reported sums to native aggregate endpoints to 1e-7 GW. Compare the native final balance residual to the size of the loss change; if residuals are comparable, or no flows shift away from proportional growth, flag weak attribution. Preserve all infeasible outcomes if any; no AC security or daily capacity claim."
+  },
+  "D15": {
+    "design": "Original four-rack reference, normal 24-hour cycle and 0.25-hour integration. Keep native seeded initial cells, plant, cooling, and efficiency fixed within each seed. The P_KW factor scales both native discharge and recharging power settings; classify the coupled schedule explicitly.",
+    "grid": {"protected_soc_fraction": [0.0, 0.05, 0.1], "power_schedule_fraction": [0.75, 1.0]},
+    "reference": [0.0, 1.0],
+    "explanations": "The protected floor curtails useful output at high scheduled demand, while lower auxiliary energy may predominantly reflect reduced service. Alternatively cooling/control savings persist at matched served output.",
+    "measure": "Verify served plus unmet equals requested kWh to 1e-7, and cooling plus electronics equals total auxiliaries. Record hourly native temperatures and state of charge, terminal SOC, charge input, output, unmet demand, auxiliary energy, and auxiliary kWh per delivered kWh. Within each schedule contrast reserve levels; check whether the lower-load arm preserves service and whether auxiliary advantage persists under that condition. If service still differs, treat the matched-output explanation as unresolved."
+  },
+  "D19": {
+    "design": "Last native commercial fleet layout, normal demand and initial fleet, original resources and seeded environment. Change the duration of an already modeled shop overhaul only.",
+    "grid": {"overhaul_shifts": [2, 3, 4], "delay_price_usd_per_missed_flight_accounting_only": [0, 3400, 6800, 13600]},
+    "reference": 3,
+    "explanations": "Longer occupancy defers work and reduces measured non-delay costs while shifting cost into missed flights; alternatively operating savings survive the native disruption charge or availability/flight denominators differ.",
+    "measure": "Verify identical initial resource signatures, full random-input digest and scheduled-flight count. Reconcile scheduled/completed/missed flights, grounded versus ready fleet at each shift and cost identity at the native $6,800 tariff within $0.02. Keep non-delay cost separate, compute break-even missed-flight price for 4 vs 3 shifts within each seed and price sensitivities arithmetically without changing decisions. Record terminal grounded stock and available queue evidence; full post-window cost remains unknown."
+  },
+  "D25": {
+    "design": "Last native farm architecture, clean prior history and normal seeded seasonal weather, default nutrient budget and same native soil initializations. Opening authorized well allocation is the stock treatment. At every fixed stock, alter only the existing daily pump capacity as a diagnostic derating, retaining the same plant and price parameters.",
+    "grid": {"opening_well_fraction": [0.75, 0.875, 1.0], "daily_pump_capacity_fraction": [0.75, 1.0]},
+    "reference": [1.0, 1.0],
+    "explanations": "Lower crop service can follow early depletion of seasonal inventory, or a delivery-rate limit can leave water available while requests go unfilled. Lower modeled pumping cost may reflect simply delivering less water.",
+    "measure": "Per day reconcile well opening minus withdrawal to closing and delivered water to native well and pond sourcing, allowing cumulative native rounding of 0.001 m3 per day. Retain request, delivery, unmet demand with stock remaining, day of depletion, root-water uptake proxy and terminal stock. Distinguish days 55–117 (native higher-weight growing window) from others. At each fixed well allocation compare pump rates, and at each pump rate compare stocks. Publish yield, leaching, energy, annualized cost, water deliveries and energy per delivered m3 without treating proxies as field observations. A zero response to pump derating at fixed stock fails to support the rate explanation in that regime."
+  },
+  "acceptance": "A causal interpretation is reported only within this simulator where its predeclared directional contrast, matched inputs and corresponding stock or cost identities support it. Report per-seed signs and magnitudes; mixed signs or nonbinding controls are explicit findings. No inference of external superiority, statistical population advantage or physical calibration."
+}
