@@ -1,0 +1,14 @@
+{
+  "domain": "D19",
+  "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+  "source_fixture": "models/observations/D19.json",
+  "observation_function": "random_inputs",
+  "streams": {
+    "fleet_exogenous_panel": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "fe0422e2a6ac9bcb7d1298dd8ef9e887b1101388d0d834ad994aa8364710a56f",
+      "probe_sha256": "fe0422e2a6ac9bcb7d1298dd8ef9e887b1101388d0d834ad994aa8364710a56f"
+    }
+  }
+}

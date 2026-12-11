@@ -1,0 +1,55 @@
+{
+  "domain": "D12",
+  "reviewed_local_date": "2026-12-10",
+  "native_archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+  "native_kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+  "native_task": "Synthetic arrivals for kidney, liver, heart and lung carry externally assigned candidate ranks and clinical acceptance, permission and team-authorization fields. The design schedules resources around accepted cases, then reports completion, transit, waiting, resource use, costs and internal proxies. Clinical outcomes have no independent validation in this comparison.",
+  "original_comparator": {
+    "name": "OPTN Kidney Paired Donation Pilot Program",
+    "policy": "OPTN Policy 13",
+    "decision": "Match eligible living kidney donor-candidate pairs to form compatible exchanges. Exchange coordination can subsequently include shipping.",
+    "incompatible_as_head_to_head": "Its match run generates exchanges. Native D12 takes external ranking and authorizations as inputs and measures downstream execution. A match count supplies neither accepted-case transport times nor resources for a dispatch comparison.",
+    "source": "https://www.hrsa.gov/optn/professionals/resources/kidney-pancreas/kidney-paired-donation"
+  },
+  "applicable_comparators": [
+    {
+      "candidate": "Current organ procurement organization and transplant-center courier dispatch",
+      "scope": "Transport of a recovered accepted organ to the agreed center, with fixed transfer endpoints, route availability and staffing.",
+      "reference_strength": "HRSA describes this as the routine US allocation of dispatch responsibility. A multi-site operator replay would establish measured practice for participating organizations, with organ-specific coverage.",
+      "evidence": "HRSA logistics assessment v1.0, May 9 2025, sections 3 and 5. In October 2024, the Organ Center assisted 24 transport arrangements. Nationally complete transportation data were unavailable in this assessment.",
+      "source": "https://www.hrsa.gov/sites/default/files/hrsa/optn/technology-options-current-support-services-overview-transportation-logistics.pdf"
+    },
+    {
+      "candidate": "TransMedics National OCS Program procurement and transport network",
+      "scope": "Real US contracted transport and procurement service for its supported organ workflows. Archive inputs, timing and budget would have to match the tested service.",
+      "reference_strength": "Company annual reporting verifies commercial operation. Commercial claims and aggregate financial disclosures cannot identify the best service, case-specific cost or matched advantage. This filing corroborates commercial service on heart, lung and liver. Kidney coverage needs a separately supported service for this scope.",
+      "source": "https://investors.transmedics.com/static-files/73615486-e3eb-4dad-8371-23d9c9a12082",
+      "service": "https://www.transmedics.com/logistics/"
+    }
+  ],
+  "public_measured_workload": {
+    "study": "Placona et al., Association of Transit Time With Cold Ischemic Time in Kidney Transplantation, Table 1, 2021",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8703243/",
+    "study_dates": ["2019-08-02", "2020-08-01"],
+    "included": "316 adult deceased-donor kidney transplants associated with two OPOs and their primary transport vendor",
+    "endpoint": "Hours from courier pickup at the donor hospital or recovery facility to delivery at the transplant hospital",
+    "overall": {"n": 316, "median_hours": 4.9, "p25_hours": 3.6, "p75_hours": 6.4},
+    "ground": {"n": 246, "median_hours": 4.6, "p25_hours": 3.3, "p75_hours": 5.4},
+    "air": {"n": 66, "median_hours": 8.3, "p25_hours": 6.6, "p75_hours": 10.2},
+    "other_mode_n": 4,
+    "selection": "Linked completed transplants with timing data. The source excluded 18 negative cold ischemic intervals and five cases where procurement followed vendor pickup.",
+    "limits": "Published cohort quartiles describe a historical, selected kidney population. Individual dispatch manifests, resource budgets, unsuccessful accepted cases and contemporary operator runs are required for paired comparisons. The native mean transit or percentile cannot be scored against a published cohort median. Total cold ischemic time includes time outside transport."
+  },
+  "prospective_matched_workload_requirements": [
+    "Use the same independently held-out accepted missions with fixed destination and externally supplied priority on both arms. Retain all accepted, failed, canceled and completed cases and report their dispositions separately.",
+    "Match organ stratum, donor and destination region, origin-to-destination distance, weather, available travel modes and schedules, pickup-ready time, courier and procurement-team locations, operating-room availability, deadline and observation horizon. Publish deidentified counts or synthetic authorized inputs with auditable provenance.",
+    "Match staff, aircraft or ground fleet shifts, empty repositioning, facilities, service scope, reserves, acquisition, fixed costs, per-mission transport costs and financial period. Distinguish billings from marginal and total costs.",
+    "Pin the same clock-start and arrival events. Report every prespecified metric separately including qualified accepted missions served, complete delivery timing by organ and modality, disruption/recovery, utilization, transport work and full cost per qualified mission. Tie failed service into the qualification gate before analyzing successful-case timing.",
+    "Qualify equal-load and maximum-sustainable runs independently. Freeze versions, practical margins, reference selection and independent cluster sampling before any new scoring. Keep simulated clinical proxies separate from validated clinical outcomes."
+  ],
+  "transport_standard": "https://www.hrsa.gov/optn/professionals/resources/organ-transport",
+  "new_organ_level_inputs_publicly_released_by_the_study": "No paired run inputs identified in the public article. The study describes separately obtained OPO, vendor and OPTN records.",
+  "new_external_runs": 0,
+  "reference_leader_established": false,
+  "whole_system_competitive_contract_frozen": false
+}

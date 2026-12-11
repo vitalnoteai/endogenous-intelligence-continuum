@@ -1,0 +1,14 @@
+{
+  "domain": "D21",
+  "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+  "source_fixture": "models/observations/D21.json",
+  "observation_function": "generate_demands",
+  "streams": {
+    "offered_train_manifest": {
+      "samples_per_arm": 1,
+      "positions_differing": 1,
+      "reference_sha256": "0d31458b687c1ce8a9692b81fd89e18246f0ea71f0a5b7d638678ea1f42c275d",
+      "probe_sha256": "d99062b8480f792051e46f3b1b266f50cc976b40455971a5bc5c776d0bbeaa38"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "domain": "D17",
+  "function": "Plant.run",
+  "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+  "original_protocol_sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "capex": 1692546.8603769126,
+    "day_cost": 5150.822986146579,
+    "global.DAY_COST_CAPEX_FRACTION": 0.0005,
+    "global.ELECTRIC_USD_PER_KWH": 0.14,
+    "global.LABOR_USD_PER_SHIFT": 1360.0,
+    "material_cost": 2912.0,
+    "total_kwh": 232.4968282723013
+  },
+  "reference": {
+    "capex": 1777546.8603769126,
+    "day_cost": 5193.314627240089,
+    "global.DAY_COST_CAPEX_FRACTION": 0.0005,
+    "global.ELECTRIC_USD_PER_KWH": 0.14,
+    "global.LABOR_USD_PER_SHIFT": 1360.0,
+    "material_cost": 2912.0,
+    "total_kwh": 232.43712179737707
+  },
+  "units": {
+    "capex": "USD",
+    "day_cost": "USD/shift",
+    "global.DAY_COST_CAPEX_FRACTION": "1/shift",
+    "global.ELECTRIC_USD_PER_KWH": "USD/kWh",
+    "global.LABOR_USD_PER_SHIFT": "USD/shift",
+    "material_cost": "USD",
+    "total_kwh": "kWh"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "domain": "D20",
+  "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+  "source_fixture": "models/observations/D20.json",
+  "observation_function": "run_scenario",
+  "streams": {
+    "passenger_offer_matrix": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "58599356db260386048f697fca1700f1c4b7cf5b731ad0a466e37d5f0366251c",
+      "probe_sha256": "58599356db260386048f697fca1700f1c4b7cf5b731ad0a466e37d5f0366251c"
+    },
+    "offered_work_by_mode": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "c985c6aa351b8c47c7e75e7931e9a6ea8a0a8f1b9d538bc4f913960c5a34834c",
+      "probe_sha256": "c985c6aa351b8c47c7e75e7931e9a6ea8a0a8f1b9d538bc4f913960c5a34834c"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "domain": "D27",
+  "function": "run",
+  "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "cost": 92467048.47554229,
+    "energy": 44021.14083622429,
+    "global.DT_H": 6,
+    "global.STEPS": 40,
+    "out.crew_use_person_h": 26880.0
+  },
+  "reference": {
+    "cost": 92449648.4470995,
+    "energy": 44008.18671528788,
+    "global.DT_H": 6,
+    "global.STEPS": 40,
+    "out.crew_use_person_h": 26880.0
+  },
+  "units": {
+    "cost": "USD",
+    "energy": "MWh",
+    "global.DT_H": "h/step",
+    "global.STEPS": "steps",
+    "out.crew_use_person_h": "person*h"
+  }
+}

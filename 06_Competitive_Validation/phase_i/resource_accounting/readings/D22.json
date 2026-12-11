@@ -1,0 +1,40 @@
+{
+  "domain": "D22",
+  "function": "simulate",
+  "kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "annual_all_in": 58771302.37299575,
+    "discharged": 914223.9999999974,
+    "elec_kwh": 19182692.69175043,
+    "global.KWH_RATE": 0.2,
+    "global.LABOR_RATE": 78.0,
+    "opex": 33276552.372995745,
+    "road_annual": 2694750.0,
+    "shared_annual_capital": 22800000.0,
+    "terminal_labor_h": 327622.58762366243
+  },
+  "reference": {
+    "annual_all_in": 58003994.66532573,
+    "discharged": 914223.9999999974,
+    "elec_kwh": 19182692.69175043,
+    "global.KWH_RATE": 0.16,
+    "global.LABOR_RATE": 78.0,
+    "opex": 32509244.665325727,
+    "road_annual": 2694750.0,
+    "shared_annual_capital": 22800000.0,
+    "terminal_labor_h": 327622.58762366243
+  },
+  "units": {
+    "annual_all_in": "USD",
+    "discharged": "boxes",
+    "elec_kwh": "kWh",
+    "global.KWH_RATE": "USD/kWh",
+    "global.LABOR_RATE": "USD/h",
+    "opex": "USD",
+    "road_annual": "USD/year",
+    "shared_annual_capital": "USD/year",
+    "terminal_labor_h": "h"
+  }
+}

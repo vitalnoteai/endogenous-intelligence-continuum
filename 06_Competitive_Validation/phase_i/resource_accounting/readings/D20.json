@@ -1,0 +1,34 @@
+{
+  "domain": "D20",
+  "function": "run_scenario",
+  "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "CO2": 23920.577412013772,
+    "annualized_civil": 265670.04019927187,
+    "cost_hour": 127668.75013862537,
+    "infrastructure": 339890.04019927187,
+    "operations": 74220,
+    "passenger_minutes": 220193.34804311336,
+    "pending": 1177.5901333332404
+  },
+  "reference": {
+    "CO2": 24619.85301063027,
+    "annualized_civil": 265670.04019927187,
+    "cost_hour": 117357.79659808046,
+    "infrastructure": 339890.04019927187,
+    "operations": 74220,
+    "passenger_minutes": 224784.31340210108,
+    "pending": 699.7434666665758
+  },
+  "units": {
+    "CO2": "kg/h",
+    "annualized_civil": "USD/day",
+    "cost_hour": "USD/h",
+    "infrastructure": "USD/day",
+    "operations": "USD/day",
+    "passenger_minutes": "passenger*min/h",
+    "pending": "vehicles/h"
+  }
+}

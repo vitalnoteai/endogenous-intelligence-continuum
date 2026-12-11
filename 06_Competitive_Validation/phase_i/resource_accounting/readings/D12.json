@@ -1,0 +1,31 @@
+{
+  "domain": "D12",
+  "function": "simulate",
+  "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "cost_mult": 1.1,
+    "stats.OR_occupied_h": 112.09663294730585,
+    "stats.coord_staff_h": 81.60000000000001,
+    "stats.perfuse_machine_h": 71.65120946579388,
+    "stats.prep_staff_h": 79.2185198614893,
+    "stats.proc_occupied_h": 59.04675850118834
+  },
+  "reference": {
+    "cost_mult": 1.0,
+    "stats.OR_occupied_h": 112.09663294730585,
+    "stats.coord_staff_h": 81.60000000000001,
+    "stats.perfuse_machine_h": 71.65120946579388,
+    "stats.prep_staff_h": 79.2185198614893,
+    "stats.proc_occupied_h": 59.04675850118834
+  },
+  "units": {
+    "cost_mult": "multiplier",
+    "stats.OR_occupied_h": "h",
+    "stats.coord_staff_h": "h",
+    "stats.perfuse_machine_h": "h",
+    "stats.prep_staff_h": "h",
+    "stats.proc_occupied_h": "h"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+  "domain": "D01",
+  "fixture_sha256": "30f64830abcaae99b1ad9f86d3686eb93e48e2c0b299af51a2fd30ec13d306d7",
+  "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+  "original_endpoint_counts": [
+    2,
+    2
+  ],
+  "original_endpoints_reproduced": true,
+  "seed": 314159,
+  "source_fixture": "models/observations/D01.json",
+  "streams": {
+    "arithmetic_request": {
+      "changed_positions": [
+        0
+      ],
+      "probe": {
+        "ordered_samples": [
+          "2e423a40440cb76a9176f22e88fdcb438a28eaf71cbaccfe8d3a87ec97ed5669"
+        ],
+        "sha256": "5ed835e3bd2b5b3707a065e8cb90cfb67beeca985818fda535571f7eafdaff94"
+      },
+      "reference": {
+        "ordered_samples": [
+          "3176fefd801b9337925ec3f64b13c051a994cdeb64bb740c98f4a309d2ce87dc"
+        ],
+        "sha256": "433107d52dbc5d99b312febcf11f94fde93f13a19f8c6567838edb6141d2f530"
+      },
+      "samples_per_arm": 1
+    }
+  }
+}

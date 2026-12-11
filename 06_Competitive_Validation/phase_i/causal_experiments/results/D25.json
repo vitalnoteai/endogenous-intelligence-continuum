@@ -1,0 +1,658 @@
+{
+  "anchor_checks": [
+    {
+      "exact_numeric_fields": [
+        "energy_kwh",
+        "final_soil_m3",
+        "harvest_t",
+        "inaccessible_service_days",
+        "initial_soil_m3",
+        "irrigation_request_m3",
+        "lifecycle_annual_cost_usd",
+        "nitrogen_leached_kg",
+        "pond_remaining_m3",
+        "water_balance_residual_m3",
+        "water_m3",
+        "well_remaining_m3",
+        "yield_t_ha"
+      ],
+      "factors": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "exact_numeric_fields": [
+        "energy_kwh",
+        "final_soil_m3",
+        "harvest_t",
+        "inaccessible_service_days",
+        "initial_soil_m3",
+        "irrigation_request_m3",
+        "lifecycle_annual_cost_usd",
+        "nitrogen_leached_kg",
+        "pond_remaining_m3",
+        "water_balance_residual_m3",
+        "water_m3",
+        "well_remaining_m3",
+        "yield_t_ha"
+      ],
+      "factors": [
+        0.75,
+        1
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "factors": [
+        0.75,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 55,
+        "delivered_m3": 231666.963,
+        "energy_kwh": 38848.76766413246,
+        "energy_kwh_per_delivered_m3": 0.16769230778983563,
+        "final_soil_m3": 93394.85167140898,
+        "first_depleted_day": 56,
+        "harvest_t": 965.8599901874712,
+        "high_weight_unfilled_m3": 1080241.1739999999,
+        "inaccessible_service_days": 55,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2107327.7620152775,
+        "lifecycle_annual_cost_usd": 206207.80174218462,
+        "nitrogen_leached_kg": 465.44262000717356,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 795419.622,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -9.094947017729282e-11,
+        "water_m3": 131250.00000000006,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.658599901874712
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        0.75,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 46,
+        "delivered_m3": 233061.568,
+        "energy_kwh": 39082.63194796622,
+        "energy_kwh_per_delivered_m3": 0.1676923067297231,
+        "final_soil_m3": 89358.04416790757,
+        "first_depleted_day": 47,
+        "harvest_t": 951.2410712143094,
+        "high_weight_unfilled_m3": 1111212.594,
+        "inaccessible_service_days": 46,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2147027.9808668867,
+        "lifecycle_annual_cost_usd": 206258.96327833316,
+        "nitrogen_leached_kg": 582.42823615238,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 802753.814,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.1464074961841106e-10,
+        "water_m3": 131250.00000000006,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.512410712143094
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        0.875,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 64,
+        "delivered_m3": 255203.038,
+        "energy_kwh": 42795.58654436556,
+        "energy_kwh_per_delivered_m3": 0.1676923083665076,
+        "final_soil_m3": 96059.43066700129,
+        "first_depleted_day": 65,
+        "harvest_t": 973.3635188337861,
+        "high_weight_unfilled_m3": 1043217.889,
+        "inaccessible_service_days": 64,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2084509.5532616284,
+        "lifecycle_annual_cost_usd": 208268.31178107113,
+        "nitrogen_leached_kg": 477.59620548662645,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 786088.626,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -1.6370904631912708e-10,
+        "water_m3": 153125.00000000003,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.73363518833786
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        0.875,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 52,
+        "delivered_m3": 255055.562,
+        "energy_kwh": 42770.85581316506,
+        "energy_kwh_per_delivered_m3": 0.16769230781630654,
+        "final_soil_m3": 94209.83614493611,
+        "first_depleted_day": 53,
+        "harvest_t": 965.2959103066529,
+        "high_weight_unfilled_m3": 1080330.113,
+        "inaccessible_service_days": 52,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2100440.015484828,
+        "lifecycle_annual_cost_usd": 208282.03906060755,
+        "nitrogen_leached_kg": 590.3892243213731,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 765054.333,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -6.184563972055912e-10,
+        "water_m3": 153125.0,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.652959103066529
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        1.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 73,
+        "delivered_m3": 276922.383,
+        "energy_kwh": 46437.753444403315,
+        "energy_kwh_per_delivered_m3": 0.16769230764709733,
+        "final_soil_m3": 100814.87360955136,
+        "first_depleted_day": 74,
+        "harvest_t": 985.3130297481765,
+        "high_weight_unfilled_m3": 1002663.203,
+        "inaccessible_service_days": 73,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2047497.2444411844,
+        "lifecycle_annual_cost_usd": 210283.92597658568,
+        "nitrogen_leached_kg": 479.6032593939768,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 767911.65,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -5.420588422566652e-10,
+        "water_m3": 174999.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.853130297481766
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 58,
+        "delivered_m3": 277834.827,
+        "energy_kwh": 46590.76321697379,
+        "energy_kwh_per_delivered_m3": 0.16769230740454938,
+        "final_soil_m3": 96759.46016414263,
+        "first_depleted_day": 59,
+        "harvest_t": 972.4044262897552,
+        "high_weight_unfilled_m3": 1050622.024,
+        "inaccessible_service_days": 58,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2079742.038152589,
+        "lifecycle_annual_cost_usd": 210324.52332347035,
+        "nitrogen_leached_kg": 602.7403940494798,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 751285.179,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.9103830456733704e-10,
+        "water_m3": 175000.00000000006,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.724044262897552
+      },
+      "seed": 314159,
+      "trace_rows": 150,
+      "workload_sha256": "b311d6e7500ae8f45443af0642858c279fa8cbc4367bbd5662d91d929e0545ff"
+    },
+    {
+      "factors": [
+        0.75,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 55,
+        "delivered_m3": 202869.41,
+        "energy_kwh": 34019.63947455712,
+        "energy_kwh_per_delivered_m3": 0.16769230745314004,
+        "final_soil_m3": 19403.169532285232,
+        "first_depleted_day": 55,
+        "harvest_t": 951.406964678075,
+        "high_weight_unfilled_m3": 1082745.16,
+        "inaccessible_service_days": 55,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2233488.4125944744,
+        "lifecycle_annual_cost_usd": 205492.61646719158,
+        "nitrogen_leached_kg": 367.4360313210623,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 947873.841,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.473825588822365e-10,
+        "water_m3": 131250.00000000003,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.51406964678075
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        0.75,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 42,
+        "delivered_m3": 203844.716,
+        "energy_kwh": 34183.191010938186,
+        "energy_kwh_per_delivered_m3": 0.16769230854597275,
+        "final_soil_m3": 19232.275612614918,
+        "first_depleted_day": 42,
+        "harvest_t": 950.2708556830444,
+        "high_weight_unfilled_m3": 1084013.186,
+        "inaccessible_service_days": 42,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2233868.152185562,
+        "lifecycle_annual_cost_usd": 205519.4833722875,
+        "nitrogen_leached_kg": 323.8726139166588,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 946010.247,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -3.310560714453459e-10,
+        "water_m3": 131249.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.502708556830443
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        0.875,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 64,
+        "delivered_m3": 227012.98,
+        "energy_kwh": 38068.33047784233,
+        "energy_kwh_per_delivered_m3": 0.16769230762858728,
+        "final_soil_m3": 19734.8946889504,
+        "first_depleted_day": 64,
+        "harvest_t": 965.9267562517648,
+        "high_weight_unfilled_m3": 1032368.677,
+        "inaccessible_service_days": 64,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2201686.8031645906,
+        "lifecycle_annual_cost_usd": 207567.71404223013,
+        "nitrogen_leached_kg": 376.7464166103089,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 942305.144,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -1.2732925824820995e-10,
+        "water_m3": 153124.9999999999,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.659267562517648
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        0.875,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 51,
+        "delivered_m3": 226630.422,
+        "energy_kwh": 38004.178616647725,
+        "energy_kwh_per_delivered_m3": 0.16769230839029955,
+        "final_soil_m3": 19253.357344429667,
+        "first_depleted_day": 51,
+        "harvest_t": 951.5108238733056,
+        "high_weight_unfilled_m3": 1079586.069,
+        "inaccessible_service_days": 51,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2228692.09148643,
+        "lifecycle_annual_cost_usd": 207568.3444220862,
+        "nitrogen_leached_kg": 468.7885060168365,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 922475.601,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.6557245291769505e-10,
+        "water_m3": 153124.9999999999,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.515108238733056
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        1.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 73,
+        "delivered_m3": 248887.979,
+        "energy_kwh": 41736.59970861158,
+        "energy_kwh_per_delivered_m3": 0.167692308307954,
+        "final_soil_m3": 20233.640105419327,
+        "first_depleted_day": 73,
+        "harvest_t": 974.1383729681706,
+        "high_weight_unfilled_m3": 995203.264,
+        "inaccessible_service_days": 73,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2182287.697368758,
+        "lifecycle_annual_cost_usd": 209587.25062997147,
+        "nitrogen_leached_kg": 380.0527094531636,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 938196.452,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -5.093170329928398e-11,
+        "water_m3": 174999.9999999999,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.741383729681706
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 59,
+        "delivered_m3": 251107.058,
+        "energy_kwh": 42108.72201689257,
+        "energy_kwh_per_delivered_m3": 0.16769230762479234,
+        "final_soil_m3": 19460.946887548424,
+        "first_depleted_day": 59,
+        "harvest_t": 964.7526686045186,
+        "high_weight_unfilled_m3": 1041505.111,
+        "inaccessible_service_days": 59,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2200650.791916057,
+        "lifecycle_annual_cost_usd": 209654.37967964992,
+        "nitrogen_leached_kg": 513.9082735051632,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 908038.62,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.9831426218152046e-10,
+        "water_m3": 174999.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.647526686045186
+      },
+      "seed": 314160,
+      "trace_rows": 150,
+      "workload_sha256": "38b775c2266a09209f38f17b60a19b6c6025bb39758a0dcf9c04d5dda77fe06b"
+    },
+    {
+      "factors": [
+        0.75,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 52,
+        "delivered_m3": 189281.538,
+        "energy_kwh": 31741.058247622856,
+        "energy_kwh_per_delivered_m3": 0.16769230947195102,
+        "final_soil_m3": 34355.61667677206,
+        "first_depleted_day": 53,
+        "harvest_t": 855.8282640870996,
+        "high_weight_unfilled_m3": 1229133.754,
+        "inaccessible_service_days": 52,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2359830.6199624813,
+        "lifecycle_annual_cost_usd": 205159.30251993582,
+        "nitrogen_leached_kg": 275.8190292713001,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 941415.324,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -6.366462912410498e-11,
+        "water_m3": 131250.0,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 8.558282640870996
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    },
+    {
+      "factors": [
+        0.75,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "be7fa173b822419a9da45249ad307eed49416787ea9e93b00ebc7dcd6a8793ac",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 40,
+        "delivered_m3": 191567.962,
+        "energy_kwh": 32124.473822556793,
+        "energy_kwh_per_delivered_m3": 0.1676923087095158,
+        "final_soil_m3": 34586.59879385247,
+        "first_depleted_day": 43,
+        "harvest_t": 843.7532174105962,
+        "high_weight_unfilled_m3": 1235223.833,
+        "inaccessible_service_days": 40,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2365811.109996313,
+        "lifecycle_annual_cost_usd": 205221.68849109148,
+        "nitrogen_leached_kg": 349.66500021413697,
+        "opening_well_m3": 131250.0,
+        "other_unfilled_m3": 939019.316,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -1.7826096154749393e-10,
+        "water_m3": 131250.0,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 8.437532174105963
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    },
+    {
+      "factors": [
+        0.875,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 61,
+        "delivered_m3": 210765.171,
+        "energy_kwh": 35343.69817351124,
+        "energy_kwh_per_delivered_m3": 0.16769230896081613,
+        "final_soil_m3": 33948.221374732035,
+        "first_depleted_day": 62,
+        "harvest_t": 881.3648911369206,
+        "high_weight_unfilled_m3": 1186993.08,
+        "inaccessible_service_days": 61,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2336487.5662734974,
+        "lifecycle_annual_cost_usd": 207169.8416640558,
+        "nitrogen_leached_kg": 275.8190292713001,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 938729.316,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -1.418811734765768e-10,
+        "water_m3": 153125.0,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 8.813648911369206
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    },
+    {
+      "factors": [
+        0.875,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "4e0a06fb67c01f5238bd25c6b972a4059e8e03bc36ceca84689c0fb45457ad70",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 47,
+        "delivered_m3": 214669.292,
+        "energy_kwh": 35998.38907434006,
+        "energy_kwh_per_delivered_m3": 0.1676923081962746,
+        "final_soil_m3": 34447.61096973777,
+        "first_depleted_day": 50,
+        "harvest_t": 853.2997077822337,
+        "high_weight_unfilled_m3": 1225811.172,
+        "inaccessible_service_days": 47,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2356233.0234083435,
+        "lifecycle_annual_cost_usd": 207272.1969177599,
+        "nitrogen_leached_kg": 366.9103607359541,
+        "opening_well_m3": 153125.0,
+        "other_unfilled_m3": 915752.559,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.1464074961841106e-10,
+        "water_m3": 153124.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 8.532997077822337
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    },
+    {
+      "factors": [
+        1.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 2700.0,
+        "days_unfilled_with_stock": 69,
+        "delivered_m3": 232732.819,
+        "energy_kwh": 39027.503788301176,
+        "energy_kwh_per_delivered_m3": 0.16769230895751397,
+        "final_soil_m3": 33762.12549927196,
+        "first_depleted_day": 70,
+        "harvest_t": 906.412786913289,
+        "high_weight_unfilled_m3": 1144713.796,
+        "inaccessible_service_days": 69,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2315068.8094546455,
+        "lifecycle_annual_cost_usd": 209191.4937719732,
+        "nitrogen_leached_kg": 275.81983728698066,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 937622.191,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -5.820766091346741e-11,
+        "water_m3": 174999.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 9.06412786913289
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "c0e6fc9bc904b4b90a44b7a05b528c7536cc83c1bcaa7b42317defdc293c0899",
+      "metrics": {
+        "daily_pump_capacity_m3": 3600.0,
+        "days_unfilled_with_stock": 53,
+        "delivered_m3": 236210.895,
+        "energy_kwh": 39610.75017125489,
+        "energy_kwh_per_delivered_m3": 0.1676923080590965,
+        "final_soil_m3": 34008.30945420675,
+        "first_depleted_day": 56,
+        "harvest_t": 878.5413826740104,
+        "high_weight_unfilled_m3": 1195621.202,
+        "inaccessible_service_days": 53,
+        "initial_soil_m3": 145738.83034806288,
+        "irrigation_request_m3": 2332702.6021901267,
+        "lifecycle_annual_cost_usd": 209285.13199367272,
+        "nitrogen_leached_kg": 373.5088116056266,
+        "opening_well_m3": 175000.0,
+        "other_unfilled_m3": 900870.503,
+        "pond_remaining_m3": 0.0,
+        "water_balance_residual_m3": -2.7284841053187847e-10,
+        "water_m3": 174999.99999999997,
+        "well_remaining_m3": 0.0,
+        "yield_t_ha": 8.785413826740104
+      },
+      "seed": 314161,
+      "trace_rows": 150,
+      "workload_sha256": "cab4c8d5cca0b04d6b981ad3061beb218528152c20a3576af692619918eae020"
+    }
+  ],
+  "domain": "D25",
+  "historical_anchor_sha256": "bd225828f3950cc659dbe9df0749f68ccf0474be5a9d7bcb208b3f2865f1d2e8",
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e",
+  "python": "3.14.3",
+  "reference_factors": [
+    1.0,
+    1.0
+  ],
+  "seeds": [
+    314159,
+    314160,
+    314161
+  ],
+  "source_archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+  "source_kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+  "trace_payload_sha256": "a9cbf7fa8f37a716649196987acc96e327c9513669a5dd2881fd90ca06cf7714"
+}

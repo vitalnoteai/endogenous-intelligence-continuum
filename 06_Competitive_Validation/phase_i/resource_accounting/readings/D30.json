@@ -1,0 +1,31 @@
+{
+  "domain": "D30",
+  "function": "simulate",
+  "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+  "original_protocol_sha256": "84f6a432cb5be8f37ad5fb09f6621e9a4805dba5f4c727d74c9b1e93b18145f4",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "cfg.central_cost": 37500,
+    "global.CENT": 100,
+    "operating_fees": 422409,
+    "out.duplicate_finality": false,
+    "out.negative_balances": false,
+    "out.total_money_conserved": true
+  },
+  "reference": {
+    "cfg.central_cost": 37500,
+    "global.CENT": 100,
+    "operating_fees": 422409,
+    "out.duplicate_finality": false,
+    "out.negative_balances": false,
+    "out.total_money_conserved": true
+  },
+  "units": {
+    "cfg.central_cost": "USD",
+    "global.CENT": "cents/USD",
+    "operating_fees": "cents",
+    "out.duplicate_finality": "boolean",
+    "out.negative_balances": "boolean",
+    "out.total_money_conserved": "boolean"
+  }
+}

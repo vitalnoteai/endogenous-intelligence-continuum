@@ -1,0 +1,764 @@
+{
+  "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "meter": "Energy Meter",
+  "instance": "RAPL_Package0_PKG",
+  "energy_description": "The Energy counter measures the total energy consumed on the metered channel in picowatt-hours.",
+  "time_description": "The Time counter measures the duration of meter operation in milliseconds.",
+  "stopwatch_ticks_per_second": 10000000,
+  "source_runner_sha256": "2222f5006492806e9240ce063acd7c3025bb46e3352bac988eeb6c5d48fec202",
+  "source_meters_sha256": "bc7105bed1781267ce3f483a96e313f7f79dfb47b805a3b1508d6feba8a913a0",
+  "sampling_script_sha256": "4198bdafb4708aa5ead8b8eded83eafc6822efed45a2058d5cc296b56ec4f77a",
+  "scope": "Entire processor package during each original reference/probe pair, including process setup, staging, and concurrent host work. The preceding background sample is descriptive. Per-process electricity, wall-plug draw, cooling and deployed site electricity are unmeasured.",
+  "readings": [
+    {
+      "domain": "D01",
+      "reading_sha256": "92126b327370cfb0806e8ffd357ac08483e09ad9255253266603b795559e83f5",
+      "preceding_background": {
+        "stopwatch_before": 5175823037235,
+        "meter_ms_before": 517581379,
+        "energy_pwh": 2177688669741666,
+        "meter_ms_after": 517581381,
+        "stopwatch_after": 5175823227628
+      },
+      "start": {
+        "stopwatch_before": 5175829333742,
+        "meter_ms_before": 517581993,
+        "energy_pwh": 2177694621750000,
+        "meter_ms_after": 517581994,
+        "stopwatch_after": 5175829351759
+      },
+      "end": {
+        "stopwatch_before": 5175840907348,
+        "meter_ms_before": 517583150,
+        "energy_pwh": 2177707060887500,
+        "meter_ms_after": 517583150,
+        "stopwatch_after": 5175840916534
+      }
+    },
+    {
+      "domain": "D02",
+      "reading_sha256": "5229efbcbc0163db13875b44e18a46b284c4f2ade03b438e5998934886f4606c",
+      "preceding_background": {
+        "stopwatch_before": 5175841104662,
+        "meter_ms_before": 517583169,
+        "energy_pwh": 2177707265841666,
+        "meter_ms_after": 517583170,
+        "stopwatch_after": 5175841116846
+      },
+      "start": {
+        "stopwatch_before": 5175847190480,
+        "meter_ms_before": 517583778,
+        "energy_pwh": 2177712776158333,
+        "meter_ms_after": 517583781,
+        "stopwatch_after": 5175847223611
+      },
+      "end": {
+        "stopwatch_before": 5175858465224,
+        "meter_ms_before": 517584906,
+        "energy_pwh": 2177724902229166,
+        "meter_ms_after": 517584906,
+        "stopwatch_after": 5175858479091
+      }
+    },
+    {
+      "domain": "D03",
+      "reading_sha256": "706906057222ca67229e68ab01eea9699dd90fc107d7a5c692f2bc78137a3da5",
+      "preceding_background": {
+        "stopwatch_before": 5175858569415,
+        "meter_ms_before": 517584916,
+        "energy_pwh": 2177725024316666,
+        "meter_ms_after": 517584917,
+        "stopwatch_after": 5175858579263
+      },
+      "start": {
+        "stopwatch_before": 5175864672314,
+        "meter_ms_before": 517585528,
+        "energy_pwh": 2177729863083333,
+        "meter_ms_after": 517585529,
+        "stopwatch_after": 5175864699379
+      },
+      "end": {
+        "stopwatch_before": 5175876650124,
+        "meter_ms_before": 517586724,
+        "energy_pwh": 2177742764000000,
+        "meter_ms_after": 517586725,
+        "stopwatch_after": 5175876660186
+      }
+    },
+    {
+      "domain": "D04",
+      "reading_sha256": "1cf779f8278119e5962f2993ff3a38b7570f342803a7e67ffb4e0d98ef7c0d81",
+      "preceding_background": {
+        "stopwatch_before": 5175876765593,
+        "meter_ms_before": 517586736,
+        "energy_pwh": 2177742917804166,
+        "meter_ms_after": 517586738,
+        "stopwatch_after": 5175876797961
+      },
+      "start": {
+        "stopwatch_before": 5175882830818,
+        "meter_ms_before": 517587342,
+        "energy_pwh": 2177749666945833,
+        "meter_ms_after": 517587343,
+        "stopwatch_after": 5175882845631
+      },
+      "end": {
+        "stopwatch_before": 5175894780523,
+        "meter_ms_before": 517588537,
+        "energy_pwh": 2177762997979166,
+        "meter_ms_after": 517588538,
+        "stopwatch_after": 5175894792179
+      }
+    },
+    {
+      "domain": "D05",
+      "reading_sha256": "e1f562a6170e7c6a9e4291b54375b34bd4b91b791bc5868a08471d1723e41d4d",
+      "preceding_background": {
+        "stopwatch_before": 5175894867613,
+        "meter_ms_before": 517588546,
+        "energy_pwh": 2177763076208333,
+        "meter_ms_after": 517588546,
+        "stopwatch_after": 5175894877170
+      },
+      "start": {
+        "stopwatch_before": 5175901005372,
+        "meter_ms_before": 517589160,
+        "energy_pwh": 2177767704187500,
+        "meter_ms_after": 517589161,
+        "stopwatch_after": 5175901024856
+      },
+      "end": {
+        "stopwatch_before": 5175913008182,
+        "meter_ms_before": 517590360,
+        "energy_pwh": 2177779465358333,
+        "meter_ms_after": 517590361,
+        "stopwatch_after": 5175913023435
+      }
+    },
+    {
+      "domain": "D06",
+      "reading_sha256": "e7e1b3bdf26b0789457f048ced500257fa664433d2ea6d7740577088f746f8bf",
+      "preceding_background": {
+        "stopwatch_before": 5175913108108,
+        "meter_ms_before": 517590370,
+        "energy_pwh": 2177779581862500,
+        "meter_ms_after": 517590370,
+        "stopwatch_after": 5175913116904
+      },
+      "start": {
+        "stopwatch_before": 5175919167034,
+        "meter_ms_before": 517590976,
+        "energy_pwh": 2177784751483333,
+        "meter_ms_after": 517590977,
+        "stopwatch_after": 5175919185248
+      },
+      "end": {
+        "stopwatch_before": 5175938653933,
+        "meter_ms_before": 517592924,
+        "energy_pwh": 2177803343395833,
+        "meter_ms_after": 517592925,
+        "stopwatch_after": 5175938665334
+      }
+    },
+    {
+      "domain": "D07",
+      "reading_sha256": "3cc348588a80338bddbce4d605797e0bd280f3d6e9a3ffd3a328c25fd8cf250a",
+      "preceding_background": {
+        "stopwatch_before": 5175938739571,
+        "meter_ms_before": 517592933,
+        "energy_pwh": 2177803429104166,
+        "meter_ms_after": 517592934,
+        "stopwatch_after": 5175938750817
+      },
+      "start": {
+        "stopwatch_before": 5175944811430,
+        "meter_ms_before": 517593540,
+        "energy_pwh": 2177808117345833,
+        "meter_ms_after": 517593541,
+        "stopwatch_after": 5175944826392
+      },
+      "end": {
+        "stopwatch_before": 5175954955656,
+        "meter_ms_before": 517594555,
+        "energy_pwh": 2177817967783333,
+        "meter_ms_after": 517594555,
+        "stopwatch_after": 5175954968006
+      }
+    },
+    {
+      "domain": "D08",
+      "reading_sha256": "d9b21739728346d2a8d32400b3e1398e4b7c5fb63dac2aee0b706cbbbf118599",
+      "preceding_background": {
+        "stopwatch_before": 5175955048813,
+        "meter_ms_before": 517594564,
+        "energy_pwh": 2177818070287500,
+        "meter_ms_after": 517594564,
+        "stopwatch_after": 5175955058535
+      },
+      "start": {
+        "stopwatch_before": 5175961172462,
+        "meter_ms_before": 517595185,
+        "energy_pwh": 2177822913354166,
+        "meter_ms_after": 517595196,
+        "stopwatch_after": 5175961370770
+      },
+      "end": {
+        "stopwatch_before": 5175974799503,
+        "meter_ms_before": 517596544,
+        "energy_pwh": 2177841815841666,
+        "meter_ms_after": 517596545,
+        "stopwatch_after": 5175974867897
+      }
+    },
+    {
+      "domain": "D09",
+      "reading_sha256": "5c010b9fc59223031c29a8d853346c0582a3890941129b3739805e1117f85096",
+      "preceding_background": {
+        "stopwatch_before": 5175974895002,
+        "meter_ms_before": 517596548,
+        "energy_pwh": 2177841885733333,
+        "meter_ms_after": 517596549,
+        "stopwatch_after": 5175974906715
+      },
+      "start": {
+        "stopwatch_before": 5175981030133,
+        "meter_ms_before": 517597163,
+        "energy_pwh": 2177848688887500,
+        "meter_ms_after": 517597163,
+        "stopwatch_after": 5175981045718
+      },
+      "end": {
+        "stopwatch_before": 5175994995489,
+        "meter_ms_before": 517598559,
+        "energy_pwh": 2177863851100000,
+        "meter_ms_after": 517598559,
+        "stopwatch_after": 5175995005744
+      }
+    },
+    {
+      "domain": "D10",
+      "reading_sha256": "8f6f46b4bf4a570ab84815df22acc0348ecef85d1ce0d9e36169fcdaaa9a12d4",
+      "preceding_background": {
+        "stopwatch_before": 5175995072798,
+        "meter_ms_before": 517598567,
+        "energy_pwh": 2177863928987500,
+        "meter_ms_after": 517598569,
+        "stopwatch_after": 5175995102135
+      },
+      "start": {
+        "stopwatch_before": 5176001177675,
+        "meter_ms_before": 517599178,
+        "energy_pwh": 2177868437891666,
+        "meter_ms_after": 517599179,
+        "stopwatch_after": 5176001201564
+      },
+      "end": {
+        "stopwatch_before": 5176034417685,
+        "meter_ms_before": 517602501,
+        "energy_pwh": 2177900905004166,
+        "meter_ms_after": 517602501,
+        "stopwatch_after": 5176034428586
+      }
+    },
+    {
+      "domain": "D11",
+      "reading_sha256": "6738b0e3ecdd17ead6f27d947186ef4b94ea7ff23a1bf3ee10e028eabb36a671",
+      "preceding_background": {
+        "stopwatch_before": 5176034493548,
+        "meter_ms_before": 517602508,
+        "energy_pwh": 2177900982162500,
+        "meter_ms_after": 517602509,
+        "stopwatch_after": 5176034502882
+      },
+      "start": {
+        "stopwatch_before": 5176040529834,
+        "meter_ms_before": 517603112,
+        "energy_pwh": 2177904300187500,
+        "meter_ms_after": 517603114,
+        "stopwatch_after": 5176040552447
+      },
+      "end": {
+        "stopwatch_before": 5176052722905,
+        "meter_ms_before": 517604331,
+        "energy_pwh": 2177914721037500,
+        "meter_ms_after": 517604332,
+        "stopwatch_after": 5176052734342
+      }
+    },
+    {
+      "domain": "D12",
+      "reading_sha256": "487ac0624af6d97c2ef8aa70d2d92ab2e7df0c3bd43b081f99b87b08d78eb4bb",
+      "preceding_background": {
+        "stopwatch_before": 5176052794073,
+        "meter_ms_before": 517604339,
+        "energy_pwh": 2177914785512500,
+        "meter_ms_after": 517604340,
+        "stopwatch_after": 5176052812316
+      },
+      "start": {
+        "stopwatch_before": 5176058847182,
+        "meter_ms_before": 517604944,
+        "energy_pwh": 2177917841462500,
+        "meter_ms_after": 517604945,
+        "stopwatch_after": 5176058864654
+      },
+      "end": {
+        "stopwatch_before": 5176069907055,
+        "meter_ms_before": 517606050,
+        "energy_pwh": 2177927554808333,
+        "meter_ms_after": 517606050,
+        "stopwatch_after": 5176069915432
+      }
+    },
+    {
+      "domain": "D13",
+      "reading_sha256": "1c1030d087e4eac8aa2655f0ec236e35d1bef7d22a26028c51df159c0bef4b01",
+      "preceding_background": {
+        "stopwatch_before": 5176069990017,
+        "meter_ms_before": 517606058,
+        "energy_pwh": 2177927627925000,
+        "meter_ms_after": 517606059,
+        "stopwatch_after": 5176069999593
+      },
+      "start": {
+        "stopwatch_before": 5176076030356,
+        "meter_ms_before": 517606662,
+        "energy_pwh": 2177930447975000,
+        "meter_ms_after": 517606663,
+        "stopwatch_after": 5176076042613
+      },
+      "end": {
+        "stopwatch_before": 5176095460922,
+        "meter_ms_before": 517608605,
+        "energy_pwh": 2177948034270833,
+        "meter_ms_after": 517608606,
+        "stopwatch_after": 5176095471136
+      }
+    },
+    {
+      "domain": "D14",
+      "reading_sha256": "a8347b98522b35221aa2a13b7a06ea9094eccb5da73f1432d308c296b6bf7298",
+      "preceding_background": {
+        "stopwatch_before": 5176095561949,
+        "meter_ms_before": 517608615,
+        "energy_pwh": 2177948169604166,
+        "meter_ms_after": 517608616,
+        "stopwatch_after": 5176095576531
+      },
+      "start": {
+        "stopwatch_before": 5176101699942,
+        "meter_ms_before": 517609229,
+        "energy_pwh": 2177953827712500,
+        "meter_ms_after": 517609230,
+        "stopwatch_after": 5176101711024
+      },
+      "end": {
+        "stopwatch_before": 5176117506211,
+        "meter_ms_before": 517610810,
+        "energy_pwh": 2177970954787500,
+        "meter_ms_after": 517610811,
+        "stopwatch_after": 5176117521472
+      }
+    },
+    {
+      "domain": "D15",
+      "reading_sha256": "e23ccef8530e570de51aeaf9f64087644e4065bb004b788b064997ad2a1d2667",
+      "preceding_background": {
+        "stopwatch_before": 5176117597944,
+        "meter_ms_before": 517610819,
+        "energy_pwh": 2177971062279166,
+        "meter_ms_after": 517610820,
+        "stopwatch_after": 5176117612970
+      },
+      "start": {
+        "stopwatch_before": 5176123691847,
+        "meter_ms_before": 517611429,
+        "energy_pwh": 2177977321400000,
+        "meter_ms_after": 517611429,
+        "stopwatch_after": 5176123708175
+      },
+      "end": {
+        "stopwatch_before": 5176128857821,
+        "meter_ms_before": 517611945,
+        "energy_pwh": 2177982665912500,
+        "meter_ms_after": 517611947,
+        "stopwatch_after": 5176128879215
+      }
+    },
+    {
+      "domain": "D16",
+      "reading_sha256": "4b66f88d5dd66eec078dd03aa8a23a42c0587065ee2a3824ab71c3eb88641615",
+      "preceding_background": {
+        "stopwatch_before": 5176128906349,
+        "meter_ms_before": 517611950,
+        "energy_pwh": 2177982717154166,
+        "meter_ms_after": 517611950,
+        "stopwatch_after": 5176128915145
+      },
+      "start": {
+        "stopwatch_before": 5176135028930,
+        "meter_ms_before": 517612562,
+        "energy_pwh": 2177985867770833,
+        "meter_ms_after": 517612563,
+        "stopwatch_after": 5176135042804
+      },
+      "end": {
+        "stopwatch_before": 5176165460412,
+        "meter_ms_before": 517615605,
+        "energy_pwh": 2178020258500000,
+        "meter_ms_after": 517615613,
+        "stopwatch_after": 5176165543240
+      }
+    },
+    {
+      "domain": "D17",
+      "reading_sha256": "e25ecbd12f894c7d34a1074c6e4f1bbe2b41cce4c1f072e0be11c8f7b08fb3d5",
+      "preceding_background": {
+        "stopwatch_before": 5176165572642,
+        "meter_ms_before": 517615616,
+        "energy_pwh": 2178020633216666,
+        "meter_ms_after": 517615641,
+        "stopwatch_after": 5176165822066
+      },
+      "start": {
+        "stopwatch_before": 5176172028095,
+        "meter_ms_before": 517616263,
+        "energy_pwh": 2178027299437500,
+        "meter_ms_after": 517616264,
+        "stopwatch_after": 5176172048908
+      },
+      "end": {
+        "stopwatch_before": 5176180122075,
+        "meter_ms_before": 517617071,
+        "energy_pwh": 2178036416937500,
+        "meter_ms_after": 517617072,
+        "stopwatch_after": 5176180133822
+      }
+    },
+    {
+      "domain": "D18",
+      "reading_sha256": "e50beddc16fba51fca222784c80a25f8be8e2a67fecd0640b4a33d8b3516c8b6",
+      "preceding_background": {
+        "stopwatch_before": 5176180156348,
+        "meter_ms_before": 517617075,
+        "energy_pwh": 2178036453854166,
+        "meter_ms_after": 517617075,
+        "stopwatch_after": 5176180167273
+      },
+      "start": {
+        "stopwatch_before": 5176186195193,
+        "meter_ms_before": 517617679,
+        "energy_pwh": 2178041673612500,
+        "meter_ms_after": 517617679,
+        "stopwatch_after": 5176186208527
+      },
+      "end": {
+        "stopwatch_before": 5176191253965,
+        "meter_ms_before": 517618184,
+        "energy_pwh": 2178046846866666,
+        "meter_ms_after": 517618185,
+        "stopwatch_after": 5176191262750
+      }
+    },
+    {
+      "domain": "D19",
+      "reading_sha256": "cf206aa03072c846cbcab82a1e49c7082f27806f615783233883e95c565ec6f7",
+      "preceding_background": {
+        "stopwatch_before": 5176191282406,
+        "meter_ms_before": 517618187,
+        "energy_pwh": 2178046869770833,
+        "meter_ms_after": 517618188,
+        "stopwatch_after": 5176191292278
+      },
+      "start": {
+        "stopwatch_before": 5176197375765,
+        "meter_ms_before": 517618797,
+        "energy_pwh": 2178050049954166,
+        "meter_ms_after": 517618798,
+        "stopwatch_after": 5176197392223
+      },
+      "end": {
+        "stopwatch_before": 5176231754912,
+        "meter_ms_before": 517622235,
+        "energy_pwh": 2178109956558333,
+        "meter_ms_after": 517622235,
+        "stopwatch_after": 5176231766167
+      }
+    },
+    {
+      "domain": "D20",
+      "reading_sha256": "47d6baf44fe4e4aebe1e5eb76f237a6546d7bc423471157e588e4b9ea3ec27d9",
+      "preceding_background": {
+        "stopwatch_before": 5176231789138,
+        "meter_ms_before": 517622238,
+        "energy_pwh": 2178110013991666,
+        "meter_ms_after": 517622242,
+        "stopwatch_after": 5176231837146
+      },
+      "start": {
+        "stopwatch_before": 5176237862392,
+        "meter_ms_before": 517622845,
+        "energy_pwh": 2178117900970833,
+        "meter_ms_after": 517622846,
+        "stopwatch_after": 5176237877438
+      },
+      "end": {
+        "stopwatch_before": 5176265988398,
+        "meter_ms_before": 517625658,
+        "energy_pwh": 2178151430245833,
+        "meter_ms_after": 517625658,
+        "stopwatch_after": 5176265998919
+      }
+    },
+    {
+      "domain": "D21",
+      "reading_sha256": "dd909492d315328ff15f78d5d983d3830628b1fa8a6d1b39e3a7b4aa94ccca60",
+      "preceding_background": {
+        "stopwatch_before": 5176266016913,
+        "meter_ms_before": 517625661,
+        "energy_pwh": 2178151467129166,
+        "meter_ms_after": 517625661,
+        "stopwatch_after": 5176266025840
+      },
+      "start": {
+        "stopwatch_before": 5176272038234,
+        "meter_ms_before": 517626263,
+        "energy_pwh": 2178157750912500,
+        "meter_ms_after": 517626264,
+        "stopwatch_after": 5176272055407
+      },
+      "end": {
+        "stopwatch_before": 5176299185270,
+        "meter_ms_before": 517628978,
+        "energy_pwh": 2178184713245833,
+        "meter_ms_after": 517628981,
+        "stopwatch_after": 5176299228956
+      }
+    },
+    {
+      "domain": "D22",
+      "reading_sha256": "1862b030c290f85e111c848ac3c79323ecb429114ee2eb03d2d920e48832e65e",
+      "preceding_background": {
+        "stopwatch_before": 5176299256792,
+        "meter_ms_before": 517628986,
+        "energy_pwh": 2178184887929166,
+        "meter_ms_after": 517628993,
+        "stopwatch_after": 5176299342612
+      },
+      "start": {
+        "stopwatch_before": 5176305391240,
+        "meter_ms_before": 517629598,
+        "energy_pwh": 2178188616862500,
+        "meter_ms_after": 517629599,
+        "stopwatch_after": 5176305404036
+      },
+      "end": {
+        "stopwatch_before": 5176330972440,
+        "meter_ms_before": 517632156,
+        "energy_pwh": 2178214152425000,
+        "meter_ms_after": 517632157,
+        "stopwatch_after": 5176330982165
+      }
+    },
+    {
+      "domain": "D23",
+      "reading_sha256": "eb10d0f4dd33c7bdb92a02f52c51bb3a8605595008c0fef48edc84d91ad1a7be",
+      "preceding_background": {
+        "stopwatch_before": 5176331001776,
+        "meter_ms_before": 517632159,
+        "energy_pwh": 2178214193004166,
+        "meter_ms_after": 517632160,
+        "stopwatch_after": 5176331011945
+      },
+      "start": {
+        "stopwatch_before": 5176337050696,
+        "meter_ms_before": 517632764,
+        "energy_pwh": 2178219219104166,
+        "meter_ms_after": 517632765,
+        "stopwatch_after": 5176337064896
+      },
+      "end": {
+        "stopwatch_before": 5176359072482,
+        "meter_ms_before": 517634966,
+        "energy_pwh": 2178244128679166,
+        "meter_ms_after": 517634979,
+        "stopwatch_after": 5176359211199
+      }
+    },
+    {
+      "domain": "D24",
+      "reading_sha256": "0442967c05151c03a89860feb7bcc1b25ffcecd503fb199c2f69ab5f3db38c34",
+      "preceding_background": {
+        "stopwatch_before": 5176359231181,
+        "meter_ms_before": 517634984,
+        "energy_pwh": 2178244262295833,
+        "meter_ms_after": 517634985,
+        "stopwatch_after": 5176359263834
+      },
+      "start": {
+        "stopwatch_before": 5176365377404,
+        "meter_ms_before": 517635597,
+        "energy_pwh": 2178249368475000,
+        "meter_ms_after": 517635598,
+        "stopwatch_after": 5176365391753
+      },
+      "end": {
+        "stopwatch_before": 5176395417470,
+        "meter_ms_before": 517638601,
+        "energy_pwh": 2178280710041666,
+        "meter_ms_after": 517638603,
+        "stopwatch_after": 5176395446193
+      }
+    },
+    {
+      "domain": "D25",
+      "reading_sha256": "b2481c2e4edfa9bf1e43247d01c15ab93c8bfa348d691f4f9d21cd863dad9598",
+      "preceding_background": {
+        "stopwatch_before": 5176395465367,
+        "meter_ms_before": 517638605,
+        "energy_pwh": 2178280792425000,
+        "meter_ms_after": 517638607,
+        "stopwatch_after": 5176395481906
+      },
+      "start": {
+        "stopwatch_before": 5176401555407,
+        "meter_ms_before": 517639216,
+        "energy_pwh": 2178286293541666,
+        "meter_ms_after": 517639217,
+        "stopwatch_after": 5176401583514
+      },
+      "end": {
+        "stopwatch_before": 5176415322832,
+        "meter_ms_before": 517640620,
+        "energy_pwh": 2178301034041666,
+        "meter_ms_after": 517640621,
+        "stopwatch_after": 5176415625368
+      }
+    },
+    {
+      "domain": "D26",
+      "reading_sha256": "0c73c6547d054f9cd16564d268e14f1bc0ef80c18c4a953cf28a0149c7c7bf38",
+      "preceding_background": {
+        "stopwatch_before": 5176415645213,
+        "meter_ms_before": 517640623,
+        "energy_pwh": 2178301054783333,
+        "meter_ms_after": 517640624,
+        "stopwatch_after": 5176415655875
+      },
+      "start": {
+        "stopwatch_before": 5176421728827,
+        "meter_ms_before": 517641233,
+        "energy_pwh": 2178306267562500,
+        "meter_ms_after": 517641233,
+        "stopwatch_after": 5176421745372
+      },
+      "end": {
+        "stopwatch_before": 5176441577309,
+        "meter_ms_before": 517643218,
+        "energy_pwh": 2178327612154166,
+        "meter_ms_after": 517643218,
+        "stopwatch_after": 5176441599204
+      }
+    },
+    {
+      "domain": "D27",
+      "reading_sha256": "e604d9e17042dd72ff9e963a90a1ff45bf78f3f40ebe62a99615d98c6c3cdae7",
+      "preceding_background": {
+        "stopwatch_before": 5176441617050,
+        "meter_ms_before": 517643221,
+        "energy_pwh": 2178327654170833,
+        "meter_ms_after": 517643221,
+        "stopwatch_after": 5176441627338
+      },
+      "start": {
+        "stopwatch_before": 5176447717055,
+        "meter_ms_before": 517643831,
+        "energy_pwh": 2178333241383333,
+        "meter_ms_after": 517643832,
+        "stopwatch_after": 5176447737056
+      },
+      "end": {
+        "stopwatch_before": 5176500872205,
+        "meter_ms_before": 517649146,
+        "energy_pwh": 2178380156087500,
+        "meter_ms_after": 517649147,
+        "stopwatch_after": 5176500886051
+      }
+    },
+    {
+      "domain": "D28",
+      "reading_sha256": "99b333d93be7a98b5e5dddc6af0a1499bcee99cab2b913b78761a1c0e14d886b",
+      "preceding_background": {
+        "stopwatch_before": 5176500904933,
+        "meter_ms_before": 517649149,
+        "energy_pwh": 2178380183791666,
+        "meter_ms_after": 517649150,
+        "stopwatch_after": 5176500913085
+      },
+      "start": {
+        "stopwatch_before": 5176507061043,
+        "meter_ms_before": 517649766,
+        "energy_pwh": 2178382979295833,
+        "meter_ms_after": 517649766,
+        "stopwatch_after": 5176507075652
+      },
+      "end": {
+        "stopwatch_before": 5176527257962,
+        "meter_ms_before": 517651785,
+        "energy_pwh": 2178402925204166,
+        "meter_ms_after": 517651786,
+        "stopwatch_after": 5176527271393
+      }
+    },
+    {
+      "domain": "D29",
+      "reading_sha256": "27925b7bc33f3199d41beb798987e9fc1c63e8cc2e0045f9e6506b2635941036",
+      "preceding_background": {
+        "stopwatch_before": 5176527295959,
+        "meter_ms_before": 517651789,
+        "energy_pwh": 2178402965054166,
+        "meter_ms_after": 517651789,
+        "stopwatch_after": 5176527306106
+      },
+      "start": {
+        "stopwatch_before": 5176533350269,
+        "meter_ms_before": 517652394,
+        "energy_pwh": 2178408689516666,
+        "meter_ms_after": 517652399,
+        "stopwatch_after": 5176533403614
+      },
+      "end": {
+        "stopwatch_before": 5176551094020,
+        "meter_ms_before": 517654168,
+        "energy_pwh": 2178427851037500,
+        "meter_ms_after": 517654169,
+        "stopwatch_after": 5176551101851
+      }
+    },
+    {
+      "domain": "D30",
+      "reading_sha256": "ceb8debdc503b27c2d9dcbd09b4d1868d382f7fe7dcd892ca7251ea721a2f015",
+      "preceding_background": {
+        "stopwatch_before": 5176551124305,
+        "meter_ms_before": 517654174,
+        "energy_pwh": 2178427901570833,
+        "meter_ms_after": 517654174,
+        "stopwatch_after": 5176551157555
+      },
+      "start": {
+        "stopwatch_before": 5176557228495,
+        "meter_ms_before": 517654782,
+        "energy_pwh": 2178433881337500,
+        "meter_ms_after": 517654783,
+        "stopwatch_after": 5176557245554
+      },
+      "end": {
+        "stopwatch_before": 5176570307650,
+        "meter_ms_before": 517656090,
+        "energy_pwh": 2178446725904166,
+        "meter_ms_after": 517656094,
+        "stopwatch_after": 5176570352233
+      }
+    }
+  ]
+}

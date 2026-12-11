@@ -1,0 +1,31 @@
+{
+  "domain": "D28",
+  "function": "evaluate",
+  "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+  "original_protocol_sha256": "84f6a432cb5be8f37ad5fb09f6621e9a4805dba5f4c727d74c9b1e93b18145f4",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "cash": 6248.0322696,
+    "econ": 6248.0322696,
+    "energy_kwh": 343.08764,
+    "fuel_used": 0.0,
+    "global.ELECTRICITY_RATE": 0.14,
+    "service_loss": 0
+  },
+  "reference": {
+    "cash": 6248.0322696,
+    "econ": 6248.0322696,
+    "energy_kwh": 343.08764,
+    "fuel_used": 0.0,
+    "global.ELECTRICITY_RATE": 0.14,
+    "service_loss": 0
+  },
+  "units": {
+    "cash": "USD",
+    "econ": "USD",
+    "energy_kwh": "kWh",
+    "fuel_used": "L",
+    "global.ELECTRICITY_RATE": "USD/kWh",
+    "service_loss": "Gbit/s"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "distinct_function_meter_slices": 184,
+  "domain_meter_bindings": 194,
+  "domain_meters_by_source": {
+    "global": 11,
+    "input": 30,
+    "local": 113,
+    "returned": 40
+  },
+  "domains": 30,
+  "edges": 91168,
+  "meters_with_native_definition_frontiers": 194,
+  "meters_with_native_read_frontiers": 162,
+  "meters_with_opaque_or_runtime_flags": 177,
+  "native_kernels": 28,
+  "nested_domain_meters": 76,
+  "nodes": 29719,
+  "payload_sha256": "47391f499998652a8277930a9cdba30f973c72bb0abfffcf8277ecbe88f95f27",
+  "reducers": {
+    "len": 6,
+    "sum": 5
+  }
+}

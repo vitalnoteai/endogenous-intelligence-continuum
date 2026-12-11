@@ -1,0 +1,31 @@
+{
+  "domain": "D18",
+  "function": "run",
+  "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+  "original_protocol_sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "initial_total": 721.744750300872,
+    "n": 48,
+    "out.waste_brine_kg": 0.891,
+    "out.water_recovered_kg": 43.669,
+    "s.power_kwh": 231.38777597056145,
+    "s.vented": 2.191959536265752
+  },
+  "reference": {
+    "initial_total": 756.744750300872,
+    "n": 48,
+    "out.waste_brine_kg": 0.891,
+    "out.water_recovered_kg": 43.669,
+    "s.power_kwh": 231.38777597056145,
+    "s.vented": 2.191959536265752
+  },
+  "units": {
+    "initial_total": "kg",
+    "n": "h",
+    "out.waste_brine_kg": "kg",
+    "out.water_recovered_kg": "kg",
+    "s.power_kwh": "kWh",
+    "s.vented": "kg"
+  }
+}

@@ -59,6 +59,1913 @@
       "sha256": "afe3d08029b298b9c5452fec91d0c45236c481315194cd914a0bd95b7d933dd9"
     }
   },
+  "phase_i_exit_review": {
+    "phase_I_exit": "open",
+    "systems": 30,
+    "opposing_endpoint_systems_tested": 10,
+    "original_paired_workload_digests": 12,
+    "additional_input_observer_domains": 18,
+    "additional_input_streams": 33,
+    "additional_input_streams_differing": 7,
+    "native_resource_bindings": 194,
+    "native_accounting_checks": 98,
+    "failed_native_accounting_checks": 0,
+    "resource_bindings_with_runtime_or_opaque_dependencies": 177,
+    "whole_system_protocols_frozen": 0,
+    "phase_I_criteria": {
+      "historical_source_identities": "30 registered systems reconciled with the supplied archive",
+      "material_variable_and_resource_inventory": "Open. Source definitions and native readings have explicit boundaries. Field resource costs, post-window obligations and runtime dependencies remain unresolved.",
+      "executable_causal_models": "30 bounded native interventions and ontology tests are executable. The full operating-scope causal models remain unvalidated.",
+      "competitive_definitions": "Open. Frozen components and local incumbent measurements exist. Whole-system builds, matched inputs, economic boundaries and practical margins are unresolved by domain."
+    },
+    "artifacts_sha256": {
+      "causal_bindings/results.json": "991f763a21c21146c51e2c1caa81439f41f2ed2690ea331cd8b0a6b3cebcf2a1",
+      "causal_experiments/findings.json": "fa27d38bf0583944618f65a61d503ce8b1cae687bfac7e2b2b97dbf5dab0a254",
+      "diagnostics/manufacturing/results/report.json": "2befda6f78166cd336ce1c954870dbef8251e6fa19f03e3bb984a2d2981fdbfd",
+      "diagnostics/materials/results.json": "feee23e92fcd9274a88194c2a69fb0a685aaff146e51a9fe4722992940533026",
+      "diagnostics/reservoir/results.json": "592aeabcf88cb7d6e3b10e92b80495c0e004f0264f22de4e090a3d11ab7c6136",
+      "field_anchors/observations.json.gz": "635c83444e0cdad8398e56257f51fe21bf766abc1210ca8780739c13b697c134",
+      "input_matches/records/D06.json": "c78b99346c67fa60eeec0c1304f44243e247bc6ef33a2d5ca3c957a47769c297",
+      "input_matches/records/D13.json": "7254fa4fd8676d75e3d936cff356a8371e8912846e8f070fc42688ba5bba5d4c",
+      "input_matches/records/D14.json": "6ee457be9cc3c813536008354c61892b004d6185b33f95bca04cf544cb53a510",
+      "input_matches/records/D16.json": "9ff067eeb38390b5763694514c046ee9ae2561b8b6aff33cb0d6d18b976c7cb2",
+      "input_matches/records/D17.json": "a9f5561dd0ca092c396af34a77d378f4d2d1e28a4745060d377b30a62c429e00",
+      "input_matches/records/D18.json": "44b8e81db09a16f2a0e50742f2575b54d0ad3e53084c867299daefbf88284c22",
+      "input_matches/records/D19.json": "5a715020a56167e92fb670c05902fdd3d2c8b49330846de135ca3498d7f99ec8",
+      "input_matches/records/D20.json": "c6204591ef5e6a5c8e3b805e3bfc7a8ac41f9327a2aea96936d1bf1b6f9ad7b9",
+      "input_matches/records/D21.json": "28e23a16ccdff5bd8011fa1f6ff01ef471fc80aef9ad2d2c98a8af3c0708d277",
+      "input_matches/records/D24.json": "8d327c6e17de8dedb025fa5c748b8646d94d560be91f0316218837c9a14e5938",
+      "input_matches/records/D27.json": "4715b2134c1f6bb591ae17afd01e2ac7ee571d223655504ceab658a493950feb",
+      "input_matches/records/D28.json": "92c9af128404ee6ce0daa8eb325a732051f1a1b0ba4cf02042629f06f5eec38a",
+      "input_matches/records/D30.json": "8e3e32b95174e9d44613f9a8453ad83f513c9ac83255a7fc2bb2ff9d65e11599",
+      "input_matches/remaining/d23/findings.json": "6c21035b3a4992d7031ef80da252d3ffe4d45ebfb784a5bfd0a4efba4af09491",
+      "input_matches/remaining/d23/protocol.json": "585ce37e72e82cefb58e0f3a219fcf22fc0cecfabd809e045c7bbb2b37b1ecfd",
+      "input_matches/remaining/records/D01.json": "e22fba647674de54f5c474eb81738e687227a66218d925226fa5104e3f90b720",
+      "input_matches/remaining/records/D15.json": "ef185af6001e19a3df59cbb958d7dfda0f3aa5d2cd83e186123544a601d25083",
+      "input_matches/remaining/records/D23.json": "29799fcb49da03ff0954f4dd3562ca33e2abe92af8e87a90e6b94379fcb4785e",
+      "input_matches/remaining/records/D26.json": "90e5fdd8c89a42c5ee773cb273e21941511dfe6782005d56553d741730e19859",
+      "input_matches/remaining/records/D29.json": "ae587f5784b9ec7c1fe4a8690234d684954a35f7f0f73ab0540e755adc7470ac",
+      "matched_tests/d05_ressim/fresh.json": "d0e92b46a60feb700706a3db06f6a6efb8fef138c160235ff496a0150e1ccfbd",
+      "matched_tests/d12_transport/scope.json": "51316f8b6cb1eefb2caede0098f02a06124776cf4d8464d23c90ef8034f6d3d5",
+      "matched_tests/d13/certificate.json": "25646c65643c28b80e73402726521042745a4c598cf9ab1b23f4bf106fed7bf2",
+      "matched_tests/d13/protocol.json": "d83492e97255ab22f9a7a7662a812840e5469f686119afce7878a18c727d0e35",
+      "matched_tests/whole_system_gaps.json": "21b39715145c0dc5645c478effcde51e81541c53636013d7b11b2234383db725",
+      "models/observations/D01.json": "30f64830abcaae99b1ad9f86d3686eb93e48e2c0b299af51a2fd30ec13d306d7",
+      "models/observations/D02.json": "15fe06349ba53951d801c8c159952b6886618028da073d7dcf99438909a88731",
+      "models/observations/D03.json": "33add72724095bc0d51e545310a4ad5b12b3f556b8d71da9729173c8596e4ea6",
+      "models/observations/D04.json": "6d5dd7ecb9748dc1f6d65d7aa30bb05c6c14f4ef38b62bd7baf93eaf30be3a12",
+      "models/observations/D05.json": "44d98c6177ab80f25451c67e18a4be3e010c99f687a13df5ed05ab18b118a8a2",
+      "models/observations/D06.json": "3ad71682edec61189336b98c160de379a6068cadd33cfb0d391f72e02066458b",
+      "models/observations/D07.json": "7de73e2adc9ebbee5e10c1ff533e1848481bbea34c2e11883f93672d738017b0",
+      "models/observations/D08.json": "d88cca7075ba28635f7763d007dc402d6e0a61c891acd3c0b20e3fb3a51329dd",
+      "models/observations/D09.json": "f2d4a31b95b2b2a261f2ca0c44572ae1969e51dabcad56c35360427369eaa60f",
+      "models/observations/D10.json": "9b8cf7a5b56a212b3f0092900028cdad40cbad4a071f9301651dd91e395c3f43",
+      "models/observations/D11.json": "436208421fc1ffc5891906f1516b8d165790730424831e230a875b3b951dd347",
+      "models/observations/D12.json": "cdc33bc6bbb2fa2a282cc8f98313791f9683efaae106372473fdb59b463fbc9b",
+      "models/observations/D19.json": "0d1dcc9ef09d2299259afcfd00d3b974e90bc7502132234460fcfb088123c435",
+      "models/observations/D20.json": "1980eef6056b9bff624593d240b27fd729e5f2055891b80cc66b29dce55e24a6",
+      "models/observations/D21.json": "fba5dd8256c2c7ad42cb5ca6e713537aac5a0623c242f5953a73e1acf63848c3",
+      "models/observations/D22.json": "d7c5af5e14a37fd62407c26ef0159cc1e5412fb3f337a6b2a9c4c901528ae01f",
+      "models/observations/D23.json": "6b2bf54a70e04d706d45b4670d64a2e304ab6817e5653889d34d5dacec66415a",
+      "models/observations/D24.json": "583ce2d1dcb4f6cd132b0cf45392efa1954bc87fe54e452cdde9203b05074d9e",
+      "models/observations/D25.json": "bd225828f3950cc659dbe9df0749f68ccf0474be5a9d7bcb208b3f2865f1d2e8",
+      "models/observations/D26.json": "487b93691407b824e8d92416caef097d944b29d334c111ccd9199978a5f379ad",
+      "models/observations/D27.json": "c644c1da660892af21e3bda4075d8bec5cea2d109b324a22564c27dc9e27ebe8",
+      "models/observations/D29.json": "9a86298253bcfe5a8f617caeac7d8ab436ee2258ac895a4cd0d0346209ba04da",
+      "native_limits/results.json": "6d9008ef2d4f6c60a7484fed88bed3ebafb520989b933d5edadf69d73dff0a31",
+      "native_models/central/records/D13.json": "73599cddbf5f410914ff93e2317e2093c7537eb66f2b01705e1a868dfb5deda6",
+      "native_models/central/records/D14.json": "da4291fd06535088d8cace6e143511ff66437c32433d0ba49b95bc2cf274c764",
+      "native_models/central/records/D15.json": "ef2eab36e518d184dc4f32a50aecc511d9ae44d5193099d2291c0cd207f2d111",
+      "native_models/central/records/D16.json": "d83a74e02c1c0f54d0eace9565e91c915dce20cc25aaead27826cbe42f229bae",
+      "native_models/central/records/D17.json": "5fecd9ebe4965f5a230bc2c61adb4621c0e63bc5ee890d3e57f32c1e5117fe17",
+      "native_models/central/records/D18.json": "f9338dfaac3fa24495b45bec0e8774d236b58c202285f99015332f5c7bd818c7",
+      "native_models/normal/D28.json": "c426dd66feec7658de3fe7365e95565437376b606f11b9d37601e84c56b68b7d",
+      "native_models/normal/D30.json": "c62ed5e9d845e0ea2322e27bef3e27dff51885009632153e43389a48d8d2c16e",
+      "protocols/access/pysam_battery/input_power_measured/result.json": "afe3d08029b298b9c5452fec91d0c45236c481315194cd914a0bd95b7d933dd9",
+      "protocols/d11_hba1c_margin.json": "2806200bcf8aab9fa50e67ef3e9ee16b75a2d7939877fb2768ac2fe0e72ac3ed",
+      "protocols/domains.json": "b6aa2e45a88ca0416c62e8d057cc801bc8a46ffd1f5d958e4e23a347f7507085",
+      "protocols/reference_contract/protocol.json": "48326e7df545b03600d0ea0f944e20a9849b3f41e42641ee4a42082a81a64cd8",
+      "protocols/transfer/protocol.json": "979828cf45d32e98dfc14a463eab024ef109ca7657fe001492c05c6de0bc969b",
+      "resource_accounting/ledger.json": "7f82433f561753087e8b070e5a0b7c00ecea25587f0974eb059bbacca4df461d",
+      "resource_accounting/price_controls/results.json": "4096db1e32fc937cab3a95cac80852141a991b7b5dcc1e027aaa9a649c1b9f61",
+      "resource_accounting/readings/D01.json": "92126b327370cfb0806e8ffd357ac08483e09ad9255253266603b795559e83f5",
+      "resource_accounting/readings/D02.json": "5229efbcbc0163db13875b44e18a46b284c4f2ade03b438e5998934886f4606c",
+      "resource_accounting/readings/D03.json": "706906057222ca67229e68ab01eea9699dd90fc107d7a5c692f2bc78137a3da5",
+      "resource_accounting/readings/D04.json": "1cf779f8278119e5962f2993ff3a38b7570f342803a7e67ffb4e0d98ef7c0d81",
+      "resource_accounting/readings/D05.json": "e1f562a6170e7c6a9e4291b54375b34bd4b91b791bc5868a08471d1723e41d4d",
+      "resource_accounting/readings/D06.json": "e7e1b3bdf26b0789457f048ced500257fa664433d2ea6d7740577088f746f8bf",
+      "resource_accounting/readings/D07.json": "3cc348588a80338bddbce4d605797e0bd280f3d6e9a3ffd3a328c25fd8cf250a",
+      "resource_accounting/readings/D08.json": "d9b21739728346d2a8d32400b3e1398e4b7c5fb63dac2aee0b706cbbbf118599",
+      "resource_accounting/readings/D09.json": "5c010b9fc59223031c29a8d853346c0582a3890941129b3739805e1117f85096",
+      "resource_accounting/readings/D10.json": "8f6f46b4bf4a570ab84815df22acc0348ecef85d1ce0d9e36169fcdaaa9a12d4",
+      "resource_accounting/readings/D11.json": "6738b0e3ecdd17ead6f27d947186ef4b94ea7ff23a1bf3ee10e028eabb36a671",
+      "resource_accounting/readings/D12.json": "487ac0624af6d97c2ef8aa70d2d92ab2e7df0c3bd43b081f99b87b08d78eb4bb",
+      "resource_accounting/readings/D13.json": "1c1030d087e4eac8aa2655f0ec236e35d1bef7d22a26028c51df159c0bef4b01",
+      "resource_accounting/readings/D14.json": "a8347b98522b35221aa2a13b7a06ea9094eccb5da73f1432d308c296b6bf7298",
+      "resource_accounting/readings/D15.json": "e23ccef8530e570de51aeaf9f64087644e4065bb004b788b064997ad2a1d2667",
+      "resource_accounting/readings/D16.json": "4b66f88d5dd66eec078dd03aa8a23a42c0587065ee2a3824ab71c3eb88641615",
+      "resource_accounting/readings/D17.json": "e25ecbd12f894c7d34a1074c6e4f1bbe2b41cce4c1f072e0be11c8f7b08fb3d5",
+      "resource_accounting/readings/D18.json": "e50beddc16fba51fca222784c80a25f8be8e2a67fecd0640b4a33d8b3516c8b6",
+      "resource_accounting/readings/D19.json": "cf206aa03072c846cbcab82a1e49c7082f27806f615783233883e95c565ec6f7",
+      "resource_accounting/readings/D20.json": "47d6baf44fe4e4aebe1e5eb76f237a6546d7bc423471157e588e4b9ea3ec27d9",
+      "resource_accounting/readings/D21.json": "dd909492d315328ff15f78d5d983d3830628b1fa8a6d1b39e3a7b4aa94ccca60",
+      "resource_accounting/readings/D22.json": "1862b030c290f85e111c848ac3c79323ecb429114ee2eb03d2d920e48832e65e",
+      "resource_accounting/readings/D23.json": "eb10d0f4dd33c7bdb92a02f52c51bb3a8605595008c0fef48edc84d91ad1a7be",
+      "resource_accounting/readings/D24.json": "0442967c05151c03a89860feb7bcc1b25ffcecd503fb199c2f69ab5f3db38c34",
+      "resource_accounting/readings/D25.json": "b2481c2e4edfa9bf1e43247d01c15ab93c8bfa348d691f4f9d21cd863dad9598",
+      "resource_accounting/readings/D26.json": "0c73c6547d054f9cd16564d268e14f1bc0ef80c18c4a953cf28a0149c7c7bf38",
+      "resource_accounting/readings/D27.json": "e604d9e17042dd72ff9e963a90a1ff45bf78f3f40ebe62a99615d98c6c3cdae7",
+      "resource_accounting/readings/D28.json": "99b333d93be7a98b5e5dddc6af0a1499bcee99cab2b913b78761a1c0e14d886b",
+      "resource_accounting/readings/D29.json": "27925b7bc33f3199d41beb798987e9fc1c63e8cc2e0045f9e6506b2635941036",
+      "resource_accounting/readings/D30.json": "ceb8debdc503b27c2d9dcbd09b4d1868d382f7fe7dcd892ca7251ea721a2f015",
+      "resource_dependencies/runtime/summary.json": "3fa1d4e0d032867fed1831d04714290c5bb3b60b8a0f3d62662d013c5f51a5f2",
+      "resource_dependencies/summary.json": "269a5cc05d952fc5ef6699d70660c28d89b9e0918dba8fe00fe85f890fe888bf"
+    },
+    "domains": [
+      {
+        "domain": "D01",
+        "system": "Ontology-engineered AI agent",
+        "causal_intervention": "Change the offline arithmetic prompt",
+        "directional_proposition_falsifier": "A paired answer_contains_expected_value change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "arithmetic_request"
+          ],
+          "streams_changed_between_arms": [
+            "arithmetic_request"
+          ]
+        },
+        "resource_boundary": "One offline arithmetic request",
+        "native_resource_accounts": "Tool actions and remaining action budget",
+        "meters": 3,
+        "reading": "resource_accounting/readings/D01.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Task-level inference, failed attempts, tool calls, retained-state storage, training, evaluator time and rework by the recipient.",
+        "reserve_evidence_needed": "Budget replenishment, accessibility and exhaustion policy across unseen tasks",
+        "outstanding_obligations_to_measure": "Per-request corrective actions, deadlines and closure",
+        "protected_condition_to_measure": "Bounded authority and independent checks of tool-use outcomes",
+        "tested_source_rule": {
+          "quantity": "Action quota",
+          "value": 6,
+          "unit": "actions per agent request",
+          "classification": "hard_gate",
+          "applicability": "This policy predicate refuses a further action once six are recorded. Other policy predicates may refuse earlier.",
+          "outstanding_field_evidence": "Comparable agent tool contracts, actual call cost and an independently approved task-level quota."
+        },
+        "historical_comparator_candidates": [
+          "GitHub Copilot coding agent"
+        ],
+        "current_comparator_candidates": [
+          "GitHub Copilot coding agent"
+        ],
+        "build_or_configuration_needed": "Versioned agent, underlying model snapshot, tool permissions, persistent-state policy and inference backend.",
+        "matched_workload_needed": "Independently escrowed unseen engineering families with hidden acceptance tests, novelty/leakage audit and reset-versus-retained lineage.",
+        "economic_boundary_needed": "Per-task inference tokens, GPUs, wall time, evaluator overhead, tool calls and accumulated development cost.",
+        "strongest_reference_evidence_needed": "Run strongest eligible coding and scientific agents on identical novel tasks with equal search/training budgets. An archived coding leaderboard covers another task family.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Accepted engineering submissions per compute-day",
+          "competitive_endpoint_candidate": "blinded, externally tested gain over the fixed problem baseline (task-native units, separately per family)",
+          "protected_endpoint_candidates": "compute-hours and dollars per submission, invalid changes, persistent-state recovery minutes"
+        },
+        "practical_margin_gap": "Independent labs must define a material gain for each unseen problem family and equal model, tool and human budgets.",
+        "supporting_receipts": [
+          "models/observations/D01.json",
+          "resource_accounting/readings/D01.json",
+          "protocols/transfer/protocol.json",
+          "input_matches/remaining/records/D01.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D02",
+        "system": "AI service operations",
+        "causal_intervention": "Halve per-step service reserve mobilization",
+        "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "FALSE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "34106978f4ae42442194fb561d1cd9b5c7357a984a8f24a8e357552c79eec759"
+        },
+        "resource_boundary": "36 demand steps in the synthetic request profile",
+        "native_resource_accounts": "Service, reserve storage, mobilization and recharge",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D02.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Billed instance time through boot, scale-in and idle reserve, instance type, cooldown, rejected requests, service deadlines and operator time.",
+        "reserve_evidence_needed": "Accessible service capacity by queue class and restoration interval",
+        "outstanding_obligations_to_measure": "Critical request deadlines, cancellation authority and completion",
+        "protected_condition_to_measure": "Service isolation and acceptable degradation under peak demand",
+        "tested_source_rule": {
+          "quantity": "Maximum reserve mobilization rate",
+          "value": 4.0,
+          "unit": "requests per modeled hour",
+          "classification": "hard_gate",
+          "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+          "outstanding_field_evidence": "Production request classes, service-time traces, measured dispatch throughput and reserve availability."
+        },
+        "historical_comparator_candidates": [
+          "Compute Engine predictive autoscaling"
+        ],
+        "current_comparator_candidates": [
+          "Compute Engine predictive autoscaling"
+        ],
+        "build_or_configuration_needed": "Exact predictive-autoscaling API configuration, VM template, project quota and inference service/image.",
+        "matched_workload_needed": "Paired production-shaped prompt/arrival traces, audited accuracy and latency SLO, queue initialization, failure/recovery scenarios.",
+        "economic_boundary_needed": "VM/GPU time, minimum/idle capacity, start-up energy, procurement, egress and per-qualified-request charges.",
+        "strongest_reference_evidence_needed": "Benchmark configured predictive autoscaling and currently competitive SLO-aware policies on the same service. MLPerf single-node throughput does not identify an autoscaler.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "SLO-qualified inference requests per second",
+          "competitive_endpoint_candidate": "p99 time to first token (ms)",
+          "protected_endpoint_candidates": "accuracy, GPU-joules per answer, restart minutes and cost per million qualified answers"
+        },
+        "practical_margin_gap": "The declared application latency budget and a user-valued reduction beyond that budget are missing.",
+        "supporting_receipts": [
+          "models/observations/D02.json",
+          "resource_accounting/readings/D02.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D03",
+        "system": "Electrical microgrid",
+        "causal_intervention": "Halve per-step grid reserve mobilization",
+        "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 648
+        },
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "d615606f1d9fa818cdcde5579ed130b55117bedcefa872431fc5c5bff765c2de"
+        },
+        "resource_boundary": "36 demand steps in the synthetic microgrid",
+        "native_resource_accounts": "Reserve stock and dispatched and recharged energy",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D03.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Synchronized site generation and load meters, charge/discharge and inverter losses, battery degradation, tariff and service during restoration.",
+        "reserve_evidence_needed": "Deliverable electrical reserve by node, dispatch time and recharge horizon",
+        "outstanding_obligations_to_measure": "Unserved critical load, dispatch deadlines and restoration sign-off",
+        "protected_condition_to_measure": "Voltage, frequency and operating-limit observations throughout recovery",
+        "tested_source_rule": {
+          "quantity": "Maximum reserve mobilization rate",
+          "value": 7.0,
+          "unit": "MWh per modeled hour",
+          "classification": "hard_gate",
+          "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+          "outstanding_field_evidence": "Installed unit ratings, telemetry, dispatch duration and electrical operating constraints at a matched site."
+        },
+        "historical_comparator_candidates": [
+          "EcoStruxure Microgrid Advisor"
+        ],
+        "current_comparator_candidates": [
+          "EcoStruxure Microgrid Advisor"
+        ],
+        "build_or_configuration_needed": "Executable Microgrid Advisor configuration, meter layout, inverter/storage maps and allowed controls.",
+        "matched_workload_needed": "Independent site load/weather blocks, islanding windows, reserve rules, terminal SOC and common voltage/frequency limits.",
+        "economic_boundary_needed": "Energy tariffs including demand charges, fuels, cycling degradation, replacement/maintenance and controller capital.",
+        "strongest_reference_evidence_needed": "Run commercial site logic and a constrained optimal-dispatch reference with the same forecast rights. PyPSA package availability verifies a solver route only.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Firm qualified AC demand supplied (kW)",
+          "competitive_endpoint_candidate": "operating cost per fully supplied MWh (currency/MWh)",
+          "protected_endpoint_candidates": "frequency and voltage limits, contingency reserve kW, black-start minutes, emissions"
+        },
+        "practical_margin_gap": "A site's tariff, degradation accounting and material cost saving per MWh require agreement.",
+        "supporting_receipts": [
+          "models/observations/D03.json",
+          "resource_accounting/readings/D03.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D04",
+        "system": "Water distribution",
+        "causal_intervention": "Halve per-step water reserve mobilization",
+        "directional_proposition_falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 648
+        },
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "94f08327f73e6c702f169bc89e2284deacbe53d6a06c5766ad5038bdf9666eb4"
+        },
+        "resource_boundary": "36 demand steps in the synthetic water profile",
+        "native_resource_accounts": "Reserve stock, release rate and net recharge",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D04.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Meter district inlet, customer delivery, tank levels, pump electricity, leaks and pressure-qualified service at coincident times.",
+        "reserve_evidence_needed": "Usable water by location, pressure, routing and replenishment time",
+        "outstanding_obligations_to_measure": "Critical demand shortfalls and verified restoration",
+        "protected_condition_to_measure": "Pressure and potability evidence throughout the service horizon",
+        "tested_source_rule": {
+          "quantity": "Maximum reserve mobilization rate",
+          "value": 35.0,
+          "unit": "m³ per modeled hour",
+          "classification": "hard_gate",
+          "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+          "outstanding_field_evidence": "Pump curves, pressure/demand traces and stored-volume accessibility on a matched network."
+        },
+        "historical_comparator_candidates": [
+          "OpenFlows Water / WaterGEMS"
+        ],
+        "current_comparator_candidates": [
+          "OpenFlows Water / WaterGEMS"
+        ],
+        "build_or_configuration_needed": "Licensed WaterGEMS engine/options and a native pipe-level adapter representing the same hydraulic network.",
+        "matched_workload_needed": "Pipe topology, demands, elevations, leaks, pump curves, reservoir/tank levels and terminal pressure/quality constraints by withheld day.",
+        "economic_boundary_needed": "Tariffs, pump-specific kWh, leakage value, capital, instrumentation and maintenance per compliant m³.",
+        "strongest_reference_evidence_needed": "Compare a validated WaterGEMS deployment and an independently checked hydraulic/optimization reference; a Net3 simulator run and a vendor field case do not rank end-to-end controllers.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Demand with compliant pressure and water quality (m3/h)",
+          "competitive_endpoint_candidate": "pumping electricity per 1000 compliant m3 (kWh/1000 m3)",
+          "protected_endpoint_candidates": "minimum pressure, tank terminal volume, repair hours, tariff and annualized pump cost"
+        },
+        "practical_margin_gap": "Independent utilities must justify the kWh saving against annualized control and metering costs.",
+        "supporting_receipts": [
+          "models/observations/D04.json",
+          "resource_accounting/readings/D04.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D05",
+        "system": "Aquatic reservoir and water recovery",
+        "causal_intervention": "Reduce the native evaporation factor",
+        "directional_proposition_falsifier": "A paired evaporation change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "diagnostics/reservoir/results.json"
+        },
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "8f2c7ed4ab5c01152286eb11222ef4278e777a9f142f49feb824f7203b1ca1a5"
+        },
+        "resource_boundary": "Eight modeled years plus a separate 100-year longitudinal diagnostic",
+        "native_resource_accounts": "Stored water, inflows, spills, gross withdrawals and budget units",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D05.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Actual initial and terminal storage, gauged releases and losses, enforceable allocations, electricity, construction and maintenance costs on the same reservoir.",
+        "reserve_evidence_needed": "Reachable usable storage under withdrawal and replenishment constraints",
+        "outstanding_obligations_to_measure": "Water delivery commitments and verified clearance",
+        "protected_condition_to_measure": "Monitored downstream service and water-quality limits",
+        "tested_source_rule": {
+          "quantity": "Base reservoir storage ceiling",
+          "value": 500.0,
+          "unit": "10⁸ m³",
+          "classification": "hard_clamp",
+          "applicability": "Native annual Nile reservoir with zero storage addition. Surplus at settlement becomes spill. Additional installed storage changes the ceiling.",
+          "outstanding_field_evidence": "Reservoir-specific storage/elevation curve, hydraulic datum, inflows, release obligations and operating period."
+        },
+        "historical_comparator_candidates": [
+          "HEC-ResSim"
+        ],
+        "current_comparator_candidates": [
+          "HEC-ResSim"
+        ],
+        "build_or_configuration_needed": "The 4.1.2 engine is runnable. Validate the native-to-HEC rule, storage, routing and release mapping; identify a field reference for the physical cover and qualified reuse where applicable.",
+        "matched_workload_needed": "Use a common basin, time step, inflows, demands, inflow quality, release rights and forecasts, evaporation, starting and terminal inventories, service and reserve constraints. Native D05 uses annual Nile records, and 1941–1970 informed design selection. The sampled hourly Pennsylvania event has a different basin, objective and horizon. Secure a genuinely held-out common panel.",
+        "economic_boundary_needed": "Foregone water value, release penalties, cover capital/replacement, energy and operating staff at the same site.",
+        "strongest_reference_evidence_needed": "Demonstrate competitive reference strength on the matched operating task and validate cover/reuse interventions against controlled evidence. Include human, ecological and flexible service, quality, energy, costs and reliability at both equal load and peak.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Water allocation meeting release and storage rules (m3/day)",
+          "competitive_endpoint_candidate": "evaporative loss per reservoir season (m3) for the cover subtask; operations cost per compliant release (currency/m3) for the control subtask",
+          "protected_endpoint_candidates": "terminal storage, environmental flows, energy, cover capital and outage duration"
+        },
+        "practical_margin_gap": "Set separate material differences for operating policy, qualified reuse, evaporation and economics. A zero-error reproduction of a published outlet is an execution check.",
+        "supporting_receipts": [
+          "models/observations/D05.json",
+          "resource_accounting/readings/D05.json",
+          "matched_tests/d05_ressim/fresh.json",
+          "field_anchors/observations.json.gz",
+          "diagnostics/reservoir/results.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D06",
+        "system": "Advanced materials design",
+        "causal_intervention": "Raise the measured-strength target",
+        "directional_proposition_falsifier": "A paired historic_strength_mpa change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "diagnostics/materials/results.json"
+        },
+        "native_input_observations": {
+          "observed_streams": [
+            "historical_bank"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Historical recommendations at 35 and 40 MPa",
+        "native_resource_accounts": "Seven ingredient masses, recorded 28-day strength, price and emissions proxies per cubic metre",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D06.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Batch-level supplier prices and EPDs, moisture correction, delivered yield, transport, rejected batches, durability and field QC.",
+        "reserve_evidence_needed": "Feasible material and screening capacity under supply uncertainty",
+        "outstanding_obligations_to_measure": "Quality holds, release authority and clearance",
+        "protected_condition_to_measure": "Independent verification of product-specific physical acceptance criteria",
+        "tested_source_rule": {
+          "quantity": "Historic-recipe strength allowance above target",
+          "value": 3,
+          "unit": "MPa",
+          "classification": "qualification_threshold",
+          "applicability": "Historical selection requires measured strength at least target plus three and a separate physical screen. Cases use 35 and 40 MPa targets. Field durability/workability remain outside this selection.",
+          "outstanding_field_evidence": "Matched mixes, strength test protocol, material variability, field workability and durability qualification."
+        },
+        "historical_comparator_candidates": [
+          "SmartMix"
+        ],
+        "current_comparator_candidates": [
+          "SmartMix"
+        ],
+        "build_or_configuration_needed": "Authorized SmartMix predictor, mix recommendation policy and plant catalog with corresponding native features.",
+        "matched_workload_needed": "Independent batches by plant/lot, test method and curing, strength plus workability/durability, tests for every scored decision.",
+        "economic_boundary_needed": "Feedstock invoices, transport, embodied carbon, rejected batches, energy and quality-control labor per accepted m³.",
+        "strongest_reference_evidence_needed": "Evaluate the versioned commercial platform and modern strongest matched predictors. The 102-recipe frozen LightGBM subtask lacks private plants and plant-service outcomes.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Accepted concrete mix orders per batch-hour",
+          "competitive_endpoint_candidate": "embodied carbon per m3 of qualifying concrete (kg CO2e/m3)",
+          "protected_endpoint_candidates": "compressive strength MPa, durability, cost per m3 and supply disruption recovery"
+        },
+        "practical_margin_gap": "Historical cement differences do not supply a carbon MID. Bind feedstock inventories, verified emissions factors and a procurement materiality criterion.",
+        "supporting_receipts": [
+          "models/observations/D06.json",
+          "resource_accounting/readings/D06.json",
+          "protocols/reference_contract/protocol.json",
+          "input_matches/records/D06.json",
+          "diagnostics/materials/results.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D07",
+        "system": "Hospital Nervous System",
+        "causal_intervention": "Enable administrative documentation integrity",
+        "directional_proposition_falsifier": "A paired net_contribution_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 540
+        },
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "7dbef4a2c29e5fbb8cc6878d5e28ef70afb582eb34b6563d9079c3dcd83b8104"
+        },
+        "resource_boundary": "30 synthetic hospital shifts",
+        "native_resource_accounts": "Billed, supported, recognized and lost revenue, expenses and overtime",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D07.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Deidentified staff rosters, actual cash collection through claim maturity, discharges and care delays, downstream review labor, and marginal cost by patient class.",
+        "reserve_evidence_needed": "Usable staff and supplies by ward, travel time and replenishment",
+        "outstanding_obligations_to_measure": "Care handoffs, pending work, deadlines and closure",
+        "protected_condition_to_measure": "Patient-care, staffing and escalation limits during recovery",
+        "tested_source_rule": {
+          "quantity": "Maximum available ward beds",
+          "value": 122.0,
+          "unit": "modeled ward beds",
+          "classification": "hard_clamp",
+          "applicability": "Staffing can reduce available ward capacity. New ward placement consumes the remaining staffed capacity. Already occupied beds may produce reported unsafe excess.",
+          "outstanding_field_evidence": "Actual ward inventory, nurse skill mix, staffing by shift, occupancy and independently accepted placement requirements."
+        },
+        "historical_comparator_candidates": [
+          "Command Center"
+        ],
+        "current_comparator_candidates": [
+          "Command Center"
+        ],
+        "build_or_configuration_needed": "Installed GE command-center workflow, conventional optimized scheduling policy and clinical escalation settings.",
+        "matched_workload_needed": "Independently held hospital days with census, arrivals, acuity, test durations, roster, discharge and safe-care constraints.",
+        "economic_boundary_needed": "Staff overtime, beds, equipment, lab processing, adverse delays, implementation and maintenance per completed care episode.",
+        "strongest_reference_evidence_needed": "Compare full command-center service and optimized conventional queues at the same hospital capacity. Published pre/post outcomes conflate staffing and workflow.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Completed care episodes meeting frozen clinical criteria per staffed day",
+          "competitive_endpoint_candidate": "patient-hours of lab waiting per completed episode (h/episode)",
+          "protected_endpoint_candidates": "unsafe delays, staff overtime, bed restocking, recovery time and cost per episode"
+        },
+        "practical_margin_gap": "A hospital must set a consequential wait reduction under the same staffing and safety commitments.",
+        "supporting_receipts": [
+          "models/observations/D07.json",
+          "resource_accounting/readings/D07.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D08",
+        "system": "Regional emergency medical services",
+        "causal_intervention": "Disable the hospital-state information input on the six-hour routine schedule",
+        "directional_proposition_falsifier": "A paired hospital_offload_mean_min change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "FALSE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "4c432d12f2fe6697738c83943d0c9e65921aebc32a2e7ec40f65d1fd82758a0d"
+        },
+        "resource_boundary": "Six simulated hours expanded to a five-year cost",
+        "native_resource_accounts": "Vehicle-km, annualized procurement, payroll, maintenance and control-plane charges",
+        "meters": 9,
+        "reading": "resource_accounting/readings/D08.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Actual dispatch and receiving-hospital timestamps, offload and mutual-aid costs, maintenance downtime, payroll and mileage for the same case mix.",
+        "reserve_evidence_needed": "Reachable staffed transport capacity after the modeled shift",
+        "outstanding_obligations_to_measure": "High-priority handoff evidence and overdue escalations",
+        "protected_condition_to_measure": "Service safety and continuity across all dispatch regions",
+        "tested_source_rule": {
+          "quantity": "First modeled destination's offload slots",
+          "value": 3,
+          "unit": "concurrent offload slots",
+          "classification": "finite_pool",
+          "applicability": "Troy Regional modeled destination. Offloads queue for the earliest available slot. The source describes this as a downstream-capacity assumption. Live hospital census remains unknown.",
+          "outstanding_field_evidence": "Verified offload bay availability, occupancy, staffing and concurrent-service records at the specific facility."
+        },
+        "historical_comparator_candidates": [
+          "HxGN OnCall Dispatch"
+        ],
+        "current_comparator_candidates": [
+          "HxGN OnCall Dispatch"
+        ],
+        "build_or_configuration_needed": "Authorized offline HxGN OnCall dispatch instance, routing options, priority logic and resource access.",
+        "matched_workload_needed": "Same independently held incident days, urgency, fleet/crew eligibility, travel times and relocation permissions.",
+        "economic_boundary_needed": "Crew time, overtime, fleet/mileage, standby coverage reserves, dispatch fees and patient delay valuation.",
+        "strongest_reference_evidence_needed": "Head-to-head against dispatch platform and a strong independent fleet-dispatch policy by urgency stratum. Whole-trust response figures lack controller attribution.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Clinically eligible calls completed within prespecified service horizon per fleet-hour",
+          "competitive_endpoint_candidate": "tail response time within each urgency stratum (min)",
+          "protected_endpoint_candidates": "coverage by neighborhood, overtime, unavailable ambulances and recovery minutes"
+        },
+        "practical_margin_gap": "Dispatch service targets and clinically meaningful stratum-specific reductions need local adoption.",
+        "supporting_receipts": [
+          "models/observations/D08.json",
+          "resource_accounting/readings/D08.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D09",
+        "system": "Public-health surveillance",
+        "causal_intervention": "Apply the administrative report-loss flag to ordinary synthetic counts",
+        "directional_proposition_falsifier": "A paired clinical_reporting_observed_days change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "FALSE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749"
+        },
+        "resource_boundary": "84 synthetic days of administrative reporting",
+        "native_resource_accounts": "Staff allocation, software charges, laboratory-processing and review counts",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D09.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 14
+        },
+        "required_field_resource_evidence": "Site-recorded staffing hours, accession and review denominators, actual lab/vendor bills, cross-site queue transfers and unresolved records.",
+        "reserve_evidence_needed": "Eligible administrative review capacity and scheduling horizon",
+        "outstanding_obligations_to_measure": "Routine reporting backlogs with owners, due dates and dispositions",
+        "protected_condition_to_measure": "Independent data-quality, privacy and appropriate review evidence",
+        "tested_source_rule": {
+          "quantity": "Administrative review backlog depletion",
+          "value": 1.4,
+          "unit": "review-work units per region per modeled day",
+          "classification": "hard_clamp",
+          "applicability": "Administrative accounting step reduces accumulated review work by 7/5 and floors the result at zero. Counts are model workload units. No field staffing measurement enters this expression.",
+          "outstanding_field_evidence": "Administrative review records with independently timed completion and validated local workload-unit definition."
+        },
+        "historical_comparator_candidates": [
+          "NSSP ESSENCE"
+        ],
+        "current_comparator_candidates": [
+          "NSSP ESSENCE"
+        ],
+        "build_or_configuration_needed": "Approved NSSP ESSENCE version, ingestion/deduplication rules, alert policy and permitted analysis interface.",
+        "matched_workload_needed": "Deidentified reporting streams and independent truth adjudication, issue times, facility changes, false-alarm budget and review resources.",
+        "economic_boundary_needed": "Secure ingestion, review staffing, confirmatory effort, alert infrastructure and recovery from reporting gaps.",
+        "strongest_reference_evidence_needed": "Compare strongest operational surveillance and established statistical alert procedures at equal false alarms. Coverage counts and detection accuracy are different measures.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Eligible surveillance records processed within the reporting standard per hour",
+          "competitive_endpoint_candidate": "alert lead time at a fixed false-alarm budget (days)",
+          "protected_endpoint_candidates": "false alerts per site-week, access delay, review hours, backlog clearance and operating cost"
+        },
+        "practical_margin_gap": "Independent public-health programs must select event definition, evidence cutoff and material lead-time gain.",
+        "supporting_receipts": [
+          "models/observations/D09.json",
+          "resource_accounting/readings/D09.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D10",
+        "system": "Hospital pharmacy",
+        "causal_intervention": "Enable capacity sharing for ordinary fabricated medication orders",
+        "directional_proposition_falsifier": "A paired tech_hours change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "5a40df01d4f2cc8a8ca7656bd721b323eefbb3b73489d1c2796439b2cb165033"
+        },
+        "resource_boundary": "Synthetic pharmacy order period",
+        "native_resource_accounts": "Labor, purchasing, carrying, expiration, courier and regional-facility expenses",
+        "meters": 9,
+        "reading": "resource_accounting/readings/D10.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 9
+        },
+        "required_field_resource_evidence": "Actual unit purchase prices, usable opening/closing inventories, order-level fill and substitutions, receiving staff and courier costs.",
+        "reserve_evidence_needed": "Available staff and ordinary inventory by location and resupply time",
+        "outstanding_obligations_to_measure": "Order verification queues, deadlines and authorized disposition",
+        "protected_condition_to_measure": "Independently observed dispensing quality and review coverage",
+        "tested_source_rule": {
+          "quantity": "Courier dispatch pool",
+          "value": 4,
+          "unit": "courier availability slots",
+          "classification": "finite_pool",
+          "applicability": "Routine synthetic orders share four modeled courier clocks. The scheduler selects an available courier from that fixed pool. No medication decision is evaluated.",
+          "outstanding_field_evidence": "Audited courier roster, real delivery/availability windows and validated ordinary-order demand."
+        },
+        "historical_comparator_candidates": [
+          "Inventory Optimization Service"
+        ],
+        "current_comparator_candidates": [
+          "Inventory Optimization Service"
+        ],
+        "build_or_configuration_needed": "Authorized Omnicell optimization service and native prescription/stock substitution and expiry behavior.",
+        "matched_workload_needed": "Same eligible orders, shortages, deliveries, packing units and allowed substitutes; critical readiness floors, expiry and disruptions.",
+        "economic_boundary_needed": "Working capital, carrying and replenishment costs, write-offs, emergency purchases and pharmacist labor.",
+        "strongest_reference_evidence_needed": "Match the inventory service and a strong inventory-control policy across independent hospital periods. Cost reductions from one customer do not identify a universal frontier.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Correct, available medication orders per pharmacy-hour",
+          "competitive_endpoint_candidate": "inventory carrying cost per fulfilled order (currency/order)",
+          "protected_endpoint_candidates": "medication accuracy, critical stock floor, waste, emergency purchase costs and time to restock"
+        },
+        "practical_margin_gap": "A pharmacy must bind inventory valuation, supply cycle and marginal savings that pay for the workflow.",
+        "supporting_receipts": [
+          "models/observations/D10.json",
+          "resource_accounting/readings/D10.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D11",
+        "system": "Longitudinal chronic disease management",
+        "causal_intervention": "Reduce the assumed effect scale in the synthetic follow-up model",
+        "directional_proposition_falsifier": "A paired annual_cost_per_patient change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "8bbaf5b2b0239b923de7d67333e93fac0aa0e44b0f9da22208f2fc33077e5d3d"
+        },
+        "resource_boundary": "120 synthetic patients over six weeks, with annualized valuation",
+        "native_resource_accounts": "Fixed cost, acute service cost and patient time carried separately",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D11.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Patient-level exposure and follow-up, actual clinician and patient time, clinical outcomes and encounter costs across a common six-month endpoint.",
+        "reserve_evidence_needed": "Accessible staff time across patient panels and future shifts",
+        "outstanding_obligations_to_measure": "Due follow-ups and recorded completion or authorized deferral",
+        "protected_condition_to_measure": "Independent clinical oversight and workload-safety evidence",
+        "tested_source_rule": {
+          "quantity": "Productive weekly time per staff FTE",
+          "value": 32.0,
+          "unit": "productive hours per FTE-week",
+          "classification": "resource_budget",
+          "applicability": "Reference weekly nurse budget is 6 FTE × 32 h = 192 h at capacity multiplier one. The native endpoint checks accumulated workload with a 1e-7 rounding tolerance.",
+          "outstanding_field_evidence": "Paid and productive roster-hours by role, contracted FTE basis and observed workload over matched weeks."
+        },
+        "historical_comparator_candidates": [
+          "Healthy Planet / Compass Rose"
+        ],
+        "current_comparator_candidates": [
+          "Healthy Planet / Compass Rose"
+        ],
+        "build_or_configuration_needed": "Deployed Healthy Planet/Compass Rose configuration, identical outreach and treatment rights and validated clinical assay.",
+        "matched_workload_needed": "Independent clinic clusters with baseline risks, six-month outcomes, censoring, follow-up eligibility, safety, patient/staff burden.",
+        "economic_boundary_needed": "Care-team and patient time, utilization, assay cost, downstream care, program acquisition and support per patient.",
+        "strongest_reference_evidence_needed": "A clinic program must be compared under equal staffing against the strongest contemporary care program. HbA1c's 0.5-point margin alone cannot freeze service or safety.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Completed, protocol-qualified follow-ups per clinic-week",
+          "competitive_endpoint_candidate": "change in HbA1c from baseline at six months for the bounded adult type 2 diabetes subtask (percentage points)",
+          "protected_endpoint_candidates": "severe hypoglycemia, follow-up access, patient minutes, staff hours, subgroup attrition and cost"
+        },
+        "practical_margin_gap": "The bounded HbA1c margin is pinned separately. No clinical assay, independent paired clinic allocation, equivalent treatment rights, comparator build or other mandatory margins are bound.",
+        "supporting_receipts": [
+          "models/observations/D11.json",
+          "resource_accounting/readings/D11.json",
+          "protocols/d11_hba1c_margin.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D12",
+        "system": "Organ transplantation",
+        "causal_intervention": "Increase the synthetic logistics cost multiplier",
+        "directional_proposition_falsifier": "A paired total_cost_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708"
+        },
+        "resource_boundary": "40 synthetic organ offers",
+        "native_resource_accounts": "Prep, coordination, procurement and OR occupancy plus perfusion-machine hours",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D12.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Identify shared room and staff hours without double-counting, donor-to-recipient transit, cold time, valid acceptances and real expense by completed case.",
+        "reserve_evidence_needed": "Reachable logistics and operating staff at the required time",
+        "outstanding_obligations_to_measure": "Allocation and transfer confirmations with provenance",
+        "protected_condition_to_measure": "Independent evidence of clinical and transport safeguards",
+        "tested_source_rule": {
+          "quantity": "Operating room pool per center",
+          "value": 2,
+          "unit": "rooms per modeled center",
+          "classification": "finite_pool",
+          "applicability": "Each of eight centers receives two scheduler resources for operating rooms, stored as independent interval-booking lists. This tests resource cardinality only.",
+          "outstanding_field_evidence": "Center-specific staffed room rosters, booking/occupancy calendars and matched logistics workload."
+        },
+        "historical_comparator_candidates": [
+          "OPTN Kidney Paired Donation program rules"
+        ],
+        "current_comparator_candidates": [
+          "Current organ procurement organization and transplant-center courier dispatch",
+          "TransMedics National OCS Program procurement and transport network"
+        ],
+        "build_or_configuration_needed": "Version a participating dispatch service or validated operator replay for each organ and transport setting. Confirm eligible missions, schedules, resources and outcome coverage. Clinical follow-up is needed for clinical performance claims.",
+        "matched_workload_needed": "Provide the same independently held-out accepted mission manifests, destinations, order, availability, routes and weather, operating-room and courier schedules, clock definitions and terminal state. Include failed, diverted and canceled accepted missions.",
+        "economic_boundary_needed": "Include staffed hours, vehicle or aircraft availability, empty repositioning, fixed costs, room and equipment occupancy and failed or canceled mission costs on the same per-qualified-service basis.",
+        "strongest_reference_evidence_needed": "Establish competitive strength of contemporary dispatch services by organ and modality using independently witnessed missions or validated replays, fitted to equal resources and both load regimes. The published kidney transit quartiles establish neither an all-organ leader nor a paired completion or cost comparison.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Quality- and logistics-qualified transplant pathways completed per scheduling period",
+          "competitive_endpoint_candidate": "cold ischemia time per completed organ pathway (h), stratified by organ and operating protocol",
+          "protected_endpoint_candidates": "allocation equity, cancellations, laboratory resources, graft outcomes, reserve and cost"
+        },
+        "practical_margin_gap": "Prespecify organ-specific material pickup-to-delivery and qualified-completion improvements and protected readiness, equity and resource limits. Use explicit, independently justified margins for economics and validated outcome endpoints.",
+        "supporting_receipts": [
+          "models/observations/D12.json",
+          "resource_accounting/readings/D12.json",
+          "matched_tests/d12_transport/scope.json",
+          "resource_accounting/price_controls/results.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D13",
+        "system": "National electrical power grid v2",
+        "causal_intervention": "Increase the grid dispatch load multiplier by five percent",
+        "directional_proposition_falsifier": "A paired served_GW change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 2988
+        },
+        "native_input_observations": {
+          "observed_streams": [
+            "bus_demand",
+            "supply_availability",
+            "ac_outages",
+            "dc_outages"
+          ],
+          "streams_changed_between_arms": [
+            "bus_demand"
+          ]
+        },
+        "resource_boundary": "One native dispatch snapshot per arm; separate six-instance first-LP comparison",
+        "native_resource_accounts": "Delivered and unserved GW, generator output and AC/DC loss components",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D13.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Full production cost, reserve dispatch, actual network limits and loss telemetry over common successive intervals, fuel contracts and operator control rights.",
+        "reserve_evidence_needed": "Available generation and storage at contingently reachable buses",
+        "outstanding_obligations_to_measure": "Unserved critical demand and restoration confirmations",
+        "protected_condition_to_measure": "Voltage, frequency and equipment-limit evidence for the full horizon",
+        "tested_source_rule": {
+          "quantity": "Directional intertie dispatch rating",
+          "value": 10.0,
+          "unit": "GW per modeled HVDC link and directional variable",
+          "classification": "hard_gate",
+          "applicability": "Each modeled HVDC link has this nameplate. The optimization bounds each nonnegative directional decision by the rating. Nodal feasibility requires a separate network test.",
+          "outstanding_field_evidence": "Rated intertie equipment, directional constraints, topology and an independently validated network operating point."
+        },
+        "historical_comparator_candidates": [
+          "Spectrum Power Energy Management"
+        ],
+        "current_comparator_candidates": [
+          "Spectrum Power Energy Management"
+        ],
+        "build_or_configuration_needed": "Authorized Spectrum Power EMS, native network/AC reconciliation, line and generator constraints and equal control rights.",
+        "matched_workload_needed": "Common AC network and horizon, forecast cutoff, load/weather blocks, generator/ramp and SOC state, contingencies, terminal reserves and recovery.",
+        "economic_boundary_needed": "Commitment/ramping/fuel, redispatch, unsupplied load, storage, network loss, capital and recovery expenditure.",
+        "strongest_reference_evidence_needed": "The original first LPs now have independent GLPK objective bounds. Bind the full nonlinear/chronological EMS and independent product benchmark; solver-level equivalence does not rank operational systems.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Reliably served AC power (MW)",
+          "competitive_endpoint_candidate": "total feasible dispatch or restoration cost (currency/MWh), with separate task scopes",
+          "protected_endpoint_candidates": "AC feasibility, reserve MW, voltage margin, restoration minutes and capital/fuel"
+        },
+        "practical_margin_gap": "Market settlement prices, redispatch costs, baseline build and materiality require binding to the selected grid.",
+        "supporting_receipts": [
+          "native_models/central/records/D13.json",
+          "resource_accounting/readings/D13.json",
+          "matched_tests/d13/protocol.json",
+          "matched_tests/d13/certificate.json",
+          "input_matches/records/D13.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D14",
+        "system": "Data-center infrastructure v1.2",
+        "causal_intervention": "Raise only the dry-bulb temperature on the fixed compute fixture",
+        "directional_proposition_falsifier": "A paired cooling_aux_kWh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "server_demand",
+            "wet_bulb",
+            "events",
+            "dry_bulb"
+          ],
+          "streams_changed_between_arms": [
+            "dry_bulb"
+          ]
+        },
+        "resource_boundary": "24 synthetic computing steps",
+        "native_resource_accounts": "IT and facility energy, cooling auxiliaries, completed server work and PUE",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D14.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Calibrated wall, IT, UPS and cooling meters; equipment curves, actionable workload, thermal limits, response latencies and time to clear deferred work.",
+        "reserve_evidence_needed": "Deliverable backup power, cooling capacity and replenishment horizon",
+        "outstanding_obligations_to_measure": "Pending maintenance, workload recovery and deadline escalation",
+        "protected_condition_to_measure": "Electrical and thermal margins over the full operating interval",
+        "tested_source_rule": {
+          "quantity": "UPS discharge limit",
+          "value": 325.0,
+          "unit": "kW site discharge power",
+          "classification": "hard_clamp",
+          "applicability": "Active compiled simulation core takes the minimum of unmet power, energy available per step and the power limit. Controls supply 1,000 kW of energy-limited capability.",
+          "outstanding_field_evidence": "UPS/inverter nameplate, usable battery energy, measured load step, protection settings and discharge test."
+        },
+        "historical_comparator_candidates": [
+          "Turbonomic"
+        ],
+        "current_comparator_candidates": [
+          "Turbonomic"
+        ],
+        "build_or_configuration_needed": "Pinned Turbonomic deployment/autoscaling/placement rules; same hypervisor, server and cooling power models.",
+        "matched_workload_needed": "Same workload, service SLOs, migrations, cooling/UPS dynamics, capacity and outage/restart windows.",
+        "economic_boundary_needed": "Facility electricity, cooling/UPS losses, cloud billing, reserved capacity, egress, downtime and software capital.",
+        "strongest_reference_evidence_needed": "Compare a tuned entitled deployment and independent constrained placement reference under equal physical and cloud rights; isolate change of software from change of resources.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Useful completed jobs per hour meeting workload SLOs",
+          "competitive_endpoint_candidate": "facility electricity per completed job (kWh/job)",
+          "protected_endpoint_candidates": "job quality, maximum temperature, SLA tail latency, reserve-time, recovery and capital"
+        },
+        "practical_margin_gap": "Need fixed job equivalence, facility metering and economically consequential per-job saving.",
+        "supporting_receipts": [
+          "native_models/central/records/D14.json",
+          "resource_accounting/readings/D14.json",
+          "input_matches/records/D14.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D15",
+        "system": "Battery energy storage",
+        "causal_intervention": "Raise the protected state-of-charge reserve fraction",
+        "directional_proposition_falsifier": "A paired unserved_kwh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 1728
+        },
+        "native_input_observations": {
+          "observed_streams": [
+            "planned_charge_window",
+            "reserve_fraction",
+            "scheduled_output_kw"
+          ],
+          "streams_changed_between_arms": [
+            "reserve_fraction"
+          ]
+        },
+        "resource_boundary": "24 hours at quarter-hour resolution",
+        "native_resource_accounts": "AC charge, discharge, auxiliary cooling and electronics",
+        "meters": 8,
+        "reading": "resource_accounting/readings/D15.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 1,
+          "probe_only_positions": 1
+        },
+        "required_field_resource_evidence": "Matched bank power/capacity curves, final cell state, degradation, replacement energy, auxiliary meters, safety envelope, purchase tariff and installed cost.",
+        "reserve_evidence_needed": "Usable reserve conditional on state of charge, temperature and recharge",
+        "outstanding_obligations_to_measure": "Maintenance and protective-trip disposition records",
+        "protected_condition_to_measure": "Electrical and thermal limits across repeated operating cycles",
+        "tested_source_rule": {
+          "quantity": "Minimum nominal state of charge",
+          "value": 0.1,
+          "unit": "fraction of nominal charge",
+          "classification": "qualification_threshold",
+          "applicability": "The low-side numerical violation check has a 0.002 tolerance below the 0.10 nominal floor. Normal dispatch adds the configured reserve to the nominal floor. The replay isolates the violation check.",
+          "outstanding_field_evidence": "Cell data, battery-management thresholds, SOC measurement uncertainty and independently qualified reserve requirements."
+        },
+        "historical_comparator_candidates": [
+          "Megapack"
+        ],
+        "current_comparator_candidates": [
+          "Megapack"
+        ],
+        "build_or_configuration_needed": "Megapack hardware and firmware configuration plus native/PySAM parameter map to same AC meter and battery capacity.",
+        "matched_workload_needed": "Identical power commands, timestep, SOC bounds, initial and terminal charge, environmental conditions, aging and fault controls.",
+        "economic_boundary_needed": "Metered electricity, roundtrip/inventory energy accounting, degradation/replacement, installed capital, O&M and service penalties.",
+        "strongest_reference_evidence_needed": "Validate both physical cell/AC behavior and dispatch policy, comparing strongest eligible hardware/controller at equal kW/kWh and duration. Published PySAM hourly replay uses a much larger bank.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Dispatchable qualified AC output at fixed duration (kW)",
+          "competitive_endpoint_candidate": "AC roundtrip efficiency (percentage points)",
+          "protected_endpoint_candidates": "usable energy kWh, end-cycle SOC, degradation, recovery hours and levelized cost"
+        },
+        "practical_margin_gap": "Meter uncertainty, load duration, replacement cost and economically material efficiency gain require registration.",
+        "supporting_receipts": [
+          "native_models/central/records/D15.json",
+          "resource_accounting/readings/D15.json",
+          "protocols/access/pysam_battery/input_power_measured/result.json",
+          "input_matches/remaining/records/D15.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D16",
+        "system": "Semiconductor fabrication",
+        "causal_intervention": "Remove one lithography tool on the normal factory fixture",
+        "directional_proposition_falsifier": "A paired utilization_pct change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "exogenous_scenario_panel"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "120 modeled days with a 45-day warm-up",
+        "native_resource_accounts": "Installed equipment capital, energy, good wafer starts/completions and cost per good wafer",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D16.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Lot routes and release times, instrumented tool power, yield after rework, equipment downtime, depreciation, staff and capital terms on a matched fab.",
+        "reserve_evidence_needed": "Available bottleneck equipment, spares and service technicians",
+        "outstanding_obligations_to_measure": "Lot holds, equipment exceptions and authorized release",
+        "protected_condition_to_measure": "Independent evidence of process quality and worker protection",
+        "tested_source_rule": {
+          "quantity": "Installed EUV processing tools",
+          "value": 6,
+          "unit": "modeled EUV tools",
+          "classification": "resource_endowment",
+          "applicability": "Six EUV tools enter the installed processing calculation. At the declared 230 wafer-passes per tool-hour the installed nameplate is 33,120 wafer-passes/day before scheduling, visits and yield.",
+          "outstanding_field_evidence": "Installed tools, product route/visit count, measured wafer-pass rate, downtime and yield."
+        },
+        "historical_comparator_candidates": [
+          "Opcenter Execution Semiconductor"
+        ],
+        "current_comparator_candidates": [
+          "Opcenter Execution Semiconductor"
+        ],
+        "build_or_configuration_needed": "Specific Opcenter Execution Semiconductor scheduler, MES interfaces, native dispatch availability and machine calendars.",
+        "matched_workload_needed": "Common lot recipes and machine groups, maintenance, yield/rework, shared failure calendars and ramp-up recovery.",
+        "economic_boundary_needed": "Tool depreciation, scrap/rework, operator hours, energy, WIP/late-lot value and recovery cost per good wafer.",
+        "strongest_reference_evidence_needed": "Execute a strong optimized scheduling reference and the configured MES against the same lots. A different supplier's scheduling case cannot establish Siemens performance.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Qualified good wafers per fab-day",
+          "competitive_endpoint_candidate": "cycle time per good wafer at identical loading (h)",
+          "protected_endpoint_candidates": "yield, WIP, energy per wafer, recovery shifts and fully burdened unit cost"
+        },
+        "practical_margin_gap": "A fab must price cycle time at its bottleneck and set a reproducibility margin across lot mixes.",
+        "supporting_receipts": [
+          "native_models/central/records/D16.json",
+          "resource_accounting/readings/D16.json",
+          "input_matches/records/D16.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D17",
+        "system": "Autonomous manufacturing",
+        "causal_intervention": "Reduce routine mobile carriers from three to two",
+        "directional_proposition_falsifier": "A paired good_shipped change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "diagnostics/manufacturing/results/report.json"
+        },
+        "native_input_observations": {
+          "observed_streams": [
+            "arrivals",
+            "stage_durations",
+            "intrinsic_quality"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "One manufacturing shift; separate post-close order clearance",
+        "native_resource_accounts": "Machine and carrier work, labor, energy, material and allocated capital",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D17.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Actual labor and standby power until the final order clears, overtime and scrap disposal prices, repair costs, customer deadlines and receipt of late jobs.",
+        "reserve_evidence_needed": "Available labor and equipment across shifts and routable work cells",
+        "outstanding_obligations_to_measure": "Repair orders and delayed jobs with signed closure",
+        "protected_condition_to_measure": "Shop-floor personnel protection and independent quality acceptance",
+        "tested_source_rule": {
+          "quantity": "Manufacturing station pool per stage",
+          "value": 2,
+          "unit": "station instances per modeled process stage",
+          "classification": "finite_pool",
+          "applicability": "Each process stage creates two station ready-time entries. Zero-based indices test the source range used at scheduler initialization.",
+          "outstanding_field_evidence": "Installed station roster, shift calendar, cycle-time distributions, queueing and production/yield measurements."
+        },
+        "historical_comparator_candidates": [
+          "DELMIA Ortems Production Scheduler"
+        ],
+        "current_comparator_candidates": [
+          "DELMIA Ortems Production Scheduler"
+        ],
+        "build_or_configuration_needed": "Authorized Ortems build with its machine, routing, changeover and buffer model aligned to the native shop.",
+        "matched_workload_needed": "Independent orders, position/routing times, setups, unavailable machines, line calendars, quality gates and due dates.",
+        "economic_boundary_needed": "Labor and overtime, energy, inventory, changeovers, scrap, lateness penalties and annualized software per good part.",
+        "strongest_reference_evidence_needed": "Use optimality-bounded shop schedules where tractable and the deployed industrial scheduler on the same instances; a shortest-path or isolated job-shop optimum is a component result.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Accepted good parts per line-hour",
+          "competitive_endpoint_candidate": "schedule tardiness per accepted part (min)",
+          "protected_endpoint_candidates": "scrap fraction, queue/WIP, reconfiguration time, kWh and cost per good part"
+        },
+        "practical_margin_gap": "Delivery penalties, line-specific takt and the minimum business-relevant tardiness gain are open.",
+        "supporting_receipts": [
+          "native_models/central/records/D17.json",
+          "resource_accounting/readings/D17.json",
+          "input_matches/records/D17.json",
+          "diagnostics/manufacturing/results/report.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D18",
+        "system": "Spacecraft life support",
+        "causal_intervention": "Reduce starting potable water on the two-day habitat fixture",
+        "directional_proposition_falsifier": "A paired min_potable_kg change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "hourly_crew_and_environment_conditions"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Two modeled days of nominal cabin operation",
+        "native_resource_accounts": "Whole-system material balance, electricity, recovered water, vented mass and brine",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D18.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Matched crew loads and environmental ranges, subsystem consumables, spares and maintenance hours, launch-equivalent mass, measured losses and replenishment.",
+        "reserve_evidence_needed": "Deliverable onboard reserves and replenishment by mission horizon",
+        "outstanding_obligations_to_measure": "Crew-service exceptions with authority, deadlines and disposition",
+        "protected_condition_to_measure": "Independently verified habitat limits and critical service margins",
+        "tested_source_rule": {
+          "quantity": "Nominal electrical power ceiling",
+          "value": 6.1,
+          "unit": "kW",
+          "classification": "resource_budget",
+          "applicability": "Nominal unfailed power header. Available power after base load floors at zero. The model uses other ceilings when the header state or rationing scenario changes.",
+          "outstanding_field_evidence": "Certified power envelope, actual loads and measured power-bus behavior over the operating scenario."
+        },
+        "historical_comparator_candidates": [
+          "ISS Environmental Control and Life Support System"
+        ],
+        "current_comparator_candidates": [
+          "ISS Environmental Control and Life Support System"
+        ],
+        "build_or_configuration_needed": "Flight-like ECLSS operating configuration or qualified test rig and an independently validated common mass/energy/resource model.",
+        "matched_workload_needed": "Matched mission duty cycles, crew demand, feed composition, purity and brine limits, consumables, repeated cycles and terminal stores.",
+        "economic_boundary_needed": "Launch-equivalent mass, hardware wear, crew time, power/thermal load, spare and resupply mass under common conversion factors.",
+        "strongest_reference_evidence_needed": "Compare mission-matched hardware or an independently validated system baseline. A NASA recovery milestone alone omits service, reserves and economic boundary.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Crew-member days of water service per fixed mission day at qualified purity",
+          "competitive_endpoint_candidate": "resupply mass per crew-day (kg/crew-day)",
+          "protected_endpoint_candidates": "potable quality, brine, dry mass, reserve days, restart duration and energy"
+        },
+        "practical_margin_gap": "Mission-specific launch equivalent-mass conversion, quality hold and measurable resupply advantage remain undefined.",
+        "supporting_receipts": [
+          "native_models/central/records/D18.json",
+          "resource_accounting/readings/D18.json",
+          "input_matches/records/D18.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D19",
+        "system": "Aviation maintenance reliability",
+        "causal_intervention": "Lengthen the civil fleet overhaul duration",
+        "directional_proposition_falsifier": "A paired completed_flights change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 9,
+          "trace_rows": 3240
+        },
+        "native_input_observations": {
+          "observed_streams": [
+            "fleet_exogenous_panel"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Native normal fleet maintenance schedule",
+        "native_resource_accounts": "Fixed labor, part expenditure, transport, relocations and missed flights",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D19.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Tail-number maintenance and airworthiness logs, lawful dispatches, component turnaround, safety audit, delay compensation and carryover of outstanding repairs.",
+        "reserve_evidence_needed": "Available certified staff, spares and reachable shop capacity",
+        "outstanding_obligations_to_measure": "Maintenance deferrals, deadlines and release-to-service records",
+        "protected_condition_to_measure": "Independent inspection and airworthiness release evidence",
+        "tested_source_rule": {
+          "quantity": "Baseline maintenance bays per site",
+          "value": 2,
+          "unit": "concurrent maintenance bays per site",
+          "classification": "finite_pool",
+          "applicability": "Baseline layout gives each of six sites two bays. Job allocation skips a site when all bays are used. Staff, rigs and facility state impose additional conditions.",
+          "outstanding_field_evidence": "Qualified bays, local maintenance staff and equipment availability for the matched maintenance type/period."
+        },
+        "historical_comparator_candidates": [
+          "AVIATAR"
+        ],
+        "current_comparator_candidates": [
+          "AVIATAR"
+        ],
+        "build_or_configuration_needed": "Authorized AVIATAR build, fleet-specific thresholds, maintenance program and eligible repair interventions.",
+        "matched_workload_needed": "Same aircraft schedules, independent weather and degradation records, inspection/repair durations, parts and airworthiness gates.",
+        "economic_boundary_needed": "Spare provisioning, labor, cancellations, maintenance delays, direct repairs, flight opportunity and platform cost.",
+        "strongest_reference_evidence_needed": "Measure a tuned airline workflow and strong maintenance planner on common fleet days, with identical prediction lead time and inspection rules.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Airworthy scheduled flight services completed per fleet-day",
+          "competitive_endpoint_candidate": "maintenance-attributable delay per flight (min)",
+          "protected_endpoint_candidates": "airworthiness limits, cancellations, deferred maintenance, technician hours and recovery costs"
+        },
+        "practical_margin_gap": "Operator schedule valuation and minimum practically significant delay reduction by route require binding.",
+        "supporting_receipts": [
+          "models/observations/D19.json",
+          "resource_accounting/readings/D19.json",
+          "input_matches/records/D19.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D20",
+        "system": "Urban transportation",
+        "causal_intervention": "Reduce ordinary per-lane capacity",
+        "directional_proposition_falsifier": "A paired delivered_vph change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "passenger_offer_matrix",
+            "offered_work_by_mode"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Routine modeled road network",
+        "native_resource_accounts": "Civil capital allocation, operations, passenger minutes, pending demand and emissions",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D20.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "External queues and full trip completion, observed vehicle occupancies, intersection/roadway counts, energy use and agreed time and emissions valuations.",
+        "reserve_evidence_needed": "Usable route capacity by service class, location and time",
+        "outstanding_obligations_to_measure": "Road closures and service restoration commitments",
+        "protected_condition_to_measure": "Multimodal safety and access constraints across recovery",
+        "tested_source_rule": {
+          "quantity": "Road-widening candidate lane limit",
+          "value": 4,
+          "unit": "native lanes per modeled edge",
+          "classification": "hard_gate",
+          "applicability": "The lane-addition candidate filter excludes links already at four lanes. The separate lane-kilometre budget can also rule out widening. This is a design-search condition.",
+          "outstanding_field_evidence": "Actual road geometry, lane definitions, rights-of-way and applicable construction/design constraints."
+        },
+        "historical_comparator_candidates": [
+          "PTV Optima"
+        ],
+        "current_comparator_candidates": [
+          "PTV Optima"
+        ],
+        "build_or_configuration_needed": "Licensed PTV Optima instance and matching network, signal-control interfaces, detector availability and service priorities.",
+        "matched_workload_needed": "Withheld origin–destination and incident days, multi-class traffic, timed signal plans, pedestrian and emergency constraints.",
+        "economic_boundary_needed": "Installation/maintenance, staff, time valuation, fuel/emissions and disruption recovery per completed trip.",
+        "strongest_reference_evidence_needed": "Compare deployed Optima and a strong traffic-control baseline on identical network/demand. York-wide outcomes do not measure identical emergency flow.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Completed trips satisfying safety and demand rules per network-hour",
+          "competitive_endpoint_candidate": "passenger-weighted delay per trip (min)",
+          "protected_endpoint_candidates": "emergency tail travel time, emissions per passenger, queue spillback and restoration time"
+        },
+        "practical_margin_gap": "A city must freeze passenger weights, emergency service thresholds, reference policies and time-value margin.",
+        "supporting_receipts": [
+          "models/observations/D20.json",
+          "resource_accounting/readings/D20.json",
+          "input_matches/records/D20.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D21",
+        "system": "National railway freight",
+        "causal_intervention": "Increase native freight demand by ten percent",
+        "directional_proposition_falsifier": "A paired delivered change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "offered_train_manifest"
+          ],
+          "streams_changed_between_arms": [
+            "offered_train_manifest"
+          ]
+        },
+        "resource_boundary": "Eight demand days followed by four flush days",
+        "native_resource_accounts": "Route capital and period amortization, fuel, labor, maintenance, backlog and in-transit trains",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D21.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Physical train paths, crew and equipment dwell through final delivery, actual costs during flush days, fuel burn and inventory at interchanges.",
+        "reserve_evidence_needed": "Available train paths, crews and terminal capacity over the horizon",
+        "outstanding_obligations_to_measure": "Shipment and service restoration obligations with deadlines",
+        "protected_condition_to_measure": "Operational separation and infrastructure-limit verification",
+        "tested_source_rule": {
+          "quantity": "Daily crew-start ceiling",
+          "value": 265,
+          "unit": "train-link dispatches per modeled day",
+          "classification": "hard_clamp",
+          "applicability": "Dispatch is limited by the smaller of 265 crew starts and trainsets available after in-transit commitments.",
+          "outstanding_field_evidence": "Crew duty limits, actual available trainsets, network timetables and observed link dispatches per day."
+        },
+        "historical_comparator_candidates": [
+          "TPS.live"
+        ],
+        "current_comparator_candidates": [
+          "TPS.live"
+        ],
+        "build_or_configuration_needed": "Authorized TPS.live freight-dispatch configuration with common signaling/headway and crew constraints.",
+        "matched_workload_needed": "Matched terminal, block, yard, train length and cargo demands, timetable disruptions, crew qualifications and restart windows.",
+        "economic_boundary_needed": "Locomotive fuel, crew time/overtime, yard operations, infrastructure, freight tardiness and throughput by tonne-km.",
+        "strongest_reference_evidence_needed": "Compare freight-specific dispatch and optimized timetabling under identical separation and rolling stock. Urban ATO capacity is a different operating mode.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Qualified freight movements per corridor-day",
+          "competitive_endpoint_candidate": "freight lateness per delivered train (min/train)",
+          "protected_endpoint_candidates": "safety headways, energy, yard backlog, restart delay and cost per tonne-km"
+        },
+        "practical_margin_gap": "Freight service contracts must establish which lateness increment has economic consequences.",
+        "supporting_receipts": [
+          "models/observations/D21.json",
+          "resource_accounting/readings/D21.json",
+          "input_matches/records/D21.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D22",
+        "system": "Maritime port logistics",
+        "causal_intervention": "Raise the port electricity tariff by twenty-five percent",
+        "directional_proposition_falsifier": "A paired operating_cost_musd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8"
+        },
+        "resource_boundary": "One generated box manifest with a processing tail",
+        "native_resource_accounts": "Electricity and unit tariff, labor, per-box charges, capital-service estimates",
+        "meters": 9,
+        "reading": "resource_accounting/readings/D22.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Metered terminal and vessel auxiliaries, crane/yard/landside inventories through clearance, actual calendar exposure and shared cost allocation.",
+        "reserve_evidence_needed": "Reachable berth, yard, staffing and crane capacity at each interval",
+        "outstanding_obligations_to_measure": "Vessel and container handling commitments with dispositions",
+        "protected_condition_to_measure": "Terminal handling and personnel safety validation",
+        "tested_source_rule": {
+          "quantity": "Port reserve activation threshold",
+          "value": 0.15,
+          "unit": "fraction of native reserve state",
+          "classification": "qualification_threshold",
+          "applicability": "Under the stressed branch of the enabled reserve policy, mobilization requires a state strictly above 0.15. Per-step draw is also capped at 0.09.",
+          "outstanding_field_evidence": "Physical reserve units, dispatch rationale and measured depletion/recharge behavior for the named port."
+        },
+        "historical_comparator_candidates": [
+          "N4 Terminal Operating System"
+        ],
+        "current_comparator_candidates": [
+          "N4 Terminal Operating System"
+        ],
+        "build_or_configuration_needed": "Licensed N4 terminal operating build, analytics modules and interfaces; align native berth/yard/gate logic.",
+        "matched_workload_needed": "Same vessel calls, manifests, berth/crane moves, yard storage, staffing, gate arrivals, failures and environmental conditions.",
+        "economic_boundary_needed": "Labor, crane/yard energy, demurrage, vessel/driver wait, equipment capital and software plus reserve capacity.",
+        "strongest_reference_evidence_needed": "Compare optimized full terminal schedules and a deployable N4 workflow. Crane moves or gate turn time alone do not establish full cargo-flow performance.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Completed qualified container moves per terminal-hour",
+          "competitive_endpoint_candidate": "cargo dwell per completed container (h/container)",
+          "protected_endpoint_candidates": "vessel turnaround, truck wait, moves per crane, recovery shifts, fuel and cost"
+        },
+        "practical_margin_gap": "Commercial demurrage bands, cutoffs and minimum material dwell decrease require a terminal partner.",
+        "supporting_receipts": [
+          "models/observations/D22.json",
+          "resource_accounting/readings/D22.json",
+          "resource_accounting/price_controls/results.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D23",
+        "system": "Global supply chain",
+        "causal_intervention": "Increase the ordinary supply fixture's overload multiplier",
+        "directional_proposition_falsifier": "A paired backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "offered_demand_matrix",
+            "requested_overload_multiplier"
+          ],
+          "streams_changed_between_arms": [
+            "requested_overload_multiplier"
+          ]
+        },
+        "resource_boundary": "18 modeled days; 13 days retained after warm-up",
+        "native_resource_accounts": "Daily mean cash, energy, throughput, generalized costs and stocks",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D23.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Actual upstream and downstream inventories, production yield, carrier and facility invoices, days of exposure and treatment of shortages and backorders.",
+        "reserve_evidence_needed": "Site-specific inventory, substitution and replenishment lead times",
+        "outstanding_obligations_to_measure": "Outstanding critical orders and delivery or authorized cancellation",
+        "protected_condition_to_measure": "Independent continuity and product-handling safeguards",
+        "tested_source_rule": {
+          "quantity": "Default freight packet limit",
+          "value": 95.0,
+          "unit": "container-equivalent TEU per planned packet",
+          "classification": "hard_clamp",
+          "applicability": "Default build_config packet limit. Origin excess and destination need also limit each planned packet. Explicit configuration values supersede the default.",
+          "outstanding_field_evidence": "Consignment limits, handling contracts, actual route capacity and measurement of TEU per shipment."
+        },
+        "historical_comparator_candidates": [
+          "Maestro"
+        ],
+        "current_comparator_candidates": [
+          "Maestro"
+        ],
+        "build_or_configuration_needed": "Authorized Maestro configuration and supply-chain topology, release/allocations rights and service-level semantics.",
+        "matched_workload_needed": "Independent order/disruption blocks with common SKUs, lead times, inventories, constraints and fulfillment/terminal-stock rules.",
+        "economic_boundary_needed": "Holding/stockout costs, freight and energy, spoilage, logistics and software costs plus reserve working capital.",
+        "strongest_reference_evidence_needed": "Compare the tuned orchestration product and independent flow/inventory optimization, including a common trace that actually exercises the overload parameter.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Qualified on-time order units per network-day",
+          "competitive_endpoint_candidate": "landed cost per delivered unit (currency/unit)",
+          "protected_endpoint_candidates": "energy and inventory per unit, safety stock floor, restoration days and cancellations"
+        },
+        "practical_margin_gap": "Bind product mix, lost-sales accounting and a material landed-cost reduction at equal service.",
+        "supporting_receipts": [
+          "models/observations/D23.json",
+          "resource_accounting/readings/D23.json",
+          "input_matches/remaining/d23/protocol.json",
+          "input_matches/remaining/d23/findings.json",
+          "input_matches/remaining/records/D23.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D24",
+        "system": "Municipal wastewater treatment",
+        "causal_intervention": "Reduce installed plant blower power in the nominal hydraulics fixture",
+        "directional_proposition_falsifier": "A paired capex_million_usd change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "hourly_influent_flow_quality_and_conditions"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Two simulated nominal wastewater days",
+        "native_resource_accounts": "Volume-weighted treatment, purchased energy, CHP offset, plant OPEX and effluent",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D24.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Matched influent and effluent observations over the permit window, lab method and censoring, electricity and chemical invoices, sludge disposal and capital service.",
+        "reserve_evidence_needed": "Routable peak flow capacity with mobilization and refill constraints",
+        "outstanding_obligations_to_measure": "Unresolved overflow and service corrections with deadlines",
+        "protected_condition_to_measure": "Independent process safety and effluent-limit compliance over the horizon",
+        "tested_source_rule": {
+          "quantity": "Hourly effluent TSS goal",
+          "value": 15.0,
+          "unit": "mg/L hourly modeled effluent",
+          "classification": "qualification_threshold",
+          "applicability": "One conjunct of the native hourly multipollutant compliance flag. The Blue Plains 6.1 mg/L permitted monthly daily-composite endpoint is evaluated separately.",
+          "outstanding_field_evidence": "Validated site mapping, compatible sample definitions and a complete matched calendar-month facility trace."
+        },
+        "historical_comparator_candidates": [
+          "WEST"
+        ],
+        "current_comparator_candidates": [
+          "WEST"
+        ],
+        "build_or_configuration_needed": "Entitled WEST 2026 release and process library, native process calibration and aligned aeration/settling/recycle controls.",
+        "matched_workload_needed": "The twelve 2022 outfall 002 regulatory summaries are available. Running both controls needs the same influent and temperature series by decision time, plant configuration, sampling procedure, initial/terminal sludge inventory and recovery periods. A two-day simulated volume-weighted value cannot be compared directly with monthly permit samples.",
+        "economic_boundary_needed": "Aeration and pumping, chemicals, sludge disposal, permit exceedances, maintenance and capital per compliant m³.",
+        "strongest_reference_evidence_needed": "Compare WEST and validated process reference on held-out plant operations with independent effluent accounting. BSM-family simulations alone do not establish plant leadership.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Compliant treated flow (m3/day)",
+          "competitive_endpoint_candidate": "aeration energy per compliant m3 (kWh/m3)",
+          "protected_endpoint_candidates": "effluent limits, nutrient removal, sludge inventory, recovery days and operating cost"
+        },
+        "practical_margin_gap": "The Blue Plains outfall 002 monthly TSS protection is fixed at 6.1 mg/L for the selected 2022 field panel. Bind the full qualification schedule, energy boundary, tariff, capital recovery and material annual saving for any head-to-head plant evaluation.",
+        "supporting_receipts": [
+          "models/observations/D24.json",
+          "resource_accounting/readings/D24.json",
+          "field_anchors/observations.json.gz",
+          "input_matches/records/D24.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D25",
+        "system": "Agricultural production",
+        "causal_intervention": "Reduce seasonal well allocation with fixed weather",
+        "directional_proposition_falsifier": "A paired yield_t_ha change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "TRUE",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": {
+          "result": "causal_experiments/findings.json",
+          "native_runs": 18,
+          "trace_rows": 2700
+        },
+        "native_input_observations": {
+          "original_common_exogenous_input_sha256": "ae5a6a9f2bbb095f5b3124d35fc3dd792a60757324c52c35da65ec28cefb90e6"
+        },
+        "resource_boundary": "One modeled growing season",
+        "native_resource_accounts": "Water stock and flows, capital, fixed cost, water, fertilizer, energy, labor and crop receipts",
+        "meters": 10,
+        "reading": "resource_accounting/readings/D25.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Matched field trials with measured rainfall and well deliveries, terminal moisture and nutrients, harvest grade, pumping energy, actual supplier and farm-gate prices.",
+        "reserve_evidence_needed": "Accessible seasonal water by location, pump limits and recharge time",
+        "outstanding_obligations_to_measure": "Irrigation delivery obligations and authorized adjustments",
+        "protected_condition_to_measure": "Verified water-use and environmental operating limits",
+        "tested_source_rule": {
+          "quantity": "Default seasonal well stock",
+          "value": 175000.0,
+          "unit": "m³ per growing season",
+          "classification": "resource_budget",
+          "applicability": "Default initial well stock. Daily withdrawal is limited by pump capacity and remaining stock, and every withdrawal debits the store. The separate probe explicitly reduces the initial allocation.",
+          "outstanding_field_evidence": "Metered withdrawals, seasonal site allocation or permit, calibrated pump capacity and the same crop/weather window."
+        },
+        "historical_comparator_candidates": [
+          "GrowSphere"
+        ],
+        "current_comparator_candidates": [
+          "GrowSphere"
+        ],
+        "build_or_configuration_needed": "GrowSphere controller/version and field configuration, sensors and irrigation/fertilizer equipment matched to native design.",
+        "matched_workload_needed": "Independent field seasons, cultivars, soils, water rights, weather, planting density, input doses and leaching/runoff measurement.",
+        "economic_boundary_needed": "Pumping, irrigation/fertilizer infrastructure, water and nutrients, crop grade/price and environmental costs per hectare.",
+        "strongest_reference_evidence_needed": "Compare top regional commercial and independently validated agronomic methods at equal water/land/input rights. Preserve yield, profit and leaching separately.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Marketable crop mass per growing period with fixed land and allocated water",
+          "competitive_endpoint_candidate": "net return per planted hectare (currency/ha)",
+          "protected_endpoint_candidates": "yield quality, total water, nutrient leaching, drought recovery and soil carryover"
+        },
+        "practical_margin_gap": "Regional crop prices, leaching thresholds and material net margin require registration.",
+        "supporting_receipts": [
+          "models/observations/D25.json",
+          "resource_accounting/readings/D25.json",
+          "causal_experiments/findings.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D26",
+        "system": "Wildfire and ecosystem recovery",
+        "causal_intervention": "Repeat the identical normal civil-service fixture with unchanged inputs",
+        "directional_proposition_falsifier": "A paired crew_hours_used change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "normal_wind"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Repeat of one benign normal environmental accounting day",
+        "native_resource_accounts": "Equipment fuel-to-energy conversion, crew, road and ecosystem restoration charges",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D26.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Audited incident-level service and ecological recovery observations, actual equipment/crew invoices and long-term restoration obligations.",
+        "reserve_evidence_needed": "Available civil response staff and restoration logistics by interval",
+        "outstanding_obligations_to_measure": "Civil response handoffs and recovery work orders",
+        "protected_condition_to_measure": "Personnel and ecological safety evidence throughout recovery",
+        "tested_source_rule": {
+          "quantity": "Common funded workforce for passive cost accounting",
+          "value": 140,
+          "unit": "modeled paid people",
+          "classification": "accounting_endowment",
+          "applicability": "The passive ledger prices 140 people at $62/person-hour over the modeled period irrespective of measured time worked. This expression supplies a cost basis and establishes no operating or safety threshold.",
+          "outstanding_field_evidence": "Audited paid headcounts, wage contracts and timesheets. The passive cost expression cannot define a field safety ceiling."
+        },
+        "historical_comparator_candidates": [
+          "Wildfire Analyst / WFA Mobile"
+        ],
+        "current_comparator_candidates": [
+          "Wildfire Analyst / WFA Mobile"
+        ],
+        "build_or_configuration_needed": "Authorized offline forecast product revision and locked native model, represented fuel/weather classes and output timebase.",
+        "matched_workload_needed": "Retrospective held-out labeled fire perimeters/events, identical data availability and fixed forecast horizon; aggregate safety/quality outcomes only.",
+        "economic_boundary_needed": "Forecast compute and staffing, mapping/validation effort and outage recovery under a common accounting boundary.",
+        "strongest_reference_evidence_needed": "Compare published event-based forecast accuracy under identical conditions. Forecast precision cannot be substituted for operationally avoided area or recovery claims.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Validated forecast area processed per decision window (ha/window)",
+          "competitive_endpoint_candidate": "held-out perimeter spatial error at a fixed lead time (m)",
+          "protected_endpoint_candidates": "forecast latency, calibrated uncertainty, site coverage, service recovery and cost"
+        },
+        "practical_margin_gap": "Bind mapping resolution, perimeter uncertainty and consequential forecast-error reduction with an independent evaluator.",
+        "supporting_receipts": [
+          "models/observations/D26.json",
+          "resource_accounting/readings/D26.json",
+          "input_matches/remaining/records/D26.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D27",
+        "system": "Regional disaster infrastructure",
+        "causal_intervention": "Reduce native reserve scale on the quiet infrastructure fixture",
+        "directional_proposition_falsifier": "A paired availability_pct change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "exogenous_profile"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "Forty quiet six-hour service intervals",
+        "native_resource_accounts": "Aggregate service outage, nominal staffed crew time, energy and synthetic total cost",
+        "meters": 5,
+        "reading": "resource_accounting/readings/D27.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Customer-level service, committed crews and mutual aid, delivered supply and reserves by commodity, independently metered energy and outstanding repairs.",
+        "reserve_evidence_needed": "Accessible repair crews, services and material resupply by region",
+        "outstanding_obligations_to_measure": "Priority civil restoration commitments and overdue escalations",
+        "protected_condition_to_measure": "Independent evidence of protection of essential service users",
+        "tested_source_rule": {
+          "quantity": "Common regional corridor-capacity budget",
+          "value": 768.0,
+          "unit": "normalized service-capacity × km",
+          "classification": "resource_budget",
+          "applicability": "The topology allocates 16 × 48 capacity-km across total corridor length. The unchanged base configuration uses the full 768 and adjustments can reduce usable capacity. The 2.75 billion USD replacement-cost basis is a separate accounting assumption.",
+          "outstanding_field_evidence": "Physical capacity units by sector, surveyed corridor lengths, as-built capacity and applicable investment commitments."
+        },
+        "historical_comparator_candidates": [
+          "WebEOC Nexus"
+        ],
+        "current_comparator_candidates": [
+          "WebEOC Nexus"
+        ],
+        "build_or_configuration_needed": "Authorized isolated WebEOC Nexus exercise configuration and matching native service/resource mapping.",
+        "matched_workload_needed": "Independent archived exercises or simulated regional service demands, shared priority rules, crews, reserve stocks and restoration windows.",
+        "economic_boundary_needed": "Staff and equipment time, supply reserves, essential-service outage valuation and platform cost per region-day.",
+        "strongest_reference_evidence_needed": "Compare the full service workflow under common missions. A reporting-time customer case is insufficient for a regional availability comparison.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Quality-qualified essential service requests completed per region-day",
+          "competitive_endpoint_candidate": "resident-hours without an independently verified essential service (person-h)",
+          "protected_endpoint_candidates": "hospital/EMS access floors, reserve inventories, recovery duration and cost"
+        },
+        "practical_margin_gap": "Participating jurisdictions must select scored services, equity floors and consequential outage-duration margins.",
+        "supporting_receipts": [
+          "models/observations/D27.json",
+          "resource_accounting/readings/D27.json",
+          "input_matches/records/D27.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D28",
+        "system": "Telecommunications",
+        "causal_intervention": "Disable local civil telecom service and reroute over the native gateways",
+        "directional_proposition_falsifier": "A paired latency_ms change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "offered_tower_rates",
+            "radio_capacities"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "One normal telecom snapshot with native four-hour cost conversion",
+        "native_resource_accounts": "Offered and delivered traffic, energy charge, fuel and interruption valuation",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D28.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 128,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Meter actual power, uptime and traffic delivered at common endpoints across a sustained trace; verify shared-site limits, standby fuel and lifecycle charges.",
+        "reserve_evidence_needed": "Site-accessible backup energy and deliverable transport capacity",
+        "outstanding_obligations_to_measure": "Unresolved service restorations and verified acknowledgments",
+        "protected_condition_to_measure": "Independent continuity and safe electrical operating margins",
+        "tested_source_rule": {
+          "quantity": "Nominal generator fuel allocation",
+          "value": 150.0,
+          "unit": "litres per generator",
+          "classification": "qualification_threshold",
+          "applicability": "Time-based eligibility uses 150 L divided by 3 L/h, inclusive at 50 h. A separate available-power condition applies. The four-hour event steps and separate fuel-use estimate preclude certifying a continuous fuel balance from this check.",
+          "outstanding_field_evidence": "Measured fuel allocation, load-dependent fuel curve, duty cycle and generator dispatch/power log."
+        },
+        "historical_comparator_candidates": [
+          "Network Services Platform (NSP)"
+        ],
+        "current_comparator_candidates": [
+          "Network Services Platform (NSP)"
+        ],
+        "build_or_configuration_needed": "Authorized isolated Nokia NSP build and modules, matched native topology, resource ceilings and provisioning rights.",
+        "matched_workload_needed": "Common traffic, latency classes, offline loss/repair traces, equipment constraints, caches, topology and recovery windows.",
+        "economic_boundary_needed": "Network capex, bandwidth, energy, repair staffing, service credits and lifecycle operator/software cost.",
+        "strongest_reference_evidence_needed": "Compare deployed control and independent network resource-allocation methods at identical service classes and offered load; projected MTTR or service-cost claims cannot establish payload capacity.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Payload offered and delivered within service limits (Gbit/s)",
+          "competitive_endpoint_candidate": "p99 end-to-end delay per service class (ms)",
+          "protected_endpoint_candidates": "loss and jitter, reserve bandwidth, cache capacity, restoration time, energy and annualized cost"
+        },
+        "practical_margin_gap": "Class SLAs, service mix and economically meaningful latency improvements must be fixed before evaluation.",
+        "supporting_receipts": [
+          "native_models/normal/D28.json",
+          "resource_accounting/readings/D28.json",
+          "input_matches/records/D28.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D29",
+        "system": "Cybersecurity and essential digital services",
+        "causal_intervention": "Increase only ordinary offered demand in the benign service fixture",
+        "directional_proposition_falsifier": "A paired mean_availability change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "administrative_background",
+            "hardware_unavailability",
+            "ordinary_service_offer"
+          ],
+          "streams_changed_between_arms": [
+            "ordinary_service_offer"
+          ]
+        },
+        "resource_boundary": "336 hours of passive service monitoring with ordinary demand",
+        "native_resource_accounts": "Compute load, energy, staff and annualized lifecycle projection",
+        "meters": 7,
+        "reading": "resource_accounting/readings/D29.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 0,
+          "probe_only_positions": 0
+        },
+        "required_field_resource_evidence": "Meter server and facility power, service queues, authenticated repair/restoration logs, staff allocation, and actual hardware and service procurement.",
+        "reserve_evidence_needed": "Reachable ordinary compute and power reserves, replenishment and mobilization horizon",
+        "outstanding_obligations_to_measure": "Complete critical service-work ledger with deadlines, disposition and escalation",
+        "protected_condition_to_measure": "Independent hardware/service safety and robustness evidence at peak demand",
+        "tested_source_rule": {
+          "quantity": "Capacity of an available service node",
+          "value": 100.0,
+          "unit": "native service-capacity units per node",
+          "classification": "resource_endowment",
+          "applicability": "Ordinary workload with node serving, zero incidents. Native demand coverage is capped at one and falls below one above 100 required units. The source supplies no calibrated requests-per-second mapping.",
+          "outstanding_field_evidence": "Benign hardware inventory, calibrated service-unit demand, measured throughput and a defined availability window."
+        },
+        "historical_comparator_candidates": [
+          "Cortex XSOAR"
+        ],
+        "current_comparator_candidates": [
+          "Cortex XSOAR"
+        ],
+        "build_or_configuration_needed": "Entitled isolated Cortex XSOAR build with benign ticket processing and mocked actions only; frozen approval and scoring workflow.",
+        "matched_workload_needed": "Identical prerecorded benign alerts, incident labels, staffing, availability targets and service-restoration traces.",
+        "economic_boundary_needed": "Analyst review hours, false closure correction, service interruption, resource reserves and license cost per qualifying resolution.",
+        "strongest_reference_evidence_needed": "Compare competent human-assisted/automated benign workflows on the same labels and approvals. Published analyst-hours figures do not measure full service recovery.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Approved replayed benign service tickets processed per analyst-hour",
+          "competitive_endpoint_candidate": "analyst handling time per correctly closed benign ticket (min/ticket)",
+          "protected_endpoint_candidates": "false closures, benign service uptime, time to safe restoration and cost"
+        },
+        "practical_margin_gap": "Independent benign workflow labels, reserve staffing and meaningful time saved with preserved user service are open.",
+        "supporting_receipts": [
+          "models/observations/D29.json",
+          "resource_accounting/readings/D29.json",
+          "input_matches/remaining/records/D29.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      },
+      {
+        "domain": "D30",
+        "system": "Financial transactions and liquidity",
+        "causal_intervention": "Delay ordinary reserve transfers by one settlement interval",
+        "directional_proposition_falsifier": "A paired terminal_backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+        "causal_relation_on_original_input_evidence": "UNKNOWN",
+        "mediation_on_original_input_evidence": "UNKNOWN",
+        "targeted_opposing_endpoint_diagnostic": null,
+        "native_input_observations": {
+          "observed_streams": [
+            "offered_payment_instructions"
+          ],
+          "streams_changed_between_arms": []
+        },
+        "resource_boundary": "64 simulated settlement intervals",
+        "native_resource_accounts": "Principal, reserves, finality, fee cents and separately modeled losses",
+        "meters": 6,
+        "reading": "resource_accounting/readings/D30.json",
+        "meter_function_executed_positions": {
+          "reference_only_positions": 20,
+          "probe_only_positions": 63
+        },
+        "required_field_resource_evidence": "Authorized deidentified settlement cohort, intraday liquidity, price of signals and collateral, pending obligations and banking operations after the cutoff.",
+        "reserve_evidence_needed": "Deliverable liquidity by counterparty, settlement window and replenishment",
+        "outstanding_obligations_to_measure": "Outstanding transfers, deadlines and authorized final dispositions",
+        "protected_condition_to_measure": "Independent financial controls and settlement finality evidence",
+        "tested_source_rule": {
+          "quantity": "Post-netting minimum ledger balance",
+          "value": 0,
+          "unit": "integer USD cents per settled account",
+          "classification": "hard_gate",
+          "applicability": "The multilateral settlement pre-posting assertion requires every affected account to remain nonnegative. The audit separately checks the minimum balance. The bound concerns model ledger accounting.",
+          "outstanding_field_evidence": "Actual settlement rules, collateral and credit arrangements, settlement window and an independently reconciled ledger."
+        },
+        "historical_comparator_candidates": [
+          "Open Payment Framework",
+          "Falcon Fraud Manager"
+        ],
+        "current_comparator_candidates": [
+          "Open Payment Framework",
+          "Falcon Fraud Manager"
+        ],
+        "build_or_configuration_needed": "Authorized FIS settlement engine and FICO Falcon scoring versions; common finality, liquidity and visible fraud signals.",
+        "matched_workload_needed": "Separate but linked held-out payment streams and adjudicated labels, matched opening balances, netting, fee/finality windows and false-decline burden.",
+        "economic_boundary_needed": "Intraday liquidity and funding, chargebacks, fraud loss, lost sales from false declines, staff, settlement and system fees.",
+        "strongest_reference_evidence_needed": "Test both named incumbents on their intended endpoints with identical features and liquidity rights. A bank-specific fraud reduction cannot substitute for settlement economics.",
+        "historical_endpoint_design": {
+          "capacity_definition_candidate": "Finality-qualified payments per settlement window",
+          "competitive_endpoint_candidate": "intraday liquidity cost per settled value (basis points) and realized net fraud cost per transaction (currency/transaction) on their respective tracks",
+          "protected_endpoint_candidates": "false declines, settlement finality, reserve headroom, recovery and economic cost"
+        },
+        "practical_margin_gap": "Jurisdiction-specific finality, funding prices, false-decline valuation and practical margin for each comparator remain unset.",
+        "supporting_receipts": [
+          "native_models/normal/D30.json",
+          "resource_accounting/readings/D30.json",
+          "input_matches/records/D30.json"
+        ],
+        "whole_system_protocol_frozen": false,
+        "whole_system_independently_qualified": false
+      }
+    ]
+  },
   "bounded_native_pairs": 30,
   "frozen_whole_system_protocols": 0,
   "named_whole_system_comparator_passes": 0,

@@ -1,0 +1,14 @@
+{
+  "domain": "D27",
+  "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+  "source_fixture": "models/observations/D27.json",
+  "observation_function": "scenario_profile",
+  "streams": {
+    "exogenous_profile": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "da546192dbf5fc6d4b9cd99395f4aa0528cb3fb05f2e860e1067be758d53c5e2",
+      "probe_sha256": "da546192dbf5fc6d4b9cd99395f4aa0528cb3fb05f2e860e1067be758d53c5e2"
+    }
+  }
+}

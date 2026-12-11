@@ -19,6 +19,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Reproduction guide](04_Reproduction/README.md) | Commands and expected results |
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
+| [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
 
 ## Evidence at a glance
 

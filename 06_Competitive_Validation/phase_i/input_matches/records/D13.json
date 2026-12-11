@@ -1,0 +1,32 @@
+{
+  "domain": "D13",
+  "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+  "source_fixture": "native_models/central/records/D13.json",
+  "observation_function": "operating_point",
+  "streams": {
+    "bus_demand": {
+      "samples_per_arm": 1,
+      "positions_differing": 1,
+      "reference_sha256": "557a6131b7d2b2ad9332b2198158dd13027e38dea18481f1128e712abac2e00f",
+      "probe_sha256": "c206a09f1a8810acc3384b3a2d74b30b532025580f80b21268cdc3a431d50f63"
+    },
+    "supply_availability": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "caeec3524881243c49cd52d0b1e2453e5d4df5bf6f2ebb7be25f26f05fa2a961",
+      "probe_sha256": "caeec3524881243c49cd52d0b1e2453e5d4df5bf6f2ebb7be25f26f05fa2a961"
+    },
+    "ac_outages": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "1a3e291827ff150e2df44046404456b46cc65207f08517eaf3652816b3b78a65",
+      "probe_sha256": "1a3e291827ff150e2df44046404456b46cc65207f08517eaf3652816b3b78a65"
+    },
+    "dc_outages": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "1a3e291827ff150e2df44046404456b46cc65207f08517eaf3652816b3b78a65",
+      "probe_sha256": "1a3e291827ff150e2df44046404456b46cc65207f08517eaf3652816b3b78a65"
+    }
+  }
+}

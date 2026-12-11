@@ -1,0 +1,953 @@
+{
+  "domains": {
+    "D03": {
+      "by_seed": [
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 8.527750688846236,
+              "half_cap_stranded_miss_steps": 3,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 7.6339960682956125,
+                "critical_served": -7.63399606829563,
+                "mobilized": -7.6339960682956125
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 10.82579345442172,
+              "half_cap_stranded_miss_steps": 4,
+              "half_minus_full": {
+                "burden_area": -12.810246999538492,
+                "critical_missed": 7.257030383880966,
+                "critical_served": -7.257030383880931,
+                "mobilized": -10.10593210581133
+              }
+            }
+          ],
+          "seed": 314159
+        },
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 7.9077119857185245,
+              "half_cap_stranded_miss_steps": 4,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 7.9077119857185245,
+                "critical_served": -7.907711985718549,
+                "mobilized": -7.9077119857185245
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 10.45288477811238,
+              "half_cap_stranded_miss_steps": 4,
+              "half_minus_full": {
+                "burden_area": -13.928704059187943,
+                "critical_missed": 8.878637813809458,
+                "critical_served": -8.878637813809462,
+                "mobilized": -11.144773523139143
+              }
+            }
+          ],
+          "seed": 314160
+        },
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 13.569813586061354,
+              "half_cap_stranded_miss_steps": 6,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 12.146849249447254,
+                "critical_served": -12.146849249447314,
+                "mobilized": -11.27184924944726
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 20.651482360603957,
+              "half_cap_stranded_miss_steps": 8,
+              "half_minus_full": {
+                "burden_area": -30.783613451197425,
+                "critical_missed": 14.818603036368366,
+                "critical_served": -14.818603036368415,
+                "mobilized": -24.261414918211276
+              }
+            }
+          ],
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "82b55cf46ba85e6868ce4ab65cd0d5c99f59a472a12ce99d1c79371b3216a3dd",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 18,
+      "trace_payload_sha256": "c36e9ebc7ff4bf59afa67fc151d75ea5e010111c0db4e36f116d183c79cd301d",
+      "trace_rows": 648
+    },
+    "D04": {
+      "by_seed": [
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 28.659707592949758,
+              "half_cap_stranded_miss_steps": 2,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 28.659707592949758,
+                "critical_served": -28.65970759294987,
+                "mobilized": -41.78470759294976
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 34.87110165723283,
+              "half_cap_stranded_miss_steps": 2,
+              "half_minus_full": {
+                "burden_area": -19.961133338925762,
+                "critical_missed": 31.043599293849596,
+                "critical_served": -31.04359929384964,
+                "mobilized": -36.93185243331622
+              }
+            }
+          ],
+          "seed": 314159
+        },
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 23.993357688651187,
+              "half_cap_stranded_miss_steps": 3,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 23.993357688651187,
+                "critical_served": -23.993357688651486,
+                "mobilized": -28.368357688651187
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 30.787970005955444,
+              "half_cap_stranded_miss_steps": 4,
+              "half_minus_full": {
+                "burden_area": -18.096650776022322,
+                "critical_missed": 30.787970005955444,
+                "critical_served": -30.787970005955685,
+                "mobilized": -35.49057672863192
+              }
+            }
+          ],
+          "seed": 314160
+        },
+        {
+          "contrasts": [
+            {
+              "burden_fraction": 0,
+              "half_cap_miss_at_stranded_steps": 41.090477169476046,
+              "half_cap_stranded_miss_steps": 5,
+              "half_minus_full": {
+                "burden_area": 0.0,
+                "critical_missed": 40.956878071600386,
+                "critical_served": -40.95687807160084,
+                "mobilized": -48.87610402953226
+              }
+            },
+            {
+              "burden_fraction": 1,
+              "half_cap_miss_at_stranded_steps": 64.15096923962284,
+              "half_cap_stranded_miss_steps": 6,
+              "half_minus_full": {
+                "burden_area": -45.57420121972562,
+                "critical_missed": 58.49993234529323,
+                "critical_served": -58.49993234529393,
+                "mobilized": -83.86477511971268
+              }
+            }
+          ],
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "6b65bc6bfc7546a93608d53eefb4b29c67835091db08d412d387df37a07a1be7",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 18,
+      "trace_payload_sha256": "8457b78edf59d3be838ebb27a3c8333e181d127cd52b2a4d75997b90883d88b7",
+      "trace_rows": 648
+    },
+    "D07": {
+      "by_seed": [
+        {
+          "contrasts": [
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18707.55,
+                "irrecoverable_denial_usd": 1032.5400000000081,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 17233.139999999898
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0.5,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18707.55,
+                "irrecoverable_denial_usd": -12435.970000000001,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 30364.929999999935
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 1,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18707.55,
+                "irrecoverable_denial_usd": -25904.47,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 43496.71999999997
+              }
+            }
+          ],
+          "seed": 314159
+        },
+        {
+          "contrasts": [
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18690.699999999997,
+                "irrecoverable_denial_usd": 1035.020000000004,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 17214.290000000037
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0.5,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18690.699999999997,
+                "irrecoverable_denial_usd": -12460.520000000004,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 30372.450000000186
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 1,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 18690.699999999997,
+                "irrecoverable_denial_usd": -25956.070000000007,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 43530.60000000009
+              }
+            }
+          ],
+          "seed": 314160
+        },
+        {
+          "contrasts": [
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 19319.170000000002,
+                "irrecoverable_denial_usd": 1019.4900000000052,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 17842.189999999944
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 0.5,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 19319.170000000002,
+                "irrecoverable_denial_usd": -12703.919999999998,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 31222.51000000001
+              }
+            },
+            {
+              "changed_patient_or_queue_steps": {
+                "admissions": 0,
+                "arrivals": 0,
+                "auth_wait": 0,
+                "bed_wait": 0,
+                "discharges": 0,
+                "doc_wait": 0,
+                "ed_wait": 0,
+                "icu": 0,
+                "lab_wait": 0,
+                "safety_exposure": 0,
+                "ward": 0
+              },
+              "effectiveness": 1,
+              "enabled_minus_disabled": {
+                "billed_revenue_usd": 0.0,
+                "expected_valid_documented_increment_usd": 19319.170000000002,
+                "irrecoverable_denial_usd": -26427.33,
+                "operating_expenses_usd": 19200.0,
+                "recognized_revenue_usd": 44602.82999999984
+              }
+            }
+          ],
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "42bde8df6e2f5ca32c789a10471763dd65eb11b6b4f4a97299b282add1609d0c",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 18,
+      "trace_payload_sha256": "e0fd448d60e88215ef71cf375c3ddb8dea53b8c4c022cbfb0e6509ed2538c4b9",
+      "trace_rows": 540
+    },
+    "D13": {
+      "by_seed": [
+        {
+          "contrasts": [
+            {
+              "ac_abs_flow_decreases": 61,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": -0.1374650443908878,
+                "HVDC_converter_loss_GW": 0.10494773222037278,
+                "final_flow_total_loss_GW": -0.03244593613123126,
+                "operating_cost_MUSD_h": 1.8705299178585761,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.03251731217051512
+              },
+              "mid_minus_low_total_loss_gw": 0.021336396964425353,
+              "renewable_fraction": 0.9,
+              "sum_endpoint_residual_gw": 0.00020760422988241878
+            },
+            {
+              "ac_abs_flow_decreases": 48,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": 0.005340751290575652,
+                "HVDC_converter_loss_GW": -0.11063043975143713,
+                "final_flow_total_loss_GW": -0.10527703219158457,
+                "operating_cost_MUSD_h": 1.878290235915692,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.10528968846086162
+              },
+              "mid_minus_low_total_loss_gw": -0.050459308862391694,
+              "renewable_fraction": 1,
+              "sum_endpoint_residual_gw": 0.00010728245905511358
+            }
+          ],
+          "seed": 314159
+        },
+        {
+          "contrasts": [
+            {
+              "ac_abs_flow_decreases": 61,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": -0.1374650443908878,
+                "HVDC_converter_loss_GW": 0.10494773222037278,
+                "final_flow_total_loss_GW": -0.03244593613123126,
+                "operating_cost_MUSD_h": 1.8705299178585761,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.03251731217051512
+              },
+              "mid_minus_low_total_loss_gw": 0.021336396964425353,
+              "renewable_fraction": 0.9,
+              "sum_endpoint_residual_gw": 0.00020760422988241878
+            },
+            {
+              "ac_abs_flow_decreases": 48,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": 0.005340751290575652,
+                "HVDC_converter_loss_GW": -0.11063043975143713,
+                "final_flow_total_loss_GW": -0.10527703219158457,
+                "operating_cost_MUSD_h": 1.878290235915692,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.10528968846086162
+              },
+              "mid_minus_low_total_loss_gw": -0.050459308862391694,
+              "renewable_fraction": 1,
+              "sum_endpoint_residual_gw": 0.00010728245905511358
+            }
+          ],
+          "seed": 314160
+        },
+        {
+          "contrasts": [
+            {
+              "ac_abs_flow_decreases": 61,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": -0.1374650443908878,
+                "HVDC_converter_loss_GW": 0.10494773222037278,
+                "final_flow_total_loss_GW": -0.03244593613123126,
+                "operating_cost_MUSD_h": 1.8705299178585761,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.03251731217051512
+              },
+              "mid_minus_low_total_loss_gw": 0.021336396964425353,
+              "renewable_fraction": 0.9,
+              "sum_endpoint_residual_gw": 0.00020760422988241878
+            },
+            {
+              "ac_abs_flow_decreases": 48,
+              "ac_corridors": 109,
+              "ac_flow_not_proportional": 109,
+              "high_minus_low_load": {
+                "AC_resistive_loss_GW": 0.005340751290575652,
+                "HVDC_converter_loss_GW": -0.11063043975143713,
+                "final_flow_total_loss_GW": -0.10527703219158457,
+                "operating_cost_MUSD_h": 1.878290235915692,
+                "served_GW": 31.90000000000009,
+                "total_loss_GW": -0.10528968846086162
+              },
+              "mid_minus_low_total_loss_gw": -0.050459308862391694,
+              "renewable_fraction": 1,
+              "sum_endpoint_residual_gw": 0.00010728245905511358
+            }
+          ],
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "433a47cbeaa475791c3e91247c3f92ac6217e4b937fe2cebd0b2b03d02bdd05d",
+      "distinct_reference_metric_vectors": 1,
+      "native_cells": 18,
+      "trace_payload_sha256": "dec0c3b1eb7c15d898724ef0a776693deac4ec009521c397af06777af383232e",
+      "trace_rows": 2988
+    },
+    "D15": {
+      "by_seed": [
+        {
+          "contrasts": [
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": 0.0,
+                "aux_kwh_per_delivered_kwh": 0.0,
+                "charge_ac_kwh": 0.0,
+                "delivered_kwh": 0.0,
+                "terminal_mean_soc": 0.0,
+                "unserved_kwh": 0.0
+              },
+              "intermediate_floor_delivered_kwh": 600.0,
+              "schedule_fraction": 0.75
+            },
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": -0.13373530332200723,
+                "aux_kwh_per_delivered_kwh": 0.0004222854871788889,
+                "charge_ac_kwh": -30.583157759291453,
+                "delivered_kwh": -28.809609938427798,
+                "terminal_mean_soc": 0.00039748046840126783,
+                "unserved_kwh": 28.809609938427776
+              },
+              "intermediate_floor_delivered_kwh": 800.0,
+              "schedule_fraction": 1
+            }
+          ],
+          "seed": 314159
+        },
+        {
+          "contrasts": [
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": 0.0,
+                "aux_kwh_per_delivered_kwh": 0.0,
+                "charge_ac_kwh": 0.0,
+                "delivered_kwh": 0.0,
+                "terminal_mean_soc": 0.0,
+                "unserved_kwh": 0.0
+              },
+              "intermediate_floor_delivered_kwh": 600.0,
+              "schedule_fraction": 0.75
+            },
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": -0.12846665617882103,
+                "aux_kwh_per_delivered_kwh": 0.00039844217644435104,
+                "charge_ac_kwh": -28.979441576643467,
+                "delivered_kwh": -27.362012897874706,
+                "terminal_mean_soc": 0.00043684823633427516,
+                "unserved_kwh": 27.362012897874713
+              },
+              "intermediate_floor_delivered_kwh": 800.0,
+              "schedule_fraction": 1
+            }
+          ],
+          "seed": 314160
+        },
+        {
+          "contrasts": [
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": 0.0,
+                "aux_kwh_per_delivered_kwh": 0.0,
+                "charge_ac_kwh": 0.0,
+                "delivered_kwh": 0.0,
+                "terminal_mean_soc": 0.0,
+                "unserved_kwh": 0.0
+              },
+              "intermediate_floor_delivered_kwh": 600.0,
+              "schedule_fraction": 0.75
+            },
+            {
+              "high_floor_minus_zero": {
+                "aux_kwh": -0.12163033638066167,
+                "aux_kwh_per_delivered_kwh": 0.0003715000942323063,
+                "charge_ac_kwh": -27.076834190896534,
+                "delivered_kwh": -25.66759345588582,
+                "terminal_mean_soc": 0.0005019634846479271,
+                "unserved_kwh": 25.667593455885793
+              },
+              "intermediate_floor_delivered_kwh": 800.0,
+              "schedule_fraction": 1
+            }
+          ],
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "b1804a67795e5b99c1878f210f85a17d32190e6a141616df77d10a68d2e8ef57",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 18,
+      "trace_payload_sha256": "4e9cc5bf16a138e2fd6b4a7a847965efce914942706fcc21c90502f2ef9148e2",
+      "trace_rows": 1728
+    },
+    "D19": {
+      "by_seed": [
+        {
+          "contrasts": {
+            "break_even_usd_per_marginal_miss": 4796.11528150134,
+            "four_minus_three_shifts": {
+              "missed_flights": 373,
+              "non_delay_operating_cost_usd": -1788951.0,
+              "scheduled_flights": 0,
+              "technician_hours_used": -615.5,
+              "terminal_grounded": 2,
+              "terminal_in_transit_count": -2,
+              "terminal_overhaul_queue_count": -2,
+              "terminal_pending_jobs": 0
+            },
+            "net_cost_change_by_penalty_usd": {
+              "0": -1788951.0,
+              "13600": 3283849.0,
+              "3400": -520751.0,
+              "6800": 747449.0
+            }
+          },
+          "seed": 314159
+        },
+        {
+          "contrasts": {
+            "break_even_usd_per_marginal_miss": 2654.5955334987593,
+            "four_minus_three_shifts": {
+              "missed_flights": 806,
+              "non_delay_operating_cost_usd": -2139604.0,
+              "scheduled_flights": 0,
+              "technician_hours_used": -627.5,
+              "terminal_grounded": -3,
+              "terminal_in_transit_count": -1,
+              "terminal_overhaul_queue_count": -4,
+              "terminal_pending_jobs": -6
+            },
+            "net_cost_change_by_penalty_usd": {
+              "0": -2139604.0,
+              "13600": 8821996.0,
+              "3400": 600796.0,
+              "6800": 3341196.0
+            }
+          },
+          "seed": 314160
+        },
+        {
+          "contrasts": {
+            "break_even_usd_per_marginal_miss": 6477.336787564767,
+            "four_minus_three_shifts": {
+              "missed_flights": 386,
+              "non_delay_operating_cost_usd": -2500252.0,
+              "scheduled_flights": 0,
+              "technician_hours_used": -591.0,
+              "terminal_grounded": 4,
+              "terminal_in_transit_count": 0,
+              "terminal_overhaul_queue_count": -3,
+              "terminal_pending_jobs": 3
+            },
+            "net_cost_change_by_penalty_usd": {
+              "0": -2500252.0,
+              "13600": 2749348.0,
+              "3400": -1187852.0,
+              "6800": 124548.0
+            }
+          },
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "65b46dbfecb37b1a5e0c39110f997fd038e9d0029f72799d9a4028497f049b17",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 9,
+      "trace_payload_sha256": "e88710fe68667049edf7862c28a038867652fb256eb5a3e007485e4691843dd3",
+      "trace_rows": 3240
+    },
+    "D25": {
+      "by_seed": [
+        {
+          "contrasts": {
+            "derated_minus_full_pump": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": 9,
+                  "delivered_m3": -1394.6050000000105,
+                  "energy_kwh": -233.86428383376187,
+                  "energy_kwh_per_delivered_m3": 1.0601125255416122e-09,
+                  "first_depleted_day": 9,
+                  "high_weight_unfilled_m3": -30971.42000000016,
+                  "lifecycle_annual_cost_usd": -51.161536148545565,
+                  "nitrogen_leached_kg": -116.98561614520645,
+                  "yield_t_ha": 0.14618918973161854
+                },
+                "opening_stock_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 12,
+                  "delivered_m3": 147.4759999999951,
+                  "energy_kwh": 24.730731200499577,
+                  "energy_kwh_per_delivered_m3": 5.502010513858124e-10,
+                  "first_depleted_day": 12,
+                  "high_weight_unfilled_m3": -37112.22399999993,
+                  "lifecycle_annual_cost_usd": -13.727279536426067,
+                  "nitrogen_leached_kg": -112.7930188347467,
+                  "yield_t_ha": 0.08067608527133174
+                },
+                "opening_stock_fraction": 0.875
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 15,
+                  "delivered_m3": -912.4440000000177,
+                  "energy_kwh": -153.00977257047634,
+                  "energy_kwh_per_delivered_m3": 2.4254795394362816e-10,
+                  "first_depleted_day": 15,
+                  "high_weight_unfilled_m3": -47958.820999999996,
+                  "lifecycle_annual_cost_usd": -40.59734688466415,
+                  "nitrogen_leached_kg": -123.13713465550302,
+                  "yield_t_ha": 0.12908603458421375
+                },
+                "opening_stock_fraction": 1
+              }
+            ],
+            "reduced_minus_full_stock": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": -18,
+                  "delivered_m3": -45255.419999999984,
+                  "energy_kwh": -7588.9857802708575,
+                  "energy_kwh_per_delivered_m3": 1.4273829340716304e-10,
+                  "first_depleted_day": -18,
+                  "high_weight_unfilled_m3": 77577.9709999999,
+                  "lifecycle_annual_cost_usd": -4076.124234401068,
+                  "nitrogen_leached_kg": -14.160639386803268,
+                  "yield_t_ha": -0.1945303956070532
+                },
+                "pump_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": -12,
+                  "delivered_m3": -44773.25899999999,
+                  "energy_kwh": -7508.131269007572,
+                  "energy_kwh_per_delivered_m3": -6.74826278190821e-10,
+                  "first_depleted_day": -12,
+                  "high_weight_unfilled_m3": 60590.570000000065,
+                  "lifecycle_annual_cost_usd": -4065.5600451371865,
+                  "nitrogen_leached_kg": -20.312157897099837,
+                  "yield_t_ha": -0.211633550754458
+                },
+                "pump_fraction": 1
+              }
+            ]
+          },
+          "seed": 314159
+        },
+        {
+          "contrasts": {
+            "derated_minus_full_pump": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": 13,
+                  "delivered_m3": -975.3059999999823,
+                  "energy_kwh": -163.55153638106276,
+                  "energy_kwh_per_delivered_m3": -1.092832713212033e-09,
+                  "first_depleted_day": 13,
+                  "high_weight_unfilled_m3": -1268.0260000000708,
+                  "lifecycle_annual_cost_usd": -26.866905095928814,
+                  "nitrogen_leached_kg": 43.56341740440348,
+                  "yield_t_ha": 0.011361089950307601
+                },
+                "opening_stock_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 13,
+                  "delivered_m3": 382.5580000000191,
+                  "energy_kwh": 64.1518611946085,
+                  "energy_kwh_per_delivered_m3": -7.617122765868345e-10,
+                  "first_depleted_day": 13,
+                  "high_weight_unfilled_m3": -47217.391999999876,
+                  "lifecycle_annual_cost_usd": -0.6303798560693394,
+                  "nitrogen_leached_kg": -92.04208940652757,
+                  "yield_t_ha": 0.14415932378459217
+                },
+                "opening_stock_fraction": 0.875
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 14,
+                  "delivered_m3": -2219.078999999998,
+                  "energy_kwh": -372.12230828098836,
+                  "energy_kwh_per_delivered_m3": 6.83161666126253e-10,
+                  "first_depleted_day": 14,
+                  "high_weight_unfilled_m3": -46301.84700000007,
+                  "lifecycle_annual_cost_usd": -67.12904967844952,
+                  "nitrogen_leached_kg": -133.85556405199958,
+                  "yield_t_ha": 0.09385704363652003
+                },
+                "opening_stock_fraction": 1
+              }
+            ],
+            "reduced_minus_full_stock": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": -18,
+                  "delivered_m3": -46018.56899999999,
+                  "energy_kwh": -7716.960234054459,
+                  "energy_kwh_per_delivered_m3": -8.548139696085144e-10,
+                  "first_depleted_day": -18,
+                  "high_weight_unfilled_m3": 87541.89599999995,
+                  "lifecycle_annual_cost_usd": -4094.6341627798975,
+                  "nitrogen_leached_kg": -12.616678132101299,
+                  "yield_t_ha": -0.22731408290095523
+                },
+                "pump_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": -17,
+                  "delivered_m3": -47262.342000000004,
+                  "energy_kwh": -7925.531005954384,
+                  "energy_kwh_per_delivered_m3": 9.211804097297716e-10,
+                  "first_depleted_day": -17,
+                  "high_weight_unfilled_m3": 42508.07499999995,
+                  "lifecycle_annual_cost_usd": -4134.896307362418,
+                  "nitrogen_leached_kg": -190.03565958850436,
+                  "yield_t_ha": -0.1448181292147428
+                },
+                "pump_fraction": 1
+              }
+            ]
+          },
+          "seed": 314160
+        },
+        {
+          "contrasts": {
+            "derated_minus_full_pump": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": 12,
+                  "delivered_m3": -2286.423999999999,
+                  "energy_kwh": -383.415574933937,
+                  "energy_kwh_per_delivered_m3": 7.624352260648948e-10,
+                  "first_depleted_day": 10,
+                  "high_weight_unfilled_m3": -6090.079000000143,
+                  "lifecycle_annual_cost_usd": -62.3859711556579,
+                  "nitrogen_leached_kg": -73.84597094283686,
+                  "yield_t_ha": 0.12075046676503298
+                },
+                "opening_stock_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 14,
+                  "delivered_m3": -3904.1209999999846,
+                  "energy_kwh": -654.6909008288203,
+                  "energy_kwh_per_delivered_m3": 7.645415411872136e-10,
+                  "first_depleted_day": 12,
+                  "high_weight_unfilled_m3": -38818.091999999946,
+                  "lifecycle_annual_cost_usd": -102.35525370409596,
+                  "nitrogen_leached_kg": -91.09133146465399,
+                  "yield_t_ha": 0.2806518335468695
+                },
+                "opening_stock_fraction": 0.875
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": 16,
+                  "delivered_m3": -3478.076000000001,
+                  "energy_kwh": -583.2463829537155,
+                  "energy_kwh_per_delivered_m3": 8.984174793003064e-10,
+                  "first_depleted_day": 14,
+                  "high_weight_unfilled_m3": -50907.40599999996,
+                  "lifecycle_annual_cost_usd": -93.63822169951163,
+                  "nitrogen_leached_kg": -97.68897431864593,
+                  "yield_t_ha": 0.2787140423927852
+                },
+                "opening_stock_fraction": 1
+              }
+            ],
+            "reduced_minus_full_stock": [
+              {
+                "change": {
+                  "days_unfilled_with_stock": -17,
+                  "delivered_m3": -43451.28099999999,
+                  "energy_kwh": -7286.44554067832,
+                  "energy_kwh_per_delivered_m3": 5.144370485155036e-10,
+                  "first_depleted_day": -17,
+                  "high_weight_unfilled_m3": 84419.95799999987,
+                  "lifecycle_annual_cost_usd": -4032.191252037388,
+                  "nitrogen_leached_kg": -0.000808015680547669,
+                  "yield_t_ha": -0.5058452282618937
+                },
+                "pump_fraction": 0.75
+              },
+              {
+                "change": {
+                  "days_unfilled_with_stock": -13,
+                  "delivered_m3": -44642.93299999999,
+                  "energy_kwh": -7486.276348698098,
+                  "energy_kwh_per_delivered_m3": 6.504193017509152e-10,
+                  "first_depleted_day": -13,
+                  "high_weight_unfilled_m3": 39602.63100000005,
+                  "lifecycle_annual_cost_usd": -4063.443502581242,
+                  "nitrogen_leached_kg": -23.843811391489623,
+                  "yield_t_ha": -0.3478816526341415
+                },
+                "pump_fraction": 1
+              }
+            ]
+          },
+          "seed": 314161
+        }
+      ],
+      "cases_sha256": "097d68dadf4043628b1931019606cbbf92a91e94f2687cc3ccd32e0f7bb00f88",
+      "distinct_reference_metric_vectors": 3,
+      "native_cells": 18,
+      "trace_payload_sha256": "a9cbf7fa8f37a716649196987acc96e327c9513669a5dd2881fd90ca06cf7714",
+      "trace_rows": 2700
+    }
+  },
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e"
+}

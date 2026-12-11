@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import archive_census
+import exit_review
 from diagnostic_questions import DEFINITIONS
 
 HERE = Path(__file__).resolve().parent
@@ -52,6 +53,15 @@ def verify_instruments():
         ("diagnostics/manufacturing/check.py",), ("diagnostics/materials/check.py",),
         ("protocols/reference_contract/check_contract.py",), ("protocols/transfer/check.py",),
         ("protocols/access/pysam_battery/check.py",), ("protocols/check_controls.py",),
+        ("causal_bindings/evaluate.py",), ("causal_bindings/check.py",),
+        ("causal_experiments/check.py",), ("causal_experiments/test_check.py",),
+        ("resource_accounting/check.py",), ("resource_accounting/price_controls/run.py",),
+        ("resource_dependencies/check.py",), ("resource_dependencies/test_model.py",),
+        ("resource_dependencies/runtime/check.py",),
+        ("input_matches/check.py",), ("input_matches/remaining/check.py",),
+        ("input_matches/remaining/d23/check.py",),
+        ("field_anchors/assess.py",), ("native_limits/check.py",),
+        ("matched_tests/d05_ressim/check.py",), ("matched_tests/d13/verify.py",),
     ]
     for name, *args in commands:
         script = HERE / name
@@ -198,6 +208,7 @@ def build():
                 "D15_upstream_battery_dispatch": "protocols/access/pysam_battery/measured/result.json",
                 "D15_upstream_corrected_dispatch": "protocols/access/pysam_battery/input_power_measured/result.json",
             }.items()},
+            "phase_i_exit_review": exit_review.review(records),
             "bounded_native_pairs": len(records), "frozen_whole_system_protocols": frozen,
             "named_whole_system_comparator_passes": 0,
             "decision": "Phase I open. Completeness of material mechanisms, resources and deficiencies is unproven and whole-system protocols are unresolved.",

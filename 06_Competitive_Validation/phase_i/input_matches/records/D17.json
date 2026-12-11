@@ -1,0 +1,26 @@
+{
+  "domain": "D17",
+  "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+  "source_fixture": "native_models/central/records/D17.json",
+  "observation_function": "workload",
+  "streams": {
+    "arrivals": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "fbed194c93efe74df0a516765169116ddbae6881fe62986e0b69ba1994036107",
+      "probe_sha256": "fbed194c93efe74df0a516765169116ddbae6881fe62986e0b69ba1994036107"
+    },
+    "stage_durations": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "92f51bbddcf8258f159de7cc57294969d14b376a03fd1850059ac0d4a294b04f",
+      "probe_sha256": "92f51bbddcf8258f159de7cc57294969d14b376a03fd1850059ac0d4a294b04f"
+    },
+    "intrinsic_quality": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "a8cfbb4c46c00048aeab684ac816aa41f77cc76aa90184bf16d94516d53d8a59",
+      "probe_sha256": "a8cfbb4c46c00048aeab684ac816aa41f77cc76aa90184bf16d94516d53d8a59"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "domain": "D25",
+  "function": "run",
+  "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "annualized": 44930.89463512264,
+    "energy_cost": 5666.981632455101,
+    "fert_cost": 18046.087010755393,
+    "fixed": 89500.0,
+    "labor_cost": 18960.0,
+    "other": 19000.0,
+    "price": 205,
+    "soil_cost": 1230.0,
+    "total_cost": 206258.96327833316,
+    "water_fee": 8925.000000000005
+  },
+  "reference": {
+    "annualized": 44930.89463512264,
+    "energy_cost": 6755.660666461199,
+    "fert_cost": 18047.96802188652,
+    "fixed": 89500.0,
+    "labor_cost": 18960.0,
+    "other": 19000.0,
+    "price": 205,
+    "soil_cost": 1230.0,
+    "total_cost": 210324.52332347035,
+    "water_fee": 11900.000000000005
+  },
+  "units": {
+    "annualized": "USD",
+    "energy_cost": "USD",
+    "fert_cost": "USD",
+    "fixed": "USD",
+    "labor_cost": "USD",
+    "other": "USD",
+    "price": "USD/t",
+    "soil_cost": "USD",
+    "total_cost": "USD",
+    "water_fee": "USD"
+  }
+}

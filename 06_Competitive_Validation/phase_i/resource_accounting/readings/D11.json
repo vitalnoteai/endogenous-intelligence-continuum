@@ -1,0 +1,34 @@
+{
+  "domain": "D11",
+  "function": "simulate",
+  "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "RESOURCE.patient_minute_cost": 0.16,
+    "annual_acute": 707200.0,
+    "annual_fixed": 2773131.3600000003,
+    "annual_labor": 1877631.36,
+    "annual_patient": 28591.679999999997,
+    "annual_total": 3508923.0400000005,
+    "perf.patient_minutes": 20619.0
+  },
+  "reference": {
+    "RESOURCE.patient_minute_cost": 0.16,
+    "annual_acute": 707200.0,
+    "annual_fixed": 2773131.3600000003,
+    "annual_labor": 1877631.36,
+    "annual_patient": 27913.6,
+    "annual_total": 3508244.9600000004,
+    "perf.patient_minutes": 20130.0
+  },
+  "units": {
+    "RESOURCE.patient_minute_cost": "USD/min",
+    "annual_acute": "USD/year",
+    "annual_fixed": "USD/year",
+    "annual_labor": "USD/year",
+    "annual_patient": "USD/year",
+    "annual_total": "USD/year",
+    "perf.patient_minutes": "min"
+  }
+}

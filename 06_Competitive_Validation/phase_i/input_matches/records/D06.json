@@ -1,0 +1,14 @@
+{
+  "domain": "D06",
+  "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+  "source_fixture": "models/observations/D06.json",
+  "observation_function": "recommend",
+  "streams": {
+    "historical_bank": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "b997d8ecf859acee7dfe8ca045009758ef3fcc0cbc7afab2d7488fbd250812ac",
+      "probe_sha256": "b997d8ecf859acee7dfe8ca045009758ef3fcc0cbc7afab2d7488fbd250812ac"
+    }
+  }
+}
