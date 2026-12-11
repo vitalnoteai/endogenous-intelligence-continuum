@@ -1,0 +1,18 @@
+{
+  "name": "Physenic EIC v0.3 native causal-discovery replay",
+  "phase": 1,
+  "source_archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+  "source_members_sha256": {
+    "examples/validate_causal_learning.py": "c1fee77ddae82ed8133b9b3718c937a339b59a363dec746eda3e5a91780a3284",
+    "ocrir/__init__.py": "8b775620bfdd33e7bf25f6f00c3e5374e8d383d04501c2983ea5cf2b8a0a8893",
+    "ocrir/causal_discovery.py": "1af57548c991a78f343c2c4453cdda81bb8604674049adf0e009b391ccfb79ab",
+    "ocrir/global_system.py": "bdf13959e3ac6a873edca18e9f391dcc63bc06e504cdc3e24a3b125fdac40c1a",
+    "ocrir/epistemic.py": "4b9a579cf89e0a6e385716ef62e9a44967b06ad1955fcf17fa2d8501f6f8ad29"
+  },
+  "public_result": "03_Data/EIC/causal_discovery_validation.json",
+  "public_result_sha256": "324ac74231b2273696467fbd9ecb538790fd717c59c64d695c0700221752356f",
+  "design": "Execute the unmodified validate_causal_learning.run() once in a fresh isolated Python process. The native generator crosses seeds 0 through 19 with hidden edge absent and present. It returns all forty trials.",
+  "replay_criterion": "Complete equality of the decoded native return value and the published JSON, including every summary and trial field. No tolerance, seed selection or parameter adaptation.",
+  "endpoints": ["true identifications", "false positives", "missed or rejected", "successful-discovery mean global prediction error before and after", "all forty individual outcomes"],
+  "interpretation": "Deterministic replay of a historical synthetic panel. The public fixture includes the trial identities and outcomes. The result supports within-panel reproducibility only."
+}
