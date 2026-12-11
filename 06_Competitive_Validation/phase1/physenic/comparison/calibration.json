@@ -1,0 +1,503 @@
+{
+  "protocol_sha256": "da2bef38a56c7869c54f70362f8480fdfb46bb73d952c2b8ce93eef11b745c7b",
+  "runner_sha256": "e9bd75c66f80d1737ead658471a8d4f6437441973b23ec1307c5b72cd5e1ba4d",
+  "python": "3.14.3",
+  "source": {
+    "archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+    "loader_sha256": "9cf45fcbb695bc7d7b38d89c912c4904f05bbb7db5c11f05d24a40bf24e3cca5",
+    "members_sha256": {
+      "examples/validate_causal_learning.py": "c1fee77ddae82ed8133b9b3718c937a339b59a363dec746eda3e5a91780a3284",
+      "ocrir/__init__.py": "8b775620bfdd33e7bf25f6f00c3e5374e8d383d04501c2983ea5cf2b8a0a8893",
+      "ocrir/causal_discovery.py": "1af57548c991a78f343c2c4453cdda81bb8604674049adf0e009b391ccfb79ab",
+      "ocrir/global_system.py": "bdf13959e3ac6a873edca18e9f391dcc63bc06e504cdc3e24a3b125fdac40c1a",
+      "ocrir/epistemic.py": "4b9a579cf89e0a6e385716ef62e9a44967b06ad1955fcf17fa2d8501f6f8ad29"
+    }
+  },
+  "threshold": 0.03955156046820361,
+  "reference_fitted_parameter_count": 1,
+  "reference_prediction_calls": 374976,
+  "decisions_before_threshold": [
+    {
+      "case_id": "85a54912b02d3c5167d5bfb7136a79a8392eaa0cc53874f447b83f7b1a503df0",
+      "transcript_sha256": "938cd743e34a87e33f0251c75eb99ec2c800fa094912a10d9c0a65da7eefa5c7",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4144392535341857,
+        "winning_sse": 0.4144392535341857,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "de2d72bb6693ad7163049719f210d87ff8a698855de38afdcab89caa7265a52c",
+      "transcript_sha256": "54691a391568710af6d965e3279641e3283202739ba67d44b8cfbeb7d2142c54",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "knowledge",
+          0.1
+        ],
+        "baseline_sse": 0.4326675359247443,
+        "winning_sse": 0.4287379802695921,
+        "score": 0.009082159692784688,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "41c54aaca467c5a6525c33c9b5dd51e5bb9f1b46eaf29e5b880df7fa759dfd55",
+      "transcript_sha256": "2795737238bed9ee91935f936433ffa0116a67364717c582789ae677dd1ffbd9",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4529450476821357,
+        "winning_sse": 0.4529450476821357,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "e6072e2df2dced19417d9c46663bcce44e4d3ec0d60d179cc6e141d9d003895e",
+      "transcript_sha256": "4e88c4fd1c85cbd7e178bc990a94053f38b55d1ef8dd49ea81aca2c941f225a5",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "environment",
+          0.1
+        ],
+        "baseline_sse": 0.4465330287423408,
+        "winning_sse": 0.44429726739951364,
+        "score": 0.005006933863602822,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "ed1ee1959097f983aba733eefa7c493f08bc806e862a1c54101a313a10cbfcf1",
+      "transcript_sha256": "23f23f7267a09fd3e6b6ade7c25c551b4956f481a87a2d5ec642f2dc2e67d5ca",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "reasoning",
+          0.1
+        ],
+        "baseline_sse": 0.45862288996506195,
+        "winning_sse": 0.4445923585754221,
+        "score": 0.03059274121862667,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "d6a2858c4af2e5b698c22c5b2a12df714e13fc40fe9137f8104ef22be0246f7f",
+      "transcript_sha256": "2e21c48770da3df2ce6d97aa53cf0d1d88e925ed6bc1b987e4b7edbd40383bb7",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "governance",
+          0.1
+        ],
+        "baseline_sse": 0.4188001626874915,
+        "winning_sse": 0.41847087468577343,
+        "score": 0.0007862652192037658,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "868d6e4dbdbeb3bde5791f4a9d38b85f6ccf2bcc116523b17f4330488683c96c",
+      "transcript_sha256": "6d448b008feae89541f1cfb492634f01c746732f234b007534bf017904f1c306",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4091219173497061,
+        "winning_sse": 0.3929405070967818,
+        "score": 0.03955156046820361,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "bbce2f5fe315aa0a63b61d4f8eb30eea325b14ada424c921005561c7cce0e604",
+      "transcript_sha256": "09b0a412702b00ff2ff3393459537cbb797da261b13d6111b7371564b3aff896",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "learning",
+          0.1
+        ],
+        "baseline_sse": 0.47272224217456227,
+        "winning_sse": 0.4546921053259977,
+        "score": 0.0381410799830878,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "d15fcfee8e14279825afc9c43c2d4cedcc7d015c02f449a5bf743f57bf85070f",
+      "transcript_sha256": "6e52dc715fb7881cd14b3287455f5a98cb26a4eb8ebe62f517f5a2960a4bd806",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4443977300706771,
+        "winning_sse": 0.4443977300706771,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "8e3c45011e11ccefecbc73b900c8422d23aacb6dd2324d09261f25c7057b1ea3",
+      "transcript_sha256": "9d05420169cbc8351052b29c6502aed23bf785072f61914e22a1c7d84595a699",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.44201291443673524,
+        "winning_sse": 0.44201291443673524,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "a2b8f04190464ebbc1b101594118b106fcb3d82815948b904d364d3e744a6ff2",
+      "transcript_sha256": "d9a32651551de0b448d577f0b26e3125125439022b9cc905294ed4024f2fe335",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.37156069201467506,
+        "winning_sse": 0.37156069201467506,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "5c635b30c402bc2bedf7b082382700b06a8125dd15c4e16132833e498d416dc2",
+      "transcript_sha256": "24b9d2283d9693e7aa32ec0c4cc7ce499091adab9398091aefe4c832e2c80c1b",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.41144480528970523,
+        "winning_sse": 0.41144480528970523,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "9893a751a35ea7f3daa2e0a0024a988705d0a4fe1ca3f9b51668b7909c01a15b",
+      "transcript_sha256": "32cc00d17c11911208090e3bc63a2d05bc8b766f1e8de596f0addda1e6d9a252",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4067927933003344,
+        "winning_sse": 0.4067927933003344,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "ed4d313abd4cf8a1b45e90656aa4b0cb59d94c691ef2f1d4b07b6d0cf8e094bf",
+      "transcript_sha256": "3149af003294ee3b6030d6aa3fa22190a0002b40a029fa67a6239a07c9aca5fe",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "verification",
+          0.1
+        ],
+        "baseline_sse": 0.4324159159230737,
+        "winning_sse": 0.430991694479065,
+        "score": 0.0032936378878849807,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "5e145882860cffc9f79f911a40a32e952a9b9f428ec8822fa4e57cb5c7cfc0f9",
+      "transcript_sha256": "e78b23ee8641ed9f9a1254110fe2779a078e713a813d57646e1fd38c07ba7bac",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.463971581426709,
+        "winning_sse": 0.463971581426709,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    },
+    {
+      "case_id": "5c875b12a008fd134c0c686b9c6a29b3eabf1a2197d223a796e531b9e848060f",
+      "transcript_sha256": "16d08a157bb7ba584712692c633d4fcf5bee8e6fa6215d8dd0d46b23684d1f62",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "evidence",
+          0.1
+        ],
+        "baseline_sse": 0.45750549181159955,
+        "winning_sse": 0.43966208669968765,
+        "score": 0.039001510214132694,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436
+      }
+    }
+  ],
+  "scoring_labels": [
+    {
+      "case_id": "85a54912b02d3c5167d5bfb7136a79a8392eaa0cc53874f447b83f7b1a503df0",
+      "seed": 771041,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "de2d72bb6693ad7163049719f210d87ff8a698855de38afdcab89caa7265a52c",
+      "seed": 771042,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "41c54aaca467c5a6525c33c9b5dd51e5bb9f1b46eaf29e5b880df7fa759dfd55",
+      "seed": 771043,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "e6072e2df2dced19417d9c46663bcce44e4d3ec0d60d179cc6e141d9d003895e",
+      "seed": 771044,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "ed1ee1959097f983aba733eefa7c493f08bc806e862a1c54101a313a10cbfcf1",
+      "seed": 771045,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "d6a2858c4af2e5b698c22c5b2a12df714e13fc40fe9137f8104ef22be0246f7f",
+      "seed": 771046,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "868d6e4dbdbeb3bde5791f4a9d38b85f6ccf2bcc116523b17f4330488683c96c",
+      "seed": 771047,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "bbce2f5fe315aa0a63b61d4f8eb30eea325b14ada424c921005561c7cce0e604",
+      "seed": 771048,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "d15fcfee8e14279825afc9c43c2d4cedcc7d015c02f449a5bf743f57bf85070f",
+      "seed": 771049,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "8e3c45011e11ccefecbc73b900c8422d23aacb6dd2324d09261f25c7057b1ea3",
+      "seed": 771050,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "a2b8f04190464ebbc1b101594118b106fcb3d82815948b904d364d3e744a6ff2",
+      "seed": 771051,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "5c635b30c402bc2bedf7b082382700b06a8125dd15c4e16132833e498d416dc2",
+      "seed": 771052,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "9893a751a35ea7f3daa2e0a0024a988705d0a4fe1ca3f9b51668b7909c01a15b",
+      "seed": 771053,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "ed4d313abd4cf8a1b45e90656aa4b0cb59d94c691ef2f1d4b07b6d0cf8e094bf",
+      "seed": 771054,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "5e145882860cffc9f79f911a40a32e952a9b9f428ec8822fa4e57cb5c7cfc0f9",
+      "seed": 771055,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "5c875b12a008fd134c0c686b9c6a29b3eabf1a2197d223a796e531b9e848060f",
+      "seed": 771056,
+      "hidden": false,
+      "ground_truth_pair": null
+    }
+  ]
+}

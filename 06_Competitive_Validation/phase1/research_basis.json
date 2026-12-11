@@ -1,0 +1,65 @@
+{
+  "research_branch": "3033cff8c846b1a7cfb815f94bfd97d8e7edf652",
+  "public_main": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+  "tag_1": "de4c8b06b3681ec4e07525f243d103d5165b150f",
+  "reachable_public_history_scan": {
+    "commits": 7,
+    "distinct_blobs_hashed": 281,
+    "sha256_matches_to_any_registered_full_archive_or_kernel": 0,
+    "zip_or_gzip_magic_matches": 0,
+    "method": "git rev-list --objects of both recorded branch tips and tag 1, git cat-file --batch on every reachable blob, then SHA-256 of the raw bytes against both digest columns of provenance/domain_smoke/execution_registry.csv"
+  },
+  "public_release_asset": {
+    "url": "https://github.com/vitalnoteai/endogenous-intelligence-continuum/releases/download/v1.1.0/eic-v1.1.0.zip",
+    "published_digest": "sha256:7bf6b01ae36ab46fecb47d3bff47b1e90992427676370c640c2b58d88f2b503d",
+    "archive_entries_including_directories": 35,
+    "python_members": ["04_Reproduction/calculate_statistics.py", "04_Reproduction/reproduce_reported_eic_results.py", "04_Reproduction/verify_release.py"],
+    "nested_domain_archives": 0
+  },
+  "historical_sandbox_deposit": {
+    "url": "https://sandbox.zenodo.org/api/records/642586",
+    "files_listed": 18,
+    "domain_archives_listed": 0
+  },
+  "physenic_manuscript_package": {
+    "outer_filename": "Endogenous_Intelligence_Continuum_Manuscript_Package.zip",
+    "outer_sha256": "9f32ecdd114efdc9d96211e395c802f626aa74a5435b2bd91cda8c8b4f26e877",
+    "outer_manifest_sha256": "b3f2a6f367fe3a6ff3f17ddac89e977a3cf34d5dfd8dbb35efe2c0b89ab04c8a",
+    "outer_manifest_members_verified": 39,
+    "embedded_engine": "Endogenous_Intelligence_Continuum/reproducibility/Physenic_EIC_v0_3.zip",
+    "embedded_engine_bytes": 378436,
+    "embedded_engine_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+    "engine_release": "0.3.0",
+    "engine_manifest_members_verified": 80,
+    "python_members": 42,
+    "public_causal_result_sha256": "324ac74231b2273696467fbd9ecb538790fd717c59c64d695c0700221752356f",
+    "public_controller_result_sha256": "d3d8d5f8c115fd6ae9c705f04406a3580316c57f3b083d514a9e903d07829fcd",
+    "scope": "Owner-supplied archived engine and two historical outputs. The two outputs match the public deposit. This identity evidence does not qualify a new competitor or establish independent evaluation."
+  },
+  "canonical_ontology": {
+    "object_id": "BCSO-UBSRL-RC-2.2",
+    "payload": "BCSO_UBSRL_RC_2.2_semantic_payload.jcs.json",
+    "sha256": "97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1",
+    "readable_rendering": "BCSO_UBSRL_RC_2.2_complete_normative.pretty.json",
+    "readable_rendering_sha256": "a02f74e3be93d5ea34f26e965b8770a54e60450c3e99e77b0270bf5fc1546de6",
+    "parsed_documents_equal": true,
+    "counts": {"modules": 19, "classes": 300, "relations": 100, "constraints": 60, "predicates": 18},
+    "relevant_predicates": {"P005": "ReserveAdequate", "P006": "EvidenceSufficient", "P009": "Recovered", "P010": "ApparentRecovery", "P013": "ReplayValid", "P018": "MechanismMatched"},
+    "interpretation": "These are normative definitions. Applying a predicate to a particular simulator requires a binding to its observable states and units."
+  },
+  "equation_provenance": {
+    "manuscript": "../../01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf",
+    "source_crosswalk": "../../02_Supplement/Supplement_S1.pdf",
+    "source_crosswalk_page": 1,
+    "equations": [
+      {"id": 1, "meaning": "Typed architecture state including accessible resources, burden, evidence and retained knowledge", "evidence": "architectural definition"},
+      {"id": 2, "meaning": "General dynamics and observations", "evidence": "model class with a narrower executable instance"},
+      {"id": 3, "meaning": "Delivered action after resource and access constraints", "source_symbol": "unified_continuum._field_transition / global_system.Organism.deliver", "evidence": "reported Physenic implementation"},
+      {"id": 4, "meaning": "Admission of validated knowledge into retained state", "source_symbol": "ocrir/recursive_core.py", "evidence": "reported bounded DSL implementation"},
+      {"id": 5, "meaning": "Prediction loss for candidate dependency structures", "source_symbol": "causal_discovery.error / predict", "evidence": "archived synthetic trial outcomes"},
+      {"id": 6, "meaning": "Wilson interval for a trial fraction", "evidence": "recalculated descriptive statistic"},
+      {"id": 7, "meaning": "Conditional operation count for retained compositions in a six-primitive language", "evidence": "analysis under fixed enumeration and rejection assumptions"}
+    ],
+    "lineage": "The manuscript's Physenic runtime, the D01 Standard AI Agent, and the separately sourced OCRIR structural inventor are three distinct execution identities."
+  }
+}

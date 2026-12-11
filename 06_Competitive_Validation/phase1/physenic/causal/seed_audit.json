@@ -1,0 +1,331 @@
+{
+  "scope": "Supplemental seed check using the literal seed range in protocol.json. These seeds have no published reference outcomes.",
+  "source_archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+  "runner_sha256": "afa0ad18cb00b6ed178f137b07557d504f526d73a2191a178fec0c09b0b3ef28",
+  "hidden_cases": 20,
+  "no_hidden_cases": 20,
+  "correct_identifications": 20,
+  "false_positives": 0,
+  "trials": [
+    {
+      "seed": 0,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00228738,
+      "prediction_loss_after": 0.00228738
+    },
+    {
+      "seed": 0,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00844688,
+      "prediction_loss_after": 0.00234334
+    },
+    {
+      "seed": 1,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00213062,
+      "prediction_loss_after": 0.00213062
+    },
+    {
+      "seed": 1,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00959459,
+      "prediction_loss_after": 0.00206305
+    },
+    {
+      "seed": 2,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00219328,
+      "prediction_loss_after": 0.00219328
+    },
+    {
+      "seed": 2,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00650106,
+      "prediction_loss_after": 0.00228363
+    },
+    {
+      "seed": 3,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00186273,
+      "prediction_loss_after": 0.00186273
+    },
+    {
+      "seed": 3,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00661473,
+      "prediction_loss_after": 0.00184715
+    },
+    {
+      "seed": 4,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00215915,
+      "prediction_loss_after": 0.00215915
+    },
+    {
+      "seed": 4,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00614291,
+      "prediction_loss_after": 0.00220885
+    },
+    {
+      "seed": 5,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00229978,
+      "prediction_loss_after": 0.00229978
+    },
+    {
+      "seed": 5,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00600144,
+      "prediction_loss_after": 0.00230011
+    },
+    {
+      "seed": 6,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00199385,
+      "prediction_loss_after": 0.00199385
+    },
+    {
+      "seed": 6,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00300239,
+      "prediction_loss_after": 0.00200087
+    },
+    {
+      "seed": 7,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00186468,
+      "prediction_loss_after": 0.00186468
+    },
+    {
+      "seed": 7,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00770594,
+      "prediction_loss_after": 0.00191375
+    },
+    {
+      "seed": 8,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00219241,
+      "prediction_loss_after": 0.00219241
+    },
+    {
+      "seed": 8,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00685918,
+      "prediction_loss_after": 0.00223116
+    },
+    {
+      "seed": 9,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.0022571,
+      "prediction_loss_after": 0.0022571
+    },
+    {
+      "seed": 9,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00766277,
+      "prediction_loss_after": 0.00229247
+    },
+    {
+      "seed": 10,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00214888,
+      "prediction_loss_after": 0.00214888
+    },
+    {
+      "seed": 10,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00500448,
+      "prediction_loss_after": 0.00214375
+    },
+    {
+      "seed": 11,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00222342,
+      "prediction_loss_after": 0.00222342
+    },
+    {
+      "seed": 11,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00846083,
+      "prediction_loss_after": 0.00229486
+    },
+    {
+      "seed": 12,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00253977,
+      "prediction_loss_after": 0.00253977
+    },
+    {
+      "seed": 12,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.0054584,
+      "prediction_loss_after": 0.00252968
+    },
+    {
+      "seed": 13,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.0022379,
+      "prediction_loss_after": 0.0022379
+    },
+    {
+      "seed": 13,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00668721,
+      "prediction_loss_after": 0.00256965
+    },
+    {
+      "seed": 14,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00216545,
+      "prediction_loss_after": 0.00216545
+    },
+    {
+      "seed": 14,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.0057941,
+      "prediction_loss_after": 0.0021222
+    },
+    {
+      "seed": 15,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00188125,
+      "prediction_loss_after": 0.00188125
+    },
+    {
+      "seed": 15,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.0045188,
+      "prediction_loss_after": 0.00190161
+    },
+    {
+      "seed": 16,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.0019925,
+      "prediction_loss_after": 0.0019925
+    },
+    {
+      "seed": 16,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.0055192,
+      "prediction_loss_after": 0.00205308
+    },
+    {
+      "seed": 17,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00199295,
+      "prediction_loss_after": 0.00199295
+    },
+    {
+      "seed": 17,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00404415,
+      "prediction_loss_after": 0.00207274
+    },
+    {
+      "seed": 18,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00261882,
+      "prediction_loss_after": 0.00261882
+    },
+    {
+      "seed": 18,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00632019,
+      "prediction_loss_after": 0.00262553
+    },
+    {
+      "seed": 19,
+      "hidden": false,
+      "promoted": false,
+      "correct": false,
+      "prediction_loss_before": 0.00239824,
+      "prediction_loss_after": 0.00239824
+    },
+    {
+      "seed": 19,
+      "hidden": true,
+      "promoted": true,
+      "correct": true,
+      "prediction_loss_before": 0.00789391,
+      "prediction_loss_after": 0.00242867
+    }
+  ]
+}

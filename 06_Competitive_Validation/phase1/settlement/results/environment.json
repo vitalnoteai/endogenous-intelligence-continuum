@@ -1,0 +1,9 @@
+{
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "protocol_sha256": "fca8d2d605af0c4b9cd0b335839d1bc41984544835a3e05631e1295df5eb5580",
+  "runner_sha256": "6586da42c8f4f9876c912815dfbb3598dc330063d7445d26d9a185dc2c1c79f4",
+  "workers": 3
+}

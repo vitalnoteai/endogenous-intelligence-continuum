@@ -1,0 +1,52 @@
+{
+  "evidence_type": "publisher_output_verified_with_bundled_native_DSS_reader",
+  "release_sha256": "b54c93ab5ff52feb16f53da857793396e325c03f6d6e6aad1aed79c772bca5f5",
+  "input_dss_sha256": "465df9007ac2a17a1549cde17452255217964acb1a20b1713817cc2de2c1473b",
+  "counted_across_three_alternatives": 759,
+  "rows": [
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Dec1993/1Hour/NoDSOps---0/",
+      "samples": 108,
+      "sum_cfs_samples": 42829.0971221922,
+      "min_cfs": 250.0,
+      "max_cfs": 1258.44519042969
+    },
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Dec1993/1Hour/OldOps----0/",
+      "samples": 108,
+      "sum_cfs_samples": 48318.5198048652,
+      "min_cfs": 130.0,
+      "max_cfs": 2581.88998750547
+    },
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Dec1993/1Hour/WithDSOps-0/",
+      "samples": 108,
+      "sum_cfs_samples": 43595.2754350888,
+      "min_cfs": 231.944488642247,
+      "max_cfs": 1259.56582498671
+    },
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Nov1993/1Hour/NoDSOps---0/",
+      "samples": 145,
+      "sum_cfs_samples": 99120.8604612694,
+      "min_cfs": 242.399993896484,
+      "max_cfs": 5999.65510778907
+    },
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Nov1993/1Hour/OldOps----0/",
+      "samples": 145,
+      "sum_cfs_samples": 93631.4377785964,
+      "min_cfs": 130.0,
+      "max_cfs": 2560.39915257366
+    },
+    {
+      "path": "//Sayers-Pool/Flow-OUT/01Nov1993/1Hour/WithDSOps-0/",
+      "samples": 145,
+      "sum_cfs_samples": 98354.6821483726,
+      "min_cfs": 242.399993896484,
+      "max_cfs": 2559.56582498671
+    }
+  ],
+  "agreement_with_packaged_rssout": "all counts, minima, maxima and weighted means agree at 1e-11 relative tolerance",
+  "fresh_simulator_execution": false
+}

@@ -1,0 +1,133 @@
+{
+  "completed_utc": "2026-12-10T23:30:43.086424+00:00",
+  "completed": 84,
+  "failures": [],
+  "per_arm_means": {
+    "native_raw80": {
+      "yield_part_t_ha": 10.572336668701277,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.75000000000006,
+      "biomass_t_ha": 22.036857846466614,
+      "transpiration_mm": 411.7208152986997,
+      "rain_mm": 102.3714285714286
+    },
+    "native_raw_tuned": {
+      "yield_part_t_ha": 10.64079481334189,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.75000000000006,
+      "biomass_t_ha": 22.202168094643593,
+      "transpiration_mm": 415.2118305761579,
+      "rain_mm": 102.3714285714286
+    },
+    "native_forecast_tuned": {
+      "yield_part_t_ha": 10.666160853122403,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.75000000000006,
+      "biomass_t_ha": 22.243902729468363,
+      "transpiration_mm": 416.0262212213777,
+      "rain_mm": 102.3714285714286
+    },
+    "reserve_shortfall_tuned": {
+      "yield_part_t_ha": 10.648598279023666,
+      "gross_irrigation_mm": 175.0,
+      "irrigation_mm": 162.75000000000009,
+      "biomass_t_ha": 22.2115070035947,
+      "transpiration_mm": 415.3848306426568,
+      "rain_mm": 102.3714285714286
+    }
+  },
+  "max_absolute_differences_from_archived": {
+    "native_raw80": {
+      "yield_part_t_ha": 3.552713678800501e-15,
+      "gross_irrigation_mm": 0.0,
+      "irrigation_mm": 1.4210854715202004e-13,
+      "biomass_t_ha": 7.105427357601002e-15,
+      "transpiration_mm": 2.2737367544323206e-13,
+      "rain_mm": 0.0
+    },
+    "native_raw_tuned": {
+      "yield_part_t_ha": 5.329070518200751e-15,
+      "gross_irrigation_mm": 0.0,
+      "irrigation_mm": 1.4210854715202004e-13,
+      "biomass_t_ha": 7.105427357601002e-15,
+      "transpiration_mm": 1.1368683772161603e-13,
+      "rain_mm": 0.0
+    },
+    "native_forecast_tuned": {
+      "yield_part_t_ha": 7.105427357601002e-15,
+      "gross_irrigation_mm": 0.0,
+      "irrigation_mm": 1.4210854715202004e-13,
+      "biomass_t_ha": 7.105427357601002e-15,
+      "transpiration_mm": 1.1368683772161603e-13,
+      "rain_mm": 0.0
+    },
+    "reserve_shortfall_tuned": {
+      "yield_part_t_ha": 0.00923652413064957,
+      "gross_irrigation_mm": 0.0,
+      "irrigation_mm": 1.7053025658242404e-13,
+      "biomass_t_ha": 0.027482721214138195,
+      "transpiration_mm": 0.4439105051093861,
+      "rain_mm": 0.0
+    }
+  },
+  "reproduction_within_1e_minus_6": {
+    "native_raw80": true,
+    "native_raw_tuned": true,
+    "native_forecast_tuned": true,
+    "reserve_shortfall_tuned": false
+  },
+  "candidate_minus_reference": {
+    "native_raw80": {
+      "mean_yield_difference_t_ha": 0.07626161032239039,
+      "year_means": [
+        0.0997743991759285,
+        0.0840186798045514,
+        0.015067209647960786,
+        0.12156868943418431,
+        0.0015688466400423096,
+        0.09625988335745876,
+        0.11557356419660654
+      ],
+      "bootstrap_95_interval": [
+        0.0410791541952491,
+        0.10740812288291603
+      ],
+      "one_sided_yield_lower95": 0.04701154204076028
+    },
+    "native_raw_tuned": {
+      "mean_yield_difference_t_ha": 0.007803465681775773,
+      "year_means": [
+        0.04461141446362168,
+        0.027909673294052695,
+        -0.0057028089120153185,
+        -0.022400633702150802,
+        0.04438920783456387,
+        -0.02304602494062813,
+        -0.011136568265013599
+      ],
+      "bootstrap_95_interval": [
+        -0.012087341326150719,
+        0.029396183126137693
+      ],
+      "one_sided_yield_lower95": -0.00911008394526799
+    },
+    "native_forecast_tuned": {
+      "mean_yield_difference_t_ha": -0.017562574098736575,
+      "year_means": [
+        -0.01447848173339139,
+        -0.001279855605329061,
+        -0.03948367417447566,
+        -0.008855847683150841,
+        -0.011743471297857985,
+        -0.02756906375375993,
+        -0.019527624443191154
+      ],
+      "bootstrap_95_interval": [
+        -0.02662217010984261,
+        -0.009144395104285365
+      ],
+      "one_sided_yield_lower95": -0.02510351372221845
+    }
+  },
+  "resampling": "10,000 paired weather-year cluster resamples. The seven years are the resampling units."
+}

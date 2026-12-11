@@ -1,0 +1,49 @@
+{
+  "domain_id": "D07",
+  "panel": {
+    "scope": "Aggregate synthetic digital twin. The source assigns the same chosen capabilities to its matched conventional label.",
+    "seeds": [
+      20261210,
+      20261211,
+      20261212
+    ],
+    "shifts": 180,
+    "hours_per_shift": 8,
+    "source_policies": {
+      "silo_decentralized": [],
+      "standard_integrated": [
+        "discharge_cell",
+        "ed_pod",
+        "workforce_float"
+      ],
+      "bcso_structural": [
+        "clinical_documentation_integrity",
+        "discharge_cell",
+        "documentation_frontload",
+        "facilities_resilience"
+      ],
+      "matched_conventional_optimizer": [
+        "clinical_documentation_integrity",
+        "discharge_cell",
+        "documentation_frontload",
+        "facilities_resilience"
+      ]
+    }
+  },
+  "source": {
+    "archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+    "envelope_sha256": "e9e5ce5663d98b0599712ff2368e995267f6c1e560b0b9a8c4cd656545cc2c4a",
+    "members_sha256": {
+      "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/cdi.py": "d90bfbad47e71cbc067041eb0436d6716167b1aa2a10bf0c71459e86909bd277",
+      "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/__init__.py": "69f13ee7d107a6ee719c766396fd9699ad3c3e24740b78b53efc2766ed26e839",
+      "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/results/BENCHMARK_RESULTS.json": "aef4107923146b460a7c3c1712a7f48e14f785a42f0b2af0212c65d8a3af211f"
+    }
+  },
+  "row_count": 48,
+  "csv_sha256": "a848e56204d147dcdc0fa4e4bdc06df77e7a2faea96c6b18f9a7d9a975c8bb06",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {},
+  "external_competitor_executed": false
+}

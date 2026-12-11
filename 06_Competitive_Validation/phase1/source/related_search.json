@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-10",
+  "scope": "Read-only, authenticated GitHub search of the two related owner repositories available through the installation. Both are private.",
+  "source_map_sha256_at_search": "d72a55fd997959c59f6eab6405ce7dce606ab41a8d31ba9ff9362bc9666f1cb9",
+  "targets": {"unmatched_source_map_rows_at_search": 23, "distinct_registered_archive_names": 21, "distinct_registered_kernel_digests": 21, "recursive_upgrade_source_digests": 24},
+  "ref_audit": {"heads": 233, "tags": 0, "distinct_branch_tip_commits": 231, "complete_recursive_trees": 231, "truncated_or_failed_trees": 0, "tree_entries_across_snapshots": 1701829, "release_assets": 0, "action_artifact_names_checked": 600, "matching_artifact_names": 0},
+  "scoped_blob_checks": {"unique_candidate_path_and_blob_versions": 40, "authenticated_text_blobs": 39, "authenticated_binary_archive_blobs": 1, "matching_registered_archive_basename_in_trees": 0, "matching_registered_kernel_basename_in_trees": 1, "matching_registered_kernel_sha256_in_trees": 0, "python_members_hashed_recursively_in_candidate_bundle": 47, "nested_zip_members_hashed": 1, "registered_domain_hash_matches": 0, "registered_structural_inventor_source_hash_matches": 0},
+  "authenticated_physenic": {
+    "related_owner_bundle_sha256": "38f4c841e5d2edb6fe1f81173e083fa82c0e6a4bfac27c15185d3b21c5b6c56b",
+    "related_owner_version": "Physenic EIC v0.4",
+    "branch_heads_with_bundle": 6,
+    "original_manuscript_bundle_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+    "original_version": "Physenic EIC v0.3",
+    "original_python_members_byte_equal_by_relative_path_in_successor": 37,
+    "original_python_members_total": 42,
+    "manuscript_modules_confirmed_byte_identical": ["ocrir/causal_discovery.py", "ocrir/global_system.py", "ocrir/unified_continuum.py", "ocrir/recursive_core.py"],
+    "causal_validation_driver_matches_original": true,
+    "public_causal_result_fixture_matches_both_archives": true,
+    "separate_structural_inventor_lineage": "The Physenic ocrir package implements the manuscript lineage. The standalone recursive upgrade is identified by its separate 24-file source digest manifest."
+  },
+  "reproduction": "With owner access, list Git refs under heads and tags for both scoped installation repositories. Retrieve each distinct branch tip through GET /git/trees/{sha}?recursive=1 and verify truncated=false. Match case-insensitive archive and kernel basenames, the 24 recursive source basenames, Physenic/OCRIR/OSRIR paths, BCSO/UBSRL documents and root readmes. Fetch candidate Git blobs by object ID. Verify git blob identities over the object prefix and raw bytes. Hash the matched source candidates, ZIP, nested ZIP and each Python member with SHA-256. Compare against both registered digest columns and the recursive source digest manifest. Locate the private branch bundle by the recorded SHA-256, then compare original manuscript members after stripping the outermost release directory.",
+  "limits": "The authenticated search index was unavailable for both repositories. Branch-tip path inventories are complete. Content inspection covered the listed candidates. GitHub Actions coverage concerns artifact names. Unreferenced objects, arbitrary renamed files and uninspected file contents are outside this search."
+}

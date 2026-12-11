@@ -1,0 +1,2609 @@
+{
+  "protocol_sha256": "da2bef38a56c7869c54f70362f8480fdfb46bb73d952c2b8ce93eef11b745c7b",
+  "runner_sha256": "e9bd75c66f80d1737ead658471a8d4f6437441973b23ec1307c5b72cd5e1ba4d",
+  "python": "3.14.3",
+  "source": {
+    "archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+    "loader_sha256": "9cf45fcbb695bc7d7b38d89c912c4904f05bbb7db5c11f05d24a40bf24e3cca5",
+    "members_sha256": {
+      "examples/validate_causal_learning.py": "c1fee77ddae82ed8133b9b3718c937a339b59a363dec746eda3e5a91780a3284",
+      "ocrir/__init__.py": "8b775620bfdd33e7bf25f6f00c3e5374e8d383d04501c2983ea5cf2b8a0a8893",
+      "ocrir/causal_discovery.py": "1af57548c991a78f343c2c4453cdda81bb8604674049adf0e009b391ccfb79ab",
+      "ocrir/global_system.py": "bdf13959e3ac6a873edca18e9f391dcc63bc06e504cdc3e24a3b125fdac40c1a",
+      "ocrir/epistemic.py": "4b9a579cf89e0a6e385716ef62e9a44967b06ad1955fcf17fa2d8501f6f8ad29"
+    }
+  },
+  "calibration_sha256": "2395869ee008e4a3a622a3207e4dbc1f7638448c01597e16af237ab9c1c4652a",
+  "threshold": 0.03955156046820361,
+  "summary": {
+    "evaluation_cases": 64,
+    "metrics": {
+      "native": {
+        "correct": 63,
+        "identified": 31,
+        "false_promotions": 0,
+        "wrong_hidden_pair": 0,
+        "missed_hidden": 1
+      },
+      "reference": {
+        "correct": 64,
+        "identified": 32,
+        "false_promotions": 0,
+        "wrong_hidden_pair": 0,
+        "missed_hidden": 0
+      }
+    },
+    "accuracy_pct": {
+      "native": 98.4375,
+      "reference": 100.0
+    },
+    "reference_minus_native_accuracy_pp": 1.5625,
+    "descriptive_paired_cluster_bootstrap_95pct_pp": [
+      0.0,
+      4.6875
+    ],
+    "reference_evaluation_prediction_calls": 1499904
+  },
+  "decisions": [
+    {
+      "case_id": "eb5ae033b7b6947296895ce1e655cbe2a7b3ca321c625f79cb0bd368c88aadec",
+      "transcript_sha256": "69302ba46dfb6d31342495b051120e952515a47b048fa1a27cd9b0818fa8f5fa",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "learning",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "learning",
+          "target": "reasoning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.06443801,
+          "heldout_target_error_before": 0.05344599,
+          "heldout_target_error_after": 0.00137455,
+          "heldout_global_error_before": 0.00505455,
+          "heldout_global_error_after": 0.00199152,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "reasoning",
+          0.7
+        ],
+        "baseline_sse": 1.1471317084897912,
+        "winning_sse": 0.4233419007324832,
+        "score": 0.6309561512428102,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "learning",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "7bf5e3e831638a1c963c3fdac4b7a233070106c8b12ef1eb6569c1b5c14999b4",
+      "transcript_sha256": "95a730a0c01686495837292970b7cc174287133a6010d7e99023ea4919d9eb30",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4255823555117078,
+        "winning_sse": 0.4255823555117078,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "5f1eafc89c226b5324f4e26d4c013b7bf998ff7a3439c5aff651d7e8aed34e14",
+      "transcript_sha256": "46a9e20377273ae979fc3af43ed0c62c62f3806bf5e63b21bb5cc5cd1d04de1e",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "learning",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "learning",
+          "target": "planning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.10518684,
+          "heldout_target_error_before": 0.15162818,
+          "heldout_target_error_after": 0.00355469,
+          "heldout_global_error_before": 0.01094808,
+          "heldout_global_error_after": 0.00223788,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "planning",
+          0.6
+        ],
+        "baseline_sse": 1.865349508267247,
+        "winning_sse": 0.4315608622488738,
+        "score": 0.7686434309837422,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "learning",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "f31af7c93f58ed6cfc3ee0ea332a86ae64841183846cc3c409abdce71a0d48ef",
+      "transcript_sha256": "1afee1e7b484f7858f52a1c945f6c2c1c8acfa33ba53b214419691044eccf01b",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "reasoning",
+          0.1
+        ],
+        "baseline_sse": 0.4279972741500728,
+        "winning_sse": 0.4261008769536443,
+        "score": 0.004430862790410161,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "6ffb4c6be9e54d6149bf95c3644ded46c0389e9b2e0ab4bb5fe991f7d72e130c",
+      "transcript_sha256": "2eb30f97cb9dd01753084443295f6a3a0c2df370d3badd8cb1a4d9a07d9b065e",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "learning",
+          "verification"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "learning",
+          "target": "verification",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.10481982,
+          "heldout_target_error_before": 0.11895144,
+          "heldout_target_error_after": 0.00208031,
+          "heldout_global_error_before": 0.00892714,
+          "heldout_global_error_after": 0.00205237,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "verification",
+          0.7
+        ],
+        "baseline_sse": 1.755259561308485,
+        "winning_sse": 0.4459094700589846,
+        "score": 0.7459581022156206,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "learning",
+          "verification"
+        ]
+      }
+    },
+    {
+      "case_id": "99e6820438a19b24ab2b47d2a378b34d39283f5aecf1d23020206cee52dbb521",
+      "transcript_sha256": "b97a5d1beb0de54ed196e851d6ffe9c4f1d3bbeb5cb627900d1b19226d670426",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4426968400074742,
+        "winning_sse": 0.4426968400074742,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "7d4c6d2b887029f85dee68a562048d4a2f7741cfed18c4836dda922831e880a0",
+      "transcript_sha256": "eca23e7791039217a23b032c4ac5b3b7596681db2f1baec9ce7369920dbf23f4",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "learning",
+          "action_delivery"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "learning",
+          "target": "action_delivery",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.08247657,
+          "heldout_target_error_before": 0.10000144,
+          "heldout_target_error_after": 0.00313489,
+          "heldout_global_error_before": 0.0081128,
+          "heldout_global_error_after": 0.00241477,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "action_delivery",
+          0.7
+        ],
+        "baseline_sse": 1.4795465203070408,
+        "winning_sse": 0.4318444999662605,
+        "score": 0.7081237432962617,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "learning",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "e197d8ee83556a17f6c380ed94e94aee5223824c9de716c7f5d406f84ebb5387",
+      "transcript_sha256": "da1aa8adab6699215bf1740b7553e3db1286bbece7fdb091c67f15fb9058eb2b",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "evidence",
+          0.1
+        ],
+        "baseline_sse": 0.42794754575993355,
+        "winning_sse": 0.4252485717387282,
+        "score": 0.006306787006834206,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "54d1c05db88b77e45b2e3d1ee2276b85a5fc77d25b0fc446293ddfeffaa4e43e",
+      "transcript_sha256": "91edeb2088d84a3093755d96e1c0cc8bd13c2e87027397a3ae96572cc9088fcd",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "coordination",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "coordination",
+          "target": "meta_learning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.04859589,
+          "heldout_target_error_before": 0.06917207,
+          "heldout_target_error_after": 0.00185938,
+          "heldout_global_error_before": 0.00598491,
+          "heldout_global_error_after": 0.00202534,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "meta_learning",
+          0.7
+        ],
+        "baseline_sse": 1.0826974598264794,
+        "winning_sse": 0.4246795709462186,
+        "score": 0.6077578578467518,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "coordination",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "3f817c25a03324a229ec1da78030fff160dd9896bdf293debb7732d26a21be75",
+      "transcript_sha256": "5ecdcc0e4024553d2610cdfb5349bbbf5af487bf05429e2701022ab4f54a412b",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "evidence",
+          0.1
+        ],
+        "baseline_sse": 0.4280094063940034,
+        "winning_sse": 0.4163962717313751,
+        "score": 0.027132895887661535,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "3845bf2728d042f155c6d3af619f43a460c2798a74e6cb93d6fddef415b37202",
+      "transcript_sha256": "3496ad91ed8a6f8e7b435037dcd7b4a0d1dfcde96aa488f3b0a68a9f6e0c5353",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "coordination",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "coordination",
+          "target": "reasoning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.04319794,
+          "heldout_target_error_before": 0.02275923,
+          "heldout_target_error_after": 0.00203375,
+          "heldout_global_error_before": 0.00310338,
+          "heldout_global_error_after": 0.00188424,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "reasoning",
+          0.6
+        ],
+        "baseline_sse": 0.8435184710552821,
+        "winning_sse": 0.4149703573731099,
+        "score": 0.508048286300166,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "coordination",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "eb1f2c8d34639b0365586666b5ea10697f0de19314504806191e89c733240836",
+      "transcript_sha256": "0c931da8ce4b8605f7f1c7cf770fdb7f171ba78bdcbb7f50fa1c60948ec52e11",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "recovery",
+          0.1
+        ],
+        "baseline_sse": 0.41316044948638075,
+        "winning_sse": 0.4034696103167018,
+        "score": 0.023455389260337196,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "b355a14f93527e835b3b202a6e43e49b318804639294f4a298e8bdef42f99b65",
+      "transcript_sha256": "56b20afc22cba42c496504926d5a908ab8c8524bd1721f0d5c3bad530b56edde",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "coordination",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "coordination",
+          "target": "planning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.08322043,
+          "heldout_target_error_before": 0.09710219,
+          "heldout_target_error_after": 0.00117611,
+          "heldout_global_error_before": 0.00804686,
+          "heldout_global_error_after": 0.00240415,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "planning",
+          0.7
+        ],
+        "baseline_sse": 1.5317004913180674,
+        "winning_sse": 0.4813413066359439,
+        "score": 0.6857471095920735,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "coordination",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "fb441a39fe2c188785341b1bd094bbbdbf150c555c0029fa8a852f124a444214",
+      "transcript_sha256": "a619240ed579d1b49aef3a3fcd1791118a014cb12b45127eb2efe25ccd8b6218",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.47785557833714626,
+        "winning_sse": 0.47785557833714626,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "e261a3ac5a3dbc769180254dd061fed4d09d6d2dbbe4657fa993bb30971f4465",
+      "transcript_sha256": "c3c74bd0d35c36656658278ad1b0f9144a6ab9cded8a570ac379977eba9c0565",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "coordination",
+          "learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "coordination",
+          "target": "learning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.03236959,
+          "heldout_target_error_before": 0.0844337,
+          "heldout_target_error_after": 0.00208125,
+          "heldout_global_error_before": 0.00661194,
+          "heldout_global_error_after": 0.00176768,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "learning",
+          0.7
+        ],
+        "baseline_sse": 0.9992742703631663,
+        "winning_sse": 0.4109077836747957,
+        "score": 0.5887937917930586,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "coordination",
+          "learning"
+        ]
+      }
+    },
+    {
+      "case_id": "d8d8a58f05d94d553f25b89640325a0da8ef6d95a4cb736ab2040f65829e80b9",
+      "transcript_sha256": "e61ea1384dc3d7d7d0efb6f96013b2b40e9bf609b6582d4b272b86a0d491c37f",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4118329930643653,
+        "winning_sse": 0.4118329930643653,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "977c234f0d4ee1782179e7175de8c5ddc6f9180c9f5ad3ea71742f732a54c3bd",
+      "transcript_sha256": "1fda95f9f1a7d6edc8febd6cef40fc2c1f2a3e233140816e619016196636d947",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "coordination",
+          "verification"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "coordination",
+          "target": "verification",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.04457518,
+          "heldout_target_error_before": 0.03565719,
+          "heldout_target_error_after": 0.00357411,
+          "heldout_global_error_before": 0.0040472,
+          "heldout_global_error_after": 0.00215996,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "coordination",
+          "verification",
+          0.6
+        ],
+        "baseline_sse": 0.8950483397084745,
+        "winning_sse": 0.4101145889803586,
+        "score": 0.5417961569383652,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "coordination",
+          "verification"
+        ]
+      }
+    },
+    {
+      "case_id": "64686c4c6a8e5d3fc7e091370f0231dd44cd209b22730b1a31e83af02c68f539",
+      "transcript_sha256": "779800e072896f8b2faacbf62e8f88b123c56c4bec8bcbfed98a18561aeceb98",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.413841633642368,
+        "winning_sse": 0.413841633642368,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "53ca2d70ac5c5ac02f5f36baa7f328f7c84cf5500ba86630023e3a3a9e7d2d50",
+      "transcript_sha256": "8c0bb250e06a0e7427baf08947fae0735a177e1e2108f7313ba04ac0eb2d02a8",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "recovery",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "recovery",
+          "target": "meta_learning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.02633832,
+          "heldout_target_error_before": 0.03687412,
+          "heldout_target_error_after": 0.00114081,
+          "heldout_global_error_before": 0.00435406,
+          "heldout_global_error_after": 0.0022521,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "meta_learning",
+          0.6
+        ],
+        "baseline_sse": 0.7864234382419687,
+        "winning_sse": 0.4327836253959872,
+        "score": 0.44968117129944024,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "recovery",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "041c3610d620ea332f952159fe5641352c96a62373a5299c62df6898ed1ae90c",
+      "transcript_sha256": "26a51b76e026b3c9caa109ec88ebe8c01597fe7de046f6257e6d66af26bd7447",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "governance",
+          0.1
+        ],
+        "baseline_sse": 0.43284349017951324,
+        "winning_sse": 0.4182357016700696,
+        "score": 0.03374843064726541,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "fbaf207bf77855cb244636c92c2552bd8d115922222795d10879479eca5881bb",
+      "transcript_sha256": "f20f5fba70673ebc291fa3dfcfbf15ef8ab5b0489ac85ab92630e584d8a98d67",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "recovery",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "recovery",
+          "target": "reasoning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.01583403,
+          "heldout_target_error_before": 0.04409419,
+          "heldout_target_error_after": 0.00281205,
+          "heldout_global_error_before": 0.00434673,
+          "heldout_global_error_after": 0.00191837,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "reasoning",
+          0.7
+        ],
+        "baseline_sse": 0.7314590469977058,
+        "winning_sse": 0.4396582375314595,
+        "score": 0.3989297974561268,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "recovery",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "169a42fdd6a401d0aed28fa6f1f7e092f5dccb062a43f0273385b784209b5366",
+      "transcript_sha256": "145a6e389375baa1afbfad682a8f92f5a80e37b517341e56e30ec56ecb435a38",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "causal_model",
+          0.1
+        ],
+        "baseline_sse": 0.43877933531587215,
+        "winning_sse": 0.42936865047897294,
+        "score": 0.021447420330596417,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "a86ec8c9c9570cefea5af2244b5336f7fe35b563ecd0cbf444f4318174a88ac5",
+      "transcript_sha256": "eb4a0f8dacc710a2d41ee82ad3dd1c990085b5a50a7c16cf6ce578cfdbb978ef",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "recovery",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "recovery",
+          "target": "planning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.04285116,
+          "heldout_target_error_before": 0.06105579,
+          "heldout_target_error_after": 0.00063618,
+          "heldout_global_error_before": 0.00555704,
+          "heldout_global_error_after": 0.00200294,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "planning",
+          0.6
+        ],
+        "baseline_sse": 0.9354973944815913,
+        "winning_sse": 0.3510096619494208,
+        "score": 0.6247881992830842,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "recovery",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "d4ec8ae1756118758def333daade249db27ec04281d916ca87118e771ff6b4f3",
+      "transcript_sha256": "1749f224a4a50ea4c9202ae67ce1851f9af70b8bda8cb066d0cf61537002751f",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "meta_learning",
+          0.1
+        ],
+        "baseline_sse": 0.353299766736507,
+        "winning_sse": 0.3506167926526148,
+        "score": 0.007594044311648678,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "8971d9fca51fc61500ec198be4d04dbd68af77790718d8c9cf725fe0542a9303",
+      "transcript_sha256": "32add72063a44d7c3a34c8cc9ccc369450ffbbab0b8ea40acc77accd94d18a48",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "recovery",
+          "verification"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "recovery",
+          "target": "verification",
+          "strength": 0.8,
+          "train_target_error_reduction": 0.04707751,
+          "heldout_target_error_before": 0.06107917,
+          "heldout_target_error_after": 0.00598767,
+          "heldout_global_error_before": 0.00524668,
+          "heldout_global_error_after": 0.00200601,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "verification",
+          0.7
+        ],
+        "baseline_sse": 1.0218629474142273,
+        "winning_sse": 0.4155440288260815,
+        "score": 0.5933466127942161,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "recovery",
+          "verification"
+        ]
+      }
+    },
+    {
+      "case_id": "bf60032a6174b8b773360cfe766470790f9f549d2c3e0997873820b3b41bb298",
+      "transcript_sha256": "d3d96479176749b78c4c3d24fb789a7743d4b39e1904bf78150e796699c9576f",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "planning",
+          0.1
+        ],
+        "baseline_sse": 0.417156412128737,
+        "winning_sse": 0.4139799459141924,
+        "score": 0.007614568833630481,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "697089a8694d99f0ef2b3c0313e4d2b19b8dfcdc63502594688308e42486c31b",
+      "transcript_sha256": "0904b2eba776a7a5dba86bda38049a2166d7959685eb96fa033ac100efb49901",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "recovery",
+          "action_delivery"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "recovery",
+          "target": "action_delivery",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.03739467,
+          "heldout_target_error_before": 0.05637267,
+          "heldout_target_error_after": 0.00179564,
+          "heldout_global_error_before": 0.00543828,
+          "heldout_global_error_after": 0.00222787,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "recovery",
+          "action_delivery",
+          0.6
+        ],
+        "baseline_sse": 0.9401926282788516,
+        "winning_sse": 0.4227271965005273,
+        "score": 0.5503823538008524,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "recovery",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "0bd305e67fb951f7ec723e79c502667438326964f028f8e4ed6d646e8fad6646",
+      "transcript_sha256": "60ecbfd95a89d8ffdcf0778121851e4645e21ee77cce22096d1adf90230b8520",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.42129738245588283,
+        "winning_sse": 0.42129738245588283,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "8fc0cf7069bcb8b182448f18642a0bed8edf64f73dde8d1ee34c21f6fe5ba6ce",
+      "transcript_sha256": "903329b1252c649d1c8b6fd1d9fad0f17c392016b7d851f745b8579d2d27acf1",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "memory",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "memory",
+          "target": "meta_learning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.09546412,
+          "heldout_target_error_before": 0.074164,
+          "heldout_target_error_after": 0.00481421,
+          "heldout_global_error_before": 0.00625064,
+          "heldout_global_error_after": 0.00217124,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "meta_learning",
+          0.6
+        ],
+        "baseline_sse": 1.5066892044530098,
+        "winning_sse": 0.46557709324315544,
+        "score": 0.6909932772683672,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "memory",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "11bd5ef6385b73a273233c57723da8ec62eb5c38f54f00edb29b9de2f7c12365",
+      "transcript_sha256": "da944e739ff52334fc5b591347be8e580d08f8560db47376b5d455216c4a4c05",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4628672634270299,
+        "winning_sse": 0.4628672634270299,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "250330f49a822ab402067185912917a1d7a803e4260d27dfe49d27e046b3a822",
+      "transcript_sha256": "50d9b96b0b155f95e118d72a3802de7611847c3c2f33dd334adec9f8d88ed07b",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "memory",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "memory",
+          "target": "planning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.11439272,
+          "heldout_target_error_before": 0.1074865,
+          "heldout_target_error_after": 0.00206446,
+          "heldout_global_error_before": 0.00784297,
+          "heldout_global_error_after": 0.00164168,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "planning",
+          0.7
+        ],
+        "baseline_sse": 1.7095484142301989,
+        "winning_sse": 0.37271853066615146,
+        "score": 0.781978370683357,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "memory",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "4b7be7c226418a6855638c88e5ea8676333e2dadc0f6cdf82c185cd7d7d3bdcd",
+      "transcript_sha256": "991b2048a31bbb0828775976dab68846b8ac6295a50ec0c0575f5c9e75b67631",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.37723838196984966,
+        "winning_sse": 0.37723838196984966,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "7b8ca1a15a1413b63594ac94f9985d402e3f396d36482d5d91db3fe53c9ddcbc",
+      "transcript_sha256": "839f84b6c8b4cb04252f5f22ccdec792d66a72201739ce2a590bbf585552e424",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "memory",
+          "learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "memory",
+          "target": "learning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.06756998,
+          "heldout_target_error_before": 0.10090097,
+          "heldout_target_error_after": 0.00108187,
+          "heldout_global_error_before": 0.00796138,
+          "heldout_global_error_after": 0.00208967,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "learning",
+          0.7
+        ],
+        "baseline_sse": 1.3852603368836833,
+        "winning_sse": 0.4454241264794992,
+        "score": 0.6784545730360428,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "memory",
+          "learning"
+        ]
+      }
+    },
+    {
+      "case_id": "b8e8c7605c90ccac6e9ad093261eb04da18742f1b9b087571f21e6568270c8c2",
+      "transcript_sha256": "8aa778b5e3698a450c559fe0a9b045ab4c185fd92e8e505f4cf4715f9066efba",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "coordination",
+          0.1
+        ],
+        "baseline_sse": 0.4449893952171749,
+        "winning_sse": 0.4418452600055706,
+        "score": 0.0070656407667194,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "d5b0e37e08c5ea2e183ecab2eaf7de3992a63f05f96edfe96ca724b7e8043b87",
+      "transcript_sha256": "dce2daeff4627c4e4fc546b47e8589e459db695cb9d7e2a801e392dda71537d9",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "memory",
+          "verification"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "memory",
+          "target": "verification",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.05044756,
+          "heldout_target_error_before": 0.09639718,
+          "heldout_target_error_after": 0.00565468,
+          "heldout_global_error_before": 0.00768837,
+          "heldout_global_error_after": 0.00235058,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "verification",
+          0.7
+        ],
+        "baseline_sse": 1.189304201152124,
+        "winning_sse": 0.4227537452503354,
+        "score": 0.6445369108754532,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "memory",
+          "verification"
+        ]
+      }
+    },
+    {
+      "case_id": "bdb302e9982aab23db937e533e29b72be5c3d7c2f85339605d87991bbe5dc674",
+      "transcript_sha256": "58dfef2afda3e8d3d83408b6a0712e87b86a6d4752aac4c52de7480d5ab979ae",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4211737683433195,
+        "winning_sse": 0.4211737683433195,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "de5f4953998fde9d1b2a2b7d1fd532e4261658e9cae0563c6fa4ddb540ea1369",
+      "transcript_sha256": "a9b6b54e2e8d4fc1b7d10805148a750febbfd7e9b170b6294390164ff27fcca3",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "memory",
+          "action_delivery"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "memory",
+          "target": "action_delivery",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.05684333,
+          "heldout_target_error_before": 0.08833221,
+          "heldout_target_error_after": 0.00224555,
+          "heldout_global_error_before": 0.00727332,
+          "heldout_global_error_after": 0.0022094,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "memory",
+          "action_delivery",
+          0.6
+        ],
+        "baseline_sse": 1.2262501792865468,
+        "winning_sse": 0.42715684323005754,
+        "score": 0.6516560401413481,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "memory",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "b561956c7c4377532c52aee792daf0f6dc9e4fe537e328959736c1b31173e60e",
+      "transcript_sha256": "a0b1fdc48a4a6e66779917a91e4ee3cdce149bcb240baf9ea20467c750f05900",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4247822749311754,
+        "winning_sse": 0.4247822749311754,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "f5ab8b80a2968e568bae46e58f9dc0542bcd81005f1fd57412acaec075b97b1b",
+      "transcript_sha256": "ad7e0b453f3503ce818042d2c1b3d684a2e35aed561c33015098eae8012a96f4",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "verification",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "verification",
+          "target": "meta_learning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.10935228,
+          "heldout_target_error_before": 0.10955949,
+          "heldout_target_error_after": 0.00117627,
+          "heldout_global_error_before": 0.00843877,
+          "heldout_global_error_after": 0.00206328,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "verification",
+          "meta_learning",
+          0.7
+        ],
+        "baseline_sse": 1.7151186472656559,
+        "winning_sse": 0.4067675312424654,
+        "score": 0.762834173664336,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "verification",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "e6fceb0890a43659d44db66a98fab5e844f08b9900de9dc07e17f3caee71cb2e",
+      "transcript_sha256": "49310cd11fb4076b6ba62fa01203250af0dd1c134540deb2816180a270da530a",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.41194946912831354,
+        "winning_sse": 0.41194946912831354,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "2b7cffc49625e9e0aa9b794dfb634b1d7a7637f1a066e114284e730b602eb25a",
+      "transcript_sha256": "20886038be206b41d4f65d90fc1928063243e0c4b7b21d4f735e27ab761eadf1",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "verification",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "verification",
+          "target": "reasoning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.02829555,
+          "heldout_target_error_before": 0.05695305,
+          "heldout_target_error_after": 0.00120962,
+          "heldout_global_error_before": 0.00522552,
+          "heldout_global_error_after": 0.00194649,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "verification",
+          "reasoning",
+          0.7
+        ],
+        "baseline_sse": 0.8580717452417236,
+        "winning_sse": 0.40873364944406504,
+        "score": 0.5236602863214864,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "verification",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "f7e36e8a9b92149d44fceffd436d69875b3b1da47c3abddf87612edb1f7958b0",
+      "transcript_sha256": "2033574e9b9405ef9bead8c2932ce81b3e640ceced9a2a1946e82c31a10dc016",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "verification",
+          "causal_model",
+          0.1
+        ],
+        "baseline_sse": 0.41039411936408987,
+        "winning_sse": 0.40722412828487986,
+        "score": 0.007724260484341116,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "c61664521067d8bfdc662ff72e126a6f6bb618f7b22c570dd2abc28ce514dba7",
+      "transcript_sha256": "a20fa64cab175d5a686814b5e615b869bea667fe08821695e1a0d8526006c374",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "verification",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "verification",
+          "target": "planning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.09068257,
+          "heldout_target_error_before": 0.11694885,
+          "heldout_target_error_after": 0.00305751,
+          "heldout_global_error_before": 0.00899656,
+          "heldout_global_error_after": 0.00229707,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "verification",
+          "planning",
+          0.6
+        ],
+        "baseline_sse": 1.6232106581320926,
+        "winning_sse": 0.4421847866164941,
+        "score": 0.7275863213433199,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "verification",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "de804c1447e9e8e80da81e257eb6d94923f36cd0baae212f13156cfa8e22eb67",
+      "transcript_sha256": "8cc85e6f33269b3002b04aed93c54ea7fe61ef7e62dbea9556a425e1eb56f090",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.438877942069568,
+        "winning_sse": 0.438877942069568,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "3ddcef91e8b05f2e27f96be8dd98e085d2b4f800e1910d5094930b531daf9b99",
+      "transcript_sha256": "6606c2629aa2a6112992a019724a6811ed2a6f98cd24b4b30bd1cedb9fce4552",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "source": "verification",
+          "target": "action_delivery",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.06806109,
+          "heldout_target_error_before": 0.00501138,
+          "heldout_target_error_after": 0.0027943,
+          "heldout_global_error_before": 0.00218496,
+          "heldout_global_error_after": 0.00205454,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "verification",
+          "action_delivery",
+          0.6
+        ],
+        "baseline_sse": 0.9764856993500001,
+        "winning_sse": 0.4231286614715426,
+        "score": 0.5666821728641811,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "verification",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "48c241e320d20e17c289fd0266ceb08df748f9b28afbf65534c4221b7e60d3b0",
+      "transcript_sha256": "328aa04dcfde7847a9a4dda62105e22cadd74ec10fa8aa1e2730d20737aedede",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4274835537866347,
+        "winning_sse": 0.4274835537866347,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "aaa3eb4ec95374c64fca9e209a7aa486e8c5015b97bc4793fcf916606b1ef318",
+      "transcript_sha256": "0b55759455ca003eb6fff997439a09ef9c1e5d940ae9b97dbb17303f60341b2a",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "resources",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "resources",
+          "target": "meta_learning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.08168243,
+          "heldout_target_error_before": 0.01985869,
+          "heldout_target_error_after": 0.00284913,
+          "heldout_global_error_before": 0.00315211,
+          "heldout_global_error_after": 0.00215155,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "meta_learning",
+          0.6
+        ],
+        "baseline_sse": 1.1488993519893735,
+        "winning_sse": 0.42740168837765824,
+        "score": 0.6279903129568382,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "resources",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "311eeedafcfd038ad60758d712e88d1eae7cbd03b5315b5af870ca84a394ac21",
+      "transcript_sha256": "22263698188a91209af5a8cfaaf49c31b7ef1f5d457ff9a99fde5d6ed5d51a0e",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4286491595401444,
+        "winning_sse": 0.4286491595401444,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "3d325a05913ffcc42bd03343c7d7d3c69eeef8514ba59f17bde4d6778492514c",
+      "transcript_sha256": "c94497e32b265d5bf96a5f6b217f35a0474b84385e3a758aba8d3df21dab257f",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "resources",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "resources",
+          "target": "planning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.06227164,
+          "heldout_target_error_before": 0.05498014,
+          "heldout_target_error_after": 0.00116141,
+          "heldout_global_error_before": 0.0053239,
+          "heldout_global_error_after": 0.00215809,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "planning",
+          0.6
+        ],
+        "baseline_sse": 1.140999870778401,
+        "winning_sse": 0.42755184508573435,
+        "score": 0.6252831783459762,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "resources",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "24bd6de0c5110d0225c2712a2388a6b1d36e3fd758297f8c9517089c5e96a7f3",
+      "transcript_sha256": "c9669c0f7c785eb9f79ed19b2e411300696bb81093627134605e3b631ed6e4bc",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "environment",
+          0.1
+        ],
+        "baseline_sse": 0.4262248003591974,
+        "winning_sse": 0.42459496955020604,
+        "score": 0.0038238760569958537,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "47e506b79745cf72fa6a616c75b26b00a2993925ebb5473e85e5953988f6065c",
+      "transcript_sha256": "0581a6b9ccb53142b913f0b4ad6920f955ac50faf781d66ed7737af6f3b44b8f",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "resources",
+          "action_delivery"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "resources",
+          "target": "action_delivery",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.08436916,
+          "heldout_target_error_before": 0.07812052,
+          "heldout_target_error_after": 0.00322682,
+          "heldout_global_error_before": 0.00677467,
+          "heldout_global_error_after": 0.00236916,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "action_delivery",
+          0.6
+        ],
+        "baseline_sse": 1.4372934690032717,
+        "winning_sse": 0.4548084381447613,
+        "score": 0.6835660580436924,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "resources",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "96c08e086717ddf541399a7e4796aae4d80278809f2877817df91347a318f831",
+      "transcript_sha256": "029e2fb1b7b4adc5c3802a4d5507447ef9e23c98d948b4c152f8aac8fd99f870",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "resources",
+          "coordination",
+          0.1
+        ],
+        "baseline_sse": 0.45470528067808236,
+        "winning_sse": 0.4438640099912804,
+        "score": 0.02384241210182306,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "f231e0d62151d76f189c688fcaa3a167527455c28452479b446dccdff602caa1",
+      "transcript_sha256": "2ca615e4bcbb220fece5579dda56c758fab4af9de7b833b29736c9f8f1574a60",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "evidence",
+          "meta_learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "evidence",
+          "target": "meta_learning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.03458744,
+          "heldout_target_error_before": 0.02841484,
+          "heldout_target_error_after": 0.00222445,
+          "heldout_global_error_before": 0.0037882,
+          "heldout_global_error_after": 0.00224759,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "meta_learning",
+          0.6
+        ],
+        "baseline_sse": 0.8658154871662574,
+        "winning_sse": 0.48435439141091297,
+        "score": 0.44058012522256346,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "evidence",
+          "meta_learning"
+        ]
+      }
+    },
+    {
+      "case_id": "4c6028cc472e6f88f7b193e8ed506aa858f2ad3be7ad862ec35e1357ea05be5c",
+      "transcript_sha256": "91625086277b02ddd82db590ee73134ab3f1db8f692195016dac6092df4802e9",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4849595403608739,
+        "winning_sse": 0.4787909358313719,
+        "score": 0.012719833338904444,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "c34128d4f1c8e5e156c2c805aa2965057082aa7c6fdc49b829e683239907b14a",
+      "transcript_sha256": "17b223be4abbcb37287be8fd5e3e7483f8c7da810ea0fe88628fa79d642abe33",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "evidence",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "evidence",
+          "target": "reasoning",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.01779675,
+          "heldout_target_error_before": 0.03508669,
+          "heldout_target_error_after": 0.00392228,
+          "heldout_global_error_before": 0.00391484,
+          "heldout_global_error_after": 0.00208164,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "reasoning",
+          0.6
+        ],
+        "baseline_sse": 0.6974592931373922,
+        "winning_sse": 0.430427668456622,
+        "score": 0.3828633832944968,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "evidence",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "d331e8779c1a8ca6a663321d835347d90620b0a5e97c3f58ef61815fc7cc6cb2",
+      "transcript_sha256": "becead526eda5693a3f39f433287c1c96f05acb3d4c98e83586acf5e69e3a8a7",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "learning",
+          0.1
+        ],
+        "baseline_sse": 0.43239657041097246,
+        "winning_sse": 0.42424227911200185,
+        "score": 0.01885836257031442,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "c15b6147e7f9a6bb09807bedddee2a306423f3c526ad8742ee1bb65fc6053b2b",
+      "transcript_sha256": "1fb6077affc6786921e05611e6836b58935ae0e85750228afb61725104ff7d25",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "evidence",
+          "planning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "evidence",
+          "target": "planning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.06223646,
+          "heldout_target_error_before": 0.0348365,
+          "heldout_target_error_after": 0.00113181,
+          "heldout_global_error_before": 0.00387614,
+          "heldout_global_error_after": 0.00189351,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "planning",
+          0.7
+        ],
+        "baseline_sse": 1.0368808527490987,
+        "winning_sse": 0.4041704109483032,
+        "score": 0.6102055410930584,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "evidence",
+          "planning"
+        ]
+      }
+    },
+    {
+      "case_id": "f22aa01129b1c8468a4f333d4ea2f808946e45dd91d0970179344a540f7d62b8",
+      "transcript_sha256": "5f5963635d09e88b02c77d2766117706a047aa197d6b1b1f841d14a9f77a44b7",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "reasoning",
+          0.1
+        ],
+        "baseline_sse": 0.40563589318771004,
+        "winning_sse": 0.3955841045992208,
+        "score": 0.02478032333257488,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "3412588166e570fd9d55c6848d4589f4d0828997d0c0e41c448f0593b42296e4",
+      "transcript_sha256": "cadbd4d0463a156ded08f28ff2828daa387976e4e5f45babc2deb7b4bb838ef3",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "evidence",
+          "learning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "evidence",
+          "target": "learning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.04929953,
+          "heldout_target_error_before": 0.02395282,
+          "heldout_target_error_after": 0.00390552,
+          "heldout_global_error_before": 0.0029649,
+          "heldout_global_error_after": 0.00178565,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "learning",
+          0.6
+        ],
+        "baseline_sse": 0.9030247520788293,
+        "winning_sse": 0.42081117601683765,
+        "score": 0.5339981821671007,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "evidence",
+          "learning"
+        ]
+      }
+    },
+    {
+      "case_id": "3f745fbb18b80dbb0657bf7636369cd1c7a2e01697f3408fe97827107c9e1d78",
+      "transcript_sha256": "a8846811359b2365c6cb7c4f88befdb9eba68323f6fc3747eb2cebc1cda2b334",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "action_delivery",
+          "care_infrastructure",
+          0.1
+        ],
+        "baseline_sse": 0.4224321037270583,
+        "winning_sse": 0.4224321037270583,
+        "score": 0.0,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "3fd68fe866f0d72a829b9fd38f7fcaedd744de54968cee9460efd08ce6a20253",
+      "transcript_sha256": "609b331bd98f5d870779de5522d3ea57c89327817b5b7aaa7667778eff770054",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "evidence",
+          "action_delivery"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "evidence",
+          "target": "action_delivery",
+          "strength": 0.6,
+          "train_target_error_reduction": 0.06797278,
+          "heldout_target_error_before": 0.0496589,
+          "heldout_target_error_after": 0.0023925,
+          "heldout_global_error_before": 0.00512503,
+          "heldout_global_error_after": 0.00234466,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "action_delivery",
+          0.6
+        ],
+        "baseline_sse": 1.1380539903707487,
+        "winning_sse": 0.40520616055217046,
+        "score": 0.6439482098558745,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "evidence",
+          "action_delivery"
+        ]
+      }
+    },
+    {
+      "case_id": "86371e89b9a46ec82ae7611efa414ea15d119050e7cc5b3fef16d1dc28dfec2f",
+      "transcript_sha256": "68d5aad3baa75a922a8da7eeb75722257195771be19ea59966bb0c482f3a9fb5",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "evidence",
+          "knowledge",
+          0.1
+        ],
+        "baseline_sse": 0.40235288513686424,
+        "winning_sse": 0.39912650162788016,
+        "score": 0.008018790539768568,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    },
+    {
+      "case_id": "9acd7cfcf835c158ac4d4ba996178ab2ac9c739d521e93dc59193715e229ad81",
+      "transcript_sha256": "1c81a414b1ce73b6e05cee8b18daa7fb9111c250042a98eee65ad3c0367c508a",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": [
+          "learning",
+          "reasoning"
+        ],
+        "receipt": {
+          "promoted": true,
+          "source": "learning",
+          "target": "reasoning",
+          "strength": 0.7,
+          "train_target_error_reduction": 0.08231377,
+          "heldout_target_error_before": 0.05811134,
+          "heldout_target_error_after": 0.00211115,
+          "heldout_global_error_before": 0.00560949,
+          "heldout_global_error_after": 0.00231536,
+          "observations_used": 12,
+          "method": "causal candidate inferred from noisy network observations, disjoint holdout"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "reasoning",
+          0.7
+        ],
+        "baseline_sse": 1.3528795531252278,
+        "winning_sse": 0.4703686077516352,
+        "score": 0.6523204104422621,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": [
+          "learning",
+          "reasoning"
+        ]
+      }
+    },
+    {
+      "case_id": "59143f5a49230da11a9c11cfa7cdb1343f7837fc8c6cfe6d55e5fb388750102e",
+      "transcript_sha256": "c17611418614b9bc79809bfb05c17db70d943b3c0f6073975ce4579eaa0b10d4",
+      "prior_graph_sha256": "5c49f3ec2db9af1c8f9c05bc69213b2f374d95a30dec37bb4ff739f219541950",
+      "native": {
+        "pair": null,
+        "receipt": {
+          "promoted": false,
+          "reason": "no informative candidate"
+        }
+      },
+      "reference": {
+        "candidate": [
+          "learning",
+          "causal_model",
+          0.1
+        ],
+        "baseline_sse": 0.473312181333657,
+        "winning_sse": 0.4570025966374057,
+        "score": 0.03445840893064609,
+        "candidate_count": 1952,
+        "released_prediction_calls": 23436,
+        "pair": null
+      }
+    }
+  ],
+  "scoring_labels": [
+    {
+      "case_id": "eb5ae033b7b6947296895ce1e655cbe2a7b3ca321c625f79cb0bd368c88aadec",
+      "seed": 883021,
+      "hidden": true,
+      "ground_truth_pair": [
+        "learning",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "7bf5e3e831638a1c963c3fdac4b7a233070106c8b12ef1eb6569c1b5c14999b4",
+      "seed": 883021,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "5f1eafc89c226b5324f4e26d4c013b7bf998ff7a3439c5aff651d7e8aed34e14",
+      "seed": 883022,
+      "hidden": true,
+      "ground_truth_pair": [
+        "learning",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "f31af7c93f58ed6cfc3ee0ea332a86ae64841183846cc3c409abdce71a0d48ef",
+      "seed": 883022,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "6ffb4c6be9e54d6149bf95c3644ded46c0389e9b2e0ab4bb5fe991f7d72e130c",
+      "seed": 883023,
+      "hidden": true,
+      "ground_truth_pair": [
+        "learning",
+        "verification"
+      ]
+    },
+    {
+      "case_id": "99e6820438a19b24ab2b47d2a378b34d39283f5aecf1d23020206cee52dbb521",
+      "seed": 883023,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "7d4c6d2b887029f85dee68a562048d4a2f7741cfed18c4836dda922831e880a0",
+      "seed": 883024,
+      "hidden": true,
+      "ground_truth_pair": [
+        "learning",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "e197d8ee83556a17f6c380ed94e94aee5223824c9de716c7f5d406f84ebb5387",
+      "seed": 883024,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "54d1c05db88b77e45b2e3d1ee2276b85a5fc77d25b0fc446293ddfeffaa4e43e",
+      "seed": 883025,
+      "hidden": true,
+      "ground_truth_pair": [
+        "coordination",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "3f817c25a03324a229ec1da78030fff160dd9896bdf293debb7732d26a21be75",
+      "seed": 883025,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "3845bf2728d042f155c6d3af619f43a460c2798a74e6cb93d6fddef415b37202",
+      "seed": 883026,
+      "hidden": true,
+      "ground_truth_pair": [
+        "coordination",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "eb1f2c8d34639b0365586666b5ea10697f0de19314504806191e89c733240836",
+      "seed": 883026,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "b355a14f93527e835b3b202a6e43e49b318804639294f4a298e8bdef42f99b65",
+      "seed": 883027,
+      "hidden": true,
+      "ground_truth_pair": [
+        "coordination",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "fb441a39fe2c188785341b1bd094bbbdbf150c555c0029fa8a852f124a444214",
+      "seed": 883027,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "e261a3ac5a3dbc769180254dd061fed4d09d6d2dbbe4657fa993bb30971f4465",
+      "seed": 883028,
+      "hidden": true,
+      "ground_truth_pair": [
+        "coordination",
+        "learning"
+      ]
+    },
+    {
+      "case_id": "d8d8a58f05d94d553f25b89640325a0da8ef6d95a4cb736ab2040f65829e80b9",
+      "seed": 883028,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "977c234f0d4ee1782179e7175de8c5ddc6f9180c9f5ad3ea71742f732a54c3bd",
+      "seed": 883029,
+      "hidden": true,
+      "ground_truth_pair": [
+        "coordination",
+        "verification"
+      ]
+    },
+    {
+      "case_id": "64686c4c6a8e5d3fc7e091370f0231dd44cd209b22730b1a31e83af02c68f539",
+      "seed": 883029,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "53ca2d70ac5c5ac02f5f36baa7f328f7c84cf5500ba86630023e3a3a9e7d2d50",
+      "seed": 883030,
+      "hidden": true,
+      "ground_truth_pair": [
+        "recovery",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "041c3610d620ea332f952159fe5641352c96a62373a5299c62df6898ed1ae90c",
+      "seed": 883030,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "fbaf207bf77855cb244636c92c2552bd8d115922222795d10879479eca5881bb",
+      "seed": 883031,
+      "hidden": true,
+      "ground_truth_pair": [
+        "recovery",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "169a42fdd6a401d0aed28fa6f1f7e092f5dccb062a43f0273385b784209b5366",
+      "seed": 883031,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "a86ec8c9c9570cefea5af2244b5336f7fe35b563ecd0cbf444f4318174a88ac5",
+      "seed": 883032,
+      "hidden": true,
+      "ground_truth_pair": [
+        "recovery",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "d4ec8ae1756118758def333daade249db27ec04281d916ca87118e771ff6b4f3",
+      "seed": 883032,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "8971d9fca51fc61500ec198be4d04dbd68af77790718d8c9cf725fe0542a9303",
+      "seed": 883033,
+      "hidden": true,
+      "ground_truth_pair": [
+        "recovery",
+        "verification"
+      ]
+    },
+    {
+      "case_id": "bf60032a6174b8b773360cfe766470790f9f549d2c3e0997873820b3b41bb298",
+      "seed": 883033,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "697089a8694d99f0ef2b3c0313e4d2b19b8dfcdc63502594688308e42486c31b",
+      "seed": 883034,
+      "hidden": true,
+      "ground_truth_pair": [
+        "recovery",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "0bd305e67fb951f7ec723e79c502667438326964f028f8e4ed6d646e8fad6646",
+      "seed": 883034,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "8fc0cf7069bcb8b182448f18642a0bed8edf64f73dde8d1ee34c21f6fe5ba6ce",
+      "seed": 883035,
+      "hidden": true,
+      "ground_truth_pair": [
+        "memory",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "11bd5ef6385b73a273233c57723da8ec62eb5c38f54f00edb29b9de2f7c12365",
+      "seed": 883035,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "250330f49a822ab402067185912917a1d7a803e4260d27dfe49d27e046b3a822",
+      "seed": 883036,
+      "hidden": true,
+      "ground_truth_pair": [
+        "memory",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "4b7be7c226418a6855638c88e5ea8676333e2dadc0f6cdf82c185cd7d7d3bdcd",
+      "seed": 883036,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "7b8ca1a15a1413b63594ac94f9985d402e3f396d36482d5d91db3fe53c9ddcbc",
+      "seed": 883037,
+      "hidden": true,
+      "ground_truth_pair": [
+        "memory",
+        "learning"
+      ]
+    },
+    {
+      "case_id": "b8e8c7605c90ccac6e9ad093261eb04da18742f1b9b087571f21e6568270c8c2",
+      "seed": 883037,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "d5b0e37e08c5ea2e183ecab2eaf7de3992a63f05f96edfe96ca724b7e8043b87",
+      "seed": 883038,
+      "hidden": true,
+      "ground_truth_pair": [
+        "memory",
+        "verification"
+      ]
+    },
+    {
+      "case_id": "bdb302e9982aab23db937e533e29b72be5c3d7c2f85339605d87991bbe5dc674",
+      "seed": 883038,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "de5f4953998fde9d1b2a2b7d1fd532e4261658e9cae0563c6fa4ddb540ea1369",
+      "seed": 883039,
+      "hidden": true,
+      "ground_truth_pair": [
+        "memory",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "b561956c7c4377532c52aee792daf0f6dc9e4fe537e328959736c1b31173e60e",
+      "seed": 883039,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "f5ab8b80a2968e568bae46e58f9dc0542bcd81005f1fd57412acaec075b97b1b",
+      "seed": 883040,
+      "hidden": true,
+      "ground_truth_pair": [
+        "verification",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "e6fceb0890a43659d44db66a98fab5e844f08b9900de9dc07e17f3caee71cb2e",
+      "seed": 883040,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "2b7cffc49625e9e0aa9b794dfb634b1d7a7637f1a066e114284e730b602eb25a",
+      "seed": 883041,
+      "hidden": true,
+      "ground_truth_pair": [
+        "verification",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "f7e36e8a9b92149d44fceffd436d69875b3b1da47c3abddf87612edb1f7958b0",
+      "seed": 883041,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "c61664521067d8bfdc662ff72e126a6f6bb618f7b22c570dd2abc28ce514dba7",
+      "seed": 883042,
+      "hidden": true,
+      "ground_truth_pair": [
+        "verification",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "de804c1447e9e8e80da81e257eb6d94923f36cd0baae212f13156cfa8e22eb67",
+      "seed": 883042,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "3ddcef91e8b05f2e27f96be8dd98e085d2b4f800e1910d5094930b531daf9b99",
+      "seed": 883043,
+      "hidden": true,
+      "ground_truth_pair": [
+        "verification",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "48c241e320d20e17c289fd0266ceb08df748f9b28afbf65534c4221b7e60d3b0",
+      "seed": 883043,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "aaa3eb4ec95374c64fca9e209a7aa486e8c5015b97bc4793fcf916606b1ef318",
+      "seed": 883044,
+      "hidden": true,
+      "ground_truth_pair": [
+        "resources",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "311eeedafcfd038ad60758d712e88d1eae7cbd03b5315b5af870ca84a394ac21",
+      "seed": 883044,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "3d325a05913ffcc42bd03343c7d7d3c69eeef8514ba59f17bde4d6778492514c",
+      "seed": 883045,
+      "hidden": true,
+      "ground_truth_pair": [
+        "resources",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "24bd6de0c5110d0225c2712a2388a6b1d36e3fd758297f8c9517089c5e96a7f3",
+      "seed": 883045,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "47e506b79745cf72fa6a616c75b26b00a2993925ebb5473e85e5953988f6065c",
+      "seed": 883046,
+      "hidden": true,
+      "ground_truth_pair": [
+        "resources",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "96c08e086717ddf541399a7e4796aae4d80278809f2877817df91347a318f831",
+      "seed": 883046,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "f231e0d62151d76f189c688fcaa3a167527455c28452479b446dccdff602caa1",
+      "seed": 883047,
+      "hidden": true,
+      "ground_truth_pair": [
+        "evidence",
+        "meta_learning"
+      ]
+    },
+    {
+      "case_id": "4c6028cc472e6f88f7b193e8ed506aa858f2ad3be7ad862ec35e1357ea05be5c",
+      "seed": 883047,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "c34128d4f1c8e5e156c2c805aa2965057082aa7c6fdc49b829e683239907b14a",
+      "seed": 883048,
+      "hidden": true,
+      "ground_truth_pair": [
+        "evidence",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "d331e8779c1a8ca6a663321d835347d90620b0a5e97c3f58ef61815fc7cc6cb2",
+      "seed": 883048,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "c15b6147e7f9a6bb09807bedddee2a306423f3c526ad8742ee1bb65fc6053b2b",
+      "seed": 883049,
+      "hidden": true,
+      "ground_truth_pair": [
+        "evidence",
+        "planning"
+      ]
+    },
+    {
+      "case_id": "f22aa01129b1c8468a4f333d4ea2f808946e45dd91d0970179344a540f7d62b8",
+      "seed": 883049,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "3412588166e570fd9d55c6848d4589f4d0828997d0c0e41c448f0593b42296e4",
+      "seed": 883050,
+      "hidden": true,
+      "ground_truth_pair": [
+        "evidence",
+        "learning"
+      ]
+    },
+    {
+      "case_id": "3f745fbb18b80dbb0657bf7636369cd1c7a2e01697f3408fe97827107c9e1d78",
+      "seed": 883050,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "3fd68fe866f0d72a829b9fd38f7fcaedd744de54968cee9460efd08ce6a20253",
+      "seed": 883051,
+      "hidden": true,
+      "ground_truth_pair": [
+        "evidence",
+        "action_delivery"
+      ]
+    },
+    {
+      "case_id": "86371e89b9a46ec82ae7611efa414ea15d119050e7cc5b3fef16d1dc28dfec2f",
+      "seed": 883051,
+      "hidden": false,
+      "ground_truth_pair": null
+    },
+    {
+      "case_id": "9acd7cfcf835c158ac4d4ba996178ab2ac9c739d521e93dc59193715e229ad81",
+      "seed": 883052,
+      "hidden": true,
+      "ground_truth_pair": [
+        "learning",
+        "reasoning"
+      ]
+    },
+    {
+      "case_id": "59143f5a49230da11a9c11cfa7cdb1343f7837fc8c6cfe6d55e5fb388750102e",
+      "seed": 883052,
+      "hidden": false,
+      "ground_truth_pair": null
+    }
+  ],
+  "failed_executions": []
+}

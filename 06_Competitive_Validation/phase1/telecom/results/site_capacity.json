@@ -1,0 +1,55 @@
+{
+  "scope": "Within-workflow cross-stage feasibility review of archived synthetic D28 snapshots.",
+  "source": {
+    "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+    "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+    "member_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+    "capacity_gbps_per_install": 1.2,
+    "class_shares": {
+      "critical": 0.18,
+      "cacheable": 0.18,
+      "other": 0.64
+    },
+    "basis": "multilayer_engine.py lines 22 and 26 declare the installation limit and class shares. Lines 232, 238 and 240 serve the tower locally, subtract that demand from the remote queue and offer its full installation limit again as a sink. Four captured calls per snapshot are ordered critical, cache-site, cache-gateway and other."
+  },
+  "inputs_sha256": {
+    "stages.csv": "b476411d280a71e8c3fc77aa33e5ce46df3b776615895075a4fad1a799c51e58",
+    "problems.json.gz": "cb12afd9ea3de36c748e87bd542f17f6b6da432aee545cf782f82b115a3ea70d"
+  },
+  "audit_sha256": "a5fd67334ad1cb3ca66e9646b533f4066e4b3cc184719de711d93fac6705c039",
+  "native_unit_gbps": 0.0001,
+  "rounding": "Local cache consumption at a tower is min(1.2 Gb/s, admitted tower load times 0.18). The captured critical source capacity is this offered class load rounded to the nearest 0.0001 Gb/s before the cap. The audit propagates both half-unit bounds using rational arithmetic. Routed sink consumption is already integral in the native network model.",
+  "assumption": "The documented per-install 1.2 Gb/s cache limit is shared by local and remote traffic through that installation. All captured cache-sink capacities equal this limit.",
+  "snapshots": 432,
+  "site_snapshot_checks": 1200,
+  "confirmed_overages": [
+    {
+      "design": "bcso_G4_41",
+      "event": "compound",
+      "seed": 7867,
+      "hour": 0,
+      "site": "T5",
+      "routed_gbps": 1.2,
+      "capacity_gbps": 1.2,
+      "local_lower_gbps": 0.15585,
+      "local_upper_gbps": 0.15595,
+      "excess_lower_gbps": 0.15585,
+      "excess_upper_gbps": 0.15595
+    },
+    {
+      "design": "bcso_G4_41",
+      "event": "two_hit",
+      "seed": 7867,
+      "hour": 0,
+      "site": "T5",
+      "routed_gbps": 1.2,
+      "capacity_gbps": 1.2,
+      "local_lower_gbps": 0.14965,
+      "local_upper_gbps": 0.14975,
+      "excess_lower_gbps": 0.14965,
+      "excess_upper_gbps": 0.14975
+    }
+  ],
+  "uncertain_overages_from_rounding": [],
+  "consequence": "Each stage can be independently optimal while their combined cache use exceeds the installation rating. Re-optimization with explicit shared residual capacity is needed to quantify the change in end-to-end service."
+}

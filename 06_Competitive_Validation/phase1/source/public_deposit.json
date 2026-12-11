@@ -1,0 +1,98 @@
+{
+  "url": "https://sandbox.zenodo.org/api/records/642586",
+  "record_id": 642586,
+  "doi": "10.5072/zenodo.642586",
+  "record_type": "Zenodo Sandbox",
+  "files": [
+    {
+      "key": "ORIGINAL_STATS_OUTPUT.txt",
+      "size": 238,
+      "checksum": "md5:3a20fcb5c21af65a56190b3be8f618d9"
+    },
+    {
+      "key": "reproduce_reported_eic_results.py",
+      "size": 2793,
+      "checksum": "md5:c4c853416241f5ef8a82f8cf7bf69b10"
+    },
+    {
+      "key": "FILE_MANIFEST.json",
+      "size": 5362,
+      "checksum": "md5:573202437acb2d41b006fc34bb1f3cc0"
+    },
+    {
+      "key": "Domain_Source_Crosswalk.csv",
+      "size": 8283,
+      "checksum": "md5:f4504b1728c76c7554cb2f3c3a6624b8"
+    },
+    {
+      "key": "causal_discovery_validation.json",
+      "size": 23712,
+      "checksum": "md5:9bec790ef159810fdf1b0e4622dbf2d1"
+    },
+    {
+      "key": "controller_summary_original.txt",
+      "size": 1647,
+      "checksum": "md5:f972ec6c13dd9da6c57ca14a9dbba32b"
+    },
+    {
+      "key": "RECALCULATION_OUTPUT.txt",
+      "size": 926,
+      "checksum": "md5:953a7d207d02f0d550db10b406437afa"
+    },
+    {
+      "key": "Endogenous_Intelligence_Continuum_Corrected_2026.pdf",
+      "size": 717772,
+      "checksum": "md5:b242cc5e0c17c0a1f5b81d8bd31f2a05"
+    },
+    {
+      "key": "README.md",
+      "size": 7310,
+      "checksum": "md5:454ed651720abdf1334ae3cc3fb988c2"
+    },
+    {
+      "key": "CITATION.cff",
+      "size": 543,
+      "checksum": "md5:2fb204fdd03f9721da636a80b8fbb033"
+    },
+    {
+      "key": "Rights_and_Access.md",
+      "size": 1291,
+      "checksum": "md5:d20807b694bcf52198ec29e4682edd4f"
+    },
+    {
+      "key": "SHA256SUMS.txt",
+      "size": 3237,
+      "checksum": "md5:f00d539cba60933d2ef558a5c469816c"
+    },
+    {
+      "key": "Data_Dictionary_and_Methods.md",
+      "size": 2318,
+      "checksum": "md5:f56834d06cc11b0f3f078fa7ae2c6768"
+    },
+    {
+      "key": "calculate_statistics.py",
+      "size": 585,
+      "checksum": "md5:5776a425968e21b75208f9aaca386acb"
+    },
+    {
+      "key": "Thirty_Domain_Atlas.csv",
+      "size": 5002,
+      "checksum": "md5:54d4e18645e2dc7b4637a5f563795907"
+    },
+    {
+      "key": "Supplement_S1.pdf",
+      "size": 197086,
+      "checksum": "md5:eea972db5eeaecf2cfbf0a6da20bea4b"
+    },
+    {
+      "key": "trial_values.csv",
+      "size": 1811,
+      "checksum": "md5:3d8f3bdc43e36ac948134748c03fed55"
+    },
+    {
+      "key": "unified_comparison.json",
+      "size": 8738,
+      "checksum": "md5:f9ae29a490f15eb0c3008e4b89e5334f"
+    }
+  ]
+}

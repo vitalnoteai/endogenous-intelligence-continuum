@@ -1,0 +1,283 @@
+{
+  "D06": {
+    "paired_equal_rows_excluding_policy_label": 120,
+    "episode_count": 120,
+    "policy_results": {
+      "cement_heavy": {
+        "selected": 120,
+        "met_strength_target": 101,
+        "means_if_selected": {
+          "gwp_proxy": 413.9733091666667,
+          "cost_proxy": 93.18837,
+          "water_kg_m3": 183.20833333333334
+        }
+      },
+      "conventional_carbon": {
+        "selected": 120,
+        "met_strength_target": 75,
+        "means_if_selected": {
+          "gwp_proxy": 216.1442409166667,
+          "cost_proxy": 100.52179083333334,
+          "water_kg_m3": 165.33083333333335
+        }
+      },
+      "bcso_recovery": {
+        "selected": 120,
+        "met_strength_target": 100,
+        "means_if_selected": {
+          "gwp_proxy": 247.4844165,
+          "cost_proxy": 104.06113583333334,
+          "water_kg_m3": 164.19666666666666
+        }
+      },
+      "matched_conventional_robust": {
+        "selected": 120,
+        "met_strength_target": 100,
+        "means_if_selected": {
+          "gwp_proxy": 247.4844165,
+          "cost_proxy": 104.06113583333334,
+          "water_kg_m3": 164.19666666666666
+        }
+      }
+    }
+  },
+  "D07": {
+    "paired_equal_rows_excluding_policy_label": 12,
+    "scenario_seed_pairs": 12,
+    "policy_means": {
+      "silo_decentralized": {
+        "lab_wait_test_shifts": 413.287,
+        "safety_exposure_index": 250.86916666666667,
+        "overtime_hours": 2254.968083333333,
+        "net_contribution_usd": -842765.8416666667
+      },
+      "standard_integrated": {
+        "lab_wait_test_shifts": 5652.526666666667,
+        "safety_exposure_index": 81.11558333333333,
+        "overtime_hours": 560.38525,
+        "net_contribution_usd": 356935.3908333333
+      },
+      "bcso_structural": {
+        "lab_wait_test_shifts": 24.183833333333332,
+        "safety_exposure_index": 1.8116666666666668,
+        "overtime_hours": 125.42383333333333,
+        "net_contribution_usd": 1474324.9625
+      },
+      "matched_conventional_optimizer": {
+        "lab_wait_test_shifts": 24.183833333333332,
+        "safety_exposure_index": 1.8116666666666668,
+        "overtime_hours": 125.42383333333333,
+        "net_contribution_usd": 1474324.9625
+      }
+    }
+  },
+  "D24": {
+    "seeds_per_scenario": 3,
+    "scenario_means": {
+      "nominal": {
+        "Contemporary_BNR": {
+          "compliant_hours_pct": 99.10714285714286,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.12290545619937816,
+          "annualized_full_cost_usd_m3": 0.5538036882710087,
+          "capex_million_usd": 94.40141666666668
+        },
+        "Contemporary_BNR_MBR": {
+          "compliant_hours_pct": 99.10714285714286,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.5244846184880275,
+          "annualized_full_cost_usd_m3": 0.6560263651456844,
+          "capex_million_usd": 108.5695
+        },
+        "G0_vascular_018": {
+          "compliant_hours_pct": 59.92063492063492,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.08765033594496005,
+          "annualized_full_cost_usd_m3": 0.5595405532474741,
+          "capex_million_usd": 96.01807577893655
+        },
+        "G1_vascular_025": {
+          "compliant_hours_pct": 97.02380952380952,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.41379824280535515,
+          "annualized_full_cost_usd_m3": 0.6741724891294466,
+          "capex_million_usd": 117.10475224901542
+        },
+        "G2_vascular_057": {
+          "compliant_hours_pct": 99.10714285714286,
+          "throughput_m3_d": 50054.23377143769,
+          "net_energy_kwh_m3": 0.42758482181828816,
+          "annualized_full_cost_usd_m3": 0.690808929687937,
+          "capex_million_usd": 121.66628476665029
+        },
+        "G3_feedback_021": {
+          "compliant_hours_pct": 99.40476190476191,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.11752195988573433,
+          "annualized_full_cost_usd_m3": 0.6415470184188979,
+          "capex_million_usd": 118.73493237372388
+        },
+        "G4_feedback_000": {
+          "compliant_hours_pct": 99.10714285714286,
+          "throughput_m3_d": 50054.233771437684,
+          "net_energy_kwh_m3": 0.13531920823518462,
+          "annualized_full_cost_usd_m3": 0.6216529971762023,
+          "capex_million_usd": 113.07855744837765
+        }
+      },
+      "compound": {
+        "Contemporary_BNR": {
+          "compliant_hours_pct": 29.365079365079364,
+          "throughput_m3_d": 57335.78282901485,
+          "net_energy_kwh_m3": 0.08677758812585,
+          "annualized_full_cost_usd_m3": 0.5532265282422623,
+          "capex_million_usd": 94.40141666666668
+        },
+        "Contemporary_BNR_MBR": {
+          "compliant_hours_pct": 32.93650793650794,
+          "throughput_m3_d": 56434.10028921904,
+          "net_energy_kwh_m3": 0.49870019872078997,
+          "annualized_full_cost_usd_m3": 0.6569152061138458,
+          "capex_million_usd": 108.5695
+        },
+        "G0_vascular_018": {
+          "compliant_hours_pct": 9.126984126984127,
+          "throughput_m3_d": 57811.907550364456,
+          "net_energy_kwh_m3": 0.037673062759848996,
+          "annualized_full_cost_usd_m3": 0.5592500480876346,
+          "capex_million_usd": 96.01807577893655
+        },
+        "G1_vascular_025": {
+          "compliant_hours_pct": 6.15079365079365,
+          "throughput_m3_d": 56456.110677047465,
+          "net_energy_kwh_m3": 0.37250595785763185,
+          "annualized_full_cost_usd_m3": 0.6729481919148947,
+          "capex_million_usd": 117.10475224901542
+        },
+        "G2_vascular_057": {
+          "compliant_hours_pct": 32.63888888888889,
+          "throughput_m3_d": 56235.683410374964,
+          "net_energy_kwh_m3": 0.3996468692857254,
+          "annualized_full_cost_usd_m3": 0.6911807529336578,
+          "capex_million_usd": 121.66628476665029
+        },
+        "G3_feedback_021": {
+          "compliant_hours_pct": 65.37698412698413,
+          "throughput_m3_d": 57596.09078420953,
+          "net_energy_kwh_m3": 0.09557371595783136,
+          "annualized_full_cost_usd_m3": 0.6438734471585988,
+          "capex_million_usd": 118.73493237372388
+        },
+        "G4_feedback_000": {
+          "compliant_hours_pct": 65.17857142857143,
+          "throughput_m3_d": 57375.905839550665,
+          "net_energy_kwh_m3": 0.11639161195444302,
+          "annualized_full_cost_usd_m3": 0.6236004933042354,
+          "capex_million_usd": 113.07855744837765
+        }
+      },
+      "second_hit": {
+        "Contemporary_BNR": {
+          "compliant_hours_pct": 52.08333333333333,
+          "throughput_m3_d": 53621.94646165431,
+          "net_energy_kwh_m3": 0.10864897525853065,
+          "annualized_full_cost_usd_m3": 0.5541039067231739,
+          "capex_million_usd": 94.40141666666668
+        },
+        "Contemporary_BNR_MBR": {
+          "compliant_hours_pct": 75.49603174603175,
+          "throughput_m3_d": 53145.191122386525,
+          "net_energy_kwh_m3": 0.516867522281663,
+          "annualized_full_cost_usd_m3": 0.6572604310860362,
+          "capex_million_usd": 108.5695
+        },
+        "G0_vascular_018": {
+          "compliant_hours_pct": 25.3968253968254,
+          "throughput_m3_d": 53904.234574441136,
+          "net_energy_kwh_m3": 0.0645233473599059,
+          "annualized_full_cost_usd_m3": 0.559650916249051,
+          "capex_million_usd": 96.01807577893655
+        },
+        "G1_vascular_025": {
+          "compliant_hours_pct": 30.853174603174605,
+          "throughput_m3_d": 53196.04107697919,
+          "net_energy_kwh_m3": 0.39496377601101407,
+          "annualized_full_cost_usd_m3": 0.6738155297466717,
+          "capex_million_usd": 117.10475224901542
+        },
+        "G2_vascular_057": {
+          "compliant_hours_pct": 74.90079365079364,
+          "throughput_m3_d": 53075.9329271147,
+          "net_energy_kwh_m3": 0.4178669713566589,
+          "annualized_full_cost_usd_m3": 0.6916248628590977,
+          "capex_million_usd": 121.66628476665029
+        },
+        "G3_feedback_021": {
+          "compliant_hours_pct": 83.6309523809524,
+          "throughput_m3_d": 53830.31350810185,
+          "net_energy_kwh_m3": 0.10847612973963544,
+          "annualized_full_cost_usd_m3": 0.6431448834575311,
+          "capex_million_usd": 118.73493237372388
+        },
+        "G4_feedback_000": {
+          "compliant_hours_pct": 80.05952380952381,
+          "throughput_m3_d": 53704.99142052214,
+          "net_energy_kwh_m3": 0.12799339057781733,
+          "annualized_full_cost_usd_m3": 0.6230653516696988,
+          "capex_million_usd": 113.07855744837765
+        }
+      },
+      "load_ramp": {
+        "Contemporary_BNR": {
+          "compliant_hours_pct": 94.14682539682539,
+          "throughput_m3_d": 49509.48273979142,
+          "net_energy_kwh_m3": 0.12156631861834728,
+          "annualized_full_cost_usd_m3": 0.5545066868667128,
+          "capex_million_usd": 94.40141666666668
+        },
+        "Contemporary_BNR_MBR": {
+          "compliant_hours_pct": 95.53571428571429,
+          "throughput_m3_d": 49509.48273979142,
+          "net_energy_kwh_m3": 0.5228071701650135,
+          "annualized_full_cost_usd_m3": 0.656687372635006,
+          "capex_million_usd": 108.5695
+        },
+        "G0_vascular_018": {
+          "compliant_hours_pct": 56.34920634920635,
+          "throughput_m3_d": 49509.48273979142,
+          "net_energy_kwh_m3": 0.08361536267648571,
+          "annualized_full_cost_usd_m3": 0.5600278624115205,
+          "capex_million_usd": 96.01807577893655
+        },
+        "G1_vascular_025": {
+          "compliant_hours_pct": 69.14682539682539,
+          "throughput_m3_d": 49470.030595042845,
+          "net_energy_kwh_m3": 0.40996241428953517,
+          "annualized_full_cost_usd_m3": 0.6745739360768115,
+          "capex_million_usd": 117.10475224901542
+        },
+        "G2_vascular_057": {
+          "compliant_hours_pct": 83.82936507936508,
+          "throughput_m3_d": 49386.965261738944,
+          "net_energy_kwh_m3": 0.42597694760581756,
+          "annualized_full_cost_usd_m3": 0.6914139142022603,
+          "capex_million_usd": 121.66628476665029
+        },
+        "G3_feedback_021": {
+          "compliant_hours_pct": 99.40476190476191,
+          "throughput_m3_d": 49509.48273979142,
+          "net_energy_kwh_m3": 0.11623667014157545,
+          "annualized_full_cost_usd_m3": 0.6423682601074107,
+          "capex_million_usd": 118.73493237372388
+        },
+        "G4_feedback_000": {
+          "compliant_hours_pct": 99.10714285714286,
+          "throughput_m3_d": 49509.48273979142,
+          "net_energy_kwh_m3": 0.13446964592138017,
+          "annualized_full_cost_usd_m3": 0.6224391494024007,
+          "capex_million_usd": 113.07855744837765
+        }
+      }
+    }
+  }
+}

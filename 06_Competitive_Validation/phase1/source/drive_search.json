@@ -1,0 +1,248 @@
+{
+  "roots": [
+    "C:\\"
+  ],
+  "unresolved_domains_at_start": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D26",
+    "D27"
+  ],
+  "method": "Exact case-insensitive basenames, including hidden names. Recurses into cloud directories, skips junctions/symlinks and leaves online-only file data unhydrated. Compares locally readable candidate bytes by SHA-256.",
+  "scope": "Current mounted Windows volume tree under the executing account. Bounded nested-container search is recorded separately.",
+  "counts": {
+    "directories_enumerated": 321404,
+    "junctions_or_symlinks_skipped": 2353,
+    "non_directory_entries_seen": 1829775,
+    "onedrive_directories_enumerated": 23467,
+    "onedrive_non_directory_entries_seen": 203567
+  },
+  "windows_errors_by_area_and_code": {
+    "$Recycle.Bin / 5": 4,
+    "PerfLogs / 5": 1,
+    "Program Files / 5": 1,
+    "ProgramData / 5": 529,
+    "Recovery / 5": 1,
+    "System Volume Information / 5": 1,
+    "Windows / 5": 44
+  },
+  "candidate_names": [
+    {
+      "basename": "agent.py",
+      "named_entries": 1,
+      "hashed_files": 1
+    },
+    {
+      "basename": "aquatic_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "aviation_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_aquatic_architecture_v6_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_autonomous_manufacturing_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_aviation_reliability_executed_v1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_battery_architecture_executed_v1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_datacenter_dev0041_executable_v1_2.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_global_supply_chain_decompensation_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_hospital_pharmacy_architecture_executed_v1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_longitudinal_care_dev0043_executed_v3.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_national_grid_science_v2_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_national_railway_decompensation_executed_v1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_organ_transplant_executed_integrated_v2.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_port_engineering_executed_dev0041.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_public_health_engineering_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_regional_disaster_resilience_decompensation_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_regional_ems_dev0042_executed_v2_1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_semiconductor_fab_engineering_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_spacecraft_life_support_executed_dev0042.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_standard_ai_agent_v1.0.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_systems_research_v3_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_urban_transportation_nervous_system_v1_executed.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "bcso_ubsrl_wildfire_ecosystem_decompensation_executed_v1.zip",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "build_semiconductor.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "datacenter_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "engine.py",
+      "named_entries": 6,
+      "hashed_files": 6
+    },
+    {
+      "basename": "engine_v2.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "execute.py",
+      "named_entries": 4,
+      "hashed_files": 4
+    },
+    {
+      "basename": "grid_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "longitudinal_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "manufacturing_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "port_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "rail_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "spacecraft_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "systems_experiment.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "transplant_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "urban_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    },
+    {
+      "basename": "wildfire_engine.py",
+      "named_entries": 0,
+      "hashed_files": 0
+    }
+  ],
+  "exact_digest_matches": [],
+  "unread_candidate_files": [],
+  "same_name_different_archive_digest": []
+}

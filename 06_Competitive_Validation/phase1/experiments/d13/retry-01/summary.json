@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-12-10T23:25:18.396132+00:00",
+  "finished_utc": "2026-12-10T23:25:18.434981+00:00",
+  "code_sha256": "0bfc860e028629e5eabf0f45d6efd7ddf22b2e3ae6f3df6787e4bc0b783ba153",
+  "shared_runner_sha256": "0864c9cc19272c68f20673f4118e2b07f12f5ae931b8484ae7262a04c9084fe4",
+  "protocol_sha256": "e7011143af77a2a6758c0b4ee3c63fb6ab6e2431e33846929aa0971587123bfc",
+  "rows": 54,
+  "retries": 2,
+  "all_statuses_pass": true,
+  "primal_pass": true,
+  "objective_agreement": true,
+  "max_objective_relative_spread": 8.298073724825394e-15
+}

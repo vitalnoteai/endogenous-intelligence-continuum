@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-12-10T23:31:40.763072+00:00",
+  "panel_sha256": "42b22b11163958cb4ad5365bf1b28a8c35347390bf45acedd951233160525a4f",
+  "case_runner_sha256": "b50bca7eb9f6fd4535a1d3c9a0ca62661d7b50051d8cf27f4fb56fe651127bdd",
+  "pinned_inputs_manifest_sha256": "e3466f0b1b3108010ef8dbbe7b2556180e51a4f546e6237d5ef487839f43047b",
+  "archived_data_sha256": "015d0e4cd4b40141905a63a11fab531a96e370dc2ef2c8ea17a528e96c5f5955",
+  "workers": 3,
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "years": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001
+  ],
+  "soils": [
+    "Loam",
+    "ClayLoam",
+    "SandyLoam"
+  ],
+  "arms": [
+    "native_raw80",
+    "native_raw_tuned",
+    "native_forecast_tuned",
+    "reserve_shortfall_tuned"
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "case_count": 84,
+  "scope": "Historical complete-weather-year re-execution; uses a reconstructed adapter; the original implementation remains owner-held."
+}

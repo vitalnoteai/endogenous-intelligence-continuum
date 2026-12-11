@@ -1,0 +1,18 @@
+{
+  "FIXED": {
+    "seconds": 1500,
+    "control_decisions": 300,
+    "route_identity": true,
+    "action_observation_matches": 181,
+    "applied_signal_matches": 1500,
+    "full_step_matches": 825
+  },
+  "MAXPRESSURE": {
+    "seconds": 1500,
+    "control_decisions": 300,
+    "route_identity": true,
+    "action_observation_matches": 293,
+    "applied_signal_matches": 1500,
+    "full_step_matches": 1433
+  }
+}

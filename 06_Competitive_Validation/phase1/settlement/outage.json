@@ -1,0 +1,83 @@
+{
+  "scope": "Post-run source diagnostic, same consortium input signal for both architectures.",
+  "source": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+  "interpretation": "The authored outage derates the star processor, but the hybrid outage excludes a node that does not exist on its topology. The common hub connects to all 16 banks on both layouts. This event cannot establish relative performance under the same physical hub failure.",
+  "rows": [
+    {
+      "design": "baseline_rtgs_lsm",
+      "scenario": "normal",
+      "seed": 240031,
+      "common_hub_id": 16,
+      "common_hub_adjacent_to_all_banks": true,
+      "excluded_node_ids": [],
+      "excluded_ids_present_in_topology": [],
+      "calls_by_excluded_ids": [
+        {
+          "nodes": [],
+          "calls": 8693
+        }
+      ],
+      "outage_window_settled": 2322,
+      "outage_window_end_backlog": 0
+    },
+    {
+      "design": "baseline_rtgs_lsm",
+      "scenario": "hub_outage",
+      "seed": 240031,
+      "common_hub_id": 16,
+      "common_hub_adjacent_to_all_banks": true,
+      "excluded_node_ids": [],
+      "excluded_ids_present_in_topology": [],
+      "calls_by_excluded_ids": [
+        {
+          "nodes": [],
+          "calls": 15392
+        }
+      ],
+      "outage_window_settled": 1717,
+      "outage_window_end_backlog": 605
+    },
+    {
+      "design": "G3_recovery_mesh",
+      "scenario": "normal",
+      "seed": 240031,
+      "common_hub_id": 16,
+      "common_hub_adjacent_to_all_banks": true,
+      "excluded_node_ids": [],
+      "excluded_ids_present_in_topology": [],
+      "calls_by_excluded_ids": [
+        {
+          "nodes": [],
+          "calls": 8703
+        }
+      ],
+      "outage_window_settled": 2322,
+      "outage_window_end_backlog": 0
+    },
+    {
+      "design": "G3_recovery_mesh",
+      "scenario": "hub_outage",
+      "seed": 240031,
+      "common_hub_id": 16,
+      "common_hub_adjacent_to_all_banks": true,
+      "excluded_node_ids": [
+        17
+      ],
+      "excluded_ids_present_in_topology": [],
+      "calls_by_excluded_ids": [
+        {
+          "nodes": [],
+          "calls": 6349
+        },
+        {
+          "nodes": [
+            17
+          ],
+          "calls": 2354
+        }
+      ],
+      "outage_window_settled": 2322,
+      "outage_window_end_backlog": 0
+    }
+  ]
+}

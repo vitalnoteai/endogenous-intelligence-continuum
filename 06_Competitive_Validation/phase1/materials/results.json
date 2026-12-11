@@ -1,0 +1,3306 @@
+{
+  "scope": "D06 incumbent strength estimator and downstream constrained recipe selection against upstream LightGBM on the same historical 28-day laboratory records.",
+  "source": {
+    "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "envelope_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "members_sha256": {
+      "BCSO_UBSRL_Materials_Design_v7/materials_engine.py": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "BCSO_UBSRL_Materials_Design_v7/data/uci_concrete_28d.csv": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c"
+    }
+  },
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "lightgbm": "4.7.0",
+  "protocol_sha256": "f82868ff38a5707a84abe3a0d328d7c24755ea5ef56abf8528d0b872b08ec4c8",
+  "train_validation_test_rows": [
+    253,
+    88,
+    84
+  ],
+  "validation": {
+    "native": {
+      "extra_trees": {
+        "mae_val_mpa": 5.509472303560781
+      },
+      "random_forest": {
+        "mae_val_mpa": 5.308427100118243
+      },
+      "hist_gradient_boosting": {
+        "mae_val_mpa": 4.447660965677003
+      },
+      "knn7": {
+        "mae_val_mpa": 6.206683233377103
+      }
+    },
+    "selected_native": "hist_gradient_boosting",
+    "native_margin": 4.211830145051224,
+    "lightgbm_mae": [
+      4.674627293241101,
+      4.495763769137064,
+      4.71670079702891,
+      4.682638214742642
+    ],
+    "selected_preset_index": 1,
+    "lightgbm_margin": 5.9361139474806155
+  },
+  "test_predictions": [
+    {
+      "source_row": 1,
+      "group": "540.0|0.0|0.0|162.0|2.5|1055.0|676.0",
+      "lab_mpa": 61.89,
+      "native_mpa": 59.838620719030345,
+      "lightgbm_mpa": 63.21427264672318
+    },
+    {
+      "source_row": 12,
+      "group": "485.0|0.0|0.0|146.0|0.0|1120.0|800.0",
+      "lab_mpa": 71.99,
+      "native_mpa": 50.44591114934576,
+      "lightgbm_mpa": 49.48011194514773
+    },
+    {
+      "source_row": 16,
+      "group": "425.0|106.3|0.0|151.4|18.6|936.0|803.7",
+      "lab_mpa": 61.8,
+      "native_mpa": 57.56120824368049,
+      "lightgbm_mpa": 58.13156442880252
+    },
+    {
+      "source_row": 17,
+      "group": "375.0|93.8|0.0|126.6|23.4|852.1|992.6",
+      "lab_mpa": 56.7,
+      "native_mpa": 52.41169481296584,
+      "lightgbm_mpa": 52.44399622401118
+    },
+    {
+      "source_row": 24,
+      "group": "318.8|212.5|0.0|155.7|14.3|852.1|880.4",
+      "lab_mpa": 55.5,
+      "native_mpa": 63.73059233493406,
+      "lightgbm_mpa": 68.58432277805392
+    },
+    {
+      "source_row": 33,
+      "group": "389.9|189.0|0.0|145.9|22.0|944.7|755.8",
+      "lab_mpa": 74.5,
+      "native_mpa": 62.27434122129862,
+      "lightgbm_mpa": 66.09053080991158
+    },
+    {
+      "source_row": 35,
+      "group": "337.9|189.0|0.0|174.9|9.5|944.7|755.8",
+      "lab_mpa": 49.9,
+      "native_mpa": 66.84500140718532,
+      "lightgbm_mpa": 67.29685638739117
+    },
+    {
+      "source_row": 40,
+      "group": "212.1|0.0|121.6|180.3|5.7|1057.6|779.3",
+      "lab_mpa": 24.9,
+      "native_mpa": 30.286792218420132,
+      "lightgbm_mpa": 28.358053989862743
+    },
+    {
+      "source_row": 41,
+      "group": "230.0|0.0|118.3|195.5|4.6|1029.4|758.6",
+      "lab_mpa": 24.48,
+      "native_mpa": 28.139984611771055,
+      "lightgbm_mpa": 27.25726212079475
+    },
+    {
+      "source_row": 47,
+      "group": "229.7|0.0|118.2|195.2|6.1|1028.1|757.6",
+      "lab_mpa": 24.54,
+      "native_mpa": 30.30302517455565,
+      "lightgbm_mpa": 28.58280472319877
+    },
+    {
+      "source_row": 50,
+      "group": "212.5|0.0|100.4|159.3|8.7|1007.8|903.6",
+      "lab_mpa": 31.64,
+      "native_mpa": 38.56257427832199,
+      "lightgbm_mpa": 35.12594076230014
+    },
+    {
+      "source_row": 51,
+      "group": "212.6|0.0|100.4|159.4|10.4|1003.8|903.8",
+      "lab_mpa": 37.4,
+      "native_mpa": 40.63047916820281,
+      "lightgbm_mpa": 35.88181744693198
+    },
+    {
+      "source_row": 56,
+      "group": "181.4|0.0|167.0|169.6|7.6|1055.6|777.8",
+      "lab_mpa": 27.77,
+      "native_mpa": 24.719482294563907,
+      "lightgbm_mpa": 24.273126344711887
+    },
+    {
+      "source_row": 57,
+      "group": "182.0|45.2|122.0|170.2|8.2|1059.4|780.7",
+      "lab_mpa": 31.27,
+      "native_mpa": 33.4004130852274,
+      "lightgbm_mpa": 26.281716260335035
+    },
+    {
+      "source_row": 61,
+      "group": "295.7|0.0|95.6|171.5|8.9|955.1|859.2",
+      "lab_mpa": 39.94,
+      "native_mpa": 36.67108482376125,
+      "lightgbm_mpa": 36.849432831292084
+    },
+    {
+      "source_row": 62,
+      "group": "251.8|0.0|99.9|146.1|12.4|1006.0|899.8",
+      "lab_mpa": 33.94,
+      "native_mpa": 48.156527805717445,
+      "lightgbm_mpa": 48.09274416463795
+    },
+    {
+      "source_row": 66,
+      "group": "275.1|0.0|121.4|159.5|9.9|1053.6|777.5",
+      "lab_mpa": 51.33,
+      "native_mpa": 51.07936269808001,
+      "lightgbm_mpa": 50.987836962201136
+    },
+    {
+      "source_row": 69,
+      "group": "213.5|0.0|174.2|154.6|11.7|1052.3|775.5",
+      "lab_mpa": 45.94,
+      "native_mpa": 38.12727678930631,
+      "lightgbm_mpa": 38.728691180984235
+    },
+    {
+      "source_row": 74,
+      "group": "376.0|0.0|0.0|214.6|0.0|1003.5|762.4",
+      "lab_mpa": 31.97,
+      "native_mpa": 29.63105640049727,
+      "lightgbm_mpa": 31.70497091198919
+    },
+    {
+      "source_row": 77,
+      "group": "315.0|137.0|0.0|145.0|5.9|1130.0|745.0",
+      "lab_mpa": 81.75,
+      "native_mpa": 48.19326975201572,
+      "lightgbm_mpa": 48.99860416484615
+    },
+    {
+      "source_row": 86,
+      "group": "450.1|50.0|0.0|200.0|3.0|1124.4|613.2",
+      "lab_mpa": 39.38,
+      "native_mpa": 49.484717345727425,
+      "lightgbm_mpa": 38.862639400261045
+    },
+    {
+      "source_row": 92,
+      "group": "516.0|0.0|0.0|162.0|8.3|801.0|802.0",
+      "lab_mpa": 41.37,
+      "native_mpa": 59.17373424130268,
+      "lightgbm_mpa": 60.34069555154448
+    },
+    {
+      "source_row": 93,
+      "group": "145.0|116.0|119.0|184.0|5.7|833.0|880.0",
+      "lab_mpa": 29.16,
+      "native_mpa": 25.58182561682042,
+      "lightgbm_mpa": 25.204390442311194
+    },
+    {
+      "source_row": 101,
+      "group": "500.0|0.0|0.0|151.0|9.0|1033.0|655.0",
+      "lab_mpa": 69.84,
+      "native_mpa": 61.86016182246016,
+      "lightgbm_mpa": 55.05554827521621
+    },
+    {
+      "source_row": 108,
+      "group": "167.0|75.4|167.0|164.0|7.9|1007.3|770.1",
+      "lab_mpa": 41.41,
+      "native_mpa": 30.43727572218301,
+      "lightgbm_mpa": 30.15524306884039
+    },
+    {
+      "source_row": 109,
+      "group": "173.8|93.4|159.9|172.3|9.7|1007.2|746.6",
+      "lab_mpa": 37.81,
+      "native_mpa": 37.474909163418694,
+      "lightgbm_mpa": 34.190035817485146
+    },
+    {
+      "source_row": 112,
+      "group": "213.5|0.0|174.2|159.2|11.7|1043.6|771.9",
+      "lab_mpa": 44.64,
+      "native_mpa": 38.22918217326215,
+      "lightgbm_mpa": 37.786632952694305
+    },
+    {
+      "source_row": 125,
+      "group": "491.0|26.0|123.0|201.0|3.9|822.0|699.0",
+      "lab_mpa": 57.92,
+      "native_mpa": 51.957063004121714,
+      "lightgbm_mpa": 50.354211080361914
+    },
+    {
+      "source_row": 127,
+      "group": "424.0|22.0|132.0|168.0|8.9|822.0|750.0",
+      "lab_mpa": 72.1,
+      "native_mpa": 62.67305897248997,
+      "lightgbm_mpa": 60.29299677976887
+    },
+    {
+      "source_row": 134,
+      "group": "480.0|0.0|0.0|192.0|0.0|936.2|712.2",
+      "lab_mpa": 43.94,
+      "native_mpa": 45.31832538448707,
+      "lightgbm_mpa": 45.038612362201185
+    },
+    {
+      "source_row": 136,
+      "group": "333.0|0.0|0.0|192.0|0.0|931.2|842.6",
+      "lab_mpa": 31.97,
+      "native_mpa": 32.76599515520272,
+      "lightgbm_mpa": 33.04992664411492
+    },
+    {
+      "source_row": 140,
+      "group": "239.6|359.4|0.0|185.7|0.0|941.6|664.3",
+      "lab_mpa": 39.44,
+      "native_mpa": 39.97714101778041,
+      "lightgbm_mpa": 42.805112277850895
+    },
+    {
+      "source_row": 153,
+      "group": "210.7|316.1|0.0|185.7|0.0|977.0|689.3",
+      "lab_mpa": 37.81,
+      "native_mpa": 37.47841286261928,
+      "lightgbm_mpa": 36.71080870677933
+    },
+    {
+      "source_row": 155,
+      "group": "238.2|158.8|0.0|185.7|0.0|1040.6|734.3",
+      "lab_mpa": 26.91,
+      "native_mpa": 26.58400887004408,
+      "lightgbm_mpa": 28.697927395508465
+    },
+    {
+      "source_row": 157,
+      "group": "252.5|0.0|0.0|185.7|0.0|1111.6|784.3",
+      "lab_mpa": 19.77,
+      "native_mpa": 17.366586207529487,
+      "lightgbm_mpa": 17.988748068680298
+    },
+    {
+      "source_row": 159,
+      "group": "186.2|124.1|0.0|185.7|0.0|1083.4|764.3",
+      "lab_mpa": 17.6,
+      "native_mpa": 22.498283827644904,
+      "lightgbm_mpa": 25.225847850769025
+    },
+    {
+      "source_row": 162,
+      "group": "236.0|0.0|0.0|194.0|0.0|968.0|885.0",
+      "lab_mpa": 18.42,
+      "native_mpa": 22.96437795707811,
+      "lightgbm_mpa": 21.59442902969455
+    },
+    {
+      "source_row": 165,
+      "group": "200.0|0.0|0.0|180.0|0.0|1125.0|845.0",
+      "lab_mpa": 12.25,
+      "native_mpa": 19.994321430072265,
+      "lightgbm_mpa": 18.528231019455173
+    },
+    {
+      "source_row": 168,
+      "group": "275.0|0.0|0.0|183.0|0.0|1088.0|808.0",
+      "lab_mpa": 24.5,
+      "native_mpa": 25.418423723196764,
+      "lightgbm_mpa": 27.051512411332595
+    },
+    {
+      "source_row": 169,
+      "group": "300.0|0.0|0.0|184.0|0.0|1075.0|795.0",
+      "lab_mpa": 26.85,
+      "native_mpa": 25.91426123046557,
+      "lightgbm_mpa": 26.504607661615825
+    },
+    {
+      "source_row": 170,
+      "group": "375.0|0.0|0.0|186.0|0.0|1038.0|758.0",
+      "lab_mpa": 38.21,
+      "native_mpa": 34.49667635796896,
+      "lightgbm_mpa": 35.17789304511169
+    },
+    {
+      "source_row": 178,
+      "group": "157.0|236.0|0.0|192.0|0.0|935.4|781.2",
+      "lab_mpa": 33.66,
+      "native_mpa": 28.11269952304409,
+      "lightgbm_mpa": 32.624547179765045
+    },
+    {
+      "source_row": 181,
+      "group": "305.3|203.5|0.0|203.5|0.0|965.4|631.0",
+      "lab_mpa": 43.38,
+      "native_mpa": 47.946669108630594,
+      "lightgbm_mpa": 41.54267348155408
+    },
+    {
+      "source_row": 195,
+      "group": "349.0|0.0|0.0|192.0|0.0|1056.0|809.0",
+      "lab_mpa": 33.61,
+      "native_mpa": 31.57534408034544,
+      "lightgbm_mpa": 33.52346282475141
+    },
+    {
+      "source_row": 203,
+      "group": "350.0|0.0|0.0|203.0|0.0|974.0|775.0",
+      "lab_mpa": 27.34,
+      "native_mpa": 29.81092072555175,
+      "lightgbm_mpa": 32.780321678180385
+    },
+    {
+      "source_row": 208,
+      "group": "295.0|0.0|0.0|185.0|0.0|1069.0|769.0",
+      "lab_mpa": 25.18,
+      "native_mpa": 23.776721637594054,
+      "lightgbm_mpa": 25.894478531193077
+    },
+    {
+      "source_row": 212,
+      "group": "349.0|0.0|0.0|192.0|0.0|1047.0|806.0",
+      "lab_mpa": 32.72,
+      "native_mpa": 32.003347349242674,
+      "lightgbm_mpa": 34.12444217352923
+    },
+    {
+      "source_row": 214,
+      "group": "339.0|0.0|0.0|185.0|0.0|1060.0|754.0",
+      "lab_mpa": 31.65,
+      "native_mpa": 33.70963242823828,
+      "lightgbm_mpa": 34.418518699913164
+    },
+    {
+      "source_row": 223,
+      "group": "522.0|0.0|0.0|146.0|0.0|896.0|896.0",
+      "lab_mpa": 74.99,
+      "native_mpa": 50.21615398263526,
+      "lightgbm_mpa": 58.266752705755195
+    },
+    {
+      "source_row": 227,
+      "group": "147.0|115.0|89.0|202.0|9.0|860.0|829.0",
+      "lab_mpa": 19.99,
+      "native_mpa": 19.14140402962463,
+      "lightgbm_mpa": 18.97678702208402
+    },
+    {
+      "source_row": 228,
+      "group": "152.0|178.0|139.0|168.0|18.0|944.0|695.0",
+      "lab_mpa": 36.35,
+      "native_mpa": 33.66243132708706,
+      "lightgbm_mpa": 34.76724745088444
+    },
+    {
+      "source_row": 232,
+      "group": "374.0|0.0|0.0|190.0|7.0|1013.0|730.0",
+      "lab_mpa": 39.05,
+      "native_mpa": 38.69372063994956,
+      "lightgbm_mpa": 39.20167261741983
+    },
+    {
+      "source_row": 233,
+      "group": "159.0|149.0|116.0|175.0|15.0|953.0|720.0",
+      "lab_mpa": 27.68,
+      "native_mpa": 29.633609687090082,
+      "lightgbm_mpa": 27.892383973156285
+    },
+    {
+      "source_row": 241,
+      "group": "366.0|187.0|0.0|191.0|7.0|824.0|757.0",
+      "lab_mpa": 65.91,
+      "native_mpa": 63.59686027712566,
+      "lightgbm_mpa": 65.23805447625838
+    },
+    {
+      "source_row": 247,
+      "group": "298.0|0.0|107.0|186.0|6.0|879.0|815.0",
+      "lab_mpa": 42.64,
+      "native_mpa": 33.64509585966826,
+      "lightgbm_mpa": 32.26522975220628
+    },
+    {
+      "source_row": 251,
+      "group": "356.0|0.0|142.0|193.0|11.0|801.0|778.0",
+      "lab_mpa": 40.87,
+      "native_mpa": 43.446368685996,
+      "lightgbm_mpa": 41.29687847927045
+    },
+    {
+      "source_row": 253,
+      "group": "322.0|149.0|0.0|186.0|8.0|951.0|709.0",
+      "lab_mpa": 52.42,
+      "native_mpa": 45.82774239140075,
+      "lightgbm_mpa": 47.46318561171418
+    },
+    {
+      "source_row": 254,
+      "group": "164.0|0.0|200.0|181.0|13.0|849.0|846.0",
+      "lab_mpa": 15.09,
+      "native_mpa": 12.939493300521184,
+      "lightgbm_mpa": 15.014929404777579
+    },
+    {
+      "source_row": 257,
+      "group": "140.0|164.0|128.0|237.0|6.0|869.0|656.0",
+      "lab_mpa": 35.23,
+      "native_mpa": 27.253106771724816,
+      "lightgbm_mpa": 27.819632049067344
+    },
+    {
+      "source_row": 258,
+      "group": "288.0|121.0|0.0|177.0|7.0|908.0|829.0",
+      "lab_mpa": 42.13,
+      "native_mpa": 41.307842846939266,
+      "lightgbm_mpa": 42.003769061325514
+    },
+    {
+      "source_row": 264,
+      "group": "322.0|0.0|116.0|196.0|10.0|818.0|813.0",
+      "lab_mpa": 31.18,
+      "native_mpa": 32.73705249919015,
+      "lightgbm_mpa": 31.464671866184972
+    },
+    {
+      "source_row": 272,
+      "group": "296.0|0.0|107.0|221.0|11.0|819.0|778.0",
+      "lab_mpa": 31.42,
+      "native_mpa": 30.941487508895307,
+      "lightgbm_mpa": 31.67137813701468
+    },
+    {
+      "source_row": 275,
+      "group": "152.0|0.0|112.0|184.0|8.0|992.0|816.0",
+      "lab_mpa": 12.18,
+      "native_mpa": 13.557087115183773,
+      "lightgbm_mpa": 13.04248204676651
+    },
+    {
+      "source_row": 278,
+      "group": "149.0|236.0|0.0|176.0|13.0|847.0|893.0",
+      "lab_mpa": 32.96,
+      "native_mpa": 34.39717500803667,
+      "lightgbm_mpa": 33.852782248267005
+    },
+    {
+      "source_row": 296,
+      "group": "144.0|170.0|133.0|192.0|8.0|814.0|805.0",
+      "lab_mpa": 29.87,
+      "native_mpa": 27.952923214135225,
+      "lightgbm_mpa": 29.53428198839248
+    },
+    {
+      "source_row": 299,
+      "group": "155.0|183.0|0.0|193.0|9.0|877.0|868.0",
+      "lab_mpa": 23.79,
+      "native_mpa": 22.391221629963542,
+      "lightgbm_mpa": 23.68625256641082
+    },
+    {
+      "source_row": 300,
+      "group": "135.0|0.0|166.0|180.0|10.0|961.0|805.0",
+      "lab_mpa": 13.29,
+      "native_mpa": 12.7884983794254,
+      "lightgbm_mpa": 13.668143357933067
+    },
+    {
+      "source_row": 301,
+      "group": "266.0|112.0|87.0|178.0|10.0|910.0|745.0",
+      "lab_mpa": 39.42,
+      "native_mpa": 39.660785342110955,
+      "lightgbm_mpa": 35.829282603051986
+    },
+    {
+      "source_row": 306,
+      "group": "148.0|0.0|182.0|181.0|15.0|839.0|884.0",
+      "lab_mpa": 15.52,
+      "native_mpa": 10.815633534002929,
+      "lightgbm_mpa": 13.184657794822607
+    },
+    {
+      "source_row": 324,
+      "group": "135.0|105.0|193.0|196.0|6.0|965.0|643.0",
+      "lab_mpa": 21.91,
+      "native_mpa": 21.445931279015287,
+      "lightgbm_mpa": 21.266058193781173
+    },
+    {
+      "source_row": 341,
+      "group": "149.5|236.0|0.0|175.8|12.6|846.8|892.7",
+      "lab_mpa": 32.96,
+      "native_mpa": 34.39717500803667,
+      "lightgbm_mpa": 33.87977112705636
+    },
+    {
+      "source_row": 347,
+      "group": "261.9|110.5|86.1|195.4|5.0|895.2|732.6",
+      "lab_mpa": 33.72,
+      "native_mpa": 32.926653177520464,
+      "lightgbm_mpa": 33.49683581215237
+    },
+    {
+      "source_row": 350,
+      "group": "272.6|0.0|89.6|198.7|10.6|931.3|762.2",
+      "lab_mpa": 32.25,
+      "native_mpa": 31.346837059855588,
+      "lightgbm_mpa": 29.052016713296435
+    },
+    {
+      "source_row": 352,
+      "group": "143.0|169.4|142.7|190.7|8.4|967.4|643.5",
+      "lab_mpa": 29.73,
+      "native_mpa": 28.525141238318188,
+      "lightgbm_mpa": 29.71597569216724
+    },
+    {
+      "source_row": 353,
+      "group": "259.9|100.6|78.4|170.6|10.4|935.7|762.9",
+      "lab_mpa": 49.77,
+      "native_mpa": 49.17062575450233,
+      "lightgbm_mpa": 49.193567734069845
+    },
+    {
+      "source_row": 372,
+      "group": "313.3|145.0|0.0|178.5|8.0|1001.9|688.7",
+      "lab_mpa": 41.05,
+      "native_mpa": 42.80882941908783,
+      "lightgbm_mpa": 42.25723436774868
+    },
+    {
+      "source_row": 379,
+      "group": "154.8|0.0|142.8|193.3|9.1|877.2|867.7",
+      "lab_mpa": 9.74,
+      "native_mpa": 10.142685872582902,
+      "lightgbm_mpa": 10.66927819152424
+    },
+    {
+      "source_row": 395,
+      "group": "141.9|166.6|129.7|173.5|10.9|882.6|785.3",
+      "lab_mpa": 44.61,
+      "native_mpa": 34.150100954747046,
+      "lightgbm_mpa": 30.696114587635844
+    },
+    {
+      "source_row": 404,
+      "group": "298.1|0.0|107.0|186.4|6.1|879.0|815.2",
+      "lab_mpa": 42.64,
+      "native_mpa": 30.389577989681236,
+      "lightgbm_mpa": 32.21721577708256
+    },
+    {
+      "source_row": 409,
+      "group": "132.0|206.5|160.9|178.9|5.5|866.9|735.6",
+      "lab_mpa": 33.31,
+      "native_mpa": 32.9010801797145,
+      "lightgbm_mpa": 32.51361591293894
+    },
+    {
+      "source_row": 412,
+      "group": "313.8|0.0|112.6|169.9|10.1|925.3|782.9",
+      "lab_mpa": 38.46,
+      "native_mpa": 39.15440884284115,
+      "lightgbm_mpa": 38.46797613181749
+    },
+    {
+      "source_row": 414,
+      "group": "139.7|163.9|127.7|236.7|5.8|868.6|655.6",
+      "lab_mpa": 35.23,
+      "native_mpa": 27.368482916597706,
+      "lightgbm_mpa": 27.865128851465464
+    },
+    {
+      "source_row": 416,
+      "group": "298.2|0.0|107.0|209.7|11.1|879.6|744.2",
+      "lab_mpa": 31.88,
+      "native_mpa": 28.983141644608445,
+      "lightgbm_mpa": 30.60033266738778
+    },
+    {
+      "source_row": 418,
+      "group": "159.8|250.0|0.0|168.4|12.2|1049.3|688.2",
+      "lab_mpa": 39.46,
+      "native_mpa": 36.91838597757358,
+      "lightgbm_mpa": 39.53065775799859
+    }
+  ],
+  "recipe_decisions": {
+    "native": [
+      {
+        "episode": 0,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 1,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 2,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 3,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 4,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 5,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 6,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 7,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 8,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 9,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 10,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 43.38,
+        "meets_target": true,
+        "gwp_proxy": 303.21615,
+        "cost_proxy": 89.9547,
+        "water_kg_m3": 203.5,
+        "source_row": 181
+      },
+      {
+        "episode": 11,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 12,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 13,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 14,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 15,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 16,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 17,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 18,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 19,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 20,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 21,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 22,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 23,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 65.91,
+        "meets_target": true,
+        "gwp_proxy": 368.3833,
+        "cost_proxy": 113.83099999999999,
+        "water_kg_m3": 191.0,
+        "source_row": 241
+      },
+      {
+        "episode": 24,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 25,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 26,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 27,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 28,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 192.46249000000003,
+        "cost_proxy": 96.66929999999999,
+        "water_kg_m3": 172.3,
+        "source_row": 109
+      },
+      {
+        "episode": 29,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 30,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 31,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 32,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 33,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 34,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 81.75,
+        "meets_target": true,
+        "gwp_proxy": 317.2135,
+        "cost_proxy": 104.415,
+        "water_kg_m3": 145.0,
+        "source_row": 77
+      },
+      {
+        "episode": 35,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 36,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 37,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 38,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 39,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 40,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 41,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 42,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 43,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 44,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 45,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 46,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 47,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 48,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 49,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 50,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 51,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 52,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 53,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 54,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 55,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 56,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 57,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 58,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 59,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 60,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 61,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 62,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 63,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 64,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 65,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 66,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 67,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 68,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 69,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 70,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 71,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 72,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 73,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 74,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 75,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 76,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 77,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 78,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 79,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 80,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 81,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 82,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 83,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 84,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 85,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 86,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 87,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 56.7,
+        "meets_target": true,
+        "gwp_proxy": 395.54438000000005,
+        "cost_proxy": 151.3836,
+        "water_kg_m3": 126.6,
+        "source_row": 17
+      },
+      {
+        "episode": 88,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 89,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 90,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 91,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 92,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 93,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 94,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 95,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 96,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 97,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 98,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 99,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 100,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 101,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 102,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 103,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 104,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 105,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 106,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 107,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 108,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 109,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 37.4,
+        "meets_target": true,
+        "gwp_proxy": 221.78202000000002,
+        "cost_proxy": 94.13400000000001,
+        "water_kg_m3": 159.4,
+        "source_row": 51
+      },
+      {
+        "episode": 110,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 111,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 112,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.04344,
+        "cost_proxy": 104.72720000000001,
+        "water_kg_m3": 175.8,
+        "source_row": 341
+      },
+      {
+        "episode": 113,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 114,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 115,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 116,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 32.96,
+        "meets_target": true,
+        "gwp_proxy": 182.1858,
+        "cost_proxy": 105.666,
+        "water_kg_m3": 176.0,
+        "source_row": 278
+      },
+      {
+        "episode": 117,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 118,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 119,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      }
+    ],
+    "lightgbm": [
+      {
+        "episode": 0,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 1,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 2,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 3,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 4,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 5,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 6,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 7,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 8,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 9,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 10,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 52.42,
+        "meets_target": true,
+        "gwp_proxy": 326.8198,
+        "cost_proxy": 108.06899999999999,
+        "water_kg_m3": 186.0,
+        "source_row": 253
+      },
+      {
+        "episode": 11,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 12,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 13,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 14,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 15,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 16,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 45.94,
+        "meets_target": true,
+        "gwp_proxy": 225.58708000000004,
+        "cost_proxy": 100.3796,
+        "water_kg_m3": 154.6,
+        "source_row": 69
+      },
+      {
+        "episode": 17,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 18,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 19,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 20,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 21,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 22,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 23,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 65.91,
+        "meets_target": true,
+        "gwp_proxy": 368.3833,
+        "cost_proxy": 113.83099999999999,
+        "water_kg_m3": 191.0,
+        "source_row": 241
+      },
+      {
+        "episode": 24,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 25,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 26,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 27,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 28,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 29,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 30,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 31,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 32,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 33,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 34,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 81.75,
+        "meets_target": true,
+        "gwp_proxy": 317.2135,
+        "cost_proxy": 104.415,
+        "water_kg_m3": 145.0,
+        "source_row": 77
+      },
+      {
+        "episode": 35,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 36,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 37,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 38,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 39,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 40,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 41,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 42,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 43,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 44,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 45,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 46,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 47,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 48,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 44.64,
+        "meets_target": true,
+        "gwp_proxy": 225.53566000000004,
+        "cost_proxy": 100.17459999999998,
+        "water_kg_m3": 159.2,
+        "source_row": 112
+      },
+      {
+        "episode": 49,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 50,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 51,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 52,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 53,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 54,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 55,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 56,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 57,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 58,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 59,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 60,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 61,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 62,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 63,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 64,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 45.94,
+        "meets_target": true,
+        "gwp_proxy": 225.58708000000004,
+        "cost_proxy": 100.3796,
+        "water_kg_m3": 154.6,
+        "source_row": 69
+      },
+      {
+        "episode": 65,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 66,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 67,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 68,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 69,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 70,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 71,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 72,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 73,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 74,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 75,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 76,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 77,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 78,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 79,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 49.9,
+        "meets_target": true,
+        "gwp_proxy": 346.90327,
+        "cost_proxy": 118.4582,
+        "water_kg_m3": 174.9,
+        "source_row": 35
+      },
+      {
+        "episode": 80,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 81,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 82,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 83,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 84,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 85,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 86,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 87,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 56.7,
+        "meets_target": true,
+        "gwp_proxy": 395.54438000000005,
+        "cost_proxy": 151.3836,
+        "water_kg_m3": 126.6,
+        "source_row": 17
+      },
+      {
+        "episode": 88,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 89,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 90,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 91,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 92,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 93,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 94,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 95,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 96,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 97,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 98,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 99,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 100,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 101,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 102,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 103,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 104,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 105,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 106,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 107,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 108,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 39.46,
+        "meets_target": true,
+        "gwp_proxy": 191.75472000000005,
+        "cost_proxy": 106.8574,
+        "water_kg_m3": 168.4,
+        "source_row": 418
+      },
+      {
+        "episode": 109,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 110,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 111,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      },
+      {
+        "episode": 112,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 113,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 114,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 33.94,
+        "meets_target": false,
+        "gwp_proxy": 260.82083000000006,
+        "cost_proxy": 104.54350000000001,
+        "water_kg_m3": 146.1,
+        "source_row": 62
+      },
+      {
+        "episode": 115,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 55.5,
+        "meets_target": true,
+        "gwp_proxy": 338.54061,
+        "cost_proxy": 130.3051,
+        "water_kg_m3": 155.7,
+        "source_row": 24
+      },
+      {
+        "episode": 116,
+        "target_mpa": 30.0,
+        "selected": true,
+        "observed_strength_mpa": 37.81,
+        "meets_target": true,
+        "gwp_proxy": 224.96170999999998,
+        "cost_proxy": 88.51370000000001,
+        "water_kg_m3": 185.7,
+        "source_row": 153
+      },
+      {
+        "episode": 117,
+        "target_mpa": 35.0,
+        "selected": true,
+        "observed_strength_mpa": 39.44,
+        "meets_target": true,
+        "gwp_proxy": 254.53061,
+        "cost_proxy": 95.636,
+        "water_kg_m3": 185.7,
+        "source_row": 140
+      },
+      {
+        "episode": 118,
+        "target_mpa": 40.0,
+        "selected": true,
+        "observed_strength_mpa": 49.77,
+        "meets_target": true,
+        "gwp_proxy": 271.42947999999996,
+        "cost_proxy": 105.64520000000002,
+        "water_kg_m3": 170.6,
+        "source_row": 353
+      },
+      {
+        "episode": 119,
+        "target_mpa": 45.0,
+        "selected": true,
+        "observed_strength_mpa": 51.33,
+        "meets_target": true,
+        "gwp_proxy": 278.51975000000004,
+        "cost_proxy": 101.66480000000001,
+        "water_kg_m3": 159.5,
+        "source_row": 66
+      }
+    ]
+  },
+  "summary": {
+    "independent_resampling_unit": "held-out recipe group",
+    "groups": 84,
+    "paired_mae_delta_mpa": -0.34470037822260163,
+    "paired_delta_descriptive_ci95_mpa": [
+      -0.8354591776795364,
+      0.13631580090908363
+    ],
+    "native": {
+      "mae_mpa": 4.7779606255478155,
+      "episodes": 120,
+      "recipes_selected": 120,
+      "target_met": 100,
+      "mean_modeled_cost_if_selected_usd_m3": 104.06113583333334
+    },
+    "lightgbm": {
+      "mae_mpa": 4.433260247325214,
+      "episodes": 120,
+      "recipes_selected": 120,
+      "target_met": 95,
+      "mean_modeled_cost_if_selected_usd_m3": 104.36457333333334
+    }
+  }
+}

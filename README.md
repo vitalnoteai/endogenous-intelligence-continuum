@@ -32,6 +32,8 @@ The structural identification Wilson 95% interval is 76.39–99.11%; the false-p
 
 ## December 2026 engineering evaluation
 
+The [Phase 1 competitive checkpoint](06_Competitive_Validation/phase1/README.md) maps all thirty kernels and records fresh native baselines, external reference executions, exact ties and physical feasibility failures.
+
 The [new evaluation](06_Competitive_Validation/README.md) maps all thirty atlas categories to 38 attributed public reference records and adds separately dated engineering experiments. Matrix reuse reduced grid dispatch CPU by 13.84% with identical recorded decisions across 768 paired runs. An exact microgrid revision reduced mean CPU by 68.60% relative to its earlier exact implementation; all compared controllers sustained the same 24 MW for 72 simulated hours without reserve depletion. An agricultural controller repair improved its transferred irrigation rule but did not beat the strongest tuned reference in official FAO AquaCrop evaluation. Battery component constraints and adverse outcomes are retained alongside efficiency improvements.
 
 These are specific software and simulation findings. Public product figures retain their original baselines and qualifications. The addition does not establish that all thirty systems outperform current commercial leaders at peak capacity, and it preserves the original research records unchanged. See the [public comparison](06_Competitive_Validation/PUBLIC_BENCHMARK_COMPARISON.md), raw tables and reproduction commands for the evidence.

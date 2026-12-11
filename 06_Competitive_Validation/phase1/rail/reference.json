@@ -1,0 +1,239 @@
+{
+  "source": "https://github.com/displib/displib.github.io/tree/66cd9b8cdd33985c5a26c3c80cb89892f8c60d3e",
+  "index_sha256": "7579fe43ca9a910b497ba9aeba856509091909aebf2e10afd7b8d43e473626cd",
+  "verifier_archive_sha256": "803061a81a8c7ce221f63919c42e536f48fe1e3d09e727812f80577c0b807623",
+  "scope": "Published best schedules on DISPLIB's smi_close and smi_headway families. The verifier executes locally; optimizer runtime is unmeasured. The native D21 network, freight inputs, and TPS.live were unavailable for a matched comparison.",
+  "cases": [
+    {
+      "instance": "smi_close_0",
+      "team": "delayed-train",
+      "train_count": 6,
+      "verified_events": 140,
+      "delay_objective": 679,
+      "instance_path": "problems/smi_close_0.json",
+      "schedule_path": "solutions/smi_close_0_delayed-train.json",
+      "instance_sha256": "b7b59c5b1ef2e3880000bc30dc20764b2b8f01052d3ddd3141a4a69fa2f97e94",
+      "schedule_sha256": "533c41c27a448267942923aeff0159ae6d24debc4319afae996ec80d1541c502"
+    },
+    {
+      "instance": "smi_close_1",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 572,
+      "delay_objective": 4316,
+      "instance_path": "problems/smi_close_1.json",
+      "schedule_path": "solutions/smi_close_1_openbus.json",
+      "instance_sha256": "645045aff4eedf94e712dbd0257b72d5472ac1fdee2c2aa56a9a96c24a2dc1d8",
+      "schedule_sha256": "7bf33ee3741f6066ef3041ed6408779dbada16ec52a711ab856e36871a00c0c6"
+    },
+    {
+      "instance": "smi_close_2",
+      "team": "openbus",
+      "train_count": 5,
+      "verified_events": 585,
+      "delay_objective": 1331,
+      "instance_path": "problems/smi_close_2.json",
+      "schedule_path": "solutions/smi_close_2_openbus.json",
+      "instance_sha256": "e0cae5cae6f511c032b71846d9808d657ddec21fe3e67671c1ef13056090f112",
+      "schedule_sha256": "77554489cb0734b0cb4cb163830d590b9a3a8469e055d63f71b3a87b6bc2d87b"
+    },
+    {
+      "instance": "smi_close_3",
+      "team": "delayed-train",
+      "train_count": 13,
+      "verified_events": 436,
+      "delay_objective": 1860,
+      "instance_path": "problems/smi_close_3.json",
+      "schedule_path": "solutions/smi_close_3_delayed-train.json",
+      "instance_sha256": "501b123417e094760e21d87f4336bf6b5945d2a471caad1fd6c0946d9adc145d",
+      "schedule_sha256": "788e25bac0e92806b15a55123efebad7aa2d3651c71724af16ca966d906dd381"
+    },
+    {
+      "instance": "smi_close_4",
+      "team": "delayed-train",
+      "train_count": 5,
+      "verified_events": 75,
+      "delay_objective": 24225,
+      "instance_path": "problems/smi_close_4.json",
+      "schedule_path": "solutions/smi_close_4_delayed-train.json",
+      "instance_sha256": "0291a9e045e77f8e7fa5cb8e56fcbb5348e716595a42a0924f008a787a5f9aec",
+      "schedule_sha256": "a21f504052cda77127d8c9d40d6f85585778af26f6dc202b38133ab41c545755"
+    },
+    {
+      "instance": "smi_close_5",
+      "team": "openbus",
+      "train_count": 9,
+      "verified_events": 492,
+      "delay_objective": 314,
+      "instance_path": "problems/smi_close_5.json",
+      "schedule_path": "solutions/smi_close_5_openbus.json",
+      "instance_sha256": "0f2c19c1b24c474a287cf776659ecf8ba09a4be678146b3ed19afb285bdc06e5",
+      "schedule_sha256": "31e7129b5c70e9b827ee4547744001685409c943939f87e0875991b8c72fce6b"
+    },
+    {
+      "instance": "smi_close_6",
+      "team": "openbus",
+      "train_count": 7,
+      "verified_events": 377,
+      "delay_objective": 21034,
+      "instance_path": "problems/smi_close_6.json",
+      "schedule_path": "solutions/smi_close_6_openbus.json",
+      "instance_sha256": "ab261557af587b58b6d689992047e9be9dae4b8c9247469ac168c11bcb426f9a",
+      "schedule_sha256": "1df38755ba75668e1f0257e31958871e5fde36cc50acaed5dccbf199021357d1"
+    },
+    {
+      "instance": "smi_close_7",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 459,
+      "delay_objective": 582,
+      "instance_path": "problems/smi_close_7.json",
+      "schedule_path": "solutions/smi_close_7_openbus.json",
+      "instance_sha256": "cfca897b0bd3270a72be9183fcf9f7d291947792255c60251f62efff144381c5",
+      "schedule_sha256": "7770f7dcba137b62a0b29ad90e981579c07022f4fb0eaa24a71bc3642a68049c"
+    },
+    {
+      "instance": "smi_close_8",
+      "team": "openbus",
+      "train_count": 9,
+      "verified_events": 898,
+      "delay_objective": 3413,
+      "instance_path": "problems/smi_close_8.json",
+      "schedule_path": "solutions/smi_close_8_openbus.json",
+      "instance_sha256": "788356c0d33e46e20404e5fd88b36ad8e84f4ffa2a7abf0ad280774742105809",
+      "schedule_sha256": "ac663752457d3f6ff95e12dea210899e3307b3df3c1a84bd238229a7d4b4530b"
+    },
+    {
+      "instance": "smi_headway_0",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 142,
+      "delay_objective": 1483,
+      "instance_path": "problems/smi_headway_0.json",
+      "schedule_path": "solutions/smi_headway_0_openbus.json",
+      "instance_sha256": "c6f1b0dc2afb69f2124697a5457497eca5463ef5ceb45f8b6ef59e5d816fecec",
+      "schedule_sha256": "50f06a689e33af13fa1f3ab8f2903e88fa0eb287ef6a2f09da2bd5c55ae3c55c"
+    },
+    {
+      "instance": "smi_headway_1",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 568,
+      "delay_objective": 5040,
+      "instance_path": "problems/smi_headway_1.json",
+      "schedule_path": "solutions/smi_headway_1_openbus.json",
+      "instance_sha256": "ea4e81d6b8965f29c2676e4857f3c6986becb0dc463c816ed44073346f063c00",
+      "schedule_sha256": "127ee48caad09e78f4a5ec74c675efe3528c4a40a5ff0cedbdc692c3a61f48a2"
+    },
+    {
+      "instance": "smi_headway_2",
+      "team": "trainees",
+      "train_count": 5,
+      "verified_events": 583,
+      "delay_objective": 2888,
+      "instance_path": "problems/smi_headway_2.json",
+      "schedule_path": "solutions/smi_headway_2_trainees.json",
+      "instance_sha256": "aa8a80ef385a5e30d2d7197ebd782d88c4b9d6802f35b447ffe38ab020981835",
+      "schedule_sha256": "580a18c7c85a5c5beb0706980a1120a1d9c82bc31a6f4ce6bdb7cf494efebfb6"
+    },
+    {
+      "instance": "smi_headway_3",
+      "team": "openbus",
+      "train_count": 13,
+      "verified_events": 436,
+      "delay_objective": 3552,
+      "instance_path": "problems/smi_headway_3.json",
+      "schedule_path": "solutions/smi_headway_3_openbus.json",
+      "instance_sha256": "bc05396b1bd6601658d820b561a7b9f84fda6a65698522cd2ad725fb7572acd3",
+      "schedule_sha256": "a10df9233fd3a136786fe1d2aef527b3a00789bc1d08fb91c060cb5cf5417c10"
+    },
+    {
+      "instance": "smi_headway_4",
+      "team": "delayed-train",
+      "train_count": 5,
+      "verified_events": 75,
+      "delay_objective": 24797,
+      "instance_path": "problems/smi_headway_4.json",
+      "schedule_path": "solutions/smi_headway_4_delayed-train.json",
+      "instance_sha256": "e10d48a8461c01217b84d9b24244d1730be340ce0a17819d1dca7e8e0c535f71",
+      "schedule_sha256": "66310f488314ca6e9b872849d92cf99a7e5172e654477b72e3cc8e13f573fd07"
+    },
+    {
+      "instance": "smi_headway_5",
+      "team": "openbus",
+      "train_count": 9,
+      "verified_events": 502,
+      "delay_objective": 869,
+      "instance_path": "problems/smi_headway_5.json",
+      "schedule_path": "solutions/smi_headway_5_openbus.json",
+      "instance_sha256": "8115727c9d15786927d7ada31d62fbf71c48cfc4903f7333c03b815f5bea7f5a",
+      "schedule_sha256": "13cc01c39db0713691f055f6fa7b37b948da5301e5982af6afb47a63e0ba9511"
+    },
+    {
+      "instance": "smi_headway_6",
+      "team": "openbus",
+      "train_count": 7,
+      "verified_events": 377,
+      "delay_objective": 22236,
+      "instance_path": "problems/smi_headway_6.json",
+      "schedule_path": "solutions/smi_headway_6_openbus.json",
+      "instance_sha256": "8450fbb985b181d3ed8bd29cfb11965c15e795929ba878a9b3e994d6ebb4f39c",
+      "schedule_sha256": "ba02d6865dfe83f8a3326ada2dbe47bde409b57c80e658f997f588d463c925ab"
+    },
+    {
+      "instance": "smi_headway_7",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 449,
+      "delay_objective": 1150,
+      "instance_path": "problems/smi_headway_7.json",
+      "schedule_path": "solutions/smi_headway_7_openbus.json",
+      "instance_sha256": "6bb46d2feb98b8ed6b62c057d4e3aeded956905aeae030a7f536278b990b4756",
+      "schedule_sha256": "3039a841d4fd82f89b0715ffa939aed4407c863082665681feeb243d0e5652f2"
+    },
+    {
+      "instance": "smi_headway_8",
+      "team": "openbus",
+      "train_count": 9,
+      "verified_events": 897,
+      "delay_objective": 5159,
+      "instance_path": "problems/smi_headway_8.json",
+      "schedule_path": "solutions/smi_headway_8_openbus.json",
+      "instance_sha256": "666ff3b783ba71aba28b2a5de4c1840331a3c51c62d9fa096f27363a492f5816",
+      "schedule_sha256": "5165ad401b957a51882b56aaea5818fa753f7c39d772f528a887566a8c0ff031"
+    },
+    {
+      "instance": "smi_headway_9",
+      "team": "openbus",
+      "train_count": 6,
+      "verified_events": 822,
+      "delay_objective": 16006,
+      "instance_path": "problems/smi_headway_9.json",
+      "schedule_path": "solutions/smi_headway_9_openbus.json",
+      "instance_sha256": "992bcd19d914b8aad3ac1ee12ba3a8cdf87325c3a3afc49206d58e8158529423",
+      "schedule_sha256": "f8f568d48581265aeaac25c172d50c319f7e4e6a211cdd00c3d01ca3489f8bf8"
+    },
+    {
+      "instance": "smi_headway_10",
+      "team": "openbus",
+      "train_count": 8,
+      "verified_events": 406,
+      "delay_objective": 9007,
+      "instance_path": "problems/smi_headway_10.json",
+      "schedule_path": "solutions/smi_headway_10_openbus.json",
+      "instance_sha256": "bc9055690c38e15a1cd4f299c1f5756be515ca592832c8cfc44b50a2678129d8",
+      "schedule_sha256": "293c4bf3d01c7c6f03a592fc14979423ff7ba9eaef166af06d43aecefee85416"
+    },
+    {
+      "instance": "smi_headway_11",
+      "team": "openbus",
+      "train_count": 8,
+      "verified_events": 772,
+      "delay_objective": 5579,
+      "instance_path": "problems/smi_headway_11.json",
+      "schedule_path": "solutions/smi_headway_11_openbus.json",
+      "instance_sha256": "4e2423d949493fd39092a6bb162394cdefb3bf92cb4569b807f8bfb09995cf21",
+      "schedule_sha256": "4c84dd9d4afbde1e52f12e2067c109c14d6a3a442f587f621c0e76553a091173"
+    }
+  ]
+}

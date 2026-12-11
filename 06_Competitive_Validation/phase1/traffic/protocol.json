@@ -1,0 +1,39 @@
+{
+  "domain": "D20",
+  "scope": "Public reference-only. No D20 simulator, emergency priority action or road-network mapping.",
+  "repository": "https://github.com/Pi-Star-Lab/RESCO",
+  "commit": "f1ed9a174f8de41fc9d8689373b836bc882570dc",
+  "source_sha256": {
+    "agents/static/fixed.py": "37d7777a26cfd72aa3ede7e7f3df59701790a0d61ef7f7ddd2dd9641f33b9939",
+    "agents/static/maxpressure.py": "33f314318e99ce60975cdd9998e081cc2d452fd793c725f81a7eb17dea6f54b3",
+    "agents/static/maxwave.py": "27722fea8b58a7d1e5b0531ec40fe82a08e177281913de276062983272e74ac0",
+    "config/config.yaml": "82a82fe76dee4bd1cd34b6336ae3c116af84a8c45d50b6b6569af2c9086b414f",
+    "config/signal.yaml": "de8c83bbc33b5cba5d59ee48085d1a4f9009bd2c1eed186c2c91d266bf440f8d",
+    "environments/cologne1/cologne1.net.xml": "599eb9ca03a5fb10a754b935aa0fa3916b92f39ca175e1b6846fd2817542287a",
+    "environments/cologne1/cologne1.rou.xml": "dac6aef4c6cefdfb855f47ad59e3f754b0a887e37cabfe786a520d306c0b86ae",
+    "environments/cologne1/cologne1.sumocfg": "334593043b0250e5e1f1693b7d5b0277f69d99f03c771e766cfbada70fa71117",
+    "mdp_options/states.py": "99a1e4d8a5e5ac262d3cab404992c1b5aa31da645537adcb6627111e14cc549f",
+    "multi_signal.py": "1f9fdca7a5c01b85c90ca828668f71e6ebdda48d9f10fae1babdad55ef2f2640",
+    "traffic_signal.py": "762528ad344db6acc85d8520dd7d2f4f8fb0e2ba61b0620f5fd99ac3f6d6158f",
+    "utils/utils.py": "78559a54c794401e0fc2e8c65ec13f1b02551e9ba720c4141ddc5f0d28228fbc"
+  },
+  "case": "cologne1",
+  "sumo": "1.29.0",
+  "arms": [
+    "FIXED",
+    "MAXPRESSURE"
+  ],
+  "seeds": [
+    2041,
+    2053,
+    2069,
+    2081
+  ],
+  "start_s": 25200,
+  "cutoff_s": 28800,
+  "drain_limit_s": 1800,
+  "scheduled_trips": 2015,
+  "condition": "Pinned ordinary passenger OD trips and demand times, one SUMO microscopic second per step, five-second control steps, original phase plan and observation logic. Disable teleport removal; no incident, priority vehicle or extra demand. After cutoff, continue identical control to clear at most 1800 seconds.",
+  "accounting": "Record scheduled, inserted, finished, not yet inserted and on-road at the demand cutoff and end. Integrate halted-vehicle counts over all physical and internal lanes every second; emission-device per-trip CO2 in mg scaled by 1e-6 to kg. Scheduled-to-arrival latency includes insertion delay. Pre-insertion vehicle emissions unmodeled. Demand is identical across arms and seeds.",
+  "gates": "Every trip ID must be accounted for once per arm, totals close at each checkpoint, no teleports; expose all incomplete journeys and censoring if drain limit reached. Reference outcomes descriptive; no D20 pass or peak-capacity classification."
+}

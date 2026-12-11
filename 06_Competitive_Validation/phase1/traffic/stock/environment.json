@@ -1,0 +1,20 @@
+{
+  "stock_sha256": "66090958b38b3eb9f94876ed02e12bf2191d7d6fbe0043a16722b3d6960bfa0b",
+  "accounting_sha256": "42fc532e31ca5caa84cfaeedac0af61a21305e30c6887655b6eb7824c80e56a7",
+  "stock_protocol_sha256": "57844fa306f0aa3a98bbcd256679e26febad74f865fb3bee09da7e63766163cb",
+  "protocol_sha256": "26039cb027a63c8bf1ef74f3878181795bed95ae243fbc1d340e08144047d877",
+  "processed_route_sha256": [
+    "caf438c9e777bc782e5e26853f1857259b5389f5b7668310c1293de3c4242d36"
+  ],
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "gymnasium": "1.2.3",
+    "libsumo": "1.29.0",
+    "traci": "1.29.0",
+    "sumolib": "1.29.0",
+    "sumo-data": "1.29.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.3"
+  }
+}

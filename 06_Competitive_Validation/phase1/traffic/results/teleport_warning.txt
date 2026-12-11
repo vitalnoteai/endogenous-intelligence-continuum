@@ -1,0 +1,2 @@
+Warning: Teleporting vehicle '141293_415_0'; collision with vehicle '216529_445_0', lane='23429231#1_1', gap=-0.96, time=26873.00, stage=move.
+Warning: Vehicle '141293_415_0' ends teleporting on edge '32038051#0', time=26873.00.

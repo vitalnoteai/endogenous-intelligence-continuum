@@ -1,0 +1,48 @@
+{
+  "domain_id": "D06",
+  "panel": {
+    "scope": "Grouped historical UCI recipe holdout, repeated decision pools; retrospective laboratory strengths and modeled cost/GWP.",
+    "selection": "hist_gradient_boosting",
+    "validation_mae_by_model": {
+      "extra_trees": {
+        "mae_val_mpa": 5.509472303560781
+      },
+      "random_forest": {
+        "mae_val_mpa": 5.308427100118243
+      },
+      "hist_gradient_boosting": {
+        "mae_val_mpa": 4.447660965677003
+      },
+      "knn7": {
+        "mae_val_mpa": 6.206683233377103
+      }
+    },
+    "margin_mpa": 4.211830145051224,
+    "split_seed": 2031,
+    "episode_seed": 20261210,
+    "train_validation_test_rows": [
+      253,
+      88,
+      84
+    ]
+  },
+  "source": {
+    "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "envelope_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "members_sha256": {
+      "BCSO_UBSRL_Materials_Design_v7/materials_engine.py": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "BCSO_UBSRL_Materials_Design_v7/data/uci_concrete_28d.csv": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c"
+    }
+  },
+  "row_count": 480,
+  "csv_sha256": "1fa860f88054b6d55ca68f9af25f67e60370e4810b75c3cb7d9fa2019dd353ce",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "external_competitor_executed": false
+}

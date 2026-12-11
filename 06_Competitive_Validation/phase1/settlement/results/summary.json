@@ -1,0 +1,2296 @@
+{
+  "evidence": "simulated_native_settlement",
+  "n_arm_runs": 416,
+  "independent_seeds": 8,
+  "differences": "G3 minus RTGS",
+  "scenarios": {
+    "normal": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 34003.596249999995,
+          "ci95": [
+            -208808.8939309856,
+            276816.0864309856
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.375,
+          "ci95": [
+            -4.633997862801213,
+            -2.1160021371987874
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0003507766312810182,
+          "ci95": [
+            0.0002114020139524479,
+            0.0004901512486095885
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 43398.82875000003,
+          "ci95": [
+            -199415.71883072826,
+            286213.37633072835
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3671180.691249999,
+          "ci95": [
+            -4131163.602905757,
+            -3211197.7795942416
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.5,
+          "ci95": [
+            -1.393743959118105,
+            0.3937439591181049
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.5,
+          "ci95": [
+            -0.3937439591181049,
+            1.393743959118105
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.846250000002,
+          "ci95": [
+            9393.215864300208,
+            9400.476635699797
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3761816.7312499983,
+          "ci95": [
+            -4307294.64702094,
+            -3216338.815479057
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.375,
+          "ci95": [
+            -1.2617340943472939,
+            0.5117340943472939
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.920000000035,
+          "ci95": [
+            9393.309111256413,
+            9400.530888743657
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3729328.218749998,
+          "ci95": [
+            -4223849.74221456,
+            -3234806.6952854367
+          ]
+        }
+      }
+    },
+    "surge": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 9351.492499999978,
+          "ci95": [
+            -219640.87012185785,
+            238343.85512185778
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.75,
+          "ci95": [
+            -3.1040442242430317,
+            1.6040442242430317
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00040433342995040367,
+          "ci95": [
+            0.00024360709780198189,
+            0.0005650597620988255
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -2.34375,
+          "ci95": [
+            -6.757582920455684,
+            2.0700829204556843
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": -4.125,
+          "ci95": [
+            -6.508026274277322,
+            -1.7419737257226777
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 18724.37374999997,
+          "ci95": [
+            -210269.70568939555,
+            247718.45318939548
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4581010.240000001,
+          "ci95": [
+            -5420971.067445477,
+            -3741049.412554526
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 433.2350000000006,
+          "ci95": [
+            -591.2029876388006,
+            1457.6729876388017
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.625,
+          "ci95": [
+            -1.8020221121215159,
+            0.5520221121215159
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -0.6812500000000021,
+          "ci95": [
+            -1.831009464151318,
+            0.46850946415131367
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.5,
+          "ci95": [
+            -0.682312125796392,
+            1.682312125796392
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9806.354999999996,
+          "ci95": [
+            8782.668973025991,
+            10830.041026974
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4688746.595000001,
+          "ci95": [
+            -5633712.651014306,
+            -3743780.5389856957
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 433.2350000000006,
+          "ci95": [
+            -591.2029876388006,
+            1457.6729876388017
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.625,
+          "ci95": [
+            -1.8020221121215159,
+            0.5520221121215159
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.5,
+          "ci95": [
+            -0.682312125796392,
+            1.682312125796392
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9806.366249999992,
+          "ci95": [
+            8782.653530711374,
+            10830.07896928861
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4675824.03875,
+          "ci95": [
+            -5614881.263970261,
+            -3736766.813529739
+          ]
+        }
+      }
+    },
+    "liquidity_shock": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": -53239.272500000036,
+          "ci95": [
+            -107031.94934306687,
+            553.4043430668025
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -10.25,
+          "ci95": [
+            -26.661521746859478,
+            6.161521746859478
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00040737220659365476,
+          "ci95": [
+            0.00017941655039351473,
+            0.0006353278627937947
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 9.375,
+          "ci95": [
+            0.04470794048925697,
+            18.705292059510743
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 6.75,
+          "ci95": [
+            -10.836271898007457,
+            24.336271898007457
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -43849.69750000003,
+          "ci95": [
+            -97640.16267042942,
+            9940.767670429348
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3967686.062499999,
+          "ci95": [
+            -5112553.737749793,
+            -2822818.387250206
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": -1001.5224999999919,
+          "ci95": [
+            -3369.746892015806,
+            1366.7018920158225
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -7.0,
+          "ci95": [
+            -24.63871123430538,
+            10.63871123430538
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 11.25,
+          "ci95": [
+            2.3826590565270607,
+            20.11734094347294
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 7.125,
+          "ci95": [
+            -10.516187612513114,
+            24.766187612513114
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 8390.098750000026,
+          "ci95": [
+            6021.145906634226,
+            10759.051593365828
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3939072.501249999,
+          "ci95": [
+            -5051566.516906069,
+            -2826578.485593929
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -11.125,
+          "ci95": [
+            -27.589291439074014,
+            5.339291439074014
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 9.375,
+          "ci95": [
+            0.04470794048925697,
+            18.705292059510743
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 11.125,
+          "ci95": [
+            -5.339291439074014,
+            27.589291439074014
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9389.699999999993,
+          "ci95": [
+            9379.557797647314,
+            9399.842202352673
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3744414.8949999986,
+          "ci95": [
+            -4991280.254193561,
+            -2497549.535806436
+          ]
+        }
+      }
+    },
+    "counterparty_default": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 39376.01125000002,
+          "ci95": [
+            -197837.29851561628,
+            276589.3210156163
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 53.625,
+          "ci95": [
+            18.39590339656003,
+            88.85409660343997
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0003507766312810182,
+          "ci95": [
+            0.0002114020139524479,
+            0.0004901512486095885
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -75.19312500000125,
+          "ci95": [
+            -90.34611810681525,
+            -60.04013189318724
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": -56.875,
+          "ci95": [
+            -91.76090047967296,
+            -21.989099520327052
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 48800.982500000006,
+          "ci95": [
+            -188403.69925455344,
+            286005.66425455344
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.125,
+          "ci95": [
+            -0.170578031449098,
+            0.420578031449098
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3145576.33,
+          "ci95": [
+            -3970217.245765262,
+            -2320935.4142347383
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 2400.6487500000003,
+          "ci95": [
+            -3275.9835038059027,
+            8077.281003805903
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 55.375,
+          "ci95": [
+            21.269159346093737,
+            89.48084065390626
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -75.34000000000007,
+          "ci95": [
+            -90.60774463274977,
+            -60.07225536725038
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": -55.5,
+          "ci95": [
+            -89.68789691500851,
+            -21.3121030849915
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 11826.653750000027,
+          "ci95": [
+            6146.238550272234,
+            17507.06894972782
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.125,
+          "ci95": [
+            -0.170578031449098,
+            0.420578031449098
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3084299.3249999974,
+          "ci95": [
+            -3932822.4547765143,
+            -2235776.1952234805
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 2400.6487500000003,
+          "ci95": [
+            -3275.9835038059027,
+            8077.281003805903
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 54.75,
+          "ci95": [
+            20.484067572663,
+            89.01593242733699
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -75.19312500000125,
+          "ci95": [
+            -90.34611810681525,
+            -60.04013189318724
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": -54.875,
+          "ci95": [
+            -89.22442303707953,
+            -20.525576962920468
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 11826.307499999988,
+          "ci95": [
+            6145.775176117658,
+            17506.839823882317
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.125,
+          "ci95": [
+            -0.170578031449098,
+            0.420578031449098
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3173711.750000001,
+          "ci95": [
+            -4023840.4283278855,
+            -2323583.0716721164
+          ]
+        }
+      }
+    },
+    "fraud_attack": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": -3105168.0749999997,
+          "ci95": [
+            -4266989.854142703,
+            -1943346.2958572966
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.125,
+          "ci95": [
+            -5.895516176644042,
+            -0.3544838233559582
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00034115765056644325,
+          "ci95": [
+            5.7769854307657327e-05,
+            0.0006245454468252292
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.25,
+          "ci95": [
+            -0.7239348997989415,
+            1.2239348997989414
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -3095786.35375,
+          "ci95": [
+            -4257609.413063492,
+            -1933963.2944365076
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3415945.539999998,
+          "ci95": [
+            -5064185.652300468,
+            -1767705.4276995289
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.125,
+          "ci95": [
+            -0.8226786544716531,
+            0.5726786544716531
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.125,
+          "ci95": [
+            -0.5726786544716531,
+            0.8226786544716531
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9397.30375000008,
+          "ci95": [
+            9393.116416628049,
+            9401.49108337211
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3878707.5124999983,
+          "ci95": [
+            -5576691.980023507,
+            -2180723.0449764896
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.125,
+          "ci95": [
+            -0.8226786544716531,
+            0.5726786544716531
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.125,
+          "ci95": [
+            -0.5726786544716531,
+            0.8226786544716531
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9397.596250000293,
+          "ci95": [
+            9393.375954170522,
+            9401.816545830065
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3908924.378750002,
+          "ci95": [
+            -5508275.589241962,
+            -2309573.168258042
+          ]
+        }
+      }
+    },
+    "congestion": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 34003.596249999995,
+          "ci95": [
+            -208808.8939309856,
+            276816.0864309856
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.75,
+          "ci95": [
+            -5.281799971227169,
+            -2.2182000287728303
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0003507766312810182,
+          "ci95": [
+            0.0002114020139524479,
+            0.0004901512486095885
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.75,
+          "ci95": [
+            -0.7151677670958132,
+            2.215167767095813
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 43398.74250000002,
+          "ci95": [
+            -199416.2364949188,
+            286213.7214949188
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4883548.7975,
+          "ci95": [
+            -5914496.370887488,
+            -3852601.2241125125
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": -2971.766249999986,
+          "ci95": [
+            -9998.876794814896,
+            4055.344294814924
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -1.375,
+          "ci95": [
+            -2.9189734074776434,
+            0.16897340747764344
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 1.5,
+          "ci95": [
+            -0.2874879182362098,
+            3.28748791823621
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 6424.6812500000015,
+          "ci95": [
+            -603.4563116863383,
+            13452.818811686342
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4941016.743750002,
+          "ci95": [
+            -5981130.001876764,
+            -3900903.4856232405
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -1.125,
+          "ci95": [
+            -2.4978137046630033,
+            0.24781370466300334
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 1.125,
+          "ci95": [
+            -0.24781370466300334,
+            2.4978137046630033
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.646250000027,
+          "ci95": [
+            9392.956992455049,
+            9400.335507545005
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4942968.627499998,
+          "ci95": [
+            -5985711.0640086215,
+            -3900226.1909913737
+          ]
+        }
+      }
+    },
+    "repeated_shocks": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": -53239.272500000036,
+          "ci95": [
+            -107031.94934306687,
+            553.4043430668025
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -6.25,
+          "ci95": [
+            -11.180802513232956,
+            -1.3191974867670435
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00040737220659365476,
+          "ci95": [
+            0.00017941655039351473,
+            0.0006353278627937947
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 5.625,
+          "ci95": [
+            -0.8652290051960669,
+            12.115229005196067
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 2.75,
+          "ci95": [
+            -1.3638928617853514,
+            6.863892861785351
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -43847.86625000001,
+          "ci95": [
+            -97641.89559222976,
+            9946.163092229748
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3311230.9337500017,
+          "ci95": [
+            -4565616.0645072395,
+            -2056845.8029927637
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.0,
+          "ci95": [
+            -7.446320056562235,
+            1.446320056562235
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 7.5,
+          "ci95": [
+            0.7969203066142141,
+            14.203079693385785
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 3.0,
+          "ci95": [
+            -1.446320056562235,
+            7.446320056562235
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9393.537500000031,
+          "ci95": [
+            9390.884714396858,
+            9396.190285603205
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3291415.4400000013,
+          "ci95": [
+            -4508135.935493618,
+            -2074694.944506385
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.125,
+          "ci95": [
+            -7.75692022243293,
+            1.50692022243293
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 5.625,
+          "ci95": [
+            -0.8652290051960669,
+            12.115229005196067
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 3.125,
+          "ci95": [
+            -1.50692022243293,
+            7.75692022243293
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9393.531250000018,
+          "ci95": [
+            9390.891838425097,
+            9396.170661574939
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3002015.5950000007,
+          "ci95": [
+            -3942205.243451029,
+            -2061825.946548972
+          ]
+        }
+      }
+    },
+    "hub_outage": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 34003.596249999995,
+          "ci95": [
+            -208808.8939309856,
+            276816.0864309856
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.375,
+          "ci95": [
+            -4.633997862801213,
+            -2.1160021371987874
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0003507766312810182,
+          "ci95": [
+            0.0002114020139524479,
+            0.0004901512486095885
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -71.25,
+          "ci95": [
+            -77.0550372980637,
+            -65.4449627019363
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 43398.82875000003,
+          "ci95": [
+            -199415.71883072826,
+            286213.37633072835
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -390654.31499999855,
+          "ci95": [
+            -2347096.952757776,
+            1565788.322757779
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.5,
+          "ci95": [
+            -1.393743959118105,
+            0.3937439591181049
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -71.25,
+          "ci95": [
+            -77.0550372980637,
+            -65.4449627019363
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.5,
+          "ci95": [
+            -0.3937439591181049,
+            1.393743959118105
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.846250000002,
+          "ci95": [
+            9393.215864300208,
+            9400.476635699797
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -481290.35499999765,
+          "ci95": [
+            -2491191.7618731577,
+            1528611.0518731626
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.375,
+          "ci95": [
+            -1.2617340943472939,
+            0.5117340943472939
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -71.25,
+          "ci95": [
+            -77.0550372980637,
+            -65.4449627019363
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.920000000035,
+          "ci95": [
+            9393.309111256413,
+            9400.530888743657
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -488137.60874999873,
+          "ci95": [
+            -2496992.9146567676,
+            1520717.69715677
+          ]
+        }
+      }
+    },
+    "funding_delay": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 34003.596249999995,
+          "ci95": [
+            -208808.8939309856,
+            276816.0864309856
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -3.375,
+          "ci95": [
+            -4.633997862801213,
+            -2.1160021371987874
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0003507766312810182,
+          "ci95": [
+            0.0002114020139524479,
+            0.0004901512486095885
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 43398.82875000003,
+          "ci95": [
+            -199415.71883072826,
+            286213.37633072835
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3590165.0474999985,
+          "ci95": [
+            -4161419.8550655767,
+            -3018910.23993442
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.5,
+          "ci95": [
+            -1.393743959118105,
+            0.3937439591181049
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.5,
+          "ci95": [
+            -0.3937439591181049,
+            1.393743959118105
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.846250000002,
+          "ci95": [
+            9393.215864300208,
+            9400.476635699797
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3680801.0874999994,
+          "ci95": [
+            -4331452.149415111,
+            -3030150.0255848877
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -0.375,
+          "ci95": [
+            -1.2617340943472939,
+            0.5117340943472939
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.375,
+          "ci95": [
+            -0.5117340943472939,
+            1.2617340943472939
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9396.920000000035,
+          "ci95": [
+            9393.309111256413,
+            9400.530888743657
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -3648312.5749999974,
+          "ci95": [
+            -4253947.7894932395,
+            -3042677.3605067558
+          ]
+        }
+      }
+    },
+    "imbalanced": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 608.9499999999753,
+          "ci95": [
+            -101687.67084118989,
+            102905.57084118985
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -195.375,
+          "ci95": [
+            -286.7118913041765,
+            -104.03810869582351
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00036418669618263515,
+          "ci95": [
+            0.00012188805461333982,
+            0.0006064853377519305
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 20.412499999999998,
+          "ci95": [
+            11.522505897110534,
+            29.30249410288946
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 191.625,
+          "ci95": [
+            101.06097436859393,
+            282.1890256314061
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9899.520000000004,
+          "ci95": [
+            -92404.34219355734,
+            112203.38219355735
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -9022511.305,
+          "ci95": [
+            -12577520.86694004,
+            -5467501.743059959
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": -10915.031249999993,
+          "ci95": [
+            -27338.450770373696,
+            5508.388270373711
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -208.0,
+          "ci95": [
+            -311.07351893891865,
+            -104.92648106108135
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 22.5,
+          "ci95": [
+            13.020413787946133,
+            31.979586212053867
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 208.375,
+          "ci95": [
+            105.28410647525016,
+            311.46589352474984
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -1630.5937499999636,
+          "ci95": [
+            -18044.367114241984,
+            14783.179614242057
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -8854000.26125,
+          "ci95": [
+            -12673629.681481788,
+            -5034370.841018213
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": -4539.538749999992,
+          "ci95": [
+            -12341.251634418746,
+            3262.174134418762
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -219.875,
+          "ci95": [
+            -319.4356676585901,
+            -120.31433234140988
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 20.412499999999998,
+          "ci95": [
+            11.522505897110534,
+            29.30249410288946
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 220.125,
+          "ci95": [
+            120.45207320425916,
+            319.79792679574086
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 4738.843750000044,
+          "ci95": [
+            -3073.370278142046,
+            12551.057778142134
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -9436675.962499999,
+          "ci95": [
+            -13009389.939063499,
+            -5863961.985936498
+          ]
+        }
+      }
+    },
+    "boundary_below": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": 6466.237500000047,
+          "ci95": [
+            -215806.23854436434,
+            228738.71354436444
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -6.5,
+          "ci95": [
+            -7.6823121257963916,
+            -5.3176878742036084
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00048236249446752906,
+          "ci95": [
+            0.0003350325845588711,
+            0.000629692404376187
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 1.875,
+          "ci95": [
+            0.23689263716609088,
+            3.5131073628339093
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 15849.143750000047,
+          "ci95": [
+            -206425.18911961935,
+            238123.47661961944
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4435940.322499999,
+          "ci95": [
+            -6168844.6308296,
+            -2703036.014170398
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -2.0,
+          "ci95": [
+            -3.6720418432594224,
+            -0.3279581567405776
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 2.0,
+          "ci95": [
+            0.3279581567405776,
+            3.6720418432594224
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9385.048750000016,
+          "ci95": [
+            9380.710892459962,
+            9389.386607540071
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4345717.453749999,
+          "ci95": [
+            -5993897.779828828,
+            -2697537.127671171
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -2.0,
+          "ci95": [
+            -3.6720418432594224,
+            -0.3279581567405776
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 2.0,
+          "ci95": [
+            0.3279581567405776,
+            3.6720418432594224
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9385.09375,
+          "ci95": [
+            9380.745061216861,
+            9389.442438783139
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4420304.838750002,
+          "ci95": [
+            -6149033.83060164,
+            -2691575.8468983644
+          ]
+        }
+      }
+    },
+    "boundary_near": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": -29464.928749999992,
+          "ci95": [
+            -197502.1885405198,
+            138572.3310405198
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -5.25,
+          "ci95": [
+            -8.526214725667819,
+            -1.9737852743321818
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00041201015760264077,
+          "ci95": [
+            0.00013479945323682075,
+            0.0006892208619684607
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.625,
+          "ci95": [
+            -1.7369836876741012,
+            2.986983687674101
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -20100.901250000024,
+          "ci95": [
+            -188137.69764397643,
+            147935.89514397638
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4405765.13875,
+          "ci95": [
+            -6262613.903998023,
+            -2548916.373501977
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -4.5,
+          "ci95": [
+            -7.430335534191626,
+            -1.5696644658083736
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 4.5,
+          "ci95": [
+            1.5696644658083736,
+            7.430335534191626
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9364.426250000004,
+          "ci95": [
+            9361.07082778105,
+            9367.781672218958
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4535194.226250001,
+          "ci95": [
+            -6299670.863548508,
+            -2770717.5889514945
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": -4.625,
+          "ci95": [
+            -7.814348203235912,
+            -1.4356517967640872
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 4.625,
+          "ci95": [
+            1.4356517967640872,
+            7.814348203235912
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9364.464999999967,
+          "ci95": [
+            9361.055495647453,
+            9367.874504352481
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -4505022.839999999,
+          "ci95": [
+            -6276749.418611618,
+            -2733296.2613883805
+          ]
+        }
+      }
+    },
+    "boundary_above": {
+      "native_pair": {
+        "fraud_loss_usd": {
+          "mean_delta": -113012.43250000002,
+          "ci95": [
+            -331872.7748082947,
+            105847.9098082947
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 0.25,
+          "ci95": [
+            -1.4070456493656445,
+            1.9070456493656445
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.00031418048318479746,
+          "ci95": [
+            7.694513916080541e-05,
+            0.0005514158272087895
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -2.087500000000002,
+          "ci95": [
+            -6.477647632994584,
+            2.3026476329945798
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": -4.75,
+          "ci95": [
+            -7.70578031449098,
+            -1.7942196855090198
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": -103647.32000000002,
+          "ci95": [
+            -322508.8815187943,
+            115214.24151879422
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -5483575.52,
+          "ci95": [
+            -6921082.17194975,
+            -4046068.868050249
+          ]
+        }
+      },
+      "equal_base": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -0.42500000000000426,
+          "ci95": [
+            -1.0829042271138967,
+            0.23290422711388803
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9365.112499999988,
+          "ci95": [
+            9362.346547446174,
+            9367.878452553803
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -5644186.649999999,
+          "ci95": [
+            -7487816.168629635,
+            -3800557.1313703638
+          ]
+        }
+      },
+      "equal_consortium": {
+        "fraud_loss_usd": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "legitimate_finalized": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "false_positive_rate": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "latency_p95_min": {
+          "mean_delta": -0.21250000000000213,
+          "ci95": [
+            -0.7149826534634737,
+            0.2899826534634694
+          ]
+        },
+        "terminal_backlog": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "estimated_total_cost_usd": {
+          "mean_delta": 9365.112500000003,
+          "ci95": [
+            9362.345085835144,
+            9367.879914164861
+          ]
+        },
+        "recovered_in_window": {
+          "mean_delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "terminal_reserve_usd": {
+          "mean_delta": -5532062.036250001,
+          "ci95": [
+            -7093738.162718717,
+            -3970385.9097812846
+          ]
+        }
+      }
+    }
+  }
+}
