@@ -1,0 +1,12 @@
+{
+  "id": "D15-STRING-DELIVERY-2",
+  "phase": "Phase I exploratory failure-boundary test",
+  "original_protocol_sha256": "2987f570f65f8be2e0798ce7f86cde1c229d6fbfd7aa3a7ca2f33eff8005b0a2",
+  "original_runner_sha256": "c073546f0c0999daa0aee7ec9b04acce1ad1d085808e3cf191ef90aced7c3b15",
+  "original_receipt_sha256": "1e22da9fce344b825ba24f0b74254d8fbeaedaff9f8ae1a570154662e9bc3920",
+  "prior_information": "First-pass outcomes were inspected. Recharge-only control repaired overcharge on the intact pack but could not repair a reserve breach that had already occurred during delivery on the shorter bypassed string. The upper bound for protected bypass barely exceeds the required 800 kWh. No positive or negative qualification is inferred from that upper bound.",
+  "scope": "All 24 original cases. Same opening states, reserves, tariffs if any, schedules, equipment, faults, thermal screen, physical limits, meter definitions, complete delivery rule and solver budget as D15-STRING-DEBT-1. No support or emergency release of the protected floor.",
+  "mechanism": "Before each scheduled delivery interval compute for each string the largest constant AC power on the remaining scheduled delivery slots that preserves its weakest active module's protected SOC floor. Use the original nonlinear voltage-current relation, available topology, branch current and voltage limits and branch cap, 50 bisection iterations. Limit the result to the native branch's current-step limit. Distribute at most the original requested 200 kW in proportion to these eight remaining constant-power capabilities. If their sum is insufficient, retain unmet demand. For recharge use only the previous paced debt-curtailment rule and the original per-branch offer.",
+  "falsification": "A single missed quarter-hour, any initial-stock shortfall, any unauthorized import, reserve excursion, thermal or equipment breach disqualifies that case. Existing outcomes are retained. Each recovered case must have passed through the same native state evolution and independent charge, heat, converter and chemical energy audit. This policy sees only current states and the common 16-slot delivery commitment. It models persistence of the current topology within that commitment.",
+  "whole_system_accepted": false
+}
