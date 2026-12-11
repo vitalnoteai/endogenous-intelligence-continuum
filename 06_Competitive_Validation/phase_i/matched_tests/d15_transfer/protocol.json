@@ -1,0 +1,36 @@
+{
+  "id": "D15-STRING-DEBT-1",
+  "stage": "Phase I transfer diagnostic, one simulated 24-hour operating cycle per case",
+  "origin": "The reserve dispatch experiments use exact shortfall discharge and spare-only recovery. The battery's series cells, nonlinear voltage, heat and finite charge window require a transfer test in ampere-hours. Earlier native aggregates and controller equations were inspected. The new intervention results are prospective.",
+  "source": {
+    "name": "BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+    "archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+    "engine_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+    "summary_sha256": "5c7133c12a4dc7fea86847a2699b18e0bf7999b29d0fef41378e6ab8fb4a1680",
+    "assumptions_sha256": "687d662ea79d2464c5e415b4b7516006defb2a78324f7818e8e81d07c4e46f22",
+    "configuration": "winner.configuration G-8S-1B-4T-0X-00R with reserve_frac set as listed in the case matrix"
+  },
+  "seeds": [20261105, 641501, 641502, 641503],
+  "cases": [
+    {"id": "normal", "scenario": "normal", "reserve": 0},
+    {"id": "protected", "scenario": "normal", "reserve": 0.05},
+    {"id": "cooling_loss", "scenario": "heatwave_coolant_fault", "reserve": 0},
+    {"id": "bypass", "scenario": "segment_fault", "reserve": 0},
+    {"id": "restored_segment", "scenario": "recovery", "reserve": 0},
+    {"id": "protected_bypass", "scenario": "segment_fault", "reserve": 0.05}
+  ],
+  "duty": "Use native 96 quarter-hours starting at 0. Deliver 200 kW at every step in [0,4), zero elsewhere. Only charge in [6,11) using at most the original 200 kW AC offer. No battery replenishment before delivery finishes. The source meters cooling and electronics as separate AC auxiliary imports at all hours. Include those explicitly in total input. The fault module is (0,0). Use the original 16-hour reconnection and native coolant outage and ambient laws. No inter-module or inter-string energy transfer.",
+  "arms": [
+    "native",
+    "greedy_debt_cap",
+    "paced_debt"
+  ],
+  "mechanisms": "Run the same original simulation and observe its native arrays. Only the two probes may reduce the proposed AC charge command just before charging energy is booked. All discharge decisions, charge eligibility, voltage limits, converter physics, temperature and state updates remain native. Maintain string ampere-hour debt from actual currents during the window in which topology is fixed. Greedy recharge accepts up to the exact remaining debt in this interval. Paced recharge targets remaining debt divided by the duration of all remaining charge intervals. Convert the target current I to AC kW using I*(V+IR)/(1000*eta), then use the smaller of that value and the original branch proposal. No new supply, nameplate, charge slots or access to future state.",
+  "qualification": "Pass only if every scheduled delivery is achieved on time, all module SOCs stay in [0.10+reserve,0.90] through every step including outages, and each cell group ends with at least its own starting SOC. Enforce the configured protected floor even when the native fault controller would release it. Require branch current <=140 A, eight-port AC power <=31.25 kW per branch in both directions, original string voltage eligibility (390,620) V, total converter <=250 kW, no simultaneous flows, no unscheduled power, no native safety violations. A conservative 43 C screen at every module and step uses the source objective's soft penalty onset as an additional diagnostic requirement. It is not a certified field safety rating.",
+  "tolerance": {"soc": 1e-9, "power_kw": 1e-7, "current_A": 1e-7, "temperature_C": 1e-8, "ledger_kWh": 1e-7},
+  "audit": "Keep initial capacities, SOC and temperatures, branch commands, actual amps and power, original charging allowance, cooling and electronics, and closing state. Independently reconstruct each module's SOC and thermal recurrence and reconcile AC, converter losses, I-squared-R heat, auxiliary imports and SOC-dependent chemical stock at every step. Report the discrete open-circuit-voltage integration term explicitly. Failed service, depletion or other violations disqualify a run even when apparent efficiency improves.",
+  "structural_bound": "A complementary upper bound uses each string's smallest admissible coulomb inventory before the four-hour delivery deadline. For available modules and fixed topology the series open-circuit voltage is affine V0-kQ in cumulative ampere-hours discharged. Summing the exact native discrete power law and applying the sum-of-squares inequality yields an energy upper bound, capped by 140 A, converter and branch limits. A bound below 800 kWh certifies infeasibility for the retained topology, reserve and schedule. A higher bound alone cannot show feasibility.",
+  "decision": "Report each case and seed. An observed transfer fixes a failing run only when the modified policy meets every gate for its matched case, consumes no unauthorized inputs and the native fails a gate. Classify counterexamples, ties, energy and reserve separately. No cost-weighted compensation, extrapolation to longer cycles, commercial superiority or physical equipment claims.",
+  "runtime": "Same offline Python 3.14.3 and NumPy 2.5.4, one CPU, one thread, 2 GiB process cap per case, 60 s case timeout for the three matched arms. Fixed seeds and no training or live equipment.",
+  "whole_system_accepted": false
+}
