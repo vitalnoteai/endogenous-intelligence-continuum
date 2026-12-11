@@ -1,0 +1,22 @@
+{
+  "name": "D13 original routine dispatch LP, identical first subproblem, v1",
+  "scope": "Compare the actual SciPy HiGHS invocation from the recovered grid_engine.dispatch with independent GLPK simplex on the same finite bounded LPs. The generator stops before solving. Subsequent loss re-estimation, AC feasibility, topology development, reliability, recovery, physical reserve sustainability, commercial products and grid-level leadership are outside this subproblem.",
+  "owner_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "archive": "BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+  "archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+  "kernel": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+  "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+  "generator": "Use node_data(), build_grid(nodes, 'homeostatic', seed=2419), then dispatch(grid, {'type':'routine','load_multiplier':factor}, time_h=hour, seed=4291). Capture the native first linprog arguments before a solver is invoked. Preserve anonymized sparse coefficients without rounding.",
+  "hours": [8, 18],
+  "load_multipliers": [0.9, 1.0, 1.1],
+  "arms": {"native": "scipy 1.18.1 optimize.linprog, method highs, original six-second time limit", "reference": "swiglpk 5.0.13 with GLPK 5.0 standard primal simplex; presolve enabled, 6000 ms. Cold model for each case. The independent lower bound is calculated from authentic GLPK row duals and original binary input coefficients, not from the incumbent solution."},
+  "versions": {"python": "3.14.3", "numpy": "2.5.4", "scipy": "1.18.1", "swiglpk": "5.0.13", "networkx": "3.7", "pandas": "3.1.1"},
+  "resources": "Both cold solver processes receive the identical versioned case bytes, one pinned logical CPU on the same host, one-thread numerical environment, and six solver seconds per case. Each solver receives one call per case. Report model preparation and solve wall times together and CPU time separately. The independent verifier and its exact-arithmetic bound calculation are untimed.",
+  "objective": "Minimize the native linear objective. Decision variables for power are GW; cost coefficients are USD/MWh. Multiply the LP objective by 1000 to express the penalized one-hour rate in USD per operating hour. It includes the native value-of-lost-load penalty and is distinct from observed expenditure.",
+  "material_margin_usd_per_h": 13000,
+  "margin_origin": "A one-MW additional deficit sustained for an hour is one MWh. The native base penalty per unserved MWh is USD 13,000 before its nonnegative criticality uplift. We choose that as the practical bounded-task yardstick. It is not a utility-endorsed system cost target.",
+  "feasibility": "Check all original equalities, inequalities, and finite variable bounds with absolute tolerance 1e-7 in solver coordinates. Report maximum violations. A returned optimum without a feasible audited decision vector is inadmissible.",
+  "certificate": "For each minimization LP use any equality dual y and nonpositive upper-row dual z. In exact rational arithmetic over the stored binary input numbers compute b_eq*y+b_ub*z+sum(min((c-Aeq.T*y-Aub.T*z)*low,(c-Aeq.T*y-Aub.T*z)*high)). This is a lower bound for every feasible dispatch. Require reference objective minus the lower bound between -0.01 and +0.01 USD/h to report material-optimality closure. Record a negative numerical gap even when it is inside the feasibility/accounting display tolerances.",
+  "decision": "Report each arm's objective, exposure to the verified optimum bound, feasibility, shed/served power, storage dispatch and solver work for every case. An advantage requires feasible outputs and native cost strictly more than USD 13,000/h lower than a reference with material-optimality closure. Same-cost solutions may dispatch resources differently. No statistical population, speed leadership or whole-system claim is permitted from this fixed panel.",
+  "sources": ["https://www.gnu.org/software/glpk/", "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html", "https://pypi.org/project/swiglpk/5.0.13/"]
+}
