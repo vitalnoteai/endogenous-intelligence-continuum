@@ -1,0 +1,9 @@
+{
+  "id": "D05-USBR-Lake-Mead-2022-v1",
+  "selection_basis": "Use the named Lower Colorado storage facility at Hoover Dam and the same complete 2022 calendar year selected independently for the field-evidence study. Use all twelve month-end observations; no year or month selection by its water level.",
+  "observations": "Bureau of Reclamation's historical Lake Mead at Hoover Dam end-of-month elevation table, feet. Keep dated observations and convert to metres using exactly 0.3048 m/ft.",
+  "rule": "Identify the official contemporaneous calendar-year 2022 Lake Mead operating determination and the controlling projected January 1 elevation in the August 2021 24-Month Study under the applicable 2007 Interim Guidelines and 2019 Drought Contingency Plan. Test the documented forecast-based tier in its actual scope, separately from observed month-end water levels.",
+  "native_crosswalk": "D05 uses annual historical Nile volume and simulated storage, in 1e8 m3 units. Lake Mead water-surface elevation and policy-based release tiers cannot be substituted for Nile inflow or converted to cubic metres without matched bathymetry, datum and allocation policy.",
+  "source": "https://www.usbr.gov/lc/region/g4000/hourly/mead-elv.html",
+  "classification": "Field observation and documented operating-rule scope only; no cross-site performance claim or competitive superiority margin."
+}
