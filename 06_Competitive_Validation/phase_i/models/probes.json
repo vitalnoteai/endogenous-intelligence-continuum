@@ -1,0 +1,30 @@
+{
+  "owner_archive_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "seed": 314159,
+  "purpose": "Identify native computational pathways using bounded source-defined fixtures and directional input changes. These are development diagnostics. No whole-system acceptance test uses these cases.",
+  "arms": ["reference", "probe"],
+  "cases": {
+    "D01": ["Offline arithmetic routing", "Calculate 6*7 and 6*8 with external inference disabled; verify the arithmetic answer."],
+    "D02": ["AI service reserve mobilization", "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."],
+    "D03": ["Microgrid reserve mobilization", "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."],
+    "D04": ["Water distribution reserve mobilization", "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."],
+    "D05": ["Reservoir water balance", "Use the first eight native annual inflows and one quality series. Change the evaporation factor from 1 to 0.8."],
+    "D06": ["Concrete selection", "Raise the required strength from 35 to 40 MPa using the same historical recipe bank."],
+    "D07": ["Laboratory and hospital operations", "Enable the documentation-integrity capability on a common 30-step native hospital environment."],
+    "D08": ["Emergency service coordination", "Disable hospital-state information in an otherwise identical native selected configuration on a six-hour normal schedule."],
+    "D09": ["Aggregate surveillance reporting", "Use one synthetic administrative count series. Compare normal reporting with the existing report-loss flag enabled."],
+    "D10": ["Medication order operations", "Compare capacity sharing off and on in one synthesized system on an identical sequence of normal synthetic orders."],
+    "D11": ["Follow-up operations", "Scale the native model's assumed intervention effects from 1 to 0.75 in a 120-person, six-week synthetic fixture."],
+    "D12": ["Transplant logistics accounting", "Change the synthetic cost multiplier from 1 to 1.1 for the same assigned design and 40 generated organs."],
+    "D19": ["Aviation maintenance scheduling", "Change overhaul duration from three to four shifts on the same native design and seed."],
+    "D20": ["Passenger traffic service", "Change modeled per-lane capacity to 90 percent in the same routine network and seed."],
+    "D21": ["Freight rail service", "Increase the native demand multiplier from 1 to 1.1 over eight days and four flush days."],
+    "D22": ["Port operations", "Increase the electricity tariff by 25 percent on an identical manifest. Physical service and economic consequences are recorded separately."],
+    "D23": ["Supply chain flow", "Increase the native overload multiplier from 1 to 1.2 for the same 18-day routine fixture."],
+    "D24": ["Wastewater plant energy and service", "Reduce installed blower power by 20 percent for a fixed two-day nominal plant fixture."],
+    "D25": ["Irrigation and crop service", "Reduce initial seasonal well allocation by 25 percent with identical growing-season weather."],
+    "D26": ["Ecosystem recovery accounting", "Replay the same native normal one-day case twice with no changed inputs as a reproducibility control; retain only aggregate environmental, service and cost endpoints."],
+    "D27": ["Essential regional services", "Reduce the native reserve scale to 0.75 on the same quiet-service design and seed."],
+    "D29": ["Benign digital service availability", "Increase ordinary offered demand from 1 to 1.1 in the existing 336-hour service fixture. All incident arrivals remain disabled."]
+  }
+}
