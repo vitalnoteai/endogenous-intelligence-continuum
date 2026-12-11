@@ -1,0 +1,44 @@
+{
+  "id": "D02_D03_D04_matched_discrete_dispatch_v1",
+  "registered_local_date": "2026-12-11",
+  "phase": "I",
+  "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+  "domains": [
+    "D02",
+    "D03",
+    "D04"
+  ],
+  "seeds": [
+    410271,
+    410272,
+    410273,
+    410274,
+    410275,
+    410276,
+    410277,
+    410278,
+    410279,
+    410280,
+    410281,
+    410282
+  ],
+  "time_steps": 36,
+  "lookahead": 5,
+  "discount": 0.94,
+  "native_beam_width": 22,
+  "reference": "Independent depth-first enumeration with nonnegative partial-score lower bounds. Exact finite minimum of the native five-step forecast objective at each observed state. Keep the first minimizer in sorted recursive action order. The two pre-existing named MPC policies share a solver and cannot provide an independent comparison.",
+  "matching": "Use every unmodified profile at nominal equipment. One full starting reserve, no burden or queues. At each step, reveal the realized present demand and source and the next four noiseless native scheduled forecasts to both. Same feasible actions and state transition, same clock and objective. No future realized information or parameter selection. Use native transition and original schedule for each arm's executed decisions. No tuning trials. Run serially on the same logical processor. Cap each arm at 120 seconds per trajectory and 2 GiB process memory. Record wall, CPU and peak memory per arm.",
+  "diagnostics": "Measure critical and routine obligations separately, including integrated queued work in D02 and irreversible unserved quantities in D03 and D04, final queues, reserve, burden, mobilization, recharge, score, and critical exposure on the second surge. Preserve all 36 steps. Check conservation and independently reconstruct the feasible maximum at each instant. Compare action and stage trajectories. Neither the weighted score nor a local optimum compensates a service or reserve failure.",
+  "primary": "Paired critical shortfall reduction, exact reference minus native, summed over a run. Use post-step queue area in request-hours for D02, immediate unserved MWh in D03 and unserved cubic metres in D04. Do not treat the structurally zero queued missed field as service evidence.",
+  "practical_margin": {
+    "D02": 5,
+    "D03": 11.5,
+    "D04": 51
+  },
+  "margin_basis": "One full native interval of nominal critical demand per 36-hour run, applied as one hour of waiting for that same volume in D02. Scoped design yardstick, with field valuation still required.",
+  "uncertainty": "Twelve paired seeded scenarios per profile. Both ends of a two-sided paired 95% Student t interval for the mean, df 11, critical value 2.200985160082949. Conditional on the synthetic generator. Require lower bound strictly above margin. Same-seed hours are not independent replicates.",
+  "protections": "Every paired run must preserve or improve routine exposure, closing reserve, burden, terminal backlog and second-surge critical exposure. Require complete served work, empty final queues and full restored stock in each arm for any qualified equal-load comparison. Independently flag impossibility where instantaneous critical or total demand exceeds nominal source plus the full discharge rating even at zero burden. For queued workloads compare cumulative offers to initial stock plus total source with and without full replenishment. No inference of sustained capacity.",
+  "abs_tol": 1e-7,
+  "exclusions": "No hardware, facility cost, upstream product or whole-system claim. Reference is strongest for the registered discrete forecast problem only. Each forecast may be wrong. Keep failures, mismatched inputs or numerical discrepancies unqualified."
+}
