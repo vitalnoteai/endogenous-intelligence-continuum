@@ -1,0 +1,51 @@
+{
+  "id": "D05-native-headroom-identification-v1",
+  "status": "prospective development diagnostic on a historical modeled trajectory",
+  "source": {
+    "owner_bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+    "archive": "BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+    "archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+    "kernel": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+    "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+    "archived_inflow_member": "BCSO_UBSRL_Aquatic_Architecture_v6/data/nile_1871_1970.csv",
+    "archived_inflow_sha256": "f7a8b1c6c204952ed7a08c8de2f8bdc2d24d09f7482d8bfe8933e1169a53ca84"
+  },
+  "question": "Does an additional native storage rating modify the consequences of reducing the native evaporation factor for spill, terminal storage, withdrawals and delivered services on the same historic inflows?",
+  "factors": {
+    "evap_factor": [1.0, 0.8],
+    "storage_plus": [0.0, 100.0],
+    "support": "The original make_designs storage menu is 0 or 100 and includes both evaporation settings. Require native feasible() and membership of each exact design in that menu.",
+    "other_design_fields": "All Design() defaults. Use default zero reserve setpoint and no stress overrides."
+  },
+  "state_and_inputs": {
+    "initial_state": {"reservoir": 375.0, "reclaimed": 0.0, "flex_backlog": 0.0, "burden": 0.0},
+    "capacity": "K0=500 native volume units, plus storage_plus. The added capacity gives 100 units of initial free space and zero added initial water.",
+    "entry_point": "Unmodified native step, 100 ordered transitions per arm. simulate() initializes storage at 75% of installed capacity, so using it directly for the expanded arm would supply 75 extra water units. Check row and final endpoint parity against unmodified simulate() for BOTH zero-added-capacity arms where initial stocks coincide.",
+    "inflows": "All 100 consecutive historical annual discharge values, 1871 through 1970 inclusive, returned by native inflows(). No resampling or history reset.",
+    "quality": "One native quality_series(100, seed=314159) series shared across all four arms. Archive only the hash of exogenous pairs plus aggregate fixture metadata."
+  },
+  "endpoints": {
+    "volume_unit": "1e8 cubic metres per native volume unit",
+    "flows_summed_per_period": ["inflow", "evaporation", "spill", "gross_fresh_draw", "human_service", "ecological_service", "flexible_service", "human_deficit", "eco_deficit", "flex_shortfall_this_year", "distribution_loss", "reclaimed_used", "qualified_reuse", "quality_rejected_reuse"],
+    "other_sums": ["energy_gwh", "quality_violation"],
+    "state": "Initial and terminal reservoir, reclaimed water, flexible backlog and burden. Store maxima of backlog and burden; backlog and burden are distinct native quantities.",
+    "service_reliability": "Years with human plus ecological deficit > 1e-7 native volume units, and years with spill > 1e-7 units.",
+    "cost_and_limits": "Report the exact native Design.cost (one-time design index), BUDGET (8), budget headroom, fraction spent, native feasible() and native-menu membership for each arm. Check the independent source cost formula specialized to these two controls, 0.4*(1-evap_factor)/0.2 + 1.5*storage_plus/100. Do not combine cost and service into a preference or a winner.",
+    "conservation": "For each year independently recompute initial reservoir + inflow - evaporation - gross fresh draw - spill - terminal reservoir. Report native mass_residual (maximum fresh/reuse/combined residual), maximum annual independent absolute residual and signed aggregate closure by arm and block."
+  },
+  "contrasts": {
+    "rows": "Reference (1,0), evaporation only (0.8,0), storage only (1,100), both (0.8,100).",
+    "main_effects": "Low-evap minus high-evap at each capacity and expanded minus base at both evaporation levels.",
+    "interaction": "For every numeric outcome, (both - storage only) - (evaporation only - reference). Report zeros and directions without preference weighting.",
+    "water_partition": "At each capacity and for each period, avoided evaporation = changes in spill + gross fresh draw + terminal storage minus the change in starting storage. Publish the signed residual and endpoint contributions in native volume units; block initial stocks can differ between arms.",
+    "time_scales": "Full continuous 100 years and 10 ordered non-overlapping decades of 10 years each; take decade endpoints from the continuous trajectory. Decades are descriptive and serially related, not independent replicates.",
+    "uncertainty": "A fixed historical sequence and one deterministic native quality draw have no sampling-based confidence interval here. Show the min/max historical decade interaction and counts of positive/negative/numerically null decades for spill, evaporation, gross draw, ending storage, and each service. No general population or causal transport claim."
+  },
+  "diagnostic_acceptance": {
+    "finite_and_bounds": "All reported metrics finite. All annual stocks, spill, evaporation, service, deficits, loss and modeled energy nonnegative within 1e-9; reservoir no more than installed capacity plus 1e-9. All four native designs feasible and within BUDGET+1e-8. Cost formula absolute tolerance 1e-12.",
+    "annual_conservation": "Max absolute native mass_residual and independent annual fresh-water residual <=1e-8 native volume units.",
+    "cumulative_conservation": "Full-history and per-decade signed fresh-water and avoided-evaporation partition residuals have absolute value <=1e-7 native volume units.",
+    "native_parity": "For both zero-added-capacity arms, all finite numeric annual row fields from step match native simulate(rows=True) to absolute 1e-9. Aggregated native service, spill, evaporation, cost and terminal storage agree to 1e-7.",
+    "effect_reporting": "Use +/-1e-7 native units as the numerical-null band for decade interaction counts, explicitly retaining raw values. There is no required positive effect or model ranking. Any failed invariant makes the corresponding result inconclusive and is reported."
+  }
+}
