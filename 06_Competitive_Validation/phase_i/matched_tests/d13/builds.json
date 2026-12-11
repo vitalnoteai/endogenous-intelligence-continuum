@@ -1,0 +1,17 @@
+{
+  "versions": {
+    "python": "3.14.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "swiglpk": "5.0.13",
+    "networkx": "3.7",
+    "pandas": "3.1.1"
+  },
+  "highs": "1.12.0",
+  "glpk": "5.0",
+  "binary_sha256": {
+    "_core.cp314-win_amd64.pyd": "0cc6d8c8809bc014ae6c64f688e99d1875e25067f3c245e147136aa0ffc1fcf0",
+    "_swiglpk.cp314-win_amd64.pyd": "73f4cd2e955bbe59d202793c60f26ee4896354d4a9a58d2b62057d096234c8c8",
+    "libscipy_openblas-197ee2fc9b4d071f7e048078cac74115.dll": "197ee2fc9b4d071f7e048078cac741151a6585d871061cf5f88c0c73e31963a5"
+  }
+}
