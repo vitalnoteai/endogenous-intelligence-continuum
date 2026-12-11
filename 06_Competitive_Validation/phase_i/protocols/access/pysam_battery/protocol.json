@@ -1,0 +1,17 @@
+{
+  "task": "Upstream NREL-PySAM 8.0.0 standalone battery custom-dispatch example",
+  "scope": "Execute the publisher's unmodified v8.0.0 example as a component reference. No changes to the native D15 kernel or any held-out comparison.",
+  "python": "3.14.3",
+  "platform": "Windows x64",
+  "wheel": "nrel_pysam-8.0.0-cp314-cp314-win_amd64.whl",
+  "wheel_sha256": "e0cdc64dfb1c3603ca8bb10d28714fce562df714461ef414a1d3c31fc840a0d5",
+  "fixture_sha256": "98f6ff56fabe660f51eb19feaf7ff0795f0956babfec9e7d3226caef0444708f",
+  "fixture_commit": "4012cab007954dde906b7e8796ab0b329ddecec4",
+  "fixture_path": "Examples/BatteryWithCustomDispatch.py",
+  "configuration": "CustomGenerationBatterySingleOwner defaults. Standalone one-year example; one-hour intervals; prescribed 24-hour generation and custom battery command repeated for 365 days; constant room temperature 20 C. The upstream example notes its earlier test on PySAM 7.1.0.",
+  "inputs": "Hash the publisher wheel and example. Record the full generation, temperature and dispatch input fingerprints, 24-hour profiles, initial SOC and installed bank capacity.",
+  "outputs": ["positive and negative AC batt_power integrated separately (kWh)", "requested charge and discharge energy (kWh)", "direction-specific unmet and excess command over every hour (kWh)", "ending batt_soc (%) and batt_q0 (Ah)", "published-model average roundtrip efficiency (%)", "count of executed hourly intervals and native raw trace digest"],
+  "accounting": "Positive command and positive batt_power are AC discharge. Negative quantities are AC charge. Each one-hour interval is scored separately. For each direction use max(requested magnitude minus delivered magnitude, zero) and the reversed difference for excess. Throughput ratio and native-model efficiency are separate quantities. Report initial/terminal inventory even when command energy is symmetric.",
+  "native_scope": "The existing D15 baseline uses a source-owned internal service schedule, 15-minute time step and a different hardware/energy model. It exposes delivered, demand, unserved and AC-charge kWh and an efficiency ratio. Shared units alone cannot support a performance comparison to this annual hourly upstream example.",
+  "decision": "Require identical inputs and hourly raw-output fingerprints in a fresh replay; expose integration and inventory checks. This run has no cross-product numerical superiority criterion."
+}
