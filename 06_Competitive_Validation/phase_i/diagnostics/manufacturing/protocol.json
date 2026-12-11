@@ -1,0 +1,20 @@
+{
+  "question": "Does the recorded D17 shift-end shipment deficit persist after the finite order cohort clears, and what service, resource and financial burdens accompany its timing?",
+  "registered_archive_sha256_from": "06_Competitive_Validation/phase1/source/source_map.json D17",
+  "frozen_seeds": [314159, 314160, 314161, 314162, 314163, 314164, 314165, 314166],
+  "case": "First native reference architecture, native normal workload and 480-minute shift. Exactly the original three carriers versus two. No new arrivals, failures, shifts, horizons, speeds or scheduling rules are introduced by the diagnostic.",
+  "observation": "Plant.run processes its native event queue to exhaustion before filtering its published totals to t <= 480. Read native order arrival, completion and scrap maps and observe committed transport reservations without changing their results. Verify identical arrival times, processing times and intrinsic quality in each pair. Record any arrival after minute 480 and report the last observed arrival.",
+  "registration": "Seed 314159 and its 73 versus 72 shift-end shipments were known in advance. The seven consecutive additional seeds, observation windows and falsifiers specified here were selected before running this diagnostic. They are descriptive replications of a simulator, not independently selected industry observations.",
+  "endpoints": {
+    "per_order": "Keep the input fingerprint, arrival time and disposition time (shipment or scrap) for both fleets, including exact order IDs that change status at minute 480.",
+    "at_shift_close": "Count shipments, scraps and WIP for orders arrived by 480. Compare native material cost, modeled labor, electricity, allocated capital, total direct modeled shift cost, shift cost per good shipment, and native transport distance and time.",
+    "until_clearance": "Count ever-shipped and ever-scrapped orders and unaccounted IDs. Record last disposition time, minutes from shift close to clearance, post-close WIP-minutes for the by-close cohort and post-last-arrival clearance time.",
+    "resource_mechanism": "For committed moves, record fleet wait max(0, previously reserved carrier availability minus request time) and occupied minutes before/after close. Use actual process durations and the normal-case station/robot power assumptions to derive post-close active process and carrier energy. Any post-close labor, idle plant energy, full drain price and overtime tariff remain unmeasured."
+  },
+  "tests": {
+    "stock": "Every arrival must be assigned exactly one native terminal status at exhaustion. Compare counts and identities at minute 480 against the native shift summary, then compare per-order terminal identities between fleets.",
+    "timing_hypothesis": "At a seed with fewer two-carrier shift completions, identical final shipped and scrapped sets support temporal displacement of that finite-cohort deficit. Different terminal identities or uncleared orders reject or leave this explanation unresolved.",
+    "resource_hypothesis": "An increase in committed transport waiting is consistent with fleet contention. If it fails to increase, report that this explanation is unsupported at that seed. Report makespan, WIP-minutes and wait differences separately, including contrary signs.",
+    "limits": "A single finite cohort can clear under systems with different steady-state service rates. No sustainable-capacity, amortized fleet, post-close labor-cost or real-plant conclusion follows from this test."
+  }
+}
