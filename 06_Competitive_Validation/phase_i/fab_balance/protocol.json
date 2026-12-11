@@ -1,0 +1,33 @@
+{
+  "id": "D16_pass_load_capacity_v1",
+  "phase": "Phase I feasibility bound and intervention",
+  "date": "2026-12-11",
+  "premise": "72 sequential stages consume 210 visits. The registered 120-day case starts scoring at day 45 before the first possible completion. A recipe-independent bottleneck bound can separate installed mix from work still traveling through the line.",
+  "seeds": [
+    651001,
+    651002,
+    651003,
+    651004,
+    651005,
+    651006,
+    651007,
+    651008,
+    651009,
+    651010,
+    651011,
+    651012
+  ],
+  "days": 400,
+  "score_start": 175,
+  "conditions": [
+    "normal",
+    "native_disturbances"
+  ],
+  "genes": 0.5,
+  "intervention": "Under the joint original purchase cost, installed tool kW and tool count ceilings, choose positive integer counts maximizing the minimum effective capacity per wafer across the eight nominal stages using the exact visits, .865 availability, common 1-.02*repair derate and MET-specific monitoring and diagnostic derate. Use the full common transport factor ceiling 1. For a tie use componentwise minimal counts attaining the optimum. Hold the common building, layout-generation code, genes, all original native disturbances, work and scoring window fixed. This is a before-installation counterfactual. Record full plant capital separately.",
+  "controls": "Original tools, exact balanced count vector and a nominal ablation with equal per-tool process availability (ignore MET-specific penalty in sizing only). Each vector is evaluated through original components and physical simulation with actual MET penalty. If the activation of the ablation is null, disclose it. Also verify original 120-day seed 314159 case and the EUV removal arm.",
+  "proof": "Enumerate rational capacity breakpoints by class and integer count through the original total number of tools. At trial rate q every class requires at least ceil(q/capacityPerTool). Prove next higher breakpoint unaffordable in one or more constrained dimensions. This is an upper bound on average steady-state flow and does not assume that stochastic schedules achieve it.",
+  "primary": "Paired change in good wafers per day vs original. Two-sided 95% paired t interval across the 12 fresh seeds within each condition, df 11, critical 2.200985160082949. Require a lower bound above 13 good wafers per day, 1% of the nominal 1300 daily starts, as a provisional design margin. External materiality requires fab records.",
+  "protections": "Require no lower yield, no additional total or unit energy, total or unit cost, work in process, final backlog, cycle time or operational material loss in any paired cell. No composite score. Report negative results. Do not infer all outstanding WIP is late. Track mean daily starts vs output and conserved startup inventory.",
+  "tolerance": 0.000001
+}
