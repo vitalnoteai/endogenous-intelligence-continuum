@@ -1,0 +1,34 @@
+{
+  "id": "D06-native-measured-bank-dominance-v1",
+  "kind": "Prospective enumeration rules on already-published laboratory measurements; no new mixture design or predictive test.",
+  "source": {
+    "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+    "archive": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+    "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "kernel": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+    "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+    "published": "BCSO_UBSRL_Materials_Design_v7/data/uci_concrete_28d.csv",
+    "published_sha256": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c",
+    "default_bank": "BCSO_UBSRL_Materials_Design_v7/research/qualified_measured_training_bank.csv",
+    "default_bank_sha256": "65a6e3f5f6a0240e1c9efbe393d25d8bbc3dd98f3949129975b8496939dadcd6"
+  },
+  "inputs": "Read only the three named members. The 425-row native historical matrix and the 253-row default recommendation bank are distinct scopes. Validate membership and values by source_28day_row and exact seven-ingredient measurements. Use no external data, model fitting, evaluation split labels or holdout files.",
+  "incumbents": "For targets 35 and 40 MPa, call unmodified recommend(target) with the unchanged default balanced priority and default 253-row bank. Use its returned row to look up the unrounded native metrics and 28-day measured strength. Check reported rounded cost and GWP match row-level metrics.",
+  "eligibility": {
+    "native_strength_margin": "Measured strength_mpa >= target_mpa + 3, hence 38 or 43 MPa. All alternatives in both eligibility scopes must pass native physical_gates.",
+    "native_physical_gates": {"water_binder_ratio_min_inclusive": 0.27, "water_binder_ratio_max_inclusive": 0.68, "scm_share_max_inclusive": 0.75, "binder_kg_m3_min_inclusive": 200, "absolute_volume_proxy_m3_min_inclusive": 0.84, "absolute_volume_proxy_m3_max_inclusive": 1.16},
+    "target_policy": "Meet the native target with the full safety margin and every native physical gate.",
+    "retained_strength_policy": "Also retain or exceed the selected recipe's actual measured 28-day strength; apply all six native gate limits again.",
+    "identity": "A different candidate must have a different seven-ingredient recipe under the native exact_recipe_key. Preserve counts for source rows and distinct recipe keys. Exclude same-recipe rows from alternative counts even if tested strength differs. Record collisions if native rounded keys collapse distinct floating ingredient vectors.",
+    "quality_limits": "These gate variables are mixture proxies. Measured slump/workability, durability, strength repeatability, local market costs, actual EPD, and complete mix/QC release are not supplied by the two tables. An actual-qualification predicate remains unknown regardless of a proxy-dominance result."
+  },
+  "comparison": {
+    "scopes": ["253_default_recommendation_bank", "425_full_native_historical_matrix"],
+    "policies": ["target_policy", "retained_strength_policy"],
+    "dominance": "Candidate cost proxy <= selected cost proxy AND candidate GWP proxy <= selected GWP proxy AND at least one is strictly smaller. Retain as separate outcomes: incumbent dominance; ties on both; lower cost/higher GWP; higher cost/lower GWP. Ineligible or identical-recipe rows are separately classified.",
+    "arithmetic": "Use unmodified native metrics and physical_gates. For equality on the two linear proxies, multiply the source decimal ingredients by the decimal representations of the native coefficient vectors and sum exactly, requiring absolute agreement with native float outputs <=1e-9 for every row and metric. No rounding-to-cents comparison or new weighted objective.",
+    "water": "Report native water_kg_m3 individually. Within simultaneous-improvement witnesses also count those using no more mixing water than the incumbent, because the original balanced selector scores water as well. Water is a diagnostic separate from measured workability. Do not convert the native score into a new preference.",
+    "witnesses": "Choose the smallest source_28day_row in each nonempty comparison category as a reproducible witness, not as an optimization. For each simultaneous-improvement case record all witness row IDs, distinct recipe counts, and the no-extra-water subset. Publish per-source-row eligibility, failed gates, identity, proxy comparison and strength/water comparison metadata; include individual deltas and screen values for witnesses. Preserve nulls and incomparable cases."
+  },
+  "checks": "Require exactly 425 and 253 unique row IDs, finite seven-ingredient inputs, identical shared rows, native screen parity, feasible selected rows with non-abstaining native output, row-by-row exact cost/GWP agreement and exhaustive category counts over different eligible candidates. Record original units (cost proxy USD/m3; GWP proxy kg CO2e/m3; 28-day compressive strength MPa). No stochastic interval for an exhaustive finite-bank lookup. Results cannot establish field qualification or superiority."
+}
