@@ -1,0 +1,19 @@
+{
+  "id": "d23-routine-overload-horizon-v1",
+  "scope": "Prospective Phase I mechanism diagnostic. The original 18-day run had identical daily demand in both arms despite a requested multiplier change. Source inspection found a fixed effective multiplier on zero-based days 0 through 49. No 60-day outcome was observed before registration.",
+  "domain": "D23",
+  "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+  "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+  "seed": 314159,
+  "design": "Use the registered D23 native routine fixture, existing repair configuration, unchanged initial stocks and policy, default history, native record=True and separate original-kernel processes. Change only horizon versus the short run and the requested overload between the two long runs.",
+  "days": 60,
+  "warmup": 5,
+  "overload": {"reference": 1.0, "probe": 1.2},
+  "expected_first_different_day_zero_based": 50,
+  "windows_zero_based_half_open": {"all_offers": [0, 60], "reported": [5, 60], "reported_pre": [5, 50], "post": [50, 60]},
+  "observations": "Retain all 60 daily native offered demand matrices per arm before allocation, in native order with dtype and shape, plus realized effective multiplier, daily served work and closing backlog. Keep original native daily demand, service, on-time volume, backlog, cash, shortage, waste, generalized cost and energy on days 5 through 59. Record the full source hashes and original numeric summary per arm.",
+  "contrasts": "Publish per-arm sums and probe minus reference for offered, served and ending backlog in each window. For reported windows publish direct cash, generalized cost, shortage cost and energy totals, on-time and fill fractions, direct and generalized cost per served item. Report the first different matrix, changed day indices, signed and absolute differences, and each day's maximum absolute deviation from the expected elementwise factor of 1 before day 50 and 1.2 thereafter. Compare the first 18 indexed matrix commitments to the archived short fixture.",
+  "identities": "Verify initial zero backlog and each opening backlog + arrivals - served = closing backlog. Reconcile captured matrix sums, service and backlog against each retained native daily row. Reconcile reported-window native means, fill and on-time fractions and costs per served item against the original native summary. Use absolute tolerance 1e-7 and relative tolerance 1e-10. Matrix proportionality uses absolute tolerance 1e-9 and relative tolerance 1e-10.",
+  "falsifiers": "Any differing matrix before day 50, missed divergence at day 50 or inconsistent effective multiplier contradicts the proposed timing explanation. Any subsequent elementwise proportionality failure prevents treating those demand draws as matched except for the nominal 20 percent input change. A mismatch to the original first 18 witnessed matrices prevents claiming a shared prefix with the short run. Preserve failures, nonresponses and reversals. Evaluate direct cash and generalized cost separately without stipulating sign or treating a lower total as an efficiency gain.",
+  "limits": "One deterministic seed and ten post-gate days. Dynamic feedback may alter downstream state and random draws. No population, sustained capacity, external competitor, recovery or post-window clearance claim."
+}
