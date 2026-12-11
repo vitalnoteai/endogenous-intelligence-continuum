@@ -1,0 +1,11 @@
+{
+  "id": "C10-access-restoration-01",
+  "stage": "Phase I retrospective development. All inputs previously observed.",
+  "synthesis_sha256": "dfc49d43c35157e664640b27b85b95e4327b51bc933786f651653b38c14929ef",
+  "source": "30-System Master Scientific Synthesis, 2026-11-05, pp. 3–4, sections 3.1 through 3.4. Frozen formulation unchanged.",
+  "load": "All 72 original unscaled traces. At each suffix starting step 0..32 start with no pending work and capacity loss 0%, 4%, 8% of rating. These are counterfactual states, never assumed observed or independently sampled. Use a continuous action relaxation of the native search grid.",
+  "S": "Require immediate critical service only. Separately repeat for immediate critical and routine service. A feasible critical-only result cannot qualify whole work. Preserve service terms, no burden or stock reset within a suffix.",
+  "R": "Also require full stock and at most the profile burden-loss threshold at every one of the last four closes. Infer least necessary initial stock and infeasible states by exact backward recursion. Independently forward test each feasible threshold and any strictly smaller witness, or full opening stock for an empty section.",
+  "B": "Do not estimate the continuous equilibrium derivative test on the clipped discrete controller. Preserve as unidentified. No biological, clinical or field inference.",
+  "primary": "Report all counts of accessible service with no feasible restoration at the same initial loss, demand class and deadline. Preserve empty sections. No performance pass and no protocol substitution."
+}
