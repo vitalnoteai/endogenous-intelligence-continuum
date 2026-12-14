@@ -17,6 +17,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Thirty-domain atlas](03_Data/Thirty_Domain_Atlas.csv) | Domain-specific endpoints and comparator qualifications |
 | [Data dictionary and methods](05_Deposit_Metadata/Data_Dictionary_and_Methods.md) | Experimental units, file definitions, and interpretation |
 | [Reproduction guide](04_Reproduction/README.md) | Commands and expected results |
+| [The Future State of Computation](06_Future_State_of_Computation/README.md) | Thirty companion studies, 90 tables, recorded observations and a missing-equation experiment |
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
 
 ## Evidence at a glance
@@ -57,6 +58,7 @@ See the [reproduction guide](04_Reproduction/README.md) for expected outputs and
 04_Reproduction/    Recalculation scripts and archived outputs
 05_Deposit_Metadata/ Methods, rights, and provenance
   legacy/           Historical deposit metadata (reference only)
+06_Future_State_of_Computation/  Scientific Research Series II
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory
 SHA256SUMS.txt      Current release checksums
