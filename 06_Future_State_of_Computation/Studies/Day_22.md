@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I built a maintenance controller that distinguishes a fresh warning from one whose useful life has expired. In 6,000 modeled decisions a current warning reduced mean loss from 1.5267 to 0.7890. Shuffling exactly the same number of delays raised mean loss to 1.6957. The information carried by the warning explains a benefit that waiting by itself could not reproduce.
+I built a maintenance controller that distinguishes a fresh warning from one whose useful life has expired. In 6,000 modeled decisions a current warning reduced mean loss from 1.5267 to 0.7890. Shuffling exactly the same number of delays raised mean loss to 1.6957. The information carried by the warning explains a benefit that waiting by itself could not reproduce. None of 9,999 randomly reassigned delay schedules matched the cost of acting on the current signal.
+
+## Additional test
+
+The current signal avoided 561 incidents relative to immediate action while consuming 1,184 waiting slots. If waiting costs one unit per slot, the break-even incident price is 1,184 divided by 561, about 2.11. The original experiment charged ten. The practical value of a warning changes when that price changes.
+
+I drew 9,999 other placements of exactly 1,184 delays, sampling slots without replacement within each placement. None matched the current signal’s cost of 4,734. The mean random-placement cost was 10,362.31. This comparison holds the simulated hazards fixed. It isolates the timing information carried by the signal in those records, without estimating how a particular field sensor will perform.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

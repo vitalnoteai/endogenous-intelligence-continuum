@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A batch of sixteen rows took 66.64 microseconds on the test processor. A model fitted on smaller batches predicted 40.90. I measured how the discrepancy changed with batch size and built a second estimator that records operating cost at each supported size. In a fresh timing series the second estimator reduced mean absolute percentage error from 28.34% to 3.27% on later blocks. The result gives a scheduler a measured basis for deciding how much work to release together.
+A batch of sixteen rows took 66.64 microseconds on the test processor. A model fitted on smaller batches predicted 40.90. I measured how the discrepancy changed with batch size and built a second estimator that records operating cost at each supported size. In a fresh timing series the second estimator reduced mean absolute percentage error from 28.34% to 3.27% on later blocks. The result gives a scheduler a measured basis for deciding how much work to release together. With the calibration budget matched, the per-size method won at familiar sizes across four widths. Its advantage disappeared at some unseen sizes.
+
+## Additional test
+
+I repeated the timing study at matrix widths of 128, 256, 384 and 512. Each machine configuration contributed twelve calibration blocks and twenty later test blocks. Both methods saw the same timings at six batch sizes from four to 128 rows. I compared their estimates with the later median at each size. At width 256, per-size medians gave 4.00% mean absolute percentage error and the affine fit gave 22.07%. The median method won at the six familiar sizes on average at every width.
+
+An installation will also see unfamiliar requests. I held out batches of 6, 12, 24, 48 and 96 rows. At width 256, straight-line interpolation between the stored medians produced 18.17% error, against 7.55% for the single fitted line. Interpolation won at two of four widths. I would keep separate error estimates for repeat work and new batch sizes. One is a test of calibration and the other of generalization.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

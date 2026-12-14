@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I asked a scientific construction engine to lower concentration while holding a vessel’s volume constant. Across 108 combinations of state, target and capacity, the engine constructed 76 admissible commands and identified 32 requests requiring more throughput. I then calculated the number of identical parallel channels each shortfall required. The enlarged model met all 32 targets on forward replay.
+I asked a scientific construction engine to lower concentration while holding a vessel’s volume constant. Across 108 combinations of state, target and capacity, the engine constructed 76 admissible commands and identified 32 requests requiring more throughput. I then calculated the number of identical parallel channels each shortfall required. The enlarged model met all 32 targets on forward replay. With four asymmetric channels available, the test distinguished 103 attainable commands from five that exceeded the entire catalog.
+
+## Additional test
+
+I replaced interchangeable channels with four pairs of inlet and outlet limits. In multiples of each case’s original limit L, the pairs were (1, ½), (½, 1), (2, 1) and (1, 2). I allowed the two sides to divide flow independently while requiring equal total inflow and outflow. I enumerated all sixteen subsets and checked feasibility separately with a linear program.
+
+The 108 requests divided into 76 needing one channel, 21 needing two and six needing all four. Five exceeded the capacity of the whole catalog. No case needed exactly three. This is a different engineering question from adding unlimited identical channels. A machine that discovers a shortfall must also determine whether it can build a balanced assembly from the parts that exist.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -56,11 +64,11 @@ This gap between understanding and execution is one reason I developed Universal
 
 [1] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 
-[2] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[2] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [3] StatPearls. Physiology, Coronary Circulation. https://www.ncbi.nlm.nih.gov/sites/books/NBK482413/?report=reader
 
-[4] Ford & Fulkerson (1956). Maximal Flow Through a Network. https://cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf#page=1
+[4] Ford & Fulkerson (1956). Maximal Flow Through a Network. https://www.cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf#page=1
 
 [5] C. B. Burgamy (11 December 2026). BCSO / UBSRL. Constructive Scientific Revision. Research report.
 

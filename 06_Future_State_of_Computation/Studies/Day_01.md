@@ -6,7 +6,23 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I withheld the equation connecting four measurements and gave a computer eight examples that three different scientific explanations fit perfectly. The Bioclinical Source Ontology (BCSO) identified the roles of the measurements. The Universal Bioclinical Systems Reasoning Language (UBSRL) selected a test that distinguished the explanations. The construction engine then assembled twelve programs that recovered all 12,000 missing values in a synthetic transfer test. Least squares matched that accuracy with the same additional observation. In a separate maintenance study, the controller completed 1,040 of 1,600 operations without service loss and used 38.25% fewer readings than a fixed inspection pair. Together the experiments show how a machine can identify a gap in its knowledge, choose the evidence needed to close it and preserve the resulting calculation for reuse. [1]
+I gave a computer eight observations consistent with three different equations. The Bioclinical Source Ontology (BCSO) identified the roles of the measurements. The Universal Bioclinical Systems Reasoning Language (UBSRL) selected a test that separated the equations. Twelve generated programs recovered 12,000 withheld values in a synthetic transfer experiment. Least squares matched that accuracy with the same evidence. [1] I then introduced an unmodeled loss. With a wider set of candidate equations, a new measurement pair supported 324 correct forecasts and identified 27 cases the procedure had to decline. An exhaustive decision-tree calculation confirmed that the architecture and the conventional adaptive planner both reached the maximum of 1,040 safe completions at the minimum repair charge of 1,272 units.
+
+## Additional test
+
+To test whether the maintenance controller had left useful work undone, I searched the entire decision tree separately. For each of 200 profiles I began with eight possible fault states. A reading divided the states into two groups. Within each group the procedure could stop, make a common repair that kept service intact, or spend the remaining reading. I maximized completions first and minimized repair cost among tied solutions. With two readings available, the upper bound was 1,040 completions at a minimum charge of 1,272 units. Both adaptive controllers reached it. This calculation puts a ceiling on safe completions. It leaves room to improve execution time.
+
+A second measurement can challenge the equation the first measurement identified. I reversed the difference between addition and removal from +3 to −3 and allowed a one-unit error on each reading. Across the three possible slopes and all nine pairs of errors drawn from −1, 0 and 1, the two readings selected the right slope in all 27 cases when there was no loss.
+
+I then introduced a process the candidate family lacked. A constant three-unit loss caused all 27 cases to be rejected because no slope could explain both observations. A one-unit loss was harder to detect. Fifteen cases were rejected and twelve retained the correct slope while overlooking the missing loss. These are deliberately constructed error combinations. They show how a system can infer the right direction of change and still misunderstand where the material went.
+
+I then gave the computer a way to measure the missing loss. In the expanded family, change in stock is m × x − b × t. The signed flow difference x and elapsed time t can be varied separately. I allowed three values of m (−1, 0, 1) and three rates b (0, 1, 3). A test with x = 0 isolates the drain. A second test with unequal flows can then establish which direction the stock moves.
+
+An interval check I supplied reduced 45 single or paired designs to eleven that could separate all nine equations despite a one-unit reading error. UBSRL rule S10 selected a cheapest pair, (x, t) = (−3, 1) and (0, 3), at a combined charge of seven. BCSO supplied the identities of the stock and flow quantities. I specified the time and loss variables. The compiler assembled subtraction, scaling, loss calculation and stock update into one executable procedure.
+
+The procedure identified the equation in all 81 combinations of nine laws and nine error pairs. It made 324 exact forecasts at new flows and durations. When I introduced a rate of two, absent from the menu, all 27 cases were deferred. Least squares projected onto the same candidate set matched identification and, with the same residual check, the deferrals. The result I value is that the machine carried an unanswered question through measurement selection, construction and execution. Its accuracy depended on the information I made available to both methods.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

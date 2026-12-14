@@ -6,13 +6,23 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-Two classifiers can agree because both are right or because both inherited the same error. I tested a selective release rule on 597 handwritten digits. On clean inputs, requiring agreement reduced incorrect releases from 21 to 13 while setting aside 61 decisions. I then gave the system a second way to resolve disputed cases and measured how many decisions it recovered on a new noise realization.
+Two classifiers can agree because both are right or because both inherited the same error. I tested a selective release rule on 597 handwritten digits. On clean inputs, requiring agreement reduced incorrect releases from 21 to 13 while setting aside 61 decisions. I then gave the system a second way to resolve disputed cases and measured how many decisions it recovered on a new noise realization. At equal coverage on five disjoint test folds, a distance-based rule made two errors against ten for agreement.
+
+## Additional test
+
+I divided all 1,797 images into five stratified folds. Each image was evaluated once using the other folds as references. In each test fold I held the number of releases equal to the number approved by agreement. A second rule ranked each case by the ratio of squared distance to the nearest example over squared distance to the nearest differently labeled reference. A low ratio gives the chosen class a large margin.
+
+Both rules released 1,623 predictions. Agreement made ten errors and distance ranking made two. Releasing every nearest-example prediction made eighteen. This comparison uses the whole fold to set a quota, so it describes batch review. An online version would need a threshold chosen without seeing the incoming batch. The result changed my choice of control. When review capacity is fixed, the relevant question is which decisions deserve it.
+
+I also tested a decision that could be made one image at a time. Within each training fold I set aside one fifth of the images to establish the distance cutoff at the agreement rule’s calibration coverage. I froze the cutoff before classifying the test images. Over the five folds the distance rule released 1,657 predictions with four errors. Agreement released 1,628 with eleven errors. The coverages here were allowed to differ. The advantage survived removal of access to the test batch.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
 The clean-input trade is easiest to see by accounting for every withheld decision. Of 61 cases the agreement rule set aside, the nearest classifier would have handled 53 correctly and eight incorrectly. If a second review were perfect, those eight corrections would have to pay for all 61 reviews. That calculation gives a team a starting point for valuing a second opinion.
 
-Selective interaction is an engineering problem of deciding what evidence permits a transition. The measured joint errors determine the credibility of agreement. The cost and capacity of the next stage determine what the system should do with disagreement.
+For this collection, I would allocate scarce review time by distance margin. The agreement rule caught errors, but it also released more incorrect predictions at the same workload. Which cases reach a second reader matters as much as the number that reader can handle.
 
 ## Comparison scope
 

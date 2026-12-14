@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A service can lose its record of completion after another system has already performed the work. I interrupted a local transaction protocol at four commitment boundaries and sent three concurrent retries after reopening the database. A receiver that recognized a durable request identifier produced 48 effects for 48 requests. The same schedule without that uniqueness constraint produced 132 effects.
+A service can lose its record of completion after another system has already performed the work. I interrupted a local transaction protocol at four commitment boundaries and sent three concurrent retries after reopening the database. A receiver that recognized a durable request identifier produced 48 effects for 48 requests. The same schedule without that uniqueness constraint produced 132 effects. A second receiver distinguished forty identical retries from forty conflicting uses of the same identifier.
+
+## Additional test
+
+A request identifier can stop a duplicate and still conceal an error. A second message can carry the same identifier and a different quantity. I built a separate SQLite receiver that stored both pieces of information and reopened the database for every attempt. I submitted forty groups of four messages, with an original, an unacknowledged retry, a changed quantity under the original key and a missing key.
+
+The receiver committed forty effects, recognized forty identical retries, rejected forty conflicting quantities and refused forty requests without an identity. I used a single durable store. When an external system performs the actual effect, that system also needs a way to recognize the original obligation. Local bookkeeping cannot establish what happened on the other side of an unreachable connection.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

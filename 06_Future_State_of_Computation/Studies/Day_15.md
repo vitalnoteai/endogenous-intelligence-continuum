@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A rule can be sound on paper and fail when two workers apply it simultaneously. I forced two threads to contend for one remaining unit in a thousand rounds per protocol. Checking before entering the commitment lock produced two grants in every round. Moving the check inside the lock issued exactly one. I measured elapsed cost under the same imposed synchronization schedule.
+A rule can be sound on paper and fail when two workers apply it simultaneously. I forced two threads to contend for one remaining unit in a thousand rounds per protocol. Checking before entering the commitment lock produced two grants in every round. Moving the check inside the lock issued exactly one. I measured elapsed cost under the same imposed synchronization schedule. With four workers and two units, 2,304 of the 2,520 permitted read and commit orders produced excess grants under the separated check.
+
+## Additional test
+
+I gave four workers two available units. Each worker read the inventory once and then attempted to commit. The read had to come before its own commit. These constraints leave 8! divided by 2⁴, or 2,520, labeled event orders. A recursion counted each possible next event and multiplied by the number of workers eligible to produce it.
+
+The separated check admitted too many workers in 2,304 orders. That count describes possible schedules, not their frequency on a production machine. I also forced all four reads to finish before any commit in fifty new threaded rounds. The separated check issued 200 grants. Rechecking inside the lock issued 100, using all available capacity without overselling it.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -71,7 +79,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) starts with the joint r
 
 [10] Gray & Cheriton (1989). Leases. An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency. https://web.stanford.edu/class/cs240/WWW/readings/89-leases.pdf#page=1
 
-[11] Lamport (1998). The Part-Time Parliament. https://lamport.azurewebsites.net/pubs/lamport-Paxos.pdf#page=2
+[11] Lamport (1998). The Part-Time Parliament. https://www.microsoft.com/en-us/research/publication/part-time-parliament/
 
 [12] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 

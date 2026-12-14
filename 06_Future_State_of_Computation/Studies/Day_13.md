@@ -6,11 +6,21 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A controller can overcorrect even when every individual command points in the right direction. I tested three policies on 500 matched schedules with variable delay and lost commands. Retaining pending work until its scheduled receipt reduced mean orders from 23.93 to 8.77. All 500 runs settled after demand fell, compared with 92 for a controller responding only to visible capacity.
+A controller can overcorrect even when every individual command points in the right direction. I tested three policies on 500 matched schedules with variable delay and lost commands. Retaining pending work until its scheduled receipt reduced mean orders from 23.93 to 8.77. All 500 runs settled after demand fell, compared with 92 for a controller responding only to visible capacity. Under heavier losses, tracking outstanding work reduced surplus at the cost of 548 additional unit-ticks of shortage.
+
+## Additional test
+
+I reconstructed every command in the 1,500 original traces from delivery events. I then generated 1,000 new schedules with delays from one to twelve ticks and a 25% loss probability. I kept the demand change, thirty-tick horizon and one-unit order limit. All policies received the same sequence of delivery opportunities.
+
+A controller crediting orders through their scheduled resolution issued 9,702 commands against 27,791 for direct reaction. Excess capacity fell from 68,856 to 32,444 unit-ticks. Unmet demand rose from 34,264 to 34,812. If each unit-tick of shortage costs more than about 66.4 times a unit-tick of excess, reaction wins on those two costs alone. The application must supply the relative price and the cost of issuing a command.
+
+To separate delay from loss, I repeated all four combinations of maximum delay (six or twelve ticks) and loss probability (8% or 25%) on the same 1,000 random schedules. At six ticks the ledger reduced shortages by 5,376 and 3,934 unit-ticks respectively. At twelve ticks it saved 944 at low loss and added 766 at high loss. Only the combined stress reversed the direction of the shortage comparison.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
-In the simulated schedules, keeping pending orders visible eliminated an average of 15.16 orders per run compared with immediate reaction. A receipt and an expiration rule gave the machine a way to distinguish work that was still traveling from work it would have to order again. This distinction belongs in the state passed to the next decision.
+In the simulated schedules, keeping pending orders visible eliminated an average of 15.16 orders per run compared with immediate reaction. A receipt and an expiration rule gave the machine a way to distinguish work that was still traveling from work it would have to order again. Under longer delays and more frequent losses, I would also charge for the time the controller spent waiting for work that would never arrive.
 
 Clinical reasoning made me sensitive to how much of a response remains in progress. In software I can make that question executable by keeping a signed ledger of pending effects, assigning each a time for reassessment and returning failed contributions to the demand calculation.
 

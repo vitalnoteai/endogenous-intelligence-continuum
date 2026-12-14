@@ -6,13 +6,21 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-Half-step modules gave a six-role architecture more ways to meet demand. A fresh panel of 96 profiles showed 38 strict improvements and one regression when eleven outcomes were protected at three loads. I traced the regression to peak burden and added a multi-scenario acceptance test. On the last 480 profile and disturbance combinations the guarded method retained 175 strict gains and recorded no losses.
+Half-step modules gave a six-role architecture more ways to meet demand. A fresh panel of 96 profiles showed 38 strict improvements and one regression when eleven outcomes were protected at three loads. I traced the regression to peak burden and added a multi-scenario acceptance test. In an earlier evaluation of 480 profile and disturbance combinations the guarded method retained 175 strict gains and recorded no losses. A new panel exposed a reserve failure. A stricter rule then forfeited 95 gains on a second panel without preventing an additional loss there.
+
+## Additional test
+
+I froze the ten-disturbance acceptance rule and generated 96 new profiles from 24 new seeds. On five further disturbances per profile, unrestricted replacement produced 155 gains and five regressions. Screening retained 154 gains and one regression. In that failure the original system reached a low point of 5.53% reserve at ordinary load. The replacement exhausted its reserve, even as it improved service under heavier loads.
+
+I tried a stricter design rule that also preserved installed reserve capacity. On a second panel of 24 untouched seeds, the original screen delivered 160 gains in 480 comparisons. The stricter rule delivered 65. Neither registered a loss there. The 95 additional gains declined by the stricter rule are a real design cost in this model. I would keep the original screen for the tested tradeoff and track minimum reserve separately. A requirement to preserve physical capacity would change that decision.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
 A single regression changed the design of the acceptance test. Evaluating ordinary service alone could admit a module that became more burdensome under stress. The guarded search therefore had to carry the earlier design into each comparison and test the same obligations under the same disturbances before replacing it.
 
-Architectural advancement requires deciding what an improvement is allowed to consume. Here the system can generate a finer alternative, test its whole obligation against an incumbent and keep the incumbent when evidence is insufficient. The price of that conservatism belongs beside the gains.
+Architectural advancement requires deciding what an improvement is allowed to consume. Here the system can generate a finer alternative, test its whole obligation against an incumbent and keep the incumbent when evidence is insufficient. The new reserve failure also identifies what to watch after deployment. A screen trained on a finite set of disturbances can still approve a design that runs out of reserve on the next one.
 
 ## Comparison scope
 

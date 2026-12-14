@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I connected a scientific construction procedure to a second physical model and gave the receiving system an unknown actuator gain. Blind reuse met 27 of 54 targets. After an executable decision rule selected a measurement, calibrated reuse met all 54. Changing the gain invalidated the old calibration. Renewing the measurement restored all 54 outcomes. The experiment identifies the information a machine must obtain before a familiar procedure can become a working capability in a new setting.
+I connected a scientific construction procedure to a second physical model and gave the receiving system an unknown actuator gain. Blind reuse met 27 of 54 targets. After an executable decision rule selected a measurement, calibrated reuse met all 54. Changing the gain invalidated the old calibration. Renewing the measurement restored all 54 outcomes. The experiment identifies the information a machine must obtain before a familiar procedure can become a working capability in a new setting. A deliberately confounding ninth law defeated the original probe. After I expanded the catalog and redesigned the probe, all 9,000 simulated readings within the specified error bound identified the correct law.
+
+## Additional test
+
+The closest two predictions in the eight-law experiment were separated by 0.16390. At either sign of a 0.17-unit error, the original matching rule accepted six wrong answers across sixteen endpoint tests and declined ten. I also constructed a constant-rate law that produced exactly the same reading as one proportional law at the original probe. At an initial excess of seven they predict declines of 1.9752 and 3.5. One observation can distinguish the members of a catalog and still miss a mechanism outside it.
+
+I added the competing law and evaluated 48 possible settings. A filter I supplied required the prediction intervals to remain disjoint under errors of ±0.17. Only one setting qualified, with initial excess eight, capacity three and input four. UBSRL accepted that single admissible probe. The nine laws were identified correctly in 9,000 simulated readings. Doubling the error range while leaving the acceptance interval fixed produced 4,507 correct identifications and 4,493 deferrals. These are repeated tests of nine specified laws. The demanding part of reusable intelligence is knowing what a measurement can distinguish when its assumptions change.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -81,7 +89,7 @@ The Universal Bioclinical Systems Reasoning Language (UBSRL) starts with the fun
 
 [13] W3C (2013). PROV-DM: The PROV Data Model. https://www.w3.org/TR/prov-dm/
 
-[14] Hernán & Robins. Causal Inference: What If. https://miguelhernan.org/s/hernanrobins_WhatIf_2jan25.pdf#page=3
+[14] Hernán & Robins. Causal Inference: What If. https://miguelhernan.org/whatifbook
 
 [15] Machamer, Darden & Craver (2000). Thinking about Mechanisms. https://www.cambridge.org/core/journals/philosophy-of-science/article/thinking-about-mechanisms/CF5B6D178B59809DBED15FF80D22A1EF
 

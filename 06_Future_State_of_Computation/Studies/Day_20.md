@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-My planning controller acquired a set of procedures and a strategy for using them. Its combined advantage beyond the two individual contributions came from two of four problem graphs. I recovered the graph-level comparisons and built a second experiment to locate the circumstances under which useful information and an available action create value together.
+My planning controller acquired a set of procedures and a strategy for using them. Its combined advantage beyond the two individual contributions came from two of four problem graphs. I recovered the graph-level comparisons and built a second experiment to locate the circumstances under which useful information and an available action create value together. At 25% forecast accuracy, acting on the information in silence reduced modeled cost from 4,439 to 3,645.
+
+## Additional test
+
+The four graph contributions to the interaction were 1, 0, 0 and 1. Removing any one graph left a combined interaction of one or two additional successes. That calculation identifies the dependence of the result on a small number of graphs. The routing experiment offered a different way to examine the same issue.
+
+Under equally likely disruptions and symmetric forecast errors, a warning with reliability p implies a disruption probability p. Silence implies probability 1 − p. I priced both outcomes using the same 500 training examples per setting. In the 25% condition, using both outcomes reduced the cost of the 2,000 later decisions from 4,439 to 3,645. At 90% both policies cost 3,365. A poor predictor can carry useful information when its errors have a predictable direction.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

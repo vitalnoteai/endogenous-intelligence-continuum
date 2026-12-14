@@ -7,6 +7,12 @@ Translating humanity’s accumulated scientific knowledge into the foundations o
 
 This companion collection follows a scientific relationship from its representation in the Bioclinical Source Ontology (BCSO) through reasoning in the Universal Bioclinical Systems Reasoning Language (UBSRL) to construction, comparison and reuse. The studies combine native execution, task-specific engineering, historical comparisons and analytical examples. Each report identifies the measured comparison. These studies are separate from the EIC thirty-domain atlas. Their outcomes have different units and should not be pooled.
 
+## Verification edition
+
+[Reproduce the checks](Verification/README.md) · [Results for every study](Verification/Results.csv) · [Numerical output](Verification/check.log)
+
+The supplementary experiments include an exact two-reading decision tree, a new compiled balance with an omitted loss term, equal-information comparisons, additional seed panels, more demanding control policies, and tests of infeasibility. Every study below includes its own additional result.
+
 ## Key results
 
 * [Identifying an omitted equation](Discovery/README.md) · One selected measurement discriminated among three exact fits. Twelve generated programs recovered 12,000 withheld values. An equally informed least-squares control tied that accuracy.

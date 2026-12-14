@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-My earlier resource-planning comparison showed a large difference in resident request time. I tested how much of that result carried into a different workload. Across six worker processes and 36 new assignment matrices, all four solvers reached all exact costs. The optimized planner beat A* on 127 of 216 paired calls. A dedicated assignment algorithm had the lowest median latency by a wide margin.
+My earlier resource-planning comparison showed a large difference in resident request time. I tested how much of that result carried into a different workload. Across six worker processes and 36 new assignment matrices, all four solvers reached all exact costs. The optimized planner beat A* on 127 of 216 paired calls. A dedicated assignment algorithm had the lowest median latency by a wide margin. The planner’s wins against A* ranged from 3 of 72 to 71 of 72 by size. The assignment specialist won all 216 comparisons against the planner.
+
+## Additional test
+
+I recalculated the optimum of each matrix by processing one row at a time, keeping the cheapest way to occupy each set of columns. I then grouped the archived paired timings by matrix size and by process. The 216 pairs came from twelve matrices at each of three sizes, repeated in six worker processes.
+
+The optimized planner beat A* in 3 of 72 three-row calls, 53 of 72 four-row calls and 71 of 72 five-row calls. It beat the assignment specialist in none. Individual workers recorded between twenty and twenty-three wins over A* across the 36 matrices. A mean over a different mixture of problem sizes could give a very different impression of the planner’s advantage.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

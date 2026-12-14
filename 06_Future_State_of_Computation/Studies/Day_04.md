@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-How many distinct workers does a system need when a worker can change function only gradually? I supplied six time-specific requirements per schedule and let the construction engine decide which belonged together. It generated and commissioned a minimum number of roles on all 160 schedules. A first-fit procedure reached the minimum on 145. The difference amounted to fifteen positions across the panel.
+How many distinct workers does a system need when a worker can change function only gradually? I supplied six time-specific requirements per schedule and let the construction engine decide which belonged together. It generated and commissioned a minimum number of roles on all 160 schedules. A first-fit procedure reached the minimum on 145. The difference amounted to fifteen positions across the panel. Across all 115,200 orderings, the minimum agreed with construction in every schedule and 67 schedules were sensitive to order.
+
+## Additional test
+
+Each schedule contains six requirements. That gave me 720 possible orders per schedule, or 115,200 across the 160 schedules. I connected two requirements whenever their allowed intervals were too far apart to traverse in the available time. A set of compatible requirements then forms a color class. A minimum coloring can be realized by presenting one color class at a time to first fit. Searching all orders therefore gives a second way to establish the optimum.
+
+The lowest role count agreed with the constructor on all 160 schedules. First fit exceeded the minimum on 11,419 orders. On 67 schedules, changing the order alone changed the number of workers required. These permutations revisit the same schedules. Their purpose is to identify sensitivity to ordering, a property that disappears if I report only the results for one arrival sequence.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -54,7 +62,7 @@ For simultaneous requirements on one concentration, Universal Bioclinical System
 
 [2] Holoch et al. (2021). A cis-acting mechanism mediates transcriptional memory at Polycomb target genes in mammals. PMID 34782763. https://pubmed.ncbi.nlm.nih.gov/34782763/
 
-[3] Turing (1952). The chemical basis of morphogenesis. https://www.mit.edu/~kardar/teaching/IITS/lectures/lec8/TuringPhilTransB1952.pdf#page=2
+[3] Turing (1952). The chemical basis of morphogenesis. https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/old_literature/Turing1952.pdf#page=2
 
 [4] Huang. The molecular and mathematical basis of Waddington's epigenetic landscape: a framework for post-Darwinian biology? PMID 22102361. https://pubmed.ncbi.nlm.nih.gov/22102361/
 

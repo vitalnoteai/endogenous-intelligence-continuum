@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I gave a planner 120 new component catalogs and functional requirements. Each catalog permitted 256 subsets. A fixed menu supplied a minimum-cost design fourteen times and a cost-aware greedy constructor did so 85 times. The planning engine reached the independently enumerated minimum on every brief. Total component cost fell from 977 for greedy construction to 870.
+I gave a planner 120 new component catalogs and functional requirements. Each catalog permitted 256 subsets. A fixed menu supplied a minimum-cost design fourteen times and a cost-aware greedy constructor did so 85 times. The planning engine reached the independently enumerated minimum on every brief. Total component cost fell from 977 for greedy construction to 870. Without the universal fallback, the planner found all 116 attainable minima and rejected the four impossible requests.
+
+## Additional test
+
+The eighth component in each catalog could provide every function for 22 units. I removed it from all 120 briefs and ran the planner again without changing the required functions. I checked the answer by enumerating all 128 remaining subsets and separately by branching on the first unsatisfied function.
+
+The minimum stayed unchanged in 115 briefs and rose in one. Four briefs became impossible. The planner returned 116 feasible bills at the independently computed minima and rejected the four unsatisfied requests. This test identifies where the system would have to acquire a genuinely new component. No rearrangement of the remaining parts could supply those four briefs.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

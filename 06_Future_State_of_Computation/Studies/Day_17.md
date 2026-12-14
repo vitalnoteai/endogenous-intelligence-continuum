@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-The clinically familiar distinction between a maintained output and the capacity to recover becomes measurable when every recovery must fit within several budgets. I reconstructed 3,840 paired decisions from their individual resource costs. A fixed redesign gained 1,256 completions and lost 20. A selector that evaluated the obligations before choosing a path gained 1,248 and retained every previously feasible recovery.
+The clinically familiar distinction between a maintained output and the capacity to recover becomes measurable when every recovery must fit within several budgets. I reconstructed 3,840 paired decisions from their individual resource costs. A fixed redesign gained 1,256 completions and lost 20. A selector that evaluated the obligations before choosing a path gained 1,248 and retained every previously feasible recovery. With both budgets reduced by one fifth and actions frozen, the selector retained all 498 recoveries still feasible under the old design.
+
+## Additional test
+
+I recomputed feasibility directly from the paired resource charges. To isolate sensitivity to the budget I kept each recorded action fixed and scaled both limits together to 95%, 90% and 80% of their original values. This measures an existing policy after a funding cut. It gives the selector no opportunity to revise its choice.
+
+At 80%, the old design completed 498 modeled recoveries, the fixed redesign completed 1,644 and the retained choices completed 1,680. Every case feasible under the old design at the lower budget remained feasible under the selector. The 3,840 observations came from 48 underlying cases, each evaluated repeatedly. The stronger result is the absence of a lost recovery in any of those 48 groups under this particular contraction.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -65,7 +73,7 @@ I wanted that distinction available to a computational system in a form precise 
 
 [4] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 
-[5] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[5] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [6] Modell et al. (2015). A physiologist's view of homeostasis. PMID 26628646. https://pubmed.ncbi.nlm.nih.gov/26628646/
 

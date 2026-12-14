@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-Which network is better depends on what its customers must still be able to do during an outage. I fixed a service floor of 95 percent and compared two routing designs on eight hundred new disturbances. The design with higher average delivery reached that floor less often. I used the discrepancy to construct a third allocation that increased the frequency of meeting the promise on a new set of eight thousand trials.
+Which network is better depends on what its customers must still be able to do during an outage. I fixed a service floor of 95 percent and compared two routing designs on eight hundred new disturbances. The design with higher average delivery reached that floor less often. I used the discrepancy to construct a third allocation that increased the frequency of meeting the promise on a new set of eight thousand trials. Exact evaluation of all 256 link configurations showed why changing the service floor reverses the preferred design.
+
+## Additional test
+
+I enumerated the 256 up or down configurations of the eight links and weighted each by its probability. At 5% independent link failure, the spread design met a 90% floor with probability 0.9501. The design selected for a 95% floor met the lower floor with probability 0.9025. Raising the floor to 95% reversed their ranking. The corresponding probabilities were 0.6634 and 0.9025.
+
+I added a separate 10% chance that a shared upstream service would be unavailable to every route. The selected design’s probability of meeting the 95% promise fell to 0.81225. This particular common failure multiplies every positive-floor probability by the same factor. Diversifying downstream routes cannot recover a service that every route requires.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

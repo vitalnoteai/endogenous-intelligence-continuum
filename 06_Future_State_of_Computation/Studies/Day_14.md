@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I examined which diagnostic decisions actually improved when multiple faults shared observations. Across 21 paired episodes the shared strategy cost less in sixteen and took longer in six. A second test introduced a clock error that neither of two familiar repairs could resolve. An independent receipt supplied enough information to recognize every out-of-catalog case in the constructed set.
+I examined which diagnostic decisions actually improved when multiple faults shared observations. Across 21 paired episodes the shared strategy cost less in sixteen and took longer in six. A second test introduced a clock error that neither of two familiar repairs could resolve. An independent receipt supplied enough information to recognize every out-of-catalog case in the constructed set. With two units of clock uncertainty, retaining every compatible explanation replaced 46 erroneous decisions with 46 deferrals.
+
+## Additional test
+
+The 98 unresolved episodes offered a controlled test. In the simulated model the true offset was either zero or at least three time units. I perturbed the independent clock in both directions by the specified error bound. Each bound therefore generated 196 decisions. I compared a fixed cutoff of 1.5 with a rule that retained every explanation compatible with the uncertainty interval.
+
+At a bound of two units the cutoff made 46 mistakes. The interval rule withheld 46 decisions and classified the other 150 correctly. At four units it withheld 53. Its protection depends on a credible error bound. A reading can justify fixing a clock only if the instrument used to establish the discrepancy has enough resolving power to distinguish the alternatives.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -71,7 +79,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) evaluates the alternati
 
 [10] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 
-[11] Shannon (1948). A Mathematical Theory of Communication. https://cs-www.cs.yale.edu/homes/yry/readings/general/shannon1948.pdf#page=1
+[11] Shannon (1948). A Mathematical Theory of Communication. https://onlinelibrary.wiley.com/doi/10.1002/j.1538-7305.1948.tb01338.x
 
 [12] The Future State of Computation (2026). Reproducibility supplement, Study 14. Analysis code in studies.py, Tables/14.csv.
 
@@ -79,6 +87,6 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) evaluates the alternati
 
 [14] Shreffler & Huecker. Diagnostic Testing Accuracy. Sensitivity, Specificity, Predictive Values and Likelihood Ratios. PMID 32491423. https://pubmed.ncbi.nlm.nih.gov/32491423/
 
-[15] TRIPOD Group (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://methods.cochrane.org/sites/methods.cochrane.org.prognosis/files/uploads/Moons%20%28Ann%20Intern%20Med%202015%29.pdf#page=35
+[15] Moons et al. (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://pubmed.ncbi.nlm.nih.gov/25560730/
 
 Local paths in the citations refer to the author’s research archive. See the [data guide](../README.md) for the public record checks.

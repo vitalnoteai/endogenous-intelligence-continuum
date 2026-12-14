@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-An exact design search can spend most of its effort confirming things its equations already imply. I ran exhaustive and bounded selection on 128 fresh profiles with 2,433 candidates each. The two procedures selected identical designs throughout. The bounded search performed 48,640 of 311,424 possible candidate evaluations. The accompanying records identify why each omitted candidate could be excluded.
+An exact design search can spend most of its effort confirming things its equations already imply. I ran exhaustive and bounded selection on 128 fresh profiles with 2,433 candidates each. The two procedures selected identical designs throughout. The bounded search performed 48,640 of 311,424 possible candidate evaluations. The accompanying records identify why each omitted candidate could be excluded. Increasing the utility ceiling by 0.05 invalidated 14,957 of the fresh exclusion certificates.
+
+## Additional test
+
+I independently recomputed the capital cost of every candidate, the network cuts, the two-dimensional stability condition and the recovery deadline. For stability I checked the signs of the diagonal margins and the determinant at 0.995. This tests the same eigenvalue limit by a different calculation. The resulting exclusions agreed with both panels.
+
+A certificate depends on the bound used to issue it. I relaxed the utility ceiling by 0.05 while holding the incumbent fixed. Of the 173,458 fresh exclusions justified by utility, 14,957 lost their proof. I have no basis to call those candidates better. The result identifies the precise work that needs to be reopened when the model permits a greater benefit.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -55,7 +63,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) can reconcile the initi
 
 [2] Harchol-Balter (2013). Performance Modeling and Design of Computer Systems. https://www.cambridge.org/core/books/performance-modeling-and-design-of-computer-systems/743BEBB137B781EDBAFD807D8F7965DF
 
-[3] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[3] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [4] Modell et al. (2015). A physiologist's view of homeostasis. PMID 26628646. https://pubmed.ncbi.nlm.nih.gov/26628646/
 

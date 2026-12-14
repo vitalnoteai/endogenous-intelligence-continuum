@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-An exact solution can identify a law quickly when the correct terms are available. What happens when a necessary term is missing? I compared a direct linear solve with exhaustive subset selection on exact, noisy and cubic targets. On forty fresh cubic datasets I then expanded the representation. Every expanded fit recovered the generating response on unseen coordinates to within a root mean square error of 10⁻¹³.
+An exact solution can identify a law quickly when the correct terms are available. What happens when a necessary term is missing? I compared a direct linear solve with exhaustive subset selection on exact, noisy and cubic targets. On forty fresh cubic datasets I then expanded the representation. Every expanded fit recovered the generating response on unseen coordinates to within a root mean square error of 10⁻¹³. An automatic expansion rule solved all 100 mixed cubic cases and failed all 100 sine cases outside its available representation.
+
+## Additional test
+
+I gave the solver two possible descriptions, a quadratic basis and a complete cubic basis. For each dataset it fit on 36 points and tested the quadratic on another 36. An error above 10⁻⁸ triggered expansion. I reserved a further 72 points for the final measurement. The selector saw neither those outcomes nor a label identifying the generating family.
+
+Across one hundred draws per family, the rule retained the smaller model on all quadratic datasets and expanded on every mixed cubic dataset. All 200 final prediction sets met the error threshold. The sine challenge triggered expansion every time and never met the threshold. Mean test error there was 0.3482. The machine could identify a deficiency and choose a supplied remedy. The last hundred cases identify a separate requirement for expanding the vocabulary itself.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -59,7 +67,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) can run each candidate 
 
 [3] C. B. Burgamy. The Recursive Intelligence Agent, experimental research manuscript.
 
-[4] Hernán & Robins. Causal Inference: What If. https://miguelhernan.org/s/hernanrobins_WhatIf_2jan25.pdf#page=3
+[4] Hernán & Robins. Causal Inference: What If. https://miguelhernan.org/whatifbook
 
 [5] Breiman (2001). Statistical Modeling. The Two Cultures. https://www.uio.no/studier/emner/matnat/math/STK9200/h21/breiman2001.pdf#page=1
 
@@ -83,7 +91,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) can run each candidate 
 
 [15] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 
-[16] TRIPOD Group (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://methods.cochrane.org/sites/methods.cochrane.org.prognosis/files/uploads/Moons%20%28Ann%20Intern%20Med%202015%29.pdf#page=35
+[16] Moons et al. (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://pubmed.ncbi.nlm.nih.gov/25560730/
 
 Companion experiment on identifying and compiling a missing balance law
 https://github.com/vitalnoteai/endogenous-intelligence-continuum/tree/main/06_Future_State_of_Computation/Discovery

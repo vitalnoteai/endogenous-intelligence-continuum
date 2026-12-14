@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I tested a method library on twelve shuffled sequences of changing operations. It reused 227 plans in 324 requests and reduced search attempts by 70.18%. Verification and extraction made the initial implementation slower overall. I added a separate route for exact repeats. On a new workload with changed prices that route preserved execution cost and reduced measured time from 336.17 to 187.99 milliseconds.
+I tested a method library on twelve shuffled sequences of changing operations. It reused 227 plans in 324 requests and reduced search attempts by 70.18%. Verification and extraction made the initial implementation slower overall. I added a separate route for exact repeats. On a new workload with changed prices that route preserved execution cost and reduced measured time from 336.17 to 187.99 milliseconds. Removing prices from a pooled cache key yielded 84 unnecessarily costly plans and 860 units of avoidable cost.
+
+## Additional test
+
+I replayed the 1,080 memoization requests from the repeat study through two persistent caches spanning the full sequence. In one cache I removed action prices from the identity of the problem. In the other I retained every price. Each recovered plan was executed again and compared with the current minimum charge computed from the available paths.
+
+Ignoring prices produced 1,062 hits, including 84 plans that cost more than the current optimum. They consumed 860 avoidable units. Including prices produced 821 hits and no excess cost. The original ten separate caches registered 810 hits. Pooling explains the eleven additional matches. A reusable procedure has two contracts here. It must still deliver the requested result, and the reason it was chosen must still hold.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

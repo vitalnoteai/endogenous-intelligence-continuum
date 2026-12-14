@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I froze one question in executable form. What is the least initial stock that keeps a system within its limits over a specified horizon? I ran the unchanged procedure on eighty discrete order sequences and eighty continuously leaking stores. Every result agreed with a domain-specific answer within one millionth of a unit. The local formulas were faster, which identifies a practical strategy for deploying the shared method.
+I froze one question in executable form. What is the least initial stock that keeps a system within its limits over a specified horizon? I ran the unchanged procedure on eighty discrete order sequences and eighty continuously leaking stores. Every result agreed with a domain-specific answer within one millionth of a unit. The local formulas were faster, which identifies a practical strategy for deploying the shared method. After scaling demand, 107 solutions lay beyond the original search interval. At most two doublings enclosed every answer.
+
+## Additional test
+
+I reconstructed minimum stock by tracing an order sequence backward and by integrating the losing store backward over 64 exact constant-rate subintervals. All 160 answers agreed with the shared search. The largest absolute discrepancy was below one ten-millionth of a unit.
+
+I multiplied every signed order increment and every continuous drain by ten, holding the storage floor and leakage rate fixed. Sixty-seven order sequences and forty leaking stores now required more than the search ceiling of 100. Doubling the ceiling at most twice bracketed every solution. An unbracketed request tells us that the current search interval is inadequate. It cannot establish that the underlying system has no solution.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -52,11 +60,11 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) traces the requested se
 
 ## Sources
 
-[1] Ford & Fulkerson (1956). Maximal Flow Through a Network. https://cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf#page=1
+[1] Ford & Fulkerson (1956). Maximal Flow Through a Network. https://www.cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf#page=1
 
 [2] West, Brown & Enquist (1997). A general model for the origin of allometric scaling laws in biology. PMID 9082983. https://pubmed.ncbi.nlm.nih.gov/9082983/
 
-[3] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[3] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [4] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 

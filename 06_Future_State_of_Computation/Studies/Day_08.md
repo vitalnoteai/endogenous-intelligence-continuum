@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A controller that can release fractions of a unit has an advantage over a controller restricted to whole units. I separated this advantage from search quality in sixty simulated electrical stores. A four-candidate beam reached the best discrete value in 41 cases. An integer implementation checked against enumeration reached it in all sixty after a solver discrepancy was isolated. Continuous release improved the attainable value in 59 cases.
+A controller that can release fractions of a unit has an advantage over a controller restricted to whole units. I separated this advantage from search quality in sixty simulated electrical stores. A four-candidate beam reached the best discrete value in 41 cases. An integer implementation checked against enumeration reached it in all sixty after a solver discrepancy was isolated. Continuous release improved the attainable value in 59 cases. A separate stock-budget solution confirmed every corrected discrete and continuous optimum.
+
+## Additional test
+
+With nonnegative withdrawals and a retention factor below one, stored energy falls monotonically. A feasible final balance therefore guarantees the earlier lower bounds in this model. In units of initial stock, a withdrawal at step j costs 1/(η × rʲ), where η is efficiency and r is retention, with steps numbered from one. I priced the reserve floor in the same units.
+
+For indivisible units I searched the resulting budget by recursion. For divisible units I ranked value per unit of initial stock and filled the highest ranks first. Both calculations agreed with all sixty corrected optima within one millionth. The default solver’s exception was case 49 in one-based order. The alternative formulation explains why a fractional action can improve value even after every discrete solution is exact.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -57,7 +65,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) evaluates the accessibl
 
 [2] Sterbenz et al. (2010). Resilience and survivability in communication networks: Strategies, principles, and survey of disciplines. https://www.sciencedirect.com/science/article/pii/S1389128610000824
 
-[3] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[3] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [4] C. B. Burgamy (2026). Bioclinical Systems Research Core v2.2, External Scientific Review Edition. BCSO-UBSRL-RC-2.2, §§2–5. Author specification.
 

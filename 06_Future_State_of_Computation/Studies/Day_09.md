@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A machine that remembers a conclusion also needs to know when to stop using it. I introduced ten separate source conflicts into a graph of 1,380 active records. Retaining the cache left 784 stale decisions across 13,800 lookups. Withdrawing only direct dependents left 225. Following dependencies to closure agreed with a complete reconstruction in every case.
+A machine that remembers a conclusion also needs to know when to stop using it. I introduced ten separate source conflicts into a graph of 1,380 active records. Retaining the cache left 784 stale decisions across 13,800 lookups. Withdrawing only direct dependents left 225. Following dependencies to closure agreed with a complete reconstruction in every case. A complete sweep found that 1,249 of 1,380 single-record withdrawals affected only the starting record.
+
+## Additional test
+
+The original ten records were deliberately chosen for their many direct dependents. I repeated the withdrawal from every one of the 1,380 records, using reverse traversal and counting each affected record once per starting point. For 1,249 starting points, the only affected record was the one withdrawn. The largest withdrawal reached 139 records including its starting point.
+
+Across all starting points there were 3,850 affected record pairs, an average of 2.79 per correction under uniform selection. The original ten averaged 78.4. An ontology can therefore need a complete dependency calculation for a small minority of changes even when most edits are local. An operational workload would determine how often those expensive corrections occur.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

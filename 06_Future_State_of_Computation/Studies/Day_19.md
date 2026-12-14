@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-Assigning a resource early does little for a job that cannot finish its journey on time. I compared 240 four-job schedules under identical search budgets. Accounting for downstream delay reduced total weighted lateness from 4,069 to 3,073, with improvements in 162 schedules and losses in seventeen. The individual water-dispatch traces show why the distribution matters alongside the aggregate.
+Assigning a resource early does little for a job that cannot finish its journey on time. I compared 240 four-job schedules under identical search budgets. Accounting for downstream delay reduced total weighted lateness from 4,069 to 3,073, with improvements in 162 schedules and losses in seventeen. The individual water-dispatch traces show why the distribution matters alongside the aggregate. Rotating forecasts among jobs preserved some of the improvement and isolated the value of attaching each estimate to the correct job.
+
+## Additional test
+
+The four-job problem can also be solved as an assignment. Each entry in a four-by-four matrix is the weighted lateness a job would incur in a particular slot. A separate solver confirmed the planning objective on every stored schedule. I then rotated the four forecasts among jobs while leaving their values, actual delays, weights and deadlines untouched.
+
+Correct alignment produced total weighted lateness of 3,073. Moving the forecasts by one, two or three positions produced 3,822, 3,762 and 3,819. All three still beat the uninformed total of 4,069. Part of the value came from anticipating delay in general. The rest depended on knowing which obligation the delay belonged to.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -54,7 +62,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) makes that distinction 
 
 [1] Shen Yueqin & Li Juan (2026). Diagnostic accuracy of emergency department triage systems for predicting clinical severity: A systematic review and meta-analysis of five-level triage scales. PMID 42398236. https://pubmed.ncbi.nlm.nih.gov/42398236/
 
-[2] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[2] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [3] Harchol-Balter (2013). Performance Modeling and Design of Computer Systems. https://www.cambridge.org/core/books/performance-modeling-and-design-of-computer-systems/743BEBB137B781EDBAFD807D8F7965DF
 

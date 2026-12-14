@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A controller that sees three consecutive waits can still need to remember a signal that came before all three. I enumerated 1,080 histories and gave every short-window competitor the best answer available for each suffix. A three-event window made 22 errors. The generated three-state controller made none. Its advantage comes from retaining the last relevant event through an arbitrary number of neutral observations.
+A controller that sees three consecutive waits can still need to remember a signal that came before all three. I enumerated 1,080 histories and gave every short-window competitor the best answer available for each suffix. A three-event window made 22 errors. The generated three-state controller made none. Its advantage comes from retaining the last relevant event through an arbitrary number of neutral observations. Making permission expire after three waits turned perfect persistent memory into 2,186 errors across 59,049 histories.
+
+## Additional test
+
+I enumerated all 59,049 ten-event histories and applied the stored three-state transitions. When the most recent signal remained valid indefinitely, the machine reproduced the required output throughout. Even a rule allowed to choose the most frequent correct answer for each three-event suffix made 1,094 errors.
+
+I then changed the operating rule. After three waits, an old signal no longer authorized action. The unchanged machine made 2,186 errors. A three-event window was now sufficient by construction. The state that matters is determined by the lifetime of an obligation. The system needs to learn or receive that lifetime before deciding what information it can compress.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

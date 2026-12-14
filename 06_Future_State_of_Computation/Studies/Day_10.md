@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-A request arrives in pieces. Its purpose can be known before its authorization, and a late signature can complete an otherwise valid record. I compared two implementations of a six-field decision rule across 729 complete and partial states and 30,240 incremental updates. The implementations agreed on the disposition and the outstanding evidence at every update. Neither permitted an incomplete request.
+A request arrives in pieces. Its purpose can be known before its authorization, and a late signature can complete an otherwise valid record. I compared two implementations of a six-field decision rule across 729 complete and partial states and 30,240 incremental updates. The implementations agreed on the disposition and the outstanding evidence at every update. Neither permitted an incomplete request. The incremental rule also matched complete evaluation on 8,748 changes that included corrections and withdrawals.
+
+## Additional test
+
+I extended the test from accumulating evidence to changing it. From each of 729 states I selected one of six fields and replaced it with either of its other two values. That produced 8,748 directed changes, including corrections, new failures and withdrawals. After each change I removed the old field from the outstanding and failed sets before adding its new contribution.
+
+The revised sets agreed with the full decision table on every transition. A rule that remembered a block permanently would have made 384 errors. Carrying forward a previous permit would have authorized twelve invalid transitions from the single fully approved state. Those are distinct failure modes. One prevents a repaired request from proceeding. The other allows an obsolete permission to survive a change in evidence.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 

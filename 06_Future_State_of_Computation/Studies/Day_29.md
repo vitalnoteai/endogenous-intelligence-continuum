@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I tested whether a general resource planner could preserve the exact solution of assignment problems drawn from an external scientific software project. The acceptance condition was exact agreement on every case. All three implementations met it. Their latency ordering supplies an equally important result. Once the task was recognized as assignment, the dedicated solver was the fastest way to execute it.
+I tested whether a general resource planner could preserve the exact solution of assignment problems drawn from an external scientific software project. The acceptance condition was exact agreement on every case. All three implementations met it. Their latency ordering supplies an equally important result. Once the task was recognized as assignment, the dedicated solver was the fastest way to execute it. A rectangular extension produced 3,125 exact plans, 970 planner refusals and one empty input rejected before dispatch.
+
+## Additional test
+
+I extended the matching experiment to three rows and four columns. Each of the twelve possible connections could be present or absent, giving 4,096 patterns. Every row needed one distinct column. I held edge prices positive, used a separate dynamic program and checked each instance against a dedicated assignment solver.
+
+There were 3,125 feasible patterns. Every returned plan used three distinct columns and achieved the minimum. The planner rejected 970 infeasible nonempty inputs. The adapter rejected the empty input before dispatch. This accounts for every pattern without giving the solver credit for a decision made elsewhere. The test measures fidelity of translation and refusal within one formal problem family. Intelligence across unfamiliar domains requires other evidence.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -55,7 +63,7 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) resolves a requested fu
 
 [2] Lake et al. (2017). Building machines that learn and think like people. PMID 27881212. https://pubmed.ncbi.nlm.nih.gov/27881212/
 
-[3] Sutton & Barto (2018). Reinforcement Learning. An Introduction, 2nd edition. https://mitpress.ublish.com/book/reinforcement-learning-an-introduction-2
+[3] Sutton & Barto (2018). Reinforcement Learning. An Introduction, 2nd edition. https://mitpress.mit.edu/9780262039246/reinforcement-learning/
 
 [4] C. B. Burgamy (11 December 2026). BCSO / UBSRL. Constructive Scientific Revision. Research report.
 
@@ -81,9 +89,9 @@ Universal Bioclinical Systems Reasoning Language (UBSRL) resolves a requested fu
 
 [15] C. B. Burgamy. The Recursive Intelligence Agent, experimental research manuscript.
 
-[16] TRIPOD Group (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://methods.cochrane.org/sites/methods.cochrane.org.prognosis/files/uploads/Moons%20%28Ann%20Intern%20Med%202015%29.pdf#page=35
+[16] Moons et al. (2015). Transparent Reporting of a Multivariable Prediction Model for Individual Prognosis or Diagnosis. Explanation and Elaboration. https://pubmed.ncbi.nlm.nih.gov/25560730/
 
-[17] Brier (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review 78, 1–3. https://viterbi-web.usc.edu/~shaddin/teaching/cs699fa17/docs/Brier50.pdf
+[17] Brier (1950). Verification of forecasts expressed in terms of probability. Monthly Weather Review 78, 1–3. https://journals.ametsoc.org/view/journals/mwre/78/1/1520-0493_1950_078_0001_vofeit_2_0_co_2.xml
 
 [18] NIST. AI Risk Management Framework. https://www.nist.gov/itl/ai-risk-management-framework?hl=en-US
 

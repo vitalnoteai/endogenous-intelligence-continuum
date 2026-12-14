@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-Two routes can both pass a delivery test and fail together on the next request. I gave a resource planner two ways to identify their upstream sources. Across 80 design choices, treating two references to one source as independent incurred 309 units of avoidable expected cost. Resolving their common identity recovered a minimum-cost design in every case. The deciding quantity was the price worth paying to replace a shared failure with two independent ones. The four demand levels repeat twenty distinct price and failure combinations.
+Two routes can both pass a delivery test and fail together on the next request. I gave a resource planner two ways to identify their upstream sources. Across 80 design choices, treating two references to one source as independent incurred 309 units of avoidable expected cost. Resolving their common identity recovered a minimum-cost design in every case. The deciding quantity was the price worth paying to replace a shared failure with two independent ones. The four demand levels repeat twenty distinct price and failure combinations. Partial correlation reduced the number of strict economic advantages from eleven to eight at a correlation of one half.
+
+## Additional test
+
+The 48 selections of separate sources break down into 44 strict improvements and four equal-cost decisions. At q = 0.20 and a premium of 16, both options cost 20 in expectation. The economic decision should be indifferent even if numerical rounding makes an implementation choose one.
+
+I replaced independence with a common marginal failure probability q and a Bernoulli correlation ρ. Joint failure then has probability q² + ρq(1 − q). Separation is worth at most 100q(1 − q)(1 − ρ). Across the twenty distinct price and risk pairs, separation was strictly cheaper in eleven at zero correlation, eight at 0.50 and none at 1. The planner needs the dependence between two sources as well as their identities.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
@@ -54,7 +62,7 @@ In Universal Bioclinical Systems Reasoning Language (UBSRL) the question becomes
 
 [2] Machamer, Darden & Craver (2000). Thinking about Mechanisms. https://www.cambridge.org/core/journals/philosophy-of-science/article/thinking-about-mechanisms/CF5B6D178B59809DBED15FF80D22A1EF
 
-[3] Trammel & Sapra, StatPearls. Physiology, Cardiovascular. https://www.ncbi.nlm.nih.gov/books/NBK493197/
+[3] Chaudhry, Miao & Rehman. Physiology, Cardiovascular. StatPearls. PMID 29630249. https://pubmed.ncbi.nlm.nih.gov/29630249/
 
 [4] Edelman & Gally (2001). Degeneracy and complexity in biological systems. PMID 11698650. https://pubmed.ncbi.nlm.nih.gov/11698650/
 

@@ -6,7 +6,15 @@ Cody B. Burgamy MSN, M.Sc., RN, NREMT-P
 
 ## Finding
 
-I removed one requirement from a cache installation problem and left the operations, costs and initial resources untouched. The cheaper plans consumed a lease in every case. Restoring the requirement to return it increased minimum cost by exactly three units across seven scales. A future capability that disappeared from the objective had acquired a measurable price.
+I removed one requirement from a cache installation problem and left the operations, costs and initial resources untouched. The cheaper plans consumed a lease in every case. Restoring the requirement to return it increased minimum cost by exactly three units across seven scales. A future capability that disappeared from the objective had acquired a measurable price. Repricing the lease exposed a scale-dependent ceiling on what preservation was worth.
+
+## Additional test
+
+The replacement operation cost three in the original model. I rebuilt minimum costs by retaining the cheapest path to each inventory at each step. Then I varied the replacement price across one, two, three, four, six and nine units, leaving the other actions unchanged. Both objectives were solved again at every price.
+
+At one, two and three, the preservation premium equaled the replacement price at every scale. Starting at four, the difference alternated between four and two units as the number of cold entries went from two through eight. A higher price changed the best unrestricted plan as well as the protected plan. The value of preservation is a difference between two optimized policies, and both can change when the economics of replacement change.
+
+[Methods, recorded observations and independent calculations](../Verification/README.md)
 
 ## Interpretation
 
