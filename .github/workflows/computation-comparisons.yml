@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,7 +50,7 @@ jobs:
         run: |
           python3 -u 06_Future_State_of_Computation/Reproduction/catalog.py
   recapture:
-    if: ${{ !contains(github.event.head_commit.message, '[clocks]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -87,3 +87,20 @@ jobs:
           "$RUNNER_TEMP/extra/bin/pip" install -q --prefer-binary numpy==2.3.5 scipy==1.17.0 'statsmodels>=0.14.5' nifty-ls==1.1.0 finufft==2.6.0
             "$RUNNER_TEMP/extra/bin/python" -u "$file"
           fi
+  cadence:
+    if: ${{ contains(github.event.head_commit.message, '[query]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the full deliverable at three query cadences
+        run: |
+          node 06_Future_State_of_Computation/Reproduction/defer.mjs > "$RUNNER_TEMP/out.json"
+          python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['summary'])" "$RUNNER_TEMP/out.json"
+          gzip -c "$RUNNER_TEMP/out.json" | base64 -w 2800 | sed 's/^/CADENCE /'
