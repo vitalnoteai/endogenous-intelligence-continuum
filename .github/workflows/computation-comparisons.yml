@@ -83,6 +83,7 @@ jobs:
           file=06_Future_State_of_Computation/Reproduction/spectra.py
           if test -f "$file"; then
             python3 -m venv "$RUNNER_TEMP/extra"
-            "$RUNNER_TEMP/extra/bin/pip" install -q --only-binary=:all: numpy==2.3.5 scipy==1.17.0 'statsmodels>=0.14.5' nifty-ls==1.1.0 finufft==2.6.0
+            export CMAKE_BUILD_PARALLEL_LEVEL=3
+          "$RUNNER_TEMP/extra/bin/pip" install -q --prefer-binary numpy==2.3.5 scipy==1.17.0 'statsmodels>=0.14.5' nifty-ls==1.1.0 finufft==2.6.0
             "$RUNNER_TEMP/extra/bin/python" -u "$file"
           fi
