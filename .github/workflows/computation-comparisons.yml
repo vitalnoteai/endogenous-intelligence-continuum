@@ -5,16 +5,27 @@ on:
     paths:
       - .github/workflows/computation-comparisons.yml
       - 06_Future_State_of_Computation/Reproduction/studies.mjs
+      - 06_Future_State_of_Computation/Reproduction/catalog.py
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Record the independent runtime
+        run: |
+          uname -sm
+          python3 --version
+          node --version
+          lscpu | grep 'Model name:' | head -1 || true
       - name: Day 16 deadline boundary from explicit counts
         run: |
           python3 - <<'PY'
@@ -32,3 +43,6 @@ jobs:
             node --version
             node "$path"
           fi
+      - name: Independent reconstruction of the catalog test
+        run: |
+          python3 -u 06_Future_State_of_Computation/Reproduction/catalog.py
