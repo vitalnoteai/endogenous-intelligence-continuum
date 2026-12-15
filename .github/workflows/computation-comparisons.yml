@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,7 +50,7 @@ jobs:
         run: |
           python3 -u 06_Future_State_of_Computation/Reproduction/catalog.py
   recapture:
-    if: ${{ !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -67,7 +67,7 @@ jobs:
           "$RUNNER_TEMP/extra/bin/pip" install --disable-pip-version-check -q openpyxl==3.1.5 sympy==1.14.0
           PYTHONHASHSEED=0 "$RUNNER_TEMP/extra/bin/python" -u 06_Future_State_of_Computation/Reproduction/refresh.py
   spectrum:
-    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -120,3 +120,20 @@ jobs:
         run: node 06_Future_State_of_Computation/Reproduction/comparison.mjs
       - name: Compare two optimizers and two exact methods for the same Boolean question
         run: python3 -u 06_Future_State_of_Computation/Reproduction/other30.py
+  replay:
+    if: ${{ contains(github.event.head_commit.message, '[archive]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay both other hosts' newly recorded inputs and verify final research bundle
+        run: |
+          cd 06_Future_State_of_Computation/Reproduction/
+          echo '8980e15602fa718b70c1a6390e86e7b6b51249aa0dbf3f13cb4c2264670e30d1  measurements.b64' | sha256sum -c -
+          python3 -u verify.py --extract
