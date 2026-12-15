@@ -7,6 +7,12 @@ Translating humanity’s accumulated scientific knowledge into the foundations o
 
 This companion collection follows a scientific relationship from its representation in the Bioclinical Source Ontology (BCSO) through reasoning in the Universal Bioclinical Systems Reasoning Language (UBSRL) to construction, comparison and reuse. The studies combine native execution, task-specific engineering, historical comparisons and analytical examples. Each report identifies the measured comparison. These studies are separate from the EIC thirty-domain atlas. Their outcomes have different units and should not be pooled.
 
+## Cross-platform results
+
+[Read all 30 comparisons](External_Replication.md) · [Programs and raw measurements](https://github.com/vitalnoteai/endogenous-intelligence-continuum/tree/fb3bdf984ac186e575d5bb3e432cf8037bead271/06_Future_State_of_Computation/Reproduction/) · [Verified rerun](https://github.com/vitalnoteai/endogenous-intelligence-continuum/actions/runs/49453182217)
+
+Separate implementations of the published mechanisms returned the same 30 fixed-input tables locally and on GitHub-hosted x86 and ARM computers. Twelve experiments also acquired fresh host records. The [spectral tests](External_Replication.md#day-26) and [decision study](External_Replication.md#day-30) retain the adverse results as well as the aggregate gains. These are project-run computations on external hardware. No third-party review is implied.
+
 ## Verification edition
 
 [Reproduce the checks](Verification/README.md) · [Results for every study](Verification/Results.csv) · [Numerical output](Verification/check.log)
