@@ -66,3 +66,23 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/extra"
           "$RUNNER_TEMP/extra/bin/pip" install --disable-pip-version-check -q openpyxl==3.1.5 sympy==1.14.0
           PYTHONHASHSEED=0 "$RUNNER_TEMP/extra/bin/python" -u 06_Future_State_of_Computation/Reproduction/refresh.py
+  spectrum:
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[query]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare equivalently accurate spectral methods
+        run: |
+          file=06_Future_State_of_Computation/Reproduction/spectra.py
+          if test -f "$file"; then
+            python3 -m venv "$RUNNER_TEMP/extra"
+            "$RUNNER_TEMP/extra/bin/pip" install -q --only-binary=:all: numpy==2.3.5 scipy==1.17.0 'statsmodels>=0.14.5' nifty-ls==1.1.0 finufft==2.6.0
+            "$RUNNER_TEMP/extra/bin/python" -u "$file"
+          fi
