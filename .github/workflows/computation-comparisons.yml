@@ -6,10 +6,13 @@ on:
       - .github/workflows/computation-comparisons.yml
       - 06_Future_State_of_Computation/Reproduction/studies.mjs
       - 06_Future_State_of_Computation/Reproduction/catalog.py
+      - 06_Future_State_of_Computation/Reproduction/refresh.py
+      - 06_Future_State_of_Computation/Reproduction/spectra.py
 permissions:
   contents: read
 jobs:
   verify:
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') }}
     strategy:
       fail-fast: false
       matrix:
@@ -46,3 +49,20 @@ jobs:
       - name: Independent reconstruction of the catalog test
         run: |
           python3 -u 06_Future_State_of_Computation/Reproduction/catalog.py
+  recapture:
+    if: ${{ !contains(github.event.head_commit.message, '[clocks]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Independently acquire and test host measurements
+        run: |
+          python3 -m venv "$RUNNER_TEMP/extra"
+          "$RUNNER_TEMP/extra/bin/pip" install --disable-pip-version-check -q openpyxl==3.1.5 sympy==1.14.0
+          PYTHONHASHSEED=0 "$RUNNER_TEMP/extra/bin/python" -u 06_Future_State_of_Computation/Reproduction/refresh.py
