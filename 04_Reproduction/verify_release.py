@@ -37,7 +37,7 @@ def main():
     manifest_path = ROOT / "FILE_MANIFEST.json"
     checksum_path = ROOT / "SHA256SUMS.txt"
     if args.write:
-        manifest = {"release": "1.1.0", "scope": "Current public checkout; inventory files exclude themselves", "file_count": len(entries), "files": entries}
+        manifest = {"release": "1.1.1", "scope": "Current public checkout; inventory files exclude themselves", "file_count": len(entries), "files": entries}
         manifest_path.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
         checksum_path.write_bytes(checksums(entries).encode("utf-8"))
         print(f"Wrote inventory for {len(entries)} files")

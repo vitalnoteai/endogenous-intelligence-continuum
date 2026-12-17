@@ -1,5 +1,5 @@
 {
-  "release": "1.1.0",
+  "release": "1.1.1",
   "scope": "Current public checkout; inventory files exclude themselves",
   "file_count": 98,
   "files": [
@@ -80,7 +80,7 @@
     },
     {
       "path": "04_Reproduction/verify_release.py",
-      "sha256": "88d5cd981ea826b6e050aa93b6c53047798862eeb96a5e4badf8dbb9e1ef6bba",
+      "sha256": "d31fd1c27652c1ec19aa2e82b3fe6997f52ec5ce576a632378b7723138cf3242",
       "bytes": 2499
     },
     {
@@ -475,12 +475,12 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "83ba16a5784c8b6c1a024f90a5b2df56c90803655ecd86d6c870f4cabfc1207d",
-      "bytes": 725
+      "sha256": "e7a49a0dca832dad77f041106fb9d0c081c30856cca3ea5efd950fbd2e036ad3",
+      "bytes": 1176
     },
     {
       "path": "CITATION.cff",
-      "sha256": "1cea0058e0e6f656b6a89f6f3e0c300c91a4e919bb1802ea2c61de671c5d3d08",
+      "sha256": "8d06bf96112cae832dc929d50ca7d3cf125c383b97b19d699bb55ef2990f2f6f",
       "bytes": 721
     },
     {
