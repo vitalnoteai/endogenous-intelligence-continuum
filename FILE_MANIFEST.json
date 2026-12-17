@@ -1,7 +1,7 @@
 {
   "release": "1.1.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 95,
+  "file_count": 98,
   "files": [
     {
       "path": ".gitattributes",
@@ -114,6 +114,11 @@
       "bytes": 3237
     },
     {
+      "path": "06_Future_State_of_Computation/Comparative_Research.md",
+      "sha256": "81f7e4f3dfe14f58ba26823b309fe9af4b0ffe9fcd759d3f81bd160ab3cd4328",
+      "bytes": 93772
+    },
+    {
       "path": "06_Future_State_of_Computation/Data/Findings.csv",
       "sha256": "22d4c801e05720d321ca381fd6444bffe8226f3560cabb6dce75b82e6c72f1f1",
       "bytes": 42977
@@ -159,9 +164,19 @@
       "bytes": 4434
     },
     {
+      "path": "06_Future_State_of_Computation/Expanded_Studies.md",
+      "sha256": "263665df899a8585c3f9446007b6b194503b5ed1e1c05f97a901f0c78124dd8d",
+      "bytes": 76786
+    },
+    {
+      "path": "06_Future_State_of_Computation/External_Replication.md",
+      "sha256": "c71c866dd9d03e3621ce1ed720d52b13fd2a1a56d476bb326689ae2d1087e49b",
+      "bytes": 136463
+    },
+    {
       "path": "06_Future_State_of_Computation/README.md",
-      "sha256": "84b26dff8380a7dcbb25a167b31da4aff3521577dc58b17752090aad5dfbfbd9",
-      "bytes": 6746
+      "sha256": "a1c96b302a2d28dd69742ac02fe5e6e68649de6b7f01f0f6b572a74056accd7c",
+      "bytes": 7583
     },
     {
       "path": "06_Future_State_of_Computation/Studies/Day_01.md",
