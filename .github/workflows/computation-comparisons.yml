@@ -1,0 +1,139 @@
+name: Comparative research reproduction
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/computation-comparisons.yml
+      - 06_Future_State_of_Computation/Reproduction/studies.mjs
+      - 06_Future_State_of_Computation/Reproduction/catalog.py
+      - 06_Future_State_of_Computation/Reproduction/refresh.py
+      - 06_Future_State_of_Computation/Reproduction/spectra.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Record the independent runtime
+        run: |
+          uname -sm
+          python3 --version
+          node --version
+          lscpu | grep 'Model name:' | head -1 || true
+      - name: Day 16 deadline boundary from explicit counts
+        run: |
+          python3 - <<'PY'
+          from itertools import product
+          for n in range(1, 65):
+              feasible = [2*x+2*y+z for x,y,z in product(range(n+2), repeat=3)
+                          if x+y >= n+1 and x-z <= 2 and y+z <= n]
+              assert min(feasible) == 2*n + 2
+          print("64 deadline minima confirmed by nonnegative enumeration.")
+          PY
+      - name: Compare the study programs when present
+        run: |
+          path=06_Future_State_of_Computation/Reproduction/studies.mjs
+          if test -f "$path"; then
+            node --version
+            node "$path"
+          fi
+      - name: Independent reconstruction of the catalog test
+        run: |
+          python3 -u 06_Future_State_of_Computation/Reproduction/catalog.py
+  recapture:
+    if: ${{ !contains(github.event.head_commit.message, '[clocks]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Independently acquire and test host measurements
+        run: |
+          python3 -m venv "$RUNNER_TEMP/extra"
+          "$RUNNER_TEMP/extra/bin/pip" install --disable-pip-version-check -q openpyxl==3.1.5 sympy==1.14.0
+          PYTHONHASHSEED=0 "$RUNNER_TEMP/extra/bin/python" -u 06_Future_State_of_Computation/Reproduction/refresh.py
+  spectrum:
+    if: ${{ !contains(github.event.head_commit.message, '[fresh]') && !contains(github.event.head_commit.message, '[query]') && !contains(github.event.head_commit.message, '[exact]') && !contains(github.event.head_commit.message, '[archive]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare equivalently accurate spectral methods
+        run: |
+          file=06_Future_State_of_Computation/Reproduction/spectra.py
+          if test -f "$file"; then
+            python3 -m venv "$RUNNER_TEMP/extra"
+            export CMAKE_BUILD_PARALLEL_LEVEL=3
+          "$RUNNER_TEMP/extra/bin/pip" install -q --prefer-binary numpy==2.3.5 scipy==1.17.0 'statsmodels>=0.14.5' nifty-ls==1.1.0 finufft==2.6.0
+            "$RUNNER_TEMP/extra/bin/python" -u "$file"
+          fi
+  cadence:
+    if: ${{ contains(github.event.head_commit.message, '[query]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the full deliverable at three query cadences
+        run: |
+          node 06_Future_State_of_Computation/Reproduction/defer.mjs > "$RUNNER_TEMP/out.json"
+          python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['summary'])" "$RUNNER_TEMP/out.json"
+          gzip -c "$RUNNER_TEMP/out.json" | base64 -w 2800 | sed 's/^/CADENCE /'
+  comparison:
+    if: ${{ contains(github.event.head_commit.message, '[exact]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare paths, messages and forced inclusion
+        run: node 06_Future_State_of_Computation/Reproduction/comparison.mjs
+      - name: Compare two optimizers and two exact methods for the same Boolean question
+        run: python3 -u 06_Future_State_of_Computation/Reproduction/other30.py
+  replay:
+    if: ${{ contains(github.event.head_commit.message, '[archive]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Replay both other hosts' newly recorded inputs and verify final research bundle
+        run: |
+          cd 06_Future_State_of_Computation/Reproduction/
+          echo '8980e15602fa718b70c1a6390e86e7b6b51249aa0dbf3f13cb4c2264670e30d1  measurements.b64' | sha256sum -c -
+          python3 -u verify.py --extract

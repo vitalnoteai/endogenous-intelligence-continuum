@@ -91,7 +91,7 @@ SHA256SUMS.txt      Current release checksums
 
 ## Citation and access
 
-Burgamy, Cody Baine (2026). *Endogenous Intelligence Continuum: Computational Evidence, Thirty-Domain Research Atlas, and Supporting Materials*. Version 1.1.0. Vitalnote AI LLC. [GitHub repository](https://github.com/vitalnoteai/endogenous-intelligence-continuum).
+Burgamy, Cody Baine (2026). *Endogenous Intelligence Continuum: Computational Evidence, Thirty-Domain Research Atlas, and Supporting Materials*. Version 1.2.0. Vitalnote AI LLC. [GitHub repository](https://github.com/vitalnoteai/endogenous-intelligence-continuum).
 
 Use [CITATION.cff](CITATION.cff) and identify the release tag when citing these materials. Author ORCID: `0009-0004-7854-1832` (as supplied in the original deposit metadata). The earlier deposit documentation lists a Sandbox identifier; no production archival DOI is asserted here. See [provenance](05_Deposit_Metadata/PROVENANCE.md).
 

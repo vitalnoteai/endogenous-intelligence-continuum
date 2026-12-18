@@ -1,6 +1,6 @@
 {
   "protocol": "EIC external replication kit v1.0",
-  "frozen_against_commit": "1b3cb9f02aa66e3721cd4668d574babcd41c34fe",
+  "frozen_against_commit": "70ef560a3152edd27a5d1c669128622708579f26",
   "instructions": "Open this file only after the SHA-256 of your tier2.json is registered. Keys below are the keys tier2.json must contain.",
   "quantities": {
     "hidden_correct": {"expected": 19, "tolerance": 0, "description": "Hidden-edge trials correctly identified (of 20)"},

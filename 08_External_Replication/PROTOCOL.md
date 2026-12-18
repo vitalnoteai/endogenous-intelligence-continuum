@@ -2,7 +2,7 @@
 
 Status: release candidate. This protocol becomes binding when the SHA-256 of this file and the commit of the `replication-kit-v1.0` tag are recorded in an OSF Registries entry (see section 3). Until then it may change, and any change before registration does not need a new version number.
 
-Analysis inputs are frozen against commit `1b3cb9f02aa66e3721cd4668d574babcd41c34fe` (main, 2026-12-18). The kit files themselves were added in a later commit; that does not alter any input listed in section 4.
+Analysis inputs are frozen against commit `70ef560a3152edd27a5d1c669128622708579f26` (main, release 1.2.0, 2026-12-18). The kit files themselves were added in a later commit; that does not alter any input listed in section 4.
 
 ## 1. What the kit can and cannot establish
 

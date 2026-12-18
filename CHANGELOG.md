@@ -1,8 +1,24 @@
 # Changelog
 
-## Unreleased — 2026-12-10
+## Unreleased
 
-- Add `08_External_Replication/`, a registered replication protocol for the core EIC results: five evidence tiers, ten hash-pinned inputs, fixed pass criteria, a decision-rule audit of all promotion receipts, new-seed endpoints including a pre-registered test of a relative promotion gate, and standard-library scoring tools. No existing file other than this changelog, the README and the release inventory changes.
+- Add `08_External_Replication/`, a registered replication protocol for the core EIC results: five evidence tiers, ten hash-pinned inputs, fixed pass criteria, a decision-rule audit of all promotion receipts, new-seed endpoints including a pre-registered test of a relative promotion gate, and standard-library scoring tools. Existing data and scripts are unchanged; analysis inputs are pinned to the 1.2.0 commit `70ef560`.
+
+## 1.2.0 — 2026-12-18
+
+### Series II replication record
+
+- Add `06_Future_State_of_Computation/Reproduction/`: separate implementations of the 30 Series II studies, the catalog, spectral and optimizer comparisons, and the archived x86 and ARM measurements in `measurements.b64`.
+- `python3 verify.py --extract` reruns the 30 fixed-input studies and replays the 12 fresh observation sets from each external runner against the archived GitHub records. It needs no packages or network access.
+- The agreement is across hardware within this project. No outside group has tested these programs, and the failed binary-only ARM installation remains on record.
+- Add `.github/workflows/computation-comparisons.yml`, now triggered by pushes to `main` that touch the reproduction programs.
+
+### Architecture development program (merged 2026-12-17)
+
+- Add `07_Development_Program/`, a standard-library workflow over the archived synthetic structural-identification record that reports `support` or `abstain` for each pass. `test_workflow.py` checks it against this deposit.
+- It is not a new scientific result and it uses no patient records.
+
+### Competitive validation (merged 2026-12-10)
 
 - Add further constructed D02/D03/D04/D14 resource and dispatch revisions, independently converted battery strings, and a complete localized-irrigation/MPC construction with frozen evaluations.
 - Add exhaustive batched construction with unchanged finite-model selections and 99.37% lower search CPU, plus source hashes and recorded negative utility findings.
@@ -14,6 +30,12 @@
 - Define sustained useful capacity, preserve source and protocol hashes, and distinguish actual operating evidence from unmatched public product figures.
 - Add portable arithmetic and peak-evidence checks without redistributing proprietary domain simulators or restricted commercial benchmark results.
 - Preserve the original manuscript, supplement, atlas and archived experimental records byte for byte.
+
+### Records
+
+- Add `.github/workflows/release-integrity.yml`, which runs `verify_release.py` on every push and pull request.
+- Regenerate `FILE_MANIFEST.json` and `SHA256SUMS.txt` for the merged tree and stamp future inventory writes as 1.2.0.
+- Align the README citation and `CITATION.cff` on version 1.2.0.
 
 ## 1.1.1 — 2026-12-17
 
