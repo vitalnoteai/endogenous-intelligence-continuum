@@ -1,1 +1,1 @@
-{"in_scope_through_tier": 0, "note": "Raised by the graph owner only when every record of the tier exists and passes tools/check_module.py"}
+{"in_scope_through_tier": 1, "note": "Raised by the graph owner only when every record of the tier exists and passes tools/check_module.py"}
