@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 431,
+  "file_count": 434,
   "files": [
     {
       "path": ".gitattributes",
@@ -1885,13 +1885,13 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/graph/bcso_graph.json",
-      "sha256": "e8d76c10eaa7150efc505b0c01dafffd1c8e8d568a7316b9cc5aed9d705e6831",
-      "bytes": 50138
+      "sha256": "b351c53aeae81025e72d08f0a24c01ed86c519bcf988cf677b7ef03c71814393",
+      "bytes": 50192
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0001_System.md",
-      "sha256": "6cd00c7ac107f77106056e73eb88d7aee0955587e4bebebc2dbe5af34ee64ac4",
-      "bytes": 12341
+      "sha256": "d6482238f8eb5267ae14b9c8c7f59af29044a44b26aabb2f5bf14b3d84d4b9b9",
+      "bytes": 12388
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0002_Subsystem.md",
@@ -2000,8 +2000,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0023_Transition.md",
-      "sha256": "a2f1e9de5478a7f56321964865bac3894ff3471445665645ef80e223c12c6ba6",
-      "bytes": 5368
+      "sha256": "24c52cc4d6e0b850567bddb60bcba9a6835318777ac144fe583bd463e1494eae",
+      "bytes": 5385
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0024_Outcome_specification.md",
@@ -2020,8 +2020,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0233_Outcome_realization.md",
-      "sha256": "7cb1a1a41252e509c0fd19ae5abe342d83a172a11e6856329eac8af7761b4d52",
-      "bytes": 5033
+      "sha256": "db79e206ddd99164f79459b59696a6fd21257b742f08a75d6022b31ba4f30c91",
+      "bytes": 5023
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0234_Outcome_assessment.md",
@@ -2124,6 +2124,21 @@
       "bytes": 5131
     },
     {
+      "path": "08_BCSO_Class_Baseline/reports/case_baroreflex_hemorrhage.md",
+      "sha256": "a59dae68130a4957dc276fa36a59ff57dc853f4d8fb1b7e25090aba1d8eae89b",
+      "bytes": 4483
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tests/case_baroreflex_hemorrhage.py",
+      "sha256": "b10a36c9c87eccacc5d605eb999fe325a67fa38518c14c3f7c4030ee9b5765cb",
+      "bytes": 12290
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tests/test_checker_rejects.py",
+      "sha256": "cc7361eb07fb749358236e39d2fe3a585c65ca078db71c99740b4c748e95f200",
+      "bytes": 3244
+    },
+    {
       "path": "08_BCSO_Class_Baseline/tools/bcso_records.py",
       "sha256": "5b4d1d73b100ad8e11851cf14ae68f5704611dcea238296e8d84b53214d05ca2",
       "bytes": 5046
@@ -2135,8 +2150,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/tools/check_module.py",
-      "sha256": "488d5b36bddae54e66e4c487eddc05f24368e8f9e3a11934043ea0676f4b50c4",
-      "bytes": 9284
+      "sha256": "a6a209d4b795b14b27276acb7560c2a63b8a8cd24a83f9f541766b21eb6c183d",
+      "bytes": 9748
     },
     {
       "path": "CHANGELOG.md",

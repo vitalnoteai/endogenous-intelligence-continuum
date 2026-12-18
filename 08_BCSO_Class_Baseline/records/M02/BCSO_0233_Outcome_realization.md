@@ -8,7 +8,7 @@ predicates: none
 links:
   - BCSOR:064 BCSO:0024 | maps to: a realization instantiates or is evaluated against a specification
   - BCSOR:060 BCSO:0096 | recorded in: the realization is documented in an observation record
-  - BCSOR:044 BCSO:0234 | precedes / follows: the realization precedes its assessment
+  - BCSOR:044 BCSO:0234 | precedes: the realization precedes its assessment
 ---
 # BCSO:0233 Outcome realization
 

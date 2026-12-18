@@ -6,7 +6,7 @@ parent: Process
 constraints: A02, A56
 predicates: none
 links:
-  - BCSOR:044 BCSO:0016 | precedes / follows: a transition connects a prior state to a later state
+  - BCSOR:044 BCSO:0016 | follows: a transition follows the prior state it leaves and precedes the state it reaches
   - BCSOR:026 BCSO:0014 | mediated by: a transition is driven by underlying processes
   - BCSOR:064 BCSO:0287 | maps to: some transitions are regime shifts
 ---

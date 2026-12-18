@@ -126,6 +126,11 @@ def check_record(record, classes, relations, constraints, predicates):
         if key in seen:
             problems.append(f"duplicate link {link['relation']} {link['target']}")
         seen.add(key)
+        rel_label = relations.get(link["relation"], {}).get("label", "")
+        if " / " in rel_label:
+            readings = [r.strip().lower() for r in rel_label.split(" / ")]
+            if not any(link["note"].lower().startswith(r + ":") for r in readings):
+                problems.append(f"link {link['relation']} -> {link['target']}: two-way relation '{rel_label}' needs the note to start with the reading used ({' or '.join(r + ':' for r in readings)})")
         if link["target"] not in filled.get(CONNECTIONS, ""):
             problems.append(f"section {CONNECTIONS} does not explain link {link['relation']} -> {link['target']}")
     return problems

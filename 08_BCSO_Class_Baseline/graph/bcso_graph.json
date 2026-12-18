@@ -318,14 +318,14 @@
       "relation": "BCSOR:001",
       "relation_label": "has part / part of",
       "target": "BCSO:0002",
-      "note": "a system has subsystems as proper parts under its active boundary"
+      "note": "has part: a system has subsystems as proper parts under its active boundary"
     },
     {
       "source": "BCSO:0001",
       "relation": "BCSOR:001",
       "relation_label": "has part / part of",
       "target": "BCSO:0003",
-      "note": "a system has components as constituents"
+      "note": "has part: a system has components as constituents"
     },
     {
       "source": "BCSO:0001",
@@ -346,14 +346,14 @@
       "relation": "BCSOR:002",
       "relation_label": "has process / process of",
       "target": "BCSO:0015",
-      "note": "a system has processes defined relative to it"
+      "note": "has process: a system has processes defined relative to it"
     },
     {
       "source": "BCSO:0001",
       "relation": "BCSOR:004",
       "relation_label": "has function / function of",
       "target": "BCSO:0013",
-      "note": "a system bears functions that its processes realize"
+      "note": "has function: a system bears functions that its processes realize"
     },
     {
       "source": "BCSO:0001",
@@ -1038,7 +1038,7 @@
       "relation": "BCSOR:044",
       "relation_label": "precedes / follows",
       "target": "BCSO:0016",
-      "note": "precedes / follows: a transition connects a prior state to a later state"
+      "note": "follows: a transition follows the prior state it leaves and precedes the state it reaches"
     },
     {
       "source": "BCSO:0023",
@@ -1160,7 +1160,7 @@
       "relation": "BCSOR:044",
       "relation_label": "precedes / follows",
       "target": "BCSO:0234",
-      "note": "precedes / follows: the realization precedes its assessment"
+      "note": "precedes: the realization precedes its assessment"
     },
     {
       "source": "BCSO:0234",

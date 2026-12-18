@@ -6,12 +6,12 @@ parent: Entity
 constraints: A01, A02, A08, A37
 predicates: none
 links:
-  - BCSOR:001 BCSO:0002 | a system has subsystems as proper parts under its active boundary
-  - BCSOR:001 BCSO:0003 | a system has components as constituents
+  - BCSOR:001 BCSO:0002 | has part: a system has subsystems as proper parts under its active boundary
+  - BCSOR:001 BCSO:0003 | has part: a system has components as constituents
   - BCSOR:018 BCSO:0004 | membership is fixed by a declared boundary
   - BCSOR:066 BCSO:0011 | every assertion about the system holds only under a declared context (A01)
-  - BCSOR:002 BCSO:0015 | a system has processes defined relative to it
-  - BCSOR:004 BCSO:0013 | a system bears functions that its processes realize
+  - BCSOR:002 BCSO:0015 | has process: a system has processes defined relative to it
+  - BCSOR:004 BCSO:0013 | has function: a system bears functions that its processes realize
   - BCSOR:006 BCSO:0016 | a system has a time-indexed state
   - BCSOR:019 BCSO:0061 | a system can be perturbed from outside or inside its boundary
   - BCSOR:097 BCSO:0005 | a system is coupled to an environment across its boundary
