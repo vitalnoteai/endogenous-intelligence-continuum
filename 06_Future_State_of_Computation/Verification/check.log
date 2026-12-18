@@ -1,0 +1,60 @@
+1 {"conventional": {"charge": 1272, "done": 1040, "inspections": 1976, "loss": 0}, "dispatch": 14400, "groups": 560, "law_checks": 12000, "probe": {"0_loss_correct_slope": 27, "1_loss_correct_slope": 12, "1_loss_defer": 15, "3_loss_defer": 27}}
+2 {"distinct": 20, "regret": 309.0, "splits_regret": {"0": [11, 0], "0.25": [9, 1.6875], "0.5": [8, 5.125], "0.75": [5, 15.125], "1": [0, 37.0]}}
+3 {"original": [28.338, 3.27], "per_width": {"128": [2.135, 6.277, 9.391, 8.259], "256": [3.995, 22.072, 18.173, 7.547], "384": [3.313, 25.846, 10.358, 11.654], "512": [6.246, 6.356, 12.502, 13.019]}}
+4 {"over_min": 11419, "permutations": 115200, "sensitive": 67}
+5 {"break_even": [0.95, 1.2666666666666666], "leave_out": {"3": 4, "4": 16}, "policy_tags": {"adaptive": 80}}
+6 {"min_channels": {"1": 76, "2": 21, "4": 6, "None": 5}}
+7 {"panels": {"Fresh": [48640, 89326, 173458, 14957], "Initial": [44519, 97395, 169510, 15101]}}
+8 {"continuous_better": 59, "default_miss": [49]}
+9 {"median": 1.0, "only_self": 1249, "roots": 1380, "total": 3850, "worst": 139}
+10 {"changes": 8748, "sticky_block_errors": 384, "sticky_permit_errors": 12}
+11 {"folds": [[360, 327, 1, 0, 0], [360, 323, 4, 1, 2], [359, 322, 3, 3, 0], [359, 328, 3, 1, 0], [359, 323, 7, 5, 0]], "totals": [1797, 1623, 18, 10, 2]}
+12 {"N": 59049, "expiration_errors": 2186, "suffix_errors": 1094}
+13 {"stress": {"1": [34264, 68856, 27791], "12": [34812, 32444, 9702], "3": [35143, 55391, 24452], "6": [35929, 39803, 17548]}}
+14 {"net": [-32, 1], "stress": {"0.25": {"guard_errors": 0, "unconditional_errors": 0}, "1": {"guard_errors": 0, "unconditional_errors": 0}, "2": {"abstain": 46, "guard_errors": 0, "unconditional_errors": 46}, "4": {"abstain": 53, "guard_errors": 0, "unconditional_errors": 48}}}
+15 {"schedules": {"2/1": [4, 6], "3/1": [72, 90], "3/2": [72, 90], "4/1": [2160, 2520], "4/2": [2304, 2520], "4/3": [2160, 2520], "5/1": [100800, 113400], "5/2": [108000, 113400], "5/3": [108000, 113400], "5/4": [100800, 113400], "6/1": [6804000, 7484400], "6/2": [7257600, 7484400], "6/3": [7322400, 7484400], "6/4": [7257600, 7484400], "6/5": [6804000, 7484400]}, "thread_grants": [200, 100]}
+16 {"price_gaps": {"1": [1, 1, 1, 1, 1, 1, 1], "2": [2, 2, 2, 2, 2, 2, 2], "3": [3, 3, 3, 3, 3, 3, 3], "4": [4, 2, 4, 2, 4, 2, 4], "6": [4, 2, 4, 2, 4, 2, 4], "9": [4, 2, 4, 2, 4, 2, 4]}}
+17 {"by_scale": {"0.8": {"alternate": 1644, "clusters_with_loss": 0, "gained": 1182, "lost": 0, "old": 498, "selected": 1680}, "0.9": {"alternate": 1860, "clusters_with_loss": 0, "gained": 1198, "lost": 0, "old": 678, "selected": 1876}, "0.95": {"alternate": 2012, "clusters_with_loss": 0, "gained": 1223, "lost": 0, "old": 805, "selected": 2028}, "1": {"alternate": 2212, "clusters_with_loss": 0, "gained": 1248, "lost": 0, "old": 976, "selected": 2224}}}
+18 {"original": [132, 48], "reopen": {"conflict": 40, "insert": 40, "missing": 40, "replay": 40}}
+19 {"lag_rotation": [3073, 3822, 3762, 3819]}
+20 {"costs": {"0.25": {"both_signals": 3645, "never": 4459, "positive": 4439}, "0.5": {"both_signals": 4011, "never": 4570, "positive": 4277}, "0.75": {"both_signals": 3830, "never": 4673, "positive": 3872}, "0.9": {"both_signals": 3365, "never": 4456, "positive": 3365}}, "leave_one_graph_out": [1, 2, 2, 1]}
+21 {"exact": {"0.05_Concentrated": [0.814506, 0.814506, 0.814506, 0.733056], "0.05_Selected": [0.9025, 0.9025, 0.901664, 0.81225], "0.05_Spread": [0.950106, 0.66342, 0.66342, 0.597078], "0.22_Concentrated": [0.370151, 0.370151, 0.370151, 0.333136], "0.22_Selected": [0.6084, 0.6084, 0.571864, 0.54756], "0.22_Spread": [0.489764, 0.137011, 0.137011, 0.12331]}}
+22 {"charges": {"always": 9160, "old": 10489, "shuffle": 10174, "wait": 4734}, "mean_shuffle": 10362.310831083108, "placebos_at_or_better": 0, "switch_price": 2.1105169340463457}
+23 {"by_n": {"3": {"beats_Astar": 3, "beats_dedicated": 0, "pairs": 72}, "4": {"beats_Astar": 53, "beats_dedicated": 0, "pairs": 72}, "5": {"beats_Astar": 71, "beats_dedicated": 0, "pairs": 72}}, "wins": [21, 23, 20, 22, 20, 21]}
+24 {"bracket_failure": {"Orders": 67, "Storage": 40, "max_doublings": 2}, "max_error": 9.140109291649878e-08}
+25 {"admitted": 95, "declined_gains": 1, "loss_seeds": [218106], "raw": {"-1": 5, "0": 320, "1": 155}, "screen": {"-1": 1, "0": 325, "1": 154}}
+26 {"mean_error": {"mixed": 8.082085545693275e-16, "outside": 0.3481862529974063, "quadratic": 6.827992183034965e-16}, "selection": {"mixed": {"exact": 100, "expanded": 100}, "outside": {"exact": 0, "expanded": 100}, "quadratic": {"exact": 100, "expanded": 0}}}
+27 {"pooled": {"priced_hits": 821, "priced_misses": 0, "priced_regret": 0, "structure_hits": 1062, "structure_misses": 84, "structure_regret": 860}}
+28 {"total": 870, "without": {"increased": 1, "same": 115, "unreachable": 4}}
+29 {"feasible": 3125, "impossible": 971}
+30 {"alias": [1.9752070377333866, 3.5, 1.5247929622666134], "leave_out_deferred": 288, "min_gap": 0.16389658888992342, "noise": {"0.01": {"nearest_errors": 0, "refused": 0, "wrong_accepted": 0}, "0.08": {"nearest_errors": 0, "refused": 16, "wrong_accepted": 0}, "0.09": {"nearest_errors": 6, "refused": 16, "wrong_accepted": 0}, "0.17": {"nearest_errors": 10, "refused": 10, "wrong_accepted": 6}}}
+Day 01, exact two-reading decision tree optimum, cost, suboptimal profiles 1040 1272 []
+Day 25 Initial 1.0 0.284 76 79
+Day 25 Initial 1.25 1.3 2 2
+Day 25 Initial 1.5 1.058 0 0
+Day 25 Fresh 1.0 0.259 72 76
+Day 25 Fresh 1.25 1.288 0 0
+Day 25 Fresh 1.5 1.033 0 0
+Day 21 Concentrated 0.05 400 92.625 332
+Day 21 Spread 0.05 400 95.475 276
+Day 21 Concentrated 0.22 400 67.3 153
+Day 21 Spread 0.22 400 70.525 52
+Day 13 react 500 23.932 92
+Day 13 pending 500 8.766 500
+Day 13 expire 500 17.74 248
+Day 04 all 960 role obligations satisfied
+Day 14 and 22 observations consistent
+day25 {'unrestricted': Counter({'tie': 310, 'gain': 169, 'loss': 1}), 'screen': Counter({'tie': 320, 'gain': 160}), 'reserve': Counter({'tie': 415, 'gain': 65})}
+day28 Counter({'solved': 116, 'impossible': 4})
+day29 Counter({'solved': 3125, 'impossible': 970, 'empty': 1})
+day03 1408
+all follow-up checks passed
+{'choice': {'name': '(8, 3, 4)', 'cost': 35, 'predictions': {'0': 2.0, '1': 0.6666666666666666, '2': 15.226013114246468, '3': 5.245423922879056, '4': 4.0, '5': 1.3333333333333333, '6': 29.0030795075229, '7': 10.318882394941161, '8': 7.900828150933546}, 'gap': 0.6666666666666666, 'point': (8, 3, 4)}, 'available': 1, 'scores': {'0.17': Counter({'correct': 9000}), '0.34': Counter({'correct': 4507, 'abstain': 4493})}}
+Day 01 loss ((-3, 1), (0, 3)) 7 45 11 Counter({'forecasts': 324, 'in_menu': 81, 'identified': 81, 'rounded_fit_correct': 81, 'omitted': 27, 'deferred': 27})
+Day 01 residual-checked alternative Counter({'accepted': 81, 'deferred': 27})
+Day 11 calibration folds [[360, 329, 0, 343, 0], [360, 322, 2, 324, 2], [359, 325, 3, 342, 2], [359, 329, 2, 324, 0], [359, 323, 4, 324, 0]] totals [1797 1628   11 1657    4]
+Day 13 6 0.08 reaction [26496 29715 23988] pending [21120 21263  8649] paired shortage delta, sd -5.376 3.430217251194214
+Day 13 6 0.25 reaction [28277 32604 23981] pending [24343 24286 10445] paired shortage delta, sd -3.934 4.003707491022999
+Day 13 12 0.08 reaction [33001 70761 27486] pending [32057 31919  8508] paired shortage delta, sd -0.944 4.9369258893806816
+Day 13 12 0.25 reaction [33892 68770 27795] pending [34658 32448  9729] paired shortage delta, sd 0.766 4.591985445352623
+All 30 numerical summaries matched. Supplemental checks passed.

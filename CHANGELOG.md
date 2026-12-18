@@ -13,6 +13,13 @@
 - Add portable arithmetic and peak-evidence checks without redistributing proprietary domain simulators or restricted commercial benchmark results.
 - Preserve the original manuscript, supplement, atlas and archived experimental records byte for byte.
 
+## 1.1.1 — 2026-12-17
+
+- Designate the inventory now on main as version 1.1.1. `FILE_MANIFEST.json` and `SHA256SUMS.txt` cover the Series II reports and the later README.
+- Stamp future inventory writes from `verify_release.py --write` as 1.1.1.
+
+This is a records release. It does not add scientific results. Original PDFs, datasets, and study reports are unchanged. Historical deposit manifests under `05_Deposit_Metadata/legacy/` are unchanged.
+
 ## 1.1.0 — 2026-11-13
 
 - Organize manuscripts, data, reproduction tools, and metadata into dedicated directories.

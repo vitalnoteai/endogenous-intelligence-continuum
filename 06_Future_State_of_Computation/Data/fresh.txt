@@ -1,0 +1,45 @@
+RUN Verify_Planning_Results.py inputs/plans.zip
+RUN native_trials.py 1 4 6 9 10
+RUN timing.py
+RUN field.py
+RUN transfer_tests.py
+RUN construct.py
+RUN replicate_designs.py 07 inputs/new07
+RUN replicate_designs.py 25 inputs/trial25
+RUN paired.py
+RUN refinements.py repair follow downstream queries design_guard
+RUN solutions.py router calibration guard
+RUN bridges.py capability external bind_response policy ambiguity dispatch
+RUN discover.py
+RUN crosscheck.py
+Matched 1 excluding timings
+Matched 2 all cells
+Matched 3 including row count and settings only
+Matched 4 all cells
+Matched 5 all cells
+Matched 6 all cells
+Matched 7 all cells
+Matched 8 all cells
+Matched 9 all cells
+Matched 10 all cells
+Matched 11 all cells
+Matched 12 all cells
+Matched 13 excluding timings
+Matched 14 all cells
+Matched 15 excluding timings
+Matched 16 all cells
+Matched 17 all cells
+Matched 18 all cells
+Matched 19 excluding timings
+Matched 20 all cells
+Matched 21 all cells
+Matched 22 all cells
+Matched 23 excluding timings
+Matched 24 excluding timings
+Matched 25 all cells
+Matched 26 all cells
+Matched 27 excluding timings
+Matched 28 all cells
+Matched 29 excluding timings
+Matched 30 all cells
+See independent_run for all records. New timings must be read separately.

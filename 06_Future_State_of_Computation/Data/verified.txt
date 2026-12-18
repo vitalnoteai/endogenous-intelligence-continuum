@@ -1,0 +1,31 @@
+01 verified four authorization arms, masked support
+02 verified oracle price and total regret
+03 verified device fit and four size holdouts
+04 verified independent partition search using pairwise slew constraints
+05 verified four marginal observations
+06 verified instantaneous flow and capacity threshold
+07 verified all selected vectors, exclusion arithmetic and ceiling inequalities
+08 verified backward energy oracle on sixty grids
+09 verified fixed point of all dependency removals and query count
+10 verified full state space and obligation counts
+11 verified conditional error and coverage in both conditions
+12 verified finite history accuracy and suffix competitors
+13 verified event logs, order counts and bound responses
+14 verified diagnostic regressions and independent-clock challenge
+15 verified two thousand contention rounds
+16 verified independent exact search in all lease pairs
+17 verified all paired resource feasibility outcomes
+18 verified concurrent effects by durable boundary
+19 verified deadlines and weighted tardiness under a common budget
+20 verified graph-level interactions
+21 verified threshold counts and flow on new route designs
+22 verified equal wait count and realized incidents
+23 verified all independent assignment minima plus dispatch calls
+24 verified two models and all minimum reserves
+25 verified all guard directions at three loads and final development screen
+26 verified test residuals and extended polynomial family
+27 verified plan cost, exact repeats and replay
+28 verified component bills and independent optimal values
+29 verified fixture agreement and all binary topologies
+30 verified analytic endpoints, provider recovery and abstentions
+30 additional law identification test passed all 288 comparisons with direct inversion.

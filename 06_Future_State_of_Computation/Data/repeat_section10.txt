@@ -1,0 +1,18 @@
+Counter({'robust3': 72, 'separated0': 66, 'separated3': 41, 'separated1': 21})
+reuse 1040 0 1272 1976 5 0.8612835000000001
+cold 1040 0 1272 1976 1000 0.9718895
+conventional 1040 0 1272 1976 0 0.2452135
+none 776 0 1552 0 0 -
+AB 1040 0 1288 3200 0 -
+AC 1040 0 1504 3200 0 -
+BC 1040 0 1808 3200 0 -
+oracle 1084 0 1216 4800 0 -
+nominal 394 13936 0 0 0 -
+combined 302
+plans 8 actions 7 comparisons 11200
+expanded 1300
+used 52
+reuse 192
+baseline 25
+steps Counter({5: 75, 6: 75, 4: 25, 7: 25})
+inspection reduction interval [0.32  0.445]
