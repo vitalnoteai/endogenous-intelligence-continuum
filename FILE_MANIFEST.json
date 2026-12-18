@@ -1,7 +1,7 @@
 {
-  "release": "1.1.1",
+  "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 352,
+  "file_count": 371,
   "files": [
     {
       "path": ".gitattributes",
@@ -9,9 +9,19 @@
       "bytes": 367
     },
     {
+      "path": ".github/workflows/computation-comparisons.yml",
+      "sha256": "eeefe04808163d81159873cebd06cafd6bf10672eaef29b925cbca0ec19ba537",
+      "bytes": 6139
+    },
+    {
+      "path": ".github/workflows/release-integrity.yml",
+      "sha256": "a61b9895977bcb2a9d1bb84b8c89043f2b09296661f62baaef97fb1f343ceeef",
+      "bytes": 419
+    },
+    {
       "path": ".gitignore",
-      "sha256": "f85917e4eb7fd422d3f2fbeb3c7a7676a2e1ab824adf52f54b2704b2e04cc2dc",
-      "bytes": 68
+      "sha256": "440c1d93c9f447f6290ca1fb8655e7ed975ac450e229617a4f27726282208791",
+      "bytes": 77
     },
     {
       "path": "01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf",
@@ -80,8 +90,8 @@
     },
     {
       "path": "04_Reproduction/verify_release.py",
-      "sha256": "d31fd1c27652c1ec19aa2e82b3fe6997f52ec5ce576a632378b7723138cf3242",
-      "bytes": 2499
+      "sha256": "a8ebbc52072018344db4e9fa9dba76c5551a94932f3624eb49555e07a931bbb1",
+      "bytes": 2491
     },
     {
       "path": "05_Deposit_Metadata/Data_Dictionary_and_Methods.md",
@@ -1374,6 +1384,91 @@
       "bytes": 7583
     },
     {
+      "path": "06_Future_State_of_Computation/Reproduction/README.md",
+      "sha256": "895aaf1e780697d4024daeb57703c43eaac256005282c85e1cad54504acb9858",
+      "bytes": 5445
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/SOURCES.md",
+      "sha256": "920262b1e812ff95196f9c948251d7e2641cbac77735a56b33eed57f8f0fc234",
+      "bytes": 18652
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/catalog.py",
+      "sha256": "1960ab1f1d2ef3bf72b6a7fa3d396ffb4929a7ba7eb320157daee1d7b1ba2ab4",
+      "bytes": 6063
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter1.mjs",
+      "sha256": "61e796c33bde89a5b5ca1d210b23639c5e32057e47def844c06ab991fd454b4f",
+      "bytes": 431714
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter2.mjs",
+      "sha256": "c02ed7c3e52653ed9e0e0fe7cbc2cab641f4cef9d344cf38daf0f5664c80a575",
+      "bytes": 82565
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter3.mjs",
+      "sha256": "3a51b09982d7256e3d5bdc47dc8e4458e0be62d089521aa9df3737d26b012780",
+      "bytes": 223364
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter4.mjs",
+      "sha256": "f05c50c2ac211b46ae9fc02ac4b6c143eefc37609eabc1eb44b449d8eb60d92e",
+      "bytes": 177221
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter5.mjs",
+      "sha256": "c45d9e7aa7618e76cfc31a965ca342ef960a230908505d1c11d074e047cfd35b",
+      "bytes": 53100
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/chapter6.mjs",
+      "sha256": "9deed831cd8985d5fc94ebf2b4ae704d190039d12f4a2cf6f93e55659fa91cc5",
+      "bytes": 256823
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/comparison.mjs",
+      "sha256": "3b29b2c55b34fd01b16594575854c5182cb42eae970d41f2b59ed7667c1f59d4",
+      "bytes": 8028
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/defer.mjs",
+      "sha256": "9400f798a483f6f0951a8110d744b236577d116481278868758283eb756b8d1c",
+      "bytes": 5778
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/measurements.b64",
+      "sha256": "8980e15602fa718b70c1a6390e86e7b6b51249aa0dbf3f13cb4c2264670e30d1",
+      "bytes": 482894
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/other30.py",
+      "sha256": "d4484d2518a02bae0a103f4110212710907389b0dfb8f16c190b700a18cd7d56",
+      "bytes": 8836
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/refresh.py",
+      "sha256": "b9d4b6408d81bfdd45a89f6a05aee5c5842b01f8ec79b7c04c5dafd21086e3e7",
+      "bytes": 11211
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/spectra.py",
+      "sha256": "05b26bdd60ca070406b1fb658261f6bd8dd40fc5303b018976cc3a6a2b091baf",
+      "bytes": 3872
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/studies.mjs",
+      "sha256": "92cdc5bdf3c58468ab0497265ab83a4c4e73b6065aae61aa88f7ab0afea2e5c0",
+      "bytes": 1403
+    },
+    {
+      "path": "06_Future_State_of_Computation/Reproduction/verify.py",
+      "sha256": "ee056a15948e9db74a867d129eb527ea1ab2297158357c0dec70fdb5646afe76",
+      "bytes": 4298
+    },
+    {
       "path": "06_Future_State_of_Computation/Studies/Day_01.md",
       "sha256": "7b9d4a8d9c3a93e4ad93ff3a64f16be725a983fd2c046d8a31085b8b3dab3906",
       "bytes": 9736
@@ -1745,12 +1840,12 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "370c90cce88bda4d310cd283d9b1185a9b64da4bfb4d5ee34ee9b4cd842fa5fb",
-      "bytes": 2539
+      "sha256": "8a41b4650258d57a6306b2ef9ae6697ff96eba946a800e87ccb51c6634835559",
+      "bytes": 4001
     },
     {
       "path": "CITATION.cff",
-      "sha256": "8d06bf96112cae832dc929d50ca7d3cf125c383b97b19d699bb55ef2990f2f6f",
+      "sha256": "e46ace678c4dd8a6b82fa8fa0fbf10bcef1c822d53d5adeb85155df3c5121629",
       "bytes": 721
     },
     {
@@ -1760,7 +1855,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "195fa56229a123c24cd7ad5d6376873d08299dd5afa9fe186523732c403f71a9",
+      "sha256": "3060e21651c3d797ad0b24996b83182c7a7d246e45873ccc99ec4413797c55fc",
       "bytes": 8385
     }
   ]

@@ -37,7 +37,7 @@ def main():
     manifest_path = ROOT / "FILE_MANIFEST.json"
     checksum_path = ROOT / "SHA256SUMS.txt"
     if args.write:
-        manifest = {"release": "1.1.1", "scope": "Current public checkout; inventory files exclude themselves", "file_count": len(entries), "files": entries}
+        manifest = {"release": "1.2.0", "scope": "Current public checkout; inventory files exclude themselves", "file_count": len(entries), "files": entries}
         manifest_path.write_bytes((json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
         checksum_path.write_bytes(checksums(entries).encode("utf-8"))
         print(f"Wrote inventory for {len(entries)} files")
@@ -49,7 +49,7 @@ def main():
         if checksum_path.read_text(encoding="utf-8") != checksums(entries):
             raise ValueError("SHA256SUMS.txt differs from current file hashes")
     except (OSError, ValueError, KeyError) as error:
-        raise SystemExit(f"Release integrity: FAIL â€” {error}")
+        raise SystemExit(f"Release integrity: FAIL: {error}")
     print(f"Release integrity: PASS ({len(entries)} files)")
 
 

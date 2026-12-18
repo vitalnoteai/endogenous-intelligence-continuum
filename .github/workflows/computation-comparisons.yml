@@ -1,7 +1,7 @@
 name: Comparative research reproduction
 on:
   push:
-    branches: [computation-replication-20261214]
+    branches: [main]
     paths:
       - .github/workflows/computation-comparisons.yml
       - 06_Future_State_of_Computation/Reproduction/studies.mjs
