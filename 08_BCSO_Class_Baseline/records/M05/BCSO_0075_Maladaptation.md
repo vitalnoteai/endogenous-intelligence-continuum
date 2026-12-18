@@ -1,0 +1,103 @@
+---
+id: BCSO:0075
+label: Maladaptation
+module: M05
+parent: Process
+constraints: A01, A14
+predicates: none
+links:
+  - BCSOR:044 BCSO:0064 | follows: maladaptation follows an adaptation that no longer fits
+  - BCSOR:027 BCSO:0005 | moderated by: whether an adaptation is harmful depends on current conditions
+  - BCSOR:022 BCSO:0069 | increases burden on: maladaptation adds cost without matching benefit
+  - BCSOR:025 BCSO:0078 | contributes to: maladaptation contributes to dysfunction
+---
+# BCSO:0075 Maladaptation
+
+## 1. Identity
+ID BCSO:0075, label Maladaptation, module M05 Stress, Adaptation & Compensation, frozen parent Process.
+Frozen definition: "Adaptation that becomes harmful, inefficient, destabilizing, or mismatched under current conditions."
+Development record. RC-2.2 frozen definition controls.
+
+## 2. Ontological category
+A process: an adaptation evaluated against current conditions and found harmful. The definition says "adaptation that", which reads as a subclass of Adaptation BCSO:0064, but the frozen parent is Process (field 24). [authoring judgment]
+
+## 3. Scope and distinctions
+- Adaptation BCSO:0064: improves fit. Maladaptation is the same kind of structural change, now harmful or mismatched.
+- Pathological process BCSO:0081: produces or propagates damage; maladaptation can become one, but it starts as a response that once helped.
+- Compensation BCSO:0065: short-term, same structure; excessive compensation is harmful compensation, not maladaptation, unless it has changed structure.
+- Strategic adaptation BCSO:0294: an adversary's adaptation; unrelated sense.
+
+## 4. Necessary conditions
+- A prior adaptation (structural or parametric change).
+- Current conditions under which it is harmful, inefficient, destabilizing or mismatched (A01).
+
+## 5. Required attributes
+- `adaptation_ref`, `current_conditions_ref`, `harm_kind` (harmful, inefficient, destabilizing, mismatched), `evidence_refs[]`, `time`.
+
+## 6. Connections
+- is_a Process (frozen parent, upper level).
+- follows (BCSOR:044) BCSO:0064 Adaptation: hypertrophy that once normalized wall stress later drives failure.
+- moderated by (BCSOR:027) BCSO:0005 Environment: the same adaptation is helpful or harmful depending on conditions.
+- increases burden on (BCSOR:022) BCSO:0069 Adaptive burden: sustained neurohormonal activation adds cost.
+- contributes to (BCSOR:025) BCSO:0078 Dysfunction: remodelling and pump failure.
+
+## 7. Domain profile bindings
+Not warranted: maladaptation is an evaluative process category; the conditions it produces carry their own codes.
+
+## 8. Physiological exemplar
+Cardiovascular, not haemorrhage: pressure-overload left ventricular hypertrophy first reduces wall stress, but sustained hypertrophy is associated with fibrosis, diastolic dysfunction and progression to heart failure [S1, moderate]. In heart failure, sustained sympathetic and renin-angiotensin activation, which supports output acutely, drives progressive remodelling: the neurohormonal hypothesis [S2, moderate].
+
+## 9. Failure and pathophysiology
+The adaptive response persists after its benefit is gone, or its cost exceeds its benefit under the new conditions; neurohormonal activation in chronic heart failure is the canonical case [S2, moderate].
+
+## 10. Observables and measurement
+Left ventricular mass index (g/m²) and wall thickness (mm) by echocardiography; plasma natriuretic peptides (pg/mL); serial ejection fraction (percent) [S3, high].
+
+## 11. Temporal behaviour
+Months to years; the change from adaptive to maladaptive is gradual and often detectable only in retrospect. [authoring judgment]
+
+## 12. Clinical reasoning use
+Question: is the response that once helped now doing harm? Ignoring it leads to supporting a response (for example, sympathetic drive in chronic heart failure) that should be blocked. In acute haemorrhage the same drive should be supported, not blocked: context decides (A01). [authoring judgment]
+
+## 13. Intervention and pharmacological evidence
+In heart failure with reduced ejection fraction, blocking maladaptive neurohormonal activation (beta blockers, renin-angiotensin system inhibitors or ARNI, mineralocorticoid antagonists) reduces mortality and hospitalization [Evidence: guideline] [S3, high].
+
+## 14. Non-biological realization
+An organization that keeps an emergency workaround as permanent process long after the emergency, at growing cost. Mapping kind: heuristic; TM0. [authoring judgment]
+
+## 15. Mathematical representation
+An adaptation θ* = argmin over θ of L(θ; c_old) evaluated under current conditions c_new with L(θ*; c_new) > L(θ_0; c_new): the adapted parameters are worse than baseline for the present conditions. [authoring judgment]
+
+## 16. Parameters and ranges
+Not warranted: maladaptation thresholds depend on the specific adaptation and condition; no class-level range exists.
+
+## 17. Computational realization
+An evaluation of a recorded adaptation against current conditions, with evidence and a causal model reference (A14). RT05 flags it; RT08 uses the flag to prefer interventions that block the maladaptive mechanism. [authoring judgment]
+
+## 18. Predicate roles
+Not warranted: no frozen predicate names maladaptation; P018 MechanismMatched may take it as the hypothesis an intervention targets.
+
+## 19. Executable check
+`maladaptive(adaptation, conditions)` requires a recorded adaptation, current conditions and a harm kind with evidence. It refuses a maladaptation label without a named prior adaptation, and refuses one without stated current conditions (A01).
+
+## 20. Falsifier
+If blocking the proposed maladaptive mechanism did not improve outcomes under the current conditions, the response was not maladaptive there.
+
+## 21. Competency questions
+- Which earlier adaptation is now harmful, and under what conditions?
+- Should the response be supported or blocked here?
+
+## 22. Axiom bindings
+- A01 Contextualized identity: harm is judged against declared current conditions and purpose.
+- A14 Causal-claim burden: "becomes harmful" is a causal claim needing a model.
+
+## 23. Source register
+- S1: Frey N and Olson EN, 2003, Cardiac hypertrophy: the good, the bad, and the ugly, Annual Review of Physiology 65.
+- S2: Packer M, 1992, The neurohormonal hypothesis: a theory to explain the mechanism of disease progression in heart failure, Journal of the American College of Cardiology 20(1).
+- S3: Heidenreich PA et al., 2022, 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure, Circulation 145(18) (page to confirm).
+
+## 24. Known gaps and limitations
+Finding for the frozen core: the definition says "adaptation that becomes harmful", so the class reads as a subclass of Adaptation BCSO:0064, but its frozen parent is Process. No BCSOR relation expresses "becomes" (a role change over time), so the link to Adaptation uses follows. The haemorrhage exemplar does not exercise maladaptation.
+
+## 25. Status and claim maturity
+Draft, 2026-12-18, template v0.3. CM0.

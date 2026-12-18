@@ -43,7 +43,7 @@ An information artifact: a declared region of state space with viability constra
 Not warranted: an envelope is a model-specific region with no external code.
 
 ## 8. Physiological exemplar
-For tissue oxygenation, a critical oxygen delivery exists below which oxygen consumption becomes supply-dependent and lactate rises; in anaesthetised humans it has been estimated around 4 mL/kg/min [S1, moderate]. For haemorrhage, acute loss of roughly 30 to 40 percent of blood volume is where compensation commonly fails and pressure falls [S2, high].
+For tissue oxygenation, a critical oxygen delivery exists below which oxygen consumption becomes supply-dependent and lactate rises; in anaesthetised adults undergoing cardiac surgery it was estimated at about 330 mL/min/m², roughly 8 mL/kg/min in a 70 kg adult [S1, moderate]; other studies in critically ill or dying patients report lower values near 4 to 5 mL/kg/min, so the threshold is population-dependent [authoring judgment]. For haemorrhage, acute loss of roughly 30 to 40 percent of blood volume is where compensation commonly fails and pressure falls [S2, high].
 
 ## 9. Failure and pathophysiology
 Leaving the envelope is decompensation. Near the edge, small further losses produce large falls in pressure and output because compensation is saturated [S3, moderate].
@@ -67,7 +67,7 @@ The secure operating region of a power system defined by thermal, voltage and st
 A viability kernel: the set K ⊆ X of states from which at least one admissible control keeps the trajectory inside the constraint set for the horizon [S6, high].
 
 ## 16. Parameters and ranges
-- critical oxygen delivery, anaesthetised adults | DO2_crit | about 4 | mL/kg/min | [S1, moderate]
+- critical oxygen delivery, anaesthetised adults | DO2_crit | about 330 (roughly 8 per kg) | mL/min/m² | [S1, moderate]
 - acute blood loss commonly associated with failure of compensation | L_crit | about 30 to 40 | percent of blood volume | [S2, high]
 - shock index flag value | SI | above about 0.9 to 1.0 | dimensionless | [S4, moderate]
 

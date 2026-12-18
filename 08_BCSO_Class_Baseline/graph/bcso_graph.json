@@ -1,8 +1,8 @@
 {
   "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
   "frozen_core": "BCSO-UBSRL-RC-2.2",
-  "node_count": 47,
-  "edge_count": 212,
+  "node_count": 79,
+  "edge_count": 369,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -285,6 +285,198 @@
       "label": "Adaptability",
       "module": "M03",
       "record": "records/M03/BCSO_0045_Adaptability.md"
+    },
+    {
+      "id": "BCSO:0046",
+      "label": "Resource",
+      "module": "M04",
+      "record": "records/M04/BCSO_0046_Resource.md"
+    },
+    {
+      "id": "BCSO:0047",
+      "label": "Resource pool",
+      "module": "M04",
+      "record": "records/M04/BCSO_0047_Resource_pool.md"
+    },
+    {
+      "id": "BCSO:0048",
+      "label": "Capacity",
+      "module": "M04",
+      "record": "records/M04/BCSO_0048_Capacity.md"
+    },
+    {
+      "id": "BCSO:0049",
+      "label": "Available capacity",
+      "module": "M04",
+      "record": "records/M04/BCSO_0049_Available_capacity.md"
+    },
+    {
+      "id": "BCSO:0050",
+      "label": "Reserve capacity",
+      "module": "M04",
+      "record": "records/M04/BCSO_0050_Reserve_capacity.md"
+    },
+    {
+      "id": "BCSO:0051",
+      "label": "Recovery reserve",
+      "module": "M04",
+      "record": "records/M04/BCSO_0051_Recovery_reserve.md"
+    },
+    {
+      "id": "BCSO:0052",
+      "label": "Demand",
+      "module": "M04",
+      "record": "records/M04/BCSO_0052_Demand.md"
+    },
+    {
+      "id": "BCSO:0053",
+      "label": "Load",
+      "module": "M04",
+      "record": "records/M04/BCSO_0053_Load.md"
+    },
+    {
+      "id": "BCSO:0054",
+      "label": "Utilization",
+      "module": "M04",
+      "record": "records/M04/BCSO_0054_Utilization.md"
+    },
+    {
+      "id": "BCSO:0055",
+      "label": "Consumption",
+      "module": "M04",
+      "record": "records/M04/BCSO_0055_Consumption.md"
+    },
+    {
+      "id": "BCSO:0056",
+      "label": "Replenishment",
+      "module": "M04",
+      "record": "records/M04/BCSO_0056_Replenishment.md"
+    },
+    {
+      "id": "BCSO:0057",
+      "label": "Resource deficit",
+      "module": "M04",
+      "record": "records/M04/BCSO_0057_Resource_deficit.md"
+    },
+    {
+      "id": "BCSO:0058",
+      "label": "Bottleneck",
+      "module": "M04",
+      "record": "records/M04/BCSO_0058_Bottleneck.md"
+    },
+    {
+      "id": "BCSO:0059",
+      "label": "Slack",
+      "module": "M04",
+      "record": "records/M04/BCSO_0059_Slack.md"
+    },
+    {
+      "id": "BCSO:0060",
+      "label": "Safety margin",
+      "module": "M04",
+      "record": "records/M04/BCSO_0060_Safety_margin.md"
+    },
+    {
+      "id": "BCSO:0061",
+      "label": "Perturbation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0061_Perturbation.md"
+    },
+    {
+      "id": "BCSO:0062",
+      "label": "Stressor",
+      "module": "M05",
+      "record": "records/M05/BCSO_0062_Stressor.md"
+    },
+    {
+      "id": "BCSO:0063",
+      "label": "Stress response",
+      "module": "M05",
+      "record": "records/M05/BCSO_0063_Stress_response.md"
+    },
+    {
+      "id": "BCSO:0064",
+      "label": "Adaptation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0064_Adaptation.md"
+    },
+    {
+      "id": "BCSO:0065",
+      "label": "Compensation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0065_Compensation.md"
+    },
+    {
+      "id": "BCSO:0066",
+      "label": "Compensatory mechanism",
+      "module": "M05",
+      "record": "records/M05/BCSO_0066_Compensatory_mechanism.md"
+    },
+    {
+      "id": "BCSO:0067",
+      "label": "Compensatory capacity",
+      "module": "M05",
+      "record": "records/M05/BCSO_0067_Compensatory_capacity.md"
+    },
+    {
+      "id": "BCSO:0068",
+      "label": "Reserve mobilization",
+      "module": "M05",
+      "record": "records/M05/BCSO_0068_Reserve_mobilization.md"
+    },
+    {
+      "id": "BCSO:0069",
+      "label": "Adaptive burden",
+      "module": "M05",
+      "record": "records/M05/BCSO_0069_Adaptive_burden.md"
+    },
+    {
+      "id": "BCSO:0070",
+      "label": "Allostatic load",
+      "module": "M05",
+      "record": "records/M05/BCSO_0070_Allostatic_load.md"
+    },
+    {
+      "id": "BCSO:0071",
+      "label": "Overload",
+      "module": "M05",
+      "record": "records/M05/BCSO_0071_Overload.md"
+    },
+    {
+      "id": "BCSO:0072",
+      "label": "Saturation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0072_Saturation.md"
+    },
+    {
+      "id": "BCSO:0073",
+      "label": "Exhaustion",
+      "module": "M05",
+      "record": "records/M05/BCSO_0073_Exhaustion.md"
+    },
+    {
+      "id": "BCSO:0074",
+      "label": "Decompensation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0074_Decompensation.md"
+    },
+    {
+      "id": "BCSO:0075",
+      "label": "Maladaptation",
+      "module": "M05",
+      "record": "records/M05/BCSO_0075_Maladaptation.md"
+    },
+    {
+      "id": "BCSO:0076",
+      "label": "Tolerance",
+      "module": "M05",
+      "record": "records/M05/BCSO_0076_Tolerance.md"
+    },
+    {
+      "id": "BCSO:0077",
+      "label": "Resilience",
+      "module": "M05",
+      "record": "records/M05/BCSO_0077_Resilience.md"
     }
   ],
   "upper_level_parents": [
@@ -304,6 +496,7 @@
     "UPPER:Regulatory process",
     "UPPER:Relational entity",
     "UPPER:System quality",
+    "UPPER:System role",
     "UPPER:System state specification"
   ],
   "edges": [
@@ -1743,6 +1936,1073 @@
       "relation_label": "consumes",
       "target": "BCSO:0046",
       "note": "consumes: adapting consumes resources"
+    },
+    {
+      "source": "BCSO:0046",
+      "relation": "is_a",
+      "target": "UPPER:Entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0046",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0047",
+      "note": "part of: a resource quantity is held in a bounded resource pool"
+    },
+    {
+      "source": "BCSO:0046",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0055",
+      "note": "participates in: a resource is what consumption uses up"
+    },
+    {
+      "source": "BCSO:0046",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0056",
+      "note": "participates in: a resource is what replenishment restores"
+    },
+    {
+      "source": "BCSO:0046",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0017",
+      "note": "has state variable: the amount of a resource is tracked by a state variable"
+    },
+    {
+      "source": "BCSO:0047",
+      "relation": "is_a",
+      "target": "UPPER:Entity aggregate",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0047",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0046",
+      "note": "has part: a pool contains quantities of one declared resource"
+    },
+    {
+      "source": "BCSO:0047",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0004",
+      "note": "constrained by: the pool is bounded, and its boundary fixes what counts as available"
+    },
+    {
+      "source": "BCSO:0047",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0017",
+      "note": "has state variable: pool size is a time-indexed state variable"
+    },
+    {
+      "source": "BCSO:0048",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0048",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0213",
+      "note": "has boundary condition: a capacity value holds only under its declared conditions and horizon"
+    },
+    {
+      "source": "BCSO:0048",
+      "relation": "BCSOR:096",
+      "relation_label": "decomposed by",
+      "target": "BCSO:0278",
+      "note": "decomposed by: system capacity is decomposed into component capacities by a declared rule"
+    },
+    {
+      "source": "BCSO:0048",
+      "relation": "BCSOR:079",
+      "relation_label": "has unit",
+      "target": "BCSO:0242",
+      "note": "has unit: capacity is a rate or amount with a unit"
+    },
+    {
+      "source": "BCSO:0048",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0064",
+      "note": "moderated by: training, disease and adaptation change capacity"
+    },
+    {
+      "source": "BCSO:0049",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0049",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: available capacity can never exceed capacity under the same conditions"
+    },
+    {
+      "source": "BCSO:0049",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0008",
+      "note": "constrained by: access to capacity depends on upstream dependencies such as preload"
+    },
+    {
+      "source": "BCSO:0049",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0078",
+      "note": "moderated by: dysfunction removes part of capacity as a loss"
+    },
+    {
+      "source": "BCSO:0050",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0050",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0049",
+      "note": "constrained by: reserve is bounded by available capacity"
+    },
+    {
+      "source": "BCSO:0050",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0052",
+      "note": "moderated by: rising demand shrinks reserve"
+    },
+    {
+      "source": "BCSO:0050",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0068",
+      "note": "realized in: reserve is realized when it is mobilized"
+    },
+    {
+      "source": "BCSO:0050",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: each reserve has a time to mobilize"
+    },
+    {
+      "source": "BCSO:0051",
+      "relation": "is_a",
+      "target": "BCSO:0050",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0051",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0157",
+      "note": "realized in: recovery reserve is realized in the recovery process"
+    },
+    {
+      "source": "BCSO:0051",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0167",
+      "note": "constrained by: it counts only if it can be used within the recovery horizon"
+    },
+    {
+      "source": "BCSO:0051",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0069",
+      "note": "moderated by: accumulated adaptive burden sets how much recovery reserve is needed and left"
+    },
+    {
+      "source": "BCSO:0052",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0052",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0053",
+      "note": "contributes to: demand imposed on a component becomes realized load"
+    },
+    {
+      "source": "BCSO:0052",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0057",
+      "note": "contributes to: demand above available resource produces a deficit"
+    },
+    {
+      "source": "BCSO:0052",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0062",
+      "note": "moderated by: stressors such as fever, pain and injury raise demand"
+    },
+    {
+      "source": "BCSO:0053",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0053",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0069",
+      "note": "contributes to: sustained load accumulates as adaptive burden"
+    },
+    {
+      "source": "BCSO:0053",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0071",
+      "note": "contributes to: load beyond capacity is overload"
+    },
+    {
+      "source": "BCSO:0053",
+      "relation": "BCSOR:010",
+      "relation_label": "sensed by",
+      "target": "BCSO:0029",
+      "note": "sensed by: mechanical load is sensed by stretch receptors"
+    },
+    {
+      "source": "BCSO:0054",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0054",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0230",
+      "note": "has boundary condition: utilization holds only over its stated interval"
+    },
+    {
+      "source": "BCSO:0054",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0072",
+      "note": "contributes to: utilization approaching one is saturation"
+    },
+    {
+      "source": "BCSO:0054",
+      "relation": "BCSOR:080",
+      "relation_label": "has scale",
+      "target": "BCSO:0243",
+      "note": "has scale: utilization is a ratio-scale fraction"
+    },
+    {
+      "source": "BCSO:0055",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0055",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: consumption is the use of a declared resource"
+    },
+    {
+      "source": "BCSO:0055",
+      "relation": "BCSOR:023",
+      "relation_label": "depletes",
+      "target": "BCSO:0047",
+      "note": "depletes: consumption without matching supply depletes the pool"
+    },
+    {
+      "source": "BCSO:0055",
+      "relation": "BCSOR:073",
+      "relation_label": "changes at rate",
+      "target": "BCSO:0224",
+      "note": "changes at rate: consumption has a rate that can change"
+    },
+    {
+      "source": "BCSO:0055",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0057",
+      "note": "contributes to: consumption exceeding supply contributes to a deficit"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "BCSOR:017",
+      "relation_label": "replenishes",
+      "target": "BCSO:0047",
+      "note": "replenishes: replenishment refills a depleted pool"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "BCSOR:017",
+      "relation_label": "replenishes",
+      "target": "BCSO:0050",
+      "note": "replenishes: replenishment restores reserve"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: each replenishment route has a delay before it adds resource"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: replenishment itself uses resources such as iron, protein and energy"
+    },
+    {
+      "source": "BCSO:0056",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: replenishment rate is limited by the capacity of the producing process"
+    },
+    {
+      "source": "BCSO:0057",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0057",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0095",
+      "note": "manifests as: an oxygen deficit manifests as rising lactate and base deficit"
+    },
+    {
+      "source": "BCSO:0057",
+      "relation": "BCSOR:037",
+      "relation_label": "has severity",
+      "target": "BCSO:0126",
+      "note": "has severity: a deficit is graded by severity"
+    },
+    {
+      "source": "BCSO:0057",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0026",
+      "note": "contributes to: a sustained deficit contributes to functional loss"
+    },
+    {
+      "source": "BCSO:0058",
+      "relation": "is_a",
+      "target": "UPPER:System role",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0058",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: the bearer holds the role because its capacity is the lowest on the path"
+    },
+    {
+      "source": "BCSO:0058",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0025",
+      "note": "contributes to: the bottleneck sets the ceiling on end-to-end performance"
+    },
+    {
+      "source": "BCSO:0058",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0011",
+      "note": "has boundary condition: which element is the bottleneck holds only under current conditions"
+    },
+    {
+      "source": "BCSO:0059",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0059",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0049",
+      "note": "constrained by: slack is the uncommitted part of available capacity"
+    },
+    {
+      "source": "BCSO:0059",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0044",
+      "note": "contributes to: slack lets the system absorb variability, which contributes to robustness"
+    },
+    {
+      "source": "BCSO:0059",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0054",
+      "note": "moderated by: as utilization rises, slack shrinks"
+    },
+    {
+      "source": "BCSO:0060",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0060",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0020",
+      "note": "constrained by: the margin is measured to the edge of a declared viability envelope"
+    },
+    {
+      "source": "BCSO:0060",
+      "relation": "BCSOR:032",
+      "relation_label": "has uncertainty",
+      "target": "BCSO:0104",
+      "note": "has uncertainty: the margin estimate carries uncertainty about the state and the edge"
+    },
+    {
+      "source": "BCSO:0060",
+      "relation": "BCSOR:072",
+      "relation_label": "has trend",
+      "target": "BCSO:0223",
+      "note": "has trend: a shrinking margin matters as much as its size"
+    },
+    {
+      "source": "BCSO:0061",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0061",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0022",
+      "note": "contributes to: a perturbation can bend the system trajectory"
+    },
+    {
+      "source": "BCSO:0061",
+      "relation": "BCSOR:073",
+      "relation_label": "changes at rate",
+      "target": "BCSO:0224",
+      "note": "changes at rate: the rate of change of the perturbing input matters as much as its size"
+    },
+    {
+      "source": "BCSO:0061",
+      "relation": "BCSOR:070",
+      "relation_label": "persists for",
+      "target": "BCSO:0222",
+      "note": "persists for: pulse and sustained perturbations differ in duration"
+    },
+    {
+      "source": "BCSO:0061",
+      "relation": "BCSOR:037",
+      "relation_label": "has severity",
+      "target": "BCSO:0126",
+      "note": "has severity: magnitude is graded, as in haemorrhage classes"
+    },
+    {
+      "source": "BCSO:0062",
+      "relation": "is_a",
+      "target": "UPPER:Entity or process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0062",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0061",
+      "note": "participates in: a stressor is what carries a perturbation into the system"
+    },
+    {
+      "source": "BCSO:0062",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0052",
+      "note": "contributes to: a stressor raises regulatory demand"
+    },
+    {
+      "source": "BCSO:0062",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0069",
+      "note": "increases burden on: a stressor adds to adaptive burden"
+    },
+    {
+      "source": "BCSO:0062",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0129",
+      "note": "contributes to: a stressor raises the risk of damage or failure"
+    },
+    {
+      "source": "BCSO:0063",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0063",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0062",
+      "note": "responds to: the response is triggered by a stressor"
+    },
+    {
+      "source": "BCSO:0063",
+      "relation": "BCSOR:009",
+      "relation_label": "regulated by",
+      "target": "BCSO:0031",
+      "note": "regulated by: brainstem and hypothalamic controllers coordinate it"
+    },
+    {
+      "source": "BCSO:0063",
+      "relation": "BCSOR:013",
+      "relation_label": "acts through",
+      "target": "BCSO:0032",
+      "note": "acts through: heart, vessels, adrenal medulla and kidney carry it out"
+    },
+    {
+      "source": "BCSO:0063",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0070",
+      "note": "increases burden on: repeated or sustained activation adds to allostatic load"
+    },
+    {
+      "source": "BCSO:0064",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0064",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0061",
+      "note": "responds to: adaptation follows persistent or anticipated perturbation"
+    },
+    {
+      "source": "BCSO:0064",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0069",
+      "note": "increases burden on: adaptation has costs that accumulate"
+    },
+    {
+      "source": "BCSO:0064",
+      "relation": "BCSOR:070",
+      "relation_label": "persists for",
+      "target": "BCSO:0222",
+      "note": "persists for: an adaptation outlasts the stimulus and changes future response"
+    },
+    {
+      "source": "BCSO:0064",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0045",
+      "note": "moderated by: adaptability sets how far and how fast the system can adapt"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:021",
+      "relation_label": "compensates for",
+      "target": "BCSO:0057",
+      "note": "compensates for: compensation offsets an unresolved resource deficit"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:021",
+      "relation_label": "compensates for",
+      "target": "BCSO:0078",
+      "note": "compensates for: compensation masks an underlying dysfunction"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:026",
+      "relation_label": "mediated by",
+      "target": "BCSO:0066",
+      "note": "mediated by: compensation is produced by compensatory mechanisms"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:016",
+      "relation_label": "draws on reserve",
+      "target": "BCSO:0050",
+      "note": "draws on reserve: compensation mobilizes reserve capacity"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0069",
+      "note": "increases burden on: compensation carries an accumulating cost"
+    },
+    {
+      "source": "BCSO:0065",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0067",
+      "note": "constrained by: compensation cannot exceed compensatory capacity"
+    },
+    {
+      "source": "BCSO:0066",
+      "relation": "is_a",
+      "target": "BCSO:0116",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0066",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0065",
+      "note": "causes: the mechanism produces the compensation, under a declared physiological model"
+    },
+    {
+      "source": "BCSO:0066",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0029",
+      "note": "has part: the baroreflex mechanism includes its sensors"
+    },
+    {
+      "source": "BCSO:0066",
+      "relation": "BCSOR:013",
+      "relation_label": "acts through",
+      "target": "BCSO:0032",
+      "note": "acts through: the mechanism acts through effectors"
+    },
+    {
+      "source": "BCSO:0066",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0072",
+      "note": "constrained by: each mechanism saturates at its limit"
+    },
+    {
+      "source": "BCSO:0067",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0067",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: compensatory capacity is bounded by effector capacity"
+    },
+    {
+      "source": "BCSO:0067",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0050",
+      "note": "constrained by: compensatory capacity cannot exceed accessible reserve"
+    },
+    {
+      "source": "BCSO:0067",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0084",
+      "note": "moderated by: age, drugs and disease change compensatory capacity"
+    },
+    {
+      "source": "BCSO:0067",
+      "relation": "BCSOR:011",
+      "relation_label": "estimated by",
+      "target": "BCSO:0030",
+      "note": "estimated by: remaining capacity is a latent quantity estimated by a model"
+    },
+    {
+      "source": "BCSO:0068",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0068",
+      "relation": "BCSOR:016",
+      "relation_label": "draws on reserve",
+      "target": "BCSO:0050",
+      "note": "draws on reserve: mobilization recruits reserve capacity"
+    },
+    {
+      "source": "BCSO:0068",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0065",
+      "note": "participates in: mobilization is one part of compensation"
+    },
+    {
+      "source": "BCSO:0068",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: each reserve takes time to mobilize"
+    },
+    {
+      "source": "BCSO:0068",
+      "relation": "BCSOR:023",
+      "relation_label": "depletes",
+      "target": "BCSO:0051",
+      "note": "depletes: reserve spent on acute demand is not available for recovery"
+    },
+    {
+      "source": "BCSO:0069",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0069",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0191",
+      "note": "manifests as: burden shows up in biomarkers such as lactate and base deficit"
+    },
+    {
+      "source": "BCSO:0069",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0074",
+      "note": "contributes to: accumulated burden brings decompensation closer"
+    },
+    {
+      "source": "BCSO:0069",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0171",
+      "note": "contributes to: burden left after the stressor becomes recovery debt"
+    },
+    {
+      "source": "BCSO:0069",
+      "relation": "BCSOR:095",
+      "relation_label": "aggregated by",
+      "target": "BCSO:0277",
+      "note": "aggregated by: accumulating cost across organs and time needs a declared rule"
+    },
+    {
+      "source": "BCSO:0070",
+      "relation": "is_a",
+      "target": "BCSO:0069",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0070",
+      "relation": "BCSOR:095",
+      "relation_label": "aggregated by",
+      "target": "BCSO:0277",
+      "note": "aggregated by: allostatic load is a composite index built by a declared rule"
+    },
+    {
+      "source": "BCSO:0070",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0191",
+      "note": "manifests as: it is read from a battery of biomarkers"
+    },
+    {
+      "source": "BCSO:0070",
+      "relation": "BCSOR:038",
+      "relation_label": "has prognosis",
+      "target": "BCSO:0128",
+      "note": "has prognosis: higher scores predict later disease and decline"
+    },
+    {
+      "source": "BCSO:0070",
+      "relation": "BCSOR:068",
+      "relation_label": "valid in domain profile",
+      "target": "BCSO:0209",
+      "note": "valid in domain profile: used only where the biological construct is intended"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "is_a",
+      "target": "BCSO:0016",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0052",
+      "note": "has state variable: overload is characterized by demand"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0048",
+      "note": "has state variable: overload is characterized against feasible capacity"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "BCSOR:070",
+      "relation_label": "persists for",
+      "target": "BCSO:0222",
+      "note": "persists for: overload is judged over a stated time horizon"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0026",
+      "note": "contributes to: sustained overload leads to functional loss"
+    },
+    {
+      "source": "BCSO:0071",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0073",
+      "note": "precedes: sustained overload precedes exhaustion"
+    },
+    {
+      "source": "BCSO:0072",
+      "relation": "is_a",
+      "target": "BCSO:0016",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0072",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: saturation is reaching a capacity limit"
+    },
+    {
+      "source": "BCSO:0072",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0042",
+      "note": "has state variable: saturation is characterized by control effort at its ceiling"
+    },
+    {
+      "source": "BCSO:0072",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0095",
+      "note": "manifests as: more input or demand no longer moves the output"
+    },
+    {
+      "source": "BCSO:0072",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0074",
+      "note": "contributes to: saturated compensation cannot absorb further loss"
+    },
+    {
+      "source": "BCSO:0073",
+      "relation": "is_a",
+      "target": "BCSO:0016",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0073",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0050",
+      "note": "has state variable: exhaustion is characterized by critically low reserve"
+    },
+    {
+      "source": "BCSO:0073",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0055",
+      "note": "follows: exhaustion follows sustained consumption"
+    },
+    {
+      "source": "BCSO:0073",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0056",
+      "note": "moderated by: replenishment rate decides whether consumption ends in exhaustion"
+    },
+    {
+      "source": "BCSO:0073",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0074",
+      "note": "contributes to: exhausted compensation fails"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "is_a",
+      "target": "BCSO:0023",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0065",
+      "note": "follows: decompensation follows a period of compensation"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "BCSOR:069",
+      "relation_label": "starts at / ends at",
+      "target": "BCSO:0220",
+      "note": "starts at: the transition has a datable onset"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0189",
+      "note": "manifests as: hypotension, altered mentation and falling urine output"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0287",
+      "note": "maps to: when the cause is a reflex switch, decompensation is a regime shift"
+    },
+    {
+      "source": "BCSO:0074",
+      "relation": "BCSOR:057",
+      "relation_label": "escalates to",
+      "target": "BCSO:0177",
+      "note": "escalates to: decompensation triggers escalation to higher capability"
+    },
+    {
+      "source": "BCSO:0075",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0075",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0064",
+      "note": "follows: maladaptation follows an adaptation that no longer fits"
+    },
+    {
+      "source": "BCSO:0075",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0005",
+      "note": "moderated by: whether an adaptation is harmful depends on current conditions"
+    },
+    {
+      "source": "BCSO:0075",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0069",
+      "note": "increases burden on: maladaptation adds cost without matching benefit"
+    },
+    {
+      "source": "BCSO:0075",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0078",
+      "note": "contributes to: maladaptation contributes to dysfunction"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "is_a",
+      "target": "UPPER:System quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0133",
+      "note": "responds to: tolerance is a reduced response to a repeated intervention"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "BCSOR:026",
+      "relation_label": "mediated by",
+      "target": "BCSO:0116",
+      "note": "mediated by: the class applies only when a mechanism is established"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "BCSOR:072",
+      "relation_label": "has trend",
+      "target": "BCSO:0223",
+      "note": "has trend: response declines across repeated exposures"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0141",
+      "note": "moderated by: dose and dosing interval change how fast tolerance develops"
+    },
+    {
+      "source": "BCSO:0076",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0150",
+      "note": "contributes to: tolerance can produce apparent nonresponse"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "is_a",
+      "target": "UPPER:System quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "BCSOR:019",
+      "relation_label": "perturbed by",
+      "target": "BCSO:0061",
+      "note": "perturbed by: resilience is defined against a stated disturbance"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0167",
+      "note": "has boundary condition: restoration must happen within a recovery horizon"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "BCSOR:050",
+      "relation_label": "meets recovery criterion",
+      "target": "BCSO:0165",
+      "note": "meets recovery criterion: resilience is shown by meeting declared recovery criteria"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0050",
+      "note": "moderated by: reserve capacity changes how much disturbance can be absorbed"
+    },
+    {
+      "source": "BCSO:0077",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0281",
+      "note": "moderated by: redundancy supports absorption and restoration"
     }
   ]
 }
