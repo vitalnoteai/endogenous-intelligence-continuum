@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 412,
+  "file_count": 431,
   "files": [
     {
       "path": ".gitattributes",
@@ -1885,8 +1885,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/graph/bcso_graph.json",
-      "sha256": "36a6cca41f61082aa320e633cb597ba3d4cea21551a77e2d0ae2e03596070bfc",
-      "bytes": 31007
+      "sha256": "e8d76c10eaa7150efc505b0c01dafffd1c8e8d568a7316b9cc5aed9d705e6831",
+      "bytes": 50138
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0001_System.md",
@@ -2027,6 +2027,101 @@
       "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0234_Outcome_assessment.md",
       "sha256": "0c5fd40ffe59891c533674eff98313015f5f4044fd095c2a0b457877afba405f",
       "bytes": 4678
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0027_Regulated_variable.md",
+      "sha256": "3be66a906ff7e126d215b1ce1a21469770f9de51be873f0a3f7c30633dd51cb7",
+      "bytes": 6317
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0028_Reference_signal.md",
+      "sha256": "de33302f529c0b035554082f0a67ad39866910282af013f70a19851fdc5aca2b",
+      "bytes": 5071
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0029_Sensor.md",
+      "sha256": "fa65061276af19d60ee66911a947e13526c527138529ba3229d0ba36c853d4e5",
+      "bytes": 6428
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0030_Estimator.md",
+      "sha256": "f1052d80a482a98287239e6fb2a67a2a7aba7c0346843bd7e05d573762f08142",
+      "bytes": 5883
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0031_Controller.md",
+      "sha256": "bef33d4c9254a952284c8545d4f49473a7e6fb4ae62c720055dc5427037ddb5a",
+      "bytes": 6746
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0032_Effector.md",
+      "sha256": "ef6b47986bed79537f4e75a117481e76e7d22ed5fb87ab6c61fdd4bde73f60dd",
+      "bytes": 6106
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0033_Control_action.md",
+      "sha256": "0c04b2cf7b68c3f1cc2e7721bd1497516d4433312cd62cd3374b194b59c11fd8",
+      "bytes": 6018
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0034_Feedback.md",
+      "sha256": "8b83a6a712a86c0bbca87955a7181ca1482dee86b16942f8f59bdd5e7d2a6578",
+      "bytes": 5400
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0035_Negative_feedback.md",
+      "sha256": "c6ec7287707a2631542730b3a31196e04cf65c6c4cd7a5c5c5dfe9983ce8137b",
+      "bytes": 5800
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0036_Positive_feedback.md",
+      "sha256": "c6ff4e9e193c6730c3984ad42436825d72be3fffbd775345ed62336728deccff",
+      "bytes": 5378
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0037_Feedforward_control.md",
+      "sha256": "20f9db92c02d9d11e48fde15a5d009ab685cbdaa99ec7ec7ea89d6754f408735",
+      "bytes": 5310
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0038_Adaptive_control.md",
+      "sha256": "b54025f132493927226df2751a5d3a611d1c5d0b0350c340137d5f2f85d5f780",
+      "bytes": 5127
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0039_Homeostatic_regulation.md",
+      "sha256": "c9917d0d5940529ef2b409bfae677b5a574062e09c4880eeb4ab4af3ca628225",
+      "bytes": 6514
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0040_Allostatic_adaptation.md",
+      "sha256": "31f3c00a19c53c860d71aaa79980ab4ae89fdbe380a8d1efa4855e2fe9a4a607",
+      "bytes": 6256
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0041_Control_error.md",
+      "sha256": "84be6f603990bcaa3e90023161c568942c103eb4a53a88055275d86705cd588a",
+      "bytes": 5324
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0042_Control_effort.md",
+      "sha256": "6d29ac5225c6f5add971e5587834f7a3cefe135f6bf4b2c711d4ce30715e0802",
+      "bytes": 6361
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0043_Stability.md",
+      "sha256": "fce8c75366d885404576461f8dfd8c65f5cc80ea464a75359f9f2ddf9c04902d",
+      "bytes": 6087
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0044_Robustness.md",
+      "sha256": "c2f103d561da8eefc2cbff40920c8d00bb08cce2ab558115bae546ad69be3925",
+      "bytes": 6029
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0045_Adaptability.md",
+      "sha256": "0174be3a3c313a298534bec9578c4dc6bd0395fd866035b3c348ea2a7b00de23",
+      "bytes": 5131
     },
     {
       "path": "08_BCSO_Class_Baseline/tools/bcso_records.py",

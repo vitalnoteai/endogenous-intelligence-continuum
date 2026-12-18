@@ -1,8 +1,8 @@
 {
   "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
   "frozen_core": "BCSO-UBSRL-RC-2.2",
-  "node_count": 28,
-  "edge_count": 130,
+  "node_count": 47,
+  "edge_count": 212,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -171,19 +171,139 @@
       "label": "Outcome assessment",
       "module": "M02",
       "record": "records/M02/BCSO_0234_Outcome_assessment.md"
+    },
+    {
+      "id": "BCSO:0027",
+      "label": "Regulated variable",
+      "module": "M03",
+      "record": "records/M03/BCSO_0027_Regulated_variable.md"
+    },
+    {
+      "id": "BCSO:0028",
+      "label": "Reference signal",
+      "module": "M03",
+      "record": "records/M03/BCSO_0028_Reference_signal.md"
+    },
+    {
+      "id": "BCSO:0029",
+      "label": "Sensor",
+      "module": "M03",
+      "record": "records/M03/BCSO_0029_Sensor.md"
+    },
+    {
+      "id": "BCSO:0030",
+      "label": "Estimator",
+      "module": "M03",
+      "record": "records/M03/BCSO_0030_Estimator.md"
+    },
+    {
+      "id": "BCSO:0031",
+      "label": "Controller",
+      "module": "M03",
+      "record": "records/M03/BCSO_0031_Controller.md"
+    },
+    {
+      "id": "BCSO:0032",
+      "label": "Effector",
+      "module": "M03",
+      "record": "records/M03/BCSO_0032_Effector.md"
+    },
+    {
+      "id": "BCSO:0033",
+      "label": "Control action",
+      "module": "M03",
+      "record": "records/M03/BCSO_0033_Control_action.md"
+    },
+    {
+      "id": "BCSO:0034",
+      "label": "Feedback",
+      "module": "M03",
+      "record": "records/M03/BCSO_0034_Feedback.md"
+    },
+    {
+      "id": "BCSO:0035",
+      "label": "Negative feedback",
+      "module": "M03",
+      "record": "records/M03/BCSO_0035_Negative_feedback.md"
+    },
+    {
+      "id": "BCSO:0036",
+      "label": "Positive feedback",
+      "module": "M03",
+      "record": "records/M03/BCSO_0036_Positive_feedback.md"
+    },
+    {
+      "id": "BCSO:0037",
+      "label": "Feedforward control",
+      "module": "M03",
+      "record": "records/M03/BCSO_0037_Feedforward_control.md"
+    },
+    {
+      "id": "BCSO:0038",
+      "label": "Adaptive control",
+      "module": "M03",
+      "record": "records/M03/BCSO_0038_Adaptive_control.md"
+    },
+    {
+      "id": "BCSO:0039",
+      "label": "Homeostatic regulation",
+      "module": "M03",
+      "record": "records/M03/BCSO_0039_Homeostatic_regulation.md"
+    },
+    {
+      "id": "BCSO:0040",
+      "label": "Allostatic adaptation",
+      "module": "M03",
+      "record": "records/M03/BCSO_0040_Allostatic_adaptation.md"
+    },
+    {
+      "id": "BCSO:0041",
+      "label": "Control error",
+      "module": "M03",
+      "record": "records/M03/BCSO_0041_Control_error.md"
+    },
+    {
+      "id": "BCSO:0042",
+      "label": "Control effort",
+      "module": "M03",
+      "record": "records/M03/BCSO_0042_Control_effort.md"
+    },
+    {
+      "id": "BCSO:0043",
+      "label": "Stability",
+      "module": "M03",
+      "record": "records/M03/BCSO_0043_Stability.md"
+    },
+    {
+      "id": "BCSO:0044",
+      "label": "Robustness",
+      "module": "M03",
+      "record": "records/M03/BCSO_0044_Robustness.md"
+    },
+    {
+      "id": "BCSO:0045",
+      "label": "Adaptability",
+      "module": "M03",
+      "record": "records/M03/BCSO_0045_Adaptability.md"
     }
   ],
   "upper_level_parents": [
+    "UPPER:Adaptive process",
+    "UPPER:Control process",
     "UPPER:Dependent continuant",
     "UPPER:Disposition",
     "UPPER:Entity",
     "UPPER:Entity aggregate",
     "UPPER:Entity or process",
+    "UPPER:Functional entity",
     "UPPER:Information content entity",
+    "UPPER:Information flow",
     "UPPER:Occurrent",
     "UPPER:Quality",
     "UPPER:Quality or information-bearing entity",
+    "UPPER:Regulatory process",
     "UPPER:Relational entity",
+    "UPPER:System quality",
     "UPPER:System state specification"
   ],
   "edges": [
@@ -1068,6 +1188,561 @@
       "relation_label": "has uncertainty",
       "target": "BCSO:0104",
       "note": "has uncertainty: an assessment carries uncertainty"
+    },
+    {
+      "source": "BCSO:0027",
+      "relation": "is_a",
+      "target": "BCSO:0017",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0027",
+      "relation": "BCSOR:008",
+      "relation_label": "has target",
+      "target": "BCSO:0019",
+      "note": "has target: a regulated variable references a target range"
+    },
+    {
+      "source": "BCSO:0027",
+      "relation": "BCSOR:009",
+      "relation_label": "regulated by",
+      "target": "BCSO:0039",
+      "note": "regulated by: homeostatic regulation acts on it"
+    },
+    {
+      "source": "BCSO:0027",
+      "relation": "BCSOR:010",
+      "relation_label": "sensed by",
+      "target": "BCSO:0029",
+      "note": "sensed by: a sensor acquires it"
+    },
+    {
+      "source": "BCSO:0027",
+      "relation": "BCSOR:012",
+      "relation_label": "controlled by",
+      "target": "BCSO:0031",
+      "note": "controlled by: a controller selects action on it"
+    },
+    {
+      "source": "BCSO:0028",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0028",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0019",
+      "note": "maps to: a reference signal expresses a target range as a controller input"
+    },
+    {
+      "source": "BCSO:0028",
+      "relation": "BCSOR:014",
+      "relation_label": "feeds back to",
+      "target": "BCSO:0031",
+      "note": "feeds back to: the reference is an input to the controller"
+    },
+    {
+      "source": "BCSO:0028",
+      "relation": "BCSOR:009",
+      "relation_label": "regulated by",
+      "target": "BCSO:0040",
+      "note": "regulated by: allostatic adaptation can reset the reference"
+    },
+    {
+      "source": "BCSO:0029",
+      "relation": "is_a",
+      "target": "UPPER:Functional entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0029",
+      "relation": "BCSOR:014",
+      "relation_label": "feeds back to",
+      "target": "BCSO:0031",
+      "note": "feeds back to: a sensor sends state information to a controller"
+    },
+    {
+      "source": "BCSO:0029",
+      "relation": "BCSOR:083",
+      "relation_label": "has calibration state",
+      "target": "BCSO:0248",
+      "note": "has calibration state: a sensor has a calibration state"
+    },
+    {
+      "source": "BCSO:0029",
+      "relation": "BCSOR:074",
+      "relation_label": "observes",
+      "target": "BCSO:0239",
+      "note": "observes: a sensor observes an observable property"
+    },
+    {
+      "source": "BCSO:0029",
+      "relation": "BCSOR:072",
+      "relation_label": "has trend",
+      "target": "BCSO:0076",
+      "note": "has trend: sensors adapt over time (tolerance)"
+    },
+    {
+      "source": "BCSO:0030",
+      "relation": "is_a",
+      "target": "UPPER:Functional entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0030",
+      "relation": "BCSOR:014",
+      "relation_label": "feeds back to",
+      "target": "BCSO:0031",
+      "note": "feeds back to: an estimator passes state estimates to a controller"
+    },
+    {
+      "source": "BCSO:0030",
+      "relation": "BCSOR:032",
+      "relation_label": "has uncertainty",
+      "target": "BCSO:0104",
+      "note": "has uncertainty: estimates carry uncertainty"
+    },
+    {
+      "source": "BCSO:0030",
+      "relation": "BCSOR:026",
+      "relation_label": "mediated by",
+      "target": "BCSO:0029",
+      "note": "mediated by: estimation depends on sensor inputs"
+    },
+    {
+      "source": "BCSO:0031",
+      "relation": "is_a",
+      "target": "UPPER:Functional entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0031",
+      "relation": "BCSOR:013",
+      "relation_label": "acts through",
+      "target": "BCSO:0032",
+      "note": "acts through: a controller acts through effectors"
+    },
+    {
+      "source": "BCSO:0031",
+      "relation": "BCSOR:093",
+      "relation_label": "uses decision rule",
+      "target": "BCSO:0273",
+      "note": "uses decision rule: a controller applies a control policy"
+    },
+    {
+      "source": "BCSO:0031",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: controller output is limited by capacity"
+    },
+    {
+      "source": "BCSO:0031",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0033",
+      "note": "causes: a controller selects control actions"
+    },
+    {
+      "source": "BCSO:0032",
+      "relation": "is_a",
+      "target": "UPPER:Functional entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0032",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0033",
+      "note": "realized in: an effector's function is realized in control actions"
+    },
+    {
+      "source": "BCSO:0032",
+      "relation": "BCSOR:016",
+      "relation_label": "draws on reserve",
+      "target": "BCSO:0050",
+      "note": "draws on reserve: effectors draw on reserve capacity"
+    },
+    {
+      "source": "BCSO:0032",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0072",
+      "note": "constrained by: effectors saturate"
+    },
+    {
+      "source": "BCSO:0032",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: effector action consumes resources"
+    },
+    {
+      "source": "BCSO:0033",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0033",
+      "relation": "BCSOR:039",
+      "relation_label": "targets",
+      "target": "BCSO:0027",
+      "note": "targets: a control action targets a regulated variable"
+    },
+    {
+      "source": "BCSO:0033",
+      "relation": "BCSOR:046",
+      "relation_label": "expected to produce",
+      "target": "BCSO:0147",
+      "note": "expected to produce: a control action has an expected response"
+    },
+    {
+      "source": "BCSO:0033",
+      "relation": "BCSOR:013",
+      "relation_label": "acts through",
+      "target": "BCSO:0032",
+      "note": "acts through: a control action is carried by an effector"
+    },
+    {
+      "source": "BCSO:0033",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: there is delay before effect"
+    },
+    {
+      "source": "BCSO:0034",
+      "relation": "is_a",
+      "target": "UPPER:Information flow",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0034",
+      "relation": "BCSOR:014",
+      "relation_label": "feeds back to",
+      "target": "BCSO:0031",
+      "note": "feeds back to: feedback returns response information to the controller"
+    },
+    {
+      "source": "BCSO:0034",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: feedback is delayed"
+    },
+    {
+      "source": "BCSO:0034",
+      "relation": "BCSOR:026",
+      "relation_label": "mediated by",
+      "target": "BCSO:0029",
+      "note": "mediated by: feedback is carried by sensors"
+    },
+    {
+      "source": "BCSO:0035",
+      "relation": "is_a",
+      "target": "BCSO:0034",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0035",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0043",
+      "note": "contributes to: negative feedback contributes to stability"
+    },
+    {
+      "source": "BCSO:0035",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0039",
+      "note": "maps to: negative feedback is the usual mechanism of homeostatic regulation"
+    },
+    {
+      "source": "BCSO:0035",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0072",
+      "note": "constrained by: negative feedback fails when effectors saturate"
+    },
+    {
+      "source": "BCSO:0036",
+      "relation": "is_a",
+      "target": "BCSO:0034",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0036",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0091",
+      "note": "contributes to: positive feedback drives cascades"
+    },
+    {
+      "source": "BCSO:0036",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0285",
+      "note": "maps to: positive feedback produces tipping points"
+    },
+    {
+      "source": "BCSO:0036",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0074",
+      "note": "contributes to: positive feedback accelerates decompensation"
+    },
+    {
+      "source": "BCSO:0037",
+      "relation": "is_a",
+      "target": "UPPER:Control process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0037",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0061",
+      "note": "responds to: feedforward acts on a predicted perturbation"
+    },
+    {
+      "source": "BCSO:0037",
+      "relation": "BCSOR:011",
+      "relation_label": "estimated by",
+      "target": "BCSO:0030",
+      "note": "estimated by: it depends on a prediction of the disturbance"
+    },
+    {
+      "source": "BCSO:0037",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0033",
+      "note": "causes: it generates anticipatory control actions"
+    },
+    {
+      "source": "BCSO:0038",
+      "relation": "is_a",
+      "target": "UPPER:Control process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0038",
+      "relation": "BCSOR:039",
+      "relation_label": "targets",
+      "target": "BCSO:0031",
+      "note": "targets: adaptive control acts on the controller itself"
+    },
+    {
+      "source": "BCSO:0038",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0064",
+      "note": "responds to: adaptation of control follows changed dynamics"
+    },
+    {
+      "source": "BCSO:0038",
+      "relation": "BCSOR:034",
+      "relation_label": "updates belief in",
+      "target": "BCSO:0117",
+      "note": "updates belief in: it revises the internal model"
+    },
+    {
+      "source": "BCSO:0039",
+      "relation": "is_a",
+      "target": "UPPER:Regulatory process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0039",
+      "relation": "BCSOR:008",
+      "relation_label": "has target",
+      "target": "BCSO:0018",
+      "note": "has target: homeostasis holds critical variables in a target region"
+    },
+    {
+      "source": "BCSO:0039",
+      "relation": "BCSOR:008",
+      "relation_label": "has target",
+      "target": "BCSO:0020",
+      "note": "has target: the frozen definition names viable bounds as what is maintained"
+    },
+    {
+      "source": "BCSO:0039",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0050",
+      "note": "consumes: holding a variable under load uses reserve"
+    },
+    {
+      "source": "BCSO:0039",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0065",
+      "note": "maps to: homeostatic regulation under sustained deficit becomes compensation"
+    },
+    {
+      "source": "BCSO:0040",
+      "relation": "is_a",
+      "target": "UPPER:Adaptive process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0040",
+      "relation": "BCSOR:039",
+      "relation_label": "targets",
+      "target": "BCSO:0028",
+      "note": "targets: allostasis changes reference signals"
+    },
+    {
+      "source": "BCSO:0040",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0070",
+      "note": "increases burden on: sustained allostasis accumulates allostatic load"
+    },
+    {
+      "source": "BCSO:0040",
+      "relation": "BCSOR:020",
+      "relation_label": "responds to",
+      "target": "BCSO:0052",
+      "note": "responds to: it responds to anticipated or sustained demand"
+    },
+    {
+      "source": "BCSO:0041",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0041",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0028",
+      "note": "maps to: error is computed against the reference signal"
+    },
+    {
+      "source": "BCSO:0041",
+      "relation": "BCSOR:014",
+      "relation_label": "feeds back to",
+      "target": "BCSO:0031",
+      "note": "feeds back to: error drives the controller"
+    },
+    {
+      "source": "BCSO:0041",
+      "relation": "BCSOR:032",
+      "relation_label": "has uncertainty",
+      "target": "BCSO:0104",
+      "note": "has uncertainty: error inherits measurement and estimation uncertainty"
+    },
+    {
+      "source": "BCSO:0042",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0042",
+      "relation": "BCSOR:023",
+      "relation_label": "depletes",
+      "target": "BCSO:0050",
+      "note": "depletes: sustained effort depletes reserve"
+    },
+    {
+      "source": "BCSO:0042",
+      "relation": "BCSOR:022",
+      "relation_label": "increases burden on",
+      "target": "BCSO:0069",
+      "note": "increases burden on: effort carries adaptive burden"
+    },
+    {
+      "source": "BCSO:0042",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0072",
+      "note": "constrained by: effort is bounded by saturation"
+    },
+    {
+      "source": "BCSO:0043",
+      "relation": "is_a",
+      "target": "UPPER:System quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0043",
+      "relation": "BCSOR:019",
+      "relation_label": "perturbed by",
+      "target": "BCSO:0061",
+      "note": "perturbed by: stability is defined by response to perturbation"
+    },
+    {
+      "source": "BCSO:0043",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0020",
+      "note": "has boundary condition: stability is judged relative to an admissible region"
+    },
+    {
+      "source": "BCSO:0043",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0227",
+      "note": "moderated by: loop delay reduces stability"
+    },
+    {
+      "source": "BCSO:0044",
+      "relation": "is_a",
+      "target": "UPPER:System quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0044",
+      "relation": "BCSOR:019",
+      "relation_label": "perturbed by",
+      "target": "BCSO:0061",
+      "note": "perturbed by: robustness is defined against a class of perturbations"
+    },
+    {
+      "source": "BCSO:0044",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0281",
+      "note": "moderated by: redundancy changes how robust the system is"
+    },
+    {
+      "source": "BCSO:0044",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0284",
+      "note": "maps to: low robustness to a perturbation class is fragility"
+    },
+    {
+      "source": "BCSO:0045",
+      "relation": "is_a",
+      "target": "UPPER:System quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0045",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0038",
+      "note": "realized in: adaptability is realized in adaptive control"
+    },
+    {
+      "source": "BCSO:0045",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0040",
+      "note": "realized in: adaptability is realized in allostatic adaptation"
+    },
+    {
+      "source": "BCSO:0045",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: adapting consumes resources"
     }
   ]
 }
