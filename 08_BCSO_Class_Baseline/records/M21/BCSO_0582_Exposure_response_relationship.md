@@ -12,6 +12,7 @@ links:
   - BCSOR:027 BCSO:0521 | the attainable maximum effect is set by the agent's efficacy at its target
   - BCSOR:086 BCSO:0263 | an observational exposure-response estimate depends on identification assumptions (no confounding by indication)
   - BCSOR:103 BCSO:0777 | is about: the relationship holds in a declared population
+  - BCSOR:007 BCSO:0027 | when an agent is titrated to a regulated variable (MAP for a vasopressor), that variable is the relationship's output
 ---
 # BCSO:0582 Exposure-response relationship
 
@@ -44,6 +45,7 @@ An instance is a function E = f(M) with declared metric, effect and population: 
 - moderated by (BCSOR:027) BCSO:0521 Efficacy: a partial agonist plateaus below a full agonist's Emax.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption.
 - is about (BCSOR:103) BCSO:0777 Population.
+- has state variable (BCSOR:007) BCSO:0027 Regulated variable: for a vasopressor the output is mean arterial pressure, the variable the titration rule BCSO:0409 holds at its target. Added at the Tier 1 gate.
 - Incoming: BCSO:0581 Exposure target is derived from it.
 
 ## 7. Domain profile bindings

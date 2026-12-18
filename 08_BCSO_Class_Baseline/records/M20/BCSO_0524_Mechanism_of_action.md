@@ -11,6 +11,7 @@ links:
   - BCSOR:026 BCSO:0636 | mediated by: signal transduction carries the action from the target onward
   - BCSOR:112 BCSO:0438 | tested by: target engagement evidence tests the mechanism's first link
   - BCSOR:040 BCSO:0140 | justified by: a mechanism of action is the pharmacological content of an intervention rationale
+  - BCSOR:126 BCSO:0114 | counteracts: a mechanism of action is chosen because it opposes the mechanism the maintained hypothesis names
 ---
 # BCSO:0524 Mechanism of action
 
@@ -46,6 +47,7 @@ An instance names a target and an action type: "alpha-1 adrenoceptor agonism", "
 - mediated by (BCSOR:026) BCSO:0636 Signal transduction: the step that carries the target-level interaction into a cell or system state change.
 - tested by (BCSOR:112) BCSO:0438 Target engagement: engagement evidence tests the first link without testing the rest.
 - justified by (BCSOR:040) BCSO:0140 Intervention rationale: the rationale is where a mechanism is cited to support an action, with its evidence and threshold.
+- counteracts (BCSOR:126) BCSO:0114 Mechanism hypothesis: noradrenaline's alpha-1 agonism (raises vascular tone) counteracts the maintained hypothesis of vasoplegia (loss of vascular tone). This is the link P018 MechanismMatched reads: the treatment answers the diagnosis. It asserts the rationale, not that the effect was achieved. Added at the Tier 1 gate.
 - Incoming: Agonist BCSO:0517, Antagonist BCSO:0518 and Modulator BCSO:0526 are classified by the action type this class names; Off-target effect BCSO:0527 arises from a second, unintended mechanism of the same agent.
 
 ## 7. Domain profile bindings

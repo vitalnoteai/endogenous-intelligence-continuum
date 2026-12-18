@@ -54,3 +54,11 @@ Then report back briefly:
 - wanted links to Tier 2 or 3 classes;
 - relations you wished existed;
 - for M20, M21 and M22 only: the parameter symbols you put in field 16 that a dose-response case test could read (name, symbol, value, unit).
+
+## Lessons from the Tier 1 gate (apply to Tiers 2 and 3)
+The pressor and beta-blocker case test (tests/case_pressor_betablocker_shock.py, report in reports/case_pressor_betablocker_shock.md) found:
+- Treatment must be able to answer diagnosis. BCSOR:126 counteracts / counteracted by now joins a mechanism of action, intervention or agent to the mechanism (or Mechanism hypothesis BCSO:0114) it opposes. Use it wherever a class sits on the path from a diagnosed mechanism to an action.
+- Field 16: follow TEMPLATE.md v0.3.1 (numeric rows versus form rows; one symbol, one quantity and unit). Give a numeric exemplar row whenever a sourced number exists; do not invent one when it does not.
+- The noradrenaline 0.01 to 1 microgram/kg/min range is not on the US label (the label doses 8 to 12, then 2 to 4 microgram/min). If you use the weight-based range, mark it [authoring judgment] or cite a source you know states it.
+- Never write "verified" on a source you did not open in this session.
+- While Tier 2 is written, BCSO_MAX_TIER=2 applies: Tier 2 records may link to RC-2.2, Tier 1 and Tier 2 classes. Wanted Tier 1 to Tier 2 links named in Tier 1 field 24 are added by the lead afterwards; you may not edit Tier 1 records.

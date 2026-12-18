@@ -3,7 +3,7 @@
   "frozen_core": "BCSO-UBSRL-RC-2.2",
   "release_layer": "RC-3.0-draft",
   "node_count": 422,
-  "edge_count": 2352,
+  "edge_count": 2354,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -15972,6 +15972,13 @@
       "note": "justified by: a mechanism of action is the pharmacological content of an intervention rationale"
     },
     {
+      "source": "BCSO:0524",
+      "relation": "BCSOR:126",
+      "relation_label": "counteracts / counteracted by",
+      "target": "BCSO:0114",
+      "note": "counteracts: a mechanism of action is chosen because it opposes the mechanism the maintained hypothesis names"
+    },
+    {
       "source": "BCSO:0525",
       "relation": "is_a",
       "target": "BCSO:0014",
@@ -16647,6 +16654,13 @@
       "relation_label": "is about / subject of",
       "target": "BCSO:0777",
       "note": "is about: the relationship holds in a declared population"
+    },
+    {
+      "source": "BCSO:0582",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0027",
+      "note": "when an agent is titrated to a regulated variable (MAP for a vasopressor), that variable is the relationship's output"
     },
     {
       "source": "BCSO:0583",
