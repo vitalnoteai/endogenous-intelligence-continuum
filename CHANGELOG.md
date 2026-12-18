@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add `08_External_Replication/`, a registered replication protocol for the core EIC results: five evidence tiers, ten hash-pinned inputs, fixed pass criteria, a decision-rule audit of all promotion receipts, new-seed endpoints including a pre-registered test of a relative promotion gate, and standard-library scoring tools. Existing data and scripts are unchanged; analysis inputs are pinned to the 1.2.0 commit `70ef560`.
+
 ## 1.2.0 — 2026-12-18
 
 ### Series II replication record

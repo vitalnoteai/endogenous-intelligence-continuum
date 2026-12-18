@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 689,
+  "file_count": 704,
   "files": [
     {
       "path": ".gitattributes",
@@ -3429,9 +3429,84 @@
       "bytes": 9748
     },
     {
+      "path": "08_External_Replication/PROTOCOL.md",
+      "sha256": "1714f7c423bea3afdae05e60d3daf7a0ce08bbd9ad05350cdbc81d39bf115560",
+      "bytes": 16479
+    },
+    {
+      "path": "08_External_Replication/README.md",
+      "sha256": "4267dd51b85a0996da4a1d87bfb4faec8e3cdf4209437d6f17002df670d6859a",
+      "bytes": 2693
+    },
+    {
+      "path": "08_External_Replication/check_tier2.py",
+      "sha256": "a6f3b329c940d3a3e322f9bd7e79b888c922e5ae81916a8f4725752450686c2f",
+      "bytes": 2639
+    },
+    {
+      "path": "08_External_Replication/check_tier3.py",
+      "sha256": "a3ca133f5f57cb66d9fe3e1214272e32e4158bfe451fd4c1741356b83df782ce",
+      "bytes": 2136
+    },
+    {
+      "path": "08_External_Replication/check_tier4.py",
+      "sha256": "93317dd318558931450648f6d524d2a99d0a7f93ac85f316339b328600e93eed",
+      "bytes": 11331
+    },
+    {
+      "path": "08_External_Replication/derive_seeds.py",
+      "sha256": "cd2a984efddb92aa39255107b027251c891a48da48a377165ea112b8bc30f0e3",
+      "bytes": 1865
+    },
+    {
+      "path": "08_External_Replication/expected/tier2_expected.json",
+      "sha256": "9ff40d6e2387689a4c0e39b2216687656752c33fd25a1ab58d62cb87868aafa6",
+      "bytes": 3003
+    },
+    {
+      "path": "08_External_Replication/inputs.sha256",
+      "sha256": "3a8b13e4a28d04156c5279d819632ef3fb33220de71de105192c86984b685296",
+      "bytes": 1088
+    },
+    {
+      "path": "08_External_Replication/kitlib.py",
+      "sha256": "314f7f7d8e47fc8788009a29287d8170f28aa99eeb5b93761bea5c7dd6917de7",
+      "bytes": 5202
+    },
+    {
+      "path": "08_External_Replication/reports/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "08_External_Replication/run_tiers_0_1.py",
+      "sha256": "374592b6f262e5b5af0a6729edf45d3ac72cfcc3f73ed32ee86b2a9f6ac5d303",
+      "bytes": 4058
+    },
+    {
+      "path": "08_External_Replication/templates/DEVIATIONS.md",
+      "sha256": "eb48cd677704101de8edc37512f44bd519677fa5edd5f0c85e2eb45e2ef241e7",
+      "bytes": 323
+    },
+    {
+      "path": "08_External_Replication/templates/REGISTRATION.md",
+      "sha256": "d1df2a3f39d4a974e357c4fc817d3d1321a26316ec58533f3d06046c192a39b2",
+      "bytes": 873
+    },
+    {
+      "path": "08_External_Replication/templates/REPORT.md",
+      "sha256": "a357dbd5e57d3091b479d187af1a41b4746db3fb5a0cd4a471e501daedd1bc1d",
+      "bytes": 1541
+    },
+    {
+      "path": "08_External_Replication/templates/WITNESSED_RUN.md",
+      "sha256": "2d0071e6a572dc59f0485b227b8a3cb2ea1fa0cc3e1a8299220f1ee382355f6c",
+      "bytes": 1706
+    },
+    {
       "path": "CHANGELOG.md",
-      "sha256": "8a41b4650258d57a6306b2ef9ae6697ff96eba946a800e87ccb51c6634835559",
-      "bytes": 4001
+      "sha256": "119cea7527e0c9da070230c10d42c35ac7c6190d10f9f6d694d5901ecd3a862b",
+      "bytes": 4442
     },
     {
       "path": "CITATION.cff",
@@ -3445,8 +3520,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "3060e21651c3d797ad0b24996b83182c7a7d246e45873ccc99ec4413797c55fc",
-      "bytes": 8385
+      "sha256": "9ed617de40d562eadae02a4560aa51cdf58442f5eed7fe31032a45b711ea0e28",
+      "bytes": 8640
     }
   ]
 }

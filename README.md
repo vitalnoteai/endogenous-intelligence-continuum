@@ -20,6 +20,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [The Future State of Computation](06_Future_State_of_Computation/README.md) | Thirty companion studies, 90 tables, recorded observations and a missing-equation experiment |
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
+| [External replication kit](08_External_Replication/README.md) | Registered replication protocol with frozen inputs, pass criteria and scoring tools for outside groups |
 
 ## Evidence at a glance
 
@@ -82,6 +83,7 @@ python 07_Development_Program/workflow.py
 06_Competitive_Validation/ Public comparison, new evaluations and peak-capacity evidence
 06_Future_State_of_Computation/  Scientific Research Series II
 07_Development_Program/  Executable development program
+08_External_Replication/ Registered external replication protocol and scoring tools
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory
 SHA256SUMS.txt      Current release checksums
