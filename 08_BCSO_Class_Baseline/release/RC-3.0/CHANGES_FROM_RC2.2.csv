@@ -1,0 +1,615 @@
+change_id,target_kind,target_id,field,rc22_value,rc30_value,rationale
+ADD,class,BCSO:0301,(new row),,Compartment,"Fluid compartments, organelles, PK compartments; basis for mass balance and distribution."
+ADD,class,BCSO:0302,(new row),,Interface selectivity,"Selective permeability of membranes, blood-brain barrier, epithelia; governs drug access."
+ADD,class,BCSO:0303,(new row),,Dynamical model,"Enables simulation, prediction and digital-twin reasoning across physiology, PK and disease progression."
+ADD,class,BCSO:0304,(new row),,Normal functional state,Dysfunction (BCSO:0078) and Recovered state cite a 'healthy reference' that has no class; anchors the normal-function lifecycle stage.
+ADD,class,BCSO:0305,(new row),,Parameter,"Separates disease-modifying (parameter) change from state change; needed to define bifurcation, sensitivity and learning."
+ADD,class,BCSO:0306,(new row),,State space,"Target state, viability envelope, tipping point and trajectory already presuppose it; makes regions, basins and distances definable."
+ADD,class,BCSO:0307,(new row),,Steady state,Required timing for TDM and for judging response.
+ADD,class,BCSO:0308,(new row),,Cognitive function,"Gives a hook for cognitive assessment and for impairment states (delirium, dementia) as dysfunction of a named function class."
+ADD,class,BCSO:0309,(new row),,Surrogate endpoint,Enables faster learning; surrogate failure is a major source of wrong knowledge.
+ADD,class,BCSO:0310,(new row),,Composite endpoint,Common trial design; interpretation requires component-level weighting.
+ADD,class,BCSO:0311,(new row),,Counter-regulatory signalling,Insulin vs glucagon/adrenaline/cortisol; opponent processes; explains rebound and failure when one arm is lost.
+ADD,class,BCSO:0312,(new row),,Gain,Hormones and neuromodulators act as gain modulators; loop gain determines stability.
+ADD,class,BCSO:0313,(new row),,Loop gain,"Quantifies how strongly a homeostatic loop corrects (e.g. baroreflex, ventilatory control) and predicts oscillation when excessive."
+ADD,class,BCSO:0314,(new row),,Response function,"Common form behind dose–response, sensor transfer curves and threshold behaviour."
+ADD,class,BCSO:0315,(new row),,Settling point,"Many physiological 'set points' (body weight, some blood pressure models) are settling points; wrong assumption yields wrong intervention target."
+ADD,class,BCSO:0316,(new row),,Controller arbitration,Stress shifts control from deliberative to habitual; explains stress-induced error patterns.
+ADD,class,BCSO:0317,(new row),,Filter,"Receptor adaptation, membrane low-pass behaviour and sensory gating are filters."
+ADD,class,BCSO:0318,(new row),,Hierarchical feedback loop,Explains which tier is suppressed or disinhibited by a lesion or exogenous messenger.
+ADD,class,BCSO:0319,(new row),,Regulated variability,"Healthy variability (heart-rate variability, hormonal pulsatility) is a marker of adaptability; its loss signals ageing and disease."
+ADD,class,BCSO:0320,(new row),,Buffer,"Acid-base, oxygen, calcium and glucose buffering; buffer depletion predicts sudden decompensation."
+ADD,class,BCSO:0321,(new row),,Resource allocation,"Rationing, bed assignment, organ allocation; links capacity to justice"
+ADD,class,BCSO:0322,(new row),,Allocation trade-off,Life-history theory and disposable-soma ageing; explains why enhancement of one function costs another.
+ADD,class,BCSO:0323,(new row),,Efficiency,"Needed for metabolic, cardiac, therapeutic and computational cost comparisons; not covered by utilization BCSO:0054."
+ADD,class,BCSO:0324,(new row),,Energy currency,ATP-type coupling explains how many processes share one budget and why depletion fails many functions at once.
+ADD,class,BCSO:0325,(new row),,Maintenance cost,Basal metabolic rate; trade-off between maintenance and growth or reproduction.
+ADD,class,BCSO:0326,(new row),,Queue,"Flow, waiting and crowding reasoning (Little's law) needs the waiting structure, not only capacity"
+ADD,class,BCSO:0327,(new row),,Throughput,Flow performance and Little's law (WIP = throughput x time in system)
+ADD,class,BCSO:0328,(new row),,Desensitization,Explains fading responses and dosing schedules; a mechanism of tolerance.
+ADD,class,BCSO:0329,(new row),,Intervention resistance,"AMR, cancer and herbicide resistance; differs from tolerance and strategic adaptation."
+ADD,class,BCSO:0330,(new row),,Sensitization,Opposite of tolerance; explains kindling and withdrawal hypersensitivity.
+ADD,class,BCSO:0331,(new row),,Cross-tolerance,Predicts which alternatives will fail after tolerance.
+ADD,class,BCSO:0332,(new row),,Exogenous feedback suppression,HPA suppression by glucocorticoid therapy; withdrawal crises; tapering logic.
+ADD,class,BCSO:0333,(new row),,Fatigue,Mental fatigue degrades vigilance and decisions well before Exhaustion; key to clinician and operator safety.
+ADD,class,BCSO:0334,(new row),,Hormesis,Mild stress can strengthen function; needed for preconditioning and training-load reasoning.
+ADD,class,BCSO:0335,(new row),,Physical dependence,Distinguishes adaptive reliance from addiction; governs discontinuation.
+ADD,class,BCSO:0336,(new row),,Preconditioning,Exploits hormesis therapeutically.
+ADD,class,BCSO:0337,(new row),,Rebound effect,Requires tapering logic; links adaptation history to post-withdrawal harm.
+ADD,class,BCSO:0338,(new row),,Selection pressure,Explains emergence of resistance and stewardship.
+ADD,class,BCSO:0339,(new row),,Target down-regulation,Mechanistic link between exposure history and reduced response.
+ADD,class,BCSO:0340,(new row),,Target up-regulation,Explains rebound and denervation supersensitivity.
+ADD,class,BCSO:0341,(new row),,Tachyphylaxis,Distinguishes rapid from slow loss of response.
+ADD,class,BCSO:0342,(new row),,Damage,"Separates structural harm from functional loss and compensation; prerequisite for injury, repair and degeneration reasoning."
+ADD,class,BCSO:0343,(new row),,Injury,Entry point of the pathology stage; links stressor to damage.
+ADD,class,BCSO:0344,(new row),,Restoration injury,"Refeeding syndrome, reperfusion injury, rapid correction of sodium; shapes nutrition and resuscitation pacing."
+ADD,class,BCSO:0345,(new row),,Autonomous proliferation,Core of neoplasia: failure of proliferation control.
+ADD,class,BCSO:0346,(new row),,Compartment invasion,Invasion and metastasis: what makes neoplasia lethal.
+ADD,class,BCSO:0347,(new row),,Damage reversibility,Reversible vs irreversible injury is the central triage distinction in cell injury.
+ADD,class,BCSO:0348,(new row),,Degeneration,Neurodegenerative and age-related decline; links to frailty.
+ADD,class,BCSO:0349,(new row),,Feedback-autonomous signalling,"Adenomas, ectopic secretion; distinguishes autonomous excess from appropriate driven excess."
+ADD,class,BCSO:0350,(new row),,Intervention cascade,Prescribing and diagnostic cascades: a mechanism of iatrogenesis.
+ADD,class,BCSO:0351,(new row),,Intra-system clonal evolution,"Tumour heterogeneity, therapy resistance and progression."
+ADD,class,BCSO:0352,(new row),,Multimorbidity,Most real patients; conditions and treatments interact.
+ADD,class,BCSO:0353,(new row),,Multiple subsystem dysfunction,"MODS is the terminal shared state of sepsis, trauma and shock; Cascade gives only the process."
+ADD,class,BCSO:0354,(new row),,Resource hijacking,"Angiogenesis, metabolic reprogramming, cachexia, parasitism."
+ADD,class,BCSO:0355,(new row),,Resource-deprivation injury,"Generalizes ischaemia, hypoxia, hypoglycaemia; the commonest injury mechanism."
+ADD,class,BCSO:0356,(new row),,Toxic injury,"Covers chemical, drug and endogenous toxin injury; dose-dependence links to pharmacology."
+ADD,class,BCSO:0357,(new row),,Replicative senescence,Tumour suppression and ageing; senolytic pharmacology target.
+ADD,class,BCSO:0358,(new row),,Structural disruption injury,Trauma and physical injury; mechanism differs from deprivation and toxicity.
+ADD,class,BCSO:0359,(new row),,Unregulated component destruction,"Necrosis: drives inflammation and collateral injury, unlike regulated elimination."
+ADD,class,BCSO:0360,(new row),,Anomalous finding,Anomalies drive hypothesis generation and paradigm revision (Kuhn).
+ADD,class,BCSO:0361,(new row),,Between-study heterogeneity,Signals effect modification or transport failure; governs pooling.
+ADD,class,BCSO:0362,(new row),,Incidental finding,Generates unplanned diagnostic branches and overdiagnosis risk; needed to manage test cascades.
+ADD,class,BCSO:0363,(new row),,Interpretation act,"Separates acquisition from reading (radiology, ECG, pathology); supports reader variability, AI reads and discrepancy audit."
+ADD,class,BCSO:0364,(new row),,Measurement artifact,"Prevents misreading spurious signal as manifestation (motion artifact, lead reversal, haemolysis); distinct from unstructured noise (BCSO:0107)."
+ADD,class,BCSO:0365,(new row),,Multiplicity,Prevents spurious knowledge from multiple testing.
+ADD,class,BCSO:0366,(new row),,Phenotype,Unit of recognition and subgrouping between genotype/mechanism and diagnosis; basis for deep phenotyping.
+ADD,class,BCSO:0367,(new row),,Predictive indicator,Precision therapy (BEST glossary: predictive biomarker).
+ADD,class,BCSO:0368,(new row),,Probability distribution,"Risk, prognosis, priors and posteriors are distributions; needed by entropy and stochastic processes."
+ADD,class,BCSO:0369,(new row),,Self-reported outcome,"Patient-reported outcomes are the reference standard for symptoms, function and quality of life."
+ADD,class,BCSO:0370,(new row),,Signal-to-noise ratio,"Quantifies detectability for biomarkers, waveforms and sensors."
+ADD,class,BCSO:0371,(new row),,Dissemination bias,"Distorts the accumulated knowledge base (publication bias, selective outcome reporting)."
+ADD,class,BCSO:0372,(new row),,Real-world evidence,Post-market and LHS learning rely on it; differing bias profile.
+ADD,class,BCSO:0373,(new row),,Alert,Early-warning and monitoring: links a threshold crossing to recognition and response; basis for reasoning about alert burden and missed alerts.
+ADD,class,BCSO:0374,(new row),,Diagnostic sensitivity,"Rule-out reasoning (high sensitivity, negative result); undertriage and missed diagnosis."
+ADD,class,BCSO:0375,(new row),,Diagnostic specificity,Rule-in reasoning; false-alarm and overtriage burden.
+ADD,class,BCSO:0376,(new row),,Prediction model,"Early-warning scores, clinical prediction rules and risk calculators (TRIPOD); needed to attach discrimination and calibration to something other than a test."
+ADD,class,BCSO:0377,(new row),,Predictive value,Links test accuracy to prevalence; what the decision maker actually needs per result.
+ADD,class,BCSO:0378,(new row),,Probabilistic calibration,Diagnostic calibration of clinicians and models (overconfidence); distinct from instrument calibration state (BCSO:0248).
+ADD,class,BCSO:0379,(new row),,Red flag,Safety override in reasoning; protects against pattern-recognition closure.
+ADD,class,BCSO:0380,(new row),,Triage,Allocates scarce assessment capacity before full diagnosis; output is a priority category; errors are over- and undertriage.
+ADD,class,BCSO:0381,(new row),,Acuity,Separates urgency (time-criticality) from severity (BCSO:0126) and risk (BCSO:0129); drives triage and escalation.
+ADD,class,BCSO:0382,(new row),,Axis-level localisation,Core endocrine inference (e.g. TSH with free T4); general method for fault-localisation in hierarchies.
+ADD,class,BCSO:0383,(new row),,Can't-miss hypothesis,Encodes asymmetric loss in hypothesis maintenance and testing; worst-first exclusion.
+ADD,class,BCSO:0384,(new row),,Case definition,Makes diagnosis reproducible and comparable; separates classification criteria from clinical judgement.
+ADD,class,BCSO:0385,(new row),,Cognitive bias,"Locates bias in the reasoner rather than in data; basis for anchoring, premature closure and debiasing (Croskerry)."
+ADD,class,BCSO:0386,(new row),,Condition schema,Illness scripts (Feltovich & Barrows; Charlin) underpin pattern recognition and atypical-presentation detection.
+ADD,class,BCSO:0387,(new row),,Diagnostic accuracy,"Umbrella for sensitivity, specificity, predictive values, likelihood ratios, discrimination and calibration; currently only an attribute of BCSO:0119."
+ADD,class,BCSO:0388,(new row),,Diagnostic error,NASEM 2015 definition; target of diagnostic safety measurement and learning.
+ADD,class,BCSO:0389,(new row),,Diagnostic reasoning mode,"Dual-process theory: choosing and switching modes determines speed, error profile and when to slow down."
+ADD,class,BCSO:0390,(new row),,Discrimination,"Threshold-free comparison of tests and models (ROC, AUC, c-statistic)."
+ADD,class,BCSO:0391,(new row),,Independent reassessment,Second opinion and double reading; distinct from human review/approval (BCSO:0175).
+ADD,class,BCSO:0392,(new row),,Overdiagnosis,"Distinguishes harmful diagnosis from diagnostic error; needed for screening, incidentalomas and test-ordering restraint."
+ADD,class,BCSO:0393,(new row),,Presenting problem,Recognition stage: the trigger that opens a diagnostic episode and seeds the differential; distinct from the manifestations later found.
+ADD,class,BCSO:0394,(new row),,Safety-netting plan,Communicates residual uncertainty and re-entry triggers; mitigates delayed diagnosis.
+ADD,class,BCSO:0395,(new row),,Testing strategy,Serial versus parallel testing changes combined sensitivity and specificity; enables reasoning about test cascades and stopping.
+ADD,class,BCSO:0396,(new row),,Watchful waiting,Uncertainty management and test-of-time; avoids overtesting and overdiagnosis.
+ADD,class,BCSO:0397,(new row),,Endotype,Mechanism-level subclassing that makes treatment choice specific; links diagnosis to M08 mechanism.
+ADD,class,BCSO:0398,(new row),,Hypothetico-deductive reasoning,"System 2 diagnosis (Elstein); drives targeted history, examination and testing."
+ADD,class,BCSO:0399,(new row),,Pattern recognition,"System 1 diagnosis: fast, experience-dependent, prone to specific biases."
+ADD,class,BCSO:0400,(new row),,Adherence,Nonresponse cannot be interpreted without adherence (WHO 2003; ABC taxonomy).
+ADD,class,BCSO:0401,(new row),,Dose adjustment,"Renal, hepatic, interaction and genotype-guided dosing."
+ADD,class,BCSO:0402,(new row),,Dosing regimen,Unit of prescribing and of PK prediction.
+ADD,class,BCSO:0403,(new row),,Function substitution,"Ventilation, dialysis, ECMO, pacing; record flags undefined status of external support."
+ADD,class,BCSO:0404,(new row),,Indication,Positive counterpart of contraindication; required for treatment selection and medical-necessity reasoning.
+ADD,class,BCSO:0405,(new row),,Intervention fidelity,Records note no class separates specified from delivered dose; needed before calling nonresponse.
+ADD,class,BCSO:0406,(new row),,Monitoring plan,Glasziou monitoring phases; makes expected response and harm checkable.
+ADD,class,BCSO:0407,(new row),,Pharmacodynamic interaction,"Additive, synergistic or antagonistic effects; managed differently from PK interactions."
+ADD,class,BCSO:0408,(new row),,Pharmacokinetic interaction,"Requires exposure-based management (dose change, separation)."
+ADD,class,BCSO:0409,(new row),,Titration rule,Records flag target-driven dosing fits awkwardly in BCSO:0141.
+ADD,class,BCSO:0410,(new row),,Additivity,Null outcome against which synergy and sub-additivity are defined.
+ADD,class,BCSO:0411,(new row),,Agent-condition interaction,"Drug-disease interactions; renal, hepatic, cardiac failure effects."
+ADD,class,BCSO:0412,(new row),,Behavioral intervention,"Physical, behavioural and psychological therapies; COM-B model."
+ADD,class,BCSO:0413,(new row),,Bridging intervention,Bridge-to-recovery/decision/transplant and damage-control staging.
+ADD,class,BCSO:0414,(new row),,Combination reference model,Synergy claims are meaningless without a declared reference.
+ADD,class,BCSO:0415,(new row),,De-escalation,"Antimicrobial de-escalation, step-down care, deprescribing logic."
+ADD,class,BCSO:0416,(new row),,Interaction perpetrator,Directionality for interaction prediction and management.
+ADD,class,BCSO:0417,(new row),,Interaction victim,Directionality; victim sensitivity depends on pathway fraction and window width.
+ADD,class,BCSO:0418,(new row),,Intervention protocol,"Guidelines, order sets and pathways; care plan is case-specific, policy is normative not procedural."
+ADD,class,BCSO:0419,(new row),,Invasiveness,Least-invasive-first selection; predicts complication risk.
+ADD,class,BCSO:0420,(new row),,Loading dose,Avoids waiting 4-5 half-lives for steady state.
+ADD,class,BCSO:0421,(new row),,Maintenance dose,Core of chronic dosing and of renal/hepatic adjustment.
+ADD,class,BCSO:0422,(new row),,Model-informed dose individualization,Bayesian forecasting and precision dosing.
+ADD,class,BCSO:0423,(new row),,Potentiation,Common clinical interaction type distinct from synergy between two active agents.
+ADD,class,BCSO:0424,(new row),,Reversibility,"Weighs irreversible procedures, implants and organ removal in selection."
+ADD,class,BCSO:0425,(new row),,Structural intervention,"Surgery and procedures (indication, technique, complication) are structurally distinct from modulation."
+ADD,class,BCSO:0426,(new row),,Sub-additivity,Flags wasteful or harmful combinations; label avoids confusion with receptor antagonism.
+ADD,class,BCSO:0427,(new row),,Synergy,Rationale for combination therapy and dose reduction.
+ADD,class,BCSO:0428,(new row),,Therapeutic index,Single-number safety comparison between interventions; complements the therapeutic window.
+ADD,class,BCSO:0429,(new row),,Bliss independence,Standard null for agents with distinct mechanisms.
+ADD,class,BCSO:0430,(new row),,Graded exposure,"Exercise progression, exposure therapy, desensitization."
+ADD,class,BCSO:0431,(new row),,Host compatibility,"Biocompatibility, graft rejection and device integration."
+ADD,class,BCSO:0432,(new row),,Implanted artifact,"Devices and implants have lifecycles, failure modes and host interactions of their own."
+ADD,class,BCSO:0433,(new row),,Interaction magnitude,"Classifies interactions as weak, moderate or strong and sizes dose changes."
+ADD,class,BCSO:0434,(new row),,Loewe additivity,Standard null for agents sharing a mechanism; basis of isoboles.
+ADD,class,BCSO:0435,(new row),,Adverse event,Raw input to safety learning before causality judgment; distinct from adverse effect.
+ADD,class,BCSO:0436,(new row),,Failure attribution,Treatment failure must be explained before switching; records note implementation failure is not nonresponse.
+ADD,class,BCSO:0437,(new row),,Implementation failure,RC-2.3 C052: P017 names implementation failure as a trigger; Nonresponse excludes it but no class held it.
+ADD,class,BCSO:0438,(new row),,Target engagement,Separates target-miss from mechanism failure in failure attribution.
+ADD,class,BCSO:0439,(new row),,Controlled state,Distinguishes managed chronic disease from remission or cure; withdrawal predicts return.
+ADD,class,BCSO:0440,(new row),,Support dependence,"Ventilator, dialysis, steroid or device dependence; drives weaning and goals-of-care."
+ADD,class,BCSO:0441,(new row),,Treatment-refractory state,"Refractory shock, epilepsy, depression trigger novel or salvage strategies."
+ADD,class,BCSO:0442,(new row),,Weaning,"Liberation from ventilation, dialysis, vasopressors, devices."
+ADD,class,BCSO:0443,(new row),,Accountability,"Liability, responsibility in human-AI teams; Authority alone leaves answerability unclear (records note this)"
+ADD,class,BCSO:0444,(new row),,Consent,"Autonomy, research ethics, data use; distinct from payer Authorization"
+ADD,class,BCSO:0445,(new row),,Decision-making capacity,"Gates consent, advance-directive activation and surrogate authority (Appelbaum criteria)."
+ADD,class,BCSO:0446,(new row),,Obligation,RC-2.3 C051: P008 covers all critical obligations but only Validation obligation had a class.
+ADD,class,BCSO:0447,(new row),,Principal,Patient as principal of clinician; payer/provider agency relations
+ADD,class,BCSO:0448,(new row),,Advance directive,End-of-life care must honour prospective preferences when the person cannot be consulted.
+ADD,class,BCSO:0449,(new row),,Change control plan,Governs safe self-modification of learning systems.
+ADD,class,BCSO:0450,(new row),,Competence,Credentialing and scope of practice need capability separate from permission (Authority)
+ADD,class,BCSO:0451,(new row),,Equity,IOM aim 'equitable'; justice principle; disparity analysis
+ADD,class,BCSO:0452,(new row),,Ethical principle,Principlism (Beauchamp & Childress) frames ethical conflict above specific policies
+ADD,class,BCSO:0453,(new row),,Loop autonomy level,Closed-loop therapy design and safe authority allocation.
+ADD,class,BCSO:0454,(new row),,Duty of care,"Fiduciary obligation grounds liability, conflicts of interest, beneficence"
+ADD,class,BCSO:0455,(new row),,Therapeutic alliance,Robust predictor of psychotherapy and adherence outcomes (Bordin).
+ADD,class,BCSO:0456,(new row),,Reassessment,Closes the treatment loop (ADPIE Evaluate; PDCA Check/Act).
+ADD,class,BCSO:0457,(new row),,Access,Penchansky-Thomas access dimensions; entry point of the whole lifecycle
+ADD,class,BCSO:0458,(new row),,Continuity of care,Haggerty continuity types; fragmentation drives transition errors
+ADD,class,BCSO:0459,(new row),,Intervention ceiling,"Ceilings of care (no intubation, no CPR) constrain escalation; escalation criterion lacks a cap."
+ADD,class,BCSO:0460,(new row),,Level of care,"Placement, escalation and step-down need a target tier; Escalation criterion refers to it but no class exists"
+ADD,class,BCSO:0461,(new row),,Schedule,"Appointments, rostering, OR booking, dose timing"
+ADD,class,BCSO:0462,(new row),,Baseline state,"Response, nonresponse and deterioration are undefined without a pre-intervention reference."
+ADD,class,BCSO:0463,(new row),,Critical period,Lifecourse critical and sensitive period models; developmental origins.
+ADD,class,BCSO:0464,(new row),,Endogenous oscillator,Pulse generators and clocks drive rhythmic secretion; needed to reason about timing failures.
+ADD,class,BCSO:0465,(new row),,Endogenous rhythm,Hormone levels and responsiveness vary predictably; interpretation and dosing depend on cycle.
+ADD,class,BCSO:0466,(new row),,Entrainment,"Jet lag, light therapy, meal timing; misalignment as a failure mechanism."
+ADD,class,BCSO:0467,(new row),,Oscillation,"Rhythms (cardiac, respiratory, circadian, hormonal pulsatility) carry diagnostic and therapeutic information."
+ADD,class,BCSO:0468,(new row),,Oscillation phase,Needed for chronotherapy and phase-dependent response; must not be confused with lifecycle phase BCSO:0229.
+ADD,class,BCSO:0469,(new row),,Phase response curve,Chronotherapy and light/melatonin timing; same input has opposite effects at different phases.
+ADD,class,BCSO:0470,(new row),,Phase-dependent responsiveness,"Phase-response curves, chronopharmacology, time-of-day sensitivity of hormones and drugs."
+ADD,class,BCSO:0471,(new row),,Circadian rhythm,"Cortisol, melatonin and sleep-wake timing; chronotherapy and shift-work dysfunction."
+ADD,class,BCSO:0472,(new row),,Temporal fluctuation,Fluctuating course is a diagnostic criterion of delirium; it is not expressed by Trend or Persistence.
+ADD,class,BCSO:0473,(new row),,Ultradian rhythm,"Pulsatile cortisol, GnRH, GH and sleep cycles; sampling and receptor-recovery reasoning."
+ADD,class,BCSO:0474,(new row),,Dataset,"Studies, models and syntheses all consume datasets; no dataset class exists."
+ADD,class,BCSO:0475,(new row),,Measurement reliability,"Inter-observer agreement in examination and image reading (kappa, ICC); bounds attainable validity."
+ADD,class,BCSO:0476,(new row),,Positivity criterion,Sets the operating point on the ROC curve; distinct from decision threshold (BCSO:0130) and reference interval (BCSO:0247).
+ADD,class,BCSO:0477,(new row),,Reference standard,All accuracy measures are defined relative to it; imperfect reference standards bias accuracy.
+ADD,class,BCSO:0478,(new row),,Inquiry act,"History-taking as information acquisition: questions chosen for information gain; informant (self, proxy, record) changes evidence quality."
+ADD,class,BCSO:0479,(new row),,Causality assessment,Converts adverse events into attributable adverse effects.
+ADD,class,BCSO:0480,(new row),,Comparator,Effects are only defined relative to a comparator (ICH E10).
+ADD,class,BCSO:0481,(new row),,Effect measure,Effect estimates are uninterpretable without their measure; absolute vs relative scale matters for decisions.
+ADD,class,BCSO:0482,(new row),,Estimand,"Aligns question, design and analysis; referenced but absent in BCSO:0262."
+ADD,class,BCSO:0483,(new row),,Nonspecific response,Placebo/contextual effects confound response attribution.
+ADD,class,BCSO:0484,(new row),,Randomization,Removes confounding by design; key identification device.
+ADD,class,BCSO:0485,(new row),,Target population,Defines estimand population and transport targets.
+ADD,class,BCSO:0486,(new row),,Intercurrent event,"Required to specify estimands (rescue medication, discontinuation, death)."
+ADD,class,BCSO:0487,(new row),,Cost,Every economic evaluation and efficiency aim needs it; no cost class exists
+ADD,class,BCSO:0488,(new row),,Economic evaluation,Drummond framework; adoption and reimbursement decisions
+ADD,class,BCSO:0489,(new row),,Exploration-exploitation balance,Tonic vs phasic LC modes and dopamine set exploration; impulsivity and perseveration failures.
+ADD,class,BCSO:0490,(new row),,Futility assessment,Stopping and goals-of-care decisions.
+ADD,class,BCSO:0491,(new row),,Health-adjusted time measure,QALY/DALY-type measures integrate morbidity and survival for prevention and rehabilitation priorities.
+ADD,class,BCSO:0492,(new row),,Incentive structure,Payment models shape care delivery; prerequisite for analysing gaming
+ADD,class,BCSO:0493,(new row),,Intervention option set,"Treatment selection and SDM need explicit alternatives, analogous to the differential set for hypotheses."
+ADD,class,BCSO:0494,(new row),,Optimization process,Links objective BCSO:0266 and loss BCSO:0268 to how choices or parameters are found; evolution and dosing titration are optimisations.
+ADD,class,BCSO:0495,(new row),,Pareto front,Formalises benefit–harm and multi-objective trade-offs in treatment selection.
+ADD,class,BCSO:0496,(new row),,Shared decision process,Goals-of-care and treatment choice under preference-sensitive uncertainty (Elwyn three-talk model).
+ADD,class,BCSO:0497,(new row),,Temporal discount factor,Serotonergic modulation of patience (Doya); impulsivity; distinct from fixed decision horizon.
+ADD,class,BCSO:0498,(new row),,Treatment burden,Minimally disruptive medicine; predicts adherence and enters preference trade-offs.
+ADD,class,BCSO:0499,(new row),,Incremental cost-effectiveness ratio,Value and adoption decisions against a threshold
+ADD,class,BCSO:0500,(new row),,Attractor,"Makes health, disease and recovered states expressible as competing stable regimes; underlies regime shift BCSO:0287."
+ADD,class,BCSO:0501,(new row),,Basin of attraction,Quantifies how far a perturbation can push a state before it fails to return; connects resilience BCSO:0077 to geometry.
+ADD,class,BCSO:0502,(new row),,Critical slowing down,Provides an early-warning indicator of decompensation BCSO:0074 or regime shift BCSO:0287.
+ADD,class,BCSO:0503,(new row),,Excitability,"Core dynamic of neurons, cardiomyocytes, immune activation and epidemics; underlies arrhythmia and seizure reasoning."
+ADD,class,BCSO:0504,(new row),,Fixed point,Formal anchor for set points and equilibria; stable versus unstable fixed points distinguish recoverable states.
+ADD,class,BCSO:0505,(new row),,Functional unit,"Nephron, alveolus, sarcomere: reserve and loss counted in units; scaling of organ capacity."
+ADD,class,BCSO:0506,(new row),,Limit cycle,"Formal basis of biological oscillators (heartbeat, circadian clock, respiratory rhythm)."
+ADD,class,BCSO:0507,(new row),,Modularity,Explains containment of failures and evolvability; complements redundancy and degeneracy.
+ADD,class,BCSO:0508,(new row),,Refractory state,"Explains rate limits, conduction block and re-entry; distinct from tolerance BCSO:0076."
+ADD,class,BCSO:0509,(new row),,Scaling relation,Allometric dosing and metabolic scaling; predicts behaviour across sizes and species.
+ADD,class,BCSO:0510,(new row),,Centrality,"Identifies hubs, single points of failure and high-leverage intervention targets."
+ADD,class,BCSO:0511,(new row),,Chaotic dynamics,Sets predictability limits for prognosis; relevant to heart-rate variability and neural dynamics.
+ADD,class,BCSO:0512,(new row),,Network motif,"Feedforward loops, negative autoregulation and bistable switches recur across gene, neural and engineered circuits."
+ADD,class,BCSO:0513,(new row),,Error,Reason's taxonomy; medication and diagnostic error analysis need agent-level error distinct from component failure
+ADD,class,BCSO:0514,(new row),,Incident analysis,"Incident learning (RCA, London Protocol, FRAM)"
+ADD,class,BCSO:0515,(new row),,Operational drift,Rasmussen/Dekker drift into failure; work-as-done vs work-as-imagined
+ADD,class,BCSO:0516,(new row),,Affinity,Determines the concentration needed to engage a target; distinct from efficacy.
+ADD,class,BCSO:0517,(new row),,Agonist,Basic activating role in receptor theory.
+ADD,class,BCSO:0518,(new row),,Antagonist,Basic blocking role in receptor theory.
+ADD,class,BCSO:0519,(new row),,Binding,"Bridge from chemistry to pharmacology: receptor, enzyme, transporter and antibody action all begin with binding."
+ADD,class,BCSO:0520,(new row),,Concentration-response relationship,"Central quantitative object of pharmacodynamics; carries potency, efficacy and slope."
+ADD,class,BCSO:0521,(new row),,Efficacy,"Distinguishes agonists, partial agonists, antagonists and inverse agonists."
+ADD,class,BCSO:0522,(new row),,Endogenous ligand,"Drugs mimic, block or modulate endogenous signals; reasoning about a drug requires the signal it replaces."
+ADD,class,BCSO:0523,(new row),,Ligand,"Separates binding from effect, the first distinction of receptor theory."
+ADD,class,BCSO:0524,(new row),,Mechanism of action,"Basis for class-level prediction, interactions and translation."
+ADD,class,BCSO:0525,(new row),,Modulation,"Module genus: separates tuning a function from performing it, the core logic of drugs, hormones and neuromodulators."
+ADD,class,BCSO:0526,(new row),,Modulator,"Lets the ontology name any drug, hormone or control input by what it does to a function."
+ADD,class,BCSO:0527,(new row),,Off-target effect,Points to selectivity redesign rather than dose limits.
+ADD,class,BCSO:0528,(new row),,Partial agonist,Explains context-dependent agonist or antagonist behaviour and ceiling-limited therapy.
+ADD,class,BCSO:0529,(new row),,Pharmacological target,Distinguishes the locus touched from the variable an intervention aims to change; prerequisite for on-/off-target reasoning.
+ADD,class,BCSO:0530,(new row),,Potency,Prevents conflating 'stronger' with 'works at lower dose'.
+ADD,class,BCSO:0531,(new row),,Selectivity,Predicts on- versus off-target effects as dose rises.
+ADD,class,BCSO:0532,(new row),,Activator,"Counterpart of inhibitor (e.g. enzyme activators, channel openers)."
+ADD,class,BCSO:0533,(new row),,Allosteric modulator,"Main mechanism for tuning, rather than replacing, an endogenous signal."
+ADD,class,BCSO:0534,(new row),,Allosteric site,"Basis for allosteric modulation, the main route to tuning rather than replacing a signal."
+ADD,class,BCSO:0535,(new row),,Biased agonist,Enables separating wanted from unwanted effects mediated by one target.
+ADD,class,BCSO:0536,(new row),,Binding site,Needed to state whether two ligands compete or act at distinct loci.
+ADD,class,BCSO:0537,(new row),,Competitive antagonism,Predicts surmountability and dose adjustment; basis of affinity estimation.
+ADD,class,BCSO:0538,(new row),,Constitutive activity,Precondition for inverse agonism; source of agonist-independent dysfunction.
+ADD,class,BCSO:0539,(new row),,Half-maximal effective concentration,Standard measure of potency in graded responses.
+ADD,class,BCSO:0540,(new row),,Inhibitor,"Most drugs act on enzymes, channels or transporters, not receptors."
+ADD,class,BCSO:0541,(new row),,Inverse agonist,Distinguishes suppression of baseline from blockade of agonists.
+ADD,class,BCSO:0542,(new row),,Irreversible antagonism,"Explains insurmountable, long-lasting effects that outlast exposure."
+ADD,class,BCSO:0543,(new row),,Maximal effect,Measures efficacy as realised in a system; distinct from potency.
+ADD,class,BCSO:0544,(new row),,Mode of action,Allows reasoning when the molecular mechanism is unknown.
+ADD,class,BCSO:0545,(new row),,Negative allosteric modulator,"Saturable, ceiling-limited inhibition; safer than full blockade in many settings."
+ADD,class,BCSO:0546,(new row),,Non-competitive antagonism,Predicts insurmountable block and lowered Emax.
+ADD,class,BCSO:0547,(new row),,Non-monotonic dose-response,Required for hormesis and optimum-dose reasoning; breaks 'more is better' assumptions.
+ADD,class,BCSO:0548,(new row),,Occupancy,Occupancy theory links concentration to response and underpins receptor reserve and competition.
+ADD,class,BCSO:0549,(new row),,On-target effect,Separates adverse effects inherent to the mechanism from those due to poor selectivity.
+ADD,class,BCSO:0550,(new row),,Orthosteric site,Reference site for competitive versus allosteric action.
+ADD,class,BCSO:0551,(new row),,Pharmacological antagonism,Genus for the antagonism types; specialises Interaction for opposing effects.
+ADD,class,BCSO:0552,(new row),,Pharmacological specificity,Separates 'acts only here' from 'acts here first'.
+ADD,class,BCSO:0553,(new row),,Physiological antagonism,"Common in therapy and rescue, e.g. counter-regulation of an overdose."
+ADD,class,BCSO:0554,(new row),,Polypharmacology,Multi-target action is the rule; needed for repurposing and adverse-effect reasoning.
+ADD,class,BCSO:0555,(new row),,Positive allosteric modulator,Enhances native signalling while preserving its timing and location.
+ADD,class,BCSO:0556,(new row),,Quantal dose-response relationship,"Basis of ED50, TD50 and therapeutic index; connects individual and population."
+ADD,class,BCSO:0557,(new row),,Receptor reserve,Explains why potency exceeds affinity and why irreversible block first shifts curves before lowering Emax.
+ADD,class,BCSO:0558,(new row),,Allosteric cooperativity,Quantifies PAM versus NAM action and its ceiling.
+ADD,class,BCSO:0559,(new row),,Chemical antagonism,"Covers chelators, neutralising antibodies and sequestering antidotes."
+ADD,class,BCSO:0560,(new row),,Full agonist,Reference for intrinsic activity and partial agonism.
+ADD,class,BCSO:0561,(new row),,Functional antagonism,Explains opposition without shared binding and 'functional antagonists' that act via internalisation.
+ADD,class,BCSO:0562,(new row),,Half-maximal inhibitory concentration,Standard potency measure for inhibitors and antagonists; condition-dependent.
+ADD,class,BCSO:0563,(new row),,Hill coefficient,Sets how sharply effect changes near EC50 and so the controllability of dosing.
+ADD,class,BCSO:0564,(new row),,Intrinsic activity,Operational classification of full versus partial agonism in a given system.
+ADD,class,BCSO:0565,(new row),,Intrinsic efficacy,Allows a modulator's action to be transported between systems with different amplification.
+ADD,class,BCSO:0566,(new row),,Median effective dose,Population potency for benefit; numerator partner of therapeutic index.
+ADD,class,BCSO:0567,(new row),,Median toxic dose,Population potency for harm.
+ADD,class,BCSO:0568,(new row),,Neutral antagonist,Distinguishes pure blockade from inverse agonism.
+ADD,class,BCSO:0569,(new row),,Probe dependence,"Prevents false transport of modulator effects from one agonist to another, including the endogenous one."
+ADD,class,BCSO:0570,(new row),,Silent allosteric modulator,Needed to explain blockade of modulators without baseline change.
+ADD,class,BCSO:0571,(new row),,Stimulus-response coupling efficiency,Separates ligand properties from system amplification when comparing tissues or systems.
+ADD,class,BCSO:0572,(new row),,Target residence time,Explains prolonged or pseudo-irreversible effects and kinetic selectivity.
+ADD,class,BCSO:0573,(new row),,Uncompetitive antagonism,Explains activity-dependent block that spares quiescent function.
+ADD,class,BCSO:0574,(new row),,Administered agent,Distinguishes the modulator from the system it modulates; prerequisite for every PK class.
+ADD,class,BCSO:0575,(new row),,Administration event,Dosing records are the inputs of every kinetic model; separates delivered from prescribed dose.
+ADD,class,BCSO:0576,(new row),,Agent disposition process,Root for ADME reasoning; organizes the lifecycle from administration to elimination.
+ADD,class,BCSO:0577,(new row),,Clearance,Determines maintenance dose and steady-state exposure.
+ADD,class,BCSO:0578,(new row),,Elimination half-life,"Governs time to steady state, washout, dosing interval and accumulation."
+ADD,class,BCSO:0579,(new row),,Exposure,BCSO has the variable and the hazard but no realized contact.
+ADD,class,BCSO:0580,(new row),,Exposure metric,"Common currency for bioequivalence, TDM and exposure-response."
+ADD,class,BCSO:0581,(new row),,Exposure target,Basis of target attainment and model-informed dosing.
+ADD,class,BCSO:0582,(new row),,Exposure-response relationship,Bridges kinetics to dynamics; dose selection and benefit-harm reasoning.
+ADD,class,BCSO:0583,(new row),,Volume of distribution,Determines loading dose and half-life; flags extensive sequestration.
+ADD,class,BCSO:0584,(new row),,Absorption,"Explains delayed onset, peak timing and absorption-limited (flip-flop) kinetics."
+ADD,class,BCSO:0585,(new row),,Accumulation,Predicts steady-state levels and toxicity with repeated dosing or impairment.
+ADD,class,BCSO:0586,(new row),,Active metabolite,Explains prolonged or delayed effect and genotype-dependent response.
+ADD,class,BCSO:0587,(new row),,Administration route,"Route changes bioavailability, onset and toxicity; needed for route conversion."
+ADD,class,BCSO:0588,(new row),,Bioavailability,Required for route conversion and for oral versus intravenous dose equivalence.
+ADD,class,BCSO:0589,(new row),,Biotransformation,"Explains activation, inactivation, toxicity and interaction liability."
+ADD,class,BCSO:0590,(new row),,Capacity-limited kinetics,Explains disproportionate exposure rise with dose (e.g. phenytoin) and variable half-life.
+ADD,class,BCSO:0591,(new row),,Compartment model,Structural basis for predicting concentrations from regimens.
+ADD,class,BCSO:0592,(new row),,Cumulative exposure,Lifecourse accumulation model and dose–time relations.
+ADD,class,BCSO:0593,(new row),,Delivery formulation,Same agent in different formulations yields different exposure; drives substitution decisions.
+ADD,class,BCSO:0594,(new row),,Distribution,"Explains initial concentration decline, redistribution and tissue reservoirs."
+ADD,class,BCSO:0595,(new row),,Distribution barrier,Explains site-specific exposure (e.g. CNS) and transporter interactions.
+ADD,class,BCSO:0596,(new row),,Effect compartment,Models effect delay (counterclockwise hysteresis) not explained by plasma kinetics.
+ADD,class,BCSO:0597,(new row),,Elimination,Sets duration of exposure and accumulation.
+ADD,class,BCSO:0598,(new row),,Excretion,Separates excretion-dependent from metabolism-dependent agents for renal vs hepatic adjustment.
+ADD,class,BCSO:0599,(new row),,Exposure monitoring,Therapeutic drug monitoring; detects under- or over-exposure.
+ADD,class,BCSO:0600,(new row),,Indirect response mechanism,Explains delayed and prolonged effects independent of distribution.
+ADD,class,BCSO:0601,(new row),,Kinetic covariate,"Covariate-based dosing (weight, renal function, genotype)."
+ADD,class,BCSO:0602,(new row),,Kinetic order,Determines whether half-life is constant and whether dose increments scale linearly.
+ADD,class,BCSO:0603,(new row),,Kinetic parameter,Typed parent for estimated disposition quantities and their variability.
+ADD,class,BCSO:0604,(new row),,Pathway capacity phenotype,Pharmacogenomic dosing; explains outlier exposure and prodrug failure.
+ADD,class,BCSO:0605,(new row),,Pathway induction,Explains loss of efficacy and delayed interaction onset or offset.
+ADD,class,BCSO:0606,(new row),,Pathway inhibition,Most common cause of clinically significant exposure increase.
+ADD,class,BCSO:0607,(new row),,Pathway-specific clearance,"Quantifies impact of impairing one pathway (renal, hepatic) or inhibiting it."
+ADD,class,BCSO:0608,(new row),,Prodrug,Activation depends on host pathway capacity; failure under poor-metabolizer phenotype.
+ADD,class,BCSO:0609,(new row),,Target-site exposure,"Effect follows biophase, not plasma, exposure."
+ADD,class,BCSO:0610,(new row),,Transformation product,Metabolites have their own disposition and may accumulate in impairment.
+ADD,class,BCSO:0611,(new row),,Unbound fraction,Free-drug principle; interprets total versus free levels in hypoalbuminaemia or displacement.
+ADD,class,BCSO:0612,(new row),,Washout period,"Required before switching, crossover, re-testing or interpreting off-agent state."
+ADD,class,BCSO:0613,(new row),,Allometric scaling,Paediatric and first-in-human dose prediction.
+ADD,class,BCSO:0614,(new row),,Between-subject variability,Sets need for individualization and TDM.
+ADD,class,BCSO:0615,(new row),,Bioequivalence,Supports generic substitution and formulation switching without re-titration.
+ADD,class,BCSO:0616,(new row),,Context-sensitive half-time,Recovery after long infusions exceeds terminal half-life prediction from short ones.
+ADD,class,BCSO:0617,(new row),,Dose proportionality,Tests linearity; underpins simple dose-scaling arithmetic.
+ADD,class,BCSO:0618,(new row),,Dose-relative sampling time,Levels are uninterpretable without it; classic TDM error.
+ADD,class,BCSO:0619,(new row),,Extraction ratio,Classifies flow-limited versus capacity-limited clearance; predicts first-pass and interaction sensitivity.
+ADD,class,BCSO:0620,(new row),,Kinetic rate constant,"Defines ka, ke, k12, keo and derived half-lives."
+ADD,class,BCSO:0621,(new row),,Peak exposure,Peak-related toxicity and efficacy; absorption-rate indicator.
+ADD,class,BCSO:0622,(new row),,Phenoconversion,Genotype alone mispredicts exposure under inhibitors or inflammation.
+ADD,class,BCSO:0623,(new row),,Population kinetic model,Population PK; supports dosing in sparse-data and special populations.
+ADD,class,BCSO:0624,(new row),,Presystemic elimination,Explains low oral bioavailability and interaction sensitivity of high-extraction agents.
+ADD,class,BCSO:0625,(new row),,Release profile,"Distinguishes immediate, extended and depot input; determines peak and fluctuation."
+ADD,class,BCSO:0626,(new row),,Special population,"ICH E7/E11, organ impairment and pregnancy dosing."
+ADD,class,BCSO:0627,(new row),,Target-mediated disposition,Biologics and high-affinity ligands; low-dose clearance depends on target load.
+ADD,class,BCSO:0628,(new row),,Trough exposure,Most common TDM target; adequacy of coverage across the interval.
+ADD,class,BCSO:0629,(new row),,Within-subject variability,Limits precision of individualized dosing; bioequivalence of highly variable agents.
+ADD,class,BCSO:0630,(new row),,Arousal state,"Sleep-wake, vigilance, delirium, sedation; inverted-U performance relation."
+ADD,class,BCSO:0631,(new row),,Gain modulation,"Adaptive gain theory (LC-noradrenaline), attention; stimulants and sedatives shift gain."
+ADD,class,BCSO:0632,(new row),,Learning-rate modulation,Acetylcholine and noradrenaline track uncertainty and set plasticity; links to adaptive control BCSO:0038.
+ADD,class,BCSO:0633,(new row),,Modulatory signal,Core of the pharmacology-to-intelligence bridge: drugs and hormones mostly act on modulatory signals.
+ADD,class,BCSO:0634,(new row),,Modulatory state,Lets a case state the full modulatory context in which behaviour or drug response is interpreted.
+ADD,class,BCSO:0635,(new row),,Receptor,"Response specificity, sensitivity, resistance and drug action all attach to receptors; Sensor lacks selectivity and transduction semantics."
+ADD,class,BCSO:0636,(new row),,Signal transduction,Receptor-to-response chain; locus where pharmacological modulation acts.
+ADD,class,BCSO:0637,(new row),,Signalling messenger,"Hormones, transmitters, cytokines and drugs all act as or upon messengers; needed to type what crosses an interface."
+ADD,class,BCSO:0638,(new row),,Signalling process,"Root for every endocrine, paracrine, synaptic and neuromodulatory claim; BCSO has feedback and connection but no emitter-messenger-receiver process."
+ADD,class,BCSO:0639,(new row),,Autocrine signalling,"Self-reinforcement or self-limitation (autoreceptor feedback, growth-factor loops, tumour autonomy)."
+ADD,class,BCSO:0640,(new row),,Driver signal,Separates what is computed from how it is computed (Sherman and Guillery driver-modulator distinction).
+ADD,class,BCSO:0641,(new row),,Eligibility trace,Bridges delay between action and outcome in reward learning.
+ADD,class,BCSO:0642,(new row),,Endocrine signalling,Broadcast coordination across organ systems; basis of hormone axis reasoning.
+ADD,class,BCSO:0643,(new row),,Hormone,"Required for endocrine axis, binding, free fraction and resistance reasoning."
+ADD,class,BCSO:0644,(new row),,Inverted-U modulation,"Yerkes-Dodson, prefrontal catecholamine optimum; explains benefit at low and harm at high modulator dose."
+ADD,class,BCSO:0645,(new row),,Mobilization-restoration balance,"Autonomic (sympathetic/parasympathetic) balance, catabolic/anabolic balance; a vital state descriptor."
+ADD,class,BCSO:0646,(new row),,Modulatory reconfiguration,"Marder's stomatogastric findings: one anatomy, many circuits; state-dependent behaviour."
+ADD,class,BCSO:0647,(new row),,Paracrine signalling,"Local tissue coordination (inflammation, islet cross-talk) distinct from systemic effects."
+ADD,class,BCSO:0648,(new row),,Permissive effect,Cortisol permits catecholamine vasoconstriction; thyroid hormone permits growth; explains failures masked as resistance.
+ADD,class,BCSO:0649,(new row),,Phasic signalling,Phasic bursts carry prediction errors and alerts; drugs can blunt phasic contrast by raising tonic level.
+ADD,class,BCSO:0650,(new row),,Second messenger,"Explains amplification, convergence and divergence of signals inside a system."
+ADD,class,BCSO:0651,(new row),,Signal amplification,"Explains receptor reserve, steep curves and sensitivity to small inputs."
+ADD,class,BCSO:0652,(new row),,Signal resistance,"Insulin, leptin and glucocorticoid resistance; a central endocrine and metabolic failure pattern."
+ADD,class,BCSO:0653,(new row),,Signal sensitivity,Needed to separate signal-level from receiver-level causes of under- or over-response.
+ADD,class,BCSO:0654,(new row),,Signal termination,Signal half-life and termination determine whether a signal can encode fast events or only slow context.
+ADD,class,BCSO:0655,(new row),,Signalling axis,"Hypothalamic-pituitary-target organisation underlies endocrine diagnosis, amplification and suppression reasoning."
+ADD,class,BCSO:0656,(new row),,Synaptic transmission,Contrasts addressed content transmission with diffuse modulation; neurocrine mode.
+ADD,class,BCSO:0657,(new row),,Three-factor plasticity gating,Dopamine-gated synaptic plasticity; links reward to delayed credit assignment.
+ADD,class,BCSO:0658,(new row),,Tonic signalling,Tonic dopamine/noradrenaline levels set operating mode; distinct pharmacological targets from phasic events.
+ADD,class,BCSO:0659,(new row),,Volume transmission,"Most neuromodulators act this way; explains slow, broad, state-setting effects (Agnati and Fuxe)."
+ADD,class,BCSO:0660,(new row),,Carrier-bound reservoir,Binding proteins change total levels without changing action; needed to interpret measurements correctly.
+ADD,class,BCSO:0661,(new row),,Co-transmission,Neuropeptide co-release at high firing rates changes effect with activity; needed for multiplexed signals.
+ADD,class,BCSO:0662,(new row),,Intracellular receptor,"Steroid, thyroid and retinoid actions are slow and persistent; explains latency and lasting reprogramming after signal clearance."
+ADD,class,BCSO:0663,(new row),,Juxtacrine signalling,"Pattern formation and lateral inhibition (Notch-Delta), immune synapses, gap-junction coupling."
+ADD,class,BCSO:0664,(new row),,Neuroendocrine signalling,"Brain-body interface: hypothalamic releasing hormones, posterior pituitary, adrenal medulla."
+ADD,class,BCSO:0665,(new row),,Pre-receptor regulation,Deiodinases and 11-beta-HSD let tissues tune a global hormone locally; explains tissue-specific excess or deficit.
+ADD,class,BCSO:0666,(new row),,Pulsatile signalling,GnRH continuous vs pulsatile delivery gives opposite effects; frequency coding matters for dosing logic.
+ADD,class,BCSO:0667,(new row),,Surface receptor,Distinguishes fast non-genomic actions (seconds-minutes) from slow programme changes; governs onset and offset reasoning.
+ADD,class,BCSO:0668,(new row),,Attention,Inattention is the cardinal feature of delirium; selection is how capacity limits are managed.
+ADD,class,BCSO:0669,(new row),,Credit assignment,Determines whether learning is correct across time and depth; eligibility traces and backpropagation solve it.
+ADD,class,BCSO:0670,(new row),,Generalization,Measures whether learning is useful beyond training; overgeneralization is a failure mode (e.g. fear generalization).
+ADD,class,BCSO:0671,(new row),,Internal model,"Underlies prediction, planning, motor control and predictive coding; distinct from an explicit Causal model artifact."
+ADD,class,BCSO:0672,(new row),,Learning,Central process of intelligence; distinct from Adaptation because learned change can be harmful or neutral.
+ADD,class,BCSO:0673,(new row),,Memory trace,"Needed to refer to the stored content that is consolidated, retrieved, updated or lost."
+ADD,class,BCSO:0674,(new row),,Metacognitive monitoring,Enables knowing what one does not know; impaired insight (anosognosia) is a failure mode.
+ADD,class,BCSO:0675,(new row),,Plasticity,"Substrate-level capacity for change that learning, recovery and maladaptation all realize; distinct from outcome-oriented Adaptability."
+ADD,class,BCSO:0676,(new row),,Precision weighting,Mechanistic account of attention and of aberrant inference in psychosis and autism.
+ADD,class,BCSO:0677,(new row),,Prediction error,"Unifying teaching signal of predictive coding, RL and error-driven learning; differs from Control error, which compares against a desired reference."
+ADD,class,BCSO:0678,(new row),,Reinforcement learning,"Lets a system acquire goal-directed behaviour from reward, the basis of motivated behaviour and addiction."
+ADD,class,BCSO:0679,(new row),,Representation,"Everything downstream (encoding, memory, prediction) presupposes something that carries information about the world."
+ADD,class,BCSO:0680,(new row),,Associative learning,Core mechanism linking contingency detection to behaviour; basis of conditioned responses and drug cue reactivity.
+ADD,class,BCSO:0681,(new row),,Awareness,Separates arousal without awareness (unresponsive wakefulness) from minimally conscious states; used only as clinically assessed.
+ADD,class,BCSO:0682,(new row),,Coding scheme,Distinguishes what is represented from how; needed to compare biological and artificial formats.
+ADD,class,BCSO:0683,(new row),,Consolidation,Explains time-limited vulnerability of new memories and the role of sleep.
+ADD,class,BCSO:0684,(new row),,Encoding,Entry point of the learning-memory lifecycle; encoding failure is a distinct amnesia mechanism.
+ADD,class,BCSO:0685,(new row),,Episodic memory,"Supports recall of what happened when, autobiographical continuity and case-based reasoning; early failure in Alzheimer disease."
+ADD,class,BCSO:0686,(new row),,Error-driven learning,"Supervised-like learning, e.g. cerebellar motor adaptation via climbing-fibre error signals."
+ADD,class,BCSO:0687,(new row),,Evidence accumulation,Basis of perceptual decision models (drift-diffusion); slowed in fatigue and delirium.
+ADD,class,BCSO:0688,(new row),,Executive control,"Umbrella for inhibition, updating and shifting (Miyake/Diamond); fails in frontal syndromes and delirium."
+ADD,class,BCSO:0689,(new row),,Exploration,"Balances the exploration-exploitation trade-off; reduced in anhedonia, excessive in some impulsivity states."
+ADD,class,BCSO:0690,(new row),,Extinction,"Explains spontaneous recovery and renewal, the cognitive analogue of relapse."
+ADD,class,BCSO:0691,(new row),,Forgetting,Adaptive (pruning outdated information) and pathological; needed for memory lifecycle completeness.
+ADD,class,BCSO:0692,(new row),,Habit,Model-free control; compulsion and addiction as habit dominance.
+ADD,class,BCSO:0693,(new row),,Habituation,Filters irrelevant input; distinguishes learned decrement from Tolerance and fatigue.
+ADD,class,BCSO:0694,(new row),,Homeostatic plasticity,Stabilizes learning against runaway Hebbian positive feedback; links plasticity to Homeostatic regulation.
+ADD,class,BCSO:0695,(new row),,Inhibitory control,Impulsivity and disinhibition are core clinical failure modes.
+ADD,class,BCSO:0696,(new row),,Interference,Names the stability-plasticity failure shared by brains and neural networks.
+ADD,class,BCSO:0697,(new row),,Memory system,Allows dissociable failure (amnesia vs procedural loss) and modular memory design.
+ADD,class,BCSO:0698,(new row),,Metaplasticity,Explains sliding thresholds (BCM) and history-dependent learning; target of modulatory and pharmacological control of learning.
+ADD,class,BCSO:0699,(new row),,Motivational state,"Hunger, thirst, fatigue and hormonal state reweight goals; apathy and compulsion as failures."
+ADD,class,BCSO:0700,(new row),,Offline processing state,"Sleep as a core lifecycle state; deprivation impairs learning, attention and safety."
+ADD,class,BCSO:0701,(new row),,Planning,Goal-directed (model-based) control; distinct from stored intervention sequences.
+ADD,class,BCSO:0702,(new row),,Plasticity rule,Makes the mechanism of learning explicit and comparable across substrates.
+ADD,class,BCSO:0703,(new row),,Predictive coding,"Candidate canonical cortical computation linking perception, learning and attention."
+ADD,class,BCSO:0704,(new row),,Procedural memory,Supports automatized behaviour; often spared in amnesia.
+ADD,class,BCSO:0705,(new row),,Reinforcement signal,Separates experienced reward from declared utility; reward signals can be hijacked by drugs or reward hacking.
+ADD,class,BCSO:0706,(new row),,Replay,Mechanism linking sleep to memory consolidation.
+ADD,class,BCSO:0707,(new row),,Retrieval,Distinguishes storage failure from access failure in amnesia and forgetting.
+ADD,class,BCSO:0708,(new row),,Reward prediction error,Dopaminergic teaching signal; key bridge from pharmacology (dopaminergic drugs) to learning.
+ADD,class,BCSO:0709,(new row),,Salience,Drives bottom-up attention and learning priority; aberrant salience is a model of psychosis.
+ADD,class,BCSO:0710,(new row),,Semantic memory,Supports knowledge reuse; degraded selectively in semantic dementia.
+ADD,class,BCSO:0711,(new row),,Structural plasticity,"Covers synaptogenesis, pruning and neurogenesis, central in development and recovery after injury."
+ADD,class,BCSO:0712,(new row),,Unsupervised learning,"Forms representations (receptive fields, categories) before any task."
+ADD,class,BCSO:0713,(new row),,Value estimate,Basis of choice in RL and of motivational salience.
+ADD,class,BCSO:0714,(new row),,Vigilance,Vigilance decrement is a key fatigue and safety failure mode.
+ADD,class,BCSO:0715,(new row),,Working memory,"Capacity bottleneck of cognition; first function lost under load, fatigue and delirium."
+ADD,class,BCSO:0716,(new row),,Chunking,Explains expertise and capacity extension under a fixed working-memory limit.
+ADD,class,BCSO:0717,(new row),,Non-associative sensitization,"Explains heightened responsiveness after threat, central sensitization in pain, kindling."
+ADD,class,BCSO:0718,(new row),,Pattern completion,Associative recall; over-completion produces false memories.
+ADD,class,BCSO:0719,(new row),,Pattern separation,Hippocampal computation preventing confusion of similar episodes.
+ADD,class,BCSO:0720,(new row),,Reconsolidation,Target of memory-updating therapies (e.g. PTSD) and of pharmacological blockade.
+ADD,class,BCSO:0721,(new row),,Set shifting,Perseveration is a measurable failure mode.
+ADD,class,BCSO:0722,(new row),,Supply–demand matching,"Perfusion autoregulation, functional hyperaemia, ventilation-perfusion matching."
+ADD,class,BCSO:0723,(new row),,Active transport,"Pumps create and maintain gradients; major drug targets (Na/K-ATPase, proton pump)."
+ADD,class,BCSO:0724,(new row),,Ageing,Geroscience; age-dependent pharmacology; distinguishes normal decline from pathological progression (BCSO:0090).
+ADD,class,BCSO:0725,(new row),,Checkpoint,Cell-cycle and developmental checkpoints; failure linked to cancer and maldevelopment.
+ADD,class,BCSO:0726,(new row),,Component quality control,"Proteostasis, DNA repair, autophagy; decline drives ageing."
+ADD,class,BCSO:0727,(new row),,Developmental process,Embryogenesis through maturation; developmental pharmacology and teratology.
+ADD,class,BCSO:0728,(new row),,Differentiation,"Cell fate, tissue specialization, reprogramming."
+ADD,class,BCSO:0729,(new row),,Encoded specification,Genome-level reasoning: what a system can build versus what it is currently doing; basis for heritability and variant effects.
+ADD,class,BCSO:0730,(new row),,Expression process,Gene expression: links specification to realized function; drugs and hormones act largely by changing expression.
+ADD,class,BCSO:0731,(new row),,Expression regulation,"Transcriptional and post-transcriptional control; mechanism for differentiation, adaptation and hormone action."
+ADD,class,BCSO:0732,(new row),,Growth,"Childhood growth, tissue hypertrophy and hyperplasia; growth-factor and hormone effects."
+ADD,class,BCSO:0733,(new row),,Heritable expression state,"Epigenetics: cell identity memory, developmental programming, environmental imprinting, ageing clocks."
+ADD,class,BCSO:0734,(new row),,Metabolism,"Energy and substrate flow underlies every function; target of hormones, nutrition and many drugs."
+ADD,class,BCSO:0735,(new row),,Regulated component elimination,"Apoptosis and related programmed death: a defense and maintenance act, not just failure."
+ADD,class,BCSO:0736,(new row),,Reproduction,"Reproductive lifecycle, pregnancy, inheritance."
+ADD,class,BCSO:0737,(new row),,Resident community,Microbiome as a functional organ; colonization resistance; metabolism of drugs.
+ADD,class,BCSO:0738,(new row),,Self-maintaining unit,"Cell theory: smallest unit of life; the repeating unit across tissue, organ and organism."
+ADD,class,BCSO:0739,(new row),,Specification variant,"Germline/somatic variation, polymorphism and pharmacogenomic reasoning need a neutral variant class."
+ADD,class,BCSO:0740,(new row),,Symbiotic relation,"Host-microbiome, mitochondria origin; drug-microbiome interactions."
+ADD,class,BCSO:0741,(new row),,Transport,"Membrane transport, convective circulation, axonal transport; drug distribution."
+ADD,class,BCSO:0742,(new row),,Turnover,"Protein, cell and bone turnover; half-life reasoning; drug effects on synthesis or degradation."
+ADD,class,BCSO:0743,(new row),,Division cycle,Cell cycle; target of antiproliferatives; tissue renewal.
+ADD,class,BCSO:0744,(new row),,Functional age,Biological age clocks guide prevention and anti-ageing interventions.
+ADD,class,BCSO:0745,(new row),,Recombination,Meiosis and genetic diversity; immune receptor generation.
+ADD,class,BCSO:0746,(new row),,Defense-induced damage,"Immunopathology, cytokine storm, sepsis organ injury: the defense becomes the hazard."
+ADD,class,BCSO:0747,(new row),,Repair,Structure-level restoration; Recovery process BCSO:0157 is function-level.
+ADD,class,BCSO:0748,(new row),,Resolution,"Resolution is a programmed off-switch, distinct from functional recovery; target of pro-resolving pharmacology."
+ADD,class,BCSO:0749,(new row),,Self-nonself discrimination,Foundational immune competency; failure yields autoimmunity or immune evasion.
+ADD,class,BCSO:0750,(new row),,Adaptive defense,"Specific, learned immunity; basis of vaccination and immune memory."
+ADD,class,BCSO:0751,(new row),,Chronic defense activation,"Chronic inflammation underlies fibrosis, atherosclerosis, neoplasia and degeneration."
+ADD,class,BCSO:0752,(new row),,Clonal selection,Mechanism of adaptive response and affinity maturation.
+ADD,class,BCSO:0753,(new row),,Damage-associated signal,"DAMPs and danger theory: lets defenses respond to harm, not only to foreignness."
+ADD,class,BCSO:0754,(new row),,Defense checkpoint,Immune checkpoints and regulatory cells; target of checkpoint-inhibitor pharmacology.
+ADD,class,BCSO:0755,(new row),,Defense deficiency,"Primary and secondary immunodeficiency, including drug-induced immunosuppression."
+ADD,class,BCSO:0756,(new row),,Defense evasion,Pathogen and tumour immune escape; record BCSO:0294 excludes these non-agentive cases.
+ADD,class,BCSO:0757,(new row),,Defense memory,Immunological memory; explains reinfection outcomes and vaccine effect.
+ADD,class,BCSO:0758,(new row),,Infection,Infection dynamics stage; host damage depends on replicator and host response jointly.
+ADD,class,BCSO:0759,(new row),,Inflammatory response,Hub of acute response to every injury type; links injury to repair.
+ADD,class,BCSO:0760,(new row),,Innate defense,First-line immunity; sets the time-to-response floor.
+ADD,class,BCSO:0761,(new row),,Invasive replicator,Generic pathogen class; separates replication dynamics from static hazards.
+ADD,class,BCSO:0762,(new row),,Regeneration,Ideal repair outcome; target of regenerative medicine.
+ADD,class,BCSO:0763,(new row),,Regenerative reserve,Stem and progenitor pools; depletion limits regeneration in ageing.
+ADD,class,BCSO:0764,(new row),,Remodeling,Cardiac and vascular remodeling; can be adaptive or maladaptive.
+ADD,class,BCSO:0765,(new row),,Self-directed defense,Autoimmunity as a lifecycle pathology class.
+ADD,class,BCSO:0766,(new row),,Self-tolerance,Distinct from pharmacological Tolerance BCSO:0076 (reduced response from repeated exposure); needed for autoimmunity reasoning.
+ADD,class,BCSO:0767,(new row),,Substitutive repair,Scar formation; source of residual deficit.
+ADD,class,BCSO:0768,(new row),,Threat-associated pattern,PAMPs: the recognition basis of innate defense.
+ADD,class,BCSO:0769,(new row),,Virulence,"Damage-response framework: virulence is relational, not intrinsic."
+ADD,class,BCSO:0770,(new row),,Debris clearance,Phagocytosis and efferocytosis; failure maintains inflammation.
+ADD,class,BCSO:0771,(new row),,Defense hypersensitivity,Allergy and hypersensitivity: miscalibrated threat estimation rather than a real threat.
+ADD,class,BCSO:0772,(new row),,Detector repertoire,Repertoire breadth governs coverage of novel threats and immunosenescence.
+ADD,class,BCSO:0773,(new row),,Fibrosis,"Final common pathway of chronic organ injury (liver, lung, kidney, heart)."
+ADD,class,BCSO:0774,(new row),,Activity limitation,"ICF person-level layer; impairment does not map one-to-one onto task failure (compensation, redundancy)."
+ADD,class,BCSO:0775,(new row),,Impairment,ICF body-level layer; separates component faults from task-level and role-level consequences.
+ADD,class,BCSO:0776,(new row),,Participation restriction,ICF societal-level loss; makes rehabilitation goals and disability outcomes assessable beyond impairment.
+ADD,class,BCSO:0777,(new row),,Population,Denominator for every epidemiological measure; BCSO names populations only in definitions.
+ADD,class,BCSO:0778,(new row),,Prevalence,Burden measure for chronic care and planning.
+ADD,class,BCSO:0779,(new row),,Susceptibility,Defines population at risk and the target of primary prevention; predisposing factor (BCSO:0084) modifies it but is not it.
+ADD,class,BCSO:0780,(new row),,Accommodation,Environmental route to restored function distinct from treating the impairment or compensating internally.
+ADD,class,BCSO:0781,(new row),,Acquired protection,"Immunity, its waning and boosting."
+ADD,class,BCSO:0782,(new row),,Barrier,ICF qualifier; needed to localize disability to environment rather than to the agent.
+ADD,class,BCSO:0783,(new row),,Contextual factor,ICF contextual factors explain the capacity–performance gap and are the target of accommodation.
+ADD,class,BCSO:0784,(new row),,Determinant,Population thinking requires causes of incidence as well as causes of cases (Rose).
+ADD,class,BCSO:0785,(new row),,Disability,ICF/UN CRPD biopsychosocial model; needed so loss is not attributed only to the agent.
+ADD,class,BCSO:0786,(new row),,Facilitator,ICF qualifier; supports reasoning about environmental remedies.
+ADD,class,BCSO:0787,(new row),,Incidence,Core occurrence measure; target of primary prevention.
+ADD,class,BCSO:0788,(new row),,Outcome disparity,Descriptive base for equity analysis.
+ADD,class,BCSO:0789,(new row),,Participation,ICF societal layer; rehabilitation (BCSO:0159) names participation in its definition but no class carries it.
+ADD,class,BCSO:0790,(new row),,Population at risk,Correct denominator for incidence.
+ADD,class,BCSO:0791,(new row),,Population immunity,Herd immunity; justifies coverage targets.
+ADD,class,BCSO:0792,(new row),,Population-level intervention,"Rose population strategy, policy and environmental change."
+ADD,class,BCSO:0793,(new row),,Primary prevention,Classic level; reduces new cases.
+ADD,class,BCSO:0794,(new row),,Protective priming,Abstraction of immunization/vaccination.
+ADD,class,BCSO:0795,(new row),,Quaternary prevention,Guards against iatrogenic harm from excess intervention (Jamoulle).
+ADD,class,BCSO:0796,(new row),,Reproduction number,Threshold R=1 governs growth versus decline of transmission.
+ADD,class,BCSO:0797,(new row),,Screening,Core secondary-prevention process (Wilson–Jungner; UK NSC).
+ADD,class,BCSO:0798,(new row),,Secondary prevention,Grounds screening and early treatment.
+ADD,class,BCSO:0799,(new row),,Self-management,Chronic care relies chiefly on what the person does between encounters.
+ADD,class,BCSO:0800,(new row),,Subpopulation,"Needed for stratified risk, equity and high-risk strategies."
+ADD,class,BCSO:0801,(new row),,Surveillance,Population monitoring loop (WHO/CDC); observation act (BCSO:0236) is a single act.
+ADD,class,BCSO:0802,(new row),,Terminal phase,Switches the objective function from cure to palliation; needed to reason about futility.
+ADD,class,BCSO:0803,(new row),,Tertiary prevention,Links prevention to rehabilitation and chronic care.
+ADD,class,BCSO:0804,(new row),,Transmission,Infectious and social contagion; cascade (BCSO:0091) is within one system.
+ADD,class,BCSO:0805,(new row),,Viability cessation,Death is the lifecycle endpoint; BCSO has a viability envelope but no terminal event.
+ADD,class,BCSO:0806,(new row),,Detectable preclinical phase,Defines the window that screening exploits and the source of lead time.
+ADD,class,BCSO:0807,(new row),,Health promotion,Ottawa Charter salutogenic orientation; distinct from risk reduction.
+ADD,class,BCSO:0808,(new row),,Outbreak,Trigger for public health response.
+ADD,class,BCSO:0809,(new row),,Primordial prevention,Most upstream prevention level; acts before risk factors exist.
+ADD,class,BCSO:0810,(new row),,Structural determinant,CSDH framework; root of inequity.
+ADD,class,BCSO:0811,(new row),,Dataset shift,Explains model drift and transport failure.
+ADD,class,BCSO:0812,(new row),,Knowledge claim,"Unit of accumulated knowledge; hypotheses become claims when accepted, and claims are what guidelines and models consume."
+ADD,class,BCSO:0813,(new row),,Knowledge update,Core of the learning stage: how knowledge changes; includes retraction and unlearning.
+ADD,class,BCSO:0814,(new row),,Model validation,Determines whether a model's claims can be trusted.
+ADD,class,BCSO:0815,(new row),,Predictive performance,"Required for validation, drift detection and updating."
+ADD,class,BCSO:0816,(new row),,Safety signal,Detects unknown harms after deployment.
+ADD,class,BCSO:0817,(new row),,Study,Organising unit of evidence generation.
+ADD,class,BCSO:0818,(new row),,Epistemic status,Lets the system distinguish what is known from what is hypothesised and track change in standing.
+ADD,class,BCSO:0819,(new row),,Evidence surveillance,Underpins living guidelines and living reviews.
+ADD,class,BCSO:0820,(new row),,Experimental study,Strongest basis for causal identification; contrasts with observational evidence.
+ADD,class,BCSO:0821,(new row),,Falsification test,Discriminates surviving from refuted hypotheses; basis of scientific error correction.
+ADD,class,BCSO:0822,(new row),,Guideline,Main vehicle for codified practice knowledge and its update.
+ADD,class,BCSO:0823,(new row),,Hypothesis generation,Discovery starts by proposing explanations; currently only evaluation is modelled.
+ADD,class,BCSO:0824,(new row),,Innovation pipeline,Links discovery to practice; frame for drug/device/AI development.
+ADD,class,BCSO:0825,(new row),,Invention,Mission's 'future invention' needs an explicit object.
+ADD,class,BCSO:0826,(new row),,Knowledge base version,Accumulation requires reproducible snapshots; decisions must cite which knowledge state they used.
+ADD,class,BCSO:0827,(new row),,Knowledge implementation,Efferent arm of LHS; knowledge-to-practice gap.
+ADD,class,BCSO:0828,(new row),,Learning cycle,The learning health system loop; ties the lifecycle into a closed learning circuit.
+ADD,class,BCSO:0829,(new row),,Meta-analysis,Quantitative accumulation of evidence.
+ADD,class,BCSO:0830,(new row),,Model development,First stage of model lifecycle.
+ADD,class,BCSO:0831,(new row),,Model updating,Closes model lifecycle loop.
+ADD,class,BCSO:0832,(new row),,Observational study,Most real-world and post-market knowledge comes from observational data.
+ADD,class,BCSO:0833,(new row),,Overfitting,Main failure of learned knowledge; motivates validation.
+ADD,class,BCSO:0834,(new row),,Post-deployment surveillance,"Post-market learning (Phase IV, pharmacovigilance, model monitoring)."
+ADD,class,BCSO:0835,(new row),,Recommendation,Translates knowledge into practice; graded and updatable unlike a fixed rule.
+ADD,class,BCSO:0836,(new row),,Recommendation strength,Distinct from evidence certainty; drives how strictly practice follows advice.
+ADD,class,BCSO:0837,(new row),,Replication attempt,Replication determines whether a claim's epistemic status should rise or fall.
+ADD,class,BCSO:0838,(new row),,Research question,"Anchors study design, synthesis and guideline questions; enables question-driven retrieval."
+ADD,class,BCSO:0839,(new row),,Study design,Design determines which biases are controlled and which estimands are identifiable.
+ADD,class,BCSO:0840,(new row),,Study protocol,"Required for reproducibility, appraisal and adaptive-rule prespecification."
+ADD,class,BCSO:0841,(new row),,Systematic review,Primary mechanism of knowledge accumulation across studies.
+ADD,class,BCSO:0842,(new row),,Testable prediction,Makes falsifiability explicit; links hypotheses to tests.
+ADD,class,BCSO:0843,(new row),,Unmet need,Motivates research questions and invention.
+ADD,class,BCSO:0844,(new row),,Adaptive design,Learning within a study; parent of platform designs.
+ADD,class,BCSO:0845,(new row),,Endpoint hierarchy,Distinguishes confirmatory from supportive results.
+ADD,class,BCSO:0846,(new row),,External validation,Tests transportability of learned knowledge.
+ADD,class,BCSO:0847,(new row),,Masking,Controls performance and detection bias.
+ADD,class,BCSO:0848,(new row),,Preregistration,Separates confirmatory from exploratory findings; prevents hindsight bias.
+ADD,class,BCSO:0849,(new row),,Readiness level,Positions inventions in the pipeline and gates investment.
+ADD,class,BCSO:0850,(new row),,Single-unit trial design,Individual-level learning for personalisation.
+ADD,class,BCSO:0851,(new row),,Stage-gate decision,Disciplines advancement through development phases.
+ADD,class,BCSO:0852,(new row),,Balance relation,"Formalises fluid balance, nitrogen balance, mass-balance PK and resource reserve dynamics (BCSO:0055, BCSO:0056)."
+ADD,class,BCSO:0853,(new row),,Flux,"Needed for transport, exchange, metabolic flux and mass balance."
+ADD,class,BCSO:0854,(new row),,Signal,"General parent of reference signal BCSO:0028 and of hormonal, neural and instrument signals; complement of noise BCSO:0107."
+ADD,class,BCSO:0855,(new row),,Algorithm,"Generalises clinical algorithms, measurement procedures BCSO:0244 and decision rules BCSO:0273 as executable specifications."
+ADD,class,BCSO:0856,(new row),,Capacitance,"With conductance gives time constants BCSO:0228; explains compliance, volume reserve and storage."
+ADD,class,BCSO:0857,(new row),,Catalysis,Enzymes govern all metabolic rates and are major drug targets; rate control without stoichiometric cost.
+ADD,class,BCSO:0858,(new row),,Communication channel,"Models endocrine, neural, sensory and clinical-handoff channels with distortion and loss."
+ADD,class,BCSO:0859,(new row),,Computation,"Lets neural, molecular, cellular and clinical information processing be compared with machine computation."
+ADD,class,BCSO:0860,(new row),,Conductance,"Supports reasoning about vascular, airway, renal, membrane and diffusional resistance."
+ADD,class,BCSO:0861,(new row),,Conserved quantity,"Enables mass, fluid, charge and energy accounting; detects implausible records and models."
+ADD,class,BCSO:0862,(new row),,Driving force,"Unifies pressure gradients, concentration gradients, membrane potentials and osmotic forces."
+ADD,class,BCSO:0863,(new row),,Entropy,"Basis for information gain BCSO:0131, translation loss BCSO:0214 and thermodynamic irreversibility."
+ADD,class,BCSO:0864,(new row),,Error correction,"DNA repair, kinetic proofreading and double-checking in care workflows."
+ADD,class,BCSO:0865,(new row),,Free energy,"Determines binding affinity, reaction direction and metabolic work; required for precise pharmacology and bioenergetics."
+ADD,class,BCSO:0866,(new row),,Mutual information,Defines information gain and translation loss precisely; detects dependence without linearity assumptions.
+ADD,class,BCSO:0867,(new row),,Potential landscape,"Unifies energy, epigenetic (Waddington) and fitness landscapes; supports reasoning about barriers to recovery."
+ADD,class,BCSO:0868,(new row),,Reaction,"Base for metabolism, drug metabolism and signalling networks as reaction networks."
+ADD,class,BCSO:0869,(new row),,Stochastic process,"Models disease progression, arrivals, molecular noise and uncertain trajectories."
+ADD,class,BCSO:0870,(new row),,Synchronization,"Underlies circadian entrainment, pacemaker capture and pathological neural synchrony."
+ADD,class,BCSO:0871,(new row),,Activation barrier,Explains rate control by catalysis and the persistence of pathological states; links kinetics to dynamics.
+ADD,class,BCSO:0872,(new row),,Channel capacity,"Bounds how much signalling, sensing or documentation can convey; explains information bottlenecks."
+ADD,class,BCSO:0873,(new row),,Compression,Explains efficient coding in sensory systems and clinical summarisation with translation loss BCSO:0214.
+ADD,class,BCSO:0874,(new row),,Computational complexity,"Sets feasibility limits on diagnostic search, scheduling and biological computation cost."
+ADD,class,BCSO:0875,(new row),,Dissipation,"Explains energetic cost of maintaining homeostasis, signalling fidelity and repair."
+ADD,class,BCSO:0876,(new row),,Markov process,Basis of multi-state disease and cost-effectiveness models and of Markov decision processes.
+ADD,class,BCSO:0877,(new row),,Rate law,"Required for kinetics, PK elimination order, enzyme saturation and progression modelling."
+ADD,class,BCSO:0878,(new row),,Resonance,"Explains frequency-dependent responses (pulsatile dosing, stimulation therapies, pressure oscillations)."
+ADD,class,BCSO:0879,(new row),,State machine,"Models care pathways, protocols, record lifecycles and cell-state transitions as discrete systems."
+ADD,class,BCSO:0880,(new row),,Thermodynamic equilibrium,Contrast class: living function requires departure from equilibrium; defines binding and chemical equilibrium constants.
+RC-2.3 C051,class,BCSO:0211,parent,Requirement,BCSO:0446,parent moved to a class added in RC-3.0
+RC-2.3 C089,relation,BCSOR:101,(new row),,derived from / derivation of,"Relates an information artifact to the inputs it was computed, interpreted or operationalized from."
+RC-2.3 C090,relation,BCSOR:102,(new row),,indicator of / indicated by,Relates a measured or derived quantity to the state or target it stands in for.
+RC-2.3 C091,relation,BCSOR:103,(new row),,is about / subject of,"Relates an information artifact to what it describes, proposes or applies to."
+RC-2.3 C092,relation,BCSOR:104,(new row),,assesses / assessed by,Relates an assessment to the realized outcome it evaluates (A46).
+RC-2.3 C093,relation,BCSOR:105,(new row),,triggers / triggered by,"Relates an initiating occurrence to the transition or action it starts, without asserting full causation."
+RC-2.3 C094,relation,BCSOR:106,(new row),,satisfies,Relates a subject to a requirement or criterion it meets.
+RC-2.3 C094,relation,BCSOR:107,(new row),,violates,Relates a subject to a requirement or criterion it fails to meet.
+RC-2.3 C095,relation,BCSOR:108,(new row),,has horizon,"Relates a prediction, decision or scope to the time horizon over which it holds."
+RC-2.3 C096,relation,BCSOR:109,(new row),,has phase / phase of,Relates a process to an ordered interval within it.
+RC-2.3 C097,relation,BCSOR:110,(new row),,bears role / role of,Relates a bearer to a role it holds in a declared context.
+RC-2.3 C098,relation,BCSOR:111,(new row),,inhibits / inhibited by,"Relates a factor to a process or capacity it impedes or defeats, under a declared model."
+RC-2.3 C099,relation,BCSOR:112,(new row),,tests / tested by,Relates a test or check to what it evaluates.
+RC-2.3 C100,relation,BCSOR:113,(new row),,defined against / reference for,"Relates a capacity or reserve to the demand it is measured against, and a demand to the function that imposes it (A06)."
+RC-2.3 C101,relation,BCSOR:114,(new row),,realizes class / realized by,"Relates a target-domain item to the BCSO concept, mechanism or threat it instantiates."
+RC-2.3 C102,relation,BCSOR:115,(new row),,gates / gated by,Relates a check to the action it must pass before execution.
+RC-2.3 C103,relation,BCSOR:116,(new row),,conditions on,"Relates an analysis or mechanism to a variable it adjusts for, stratifies on or selects on."
+RC-2.3 C104,relation,BCSOR:117,(new row),,has quality / quality of,Relates a bearer to a quality that inheres in it.
+RC-2.3 C105,relation,BCSOR:118,(new row),,has member / member of,Non-mereological membership in a set or listing.
+RC-2.3 C106,relation,BCSOR:119,(new row),,explained by,Relates a counterexample to the validity limit that accounts for it.
+RC-3.0 modulation chain,relation,BCSOR:120,(new row),,binds / bound by,Relates an agent to the target or site it associates with; binding alone asserts no functional consequence.
+RC-3.0 modulation chain,relation,BCSOR:121,(new row),,modulates / modulated by,"Relates a modulator to the function whose gain, sensitivity, threshold or set point it changes without supplying the function."
+RC-3.0 modulation chain,relation,BCSOR:122,(new row),,acts at / site of action of,Relates an agent to the target interaction through which its effect is initiated (mechanism of action).
+RC-3.0 modulation chain,relation,BCSOR:123,(new row),,administered by route / route of,Relates a delivery of an agent to the route by which it enters the system.
+RC-3.0 modulation chain,relation,BCSOR:124,(new row),,transformed into / formed from,Relates a parent agent to the product a biotransformation or processing step forms from it.
+RC-3.0 modulation chain,relation,BCSOR:125,(new row),,has exposure / exposure of,Relates a system or site to the exposure it receives from an agent over a declared interval.
+RC-3.0 Tier 1 gate: pressor and beta-blocker case test,relation,BCSOR:126,(new row),,counteracts / counteracted by,"Relates a mechanism of action or intervention to the maintained causal mechanism (or mechanism hypothesis) whose effect it is chosen to oppose; asserts the mechanistic rationale, not an achieved effect (P018)."
+RC-2.3,predicate,P002,definition,"FunctionWithinTarget(Z_t,Profile) AND DeficitPersists(Z_t) AND CompensationActive(Z_t).","FunctionWithinTarget(Z_t,Profile) AND DeficitPersists(Z_t) AND CompensationActive(Z_t). DeficitPersists(Z_t): a declared Dysfunction (BCSO:0078) or Resource deficit (BCSO:0057) that the compensation offsets is still present; the profile states which. CompensationActive(Z_t): internal compensation (BCSO:0065) is active; external support (BCSO:0136) does not count as compensation unless the profile says so.",RC-2.3 correction to the predicate table
+RC-2.3,predicate,P002,source_basis,BCSO:0065; BCSO:0092,BCSO:0065,RC-2.3 correction to the predicate table
+RC-2.3,predicate,P003,definition,"Compensated(Z_t,Profile) AND ControlEffortAboveBaseline(Z_t) AND (ReserveBelowFloor(Z_t) OR BurdenAboveCeiling(Z_t) OR AdverseSustainabilityTrend(Z_t)).","Compensated(Z_t,Profile) AND ControlEffortAboveBaseline(Z_t) AND (ReserveBelowFloor(Z_t) OR BurdenAboveCeiling(Z_t) OR AdverseSustainabilityTrend(Z_t)). ControlEffortAboveBaseline is assessed on profile-named channels, not a single proxy. A fall in an effort proxy at a step where Decompensated(Z_t-1, Z_t, Profile) is TRUE SHALL NOT be read as strain resolving.",RC-2.3 correction to the predicate table
+RC-2.3,predicate,P003,source_basis,BCSO:0050; BCSO:0069; BCSO:0072; BCSO:0073,BCSO:0050; BCSO:0069; BCSO:0072; BCSO:0073; BCSO:0042,RC-2.3 correction to the predicate table
+RC-2.3,predicate,P008,source_basis,BCSO:0211,BCSO:0211; BCSO:0446,RC-2.3 correction to the predicate table
+RC-2.3,predicate,P017,source_basis,BCSO:0150; BCSO:0114,BCSO:0150; BCSO:0114; BCSO:0437,RC-2.3 correction to the predicate table
+RC-2.3,predicate,P018,definition,The intervention target and rationale are explicitly linked to a maintained mechanism or policy relation whose evidence and action threshold satisfy the profile; proxy improvement alone is insufficient.,The intervention target and rationale are explicitly linked to a maintained mechanism or policy relation whose evidence and decision threshold (BCSO:0130) satisfy the profile; proxy improvement alone is insufficient.,RC-2.3 correction to the predicate table

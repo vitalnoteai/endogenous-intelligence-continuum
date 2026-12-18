@@ -31,9 +31,10 @@ def build():
             edges.append({"source": cid, "relation": link["relation"], "relation_label": relations.get(link["relation"], {}).get("label", "UNKNOWN"), "target": link["target"], "note": link["note"]})
     upper = sorted({e["target"] for e in edges if e["target"].startswith("UPPER:")})
     return {
-        "description": "BCSO development-layer connection graph generated from records/. Non-normative; frozen RC-2.2 plus the RC-3.0 draft layer in release_rc3/.",
-        "frozen_core": "BCSO-UBSRL-RC-2.2",
-        "release_layer": "RC-3.0-draft",
+        "description": "BCSO development-layer connection graph generated from records/. Non-normative; built over the canonical RC-3.0 release in release/RC-3.0/.",
+        "release": "BCSO-UBSRL-RC-3.0",
+        "supersedes": "BCSO-UBSRL-RC-2.2 (archived in archive/RC-2.2/)",
+        "release_layer": "RC-3.0",
         "node_count": len(nodes),
         "edge_count": len(edges),
         "nodes": nodes,
