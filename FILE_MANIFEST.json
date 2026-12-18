@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 371,
+  "file_count": 396,
   "files": [
     {
       "path": ".gitattributes",
@@ -1837,6 +1837,131 @@
       "path": "07_Development_Program/workflow.py",
       "sha256": "135ad5594da172f70ecac59c7f064198d8757f3853f47ae0cb8fc0ccc713ea4e",
       "bytes": 7702
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/TEMPLATE.md",
+      "sha256": "80f1d59276012cd92ebfa67df05170634e128bf615515a9458d7577d3f33fa48",
+      "bytes": 7080
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/A_constraints_v2.2.csv",
+      "sha256": "53fae4a81066479bcd17fe6589e1eb57a513d254b48e4be22a183a29c0a618ba",
+      "bytes": 9952
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/BCSOR_relations_v2.2.csv",
+      "sha256": "f6b0f39505861517635bd05dcaa1879927827e24d35f2e2f46cdf69b856784ee",
+      "bytes": 15974
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/BCSO_classes_v2.2.csv",
+      "sha256": "128d65635fc826a6a2eeb9de45e9c8b7c62ea685e334c555a5583df2d8379ec3",
+      "bytes": 56331
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/CM_levels_v2.2.csv",
+      "sha256": "1f6e54c0da6746cce89993ede851e6a1563380a02b2cbd674e1244349ddc4e47",
+      "bytes": 1359
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/Mapping_kinds_v2.2.csv",
+      "sha256": "d0241684e35642be70a0896592084f1b7fc781a9a22733368437cd32c83ea345",
+      "bytes": 1773
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/PROVENANCE.md",
+      "sha256": "93f2b2a8f117dd3aaab89af5f89aa5e5a049101e79fe0a8749ffc2dc04896d9a",
+      "bytes": 560
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/TM_levels_v2.2.csv",
+      "sha256": "41bc8c446e4a3cb4ee20e21a607dac6420e560746fade2e06b4ed4e0ec199ef9",
+      "bytes": 1030
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/UBSRL_predicates_v2.2.csv",
+      "sha256": "d76a4413c877b6d01660db46a4654c6a953327905be033d00d9bfeb4d635fc44",
+      "bytes": 5035
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/graph/bcso_graph.json",
+      "sha256": "863c6c1cf01bd86c84bbb6825563bad0bb3e325c498ff5250055fcb58c3c9dbf",
+      "bytes": 14729
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0001_System.md",
+      "sha256": "6cd00c7ac107f77106056e73eb88d7aee0955587e4bebebc2dbe5af34ee64ac4",
+      "bytes": 12341
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0002_Subsystem.md",
+      "sha256": "f78d34d387e984774a0bf404c79f7881856bcd322a30c522041632383dbdb50d",
+      "bytes": 8161
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0003_Component.md",
+      "sha256": "57e6ecba6b97af1bea7ec30457358174a3e6499b8aec70d553bf4ee45f0c8e8e",
+      "bytes": 6383
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0004_System_boundary.md",
+      "sha256": "de50f36f1a5e17ff7f8a7db7288ff35de3fe2f1611bce785ec196d0d392ee114",
+      "bytes": 7140
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0005_Environment.md",
+      "sha256": "deeb04eb4ab4afff29be56db3834115173df2dcff0ff0f9acf2cae4713cc75f9",
+      "bytes": 6151
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0006_Interface.md",
+      "sha256": "70c5f920070910e8f4642df55e12ed12a4d8979df58da566239fe2847100618f",
+      "bytes": 7184
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0007_Connection.md",
+      "sha256": "cb1e0833d4f0cb4c4e68e9f77c786f9d328bd40292f3b7a108fbe1dc6fa71cf2",
+      "bytes": 5500
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0008_Dependency.md",
+      "sha256": "cc282894f12174f5ba57083547edb76fdef868a7ce164d6225803cf58e5702f5",
+      "bytes": 6360
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0009_Topology.md",
+      "sha256": "b60573f635455959018c86d695bec86c9aa215f19ef9bdc6cb3ce81f60b88026",
+      "bytes": 5385
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0010_Hierarchy_level.md",
+      "sha256": "acea41862b2fa28b3d6af5dd983e3859f69006ce9737e234afd9f952a543c9db",
+      "bytes": 6003
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0011_System_context.md",
+      "sha256": "f8d981bbbaf4be4edab1d0f28dd083a0c9d3aa592566c52a525cf563c44fffc5",
+      "bytes": 6882
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0012_System_architecture.md",
+      "sha256": "55d2a0b4b9341eb122f7be598d800a77d7fb76e22a0894d63b95b0f5405d64be",
+      "bytes": 6291
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/bcso_records.py",
+      "sha256": "5b4d1d73b100ad8e11851cf14ae68f5704611dcea238296e8d84b53214d05ca2",
+      "bytes": 5046
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/build_graph.py",
+      "sha256": "287da1f82afcddbae3bca4a0c63903adc587a3344f11f83d6a86493ca58ada96",
+      "bytes": 2599
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/check_module.py",
+      "sha256": "488d5b36bddae54e66e4c487eddc05f24368e8f9e3a11934043ea0676f4b50c4",
+      "bytes": 9284
     },
     {
       "path": "CHANGELOG.md",

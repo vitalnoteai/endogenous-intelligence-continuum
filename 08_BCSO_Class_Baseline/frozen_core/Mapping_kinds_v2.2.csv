@@ -1,0 +1,9 @@
+kind,meaning,boundary
+identity/reuse,The target uses the same authoritative concept/identifier or a genuinely identical semantic object; no new BCSO duplicate is minted merely for ownership.,Strongest identity claim; requires literal semantic identity. Does not arise from analogy alone.
+equivalence,Source and target are asserted to have equivalent meaning under a declared scope and boundary conditions.,Does not imply biological identity or causal equivalence outside the declared scope.
+subclass,The target construct is asserted to be a narrower kind that falls under the mapped source/neutral class.,Inheritance applies only to semantics valid for the subclass and declared profile.
+structural,"The mapping asserts relevant similarity in topology, composition, dependency, organization, or architecture.","No functional, control, or causal entailment unless separately established."
+functional,"The mapping asserts comparable role, purpose, or input-output behavior.",Functional similarity does not prove the same mechanism or dynamics.
+control,"The mapping asserts comparable regulation, feedback, disturbance-response, stability, reserve, or control organization.",Control similarity is bounded to tested dynamics and does not silently establish causal transport.
+causal/mechanistic,The mapping asserts sufficiently comparable causal organization or intervention-response mechanism in the target domain.,"Requires explicit causal assumptions, target-domain evidence, and the higher consequence controls required by TM/VV/governance."
+heuristic,"The mapping is an analogy used to generate questions, hypotheses, candidate observations, or design exploration.",No decision authority; must not be promoted to functional/control/causal status without evidence.

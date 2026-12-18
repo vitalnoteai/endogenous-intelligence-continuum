@@ -1,0 +1,510 @@
+{
+  "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
+  "frozen_core": "BCSO-UBSRL-RC-2.2",
+  "node_count": 12,
+  "edge_count": 62,
+  "nodes": [
+    {
+      "id": "BCSO:0001",
+      "label": "System",
+      "module": "M01",
+      "record": "records/M01/BCSO_0001_System.md"
+    },
+    {
+      "id": "BCSO:0002",
+      "label": "Subsystem",
+      "module": "M01",
+      "record": "records/M01/BCSO_0002_Subsystem.md"
+    },
+    {
+      "id": "BCSO:0003",
+      "label": "Component",
+      "module": "M01",
+      "record": "records/M01/BCSO_0003_Component.md"
+    },
+    {
+      "id": "BCSO:0004",
+      "label": "System boundary",
+      "module": "M01",
+      "record": "records/M01/BCSO_0004_System_boundary.md"
+    },
+    {
+      "id": "BCSO:0005",
+      "label": "Environment",
+      "module": "M01",
+      "record": "records/M01/BCSO_0005_Environment.md"
+    },
+    {
+      "id": "BCSO:0006",
+      "label": "Interface",
+      "module": "M01",
+      "record": "records/M01/BCSO_0006_Interface.md"
+    },
+    {
+      "id": "BCSO:0007",
+      "label": "Connection",
+      "module": "M01",
+      "record": "records/M01/BCSO_0007_Connection.md"
+    },
+    {
+      "id": "BCSO:0008",
+      "label": "Dependency",
+      "module": "M01",
+      "record": "records/M01/BCSO_0008_Dependency.md"
+    },
+    {
+      "id": "BCSO:0009",
+      "label": "Topology",
+      "module": "M01",
+      "record": "records/M01/BCSO_0009_Topology.md"
+    },
+    {
+      "id": "BCSO:0010",
+      "label": "Hierarchy level",
+      "module": "M01",
+      "record": "records/M01/BCSO_0010_Hierarchy_level.md"
+    },
+    {
+      "id": "BCSO:0011",
+      "label": "System context",
+      "module": "M01",
+      "record": "records/M01/BCSO_0011_System_context.md"
+    },
+    {
+      "id": "BCSO:0012",
+      "label": "System architecture",
+      "module": "M01",
+      "record": "records/M01/BCSO_0012_System_architecture.md"
+    }
+  ],
+  "upper_level_parents": [
+    "UPPER:Entity",
+    "UPPER:Entity aggregate",
+    "UPPER:Information content entity",
+    "UPPER:Relational entity"
+  ],
+  "edges": [
+    {
+      "source": "BCSO:0001",
+      "relation": "is_a",
+      "target": "UPPER:Entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0002",
+      "note": "a system has subsystems as proper parts under its active boundary"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0003",
+      "note": "a system has components as constituents"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0004",
+      "note": "membership is fixed by a declared boundary"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0011",
+      "note": "every assertion about the system holds only under a declared context (A01)"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:002",
+      "relation_label": "has process / process of",
+      "target": "BCSO:0015",
+      "note": "a system has processes defined relative to it"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:004",
+      "relation_label": "has function / function of",
+      "target": "BCSO:0013",
+      "note": "a system bears functions that its processes realize"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:006",
+      "relation_label": "has state",
+      "target": "BCSO:0016",
+      "note": "a system has a time-indexed state"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:019",
+      "relation_label": "perturbed by",
+      "target": "BCSO:0061",
+      "note": "a system can be perturbed from outside or inside its boundary"
+    },
+    {
+      "source": "BCSO:0001",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0005",
+      "note": "a system is coupled to an environment across its boundary"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "is_a",
+      "target": "BCSO:0001",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0001",
+      "note": "part of: a subsystem is a proper part of an enclosing system (inverse reading of has part)"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0004",
+      "note": "constrained by: a subsystem exists only while the enclosing boundary is active"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "BCSOR:094",
+      "relation_label": "valid at scale",
+      "target": "BCSO:0010",
+      "note": "valid at scale: a subsystem is declared at a hierarchy level below its parent"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0006",
+      "note": "coupled to: a subsystem meets its siblings through interfaces"
+    },
+    {
+      "source": "BCSO:0002",
+      "relation": "BCSOR:004",
+      "relation_label": "has function / function of",
+      "target": "BCSO:0013",
+      "note": "has function: a subsystem carries a function allocated within the parent"
+    },
+    {
+      "source": "BCSO:0003",
+      "relation": "is_a",
+      "target": "UPPER:Entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0003",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0001",
+      "note": "part of: a component is a constituent of a system"
+    },
+    {
+      "source": "BCSO:0003",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0006",
+      "note": "coupled to: a component interacts through at least one interface"
+    },
+    {
+      "source": "BCSO:0003",
+      "relation": "BCSOR:004",
+      "relation_label": "has function / function of",
+      "target": "BCSO:0013",
+      "note": "has function: a component contributes to system function"
+    },
+    {
+      "source": "BCSO:0003",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0015",
+      "note": "participates in: a component bears a role in system processes"
+    },
+    {
+      "source": "BCSO:0004",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0004",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0011",
+      "note": "part of: the boundary is one element of the system context"
+    },
+    {
+      "source": "BCSO:0004",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0006",
+      "note": "has part: interfaces are the crossing sites on a boundary"
+    },
+    {
+      "source": "BCSO:0004",
+      "relation": "BCSOR:066",
+      "relation_label": "has boundary condition",
+      "target": "BCSO:0005",
+      "note": "has boundary condition: the boundary defines what counts as environment"
+    },
+    {
+      "source": "BCSO:0004",
+      "relation": "BCSOR:031",
+      "relation_label": "has provenance",
+      "target": "BCSO:0109",
+      "note": "has provenance: who declared the boundary and when"
+    },
+    {
+      "source": "BCSO:0005",
+      "relation": "is_a",
+      "target": "UPPER:Entity aggregate",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0005",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0004",
+      "note": "constrained by: environment is defined relative to a declared boundary"
+    },
+    {
+      "source": "BCSO:0005",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0061",
+      "note": "causes: external events are a source of perturbation"
+    },
+    {
+      "source": "BCSO:0005",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0001",
+      "note": "coupled to: environment exchanges matter, energy and information with the system"
+    },
+    {
+      "source": "BCSO:0006",
+      "relation": "is_a",
+      "target": "UPPER:Relational entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0006",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0004",
+      "note": "part of: an interface is a site on a boundary"
+    },
+    {
+      "source": "BCSO:0006",
+      "relation": "BCSOR:003",
+      "relation_label": "participates in",
+      "target": "BCSO:0007",
+      "note": "participates in: an interface is an endpoint of a connection"
+    },
+    {
+      "source": "BCSO:0006",
+      "relation": "BCSOR:077",
+      "relation_label": "has quantity kind",
+      "target": "BCSO:0240",
+      "note": "has quantity kind: an interface carries a typed quantity"
+    },
+    {
+      "source": "BCSO:0006",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0048",
+      "note": "constrained by: an interface has a transfer capacity"
+    },
+    {
+      "source": "BCSO:0007",
+      "relation": "is_a",
+      "target": "UPPER:Relational entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0007",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0009",
+      "note": "part of: connections make up a topology"
+    },
+    {
+      "source": "BCSO:0007",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0003",
+      "note": "coupled to: a connection links components"
+    },
+    {
+      "source": "BCSO:0007",
+      "relation": "BCSOR:071",
+      "relation_label": "has latency",
+      "target": "BCSO:0227",
+      "note": "has latency: transfer along a connection takes time"
+    },
+    {
+      "source": "BCSO:0008",
+      "relation": "is_a",
+      "target": "UPPER:Relational entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0008",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: a dependency often names a resource the dependent consumes"
+    },
+    {
+      "source": "BCSO:0008",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0091",
+      "note": "contributes to: chains of dependency carry failure cascades"
+    },
+    {
+      "source": "BCSO:0008",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0281",
+      "note": "moderated by: redundancy weakens a dependency"
+    },
+    {
+      "source": "BCSO:0008",
+      "relation": "BCSOR:097",
+      "relation_label": "coupled to",
+      "target": "BCSO:0007",
+      "note": "coupled to: a dependency usually travels along a connection"
+    },
+    {
+      "source": "BCSO:0009",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0009",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0012",
+      "note": "maps to: a topology is the connection layer of an architecture"
+    },
+    {
+      "source": "BCSO:0009",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0283",
+      "note": "moderated by: network reserve depends on topology"
+    },
+    {
+      "source": "BCSO:0009",
+      "relation": "BCSOR:025",
+      "relation_label": "contributes to",
+      "target": "BCSO:0284",
+      "note": "contributes to: some topologies are fragile"
+    },
+    {
+      "source": "BCSO:0010",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0010",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0276",
+      "note": "maps to: a hierarchy level corresponds to a scale"
+    },
+    {
+      "source": "BCSO:0010",
+      "relation": "BCSOR:095",
+      "relation_label": "aggregated by",
+      "target": "BCSO:0277",
+      "note": "aggregated by: moving up a level needs an aggregation rule"
+    },
+    {
+      "source": "BCSO:0010",
+      "relation": "BCSOR:096",
+      "relation_label": "decomposed by",
+      "target": "BCSO:0278",
+      "note": "decomposed by: moving down a level needs a decomposition rule"
+    },
+    {
+      "source": "BCSO:0011",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0011",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0004",
+      "note": "has part: the context includes the boundary"
+    },
+    {
+      "source": "BCSO:0011",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0231",
+      "note": "has part: the context includes the decision horizon"
+    },
+    {
+      "source": "BCSO:0011",
+      "relation": "BCSOR:088",
+      "relation_label": "has objective",
+      "target": "BCSO:0266",
+      "note": "has objective: the context states the purpose"
+    },
+    {
+      "source": "BCSO:0011",
+      "relation": "BCSOR:031",
+      "relation_label": "has provenance",
+      "target": "BCSO:0109",
+      "note": "has provenance: who set the context and when"
+    },
+    {
+      "source": "BCSO:0012",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0012",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0009",
+      "note": "has part: the architecture includes the topology"
+    },
+    {
+      "source": "BCSO:0012",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0006",
+      "note": "has part: the architecture specifies interfaces"
+    },
+    {
+      "source": "BCSO:0012",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0180",
+      "note": "constrained by: requirements shape the architecture"
+    },
+    {
+      "source": "BCSO:0012",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0001",
+      "note": "maps to: an architecture describes a system"
+    }
+  ]
+}
