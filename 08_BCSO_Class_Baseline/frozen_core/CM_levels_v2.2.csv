@@ -1,0 +1,7 @@
+id,name,permitted_claim,evidence_required
+CM0,Coherent specification,The specification is internally coherent enough to define a machine-readable language and conformance model.,"Grammar/AST consistency, semantic rules, worked examples, conformance corpus, formal issue log."
+CM1,Independent implementability,Independent implementers can build semantically compatible parsers and runtimes.,Reference implementation plus independent implementation and conformance agreement.
+CM2,Invariant enforcement,"The runtime can enforce declared invariants, authority gates, provenance, and obligations under stress.","Model checking, property-based testing, fault injection, and adversarial tests."
+CM3,Decision-process benefit,BCSO/UBSRL improves decision-process quality versus relevant baselines on preregistered tasks.,"Concealed benchmark scenarios, blinded/paired scoring, safety, omission, and calibration endpoints."
+CM4,Cross-domain transfer,Core semantics transfer across heterogeneous domains without material semantic distortion.,"Cross-domain profiles, negative controls, independent scoring, mapping-validity analysis."
+CM5,Operational outcome benefit,A BCSO/UBSRL-enabled implementation improves a real operational outcome without safety or governance regression.,"Prospective bounded deployment, predefined outcomes, monitoring, and replication."

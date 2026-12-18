@@ -1,0 +1,113 @@
+---
+id: BCSO:0254
+label: Confounder
+module: M16
+parent: Causal variable
+constraints: A12, A14, A15, A48
+predicates: none
+links:
+  - BCSOR:084 BCSO:0117 | the confounder role is declared relative to a specific exposure, outcome and model, not intrinsic to the variable
+  - BCSOR:024 BCSO:0252 | under the declared model the confounder influences which exposure level a unit receives
+  - BCSOR:024 BCSO:0253 | under the declared model the confounder also influences the outcome by a path not through the exposure
+  - BCSOR:025 BCSO:0108 | left unadjusted, a confounder contributes systematic bias to the crude exposure-outcome association
+---
+# BCSO:0254 Confounder
+
+## 1. Identity
+ID BCSO:0254, label Confounder, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Causal variable.
+Frozen definition: "A variable that causally influences both an exposure and an outcome in a way that can bias an unadjusted causal estimate."
+Development record. RC-2.2 frozen definition controls.
+
+## 2. Ontological category
+A role-bearing information entity: a causal variable in the confounder role for one exposure-outcome pair under one model. Parent Causal variable fits when read as a role (A48). [authoring judgment]
+
+## 3. Scope and distinctions
+An instance is a common cause of exposure and outcome. In observational trauma data, injury severity and depth of shock drive both the decision to transfuse aggressively and the risk of death: confounding by indication [S1, high].
+- Mediator BCSO:0255: caused by the exposure. Test: does the variable precede and influence the exposure (confounder) or follow from it (mediator)? Adjusting for a mediator removes part of the effect.
+- Collider BCSO:0256: caused by both exposure and outcome. Adjusting for a collider induces bias rather than removing it [S2, high].
+- Effect modifier BCSO:0257: changes the size of the effect; it need not cause the exposure at all.
+- Bias BCSO:0108: the distortion; confounding is one source of it.
+- Selection mechanism BCSO:0258: bias from who is included or observed, not from common causes of exposure and outcome.
+
+## 4. Necessary conditions
+- It (or a variable on its path) causally influences the exposure under the model.
+- It causally influences the outcome by a path not passing through the exposure.
+- It is not itself caused by the exposure. Remove any of these and the variable is not a confounder for this question.
+
+## 5. Required attributes
+- `variable_ref`, `question_ref` (exposure, outcome), `paths_to_exposure[]`, `paths_to_outcome[]`, `measured`, `adjustment_status` (adjusted, unadjusted, proxy-adjusted), `time_index` preceding exposure.
+
+## 6. Connections
+- is_a Causal variable BCSO:0251 (frozen parent).
+- has causal role (BCSOR:084) BCSO:0117 Causal model: the role is relative to model and question.
+- causes (BCSOR:024) BCSO:0252 Exposure variable: shock severity drives transfusion intensity.
+- causes (BCSOR:024) BCSO:0253 Outcome variable: shock severity drives death.
+- contributes to (BCSOR:025) BCSO:0108 Bias: unadjusted, it biases the crude estimate.
+
+## 7. Domain profile bindings
+Not warranted: confounding is a relation among variables in a stated question, and no external terminology codes a clinical variable as a confounder independent of that question.
+
+## 8. Physiological exemplar
+In a registry of bleeding trauma patients, patients in deeper shock (higher shock index, higher lactate, ATLS class III or IV) are both more likely to receive massive transfusion and more likely to die [S3, high]. An unadjusted comparison then shows transfusion "associated with" death even if transfusion is beneficial. Injury Severity Score, systolic pressure on arrival, base deficit and time from injury are commonly adjusted for as measured proxies of this confounding [S1, moderate].
+
+## 9. Failure and pathophysiology
+Confounding reasoning fails by omitting an unmeasured common cause, by adjusting for a proxy that captures it only partly (residual confounding), or by adjusting for something that is not a confounder (a mediator or collider) [S2, high]. Time-varying confounding affected by prior treatment (lactate guiding later transfusion, which changes later lactate) cannot be handled by ordinary regression adjustment [S1, high].
+
+## 10. Observables and measurement
+Confounders are observed through measured covariates with procedure and time preceding exposure; unmeasured confounding is assessed by sensitivity analysis, for example the E-value, the minimum strength of association an unmeasured confounder would need to explain away an estimate [S4, moderate].
+
+## 11. Temporal behaviour
+A confounder must precede exposure in time for the baseline question; in sustained-treatment questions, confounders recur at each decision point and form a time-varying sequence [S1, high].
+
+## 12. Clinical reasoning use
+Question: could the patients who got this treatment have differed from those who did not in ways that also drive the outcome? Ignoring the class leads to the classic error that sicker patients' treatments look harmful, or that treatments given to healthier patients look protective. [authoring judgment]
+
+## 13. Intervention and pharmacological evidence
+Randomization removes confounding by design in expectation; this is why the CRASH-2 tranexamic acid effect is not threatened by confounding by indication the way registry comparisons of transfusion are [Evidence: RCT] [S5, high]. Observational estimates adjusted for measured confounders via propensity scores or inverse probability weighting remain conditional on no unmeasured confounding [Evidence: expert consensus] [S1, high].
+
+## 14. Non-biological realization
+In a software rollout, enterprise customers are both more likely to adopt a new feature early and more likely to renew, so customer tier confounds the feature-renewal association [S6, moderate]. Mapping kind: identity/reuse; the confounder role is domain-neutral.
+
+## 15. Mathematical representation
+In a causal DAG G, a set L satisfies the back-door criterion relative to (A, Y) if no node in L is a descendant of A and L blocks every path between A and Y that contains an arrow into A [S7, high]. Then P(Y^a = y) = Σ_l P(Y = y | A = a, L = l) P(L = l). A confounder is a variable on an open back-door path. [S7, high]
+
+## 16. Parameters and ranges
+Not warranted: confounder has no class-level numeric parameter; confounding strength is specific to each exposure, outcome and population.
+
+## 17. Computational realization
+A `ConfounderRole` assertion `{variable_ref, question_ref, paths[], measured, adjustment_status}`. RT05 computes, from the declared DAG, whether the declared adjustment set blocks all back-door paths and refuses to label an estimate as unconfounded when an unmeasured confounder is declared and no sensitivity analysis is attached. RT07 (reasoning engine) uses the declared confounders to flag registry estimates as conditional on no unmeasured confounding. [authoring judgment]
+
+## 18. Predicate roles
+No frozen predicate names BCSO:0254. Unadjusted confounding bears indirectly on P006 EvidenceSufficient, whose profile policy can require that causal evidence for a proposed use declare its confounder adjustment; the confounder is not a predicate argument. [authoring judgment]
+
+## 19. Executable check
+`check_adjustment(dag, A, Y, L)` returns blocked, open or UNKNOWN. It refuses an adjustment set that contains a descendant of the exposure (a mediator or collider), refuses to mark a confounder "adjusted" when only a weak proxy is present without stating residual confounding, and returns UNKNOWN when the DAG is incomplete (A12).
+
+## 20. Falsifier
+If randomized and properly adjusted observational estimates for haemorrhage interventions agreed regardless of whether the declared confounders were adjusted, the confounding structure declared for that question would be shown wrong or immaterial.
+
+## 21. Competency questions
+- Which variables open back-door paths between this exposure and outcome?
+- Does the declared adjustment set block them without including descendants of the exposure?
+- How strong would an unmeasured confounder need to be to explain away this estimate?
+
+## 22. Axiom bindings
+- A12 Uncertainty explicitness: an unmeasured or partly measured confounder is represented as such, not as absent.
+- A14 Causal-claim burden: confounder status holds only under the declared model.
+- A15 Association non-equivalence: a confounded association does not entail causation.
+- A48 Causal role contextuality: a variable is a confounder only for a stated question.
+
+## 23. Source register
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters 7, 12 and 19 to 21; page to confirm).
+- S2: Greenland S, Pearl J and Robins JM, 1999, Causal diagrams for epidemiologic research, Epidemiology 10(1), 37 to 48.
+- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: VanderWeele TJ and Ding P, 2017, Sensitivity analysis in observational research: introducing the E-value, Annals of Internal Medicine 167(4), 268 to 274.
+- S5: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
+- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (chapter on observational causal studies; page to confirm).
+- S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (section 3.3, back-door criterion; page to confirm).
+
+## 24. Known gaps and limitations
+Frozen-core finding: the definition says "causally influences both", which excludes variables that are only proxies for a common cause yet are standardly adjusted as confounders; profiles must say how proxies are tagged. Role subclassing is in tension with A48. Relation wished: "adjusted for in" linking a variable to an estimate.
+
+## 25. Status and claim maturity
+Draft, 2026-12-18, template v0.3. CM0.

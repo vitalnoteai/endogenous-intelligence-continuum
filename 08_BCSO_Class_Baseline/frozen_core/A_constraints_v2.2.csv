@@ -1,0 +1,61 @@
+id,label,statement
+A01,Contextualized identity,"Every system assertion SHALL identify or inherit a system context containing boundary, purpose, and relevant time horizon."
+A02,State-time binding,A system state SHALL be indexed to time or an interval; a state assertion without temporal scope is incomplete.
+A03,Observation-state separation,An observation SHALL NOT be treated as identical to the underlying state it is intended to measure.
+A04,Targeted regulation,"A regulated variable SHALL reference a target value, range, trajectory, or viability constraint."
+A05,Action is not success,Existence of control action SHALL NOT entail successful regulation.
+A06,Reserve contextuality,"Reserve SHALL be defined relative to function, demand class, accessibility, constraints, and time horizon."
+A07,Compensation distinction,Compensation MAY preserve observed performance while underlying dysfunction persists; compensation SHALL NOT entail recovery.
+A08,Health beyond output,"A claim of system health SHALL NOT be justified solely by current output when reserve, burden, stability, or control effort are materially relevant."
+A09,Many-to-many manifestation,"A manifestation MAY arise from multiple mechanisms, and one mechanism MAY generate multiple manifestations."
+A10,Mechanism/evidence distinction,A mechanism hypothesis SHALL be represented separately from the evidence used to support it.
+A11,Differential preservation,"Competing hypotheses SHALL remain representable until excluded, rendered decision-irrelevant, or superseded by explicit reasoning."
+A12,Uncertainty explicitness,"Unknown, missing, conflicting, stale, and low- confidence SHALL NOT be silently collapsed into false or normal."
+A13,Provenance requirement,"Evidence used for high-consequence inference SHALL carry sufficient provenance to reconstruct origin, method, time, and transformation."
+A14,Causal-claim burden,A causal relation SHALL identify the causal model or assumptions under which the claim is intended to hold.
+A15,Association non-equivalence,Temporal association or correlation SHALL NOT by itself entail causation.
+A16,Intervention rationale,"A mechanism-targeted intervention SHALL reference a target, rationale, expected response, and monitoring criterion."
+A17,Precondition enforcement,An intervention SHALL NOT be represented as executable when a mandatory precondition is unsatisfied.
+A18,Contraindication precedence,An active hard contraindication SHALL block an intervention unless an explicitly authorized exception rule applies.
+A19,Sequence semantics,"A required intervention sequence SHALL be represented as dependencies or state conditions, not only as narrative order."
+A20,Nonresponse reassessment,"Adequate intervention exposure followed by nonresponse SHALL create a reassessment obligation for mechanism, diagnosis, implementation, or boundary assumptions."
+A21,Adverse response monitoring,An intervention model SHALL permit monitoring for benefit and harm concurrently.
+A22,Recovery persistence,Recovery SHALL reference explicit criteria and a persistence/recovery horizon appropriate to the target function.
+A23,Recovery burden test,Recovery SHALL NOT be inferred when target output is preserved only by unacceptable compensatory burden unless the domain profile explicitly defines that as the intended endpoint. Page 20 BCSO | Research Specification v1.0
+A24,Handoff sufficiency,"A handoff SHOULD transfer relevant state, evidence, unresolved uncertainty, active actions, obligations, escalation criteria, and provenance required by the receiver."
+A25,Authority before mutation,Authoritative state mutation or high-consequence action SHALL be gated by the required role/authority and policy constraints.
+A26,Audit reconstructability,"The system SHALL permit reconstruction of material evidence, decisions, actions, overrides, actors, and times for governed decisions."
+A27,External reuse,"Where an established terminology or standard already defines a clinical concept adequately, BCSO SHOULD reference or align rather than duplicate it."
+A28,Typed mapping,Every cross-domain translation SHALL declare mapping type and scope; an analogy SHALL NOT be upgraded to causal equivalence without additional evidence.
+A29,Target-domain validation,A translated mechanism or intervention SHALL be independently validated in the target domain before high-consequence reliance.
+A30,Counterexample obligation,A proposed general principle SHALL specify observations or cases that would count against it.
+A31,Boundary-condition obligation,Models and mappings SHALL specify known validity limits; absence of known limits does not imply universality.
+A32,Safety priority,"Safety invariants, legal constraints, authority, and explicit prohibitions SHALL dominate performance optimization."
+A33,No hidden semantic mutation,"Automated reasoning MAY propose changes, but SHALL NOT silently change authoritative state when governance requires review/authorization."
+A34,Semantic determinacy,"A computable BCSO profile SHALL define units, cardinality, value domains, and relation constraints sufficiently to support deterministic validation."
+A35,Version provenance,"Class, relation, mapping, and rule versions used in a decision SHALL be identifiable after later ontology revisions."
+A36,Reversibility awareness,"Where an intervention is difficult or impossible to reverse, evidence and authority thresholds SHOULD reflect the increased consequence."
+A37,Multi-scale consistency,Claims at one organizational scale SHALL NOT be automatically projected to another scale without an explicit aggregation or decomposition model.
+A38,Goal plurality,"When multiple objectives conflict, the domain profile SHALL declare priorities, trade-offs, or decision authority rather than assuming a single scalar objective."
+A39,Model-error allowance,Domain models SHOULD include representation for model inadequacy or out-of-distribution conditions where materially relevant.
+A40,Falsifiability,"Any claim of general cross-domain usefulness SHALL be accompanied by comparative tests capable of showing no benefit, harm, or failure of transfer."
+A41,Observation act/result separation,An observation act SHALL be represented separately from the observation record or result it produces; neither SHALL be treated as identical to the observed feature of interest.
+A42,Measurement determinacy,"A quantitative measurement record SHALL identify or inherit quantity kind, value, unit or declared unitless status, procedure, time, and relevant context."
+A43,Unit compatibility,"Quantitative comparisons, thresholds, and arithmetic SHALL require compatible quantity kinds and units or an explicit validated conversion."
+A44,Procedure dependence,Measurement interpretation SHOULD preserve the measurement or observation procedure when procedure choice can materially change the result.
+A45,Reference contextuality,"Reference intervals, normal bands, and baselines SHALL identify the population, operating regime, method, or context to which they apply."
+A46,Outcome realization distinction,"An outcome specification, an outcome realization, and an outcome assessment SHALL be distinct objects; satisfaction of one criterion SHALL NOT imply global recovery."
+A47,Recovery process/state distinction,A recovery process SHALL be distinguished from a recovered state and from an assertion that recovery criteria have been met.
+A48,Causal role contextuality,"Confounder, mediator, collider, exposure, outcome, and effect-modifier roles SHALL be asserted relative to a declared causal question or model, not as timeless intrinsic types."
+A49,Estimand declaration,"A causal effect estimate SHALL identify the estimand, target population or system, exposure contrast, outcome, horizon, estimator, and uncertainty representation."
+A50,Transportability burden,Transport of causal or mechanistic evidence across populations or domains SHALL declare transport assumptions and SHALL NOT be inferred from structural similarity alone.
+A51,Decision objective explicitness,"A normative decision recommendation SHALL identify the objective, relevant benefits and harms, constraints, and decision authority or policy."
+A52,Value plurality,"When stakeholder preferences or objectives conflict, a single utility or optimization score SHALL NOT be treated as value-neutral unless the aggregation rule and authority are explicit."
+A53,Scale binding,"A mechanistic, causal, reserve, or risk claim SHALL identify the scale at which it is intended to hold when cross-scale projection could change meaning."
+A54,Aggregation transparency,"Aggregation or decomposition across scales SHALL specify the rule and SHALL preserve known uncertainty, loss, or non-identifiability introduced by the transformation."
+A55,Network reserve semantics,"Reserve represented in networked systems SHALL account for accessibility, topology, routing, dependency, and time-to-mobilization when these materially constrain use."
+A56,Regime awareness,"Models of systems with tipping points, hysteresis, or regime shifts SHALL NOT assume reversible local dynamics across those boundaries without evidence."
+A57,Hazard primacy,"A high-consequence deployment SHALL identify material hazards, safety invariants, containment or rollback mechanisms, and residual risk before optimization claims are accepted."
+A58,Adversarial distinction,"Strategic or adversarial behavior SHALL be modeled separately from random disturbance when an actor can adapt in response to the system, policy, or detector."
+A59,Maturity-gated use,"The permitted consequence level of a translated mapping SHALL be bounded by its translation- maturity level, target-domain evidence, governance status, and known counterexamples."
+A60,Executable validation,A release claiming computability SHALL publish machine-testable constraints and competency tests sufficient to detect violations of its declared normative semantics.

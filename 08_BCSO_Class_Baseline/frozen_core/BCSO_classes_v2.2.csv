@@ -1,0 +1,301 @@
+id,label,parent,definition,module,module_name
+BCSO:0001,System,Entity,A bounded set of interacting entities and processes treated as a whole for a stated purpose and analysis context.,M01,Structure & Boundary
+BCSO:0002,Subsystem,System,A system that is a proper part of another system under the active boundary definition.,M01,Structure & Boundary
+BCSO:0003,Component,Entity,"A material, informational, organizational, or computational constituent that participates in system structure or function.",M01,Structure & Boundary
+BCSO:0004,System boundary,Information content entity,A declared criterion separating the focal system from its environment for a particular analysis.,M01,Structure & Boundary
+BCSO:0005,Environment,Entity aggregate,Entities and processes outside the focal boundary that can influence or be influenced by the focal system.,M01,Structure & Boundary
+BCSO:0006,Interface,Relational entity,"A defined locus through which matter, energy, information, authority, or work crosses between components or systems.",M01,Structure & Boundary
+BCSO:0007,Connection,Relational entity,"A persistent relation enabling transfer, influence, coordination, or dependency between system entities.",M01,Structure & Boundary
+BCSO:0008,Dependency,Relational entity,"A relation in which realization of one function, state, or process requires another entity, resource, condition, or process.",M01,Structure & Boundary
+BCSO:0009,Topology,Information content entity,A representation of system entities and their structural or dependency relations.,M01,Structure & Boundary
+BCSO:0010,Hierarchy level,Information content entity,A declared level of organization used to distinguish nested system scales.,M01,Structure & Boundary
+BCSO:0011,System context,Information content entity,"The boundary, purpose, environment, time horizon, stakeholder frame, and assumptions under which a system assertion is intended to hold.",M01,Structure & Boundary
+BCSO:0012,System architecture,Information content entity,"A representation of system elements, relations, constraints, functions, interfaces, and organizing principles.",M01,Structure & Boundary
+BCSO:0013,Function,Disposition,"A realizable capacity of an entity or system that contributes to an intended, selected, or clinically relevant role.",M02,Function & State
+BCSO:0014,Process,Occurrent,A temporally extended occurrence involving one or more entities and capable of changing state.,M02,Function & State
+BCSO:0015,System process,Process,A process whose participants or effects are defined relative to a focal system.,M02,Function & State
+BCSO:0016,System state,Dependent continuant,A time-indexed configuration of relevant system variables and relations sufficient for a declared analysis.,M02,Function & State
+BCSO:0017,State variable,Quality or information-bearing entity,"A measurable, estimable, categorical, logical, or latent quantity used to characterize one aspect of system state for a declared analysis.",M02,Function & State
+BCSO:0018,Target state,System state specification,"A desired or required region of state space defined for a function, safety criterion, or policy objective.",M02,Function & State
+BCSO:0019,Target range,Information content entity,"An interval, region, or set of admissible values associated with a regulated or required variable.",M02,Function & State
+BCSO:0020,Viability envelope,Information content entity,The region of state space within which the system can continue required function without violating declared viability constraints.,M02,Function & State
+BCSO:0021,Operating point,System state,A realized or planned state around which system behavior is evaluated.,M02,Function & State
+BCSO:0022,Trajectory,Information content entity,An ordered sequence or continuous path of system states through time.,M02,Function & State
+BCSO:0023,Transition,Process,A process by which a system moves from one state or state region to another.,M02,Function & State
+BCSO:0024,Outcome specification,Information content entity,"A prespecified state, event, measure, distribution, or evaluative endpoint designated for assessment after a process, exposure, or intervention.",M02,Function & State
+BCSO:0025,Functional performance,Quality,Degree to which a system realizes a specified function under stated conditions.,M02,Function & State
+BCSO:0026,Functional loss,Quality,Reduction or absence of ability to realize a specified function relative to a reference or required state.,M02,Function & State
+BCSO:0027,Regulated variable,State variable,"A state variable for which a regulatory process acts to maintain, track, or constrain values relative to a target region.",M03,Regulation & Control
+BCSO:0028,Reference signal,Information content entity,"A target value, trajectory, or policy input against which a regulated variable is compared.",M03,Regulation & Control
+BCSO:0029,Sensor,Functional entity,An entity or process that acquires information about system or environmental state for regulation or decision-making.,M03,Regulation & Control
+BCSO:0030,Estimator,Functional entity,An entity or process that infers latent or unobserved state from available observations and models.,M03,Regulation & Control
+BCSO:0031,Controller,Functional entity,"An entity or process that selects regulatory action based on targets, estimated state, constraints, and control policy.",M03,Regulation & Control
+BCSO:0032,Effector,Functional entity,An entity or process through which a selected control action changes system dynamics.,M03,Regulation & Control
+BCSO:0033,Control action,Process,An action generated or selected to influence a regulated variable or system trajectory.,M03,Regulation & Control
+BCSO:0034,Feedback,Information flow,Information about system response returned to a controller or decision process and capable of modifying subsequent action.,M03,Regulation & Control
+BCSO:0035,Negative feedback,Feedback,Feedback whose action tends to reduce deviation from a target or constraint region.,M03,Regulation & Control
+BCSO:0036,Positive feedback,Feedback,Feedback whose action tends to amplify a deviation or process under the modeled conditions.,M03,Regulation & Control
+BCSO:0037,Feedforward control,Control process,"Anticipatory action based on predicted disturbance, demand, or context before an error is fully manifested.",M03,Regulation & Control
+BCSO:0038,Adaptive control,Control process,"Control in which policy, parameters, or model are modified in response to changing dynamics or evidence.",M03,Regulation & Control
+BCSO:0039,Homeostatic regulation,Regulatory process,Regulation that maintains critical variables or functions within viable bounds despite disturbance.,M03,Regulation & Control
+BCSO:0040,Allostatic adaptation,Adaptive process,"State- or context-dependent adjustment of regulatory targets, priorities, or control strategy to meet anticipated or sustained demand.",M03,Regulation & Control
+BCSO:0041,Control error,Information content entity,The defined difference or discrepancy between a reference condition and an observed or estimated system condition.,M03,Regulation & Control
+BCSO:0042,Control effort,Quality,"Magnitude, cost, or intensity of regulatory action required to maintain or move toward a target state.",M03,Regulation & Control
+BCSO:0043,Stability,System quality,Property describing whether system trajectories remain bounded or return toward an admissible region following perturbation under stated conditions.,M03,Regulation & Control
+BCSO:0044,Robustness,System quality,Ability to preserve specified function or constraints despite a defined class of perturbations or uncertainties.,M03,Regulation & Control
+BCSO:0045,Adaptability,System quality,"Ability to modify behavior, structure, policy, or internal state to preserve viability or function under changing conditions.",M03,Regulation & Control
+BCSO:0046,Resource,Entity,"Matter, energy, information, time, attention, capacity, authority, or other consumable/enabling quantity required for system processes.",M04,"Resource, Capacity & Reserve"
+BCSO:0047,Resource pool,Entity aggregate,A bounded collection of a resource available to a system or process.,M04,"Resource, Capacity & Reserve"
+BCSO:0048,Capacity,Quality,Maximum or feasible rate/amount of function or work achievable under declared conditions and time horizon.,M04,"Resource, Capacity & Reserve"
+BCSO:0049,Available capacity,Quality,"Portion of capacity currently accessible after existing commitments, constraints, and losses are considered.",M04,"Resource, Capacity & Reserve"
+BCSO:0050,Reserve capacity,Quality,Accessible capability beyond current demand that can be mobilized within the relevant time horizon without violating stated constraints.,M04,"Resource, Capacity & Reserve"
+BCSO:0051,Recovery reserve,Reserve capacity,"Reserve specifically available to absorb recovery demands, restore state, or repair accumulated burden after perturbation.",M04,"Resource, Capacity & Reserve"
+BCSO:0052,Demand,Quality,"Required rate or quantity of work, resource, or function imposed on the system.",M04,"Resource, Capacity & Reserve"
+BCSO:0053,Load,Quality,"Realized burden imposed by demand, disturbance, or internal process on a system component or function.",M04,"Resource, Capacity & Reserve"
+BCSO:0054,Utilization,Quality,Fraction or degree of a defined capacity or resource pool being used over a stated interval.,M04,"Resource, Capacity & Reserve"
+BCSO:0055,Consumption,Process,Use or depletion of a resource during system activity.,M04,"Resource, Capacity & Reserve"
+BCSO:0056,Replenishment,Process,Restoration or addition of a depleted resource or reserve.,M04,"Resource, Capacity & Reserve"
+BCSO:0057,Resource deficit,Quality,Difference between required and available resource under a stated demand and time horizon.,M04,"Resource, Capacity & Reserve"
+BCSO:0058,Bottleneck,System role,"A component, resource, interface, or process whose capacity constrains end-to- end system performance under current conditions.",M04,"Resource, Capacity & Reserve"
+BCSO:0059,Slack,Quality,Uncommitted capacity or timing margin that can absorb variability without immediate functional loss.,M04,"Resource, Capacity & Reserve"
+BCSO:0060,Safety margin,Quality,Distance between current state or load and a declared unsafe or nonviable boundary.,M04,"Resource, Capacity & Reserve"
+BCSO:0061,Perturbation,Process,"A change in input, environment, structure, parameter, or state that can alter system trajectory.",M05,"Stress, Adaptation & Compensation"
+BCSO:0062,Stressor,Entity or process,"A perturbing influence capable of increasing regulatory demand, burden, damage, or risk.",M05,"Stress, Adaptation & Compensation"
+BCSO:0063,Stress response,Process,Coordinated system response triggered by a stressor or perceived threat to function or viability.,M05,"Stress, Adaptation & Compensation"
+BCSO:0064,Adaptation,Process,Change that improves fit to persistent or anticipated conditions and modifies future system response.,M05,"Stress, Adaptation & Compensation"
+BCSO:0065,Compensation,Process,A response that preserves or restores an observable function despite unresolved underlying deficit or dysfunction.,M05,"Stress, Adaptation & Compensation"
+BCSO:0066,Compensatory mechanism,Mechanism,A causal process by which compensation is produced.,M05,"Stress, Adaptation & Compensation"
+BCSO:0067,Compensatory capacity,Quality,Maximum sustainable magnitude or duration of compensatory response available under stated conditions.,M05,"Stress, Adaptation & Compensation"
+BCSO:0068,Reserve mobilization,Process,"Recruitment of reserve capacity to meet increased demand, disturbance, or recovery needs.",M05,"Stress, Adaptation & Compensation"
+BCSO:0069,Adaptive burden,Quality,Accumulated cost imposed by sustained or repeated adaptation or compensation.,M05,"Stress, Adaptation & Compensation"
+BCSO:0070,Allostatic load,Adaptive burden,"Cumulative multisystem burden associated with repeated or sustained adaptive regulation, used here only where the source biological construct is explicitly intended.",M05,"Stress, Adaptation & Compensation"
+BCSO:0071,Overload,System state,Condition in which demand or burden exceeds feasible capacity for the required function or time horizon.,M05,"Stress, Adaptation & Compensation"
+BCSO:0072,Saturation,System state,Condition in which additional input or control demand cannot produce proportional additional response because a limit has been reached.,M05,"Stress, Adaptation & Compensation"
+BCSO:0073,Exhaustion,System state,Condition of critically reduced accessible resource or reserve after sustained consumption or stress.,M05,"Stress, Adaptation & Compensation"
+BCSO:0074,Decompensation,Transition,Transition in which compensatory mechanisms can no longer maintain required function or viable state.,M05,"Stress, Adaptation & Compensation"
+BCSO:0075,Maladaptation,Process,"Adaptation that becomes harmful, inefficient, destabilizing, or mismatched under current conditions.",M05,"Stress, Adaptation & Compensation"
+BCSO:0076,Tolerance,System quality,"Reduced response to a repeated input or intervention requiring increased intensity for comparable effect, when mechanistically established.",M05,"Stress, Adaptation & Compensation"
+BCSO:0077,Resilience,System quality,Ability to absorb disturbance and restore required function and viable state within a defined recovery horizon.,M05,"Stress, Adaptation & Compensation"
+BCSO:0078,Dysfunction,System state,"Impairment in a function, regulation, process, or relation relative to a declared healthy or required reference.",M06,Dysfunction & Pathology
+BCSO:0079,Failure mode,Information content entity,"A defined manner in which a component, process, interface, or system can fail to satisfy a requirement or function.",M06,Dysfunction & Pathology
+BCSO:0080,Pathological state,System state,A sustained or clinically meaningful dysfunctional state generated by one or more pathological mechanisms.,M06,Dysfunction & Pathology
+BCSO:0081,Pathological process,Process,"A process that produces, maintains, or propagates dysfunction or damage.",M06,Dysfunction & Pathology
+BCSO:0082,Failure mechanism,Mechanism,A causal process or structure that generates a failure mode or dysfunctional state.,M06,Dysfunction & Pathology
+BCSO:0083,Etiologic factor,Entity or process,A factor that causally contributes to initiation of a pathological or failure process.,M06,Dysfunction & Pathology
+BCSO:0084,Predisposing factor,Entity or quality,A factor that changes susceptibility or probability of dysfunction without necessarily being sufficient to cause it.,M06,Dysfunction & Pathology
+BCSO:0085,Precipitating event,Event,An event that initiates or accelerates a transition into dysfunction within a susceptible system.,M06,Dysfunction & Pathology
+BCSO:0086,Maintaining factor,Entity or process,A factor that sustains a pathological state or impedes recovery after initiation.,M06,Dysfunction & Pathology
+BCSO:0087,Latent failure,Failure mode,Failure condition present but not yet directly manifested under current demand or observation.,M06,Dysfunction & Pathology
+BCSO:0088,Acute failure,Failure mode,Failure characterized by rapid onset relative to the modeled system timescale.,M06,Dysfunction & Pathology
+BCSO:0089,Chronic failure,Failure mode,"Persistent failure state extending across a domain-defined interval, often with adaptation or compensation.",M06,Dysfunction & Pathology
+BCSO:0090,Progression,Process,"Directional worsening or expansion of a dysfunctional process across time, structure, or severity.",M06,Dysfunction & Pathology
+BCSO:0091,Cascade,Process,Propagation in which a change or failure in one part generates successive downstream changes or failures.,M06,Dysfunction & Pathology
+BCSO:0092,Common-cause failure,Failure mode,Multiple failures produced by a shared upstream cause or dependency.,M06,Dysfunction & Pathology
+BCSO:0093,Secondary dysfunction,Dysfunction,"Dysfunction arising downstream of another primary mechanism, condition, or intervention.",M06,Dysfunction & Pathology
+BCSO:0094,Residual dysfunction,Dysfunction,Persistent dysfunction remaining after the primary process has stabilized or partially recovered.,M06,Dysfunction & Pathology
+BCSO:0095,Manifestation,Dependent continuant or process,"An observable or measurable consequence through which an underlying state, mechanism, or dysfunction is expressed.",M07,Observation & Evidence
+BCSO:0096,Observation record,Information content entity,"An information artifact recording or asserting the result, context, provenance, and interpretation of an observation act.",M07,Observation & Evidence
+BCSO:0097,Measurement record,Observation record,"An observation record that reports a quantity value or category obtained by a declared measurement procedure, unit or scale, context, and uncertainty where applicable.",M07,Observation & Evidence
+BCSO:0098,Finding,Observation,"An interpreted observation judged relevant to assessment, diagnosis, monitoring, or decision-making.",M07,Observation & Evidence
+BCSO:0099,Indicator,Information content entity,"A variable or pattern used as evidence about a state, mechanism, risk, or outcome.",M07,Observation & Evidence
+BCSO:0100,Evidence item,Information content entity,"An observation, record, result, model output, or justified assertion offered in support of or against a proposition.",M07,Observation & Evidence
+BCSO:0101,Evidence set,Information content entity,A declared collection of evidence items used together for a reasoning task.,M07,Observation & Evidence
+BCSO:0102,Evidence quality,Quality,"Assessment of reliability, relevance, validity, precision, freshness, independence, or bias of evidence for a stated use.",M07,Observation & Evidence
+BCSO:0103,Evidence sufficiency,Quality,"Degree to which an evidence set meets declared requirements for a decision, inference, or action.",M07,Observation & Evidence
+BCSO:0104,Uncertainty,Information content entity,"Explicit representation of incomplete confidence about state, mechanism, parameter, prediction, or evidence interpretation.",M07,Observation & Evidence
+BCSO:0105,Missingness,Information content entity,"Representation that expected or potentially relevant information is unavailable, uncollected, inaccessible, or absent from the record.",M07,Observation & Evidence
+BCSO:0106,Evidence conflict,Information content entity,Condition in which evidence items support incompatible or materially inconsistent propositions.,M07,Observation & Evidence
+BCSO:0107,Noise,Quality,Unstructured or stochastic variation that obscures the signal relevant to a declared inference or control task.,M07,Observation & Evidence
+BCSO:0108,Bias,Quality,"Systematic deviation in observation, sampling, model, or inference that can distort estimates or decisions.",M07,Observation & Evidence
+BCSO:0109,Provenance record,Information content entity,"Traceable record of the origin, transformation, custody, authorship, method, and time associated with information or evidence.",M07,Observation & Evidence
+BCSO:0110,Freshness,Quality,Degree to which evidence remains temporally appropriate for the decision or state being inferred.,M07,Observation & Evidence
+BCSO:0111,Observability,System quality,Degree to which relevant internal state can be inferred from available observations over a specified interval and model.,M07,Observation & Evidence
+BCSO:0112,Data-generating process,Process,"Process by which observations or records are produced, including sampling, measurement, transformation, and selection mechanisms.",M07,Observation & Evidence
+BCSO:0113,Hypothesis,Information content entity,"A proposition about state, cause, mechanism, or future behavior that is subject to evaluation against evidence.",M08,Diagnostic Reasoning
+BCSO:0114,Mechanism hypothesis,Hypothesis,A hypothesis proposing a causal process or structure responsible for observed findings or system behavior.,M08,Diagnostic Reasoning
+BCSO:0115,Differential set,Information content entity,A maintained set of competing hypotheses considered plausible enough to influence testing or action.,M08,Diagnostic Reasoning
+BCSO:0116,Mechanism,Process or relational structure,A causally organized set of entities and activities through which a phenomenon is produced under stated conditions.,M08,Diagnostic Reasoning
+BCSO:0117,Causal model,Information content entity,"A representation that makes explicit causal assumptions, variables, relations, interventions, and relevant boundary conditions.",M08,Diagnostic Reasoning
+BCSO:0118,Diagnostic question,Information content entity,A question formulated to distinguish states or mechanisms in a way that can change a decision.,M08,Diagnostic Reasoning
+BCSO:0119,Diagnostic test,Planned process,An observation-producing process selected to discriminate among relevant hypotheses or characterize severity/state.,M08,Diagnostic Reasoning
+BCSO:0120,Diagnostic result,Evidence item,"Evidence generated by a diagnostic test and interpreted within its method, reference, uncertainty, and context.",M08,Diagnostic Reasoning
+BCSO:0121,Likelihood,Information content entity,A declared measure of compatibility between evidence and a hypothesis under a specified inferential model.,M08,Diagnostic Reasoning
+BCSO:0122,Prior belief,Information content entity,Belief state regarding hypotheses before incorporation of a specified evidence item or set.,M08,Diagnostic Reasoning
+BCSO:0123,Posterior belief,Information content entity,Belief state after declared evidence has been incorporated using a stated inference procedure.,M08,Diagnostic Reasoning
+BCSO:0124,Diagnosis,Information content entity,A justified classification or mechanism- level conclusion about a system condition at a specified time and context.,M08,Diagnostic Reasoning
+BCSO:0125,Diagnostic confidence,Quality,"Degree of support assigned to a diagnostic conclusion, using a declared scale or inference model.",M08,Diagnostic Reasoning
+BCSO:0126,Severity,Quality,"Magnitude or extent of dysfunction, burden, risk, or functional impairment under a declared scale.",M08,Diagnostic Reasoning
+BCSO:0127,Stage,Information content entity,A categorized position within a modeled progression or lifecycle based on defined criteria.,M08,Diagnostic Reasoning
+BCSO:0128,Prognosis,Information content entity,"Prediction or distribution over future states/outcomes conditional on current state, mechanism, context, and intervention assumptions.",M08,Diagnostic Reasoning
+BCSO:0129,Risk,Information content entity,"Probability or structured likelihood of an adverse outcome within a stated horizon and context, optionally including consequence magnitude.",M08,Diagnostic Reasoning
+BCSO:0130,Decision threshold,Information content entity,"A value or criterion at which the preferred decision changes under stated utilities, risks, or policies.",M08,Diagnostic Reasoning
+BCSO:0131,Information gain,Quality,Expected or realized reduction in decision-relevant uncertainty produced by evidence or testing.,M08,Diagnostic Reasoning
+BCSO:0132,Diagnostic revision,Process,"Reassessment that changes the maintained hypothesis set, confidence, or diagnosis in response to new evidence or nonresponse.",M08,Diagnostic Reasoning
+BCSO:0133,Intervention,Process,"A deliberate action intended to change system state, mechanism, risk, function, or future trajectory.",M09,Intervention & Treatment Logic
+BCSO:0134,Preventive intervention,Intervention,An intervention intended primarily to reduce probability or impact of future dysfunction or recurrence.,M09,Intervention & Treatment Logic
+BCSO:0135,Corrective intervention,Intervention,"An intervention intended to remove, reverse, compensate for, or contain an identified dysfunction or mechanism.",M09,Intervention & Treatment Logic
+BCSO:0136,Supportive intervention,Intervention,An intervention intended to preserve function or viability while an underlying mechanism is unresolved or recovery proceeds.,M09,Intervention & Treatment Logic
+BCSO:0137,Diagnostic intervention,Intervention,"An action undertaken primarily to generate discriminating evidence, including controlled probes or tests.",M09,Intervention & Treatment Logic
+BCSO:0138,Palliative intervention,Intervention,An intervention intended to reduce burden or improve a valued outcome without requiring reversal of the primary mechanism.,M09,Intervention & Treatment Logic
+BCSO:0139,Intervention target,"Entity, process, or relation","The component, process, mechanism, variable, behavior, or constraint that an intervention is designed to modify.",M09,Intervention & Treatment Logic
+BCSO:0140,Intervention rationale,Information content entity,Explicit justification linking evidence and mechanism to an intervention target and expected effect.,M09,Intervention & Treatment Logic
+BCSO:0141,Dose or intensity,Information content entity,"Specified magnitude, rate, frequency, strength, or resource level of an intervention.",M09,Intervention & Treatment Logic
+BCSO:0142,Intervention duration,Temporal specification,Specified time span for which an intervention is applied or maintained.,M09,Intervention & Treatment Logic
+BCSO:0143,Intervention sequence,Information content entity,"Ordered or conditional arrangement of interventions based on dependencies, state, response, or risk.",M09,Intervention & Treatment Logic
+BCSO:0144,Precondition,Information content entity,"Condition that must hold before an action, transition, or intervention is valid or permitted.",M09,Intervention & Treatment Logic
+BCSO:0145,Contraindication,Information content entity,"Condition under which an intervention is prohibited, discouraged, or requires exceptional justification because expected harm or invalidity exceeds tolerance.",M09,Intervention & Treatment Logic
+BCSO:0146,Interaction,Relational entity,"Relation in which one intervention, process, resource, or state changes the effect, safety, or feasibility of another.",M09,Intervention & Treatment Logic
+BCSO:0147,Expected response,Information content entity,Predicted measurable change that should follow an intervention if the hypothesized mechanism and implementation are sufficiently correct.,M10,"Response, Recovery & Prevention"
+BCSO:0148,Observed response,Observation,"Measured or otherwise observed change following intervention, interpreted with timing, confounding, and uncertainty.",M10,"Response, Recovery & Prevention"
+BCSO:0149,Adverse effect,Outcome realization,"A harmful or undesirable realized state, event, or process caused or plausibly caused by an intervention or exposure under a declared causal-evidence status.",M10,"Response, Recovery & Prevention"
+BCSO:0150,Nonresponse,Outcome assessment,An assessment that a prespecified meaningful response criterion was not met within the relevant interval after adequate intervention exposure.,M10,"Response, Recovery & Prevention"
+BCSO:0151,Partial response,Outcome assessment,An assessment that some but not all prespecified response criteria were met within the relevant interval.,M10,"Response, Recovery & Prevention"
+BCSO:0152,Therapeutic window,Information content entity,Range of intervention intensity or exposure within which expected benefit is acceptable relative to harm or instability.,M09,Intervention & Treatment Logic
+BCSO:0153,Stopping rule,Information content entity,"Criterion requiring termination, pause, or change of an intervention because of response, harm, futility, or boundary condition.",M09,Intervention & Treatment Logic
+BCSO:0154,Escalation criterion,Information content entity,"Criterion requiring transfer to a higher- intensity action, authority, resource level, or diagnostic process.",M09,Intervention & Treatment Logic
+BCSO:0155,Deterioration,Transition,"State change in which function, safety margin, reserve, stability, or prognosis worsens according to defined criteria.",M10,"Response, Recovery & Prevention"
+BCSO:0156,Stabilization,System state,A bounded system state in which prespecified deterioration has ceased and critical variables remain within a declared admissible region for a defined interval.,M10,"Response, Recovery & Prevention"
+BCSO:0157,Recovery process,Process,"A process through which defined function, viable state, reserve, or acceptable burden is restored toward a declared recovery criterion.",M10,"Response, Recovery & Prevention"
+BCSO:0158,Remission,System state,Reduction or disappearance of defined manifestations of a condition without necessarily asserting elimination of the underlying mechanism.,M10,"Response, Recovery & Prevention"
+BCSO:0159,Rehabilitation,Process,"Structured process intended to restore function, capacity, adaptation, or participation after dysfunction or injury.",M10,"Response, Recovery & Prevention"
+BCSO:0160,Reconditioning,Process,"Progressive restoration of reserve or capacity after inactivity, depletion, or prolonged dysfunction.",M10,"Response, Recovery & Prevention"
+BCSO:0161,Residual deficit,Quality,Persistent loss or limitation remaining after a recovery process.,M10,"Response, Recovery & Prevention"
+BCSO:0162,Recurrence,Event,Reappearance of a defined dysfunction or failure after a period meeting declared recovery or remission criteria.,M10,"Response, Recovery & Prevention"
+BCSO:0163,Recurrence risk,Risk,Risk specifically concerning recurrence of a previously manifested dysfunction or failure mode.,M10,"Response, Recovery & Prevention"
+BCSO:0164,Recurrence-prevention,Preventive intervention,"Intervention intended to modify causes, vulnerabilities, exposures, or maintaining factors to reduce the probability or severity of recurrence over a declared horizon.",M10,"Response, Recovery & Prevention"
+BCSO:0165,Recovery criterion,Information content entity,Defined condition used to determine whether recovery has been achieved for a stated function and horizon.,M10,"Response, Recovery & Prevention"
+BCSO:0166,Response criterion,Information content entity,Defined measurement or state change used to judge intervention response.,M10,"Response, Recovery & Prevention"
+BCSO:0167,Recovery horizon,Temporal specification,Time interval over which recovery or stability must be demonstrated.,M10,"Response, Recovery & Prevention"
+BCSO:0168,Relapse,Recurrence,Return of manifestations or dysfunction associated with persistence/reactivation of the same modeled condition after improvement.,M10,"Response, Recovery & Prevention"
+BCSO:0169,Reinjury or repeat failure,Recurrence,"A new failure event affecting a previously recovered structure or function, without presuming the identical mechanism.",M10,"Response, Recovery & Prevention"
+BCSO:0170,Complication,Outcome realization,"An additional adverse realized condition, event, or failure arising from the primary condition, intervention, or their interaction.",M10,"Response, Recovery & Prevention"
+BCSO:0171,Recovery debt,Quality,"Residual restoration work or vulnerability that remains after apparent functional normalization, expressed only where a target-domain profile defines measurable criteria.",M10,"Response, Recovery & Prevention"
+BCSO:0172,Agent,Entity,"A person, organization, software agent, device, or composite entity capable of performing an action, making an assertion, or executing a delegated process.",M11,Governance & Workflow
+BCSO:0173,Role,Specifically dependent continuant,"A context-dependent function, responsibility, or participation that can be borne or realized by an agent within a declared process, organization, or governance context.",M11,Governance & Workflow
+BCSO:0174,Authority,Information content entity,"Permission or mandate for an agent or role to make a decision, perform an action, or mutate authoritative state.",M11,Governance & Workflow
+BCSO:0175,Human review,Process,"Review by an authorized human intended to verify, interpret, approve, modify, or reject an inference or proposed action.",M11,Governance & Workflow
+BCSO:0176,Override,Process,"Authorized action that departs from a recommendation, default rule, or automated decision while preserving rationale and provenance.",M11,Governance & Workflow
+BCSO:0177,Escalation,Process,"Transfer of a question, state, decision, or action to a role or process with greater authority, capability, or urgency.",M11,Governance & Workflow
+BCSO:0178,Handoff,Process,"Transfer of responsibility together with sufficient state, evidence, uncertainty, obligations, and provenance for the receiving agent to continue safely.",M11,Governance & Workflow
+BCSO:0179,Policy,Information content entity,"Normative rule or set of rules governing permissible action, priority, access, or required process.",M11,Governance & Workflow
+BCSO:0180,Requirement,Information content entity,"Condition that a system, process, action, or record must satisfy.",M11,Governance & Workflow
+BCSO:0181,Safety invariant,Requirement,A condition that must remain true across permitted system states or transitions except under explicitly modeled emergency rules.,M11,Governance & Workflow
+BCSO:0182,Audit trail,Provenance record,"Ordered, tamper-evident or otherwise reconstructable record of relevant state, evidence, decisions, actions, actors, and timestamps.",M11,Governance & Workflow
+BCSO:0183,Permission gate,Control relation,A control that prevents an action or authoritative state mutation unless required authority and conditions are satisfied.,M11,Governance & Workflow
+BCSO:0184,Decision record,Information content entity,"Record containing the decision, alternatives, evidence, uncertainty, rationale, authority, and outcome- monitoring obligation.",M11,Governance & Workflow
+BCSO:0185,Care episode,Process aggregate,"Temporally and clinically related set of healthcare activities organized around a condition, goal, or period of care.",M12,Healthcare Lifecycle
+BCSO:0186,Encounter,Process,"Interaction between patient and healthcare actors or services for assessment, treatment, monitoring, or other care purpose.",M12,Healthcare Lifecycle
+BCSO:0187,Assessment,Process,"Structured acquisition and interpretation of information to characterize health state, function, risk, needs, or response.",M12,Healthcare Lifecycle
+BCSO:0188,Clinical condition,Pathological state or health state,"A clinically meaningful patient state or condition represented within a declared healthcare context for assessment, diagnosis, treatment, monitoring, or prognosis.",M12,Healthcare Lifecycle
+BCSO:0189,Sign,Finding,"Observable or measurable manifestation identified by an examiner, instrument, or validated process.",M12,Healthcare Lifecycle
+BCSO:0190,Symptom,Finding,Patient-experienced manifestation communicated directly or through a proxy/reporting process.,M12,Healthcare Lifecycle
+BCSO:0191,Biomarker,Indicator,"Measured characteristic used as an indicator of biological state, pathogenic process, exposure, or response.",M12,Healthcare Lifecycle
+BCSO:0192,Care goal,Target state specification,Desired patient-centered or clinical state/outcome that guides planning and evaluation.,M12,Healthcare Lifecycle
+BCSO:0193,Care plan,Information content entity,"Coordinated specification of goals, interventions, responsibilities, monitoring, contingencies, and review over a care interval.",M12,Healthcare Lifecycle
+BCSO:0194,Order,Information content entity,"Authorized request or directive for a healthcare activity, test, treatment, service, or supply.",M12,Healthcare Lifecycle
+BCSO:0195,Referral,Information content entity,"Request or transfer directing a patient/question to another service, clinician, or level of care.",M12,Healthcare Lifecycle
+BCSO:0196,Clinical documentation,Information content entity,"Authoritative or supporting record of clinical observations, reasoning, decisions, services, and outcomes.",M12,Healthcare Lifecycle
+BCSO:0197,Medical necessity assertion,Information content entity,Claim that a service or intervention is reasonable and necessary under the applicable clinical and coverage context.,M12,Healthcare Lifecycle
+BCSO:0198,Coding assertion,Information content entity,"Assignment of a standardized code to represent a documented diagnosis, service, procedure, condition, or other codable concept.",M12,Healthcare Lifecycle
+BCSO:0199,Claim,Information content entity,Request for payment or adjudication containing coded and supporting information about covered healthcare services.,M12,Healthcare Lifecycle
+BCSO:0200,Coverage rule,Policy,"Rule defining coverage conditions, exclusions, evidence, authorization, or documentation requirements for a payer or program.",M12,Healthcare Lifecycle
+BCSO:0201,Authorization,Decision record,Decision granting or denying permission for a healthcare service under policy and evidence requirements.,M12,Healthcare Lifecycle
+BCSO:0202,Adjudication,Process,"Evaluation of a claim against coverage, coding, contractual, and other rules to determine payment responsibility.",M12,Healthcare Lifecycle
+BCSO:0203,Payment outcome,Outcome,"Financial disposition resulting from adjudication, such as paid, partially paid, denied, or pended.",M12,Healthcare Lifecycle
+BCSO:0204,Clinical-to-administrative trace,Provenance record,"Trace linking source clinical evidence and decisions to documentation, coding, authorization, claim, and adjudication assertions.",M12,Healthcare Lifecycle
+BCSO:0205,Translation mapping,Information content entity,Explicit assertion relating a bioclinical source construct to a domain- neutral or target-domain construct.,M13,Translation
+BCSO:0206,Mapping type,Information content entity,"Declared semantic category of a translation mapping, such as identity, equivalence, subclass, structural, functional, control, causal, or heuristic.",M13,Translation
+BCSO:0207,Mapping scope,Information content entity,"Boundary conditions, level of organization, time horizon, and context over which a translation claim is intended to hold.",M13,Translation
+BCSO:0208,Mapping confidence,Quality,Degree of support for a translation claim under a declared evidence and validation framework.,M13,Translation
+BCSO:0209,Domain profile,Information content entity,"Target-domain specification binding BCSO classes to local variables, units, thresholds, models, policies, and observable events.",M13,Translation
+BCSO:0210,Domain realization,Entity or process,"Target-domain entity, variable, process, relation, or rule asserted to instantiate a BCSO concept.",M13,Translation
+BCSO:0211,Validation obligation,Requirement,"Test, evidence, or proof condition that must be satisfied before a mapping or derived action receives a specified confidence or permission level.",M13,Translation
+BCSO:0212,Counterexample,Evidence item,"Observation or case demonstrating that a proposed mapping, axiom, or generalization fails under specified conditions.",M13,Translation
+BCSO:0213,Boundary condition,Information content entity,"Condition limiting where a model, mechanism, mapping, or inference is expected to remain valid.",M13,Translation
+BCSO:0214,Translation loss,Quality,Information or causal content present in the source construct that is not preserved in the target representation.,M13,Translation
+BCSO:0215,Semantic drift,Process,"Change in meaning of a mapped concept over time, implementation, community, or context that threatens comparability.",M13,Translation
+BCSO:0216,Analogy,Information content entity,"Similarity assertion used to compare systems without by itself entailing structural, functional, or causal equivalence.",M13,Translation
+BCSO:0217,Mechanism-preserving mapping,Translation mapping,A translation mapping asserting that a sufficiently similar causal organization exists in the target domain such that specified mechanism or intervention-response relations are preserved within declared boundary conditions.,M13,Translation
+BCSO:0218,Translation provenance,Provenance record,"Record of source concepts, target concepts, mapper, evidence, transformations, version, and validation history for a translation mapping.",M13,Translation
+BCSO:0219,Temporal order,Information content entity,"Declared before/after/simultaneous relation among events, states, or processes.",M14,Temporal Semantics
+BCSO:0220,Onset,Temporal boundary,"Time or interval at which a state, process, manifestation, or condition begins under stated criteria.",M14,Temporal Semantics
+BCSO:0221,Offset,Temporal boundary,"Time or interval at which a state, process, manifestation, or condition ends under stated criteria.",M14,Temporal Semantics
+BCSO:0222,Duration,Temporal specification,"Length of time over which a process, state, or intervention persists.",M14,Temporal Semantics
+BCSO:0223,Trend,Information content entity,Direction and pattern of change in a variable or state over a specified interval.,M14,Temporal Semantics
+BCSO:0224,Rate of change,Quality,Change in a quantity per unit time over a specified interval or model.,M14,Temporal Semantics
+BCSO:0225,Acceleration of change,Quality,"Change in rate of change over time, used where second-order dynamics are decision-relevant.",M14,Temporal Semantics
+BCSO:0226,Persistence,Quality,"Extent to which a state, response, or relation remains present over a defined interval.",M14,Temporal Semantics
+BCSO:0227,Latency,Temporal specification,Delay between an initiating event/action and a defined manifestation or response.,M14,Temporal Semantics
+BCSO:0228,Time constant,Temporal quality,Characteristic timescale describing rate of response or decay in a specified dynamic model.,M14,Temporal Semantics
+BCSO:0229,Phase,Information content entity,"Defined interval or regime within a lifecycle, response, recovery, or progression.",M14,Temporal Semantics
+BCSO:0230,Observation window,Temporal specification,Interval over which observations are collected or aggregated for an inference.,M14,Temporal Semantics
+BCSO:0231,Decision horizon,Temporal specification,Future interval over which predicted consequences are considered for a decision.,M14,Temporal Semantics
+BCSO:0232,Outcome horizon,Temporal specification,Time point or interval at which an outcome is evaluated.,M14,Temporal Semantics
+BCSO:0233,Outcome realization,Entity or process,"A realized state, event, quality, or process that instantiates or is evaluated against an outcome specification.",M02,Function & State
+BCSO:0234,Outcome assessment,Information content entity,An evaluative assertion comparing an outcome realization or trajectory with one or more outcome criteria.,M02,Function & State
+BCSO:0235,Recovered state,System state,"A state satisfying declared recovery criteria, reserve adequacy, acceptable burden, residual-deficit limits, and persistence requirements.",M10,"Response, Recovery & Prevention"
+BCSO:0236,Observation act,Process,An act or process that observes a feature of interest and an observable property using a declared procedure and produces an observation result.,M15,"Measurement, Quantity & Data Semantics"
+BCSO:0237,Measurement act,Observation act,"An observation act that determines a value or category according to a defined quantity, scale, procedure, calibration state, and context.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0238,Feature of interest,Entity,"The entity, process, state, population, or system feature whose property is the target of an observation act.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0239,Observable property,Quality or disposition,"A property of a feature of interest that can be observed, measured, estimated, or categorized under a declared procedure.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0240,Quantity kind,Information content entity,A kind of measurable quantity that determines dimensional meaning and compatible units.,M15,"Measurement, Quantity & Data Semantics"
+BCSO:0241,Quantity value,Information content entity,"A numerical or categorical value associated with a quantity kind, unit or scale, uncertainty, and context.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0242,Unit of measure,Information content entity,"A standardized unit used to express a quantity value, preferably reused from an external unit vocabulary.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0243,Measurement scale,Information content entity,"A nominal, ordinal, interval, ratio, score, or other declared scale governing interpretation of a measurement result.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0244,Measurement procedure,Plan specification,"A specified method, protocol, algorithm, instrument configuration, or operational procedure used to produce a measurement.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0245,Measurement uncertainty,Uncertainty,A quantified or qualified representation of uncertainty attributable to a measurement result and its procedure.,M15,"Measurement, Quantity & Data Semantics"
+BCSO:0246,Detection limit,Information content entity,A procedure-specific boundary below or above which a target property cannot be reliably detected or quantified.,M15,"Measurement, Quantity & Data Semantics"
+BCSO:0247,Reference interval,Information content entity,"A context-dependent interval or region used to interpret a measurement relative to a declared reference population, state, or operating regime.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0248,Calibration state,System state,"The state of an instrument, model, or measurement process with respect to a declared calibration reference and validity interval.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0249,Sampling process,Process,"A process that selects observations, entities, cases, time points, or signals from a larger target population or stream.",M15,"Measurement, Quantity & Data Semantics"
+BCSO:0250,Measurement validity,Quality,Degree to which a measurement procedure and result support the intended interpretation for a declared use and context.,M15,"Measurement, Quantity & Data Semantics"
+BCSO:0251,Causal variable,State variable,A variable represented as a node or quantity in a declared causal model.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0252,Exposure variable,Causal variable,"A causal variable representing an intervention, treatment, input, condition, or exposure whose effect is under study.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0253,Outcome variable,Causal variable,A causal variable representing an outcome whose response to an exposure or mechanism is under study.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0254,Confounder,Causal variable,A variable that causally influences both an exposure and an outcome in a way that can bias an unadjusted causal estimate.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0255,Mediator,Causal variable,A variable lying on a modeled causal pathway through which an exposure affects an outcome.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0256,Collider,Causal variable,A variable causally influenced by two or more variables such that conditioning on it may induce noncausal association.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0257,Effect modifier,Causal variable,A variable across whose values the magnitude or direction of a causal effect differs under a declared estimand.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0258,Selection mechanism,Mechanism,"A mechanism governing inclusion, observation, censoring, missingness, or analysis selection that can alter inference.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0259,Counterfactual state,Information content entity,"A modeled state that would obtain under a specified alternative intervention, exposure, policy, or condition.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0260,Counterfactual outcome,Information content entity,"A modeled outcome under a specified alternative exposure or intervention, defined within a declared causal framework.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0261,Causal effect,Information content entity,"A contrast between counterfactual outcomes under specified exposures or interventions for a declared population, unit, time, and estimand.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0262,Causal effect estimate,Information content entity,"An estimate of a causal effect together with estimand, estimator, uncertainty, data source, and identification assumptions.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0263,Identification assumption,Information content entity,An assumption required to identify a causal estimand from observed or experimental data.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0264,Transportability assumption,Information content entity,"An assumption under which causal or mechanistic evidence from one population, domain, or setting is expected to apply to another.",M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0265,Causal transport test,Planned process,An empirical or formal test designed to evaluate whether a causal or mechanistic claim transports across a declared source- target boundary.,M16,"Causal, Counterfactual & Transport Semantics"
+BCSO:0266,Objective,Information content entity,"A declared state, function, performance criterion, safety property, or value to be pursued or preserved by a decision process.",M17,"Decision, Objective & Value Semantics"
+BCSO:0267,Utility,Information content entity,A declared numerical or ordered representation of preference over outcomes or trajectories for a stated decision context.,M17,"Decision, Objective & Value Semantics"
+BCSO:0268,Loss,Information content entity,A declared numerical or ordered representation of undesirable consequence or decision error for a stated context.,M17,"Decision, Objective & Value Semantics"
+BCSO:0269,Benefit,Outcome assessment,"An assessment of favorable consequence relative to a comparator, baseline, or objective under a declared value model.",M17,"Decision, Objective & Value Semantics"
+BCSO:0270,Harm,Outcome assessment,"An assessment of adverse consequence relative to a comparator, baseline, or safety objective under a declared value model.",M17,"Decision, Objective & Value Semantics"
+BCSO:0271,Preference,Information content entity,"A stakeholder- or policy-linked ordering or choice among outcomes, interventions, or trade-offs.",M17,"Decision, Objective & Value Semantics"
+BCSO:0272,Risk tolerance,Information content entity,"A declared acceptable range or attitude toward uncertainty, probability, and consequence for a decision context.",M17,"Decision, Objective & Value Semantics"
+BCSO:0273,Decision rule,Information content entity,"A rule mapping declared evidence, state, objectives, and constraints to a choice or action recommendation.",M17,"Decision, Objective & Value Semantics"
+BCSO:0274,Decision policy,Information content entity,A state- and context-dependent strategy governing repeated or sequential decisions over time.,M17,"Decision, Objective & Value Semantics"
+BCSO:0275,Value of information,Quality,Expected or realized improvement in decision quality attributable to obtaining additional information before action.,M17,"Decision, Objective & Value Semantics"
+BCSO:0276,Scale,Information content entity,"A declared level of spatial, temporal, organizational, functional, or abstraction granularity at which a claim or model is evaluated.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0277,Aggregation rule,Information content entity,"A rule specifying how lower-scale variables, entities, or states are combined to form a higher-scale representation.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0278,Decomposition rule,Information content entity,"A rule specifying how a higher-scale construct is allocated or interpreted across lower-scale entities, variables, or processes.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0279,Coupling,Relational entity,"A dependency through which the state or dynamics of one component, subsystem, or scale influences another.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0280,Emergent property,System quality,A property of a system-level organization not reducible to a single component and dependent on interactions among constituents.,M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0281,Redundancy,System quality,Availability of multiple sufficiently substitutable components or pathways capable of supporting the same required function.,M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0282,Degeneracy,System quality,Ability of structurally different components or pathways to perform overlapping functions under changing conditions.,M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0283,Network reserve,Reserve capacity,"Reserve whose accessibility depends on topology, routing, dependencies, and distribution across a network rather than a single scalar pool.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0284,Fragility,System quality,"Propensity for small or localized perturbations to produce disproportionate loss of function, stability, or safety under specified conditions.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0285,Tipping point,Information content entity,"A boundary in state, parameter, or load space beyond which system dynamics undergo a qualitative regime change.",M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0286,Hysteresis,System quality,Path dependence in which transitions or recovery thresholds differ according to prior state or direction of change.,M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0287,Regime shift,Transition,A qualitative transition between dynamically distinct operating regimes or attractor regions.,M18,"Multiscale, Network & Regime Dynamics"
+BCSO:0288,Hazard,Entity or process,"A source, condition, process, or circumstance with the potential to produce harm or violate a safety invariant.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0289,Hazardous state,System state,"A state in which exposure to a hazard, failed control, or unsafe configuration materially increases risk of harm.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0290,Threat,Information content entity,"A modeled possibility that an actor, process, environmental condition, or failure mechanism can exploit vulnerability or produce harm.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0291,Threat actor,Agent,An agent capable of intentionally or strategically producing adversarial effects against a focal system.,M19,"Safety, Security & Adversarial Systems"
+BCSO:0292,Attack surface,Information content entity,"The set of interfaces, capabilities, dependencies, inputs, or privileges through which adversarial influence may be exerted.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0293,Adversarial perturbation,Perturbation,"A perturbation intentionally or strategically constructed to alter, evade, exploit, degrade, or redirect system behavior.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0294,Strategic adaptation,Adaptation,"Behavioral or policy change by an agent in response to a model, rule, intervention, incentive, or detection mechanism.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0295,Defense mechanism,Mechanism,"A causal process or control structure that detects, resists, contains, or mitigates a threat or hazard.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0296,Containment,Intervention,"An intervention that limits propagation, exposure, authority, or consequence while preserving defined safe function where possible.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0297,Incident,Event,"A realized event in which a safety invariant, security objective, or governed operational boundary is violated or nearly violated.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0298,Rollback,Corrective intervention,"A controlled reversal to a prior validated configuration, model, state, or version after harmful or invalid change.",M19,"Safety, Security & Adversarial Systems"
+BCSO:0299,Safe state,System state,A state satisfying declared safety invariants and bounded-risk criteria for the relevant operating context.,M19,"Safety, Security & Adversarial Systems"
+BCSO:0300,Safety case,Information content entity,"A structured, evidence-backed argument that a system or intervention is acceptably safe for a declared scope, context, and set of hazards.",M19,"Safety, Security & Adversarial Systems"

@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 386,
+  "file_count": 704,
   "files": [
     {
       "path": ".gitattributes",
@@ -1837,6 +1837,1596 @@
       "path": "07_Development_Program/workflow.py",
       "sha256": "135ad5594da172f70ecac59c7f064198d8757f3853f47ae0cb8fc0ccc713ea4e",
       "bytes": 7702
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/AUTHORING_BRIEF.md",
+      "sha256": "f9736556632faed100ed4fc432addb5cedaf46c6df742d9706c2c057194fe05d",
+      "bytes": 3789
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/TEMPLATE.md",
+      "sha256": "80f1d59276012cd92ebfa67df05170634e128bf615515a9458d7577d3f33fa48",
+      "bytes": 7080
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/A_constraints_v2.2.csv",
+      "sha256": "53fae4a81066479bcd17fe6589e1eb57a513d254b48e4be22a183a29c0a618ba",
+      "bytes": 9952
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/BCSOR_relations_v2.2.csv",
+      "sha256": "f6b0f39505861517635bd05dcaa1879927827e24d35f2e2f46cdf69b856784ee",
+      "bytes": 15974
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/BCSO_classes_v2.2.csv",
+      "sha256": "128d65635fc826a6a2eeb9de45e9c8b7c62ea685e334c555a5583df2d8379ec3",
+      "bytes": 56331
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/CM_levels_v2.2.csv",
+      "sha256": "1f6e54c0da6746cce89993ede851e6a1563380a02b2cbd674e1244349ddc4e47",
+      "bytes": 1359
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/Mapping_kinds_v2.2.csv",
+      "sha256": "d0241684e35642be70a0896592084f1b7fc781a9a22733368437cd32c83ea345",
+      "bytes": 1773
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/PROVENANCE.md",
+      "sha256": "93f2b2a8f117dd3aaab89af5f89aa5e5a049101e79fe0a8749ffc2dc04896d9a",
+      "bytes": 560
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/TM_levels_v2.2.csv",
+      "sha256": "41bc8c446e4a3cb4ee20e21a607dac6420e560746fade2e06b4ed4e0ec199ef9",
+      "bytes": 1030
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/frozen_core/UBSRL_predicates_v2.2.csv",
+      "sha256": "d76a4413c877b6d01660db46a4654c6a953327905be033d00d9bfeb4d635fc44",
+      "bytes": 5035
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/graph/bcso_graph.json",
+      "sha256": "299081e43a650df24c3e4600de410e3258d4f3a9665afcd9b4cb2e924e4f94bd",
+      "bytes": 378259
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0001_System.md",
+      "sha256": "d6482238f8eb5267ae14b9c8c7f59af29044a44b26aabb2f5bf14b3d84d4b9b9",
+      "bytes": 12388
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0002_Subsystem.md",
+      "sha256": "f78d34d387e984774a0bf404c79f7881856bcd322a30c522041632383dbdb50d",
+      "bytes": 8161
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0003_Component.md",
+      "sha256": "57e6ecba6b97af1bea7ec30457358174a3e6499b8aec70d553bf4ee45f0c8e8e",
+      "bytes": 6383
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0004_System_boundary.md",
+      "sha256": "de50f36f1a5e17ff7f8a7db7288ff35de3fe2f1611bce785ec196d0d392ee114",
+      "bytes": 7140
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0005_Environment.md",
+      "sha256": "deeb04eb4ab4afff29be56db3834115173df2dcff0ff0f9acf2cae4713cc75f9",
+      "bytes": 6151
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0006_Interface.md",
+      "sha256": "70c5f920070910e8f4642df55e12ed12a4d8979df58da566239fe2847100618f",
+      "bytes": 7184
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0007_Connection.md",
+      "sha256": "cb1e0833d4f0cb4c4e68e9f77c786f9d328bd40292f3b7a108fbe1dc6fa71cf2",
+      "bytes": 5500
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0008_Dependency.md",
+      "sha256": "cc282894f12174f5ba57083547edb76fdef868a7ce164d6225803cf58e5702f5",
+      "bytes": 6360
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0009_Topology.md",
+      "sha256": "b60573f635455959018c86d695bec86c9aa215f19ef9bdc6cb3ce81f60b88026",
+      "bytes": 5385
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0010_Hierarchy_level.md",
+      "sha256": "acea41862b2fa28b3d6af5dd983e3859f69006ce9737e234afd9f952a543c9db",
+      "bytes": 6003
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0011_System_context.md",
+      "sha256": "f8d981bbbaf4be4edab1d0f28dd083a0c9d3aa592566c52a525cf563c44fffc5",
+      "bytes": 6882
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0012_System_architecture.md",
+      "sha256": "55d2a0b4b9341eb122f7be598d800a77d7fb76e22a0894d63b95b0f5405d64be",
+      "bytes": 6291
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0013_Function.md",
+      "sha256": "04ee2e5c147c4e84e315c3e1de281f6ab1207d06eea0258b68430c79e9dd9930",
+      "bytes": 5851
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0014_Process.md",
+      "sha256": "01d1eabb4bcac0c169797289d26156b15cc31147b22d8d536cae68450f37289c",
+      "bytes": 4810
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0015_System_process.md",
+      "sha256": "2603d0929b50d2140fd14ba3a5b2757131f47b8e052801b5679b8870d26d2a55",
+      "bytes": 4984
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0016_System_state.md",
+      "sha256": "04b40dfd9c85471fcde6ef9c4453292e2d54a7ac9b4498ea22c2a16979159add",
+      "bytes": 6676
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0017_State_variable.md",
+      "sha256": "e15c6011e4350f44977ef4aac7470418d8cd32cd0314d289bf9f039000c61f28",
+      "bytes": 6953
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0018_Target_state.md",
+      "sha256": "9d09d31de2eb9fd075f63150bf24622d4915767bd2d64c99db1d61269fa719c5",
+      "bytes": 5714
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0019_Target_range.md",
+      "sha256": "adc7524b295e2727e081ec4766550ab7d80212eb89c2e686532fb017ffd4d3a0",
+      "bytes": 5034
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0020_Viability_envelope.md",
+      "sha256": "b28b0a41abb7cf3a6bb8aabc9b7b83832e9bc3a9312723c7a7a769c86a207d57",
+      "bytes": 7561
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0021_Operating_point.md",
+      "sha256": "8972a5c8dd6549e76a58bb919b43e618edaefb6a6f8c4225d62c9f128e370e16",
+      "bytes": 5191
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0022_Trajectory.md",
+      "sha256": "d2a73370afa4a4dd2b140353cd747e464b98c77942122d8efb906c6e2db9e102",
+      "bytes": 5369
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0023_Transition.md",
+      "sha256": "24c52cc4d6e0b850567bddb60bcba9a6835318777ac144fe583bd463e1494eae",
+      "bytes": 5385
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0024_Outcome_specification.md",
+      "sha256": "0a07990b87d30630e3a49152af6a3d1aa49307aaa86ee4d1bbe110a70d4a93a1",
+      "bytes": 5164
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0025_Functional_performance.md",
+      "sha256": "cd4397807e4eddd73d68634e46aff8edb3a833fe0172608a9fda16094ce12a99",
+      "bytes": 5857
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0026_Functional_loss.md",
+      "sha256": "cf992ea2cb3cbf187637e28f36ce38f73dde554e189b71b51f1bd529bd3cc66b",
+      "bytes": 5382
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0233_Outcome_realization.md",
+      "sha256": "db79e206ddd99164f79459b59696a6fd21257b742f08a75d6022b31ba4f30c91",
+      "bytes": 5023
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M02/BCSO_0234_Outcome_assessment.md",
+      "sha256": "0c5fd40ffe59891c533674eff98313015f5f4044fd095c2a0b457877afba405f",
+      "bytes": 4678
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0027_Regulated_variable.md",
+      "sha256": "3be66a906ff7e126d215b1ce1a21469770f9de51be873f0a3f7c30633dd51cb7",
+      "bytes": 6317
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0028_Reference_signal.md",
+      "sha256": "de33302f529c0b035554082f0a67ad39866910282af013f70a19851fdc5aca2b",
+      "bytes": 5071
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0029_Sensor.md",
+      "sha256": "bb3e4efbfdcce56968a070237adef76bb65d97dc2d8d2de4938ea59659fb67fe",
+      "bytes": 6526
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0030_Estimator.md",
+      "sha256": "f1052d80a482a98287239e6fb2a67a2a7aba7c0346843bd7e05d573762f08142",
+      "bytes": 5883
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0031_Controller.md",
+      "sha256": "985f6f49aaf692d5b16e3e6d2513c16561fdd3f1125131848d0fe3866ac121a4",
+      "bytes": 6823
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0032_Effector.md",
+      "sha256": "ef6b47986bed79537f4e75a117481e76e7d22ed5fb87ab6c61fdd4bde73f60dd",
+      "bytes": 6106
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0033_Control_action.md",
+      "sha256": "0c04b2cf7b68c3f1cc2e7721bd1497516d4433312cd62cd3374b194b59c11fd8",
+      "bytes": 6018
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0034_Feedback.md",
+      "sha256": "8b83a6a712a86c0bbca87955a7181ca1482dee86b16942f8f59bdd5e7d2a6578",
+      "bytes": 5400
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0035_Negative_feedback.md",
+      "sha256": "c6ec7287707a2631542730b3a31196e04cf65c6c4cd7a5c5c5dfe9983ce8137b",
+      "bytes": 5800
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0036_Positive_feedback.md",
+      "sha256": "c6ff4e9e193c6730c3984ad42436825d72be3fffbd775345ed62336728deccff",
+      "bytes": 5378
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0037_Feedforward_control.md",
+      "sha256": "20f9db92c02d9d11e48fde15a5d009ab685cbdaa99ec7ec7ea89d6754f408735",
+      "bytes": 5310
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0038_Adaptive_control.md",
+      "sha256": "b54025f132493927226df2751a5d3a611d1c5d0b0350c340137d5f2f85d5f780",
+      "bytes": 5127
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0039_Homeostatic_regulation.md",
+      "sha256": "c9917d0d5940529ef2b409bfae677b5a574062e09c4880eeb4ab4af3ca628225",
+      "bytes": 6514
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0040_Allostatic_adaptation.md",
+      "sha256": "31f3c00a19c53c860d71aaa79980ab4ae89fdbe380a8d1efa4855e2fe9a4a607",
+      "bytes": 6256
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0041_Control_error.md",
+      "sha256": "84be6f603990bcaa3e90023161c568942c103eb4a53a88055275d86705cd588a",
+      "bytes": 5324
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0042_Control_effort.md",
+      "sha256": "6d29ac5225c6f5add971e5587834f7a3cefe135f6bf4b2c711d4ce30715e0802",
+      "bytes": 6361
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0043_Stability.md",
+      "sha256": "fce8c75366d885404576461f8dfd8c65f5cc80ea464a75359f9f2ddf9c04902d",
+      "bytes": 6087
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0044_Robustness.md",
+      "sha256": "c2f103d561da8eefc2cbff40920c8d00bb08cce2ab558115bae546ad69be3925",
+      "bytes": 6029
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0045_Adaptability.md",
+      "sha256": "0174be3a3c313a298534bec9578c4dc6bd0395fd866035b3c348ea2a7b00de23",
+      "bytes": 5131
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0046_Resource.md",
+      "sha256": "b7e328a8fc93e4194ab417217e03dedc5ca80f0a3081cbe1dfcd522fc743c7dd",
+      "bytes": 9226
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0047_Resource_pool.md",
+      "sha256": "f244f97ac5d74de94363dfd8c3a0d45c6c47b8057cbcf4db378fcb29baee6162",
+      "bytes": 8431
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0048_Capacity.md",
+      "sha256": "78b3443fd5a8afc2288a2386522c86e01558c6dcb0e7259aff1ce0f2f3387e20",
+      "bytes": 8314
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0049_Available_capacity.md",
+      "sha256": "a149ff253393960de2a82b1e6ac00cda5d6397818ec8b65bc7d49b53ead697d2",
+      "bytes": 7076
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0050_Reserve_capacity.md",
+      "sha256": "a428d87e1bd923192b4d8bcfae457e04ad53ba4f78e71e70ad95f2a0ca5f01a9",
+      "bytes": 9905
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0051_Recovery_reserve.md",
+      "sha256": "96aaab7df8351bf8d23b140e9d0c263ce41e302bf8e9647a6d2e079a60542bfa",
+      "bytes": 8162
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0052_Demand.md",
+      "sha256": "4dadce6692d7b975294b8b05e42630667cfe69ea20211ef07b01474edefdec61",
+      "bytes": 6347
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0053_Load.md",
+      "sha256": "a9d7214d09a56c7adbb5f77e11fa7ad98b35bf5a8f1419013fbc66b721dc7039",
+      "bytes": 6235
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0054_Utilization.md",
+      "sha256": "1c1d5f99348f43107ec515ccd922419f2a601cc36b113d42ff9b355750ff3da2",
+      "bytes": 6547
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0055_Consumption.md",
+      "sha256": "5932551cdc9e1052d220c63c10df0468553cf0bf7aad1b93f503a9a47a0c17ae",
+      "bytes": 7373
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0056_Replenishment.md",
+      "sha256": "29c4c8461b4f12503b8c6f87ae0f08cff035331249eb7c83f5529ff3bfdc0769",
+      "bytes": 7721
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0057_Resource_deficit.md",
+      "sha256": "b8375cd694c6f95dbd6b6ce2cafd6b8eddf987177b763198307fb4b8f889f46a",
+      "bytes": 7251
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0058_Bottleneck.md",
+      "sha256": "bca147d8ca8df8b332f52f6fc34df0552bf24ae12b9a6723a12821c71c2c168c",
+      "bytes": 7723
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0059_Slack.md",
+      "sha256": "a87dc6cd6d1f6ea1e0e0ecd1b0a5b9b064563d6baa0137f6c25ee89738330e1a",
+      "bytes": 6338
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M04/BCSO_0060_Safety_margin.md",
+      "sha256": "7005a5fa93508c0be1b86d24143459d6df2170ce094bab1fa5b5198f4acd89f4",
+      "bytes": 7924
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0061_Perturbation.md",
+      "sha256": "0231bed2c01c582f48b951b3ef6e99c1855e93c0f24c40a8ebec188c0ce9cfda",
+      "bytes": 8742
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0062_Stressor.md",
+      "sha256": "d0c45398efda838eed22c1750bd03f0d26b0931403b9843012ae808e03bc6487",
+      "bytes": 6955
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0063_Stress_response.md",
+      "sha256": "0c0f39d3006f70d96b82938025b1ccf36d9ffb0f858c61c898d932bc683ebdef",
+      "bytes": 6787
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0064_Adaptation.md",
+      "sha256": "95d19c3d5d0dc80d262cab2aeb2105283e46b3a514deae86191a0fcde17ad2c8",
+      "bytes": 6844
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0065_Compensation.md",
+      "sha256": "0590968c7b12b338cacd2d4fcfef6b433b5d67e02115afe7f6d791c0396ac43e",
+      "bytes": 10848
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0066_Compensatory_mechanism.md",
+      "sha256": "66adc9d06230aaa5017f7ea838fecde0c850227028c234bd5f0885a43240d33d",
+      "bytes": 7608
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0067_Compensatory_capacity.md",
+      "sha256": "0a8358546dfc3f7ddd7802aba276f8cf734d1baec4a6c0737e0697d9b8804d19",
+      "bytes": 7998
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0068_Reserve_mobilization.md",
+      "sha256": "e497ffe9de03ea7673a53f5bae2f5686f95d9192aa4e3f43903761010288cded",
+      "bytes": 6847
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0069_Adaptive_burden.md",
+      "sha256": "a20d6329a46c7de063431ea41f4e564ff722f575aa4af25e44649853087e1eb6",
+      "bytes": 7674
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0070_Allostatic_load.md",
+      "sha256": "db1ec9308c7af87aae21c0f248fa04413e45d10f534e1b36e7dfd5acf2036e58",
+      "bytes": 7206
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0071_Overload.md",
+      "sha256": "f5a47a21a395dbdbac34cbcd55f45a2a9ba8ecc4f012c20e6f69a401ed1f63c5",
+      "bytes": 6960
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0072_Saturation.md",
+      "sha256": "9941fb14b817ffec0fe679f1cc44ed2993e117680a9363b8680bcf07dc483aa1",
+      "bytes": 7512
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0073_Exhaustion.md",
+      "sha256": "a00c045695214fd64d16700f150dd5fc850f0cc9eee451e7e07a9ac93db419c1",
+      "bytes": 7380
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0074_Decompensation.md",
+      "sha256": "bdb8db967b151c14e1d3f4d67109c1c3adf68711f85a8fb242d124926594e862",
+      "bytes": 9655
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0075_Maladaptation.md",
+      "sha256": "e354f11b87704f8017053884756a64007d7e01bb5dcd1cbae593c8688a34b0d8",
+      "bytes": 6970
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0076_Tolerance.md",
+      "sha256": "f9f8abb665397a3829a5265d6b59becff128d228931808b2fbc0b3dca496c306",
+      "bytes": 7215
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M05/BCSO_0077_Resilience.md",
+      "sha256": "12490f97bf18023b6aafec10e008045ebbdca5ebec909ea38a0a05fdc9ced192",
+      "bytes": 7135
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0078_Dysfunction.md",
+      "sha256": "1d9ef3a8038a163a75d5e5a50d849f23f1bee6a6474a13faeffeebe079b26468",
+      "bytes": 9289
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0079_Failure_mode.md",
+      "sha256": "d1ef70c53263de4bc37f59593322bc933ab9200d248856fb5cdecf94af97cad1",
+      "bytes": 8082
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0080_Pathological_state.md",
+      "sha256": "c027ec5a311e979437cc253ea0a48e5042aa936a07faa23ad8f44c3baa0e6c80",
+      "bytes": 8444
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0081_Pathological_process.md",
+      "sha256": "e926f763691e29c4229437a653385bfe9b8a8dba8b9f868892e2b107b78f4173",
+      "bytes": 8056
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0082_Failure_mechanism.md",
+      "sha256": "c9e14da8345e7d61063071c16b2d85a091743014fed98019738d1e16394ed46f",
+      "bytes": 7647
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0083_Etiologic_factor.md",
+      "sha256": "4b07f11f0fb8348cc57f454c7dc71815708e33273b23ee68773cf77e33762442",
+      "bytes": 7014
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0084_Predisposing_factor.md",
+      "sha256": "60724e6055c5adad90211d70268e2d131a4b12799d19379be423094b0a1aa1e0",
+      "bytes": 7336
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0085_Precipitating_event.md",
+      "sha256": "9e085caeb11e503fabac97c522e9690c97efb7679ec04d4636d3bf823a3eeef8",
+      "bytes": 7734
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0086_Maintaining_factor.md",
+      "sha256": "6ce94a3e5e218fa77eef01d6b0fb1aef3bcac87a9bcb5db38c0bf128cb040265",
+      "bytes": 7127
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0087_Latent_failure.md",
+      "sha256": "0c6edba985811dc0d671ae3f89d900d20f4abb08a90fd6ec82bfdfa16636050a",
+      "bytes": 8125
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0088_Acute_failure.md",
+      "sha256": "8464416d9db01004a27526a87a48f6d949674298fff47ff76221073a70041b7a",
+      "bytes": 6948
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0089_Chronic_failure.md",
+      "sha256": "16b88a3cd462fcf25005eda8a84cd7000c25105472bcbc6f119d06146d851349",
+      "bytes": 7672
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0090_Progression.md",
+      "sha256": "f6334772ce8e4b21a1b40d727ae3af30ea1921d1d4d1d63201766aad8cf6cb08",
+      "bytes": 8142
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0091_Cascade.md",
+      "sha256": "7231e6ed096adce06285701bca63eb4e472d2fe70c42b20cbba68679ac6710cd",
+      "bytes": 7819
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0092_Common_cause_failure.md",
+      "sha256": "7b7249567128fdaf56f0966ea2335c630d5651b034a02fcb37236ddb9c6ab179",
+      "bytes": 10661
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0093_Secondary_dysfunction.md",
+      "sha256": "2b7c0ebefb98096dc5d6623a2928b5286744e59e24308cfc9c7f1cfb648956c7",
+      "bytes": 7739
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0094_Residual_dysfunction.md",
+      "sha256": "b6b8e052850efe4e2579fbc474d3c9fe27d6a2d3a19ffc56c00f2a18c42db92c",
+      "bytes": 8097
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0095_Manifestation.md",
+      "sha256": "16383802ae101fc601615290c6f0ab41cae0e51c164cd62a3a5b35fe7544d1f4",
+      "bytes": 11369
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0096_Observation_record.md",
+      "sha256": "90448c687148c914c3433a4ae9e3de456a53611697414db4faaff13923af32e6",
+      "bytes": 8747
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0097_Measurement_record.md",
+      "sha256": "157324192d622eb0c13d7296a5cefd9262a87286ff97227907a98347f5b7ce05",
+      "bytes": 10377
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0098_Finding.md",
+      "sha256": "a77d003fb9d274a9a6c192c1b6f62922a3421f34c8874cebb33bc02130a11b65",
+      "bytes": 9155
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0099_Indicator.md",
+      "sha256": "adac492b795065f8a766056e6737d11f94364955c491ad090aa5f32229b04736",
+      "bytes": 10842
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0100_Evidence_item.md",
+      "sha256": "1666dc0fc10335a42eaab71fc06db12207feff3477665b8ba253e08053149269",
+      "bytes": 8547
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0101_Evidence_set.md",
+      "sha256": "26770060adcca77aa83c2fa61be7967032d07a8d7e7ae9ceb4c0cfa5d647742d",
+      "bytes": 8889
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0102_Evidence_quality.md",
+      "sha256": "1d252e86a7d8e004ebd6d0f96673170b8b4a0f9ceaaf2967e4c34736b8df5abe",
+      "bytes": 8348
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0103_Evidence_sufficiency.md",
+      "sha256": "e3a8643502979dcdbcbfb01033bc6f1bde969ece9e3d784f006c27d906f44e29",
+      "bytes": 8450
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0104_Uncertainty.md",
+      "sha256": "b3d54959532b3a235fdcfd2346c9b435c87dfce0af5f0a8ac803486dcddbcd12",
+      "bytes": 9661
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0105_Missingness.md",
+      "sha256": "ee9e4200f076f08bd8f04e2719488ce30d17d27b684c802bb30c4239aed8650a",
+      "bytes": 7989
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0106_Evidence_conflict.md",
+      "sha256": "5e054cc82432d8ad29ace32b343a7144de7afb4bcd932289bf2ce5764f8d13d7",
+      "bytes": 8279
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0107_Noise.md",
+      "sha256": "416a04b3beeee3206a3e19ffa78089c04e9b022edff3b90104e7da47b1995f62",
+      "bytes": 8133
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0108_Bias.md",
+      "sha256": "23813e8df12dee76550f39fc9a81663a0367e8ce3bec74e33029aa2437fb9ad7",
+      "bytes": 8896
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0109_Provenance_record.md",
+      "sha256": "58cee975530334c5c3d936fb305e2b8ab5df66d41cfc553ad8cccbfee3222e97",
+      "bytes": 8255
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0110_Freshness.md",
+      "sha256": "072191de253f80a477e80a5fce9196a4450625ff3edc6c4f37642cf7de0d5e07",
+      "bytes": 8002
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0111_Observability.md",
+      "sha256": "01eb686930d3f8e1c9e92a6b147496fbe59319ef09e7b1816e44c38850e72711",
+      "bytes": 8749
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M07/BCSO_0112_Data_generating_process.md",
+      "sha256": "efd8daf84ad3e1f3ba0b7fdb4699866612d0b127851319800f0bec888868bf90",
+      "bytes": 8262
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0113_Hypothesis.md",
+      "sha256": "a2bc26456bca1fad198c7e215f192dd86fd558fcefdbaa22c3929dc2ddc904fe",
+      "bytes": 10455
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0114_Mechanism_hypothesis.md",
+      "sha256": "69a95a271b20ea7615aab815d5ace4f151ad788ae525b15fe0124d57d075b9cb",
+      "bytes": 11353
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0115_Differential_set.md",
+      "sha256": "25059dc1cb67b729c0001d41a1eac1adea786869f86acbaed3d4f578db54794e",
+      "bytes": 9713
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0116_Mechanism.md",
+      "sha256": "aae43f75503e3c4348adec65bdae239dd75a0de8a6c0683b0dcf4fd65cb170bd",
+      "bytes": 10656
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0117_Causal_model.md",
+      "sha256": "95eac5d95a3212723a19485a78743fd3a64a0b2e7a898f70eb7971d91538f634",
+      "bytes": 10210
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0118_Diagnostic_question.md",
+      "sha256": "eab34961e47183669de7f0ac7bab78ff2a1188c355ad778378ac6d155999d000",
+      "bytes": 8242
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0119_Diagnostic_test.md",
+      "sha256": "c4c323ec9155f3d149723392b6073f67eaff37d6d399baa6eda1c06945e6d3f0",
+      "bytes": 9938
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0120_Diagnostic_result.md",
+      "sha256": "e44229d82639129cfd7b06eeb3392e9cc6b4d289d732c1829861c9622b908b1f",
+      "bytes": 10591
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0121_Likelihood.md",
+      "sha256": "9813d459320ff5fd8d715da92ebcd77a7697aac774d12dba5c492ed053d14f81",
+      "bytes": 10119
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0122_Prior_belief.md",
+      "sha256": "844dad0e2157d3a6f73c926489c97e461e5eab056ac465783f018c0acab48c56",
+      "bytes": 8569
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0123_Posterior_belief.md",
+      "sha256": "34935d2b281516c165aa89d2be47f17be6f4690319d3ba9eeb84bfb7f8eea29e",
+      "bytes": 8872
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0124_Diagnosis.md",
+      "sha256": "7450201d379d61dca855afe5c76a21353ba928d0c960603b1c35977b7c65c4ed",
+      "bytes": 10360
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0125_Diagnostic_confidence.md",
+      "sha256": "0ebdea19b139673969ec062adba234a5f448d1370fd9d270d47901848df911de",
+      "bytes": 8206
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0126_Severity.md",
+      "sha256": "3b3c57a1574df912067ae52bd427325d4dd1020381776e35ab6796e3e64eed4a",
+      "bytes": 10096
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0127_Stage.md",
+      "sha256": "b0b8cba01dec3dcb0eb8dd8575acba0b165ff6aeaaa2bd6c7ec6afecf9825b3f",
+      "bytes": 9584
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0128_Prognosis.md",
+      "sha256": "4b9147175117406d4477f196aaf608f605c30eb3bc3959b71d4148e3976ceeb4",
+      "bytes": 10006
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0129_Risk.md",
+      "sha256": "d4b54a239a26cf604df7e3238d8e419e99763881a8615e9c51397f18cb9c8f91",
+      "bytes": 9589
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0130_Decision_threshold.md",
+      "sha256": "8317b1365d1cacdb3d951c6c1074436606b07f6257764fde70b692a8aa913c5a",
+      "bytes": 10706
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0131_Information_gain.md",
+      "sha256": "799c30f278a57f9a149370c7e86b2803085e5a7652630484c8704d2f77133698",
+      "bytes": 8901
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M08/BCSO_0132_Diagnostic_revision.md",
+      "sha256": "3b8869d6278c4314600ec61f8f8f154b722bcc11b9107f464660ede8df757d41",
+      "bytes": 10241
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0133_Intervention.md",
+      "sha256": "4e9bf09bca4fbf9b1239093ed4828c103ef78b26184c47ff86cf2accf4cd7c9e",
+      "bytes": 13639
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0134_Preventive_intervention.md",
+      "sha256": "1821e9882d960d8ab17ffa0194346bd091931484fcb826ca94d4ac10cf26a2ef",
+      "bytes": 9182
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0135_Corrective_intervention.md",
+      "sha256": "7dc4760ae189c465b8deb2634f2f1582df3d00b087b39cd63c90449e86aceaef",
+      "bytes": 9011
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0136_Supportive_intervention.md",
+      "sha256": "d96d9216ed63df08109388a3e2aaf9dab4c7f55df2fcac7f1dcc564fed03aa44",
+      "bytes": 10000
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0137_Diagnostic_intervention.md",
+      "sha256": "44bf0f1d224d88c2cc290a234bd59aae902abb1e4815fe52b2d2d168e3fab4a9",
+      "bytes": 8712
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0138_Palliative_intervention.md",
+      "sha256": "bf99676ca629553e9e76c4ccbabb5f3f78d3c092fc9231106ca1db164509eb19",
+      "bytes": 8435
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0139_Intervention_target.md",
+      "sha256": "b097753fbdaedb0626a9e28c11424ee337dbf40b4afd0cf2a9d4e778b28d0d9f",
+      "bytes": 8369
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0140_Intervention_rationale.md",
+      "sha256": "c3c2c3ff14c975440c920b7cefe3d4d8826c10c3f382cf242232dc2b0a387683",
+      "bytes": 9100
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0141_Dose_or_intensity.md",
+      "sha256": "e0839bc0e68b0227b75ed98e3c42abf568c04076543b678b95f85c0cfead9da7",
+      "bytes": 8885
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0142_Intervention_duration.md",
+      "sha256": "b68b3571d7b26524afbc67b838818c81f7011df2443c2271e105676ad26b9000",
+      "bytes": 6370
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0143_Intervention_sequence.md",
+      "sha256": "e8fdbd31ad32b11c678ae88cd52d97a6f5b484a6efc539d75853a16ad6a7e160",
+      "bytes": 8421
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0144_Precondition.md",
+      "sha256": "6368ac5fc93a91208deb6b4017a2614fdfe8869a853b37da7518a172a9fd03c8",
+      "bytes": 8231
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0145_Contraindication.md",
+      "sha256": "81ff7b8aa454d4dbe698a1e2ba6e14e0bbf1a890f2f6177f585bc70f2a6e8c92",
+      "bytes": 9457
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0146_Interaction.md",
+      "sha256": "25feeae19fe1ed943ec2cc992e4c3233174f29e3d5cfd6da577dd4a5ef3260fa",
+      "bytes": 8869
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0152_Therapeutic_window.md",
+      "sha256": "c60626a86a9a86a7e4aea517a53627ab1b2005105937b29dfd6f1136d49a67da",
+      "bytes": 9325
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0153_Stopping_rule.md",
+      "sha256": "32117860778e2f3272dd9435cf1e9cc0d35a1c4341b8dd3db107de55e7f9b703",
+      "bytes": 9307
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M09/BCSO_0154_Escalation_criterion.md",
+      "sha256": "77fda8cf4bdb858cb74e3bfa5439b5236d57c2eddbccf27d5549264ccc852e4a",
+      "bytes": 9706
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0147_Expected_response.md",
+      "sha256": "f87168930456fc13165ac0fcac5383570e788575146fe3cc25630e2f5e9f3864",
+      "bytes": 11187
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0148_Observed_response.md",
+      "sha256": "1ee0dfaa0a90eebebc672e08ea2e7974c0941983019fbf0b47865632f66aef97",
+      "bytes": 10889
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0149_Adverse_effect.md",
+      "sha256": "e1eccead6d770a31f1a8c445955a22cb3f43c5f0185ca39e34f4a47ad4b58658",
+      "bytes": 10655
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0150_Nonresponse.md",
+      "sha256": "57c07cd4e87000577069531ed4f042d9aca25c1651845b72841113678c0ec7de",
+      "bytes": 9888
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0151_Partial_response.md",
+      "sha256": "5f634fe0d3140107ceb8a13e7dd0a3aadc2f651eb58031d0a5c005c394c30e28",
+      "bytes": 8880
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0155_Deterioration.md",
+      "sha256": "9afb6a771033e3718f88684c86cfbfabf91e78d8ae3a67b7221c2d2b2f310e62",
+      "bytes": 9190
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0156_Stabilization.md",
+      "sha256": "54b8cbe5e95e5a01223b64cefcaaf7fb3de483d37639e79c325c7998106ec229",
+      "bytes": 8680
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0157_Recovery_process.md",
+      "sha256": "554f9083ecd0c4406d7395cfd8ed21564aaeb8d53e9add0f5c32f47de4e82eaa",
+      "bytes": 9279
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0158_Remission.md",
+      "sha256": "fdd920a2f4c0364c87f573d79c0331ed854e3e10ff3fd1b21755fa60e6ea4186",
+      "bytes": 8842
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0159_Rehabilitation.md",
+      "sha256": "538ed50682b794511cb3b8f54da81f332a278707a1dbddd24ae7b959a20bcc9c",
+      "bytes": 8985
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0160_Reconditioning.md",
+      "sha256": "1aea75f987b7d6824a278270cf9f1af0ca45d51961b47e34aa002e0f73bafe22",
+      "bytes": 8325
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0161_Residual_deficit.md",
+      "sha256": "1bedd8c5ed639e9db07195e53799ac58fdcd876ab1b1f19cea52f6adaf966923",
+      "bytes": 8688
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0162_Recurrence.md",
+      "sha256": "20e481eb37db046ff07c337f019fcde65030a3f6dbce2989822d445c79b9cbf0",
+      "bytes": 8306
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0163_Recurrence_risk.md",
+      "sha256": "678cc7b8f04ea78fe690db8af705b35229fdcf0e84fb916e051a06fa965626c1",
+      "bytes": 8092
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0164_Recurrence_prevention.md",
+      "sha256": "b318cc6a920bfe01f51b85c89ac7521339d192e7ce48c697c8eef1e4992a47a7",
+      "bytes": 8866
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0165_Recovery_criterion.md",
+      "sha256": "47c714334fcc21b7b97507a9e85f6d47dc1399204d7780371014b1b2ecb7a0cf",
+      "bytes": 8857
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0166_Response_criterion.md",
+      "sha256": "e8731714a43c2d10ec84b7bc6a14ee54b136917ea8ed34f4128a5752d9d382ba",
+      "bytes": 8706
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0167_Recovery_horizon.md",
+      "sha256": "81e20d7398950a058cde92af2e525849ddad76ca90b7b3847b919441c25b1213",
+      "bytes": 7442
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0168_Relapse.md",
+      "sha256": "38655794a12b14ad0bf4e41d55dfc904caa22d49cd87a384882922c22dc779c4",
+      "bytes": 7762
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0169_Reinjury_or_repeat_failure.md",
+      "sha256": "b83c401fa2587c701c4bb2a458bda09a57eb68490bbb2e5c61ca7359cdc76425",
+      "bytes": 8297
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0170_Complication.md",
+      "sha256": "f1d5cdd62bc61ddc497a90bcd1fca05867d3b17c8f98ad8ab4b3e1bef4ab1a07",
+      "bytes": 9303
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0171_Recovery_debt.md",
+      "sha256": "e51327b903a1f592f8e1844eac3a0aee54f8aebbd346192908833d52ab231998",
+      "bytes": 8654
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M10/BCSO_0235_Recovered_state.md",
+      "sha256": "e72a5697cab9a402446bf0e33dd6124115da2e994525fb866670f9f0d6888f3f",
+      "bytes": 10030
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0172_Agent.md",
+      "sha256": "5d4d9674b135c5a72fc1f97b010256bf68059c85988d1e4864e51dd42c17c8fe",
+      "bytes": 11039
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0173_Role.md",
+      "sha256": "cbbfe05d09b64851bd03aa1c94801857f4e2cae4924c43b3b95f63766bfe1564",
+      "bytes": 9936
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0174_Authority.md",
+      "sha256": "1441af5ee61cffddda893157890cce8e04944a35ba02f7bd642a3e0b42e0f656",
+      "bytes": 10147
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0175_Human_review.md",
+      "sha256": "e45c3187c11e477e3a2086ebc7b43fe5f95d4556935dcc299bdc1187bab97af0",
+      "bytes": 10103
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0176_Override.md",
+      "sha256": "68d345622652dbe810528225102780f0ee9ed5dc548153c0a496a20e2fe5448a",
+      "bytes": 9848
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0177_Escalation.md",
+      "sha256": "373c25e0718b9ba9c698bae7e05a02567f15796ec42adae96df36aa9a7b2257a",
+      "bytes": 11126
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0178_Handoff.md",
+      "sha256": "1b5ef8e0816094afa235963cd16b2c5a5204150dc42617580d48d326f2cd17ed",
+      "bytes": 10149
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0179_Policy.md",
+      "sha256": "d423669533600a969a8b38c960a6536de539e93f0618c2c1daf53a575653f718",
+      "bytes": 9886
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0180_Requirement.md",
+      "sha256": "0f76df1d8b6edce2fbbe22152ab7b6de7a824a0e53905657da89829d4763eaf1",
+      "bytes": 8880
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0181_Safety_invariant.md",
+      "sha256": "759d6c55ad01f7cd56871ad97bb105e87dcf3c0faf25bb0891686165afacb646",
+      "bytes": 11071
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0182_Audit_trail.md",
+      "sha256": "2fe055b9ceea6435d8c6aed20392112ac37db97aa574464285fd5fcb974c5250",
+      "bytes": 10082
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0183_Permission_gate.md",
+      "sha256": "45e0df1e2489e79399ce65632f1a3d918549e977f03a5b48bb0c0dc42aa7f9ae",
+      "bytes": 10604
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M11/BCSO_0184_Decision_record.md",
+      "sha256": "8190ef21cfd5ec2a46798d8b737b6383b43ff5bb9c50bcf93e00b6585eb654f4",
+      "bytes": 10259
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0185_Care_episode.md",
+      "sha256": "fb43f03b557d39182b96f77ea78e65018f68edeb80649d453ffef85052f6a38a",
+      "bytes": 9018
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0186_Encounter.md",
+      "sha256": "5920fbefb5480dae2e15804f20e16aed41b434920bc076246d255d8d02503367",
+      "bytes": 8578
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0187_Assessment.md",
+      "sha256": "4f54b4b76fb804f78a4903997267def2e80069769ac7a84a0f65e04f4866d061",
+      "bytes": 8656
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0188_Clinical_condition.md",
+      "sha256": "1db0f42dc4c6ea03b8a604d932ea19beb022c0be24cfa1b0ddeee61686dda6d2",
+      "bytes": 9935
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0189_Sign.md",
+      "sha256": "1b9b22a86340888c390da183bb4617f4334a40e64c7d9eaf12c61b0fc773fe6b",
+      "bytes": 8996
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0190_Symptom.md",
+      "sha256": "2b319ebb24e1ed84c6604741defb3d764979fd1ad5b5d8ac3713b8dae84a6690",
+      "bytes": 7809
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0191_Biomarker.md",
+      "sha256": "b7682277c9ac323642eef9060fab7f98c430d156a19fd33a42ab2620f92e4cb1",
+      "bytes": 9400
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0192_Care_goal.md",
+      "sha256": "e97b45d937d71c9ba5f48f218c20718a56a463e943f5656f9182ffb3e1e41250",
+      "bytes": 8486
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0193_Care_plan.md",
+      "sha256": "3ecef2361744c7260c8d6e27638542d2ca2892614995ae9fdca0b2a39c536be4",
+      "bytes": 8696
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0194_Order.md",
+      "sha256": "8277d5d0a70d7dd6c096df60f83b95ce5b22465534c6a5eab864653f3ba7f419",
+      "bytes": 9170
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0195_Referral.md",
+      "sha256": "835069ad5a43e562335686db36f3701ded9d88a18903ab3afbee47384ab386fe",
+      "bytes": 8151
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0196_Clinical_documentation.md",
+      "sha256": "5627ad3ac04fc9c9991cf0738909201da6efb8bbc866d50c1a347b33401efa3f",
+      "bytes": 8273
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0197_Medical_necessity_assertion.md",
+      "sha256": "99e0326aabc9a051254e884ca568cead74147fb5aff8a049bfc8acd81a9fa950",
+      "bytes": 8616
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0198_Coding_assertion.md",
+      "sha256": "551fb6eed38164e0f59e89e2b7fc844d5d8149a492d3d5841be243db62ba7110",
+      "bytes": 9095
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0199_Claim.md",
+      "sha256": "bcc257bee73fa17dbe9be4e590260c1abe9d76bb82e5fccbb6274a1f19eceff5",
+      "bytes": 7506
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0200_Coverage_rule.md",
+      "sha256": "acc8764888dabb45df7333bd22736dcd47fbed494b7058e7814d1490a00adb19",
+      "bytes": 8107
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0201_Authorization.md",
+      "sha256": "71d1742d3d1fab87d4d5777593d300d6c133c00c7ba9f6bb607f579e6748f92a",
+      "bytes": 8883
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0202_Adjudication.md",
+      "sha256": "b7922ff4155f2f013918765b63136655ee298e5393f15c6de6645189a84f2e45",
+      "bytes": 8711
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0203_Payment_outcome.md",
+      "sha256": "fcbb091f0e24c700c91a05ec0cfaeef865f588ca538d24cd8f027d332b99388f",
+      "bytes": 7920
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M12/BCSO_0204_Clinical_to_administrative_trace.md",
+      "sha256": "ce093c40b5bcbb4cedd1144a4836f74141cff297ff0ba2b1706401eb71b1821b",
+      "bytes": 8274
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0205_Translation_mapping.md",
+      "sha256": "d4a6a34d0282beee33c030d884076f5b764f7f8dd34534776f2fd06815b3f7fd",
+      "bytes": 13386
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0206_Mapping_type.md",
+      "sha256": "d616d1db1079e48fd3f576c158301cdcbe934155f15418d5acd828b99644dc07",
+      "bytes": 8256
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0207_Mapping_scope.md",
+      "sha256": "b35151db1c3c58912f13b7309af19770c4f378922a3d852eec59aaa7100aa80e",
+      "bytes": 8257
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0208_Mapping_confidence.md",
+      "sha256": "0234fad79d41da11804e2198cc374ab467948242c6ee17d8b3afd5c6c04a655b",
+      "bytes": 8005
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0209_Domain_profile.md",
+      "sha256": "4abd4ce57594e50299250e628385f9b9dd84cd1f2aeda3d78abb068c7bfa1243",
+      "bytes": 10468
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0210_Domain_realization.md",
+      "sha256": "5635d4f65466ce7fa7e2f76315403d48196c4e2f567a8b1e64c1f64f9ffdda8d",
+      "bytes": 8881
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0211_Validation_obligation.md",
+      "sha256": "27c89f47c57c47aa3e9e5d6f1451d2a89f1e9b5b381a49928d5c696571b488dd",
+      "bytes": 9159
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0212_Counterexample.md",
+      "sha256": "d6032ee2cd97f4e0d386ccac67d6304a85504e7f06901c6cbed054cd75f4f4c8",
+      "bytes": 9501
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0213_Boundary_condition.md",
+      "sha256": "d7193c51e228d35818d48fc975eb11f730d5f2370d6b8d5b4716f7f1e1723031",
+      "bytes": 9391
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0214_Translation_loss.md",
+      "sha256": "bf94281b085d68bf9356c05203b9320311e642719d542ceac0a2ff7a5b69ec3f",
+      "bytes": 8901
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0215_Semantic_drift.md",
+      "sha256": "a2cfc381b8dfb34f8f6e7e67e35dd83c84ded13e5e88202bc5fcfe5ebf2b8dff",
+      "bytes": 8834
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0216_Analogy.md",
+      "sha256": "715e3993bd8aa2ee0e84dbd36b0a381a42d27ec89f33656eb0c8a807452e0d8d",
+      "bytes": 7706
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0217_Mechanism_preserving_mapping.md",
+      "sha256": "dff5a5c859f8567429c36ed39faf1fe6672580ec8562bec43549c3e4a67197ae",
+      "bytes": 12291
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M13/BCSO_0218_Translation_provenance.md",
+      "sha256": "e90f9f512fb202a2be1bd8c5c21ff87e04c992ec4a6b6804580e43db201f9859",
+      "bytes": 8366
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0219_Temporal_order.md",
+      "sha256": "84215f3721299bc221eda81c0244c65f0f6488d3ce3a5537210120616ead7d38",
+      "bytes": 9615
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0220_Onset.md",
+      "sha256": "3d9c4e6ca350386953f2614ecb662c1c8e81d9b250668a39ef137f869eb537fa",
+      "bytes": 8691
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0221_Offset.md",
+      "sha256": "9036090e52db0283682d61b84ec676a3cfc211fc45f441c47ad274a7d3843f6c",
+      "bytes": 7698
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0222_Duration.md",
+      "sha256": "a283bc902085ab68da7b766c56f8d0d9623055872747292086a418e501e62c14",
+      "bytes": 7465
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0223_Trend.md",
+      "sha256": "e541e57098812f66b340f8426b2830bd9d51989ee027c5277110d60ff9b0063d",
+      "bytes": 7981
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0224_Rate_of_change.md",
+      "sha256": "680ae6388c18e7c5a4cc0b0297020036f828c027e10f6c2ff1e9213d8feffe46",
+      "bytes": 7013
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0225_Acceleration_of_change.md",
+      "sha256": "aa16bb48887bc5e860052fb2044e9b407f116bb273b2f82bcdfa9d3df7a6fe9c",
+      "bytes": 7704
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0226_Persistence.md",
+      "sha256": "90c0631d9783d4609061949989ba64969e017d46fbf94966f0b3dc3b78fa29f2",
+      "bytes": 7618
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0227_Latency.md",
+      "sha256": "526f70e3e2b8db367001310b607eaa99e996ebb625219219175954653993af85",
+      "bytes": 7765
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0228_Time_constant.md",
+      "sha256": "263e31b0279a6ae8003e7e1e24d57247e921db8aec3945b4e30ebb198c9bba7e",
+      "bytes": 7430
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0229_Phase.md",
+      "sha256": "9263ee9072a642872e6c118ed6b1a28435177492e4a28badcc284595cda11a6a",
+      "bytes": 7266
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0230_Observation_window.md",
+      "sha256": "382dc75cadc132779ad231507c20dceba8d94ccf81d4000bef6da60dbd52de6a",
+      "bytes": 7302
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0231_Decision_horizon.md",
+      "sha256": "9cc8a3599bf1ce7fd844495bb867c76640fe5c44c550150c792ef8b6c7dcce42",
+      "bytes": 7515
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M14/BCSO_0232_Outcome_horizon.md",
+      "sha256": "952ff2493f15dc90859cffa7d92a6dd935b05b3dfd6da8e686947ddd9a2a9781",
+      "bytes": 7164
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0236_Observation_act.md",
+      "sha256": "7590052f127c37d77a62a528501847edd134b61272deee4719826cdb6c378b5b",
+      "bytes": 10915
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0237_Measurement_act.md",
+      "sha256": "1700356fb72879a7e66f9dfdb8b01151a3b564366f925771f521b92e3cda8e59",
+      "bytes": 9621
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0238_Feature_of_interest.md",
+      "sha256": "a966f7e364c4c7fd7aa17fee37aee72ec7f27b3139bf91761e02194b47e9559a",
+      "bytes": 8695
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0239_Observable_property.md",
+      "sha256": "3be20104ef0d57be343fb80793f563d76f4391a06cab55a6f5f84a25523e8c67",
+      "bytes": 9211
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0240_Quantity_kind.md",
+      "sha256": "d80125b6f54d24e35785577a60d1bf27afb913d3c3469af149638d11f169aecc",
+      "bytes": 8262
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0241_Quantity_value.md",
+      "sha256": "8a40f913a64554e2f7ddd34f1255beeef8db5f85581986fdf9c4bbf03f45972c",
+      "bytes": 8247
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0242_Unit_of_measure.md",
+      "sha256": "82ede2814a47cd1eae21a4c4c59463b00d14f1e269ef3ebb1f4c74b44e852b84",
+      "bytes": 6838
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0243_Measurement_scale.md",
+      "sha256": "6a1c6692b3aec3eec87a5ddde5075f5e7d2432e6f225b44a874ce96a6a09ab6a",
+      "bytes": 7543
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0244_Measurement_procedure.md",
+      "sha256": "b9b7cf1d69c0d1494772cc93c741a3069874d49bf20245316d58ee1862fa5428",
+      "bytes": 10306
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0245_Measurement_uncertainty.md",
+      "sha256": "ec98ba9dce3e783a47a08c0a2b530f795ea76f3573809c4232c5c3173744adbb",
+      "bytes": 8730
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0246_Detection_limit.md",
+      "sha256": "dcedf1ecfab9f0be82df4dcbfc92dd8e85b25699845aa8ad67b851b5b9b2775c",
+      "bytes": 8312
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0247_Reference_interval.md",
+      "sha256": "6403d6a4dab700db96daad503931aaa9278fc1c3486c62aaee54a263a0a649f6",
+      "bytes": 9077
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0248_Calibration_state.md",
+      "sha256": "dfc8ae40c12d4a2815e9e4f3734dd61731653bdedb8c71b341f91efea6afbe7d",
+      "bytes": 9626
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0249_Sampling_process.md",
+      "sha256": "3b28b837dbfbe026accfff76899702ffcb161f5d6798cbdfbf715c93e5bb90e9",
+      "bytes": 9109
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M15/BCSO_0250_Measurement_validity.md",
+      "sha256": "605b0ad1f254afb669c516fda2fe09f58eaae3759e1db8ae39ec5341c21cde35",
+      "bytes": 9776
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0251_Causal_variable.md",
+      "sha256": "5db7621d2f32eadd6ed5eb0d049690e750526588edd4e9215c0c844417e4c660",
+      "bytes": 11085
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0252_Exposure_variable.md",
+      "sha256": "4aa3ff7f4ff9dc8f0179718bc9727ee9ac12ad885442878cee2fe3beed8836d1",
+      "bytes": 10616
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0253_Outcome_variable.md",
+      "sha256": "70cdbcec4a1b4ff8e3a86fcd3425495f1c0c61118f38f168ac972a67b28777e7",
+      "bytes": 9008
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0254_Confounder.md",
+      "sha256": "0a16867e8be96230e9a27f67abcacac59364961d8cdf3dac82108024880c76a5",
+      "bytes": 10131
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0255_Mediator.md",
+      "sha256": "76ce6e9314a5f685ca9e6bad7e015ffae1ae74e75f7e57955e28e93deeaf199c",
+      "bytes": 9484
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0256_Collider.md",
+      "sha256": "f50407b06b42ccd3a547ff97762783159f9033ee7ab7b4fd536c0464419efddb",
+      "bytes": 8827
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0257_Effect_modifier.md",
+      "sha256": "69cca1634c5d412634b81ac9ace77b71de1d9a6cc9aeab899e1e65573d0da5de",
+      "bytes": 9860
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0258_Selection_mechanism.md",
+      "sha256": "b50daf798f5b65a05391a2f870db6a46fd827d96c31ba536e5e40d4968efab45",
+      "bytes": 10146
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0259_Counterfactual_state.md",
+      "sha256": "032e4f444545d67f95e9b7fdb5b99d71fbb73ac99fa0662abc5b3f4849e0c402",
+      "bytes": 9660
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0260_Counterfactual_outcome.md",
+      "sha256": "8241ee823779530369e690d56a9f28e0ee8524364afb8c8c6bd025fc0c2df169",
+      "bytes": 8430
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0261_Causal_effect.md",
+      "sha256": "70bc3c43245b099a08bb380e9340b25eb1226a8de9cf132881aba0ed70d5aa4d",
+      "bytes": 9155
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0262_Causal_effect_estimate.md",
+      "sha256": "945fd3b8ce422093649b13dd4294150eb10480bdb102bc95e7a111f89ece6bcd",
+      "bytes": 11031
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0263_Identification_assumption.md",
+      "sha256": "77c7fb81eaff0d0c3659b13c3d2708b2981f8ceabbe95fb0cc0ff55500a1a259",
+      "bytes": 10586
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0264_Transportability_assumption.md",
+      "sha256": "a53e924ab3c22796c6ea4d77317acf32aa27a32dafd4b27ac530ee8f08270d49",
+      "bytes": 11492
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M16/BCSO_0265_Causal_transport_test.md",
+      "sha256": "98624af88afef8505e7bbb84c3248306965ca2dde88197781f203bfcbed559b5",
+      "bytes": 10378
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0266_Objective.md",
+      "sha256": "e2ec69fb856831aa6c5534f536f161020d4cd45b5b0d563e143b3b1a4a4b7bad",
+      "bytes": 10712
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0267_Utility.md",
+      "sha256": "9dd8be4ec01bef8c6836b3cf0ea2e82e8f3be7d2afc908a5fb93ce6b526e54a5",
+      "bytes": 10217
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0268_Loss.md",
+      "sha256": "a99bf0922fea6ed300c5970903e997d67a4126abe4556871cd5a5c943ffd23a7",
+      "bytes": 9322
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0269_Benefit.md",
+      "sha256": "291126b2197bb9d13499670ed7cc6da32d24264d66074a63221effd47987bd9e",
+      "bytes": 10570
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0270_Harm.md",
+      "sha256": "eae55a4478ccdd85d6284742c11b55c1bcd1713351b26e5dfedd6d9e87c81bd0",
+      "bytes": 9986
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0271_Preference.md",
+      "sha256": "43bf8023b685e89d0041e4cd59a4f60111202ef933df08caa79ce226b371626e",
+      "bytes": 10321
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0272_Risk_tolerance.md",
+      "sha256": "3ecb63d18e1b817954318c9f2a9813dd035f2658d7841634c400cf4159f55805",
+      "bytes": 10256
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0273_Decision_rule.md",
+      "sha256": "f8fd9d89a500d791f484c830ca5d0f193877e917c856819179f84365f569d94a",
+      "bytes": 11710
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0274_Decision_policy.md",
+      "sha256": "b5b4e1c8f20eb681eefe013bfcc3d76f43ffe011f24d4e8c1cf8ccbe0fedc431",
+      "bytes": 11504
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M17/BCSO_0275_Value_of_information.md",
+      "sha256": "8c905b148b9a02f00c3387ea55d5768579c84f16889cb84cd7a650b3f6ff5c0a",
+      "bytes": 10582
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0276_Scale.md",
+      "sha256": "015d2405203c08efac829e6a9b0e5976e09bfd1aa20743700f78edd78c071c8e",
+      "bytes": 10295
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0277_Aggregation_rule.md",
+      "sha256": "9a24bf08a1b10fbffc35053326f13006614403065788c511f32f093bf70e0fff",
+      "bytes": 9837
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0278_Decomposition_rule.md",
+      "sha256": "b229a0e9cf31fa368b430427c03da20bc0d2c28a020a3b898a7d09d76b7c213e",
+      "bytes": 9039
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0279_Coupling.md",
+      "sha256": "76f8839f62d3e893f400a7b7b5c357ebb6331cc15f16e539303e3b9970a74223",
+      "bytes": 10370
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0280_Emergent_property.md",
+      "sha256": "18f6fdf0170c508217b0a7c9ccd2da0c2caba805b6e07a98b7311bf6e297643f",
+      "bytes": 9367
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0281_Redundancy.md",
+      "sha256": "7dbdb087c46ba5f38d41e1ea0b9edf555edb119dd44ceb0898428f6d5a68a5fe",
+      "bytes": 9182
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0282_Degeneracy.md",
+      "sha256": "ebbd529aaaadbb20d4dc5e75a68d6afca245cb7606a069db3b325ba4105d62a3",
+      "bytes": 8999
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0283_Network_reserve.md",
+      "sha256": "97b9d95f645c55c4423d4fe3bf2280c6af5d8eaed188887dc3cbc5ca89d0162d",
+      "bytes": 11168
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0284_Fragility.md",
+      "sha256": "ba3226577e2b956a6ceab37d6a3ecb74247ac3959dc7930962568dc0e105c34a",
+      "bytes": 10054
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0285_Tipping_point.md",
+      "sha256": "1fb99ea36c683ff033ec8ac71ba0fd8080f87c1a0a8940484cf4136fcf0c1382",
+      "bytes": 10798
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0286_Hysteresis.md",
+      "sha256": "577e86ae40be2048ab5e703b478290304c55f609521b498c8b2419255bed19c9",
+      "bytes": 9215
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M18/BCSO_0287_Regime_shift.md",
+      "sha256": "796522d2c32c1e0bb615d0a7ee17ab15963d151e6e21562f56548e8d19bafcde",
+      "bytes": 10186
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0288_Hazard.md",
+      "sha256": "e7a437bd26369f8a7f5723e163c1f256c659d24bb621ab726acb168335ddbc59",
+      "bytes": 11533
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0289_Hazardous_state.md",
+      "sha256": "8e79203e7100766e5e1abefbd8a1c8a301b98db6913e8f4e6de758c8bf6a9e0d",
+      "bytes": 12664
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0290_Threat.md",
+      "sha256": "4fc486387f3a70b62807c7895871fc7468107902fdac7a7ac87b170cc34552a6",
+      "bytes": 10128
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0291_Threat_actor.md",
+      "sha256": "c0f4c826a4e2150f79ab0b5d0688ccf9ce3522af8d96644d6b489a56cb542d0b",
+      "bytes": 9096
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0292_Attack_surface.md",
+      "sha256": "945fee69f1ee8e7acc3720060bf15961c0494649151b0e517a9331cd1fdb4793",
+      "bytes": 9810
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0293_Adversarial_perturbation.md",
+      "sha256": "86c70989cf200f4c93f1fa5beb78ce222b8957e35a20a3079709ac5be106f546",
+      "bytes": 9788
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0294_Strategic_adaptation.md",
+      "sha256": "0a37f894b50b5f9dd6e0a95928d22c952bb4c5ed03f5c8005c0709d3101581b5",
+      "bytes": 10584
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0295_Defense_mechanism.md",
+      "sha256": "533940d220606d7abe5dc94e19cd7455e8b192906e3162a178c3b5cc646395d3",
+      "bytes": 10400
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0296_Containment.md",
+      "sha256": "cedcd10931a6f91be199d6b12bdc0ec4477558b7e93ff58c3f5e9e2f8ea6bacd",
+      "bytes": 10739
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0297_Incident.md",
+      "sha256": "b5b67679a289c7f818e9f1e612d63ba998d5ab542cf8eb18faa267f7943fe7dc",
+      "bytes": 9396
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0298_Rollback.md",
+      "sha256": "9117d8833950b9d9e4d0cfb1a4dc9070d336d38d3b17f12e0cb07dad1a5f5399",
+      "bytes": 10604
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0299_Safe_state.md",
+      "sha256": "23a27b6530813f5c697ab157ce198976725965895a732b9fab3717ab19751620",
+      "bytes": 10640
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/records/M19/BCSO_0300_Safety_case.md",
+      "sha256": "7408372c0de9a8c46d629eae2fd4bea995919acdaddec4946fc58121def85cb6",
+      "bytes": 11056
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/reports/BASELINE_FINDINGS.md",
+      "sha256": "9e5e1fdd7044231f2c2732a0ec24e3eb1510eea35ce2226a45f15bb229ecd036",
+      "bytes": 6488
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/reports/case_baroreflex_hemorrhage.md",
+      "sha256": "a59dae68130a4957dc276fa36a59ff57dc853f4d8fb1b7e25090aba1d8eae89b",
+      "bytes": 4483
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tests/case_baroreflex_hemorrhage.py",
+      "sha256": "b10a36c9c87eccacc5d605eb999fe325a67fa38518c14c3f7c4030ee9b5765cb",
+      "bytes": 12290
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tests/test_checker_rejects.py",
+      "sha256": "cc7361eb07fb749358236e39d2fe3a585c65ca078db71c99740b4c748e95f200",
+      "bytes": 3244
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/bcso_records.py",
+      "sha256": "5b4d1d73b100ad8e11851cf14ae68f5704611dcea238296e8d84b53214d05ca2",
+      "bytes": 5046
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/build_graph.py",
+      "sha256": "287da1f82afcddbae3bca4a0c63903adc587a3344f11f83d6a86493ca58ada96",
+      "bytes": 2599
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/tools/check_module.py",
+      "sha256": "a6a209d4b795b14b27276acb7560c2a63b8a8cd24a83f9f541766b21eb6c183d",
+      "bytes": 9748
     },
     {
       "path": "08_External_Replication/PROTOCOL.md",
