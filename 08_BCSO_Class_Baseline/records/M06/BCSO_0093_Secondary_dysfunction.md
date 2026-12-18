@@ -98,7 +98,7 @@ If the dysfunction occurs at the same rate in comparable cases without the decla
 ## 23. Source register
 - S1: KDIGO Acute Kidney Injury Work Group, 2012, KDIGO clinical practice guideline for acute kidney injury, Kidney International Supplements 2(1).
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S3: Semple JW, Rebetz J and Kapur R, 2019, Transfusion-associated circulatory overload and transfusion-related acute lung injury, Blood 133(17) (page to confirm).
+- S3: Semple JW, Rebetz J and Kapur R, 2019, Transfusion-associated circulatory overload and transfusion-related acute lung injury, Blood 133(17):1840 to 1853, doi:10.1182/blood-2018-10-860809, PMID 30808638; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
 
 ## 24. Known gaps and limitations

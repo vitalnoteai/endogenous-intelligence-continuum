@@ -103,7 +103,7 @@ A preregistered target-setting trial whose effect estimate lies outside the tran
 ## 23. Source register
 - S1: Pearl J and Bareinboim E, 2014, External validity: from do-calculus to transportability across populations, Statistical Science 29(4), 579 to 595.
 - S2: Dahabreh IJ, Robertson SE, Tchetgen Tchetgen EJ, Stuart EA and Hernán MA, 2019, Generalizing causal inferences from individuals in randomized trials to all trial-eligible individuals, Biometrics 75(2), 685 to 694.
-- S3: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
+- S3: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
 - S4: PATCH-Trauma Investigators and the ANZICS Clinical Trials Group, 2023, Prehospital tranexamic acid for severe trauma, New England Journal of Medicine 389(2), 127 to 136.
 - S5: Degtiar I and Rose S, 2023, A review of generalizability and transportability, Annual Review of Statistics and Its Application 10, 501 to 524.
 - S6: Stuart EA, Cole SR, Bradshaw CP and Leaf PJ, 2011, The use of propensity scores to assess the generalizability of results from randomized trials, Journal of the Royal Statistical Society Series A 174(2), 369 to 386.

@@ -47,7 +47,7 @@ An instance is a graded or Boolean judgement for one item and one use at one tim
 Not warranted: freshness is a computed judgement; FHIR records effective and issued times, but no external code expresses temporal validity.
 
 ## 8. Physiological exemplar
-In haemorrhage, an early haemoglobin may be near normal because the blood lost is whole blood and dilution has not yet occurred, so even a fresh haemoglobin is weak evidence of the deficit, and an old one is worse [S1, high]. In sepsis, guidelines recommend remeasuring an initially raised lactate (above 2 mmol/L), because a single value goes stale as a guide to resuscitation [S2, moderate].
+In haemorrhage, an early haemoglobin may be near normal because the blood lost is whole blood and dilution has not yet occurred, so even a fresh haemoglobin is weak evidence of the deficit, and an old one is worse [S1, high]. In sepsis, guidelines recommend remeasuring an initially raised lactate (above 2 mmol/L), because a single value goes stale as a guide to resuscitation [S2, moderate] [S3, moderate].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when the last value is carried forward as current (last observation carried forward), when the documentation time is used instead of the effective time, and when the same age limit is applied to stable and rapidly changing variables [authoring judgment]. Stale normal values are a common route to the silent collapse of "unknown" into "normal" (A12). [authoring judgment]
@@ -72,7 +72,7 @@ Fresh(e, t, U) = TRUE if t − t_eff(e) ≤ τ_max(U, ẋ), FALSE if beyond it, 
 
 ## 16. Parameters and ranges
 - lactate level above which remeasurement is recommended | Lac_remeasure | above 2 | mmol/L | [S2, moderate]
-- suggested window for repeat lactate when raised | τ_lac | about 2 to 4 | hours | [S3, low]
+- suggested window for repeat lactate when raised | τ_lac | about 2 to 4 | hours | [authoring judgment]
 - non-invasive blood pressure cycle interval in an unstable trauma patient | τ_NIBP | about 3 to 5 | minutes | [authoring judgment]
 
 ## 17. Computational realization
@@ -97,12 +97,13 @@ If decisions made on items judged stale were as accurate as decisions made on it
 - A12 Uncertainty explicitness: stale evidence is not silently treated as current or normal.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S2: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
-- S3: Levy MM, Evans LE and Rhodes A, 2018, The Surviving Sepsis Campaign bundle: 2018 update, Critical Care Medicine 46(6):997 to 1000 (repeat timing to confirm).
+- S3: Levy MM, Evans LE and Rhodes A, 2018, The Surviving Sepsis Campaign bundle: 2018 update, Critical Care Medicine 46(6):997 to 1000, doi:10.1097/CCM.0000000000003119 (an expression of concern about it was published in European Journal of Emergency Medicine 2019;26(4):232 to 233; the repeat-timing window was not verified); verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: the 2 to 4 hour repeat-lactate window could not be verified in S3 (Levy et al. 2018); the field 16 basis is now authoring judgment and S3 is cited for remeasuring a raised lactate in field 8.
 Freshness limits are variable- and setting-specific and are largely authoring judgment here; a domain profile must supply them. The frozen relation set has no relation from freshness to the evidence item it qualifies; it is held as an attribute.
 
 ## 25. Status and claim maturity

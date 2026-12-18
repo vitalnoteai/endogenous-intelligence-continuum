@@ -92,7 +92,7 @@ If systems with more measured slack fail as often under the declared variability
 - A08 Health beyond output: low slack at normal output is material to health claims.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport and venous system chapters (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport and venous system chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Bagust A, Place M and Posnett JW, 1999, Dynamics of bed use in accommodating emergency admissions: stochastic simulation model, BMJ 319(7203).
 
 ## 24. Known gaps and limitations

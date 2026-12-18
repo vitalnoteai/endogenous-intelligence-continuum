@@ -102,7 +102,7 @@ If replay from the trail of a sample of governed decisions failed to reproduce t
 - A35 Version provenance: entries reference the class, rule, model and policy versions used.
 
 ## 23. Source register
-- S1: HL7 International, FHIR Release 4, AuditEvent and Provenance resources (version and section to confirm).
+- S1: HL7 International, 2019, Fast Healthcare Interoperability Resources (FHIR) Release 4 (version 4.0.1), AuditEvent and Provenance resources, hl7.org/fhir/R4; verified 2026-12-18.
 - S2: Schneier B and Kelsey J, 1999, Secure audit logs to support computer forensics, ACM Transactions on Information and System Security 2(2):159 to 176.
 - S3: Haber S and Stornetta WS, 1991, How to time-stamp a digital document, Journal of Cryptology 3(2):99 to 111.
 - S4: US Code of Federal Regulations, 21 CFR Part 11, Electronic records; electronic signatures, section 11.10(e).

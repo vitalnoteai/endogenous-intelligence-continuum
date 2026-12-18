@@ -96,8 +96,8 @@ If, in comparable susceptible systems, the transition occurs at the same rate an
 - A15 Association non-equivalence: following an event does not by itself show the event caused the transition.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, airway and shock chapters (page to confirm).
+- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 24, Circulatory Shock and Its Treatment (page not verified); verified 2026-12-18.
+- S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; airway and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S3: McDonagh TA et al., 2021, 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 42(36).
 - S4: Hill AB, 1965, The environment and disease: association or causation?, Proceedings of the Royal Society of Medicine 58(5).
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P004.

@@ -92,14 +92,15 @@ If the chosen performance measure stays normal in patients known to be losing th
 - A45 Reference contextuality: performance is compared with a reference for stated conditions.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output (edition and page to confirm).
-- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 20 (cardiac output and venous return); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
+- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11:1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S3: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv, A07 and A08.
 - S4: Critchley LA and Critchley JA, 1999, A meta-analysis of studies using bias and precision statistics to compare cardiac output measurement techniques, Journal of Clinical Monitoring and Computing 15(2).
 - S5: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11).
 
 ## 24. Known gaps and limitations
 Urine output target is borrowed from sepsis guidance and is moderate confidence for haemorrhage.
+Source check 2026-12-18: Convertino et al. 2021: PubMed lists issue 1 and the publisher issue 2, so it is cited by volume and pages, 11:1531-1574 (doi:10.1002/cphy.c200016).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

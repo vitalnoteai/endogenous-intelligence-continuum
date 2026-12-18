@@ -63,7 +63,7 @@ Not warranted: authority is resolved by lookup against grants, not measured; its
 Grants start, may be suspended, and end by expiry or revocation. Emergency authority is typically short (one episode); credentialing authority runs for a renewal period set by local policy. The validity check must use the time of the act, not the time of review. [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: may this agent, in this role, take this action now? In haemorrhage, emergency release of group O red cells before crossmatch is permitted to specified roles under a protocol because delay carries more risk than the small risk of unexpected antibodies [S2, high]. Ignoring authority leads either to unsafe action by an unauthorized agent or to delay while authority is sought that the protocol already granted. [authoring judgment]
+Question: may this agent, in this role, take this action now? In exsanguinating haemorrhage, group O red cells may be given before crossmatch or type-specific blood is available [S2, high]; restricting that emergency release to specified roles under a protocol, because delay carries more risk than unexpected antibodies, is local practice [authoring judgment]. Ignoring authority leads either to unsafe action by an unauthorized agent or to delay while authority is sought that the protocol already granted. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
 Not warranted: authority is not itself an intervention; it is a precondition on interventions, and the evidence for specific emergency protocols is held with those interventions.
@@ -103,7 +103,7 @@ If a runtime that treats UNKNOWN authority as permission produced no more unauth
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P016, including runtime_crossref.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, blood replacement (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock, blood replacement section; page not verified; verified 2026-12-18.
 - S3: Sandhu RS, Coyne EJ, Feinstein HL and Youman CE, 1996, Role-based access control models, IEEE Computer 29(2):38 to 47.
 - S4: Hu VC et al., 2014, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, NIST Special Publication 800-162.
 

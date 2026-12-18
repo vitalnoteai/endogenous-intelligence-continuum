@@ -95,15 +95,16 @@ If manipulating the controller's inputs within range leaves its outputs unchange
 - A32 Safety priority: safety constraints dominate controller optimisation.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; nervous regulation of the circulation (chapter/page not verified); verified 2026-12-18.
 - S2: Kirchheim HR, 1976, Systemic arterial baroreceptor reflexes, Physiological Reviews 56(1).
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
-- S5: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, airway and shock chapters (page to confirm).
+- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
+- S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; airway and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
 The mechanism of the phase II switch (cardiac vagal afferents, opioid pathways) is debated, so the controller's switch rule is described but not modelled mechanistically.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

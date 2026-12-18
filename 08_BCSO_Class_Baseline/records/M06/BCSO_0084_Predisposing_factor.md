@@ -95,7 +95,7 @@ If, in the declared population, the probability or severity of the dysfunction i
 - A48 Causal role contextuality: predisposing and effect-modifier roles are relative to a declared question.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter and geriatric trauma chapter (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter and geriatric trauma chapter (chapter/page not verified); verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations

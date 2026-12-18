@@ -48,7 +48,7 @@ An instance is a declared compatibility value with its model: "P(FAST positive |
 Not warranted: likelihoods are model parameters with no clinical terminology code; diagnostic accuracy is reported in studies, not coded in records.
 
 ## 8. Physiological exemplar
-For FAST in adult blunt trauma, pooled sensitivity about 0.74 and specificity about 0.96 give a positive likelihood ratio near 18 and a negative likelihood ratio near 0.27 for intra-abdominal injury [S1, moderate]. A positive FAST in a hypotensive patient strongly raises the probability of intraperitoneal bleeding; a negative one lowers it but not enough to exclude it, and says little about retroperitoneal or pelvic bleeding. [authoring judgment] Heart rate is a weak, non-monotonic likelihood source in haemorrhage: tachycardia is often absent in the elderly or beta-blocked, and heart rate can fall near 30 percent blood loss [S2, moderate].
+For FAST in blunt trauma (studies of adults and children pooled), pooled sensitivity 0.74 and specificity 0.96 give a positive likelihood ratio near 18 (18.5) and a negative likelihood ratio near 0.27 for any thoracoabdominal injury [S1, moderate]. A positive FAST in a hypotensive patient strongly raises the probability of intraperitoneal bleeding; a negative one lowers it but not enough to exclude it, and says little about retroperitoneal or pelvic bleeding. [authoring judgment] Heart rate is a weak, non-monotonic likelihood source in haemorrhage: tachycardia is often absent in the elderly or beta-blocked, and heart rate can fall near 30 percent blood loss [S2, moderate].
 
 ## 9. Failure and pathophysiology
 Likelihoods fail when transported across spectra: a test's sensitivity measured in severely injured patients overstates its sensitivity in mild cases (spectrum effect) [S3, high]. Treating several correlated findings as independent and multiplying their likelihood ratios overstates the evidence. [authoring judgment] Reading sensitivity as "the probability of disease given a positive test" is the classic inverse-probability error [S3, high].
@@ -75,8 +75,8 @@ L(h; e) = P(e | h, M). For a binary hypothesis, LR(e) = P(e | h, M) / P(e | ¬h,
 - likelihood ratio band, large and often conclusive | LR_large | above 10 or below 0.1 | dimensionless | [S5, high]
 - likelihood ratio band, moderate | LR_moderate | 5 to 10 or 0.1 to 0.2 | dimensionless | [S5, high]
 - likelihood ratio band, small | LR_small | 2 to 5 or 0.2 to 0.5 | dimensionless | [S5, high]
-- FAST positive likelihood ratio, adult blunt trauma, derived | LR+_FAST | about 18 | dimensionless | [S1, moderate]
-- FAST negative likelihood ratio, adult blunt trauma, derived | LR-_FAST | about 0.27 | dimensionless | [S1, moderate]
+- FAST positive likelihood ratio, blunt trauma, all ages, derived | LR+_FAST | about 18 | dimensionless | [S1, moderate]
+- FAST negative likelihood ratio, blunt trauma, all ages, derived | LR-_FAST | about 0.27 | dimensionless | [S1, moderate]
 
 ## 17. Computational realization
 A `Likelihood` parameter object keyed by (evidence type, hypothesis, model, population). RT03 (ontology and profile resolver) stores and versions it; RT05 (semantic validator) refuses to apply it outside its declared population and refuses naive multiplication of likelihood ratios from evidence declared dependent. [authoring judgment]
@@ -102,15 +102,16 @@ If posterior probabilities computed with these likelihoods were systematically m
 - A45 Reference contextuality: the population and method behind the likelihood are named.
 
 ## 23. Source register
-- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews, CD012669 (pooled values to confirm).
+- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews 2018(12):CD012669, doi:10.1002/14651858.CD012669.pub2; 34 studies, 8635 participants of all ages, target condition any thoracoabdominal injury, pooled sensitivity 0.74 (95% CI 0.65 to 0.81) and specificity 0.96 (95% CI 0.94 to 0.98); children-only pooled sensitivity 0.62 and specificity 0.91; verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S3: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61) and chapter 5 (Measuring the Accuracy of Diagnostic Information, from p. 93); verified 2026-12-18.
 - S4: Bossuyt PM et al., 2015, STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies, BMJ 351:h5527.
 - S5: Jaeschke R, Guyatt GH and Sackett DL, 1994, Users' guides to the medical literature III. How to use an article about a diagnostic test. B. What are the results and will they help me in caring for my patients? JAMA 271(9):703 to 707.
-- S6: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock and abdominal trauma chapters (page to confirm).
+- S6: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock and abdominal trauma chapters (chapter numbers and pages not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen relation set has no relation for "computed from" or "combined with", so the likelihood's role in producing a posterior is not a graph edge; it reaches the M08 cluster only through attributes. The term "likelihood" also appears in Risk BCSO:0129 ("structured likelihood"), in the everyday sense of probability, which conflicts with the statistical sense used here.
+Source check 2026-12-18: S1 (Stengel 2018) values confirmed (sensitivity 0.74, specificity 0.96; derived LR+ 18.5, LR− 0.27), but the review pooled adults and children and its target condition was any thoracoabdominal injury, so the population wording "adult" and the target "intra-abdominal injury" were corrected; no adult-only pooled estimate is reported.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

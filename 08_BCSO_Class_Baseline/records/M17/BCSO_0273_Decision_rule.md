@@ -112,10 +112,10 @@ If a rule applied in a new validation cohort within its declared boundary condit
 - S1: Nunez TC, Voskresensky IV, Dossett LA, Shinall R, Dutton WD and Cotton BA, 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352.
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: Vickers AJ and Elkin EB, 2006, Decision curve analysis: a novel method for evaluating prediction models, Medical Decision Making 26(6):565 to 574.
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S7: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer (page to confirm).
+- S7: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer, New York, doi:10.1007/978-1-4757-4286-2, chapter 4 Bayesian Analysis (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: BCSOR:093 uses decision rule is defined from a decision process, and the M03 Controller record uses it from a functional entity; the relation domain may need widening. There is no relation from a rule to the loss it minimizes, so the loss basis is an attribute. Heart-rate inputs in widely used haemorrhage rules carry the known phase II weakness; a profile should pair them with a non-heart-rate channel (for example lactate or base deficit) and should never read a falling heart rate as improvement.

@@ -104,10 +104,10 @@ If, across a set of interventions, observed changes fall inside the predicted ra
 - A30 Counterexample obligation: the prediction states what observation would count against the mechanism.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), Table 3-2 and section on patterns of patient response to initial fluid resuscitation; specific page not verified; verified 2026-12-18.
 - S2: Monnet X, Marik PE and Teboul JL, 2016, Prediction of fluid responsiveness: an update, Annals of Intensive Care 6:111.
 - S3: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
-- S4: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulation and red cell chapters (edition and page to confirm).
+- S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
 

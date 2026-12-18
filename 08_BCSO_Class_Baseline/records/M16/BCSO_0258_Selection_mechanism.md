@@ -49,7 +49,7 @@ An instance is any process that decides which units or values are in the analysi
 Not warranted: selection mechanisms are study and system specific processes, and no external terminology codes a selection process as such.
 
 ## 8. Physiological exemplar
-Massive-transfusion registries include only patients who survived long enough to receive blood products; early deaths, mostly from exsanguination within the first hours, occur before high plasma ratios can accumulate, so selection on survival time favoured high-ratio groups [S2, moderate]. Prospective designs that align time zero (PROMMTT) and randomization (PROPPR) were later used to address this [S3, moderate] [S4, moderate].
+Massive-transfusion registries include only patients who survived long enough to receive blood products; early deaths occur before high plasma ratios can accumulate, so selection on survival time favoured high-ratio groups. In one massively transfused cohort (n = 134), 54 percent of deaths and 68 percent of blood products occurred in the first 6 hours [S2, moderate]. Prospective designs that align time zero (PROMMTT) and randomization (PROPPR) were later used to address this [S3, moderate] [S4, moderate].
 
 ## 9. Failure and pathophysiology
 Selection reasoning fails when an analysis treats a selected dataset as if it were the target population, when complete-case analysis assumes missing completely at random without checking, and when censoring related to prognosis (patients transferred out when stable) is treated as uninformative [S5, high] [S1, high].
@@ -100,14 +100,15 @@ If estimates from survivor-selected haemorrhage registries matched randomized or
 
 ## 23. Source register
 - S1: Hernán MA, Hernández-Díaz S and Robins JM, 2004, A structural approach to selection bias, Epidemiology 15(5), 615 to 625.
-- S2: Snyder CW et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 362.
+- S2: Snyder CW, Weinberg JA, McGwin G et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 364 including published discussion, doi:10.1097/TA.0b013e318196c3ac, PMID 19204508. Verified 2026-12-18.
 - S3: Holcomb JB et al., 2013, The prospective, observational, multicenter, major trauma transfusion (PROMMTT) study: comparative effectiveness of a time-varying treatment with competing risks, JAMA Surgery 148(2), 127 to 136.
 - S4: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5), 471 to 482.
-- S5: Little RJA and Rubin DB, 2019, Statistical Analysis with Missing Data, 3rd edition, Wiley (page to confirm).
-- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (chapter on sample ratio mismatch; page to confirm).
+- S5: Little RJA and Rubin DB, 2019, Statistical Analysis with Missing Data, 3rd edition, Wiley; chapter/page not verified. Verified 2026-12-18.
+- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 21, Sample Ratio Mismatch and Other Trust-Related Guardrail Metrics (starts p. 219). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition merges sampling-by-design, censoring, missingness and analysis restriction into one class; profiles may need subclasses. Selection mechanism is in M16 while Missingness BCSO:0105 and Data-generating process BCSO:0112 are in M07, so their records should cross-reference this one. Relation wished: "selects on" from a selection mechanism to a variable.
+Source check 2026-12-18: the statement that early deaths were "mostly from exsanguination" is not in the Snyder 2009 abstract (S2) and was removed; it is replaced by the abstract's timing figures.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

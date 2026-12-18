@@ -96,7 +96,7 @@ If offsets of hypotension recorded under the stated criterion predicted haemosta
 - A47 Recovery process/state distinction: the end of a deficit-producing process differs from a recovered state.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, response to initial fluid resuscitation (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 
 ## 24. Known gaps and limitations

@@ -92,7 +92,7 @@ If the declared function's performance measure never changes when its realizing 
 - A08 Health beyond output: function is not judged on current output alone.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 41 (transport of oxygen and carbon dioxide); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 "Clinically relevant role" in the frozen definition lets observers assign functions freely; the record relies on the role field to keep this checkable.

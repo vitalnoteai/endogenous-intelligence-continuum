@@ -96,9 +96,9 @@ If the effect of the affected intervention, or the value of the affected observa
 
 ## 23. Source register
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S3: van der Sijs H, Aarts J, Vulto A and Berg M, 2006, Overriding of drug safety alerts in computerized physician order entry, Journal of the American Medical Informatics Association 13(2):138 to 147.
-- S4: Rothman KJ, Greenland S and Lash TL, Modern Epidemiology, 3rd edition, 2008, chapter on concepts of interaction (page to confirm).
+- S4: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Philadelphia: Lippincott Williams and Wilkins, chapter on concepts of interaction; chapter/page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: the class duplicates the BCSOR:043 interacts with relation without a stated link between them; a record cannot assert that an instance of this class reifies a BCSOR:043 edge. The definition includes states and resources as modifiers, which makes it overlap with Effect modifier BCSO:0257 and Coupling BCSO:0279.

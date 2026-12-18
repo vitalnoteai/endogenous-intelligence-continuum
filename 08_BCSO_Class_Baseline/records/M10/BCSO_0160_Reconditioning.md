@@ -102,7 +102,7 @@ If graded progressive loading after documented inactivity restored capacity no f
 ## 23. Source register
 - S1: Saltin B et al., 1968, Response to exercise after bed rest and after training, Circulation 38(5 Suppl):VII-1 to VII-78.
 - S2: Puthucheary ZA et al., 2013, Acute skeletal muscle wasting in critical illness, JAMA 310(15):1591 to 1600.
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, red cell and exercise chapters (edition and page to confirm).
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005 and P009.
 

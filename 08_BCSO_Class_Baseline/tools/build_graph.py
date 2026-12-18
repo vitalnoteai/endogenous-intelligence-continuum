@@ -25,14 +25,15 @@ def build():
         row = classes[cid]
         nodes.append({"id": cid, "label": row["label"], "module": row["module"], "record": path.relative_to(GRAPH.parents[1]).as_posix()})
         parent = row["parent"]
-        parent_id = next((k for k, v in classes.items() if v["label"] == parent), None)
-        edges.append({"source": cid, "relation": "is_a", "target": parent_id or f"UPPER:{parent}", "note": "frozen parent"})
+        parent_id = parent if parent in classes else next((k for k, v in classes.items() if v["label"] == parent), None)
+        edges.append({"source": cid, "relation": "is_a", "target": parent_id or f"UPPER:{parent}", "note": "registry parent"})
         for link in record["links"]:
             edges.append({"source": cid, "relation": link["relation"], "relation_label": relations.get(link["relation"], {}).get("label", "UNKNOWN"), "target": link["target"], "note": link["note"]})
     upper = sorted({e["target"] for e in edges if e["target"].startswith("UPPER:")})
     return {
-        "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
+        "description": "BCSO development-layer connection graph generated from records/. Non-normative; frozen RC-2.2 plus the RC-3.0 draft layer in release_rc3/.",
         "frozen_core": "BCSO-UBSRL-RC-2.2",
+        "release_layer": "RC-3.0-draft",
         "node_count": len(nodes),
         "edge_count": len(edges),
         "nodes": nodes,

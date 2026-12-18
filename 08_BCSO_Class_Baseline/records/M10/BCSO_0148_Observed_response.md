@@ -56,7 +56,7 @@ ATLS classifies the observed response to initial fluid in a bleeding patient as 
 Misreading arises from confounding (a vasopressor started at the same time as blood), regression to the mean (a single low reading followed by a normal one), measurement artefact (an over-damped arterial trace), or misattributed timing [S2, high] [authoring judgment]. In haemorrhage a specific trap is reading a falling heart rate after fluid as a good response: heart rate can also fall at the phase II switch near 30 percent blood loss, when sympathetic drive withdraws and pressure collapses [S3, moderate]. A falling heart rate counts as response only with pressure and perfusion improving.
 
 ## 10. Observables and measurement
-Any state variable can carry a response; each needs unit, procedure and measurement uncertainty: MAP (mmHg), heart rate (beats/min), stroke volume (mL, by declared monitor), lactate (mmol/L), haemoglobin (g/dL) [S2, high] [S4, moderate]. The change should exceed the method's least significant change; for many cardiac output monitors that is several percent, so a smaller change is not interpretable [S4, moderate].
+Any state variable can carry a response; each needs unit, procedure and measurement uncertainty: MAP (mmHg), heart rate (beats/min), stroke volume (mL, by declared monitor), lactate (mmol/L), haemoglobin (g/dL) [S4, moderate] [authoring judgment]. The change should exceed the method's least significant change; for many cardiac output monitors that is several percent, so a smaller change is not interpretable [S4, moderate].
 
 ## 11. Temporal behaviour
 Measured inside the expected-response window. Its persistence matters: ATLS separates rapid from transient responders by whether improvement lasts [S1, high]. A response seen too early or too late for the declared mechanism triggers reassessment under P017.
@@ -101,15 +101,16 @@ If observed responses recorded with this structure predicted later outcomes no b
 - A21 Adverse response monitoring: harms are observed responses too and are recorded with the same structure.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
-- S2: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapter on confounding; page to confirm).
-- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), Table 3-2 and section on patterns of patient response to initial fluid resuscitation; specific page not verified; verified 2026-12-18.
+- S2: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC, chapter 7 Confounding; page not verified; verified 2026-12-18.
+- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: Cecconi M, Rhodes A, Poloniecki J, Della Rocca G and Grounds RM, 2009, Bench-to-bedside review: the importance of the precision of the reference technique in method comparison studies, with specific reference to the measurement of cardiac output, Critical Care 13(1):201.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition folds interpretation (timing, confounding, uncertainty) into an Observation, which blurs A41's act/result separation and A46's realization/assessment separation; a profile should keep the raw change and its interpretation as separate fields. There is no relation linking an observed response back to the expected response it tests. The least-significant-change formula assumes known, stable method precision.
+Source check 2026-12-18: S2 (Hernán and Robins) removed from the measurement-units claim in field 10, which it does not support.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -96,7 +96,7 @@ If, in trauma cohorts, a single post-bolus reading classified patients needing h
 - A47 Recovery process/state distinction: a persistent recovered state is distinct from a recovery process still under way.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, response to initial fluid resuscitation (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P009 depends on a persistence test, yet its source basis (BCSO:0165, BCSO:0235, BCSO:0044) omits Persistence BCSO:0226; the binding here is authorial. The ATLS response categories are qualitative; profiles must set intervals and thresholds.

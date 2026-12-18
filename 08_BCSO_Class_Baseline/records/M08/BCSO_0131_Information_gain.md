@@ -45,7 +45,7 @@ An instance is a gain value for a named test or result, relative to a named diff
 Not warranted: information gain is a computed decision-analytic quantity with no clinical terminology code or record-standard element.
 
 ## 8. Physiological exemplar
-For a hypotensive blunt-trauma patient with prior P(intra-abdominal bleeding) = 0.4, the binary entropy is about 0.97 bits. FAST (sensitivity about 0.74, specificity about 0.96) is positive with probability about 0.32; posterior entropy is about 0.38 bits after a positive result and about 0.62 bits after a negative one, so expected gain is roughly 0.97 − (0.32 × 0.38 + 0.68 × 0.62) ≈ 0.43 bits [S1, moderate] [S2, high]. A haemoglobin drawn 20 minutes after injury has expected gain near zero for the same question, because early haemoglobin hardly differs between bleeding and non-bleeding patients [S3, high]. [authoring judgment]
+For a hypotensive blunt-trauma patient with prior P(intra-abdominal bleeding) = 0.4, the binary entropy is about 0.97 bits. FAST (pooled sensitivity 0.74, specificity 0.96 for any thoracoabdominal injury) is positive with probability about 0.32; posterior entropy is about 0.38 bits after a positive result and about 0.62 bits after a negative one, so expected gain is roughly 0.97 − (0.32 × 0.38 + 0.68 × 0.62) ≈ 0.43 bits [S1, moderate] [S2, high]. A haemoglobin drawn 20 minutes after injury has expected gain near zero for the same question, because early haemoglobin hardly differs between bleeding and non-bleeding patients [S3, high]. [authoring judgment]
 
 ## 9. Failure and pathophysiology
 Gain is overestimated when likelihoods come from a different spectrum, when results are dependent on earlier evidence already counted, or when the true cause is outside the differential (gain over the wrong set) [S2, high]. Choosing tests by gain alone, without decision relevance or harm, leads to informative but useless or risky testing, for example CT in an unstable patient. [authoring judgment]
@@ -96,9 +96,9 @@ If tests ranked highest by expected decision-relevant information gain did not, 
 - A39 Model-error allowance: gain is only as good as the likelihood model, and out-of-spectrum use is flagged.
 
 ## 23. Source register
-- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews, CD012669 (pooled values to confirm).
-- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews 2018(12):CD012669, doi:10.1002/14651858.CD012669.pub2; 34 studies, 8635 participants of all ages, target condition any thoracoabdominal injury, pooled sensitivity 0.74 (95% CI 0.65 to 0.81) and specificity 0.96 (95% CI 0.94 to 0.98); children-only pooled sensitivity 0.62 and specificity 0.91; verified 2026-12-18.
+- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61), chapter 5 (Measuring the Accuracy of Diagnostic Information, from p. 93) and chapter 9 (Selection and Interpretation of Diagnostic Tests, from p. 243); verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
 - S4: Cover TM and Thomas JA, 2006, Elements of Information Theory, 2nd edition, Wiley-Interscience (chapter 2).
 - S5: Lindley DV, 1956, On a measure of the information provided by an experiment, Annals of Mathematical Statistics 27(4):986 to 1005.
 

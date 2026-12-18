@@ -103,7 +103,7 @@ If stated 90 percent intervals contained the true value far less or far more tha
 
 ## 23. Source register
 - S1: JCGM 100:2008, Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM), sections 4 to 6.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Der Kiureghian A and Ditlevsen O, 2009, Aleatory or epistemic? Does it matter? Structural Safety 31(2):105 to 112.
 - S5: Kalman RE, 1960, A new approach to linear filtering and prediction problems, Journal of Basic Engineering 82(1):35 to 45.

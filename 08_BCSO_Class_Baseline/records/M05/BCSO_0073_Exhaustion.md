@@ -62,7 +62,7 @@ Develops over hours of sustained shock, not minutes; recovery from it is slow an
 Question: has the system used up what was holding the function? Distinguishing exhaustion (hours, refractory) from reflex withdrawal (minutes, volume-responsive) changes what to give. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
-In vasodilatory shock with relative vasopressin deficiency, low-dose vasopressin raises pressure and can reduce catecholamine requirement [Evidence: mechanistic] [S1, moderate]. In haemorrhage, the primary treatment remains control of bleeding and blood replacement [Evidence: guideline] [S4, high].
+In vasodilatory shock with relative vasopressin deficiency, restoring plasma vasopressin to the levels seen in acute hypotension raises arterial pressure (by about 25 to 50 mmHg in the reports reviewed) and potentiates the vasoconstrictor effect of noradrenaline [Evidence: mechanistic] [S1, moderate]. In haemorrhage, the primary treatment remains control of bleeding and blood replacement [Evidence: guideline] [S4, high].
 
 ## 14. Non-biological realization
 A battery bank drained during a long grid outage. Mapping kind: control; TM0. [authoring judgment]
@@ -96,13 +96,14 @@ If states labelled exhaustion recovered fully within minutes of a fluid bolus, t
 - A12 Uncertainty explicitness: an ambiguous fall in effort is UNKNOWN, not "improved".
 
 ## 23. Source register
-- S1: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock, progressive and irreversible shock (edition and page to confirm).
+- S1: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8):588 to 595, doi:10.1056/NEJMra002709; verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock, progressive and irreversible shock (chapter/page not verified); verified 2026-12-18.
 - S3: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P004.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S1 (Landry and Oliver 2001) reports that restoring vasopressin raises pressure by about 25 to 50 mmHg and potentiates noradrenaline, but does not state that it reduces catecholamine requirement; field 13 corrected.
 No bedside measure of accessible reserve exists; exhaustion is inferred. The phase II reflex and true exhaustion produce similar effort signatures, which the frozen predicates do not separate.
 
 ## 25. Status and claim maturity

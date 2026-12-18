@@ -58,7 +58,7 @@ Computed from dense, low-noise series: arterial line pressure, continuous cardia
 Transient by nature: large near inflections and transitions, near zero on plateaus and steady trends. [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: is the deterioration speeding up, so that the time to a critical threshold is shorter than linear projection suggests? The error from ignoring it is a linear projection that predicts more time than remains [S1, high] [authoring judgment].
+Question: is the deterioration speeding up, so that the time to a critical threshold is shorter than linear projection suggests? The error from ignoring it is a linear projection that predicts more time than remains [authoring judgment].
 
 ## 13. Intervention and pharmacological evidence
 Not warranted: no intervention targets a second derivative; acceleration only informs the urgency of interventions recorded elsewhere.
@@ -95,12 +95,13 @@ If, in dense haemorrhage recordings, time-to-hypotension projections using accel
 - A56 Regime awareness: acceleration near a regime boundary signals that local linear dynamics no longer hold.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Scheffer M et al., 2009, Early-warning signals for critical transitions, Nature 461(7260), 53 to 59.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition embeds a use condition ("used where ... decision-relevant") inside a Quality, mixing what the quality is with when it should be recorded; the record treats the use condition as an instantiation gate. No validated acceleration thresholds for haemorrhage exist that this record could cite.
+Source check 2026-12-18: the linear-projection error in field 12 is not an ATLS (S1) statement; the S1 citation there was dropped.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

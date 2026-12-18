@@ -88,7 +88,7 @@ Two systems with the same recorded topology that differ in behaviour the record 
 - A55 Network reserve semantics: reserve accounts for topology and routing.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, overview of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 14 (overview of the circulation); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
 
 ## 24. Known gaps and limitations

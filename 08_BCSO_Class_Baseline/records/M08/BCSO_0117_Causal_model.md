@@ -105,11 +105,11 @@ If a declared causal model's predicted response to an intervention inside its bo
 - A50 Transportability burden: transport to another profile declares its assumptions.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S3: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters to confirm).
+- S1: Hall JE and Hall ME, 2021 (published June 2020), Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, chapter 24 (Circulatory Shock and Its Treatment) (pages not verified); verified 2026-12-18.
+- S2: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
+- S3: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC, Boca Raton (authors' recommended citation; chapter/page not verified); verified 2026-12-18.
 - S4: Vincent JL, Quintairos e Silva A, Couto L and Taccone FS, 2016, The value of blood lactate kinetics in critically ill patients: a systematic review, Critical Care 20:257.
-- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter to confirm).
+- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, ISBN 978-0-521-89560-6 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen relation set has "has state variable" (BCSOR:007) for model variables but no relation for "represents" between a causal model and the Mechanism BCSO:0116 it describes. Causal model is placed in M08 while its variables and estimands live in M16; the boundary is a profile convention.

@@ -58,7 +58,7 @@ Estimated from repeated measurements or direct flow measurement: drain output (m
 Defined at an instant in a model or over an interval in data; varies over a response and changes sign at extrema. [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: how fast is this changing, and is the speed outrunning the response? Rapid drain output after surgery, or a fast-rising shock index, triggers escalation even before thresholds are crossed [S2, high]. The error from ignoring rate is waiting for a threshold that a fast process will cross too late to act.
+Question: how fast is this changing, and is the speed outrunning the response? Rapid drain output after surgery, or a fast-rising shock index, triggers escalation even before thresholds are crossed [authoring judgment]. The error from ignoring rate is waiting for a threshold that a fast process will cross too late to act.
 
 ## 13. Intervention and pharmacological evidence
 Not warranted: interventions alter the rate of the underlying process, and their evidence belongs to those process and intervention records rather than to the rate as such.
@@ -95,11 +95,12 @@ If haemoglobin slope in the first hour after injury tracked measured blood loss 
 - A43 Unit compatibility: rates must have compatible units before comparison.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and capillary fluid exchange (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock and capillary fluid exchange (chapter/page not verified); verified 2026-12-18.
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The parent Quality fits the true derivative, but every computed instance is an estimate (an information artifact); the frozen core does not distinguish the two. Estimator choice and minimum sampling are left to profiles.
+Source check 2026-12-18: the drain-output and shock-index escalation example in field 12 is not supported by ATLS (S2) and is now marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

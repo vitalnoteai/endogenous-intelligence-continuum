@@ -44,7 +44,7 @@ An occurrent: something that happens over time rather than persists. Parent Occu
 Not warranted: Process is an upper-level neutral class; specific processes carry codes in domain profiles.
 
 ## 8. Physiological exemplar
-Haemorrhage as a process: loss of whole blood from the vascular space at a rate that can range from slow oozing to several hundred mL/min from a major arterial injury [S1, moderate].
+Haemorrhage as a process: acute loss of circulating blood volume from the vascular space [S1, high], at a rate that can range from slow oozing to several hundred mL/min from a major arterial injury [authoring judgment].
 
 ## 9. Failure and pathophysiology
 Not warranted: Process is too general to have its own failure pattern; failures belong to specific processes and to Pathological process BCSO:0081.
@@ -90,8 +90,8 @@ If a declared process produces no change in any state variable over its interval
 - A02 State-time binding: process effects are time indexed.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, introduction (edition and page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 1 (functional organization of the human body); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen core has no distinct Event class among the 300; instantaneous occurrences must be modelled as very short processes or via upper-level Event.

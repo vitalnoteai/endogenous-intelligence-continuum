@@ -103,8 +103,8 @@ If patients assigned to higher stages of a declared staging system showed no ord
 
 ## 23. Source register
 - S1: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1):1 to 138.
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock: stages of shock (edition and page to confirm).
-- S3: Amin MB et al. (editors), 2017, AJCC Cancer Staging Manual, 8th edition, Springer (page to confirm).
+- S2: Hall JE and Hall ME, 2021 (published June 2020), Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, chapter 24 (Circulatory Shock and Its Treatment) (pages not verified); verified 2026-12-18.
+- S3: Amin MB et al. (editors), 2017, AJCC Cancer Staging Manual, 8th edition, Springer, ISBN 978-3-319-40617-6 (chapter/page not verified); verified 2026-12-18.
 - S4: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource, stage element.
 
 ## 24. Known gaps and limitations

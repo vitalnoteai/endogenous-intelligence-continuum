@@ -53,10 +53,10 @@ An instance restores at least one of function, viable state, reserve or burden t
 Not warranted: Recovery process is domain-neutral; specific recovery markers such as lactate clearance are coded in domain profiles, not this class.
 
 ## 8. Physiological exemplar
-After haemorrhage is controlled: transcapillary refill and renal salt and water retention restore plasma volume over one to three days; erythropoietin-driven erythropoiesis restores red cell mass over weeks; lactate is cleared, mainly by liver and kidney, over hours once perfusion is restored [S1, high]. In haemorrhage models the accumulated oxygen debt and its repayment track survival [S2, moderate].
+After haemorrhage is controlled: transcapillary refill and renal salt and water retention restore plasma volume over one to three days; erythropoietin-driven erythropoiesis restores red cell mass over weeks; lactate is cleared, mainly by liver and kidney, over hours once perfusion is restored [S1, high]. A model built on data from animal haemorrhagic shock suggests that the amount of oxygen debt repaid in the first 2 hours of resuscitation, rather than restoration of volume per se, influences the likelihood of organ damage [S2, low].
 
 ## 9. Failure and pathophysiology
-Recovery stalls when recovery reserve is exhausted (hepatic dysfunction slowing lactate clearance), when a complication adds new demand, or when compensation has burned the reserve recovery needs [S2, moderate] [authoring judgment]. The reasoning failure is apparent recovery: headline variables normalize (pressure, heart rate) while lactate, base deficit, reserve or burden criteria remain unmet [S3, high].
+Recovery stalls when recovery reserve is exhausted (hepatic dysfunction slowing lactate clearance), when a complication adds new demand, or when compensation has burned the reserve recovery needs [authoring judgment]. The reasoning failure is apparent recovery: headline variables normalize (pressure, heart rate) while lactate, base deficit, reserve or burden criteria remain unmet [S3, high].
 
 ## 10. Observables and measurement
 Progress markers per target: lactate clearance (percent per interval), base deficit (mmol/L), haemoglobin and reticulocytes over days, urine output (mL/kg/h), vasopressor dose falling to zero [S1, high] [S4, high].
@@ -106,8 +106,8 @@ If, for patients in whom this record reports recovery under way, deficit markers
 - A47 Recovery process/state distinction: the process is distinct from the recovered state and from the assertion that criteria are met.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, haemorrhage and red cell chapters (edition and page to confirm).
-- S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
+- S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2):113 to 122, doi:10.1097/SHK.0b013e3181b8569d (review); verified 2026-12-18.
 - S3: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
@@ -115,6 +115,7 @@ If, for patients in whom this record reports recovery under way, deficit markers
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P010 ApparentRecovery names this process in its source basis, but ApparentRecovery is a property of a state, not of the process; BCSO:0235 is the better anchor, and the process link reads as "during recovery". There is no relation saying a recovery process repays Recovery debt BCSO:0171. The lactate threshold is borrowed from Sepsis-3 as a flag only.
+Source check 2026-12-18: S2 (Barbee 2010) is a model-based review; its claim was restated to what the abstract reports (debt repaid in the first 2 hours influences organ damage), graded low, and removed from the hepatic-reserve claim.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

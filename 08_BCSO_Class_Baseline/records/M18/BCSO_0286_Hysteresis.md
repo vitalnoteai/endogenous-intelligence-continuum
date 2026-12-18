@@ -95,7 +95,7 @@ If, after prolonged shock in a well-controlled model, restoring volume returned 
 - A22 Recovery persistence: recovery criteria use the return threshold and a persistence horizon.
 
 ## 23. Source register
-- S1: West JB and Luks AM, West's Respiratory Physiology: The Essentials, chapter on mechanics of breathing (edition and page to confirm).
+- S1: West JB and Luks AM, West's Respiratory Physiology: The Essentials, 11th edition, Wolters Kluwer (ISBN 9781975139186), chapter on mechanics of breathing; year, chapter and page not verified; verified 2026-12-18.
 - S2: Wiggers CJ, 1950, Physiology of Shock, Commonwealth Fund, New York (page to confirm).
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: Strogatz SH, Nonlinear Dynamics and Chaos, 2nd edition, 2015, chapter on bifurcations and hysteresis (page to confirm).

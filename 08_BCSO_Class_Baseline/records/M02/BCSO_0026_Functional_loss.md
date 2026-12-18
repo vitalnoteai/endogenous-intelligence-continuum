@@ -92,7 +92,7 @@ If the loss measure does not differ between patients with and without the dysfun
 
 ## 23. Source register
 - S1: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition does not say whether loss is measured at rest or under demand, which changes its magnitude.

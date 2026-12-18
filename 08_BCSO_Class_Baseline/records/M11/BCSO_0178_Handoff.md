@@ -64,7 +64,7 @@ Completeness of the packet against the profile checklist (proportion of required
 Handoffs cluster at shift changes and at transfers between units; responsibility is most at risk in the interval between sender release and receiver acknowledgement. In emergency transfer to theatre this interval should be minutes, and the packet must be current at the moment of transfer, not at the time it was written. [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: does the receiver have what they need to continue safely, including what is still unknown? In the emergency department to theatre handoff of a bleeding patient, the receiver needs the injury pattern, products given and response, current lactate and its trend, pending results, and the escalation criteria in force [S4, high]. Ignoring the class means the receiver re-derives or misses state the sender held.
+Question: does the receiver have what they need to continue safely, including what is still unknown? ATLS recommends a structured SBAR (situation, background, assessment, recommendation) exchange when a trauma patient is transferred [S4, moderate]. In the emergency department to theatre handoff of a bleeding patient, the receiver needs the injury pattern, products given and response, current lactate and its trend, pending results, and the escalation criteria in force [authoring judgment]. Ignoring the class means the receiver re-derives or misses state the sender held.
 
 ## 13. Intervention and pharmacological evidence
 Implementation of the I-PASS handoff bundle across nine paediatric residency programmes was followed by reductions in medical errors and preventable adverse events without increased handoff duration, in a prospective intervention study with pre-post comparison [Evidence: observational] [S2, moderate].
@@ -105,7 +105,7 @@ If handoffs whose packets meet this record's sufficiency conditions showed no fe
 - S1: The Joint Commission, 2017, Inadequate hand-off communication, Sentinel Event Alert issue 58.
 - S2: Starmer AJ et al., 2014, Changes in medical errors after implementation of a handoff program, New England Journal of Medicine 371(19):1803 to 1812.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, transfer to definitive care chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), Transfer to Definitive Care chapter; page not verified; verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006, P008.
 
 ## 24. Known gaps and limitations

@@ -98,11 +98,11 @@ If effect estimates and decisions in haemorrhage were unchanged by the choice of
 - A49 Estimand declaration: outcome and horizon are mandatory parts of an estimand.
 
 ## 23. Source register
-- S1: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
+- S1: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5), 471 to 482.
-- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapter 17, causal survival analysis; page to confirm).
-- S5: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (page to confirm).
+- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2), H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305. Verified 2026-12-18.
+- S4: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapter 17, causal survival analysis; page not verified. Verified 2026-12-18.
+- S5: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 7, Metrics for Experimentation and the Overall Evaluation Criterion (starts p. 102), and chapter 21 on guardrail metrics (starts p. 219). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: role subclassing presents a role as a type, in tension with A48. The relation from an outcome variable to its specification has no dedicated BCSOR; BCSOR:018 constrained by is used. Surrogate validity has no class or relation in the frozen core.

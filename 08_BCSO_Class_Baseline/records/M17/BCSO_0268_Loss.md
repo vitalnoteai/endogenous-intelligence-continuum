@@ -70,7 +70,7 @@ Not warranted: a loss is a declared weighting, and no drug or procedure acts on 
 A cost-sensitive classification loss in machine learning, where a missed fraud costs more than a false alert, or the quadratic cost term of a linear-quadratic regulator. Mapping kind: functional; TM0. [authoring judgment]
 
 ## 15. Mathematical representation
-A function L: A × Θ → ℝ≥0 (action, state of the world) or L: Ω → ℝ≥0 (outcome), or an ordering on errors. Bayes risk of action a: r(a) = E_{θ∼p}[L(a, θ)]; a Bayes decision rule minimizes it [S4, high]. For a binary act/do-not-act decision with losses L_FP and L_FN, acting is preferred when p > L_FP / (L_FP + L_FN), which is the threshold of the treatment-threshold model [S3, high].
+A function L: A × Θ → ℝ≥0 (action, state of the world) or L: Ω → ℝ≥0 (outcome), or an ordering on errors. Bayesian expected loss of action a: ρ(a) = E_{θ∼p}[L(a, θ)], which the Bayes action minimizes; a Bayes decision rule minimizes the Bayes risk, the expected loss averaged over the prior and the data [S4, high]. For a binary act/do-not-act decision with losses L_FP and L_FN, acting is preferred when p > L_FP / (L_FP + L_FN), which is the threshold of the treatment-threshold model [S3, high].
 
 ## 16. Parameters and ranges
 - threshold implied by equal error losses | p*_equal | 0.5 | probability | [S3, high]
@@ -99,13 +99,14 @@ If decisions derived from an explicitly declared loss were no better aligned wit
 - A52 Value plurality: loss weights set by one stakeholder are not value-neutral unless the rule and authority are explicit.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: Pauker SG and Kassirer JP, 1980, The threshold approach to clinical decision making, New England Journal of Medicine 302(20):1109 to 1117.
-- S4: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer (page to confirm).
+- S4: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer, New York, doi:10.1007/978-1-4757-4286-2, chapter 4 Bayesian Analysis (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: BCSOR:090 has loss lets an outcome or option point to a loss, but there is no relation from a decision rule to the loss it minimizes; Decision rule BCSO:0273 carries this as an attribute. The class definition covers both consequence loss and decision-error loss; profiles must state which, because the same table can be read either way. The word "loss" collides with physiological loss classes (BCSO:0026, BCSO:0057).
+Source check 2026-12-18: field 15 called E_{θ∼p}[L(a, θ)] the Bayes risk; in Berger (S4) that quantity is the Bayesian expected loss, and Bayes risk is the prior-averaged risk of a decision rule, so the terms were corrected.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

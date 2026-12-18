@@ -60,7 +60,7 @@ Containment fails when the boundary is drawn too late or in the wrong place (a v
 Clinical: cessation of distal bleeding, tourniquet time (minutes), stabilization of haemoglobin and lactate [S2, moderate]. Security: number of hosts affected over time, lateral movement stopped, services preserved [S1, high].
 
 ## 11. Temporal behaviour
-Containment is time-limited by design. Tourniquet use is commonly limited to about 2 hours before ischaemic injury becomes likely; guidelines advise reassessing and converting to other haemostatic methods as soon as feasible [S2, moderate] [S4, low]. Damage-control surgery plans a return to theatre once physiology is corrected, typically within 24 to 48 hours [S3, moderate].
+Containment is time-limited by design. Guidelines advise leaving a tourniquet in place until surgical control of bleeding is achieved and keeping its time as short as possible, because prolonged application can cause nerve palsy and limb ischaemia [S2, moderate]. A two-hour mark is widely used as a reference point, but in a military series tourniquet time was not associated with morbidity: fasciotomy rates were 28 percent with 2 hours or less and 36 percent beyond 2 hours (p = 0.4) [S6, moderate]. Damage-control surgery plans a return to theatre once physiology is corrected, typically within 24 to 48 hours [S3, moderate].
 
 ## 12. Clinical reasoning use
 Question: can we stop the harm from spreading now, at an acceptable cost, while we prepare the definitive fix? The error from ignoring the class is to attempt definitive repair in a patient who is cold, acidotic and coagulopathic, or to restore systems before the spread has been stopped. [authoring judgment]
@@ -75,7 +75,7 @@ Network segmentation and host isolation during a ransomware outbreak [S1, high];
 Given a spread process on graph G with infected set I(t), containment removes or restricts edges E_c ⊂ E (or authority set A_c) so that the reachable set from I(t) is bounded: Reach(I(t), G \ E_c) ⊆ B, the declared boundary, subject to SafeFunction(G \ E_c) = TRUE where possible, and to cost C(E_c, duration) ≤ budget. [authoring judgment]
 
 ## 16. Parameters and ranges
-- commonly cited upper limit for limb tourniquet time before ischaemic injury becomes likely | t_tq | about 2 | hours | [S4, low]
+- tourniquet time threshold used in military outcome analysis (no significant difference in morbidity either side) | t_tq | 2 | hours | [S6, moderate]
 - typical planned interval to re-look after damage-control laparotomy | t_relook | about 24 to 48 | hours | [S3, moderate]
 
 ## 17. Computational realization
@@ -103,14 +103,15 @@ If the harm spread across the declared boundary at the same rate with and withou
 - A36 Reversibility awareness: containment that is hard to reverse (amputation, data destruction) needs higher thresholds.
 
 ## 23. Source register
-- S1: National Institute of Standards and Technology, 2012, SP 800-61 Revision 2, Computer Security Incident Handling Guide, containment, eradication and recovery section (page to confirm).
+- S1: Cichonski P, Millar T, Grance T and Scarfone K, National Institute of Standards and Technology, 2012, SP 800-61 Revision 2, Computer Security Incident Handling Guide, containment, eradication and recovery section; page not verified; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: Rotondo MF et al., 1993, Damage control: an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
-- S4: Kragh JF et al., 2009, Survival with emergency tourniquet use to stop bleeding in major limb trauma, Annals of Surgery 249(1):1 to 7 (tourniquet time figure to confirm).
+- S4: Kragh JF Jr, Walters TJ, Baer DG, Fox CJ, Wade CE, Salinas J and Holcomb JB, 2009, Survival with emergency tourniquet use to stop bleeding in major limb trauma, Annals of Surgery 249(1):1 to 7, doi:10.1097/SLA.0b013e31818842ba; verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
+- S6: Kragh JF Jr, Walters TJ, Baer DG, Fox CJ, Wade CE, Salinas J and Holcomb JB, 2008, Practical use of emergency tourniquets to stop bleeding in major limb trauma, Journal of Trauma 64(2 Suppl):S38 to S49, doi:10.1097/TA.0b013e31816086b1; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: Corrective intervention BCSO:0135 includes "contain" in its definition, while Containment is a sibling under Intervention, not a child of Corrective intervention; the boundary between the two is not stated in the frozen core. The two-hour tourniquet figure is a widely repeated rule of thumb graded low. NIST SP 800-61 has a 2025 revision that reorganizes incident response around CSF 2.0; Revision 2 is cited for its explicit containment phase.
+Finding for the frozen core: Corrective intervention BCSO:0135 includes "contain" in its definition, while Containment is a sibling under Intervention, not a child of Corrective intervention; the boundary between the two is not stated in the frozen core. Source check 2026-12-18: the two-hour tourniquet limit was not supported by S4 (which reports survival, not tourniquet time) or S2 (which sets no time limit); the parameter is re-cited to S6, which found no association between tourniquet time and morbidity at a 2-hour threshold. NIST SP 800-61 has a 2025 revision that reorganizes incident response around CSF 2.0; Revision 2 is cited for its explicit containment phase.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

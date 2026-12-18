@@ -102,9 +102,9 @@ If in a haemorrhage cohort a falling heart rate with falling pressure were follo
 
 ## 23. Source register
 - S1: Regenstrief Institute, LOINC vital signs codes; HL7 International, FHIR Release 4 (4.0.1), 2019, Observation vital-signs profile.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock (page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944(1), 489 to 491 (page to confirm).
+- S4: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944, vol. I, 489 to 491 (volume and pages confirmed from citing literature; DOI not verified); verified 2026-12-18.
 - S5: Pickard A, Karlen W and Ansermino JM, 2011, Capillary refill time: is it still a useful clinical sign?, Anesthesia and Analgesia 113(1):120 to 123.
 
 ## 24. Known gaps and limitations

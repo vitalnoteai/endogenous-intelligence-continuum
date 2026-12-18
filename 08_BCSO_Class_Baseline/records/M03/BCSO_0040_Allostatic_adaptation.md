@@ -89,14 +89,15 @@ If regional perfusion stays proportionate across a demand that is supposed to tr
 - A07 Compensation distinction: reprioritization can hold headline output while deficits persist elsewhere.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output distribution and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; cardiac output distribution and circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Sterling P and Eyer J, 1988, Allostasis: a new paradigm to explain arousal pathology, in Fisher S and Reason J (eds), Handbook of Life Stress, Cognition and Health, Wiley.
 - S3: McEwen BS, 1998, Protective and damaging effects of stress mediators, New England Journal of Medicine 338(3).
-- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
-- S5: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
+- S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Whether acute flow redistribution in haemorrhage counts as "allostasis" or as homeostatic regulation with fixed priorities is a conceptual choice; the record adopts the frozen definition's "priorities" wording to include it.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

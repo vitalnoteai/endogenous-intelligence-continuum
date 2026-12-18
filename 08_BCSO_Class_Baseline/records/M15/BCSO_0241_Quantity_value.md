@@ -101,10 +101,10 @@ If decisions made from bare numbers (no unit, no uncertainty, no censoring flag)
 - A43 Unit compatibility: values are compared only in compatible units or through validated conversion.
 
 ## 23. Source register
-- S1: HL7 International, FHIR R4, Quantity data type (version to confirm).
-- S2: Schadow G and McDonald CJ, The Unified Code for Units of Measure (UCUM), Regenstrief Institute (version to confirm).
-- S3: JCGM 200:2012, International vocabulary of metrology (VIM), 3rd edition, entry 1.19 quantity value (entry to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S1: HL7 International, FHIR Release 4 (v4.0.1, 2019), Quantity data type. Verified 2026-12-18.
+- S2: Schadow G and McDonald CJ, The Unified Code for Units of Measure (UCUM), Regenstrief Institute and the UCUM Organization, ucum.org (specification version not verified). Verified 2026-12-18.
+- S3: JCGM 200:2012, International vocabulary of metrology, basic and general concepts and associated terms (VIM), 3rd edition, entry 1.19 quantity value. Verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, classes of haemorrhage; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition puts "uncertainty" inside the value; in practice many recorded clinical values carry no uncertainty statement, so the profile must allow an inherited, procedure-level uncertainty. The definition calls a category a "quantity value", which stretches VIM, where nominal properties have no magnitude. The haemoglobin conversion factor in field 16 rests on the monomer molar mass and should be confirmed against a laboratory reference.

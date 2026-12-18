@@ -95,8 +95,8 @@ If tests ordered against an explicit decision-relevant question changed manageme
 - A51 Decision objective explicitness: the question names the decision and objective its answer serves.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
-- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, initial assessment and shock chapters (chapter numbers and pages not verified); verified 2026-12-18.
+- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 9 (Selection and Interpretation of Diagnostic Tests, from p. 243); verified 2026-12-18.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations

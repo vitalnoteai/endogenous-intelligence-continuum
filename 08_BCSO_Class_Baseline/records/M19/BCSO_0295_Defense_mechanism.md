@@ -100,7 +100,7 @@ If disabling the defense left the rate or severity of the named harm unchanged u
 - A58 Adversarial distinction: defenses against adaptive actors are evaluated against adaptation.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, haemostasis and blood coagulation chapter (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, haemostasis and blood coagulation chapter; chapter/page not verified; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: British Society for Haematology, Robinson S et al., 2018, The administration of blood components: a British Society for Haematology guideline, Transfusion Medicine 28(1):3 to 21.
 - S4: Reason J, 2000, Human error: models and management, BMJ 320(7237):768 to 770.

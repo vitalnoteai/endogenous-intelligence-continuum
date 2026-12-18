@@ -103,7 +103,7 @@ If decisions taken on sets judged sufficient by the declared policy performed no
 ## 23. Source register
 - S1: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
 - S2: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
-- S3: American College of Surgeons Trauma Quality Improvement Program, ACS TQIP Massive Transfusion in Trauma Guidelines, 2014 (page to confirm).
+- S3: American College of Surgeons Trauma Quality Improvement Program, 2014 (released October 2014), ACS TQIP Massive Transfusion in Trauma Guidelines, American College of Surgeons, Chicago; Triggers for Initiating Massive Transfusion, p. 4; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P006's source basis names this class but the predicate's semantics (freshness, provenance, independence) are equally about Evidence sufficiency BCSO:0103, Freshness BCSO:0110 and Provenance record BCSO:0109, which it does not name. The frozen relation set has no relation from a set to the task or decision it serves; BCSOR:040 justified by points the other way, from decision to rationale, and must be written on the decision's record.

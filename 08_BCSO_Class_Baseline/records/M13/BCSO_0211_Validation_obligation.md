@@ -2,7 +2,7 @@
 id: BCSO:0211
 label: Validation obligation
 module: M13
-parent: Requirement
+parent: BCSO:0446
 constraints: A29, A59, A60
 predicates: P008, P012
 links:
@@ -13,12 +13,12 @@ links:
 # BCSO:0211 Validation obligation
 
 ## 1. Identity
-ID BCSO:0211, label Validation obligation, module M13 Translation, frozen parent Requirement.
+ID BCSO:0211, label Validation obligation, module M13 Translation, frozen RC-2.2 parent Requirement; RC-3.0 parent BCSO:0446 Obligation (RC-2.3 change C051).
 Frozen definition: "Test, evidence, or proof condition that must be satisfied before a mapping or derived action receives a specified confidence or permission level."
 Development record. RC-2.2 frozen definition controls.
 
 ## 2. Ontological category
-An information artifact of the requirement kind: a condition with a gate attached (no confidence or permission level until satisfied). Parent Requirement fits. [authoring judgment]
+An information artifact of the requirement kind: a condition with a gate attached (no confidence or permission level until satisfied). Under RC-3.0 it sits under Obligation BCSO:0446, itself under Requirement: a validation obligation is owed by someone and must be discharged before a gate opens, which is what Obligation adds. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names a condition (a test, a body of evidence, or a proof), the mapping or action it gates, and the confidence or permission level it unlocks. "A deterioration-alert model transported from another hospital must show acceptable discrimination and calibration on local emergency department data, with at least about 100 outcome events, before it may trigger alerts" is one.
@@ -37,7 +37,7 @@ An instance names a condition (a test, a body of evidence, or a proof), the mapp
 - `obligation_id`, `condition` (test, evidence or proof specification), `gated_ref`, `unlocks` (level), `status` (open, satisfied, cancelled, superseded), `deadline`, `evidence_refs[]`, `owner`, `authority_ref`, `created_at` and `resolved_at` (A02).
 
 ## 6. Connections
-- is_a Requirement (frozen parent, BCSO:0180 Requirement in M11).
+- is_a Obligation BCSO:0446 (RC-3.0 parent; RC-2.2 parent was BCSO:0180 Requirement, which remains its grandparent).
 - governed by (BCSOR:059) BCSO:0179 Policy: an institutional policy on model deployment sets which obligations apply.
 - escalates to (BCSOR:057) BCSO:0177 Escalation: a missed deadline creates an escalation event rather than silently lapsing.
 - recorded in (BCSOR:060) BCSO:0218 Translation provenance: validation history is part of a mapping's provenance.

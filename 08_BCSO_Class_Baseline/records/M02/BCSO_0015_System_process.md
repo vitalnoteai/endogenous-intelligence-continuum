@@ -90,7 +90,7 @@ If a state change is fully accounted for by other declared processes, a process 
 
 ## 23. Source register
 - S1: Levick JR and Michel CC, 2010, Microvascular fluid exchange and the revised Starling principle, Cardiovascular Research 87(2).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, capillary fluid exchange (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 16 (microcirculation and capillary fluid exchange); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The refill rate in field 16 is low confidence: published estimates vary widely with species, loss size and method.

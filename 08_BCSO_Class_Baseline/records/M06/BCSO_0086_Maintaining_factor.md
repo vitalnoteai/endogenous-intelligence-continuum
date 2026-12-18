@@ -94,7 +94,7 @@ If removing the declared maintaining factor (for example rewarming to normotherm
 - A23 Recovery burden test: recovery is not inferred while output depends on burden from an active maintaining factor.
 
 ## 23. Source register
-- S1: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8) (page to confirm).
+- S1: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8):672 to 679, doi:10.1097/00005373-198208000-00004, PMID 6980992; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P017.
 

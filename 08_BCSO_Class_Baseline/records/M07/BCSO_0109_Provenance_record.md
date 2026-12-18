@@ -96,7 +96,7 @@ If independent reviewers given a provenance record could not reconstruct the ori
 ## 23. Source register
 - S1: W3C, PROV-O: The PROV Ontology, W3C Recommendation, 30 April 2013.
 - S2: HL7 International, FHIR Release 4 (v4.0.1), 2019, Provenance resource.
-- S3: Burtis CA and Bruns DE (eds), Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, pre-analytical variables and lactate (edition and page to confirm).
+- S3: Burtis CA and Bruns DE (eds), 2014, Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 7th edition, Elsevier Saunders, St Louis; pre-analytical variables and lactate (chapter/page not verified); verified 2026-12-18.
 - S4: US Food and Drug Administration, 2018, Data Integrity and Compliance With Drug CGMP: Questions and Answers, Guidance for Industry.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006, P013 and P014.
 

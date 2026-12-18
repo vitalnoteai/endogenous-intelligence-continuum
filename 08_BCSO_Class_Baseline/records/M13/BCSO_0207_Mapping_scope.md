@@ -100,7 +100,7 @@ If mappings used outside their declared scope failed no more often than mappings
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A28, A31, A37, A53) and UBSRL_predicates_v2.2.csv (P012).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on nervous regulation of the circulation and on long-term arterial pressure regulation (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure, and chapter 19, Role of the Kidneys in Long-Term Control of Arterial Pressure and in Hypertension (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the frozen relation set has no "has scope" relation, so the mapping-to-scope link uses "constrained by" (BCSOR:018) and the scope-to-horizon link uses "has part" (BCSOR:001), which is mereological and declared for entities. Time horizon is linked to Decision horizon BCSO:0231 because no general "time horizon" class exists; a mapping's validity horizon is not strictly a decision horizon.

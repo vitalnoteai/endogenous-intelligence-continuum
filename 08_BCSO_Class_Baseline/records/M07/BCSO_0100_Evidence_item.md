@@ -102,7 +102,7 @@ If an item declared as evidence for H occurs as often when H is false as when it
 - A13 Provenance requirement: items used in high-consequence inference carry provenance.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock, thoracic and abdominal trauma chapters (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock, thoracic and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Jaeschke R, Guyatt GH and Sackett DL, 1994, Users' guides to the medical literature III. How to use an article about a diagnostic test. B. What are the results and will they help me in caring for my patients? JAMA 271(9):703 to 707.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P017.
 

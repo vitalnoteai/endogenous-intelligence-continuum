@@ -56,7 +56,7 @@ An instance is one deliberate action with a declared target and intent: giving 1
 Not warranted: Intervention is the neutral parent of every action kind, and clinical profiles code specific procedures and drugs, not the generic class.
 
 ## 8. Physiological exemplar
-In a patient with class III haemorrhage (30 to 40 percent loss, hypotension, tachycardia) [S1, high], the trauma team gives blood products, tranexamic acid and arranges surgical haemorrhage control. Each is a separate intervention with its own target: tranexamic acid targets fibrinolysis, blood products target the volume and coagulation-factor deficit, surgery targets the bleeding source [S1, high] [S2, moderate].
+In a patient with class III haemorrhage (31 to 40 percent loss, hypotension, tachycardia) [S1, high], the trauma team gives blood products, tranexamic acid and arranges surgical haemorrhage control. Each is a separate intervention with its own target: tranexamic acid targets fibrinolysis, blood products target the volume and coagulation-factor deficit, surgery targets the bleeding source [S1, high] [S2, moderate].
 
 ## 9. Failure and pathophysiology
 Interventions fail by wrong target (treating the pressure number rather than the bleeding), wrong intensity (large crystalloid volumes diluting clotting factors), wrong time (tranexamic acid after 3 hours) or unmonitored harm [S2, moderate] [S3, moderate]. A reasoning failure is to read an action as success (A05): a transfusion given is not a circulation restored. A second is to read a falling heart rate after treatment as recovery; at roughly 30 percent loss heart rate can fall during phase II decompensation while pressure collapses [S4, moderate].
@@ -65,7 +65,7 @@ Interventions fail by wrong target (treating the pressure number rather than the
 The action itself is documented (drug, dose, route, time, performer); its effect is read through its expected-response observables, such as blood pressure (mmHg), shock index (dimensionless), lactate (mmol/L) and urine output (mL/kg/h), never through the fact of administration [S1, high] [S5, moderate].
 
 ## 11. Temporal behaviour
-Each intervention has a start, a duration and a latency to effect: seconds for vasopressors, minutes for a blood bolus, hours for tranexamic acid's effect on bleeding death [S1, high] [S3, moderate]. Effects may outlast the action (a closed vessel) or end with it (a pressor infusion).
+Each intervention has a start, a duration and a latency to effect: seconds for vasopressors, minutes for a blood bolus, hours for tranexamic acid's effect on bleeding death [S3, moderate] [authoring judgment]. Effects may outlast the action (a closed vessel) or end with it (a pressor infusion).
 
 ## 12. Clinical reasoning use
 Question: what is this action meant to change, why, how will we know it worked, and what would make us stop? The error from ignoring the class is action without a declared target or expected response, which cannot be judged as working or failing (A16). [authoring judgment]
@@ -114,16 +114,17 @@ If interventions recorded with target, rationale, expected response and stopping
 - A36 Reversibility awareness: irreversible interventions (surgery, amputation) need higher evidence and authority thresholds.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734):23 to 32.
-- S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2) (page to confirm).
+- S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S6: Bickell WH et al., 1994, Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries, New England Journal of Medicine 331(17):1105 to 1109.
 - S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017, P018.
 
 ## 24. Known gaps and limitations
 The frozen definition requires deliberateness but does not say whose: it does not separate an intervention by an external agent from a deliberate action by the system on itself (a patient choosing to lie down). This record treats the agent as outside the regulated loop, which is authoring judgment. The intent-based subclasses overlap; one action can be corrective and supportive, and the frozen core gives no rule for multiple intent, so the record requires a declared primary intent. Finding for the frozen core: P007's source basis names this class, but its Preconditions and HardContraindication terms rest on BCSO:0144 and BCSO:0145, which P007 does not name.
+Source check 2026-12-18: class III haemorrhage corrected from 30 to 40 percent to 31 to 40 percent blood volume loss, per ATLS 10th edition (S1); the latency claim no longer cites ATLS, which does not state it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

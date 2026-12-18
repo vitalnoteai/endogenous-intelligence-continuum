@@ -101,7 +101,7 @@ If function measured after stabilization matches the pre-morbid baseline within 
 - S2: Needham DM et al., 2012, Improving long-term outcomes after discharge from intensive care unit: report from a stakeholders' conference, Critical Care Medicine 40(2).
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
 - S4: KDIGO CKD Work Group, 2013, KDIGO 2012 clinical practice guideline for the evaluation and management of chronic kidney disease, Kidney International Supplements 3(1).
-- S5: KDIGO Acute Kidney Injury Work Group, 2012, KDIGO clinical practice guideline for acute kidney injury, Kidney International Supplements 2(1) (recommendation number to confirm).
+- S5: KDIGO Acute Kidney Injury Work Group, 2012, KDIGO clinical practice guideline for acute kidney injury, Kidney International Supplements 2(1), recommendation 2.3.4 (not graded); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P009 Recovered and P010 ApparentRecovery rely on residual deficit, but their source basis names neither this class nor Residual deficit BCSO:0161 (P009 names BCSO:0165, BCSO:0235 and BCSO:0044). Residual dysfunction BCSO:0094 and Residual deficit BCSO:0161 overlap; the frozen core does not state their relation.

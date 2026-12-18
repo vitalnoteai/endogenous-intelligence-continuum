@@ -96,8 +96,8 @@ If blocking a named route (for example splanchnic venoconstriction in an animal 
 
 ## 23. Source register
 - S1: Rothe CF, 1983, Reflex control of veins and vascular capacitance, Physiological Reviews 63(4).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and capillary fluid exchange (edition and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock and capillary fluid exchange (chapter/page not verified); verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005.
 
 ## 24. Known gaps and limitations

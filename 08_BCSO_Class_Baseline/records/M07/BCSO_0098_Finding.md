@@ -99,9 +99,9 @@ If a finding's interpretation is contradicted by a reference standard at a rate 
 - A10 Mechanism/evidence distinction: a finding supports a mechanism hypothesis but is represented separately from it.
 
 ## 23. Source register
-- S1: SNOMED International, SNOMED CT, concepts 404684003 Clinical finding and 3424008 Tachycardia (release to confirm).
+- S1: SNOMED International, SNOMED CT International Edition, release 2026-07-01, concepts 404684003 |Clinical finding (finding)| and 3424008 |Tachycardia (finding)|, both active (checked on the HL7 terminology server tx.fhir.org); verified 2026-12-18.
 - S2: McGee S, Abernethy WB and Simel DL, 1999, Is this patient hypovolemic? Journal of the American Medical Association 281(11):1022 to 1029.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock and abdominal trauma chapters (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the parent "Observation" is not a BCSO class and not one of the upper-level labels used elsewhere; it may be meant as Observation record BCSO:0096 (information artifact) or Observation act BCSO:0236 (process), and the two readings give different types. Observed response BCSO:0148 has the same parent. The frozen relation set has no "interprets" or "derived from" relation from a finding to its observation records, so this record uses has provenance as the nearest link. BCSOR:029 and BCSOR:030 take a proposition or hypothesis as target, which fits; but a finding that is relevant to monitoring rather than diagnosis has no clean target.

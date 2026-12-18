@@ -52,7 +52,7 @@ Not warranted: dysfunction is domain-neutral here, and specific dysfunctions are
 In haemorrhage, the dysfunction is inadequate oxygen delivery for demand: cardiac output falls as venous return falls, and tissue perfusion becomes insufficient, shown by rising lactate [S1, high] [S2, high]. Early on the dysfunction is masked: blood pressure is held by vasoconstriction and tachycardia while the impaired delivery persists (ATLS class II) [S2, high].
 
 ## 9. Failure and pathophysiology
-Dysfunction arises from loss of a resource, damage to a component, failed regulation or broken coupling [S3, high]. Reasoning failures: declaring dysfunction absent because one output (pressure) is normal (A08 and Compensation BCSO:0065); judging dysfunction against a population reference that does not fit the patient, such as a "normal" pressure in a chronically hypertensive patient that is relatively hypotensive for them (A45) [authoring judgment].
+Cells are injured by oxygen deprivation, physical and chemical agents, infections, immunologic reactions, genetic defects and nutritional imbalance [S3, high]; grouping the causes of dysfunction as loss of a resource, damage to a component, failed regulation or broken coupling is a generalization from these [authoring judgment]. Reasoning failures: declaring dysfunction absent because one output (pressure) is normal (A08 and Compensation BCSO:0065); judging dysfunction against a population reference that does not fit the patient, such as a "normal" pressure in a chronically hypertensive patient that is relatively hypotensive for them (A45) [authoring judgment].
 
 ## 10. Observables and measurement
 No single observable. Dysfunction is inferred from manifestations measured against a stated reference interval: mean arterial pressure (mmHg), cardiac output (L/min), lactate (mmol/L), urine output (mL/kg/h), organ scores such as SOFA (points) [S2, high] [S4, high].
@@ -100,13 +100,14 @@ If a declared dysfunction is present and no measurable function, regulation, pro
 
 ## 23. Source register
 - S1: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S3: Kumar V, Abbas AK and Aster JC, Robbins and Cotran Pathologic Basis of Disease, 10th edition, 2020, chapter 1 (page to confirm).
+- S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
+- S3: Kumar V, Abbas AK and Aster JC, Robbins and Cotran Pathologic Basis of Disease, 10th edition, Elsevier, ISBN 978-0-323-53113-9 (first printing year 2020 not verified; Elsevier's current listing for this ISBN shows 2025), chapter on cell injury, cell death and adaptations (chapter number and page not verified); verified 2026-12-18.
 - S4: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P009.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: no BCSOR relation reads "deviates from reference"; has target (BCSOR:008) is used for the declared reference, but its domain is a regulated variable or process, not a state. The definition covers impairment of a "relation", which no other class or relation operationalizes. The frozen core does not say whether DeficitPersists in P002 means Dysfunction, Resource deficit BCSO:0057, or both.
+Source check 2026-12-18: S3 (Robbins) was cited for a four-way taxonomy of dysfunction that the textbook does not state; the claim now cites S3 only for the causes of cell injury and marks the taxonomy as authoring judgment; the cited chapter 1 was replaced by an unnumbered reference to the cell injury chapter.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

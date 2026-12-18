@@ -106,16 +106,17 @@ If patients scored as higher risk by the declared model did not experience the a
 - A53 Scale binding: individual and population risk are distinguished.
 
 ## 23. Source register
-- S1: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 350 (pages to confirm).
+- S1: Nunez TC, Voskresensky IV, Dossett LA, Shinall R, Dutton WD and Cotton BA, 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352, doi:10.1097/TA.0b013e3181961c35; verified 2026-12-18.
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Steyerberg EW, 2019, Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating, 2nd edition, Springer (chapter to confirm).
+- S4: Steyerberg EW, 2019, Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating, 2nd edition, Springer (Statistics for Biology and Health), doi:10.1007/978-3-030-16399-0 (chapter/page not verified); verified 2026-12-18.
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, RiskAssessment resource.
-- S6: ISO/IEC Guide 51:2014, Safety aspects: guidelines for their inclusion in standards (clause to confirm).
+- S6: ISO/IEC Guide 51:2014, 3rd edition, Safety aspects: Guidelines for their inclusion in standards, ISO and IEC; risk defined in clause 3.9 as the combination of the probability of occurrence of harm and the severity of that harm; verified 2026-12-18.
 - S7: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
 The frozen definition uses "structured likelihood" in the everyday sense, which clashes with Likelihood BCSO:0121 in the statistical sense. "Optionally including consequence magnitude" lets two incompatible quantities (probability, and probability times consequence) share one class; profiles must declare which form is used. Using BCSOR:069 ends at for the horizon is the nearest available relation.
+Source check 2026-12-18: S1 (Nunez 2009) page range corrected from 346 to 350 to 346 to 352 and DOI added; the cited ABC score content matched the abstract.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

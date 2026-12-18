@@ -1,4 +1,4 @@
-# BCSO class record template (v0.3, locked 2026-12-18)
+# BCSO class record template (v0.3.1, locked 2026-12-18; clarified at the RC-3.0 Tier 1 gate)
 
 Every one of the 300 BCSO classes gets one record with the same 25 fields, in the same order, under the same headings. The field set was engineered on BCSO:0001 System. It merges the 17-column pilot ("BCSO class definition table: schema and M01 pilot"), the 12-section clinical draft, and Cody's review on 2026-12-18, which added computational realization, predicate roles, and parameters with ranges, tied each source to the claim it supports, and moved external codes into domain profiles.
 
@@ -65,7 +65,7 @@ links:
 
 **D. What it becomes in a built system, and how to test it**
 15. **Mathematical representation** (core). Formal object and variables.
-16. **Parameters and ranges**. Rows of `- name | symbol | value or range | unit | basis`, giving the executable check real numbers. Basis is a citation or `[authoring judgment]`.
+16. **Parameters and ranges**. Rows of `- name | symbol | value or range | unit | basis`, giving the executable check real numbers. Basis is a citation or `[authoring judgment]`. Two kinds of row are allowed and a case test treats them differently: a *numeric* row (value starts with a number or "about"/"above"/"below" and a number) and a *form* row (a formula or "agent-specific"), which a test reads as symbolic. Reuse a symbol across records only for the same quantity in the same unit (for example `CL_NE` in L/min); add the agent or population to the symbol when values differ. A weight-based dose is not a label dose: say which, and cite the source that actually states it. Clarified at the RC-3.0 Tier 1 gate (pressor case test), where class-level pharmacodynamic constants (EC50, E_max, phi_inf, DR) existed only as forms and the case had to fall back to SYNTHETIC values.
 17. **Computational realization** (core). What the class becomes as a data structure, process or control loop, and which runtime components (RT01 to RT14) create, read or enforce it.
 18. **Predicate roles**. Which of the 18 UBSRL predicates take the class as input or produce it as output, so classes can run together.
 19. **Executable check**. What a validator does with an instance, including at least one case it refuses.

@@ -96,9 +96,9 @@ If a state declared observable from a sensor set could not be estimated to withi
 - A39 Model-error allowance: observability is relative to a model, so model inadequacy limits it.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Åström KJ and Murray RM, Feedback Systems: An Introduction for Scientists and Engineers, Princeton University Press, 2nd edition 2021, chapter on output feedback and observability (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
+- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
+- S3: Åström KJ and Murray RM, Feedback Systems: An Introduction for Scientists and Engineers, 2nd edition, Princeton University Press (publisher-authorised text version 24 July 2020, fbswiki.org); chapter 8, Output Feedback, section Observability (page not verified); verified 2026-12-18.
 - S4: Kalman RE, 1960, A new approach to linear filtering and prediction problems, Journal of Basic Engineering 82(1):35 to 45.
 
 ## 24. Known gaps and limitations

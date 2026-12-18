@@ -108,11 +108,11 @@ If an intervention on a declared mediator in the target, inside the boundary con
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, Mapping_kinds_v2.2.csv, TM_levels_v2.2.csv, A_constraints_v2.2.csv and UBSRL_predicates_v2.2.csv (P012, P015, P018).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output, venous return and circulatory shock (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 20, Cardiac Output, Venous Return, and Their Regulation, and chapter 24, Circulatory Shock and Its Treatment (page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: Pearl J and Bareinboim E, 2014, External validity: from do-calculus to transportability across populations, Statistical Science 29(4):579 to 595.
 - S5: Echt DS et al., 1991, Mortality and morbidity in patients receiving encainide, flecainide, or placebo: the Cardiac Arrhythmia Suppression Trial, New England Journal of Medicine 324(12):781 to 788.
-- S6: Ursino M, 1998, Interaction between carotid baroregulation and the pulsating heart: a mathematical model, American Journal of Physiology 275 (Heart and Circulatory Physiology), pages to confirm.
+- S6: Ursino M, 1998, Interaction between carotid baroregulation and the pulsating heart: a mathematical model, American Journal of Physiology, Heart and Circulatory Physiology 275(5), H1733 to H1747 (DOI not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: no frozen predicate names this class, although it is the case P012 and P018 most need to police. The frozen relation BCSOR:100 "supported by safety case" is declared for systems or high-consequence interventions, not mappings, so the TM4 safety-case requirement cannot be expressed as a link from the mapping. The definition's source is bioclinical, yet the most defensible instances (cross-species, in-silico) keep a biological target, which strains the M13 framing of "target domain".

@@ -52,7 +52,7 @@ An instance needs goals, interventions, assigned responsibilities, monitoring, c
 HL7 FHIR R4 CarePlan is the clean match, with goal, activity, careTeam, period and status [S1, high].
 
 ## 8. Physiological exemplar
-A major haemorrhage protocol specifies early balanced transfusion (red cells, plasma and platelets), tranexamic acid, calcium monitoring, warming, and goal-directed coagulation management by viscoelastic or laboratory tests, with damage-control surgery for haemorrhage control [S2, high]. Massive transfusion is commonly defined as 10 or more red cell units in 24 hours [S3, moderate].
+A major haemorrhage protocol specifies early balanced transfusion (red cells, plasma and platelets), tranexamic acid, calcium monitoring, warming, and goal-directed coagulation management by viscoelastic or laboratory tests, with damage-control surgery for haemorrhage control [S2, high]. ATLS defines massive transfusion as more than 10 units of blood in 24 hours, or more than 4 units in 1 hour [S3, moderate].
 
 ## 9. Failure and pathophysiology
 Plans fail by omission (no contingency for persistent bleeding), by sequence error (definitive surgery before physiological stabilization), by unassigned responsibility, and by never being reviewed as the state changes. A narrative plan with no explicit dependencies cannot be checked (A19). [authoring judgment]
@@ -76,7 +76,7 @@ An incident response runbook instantiated for one outage, with goals, assigned a
 Plan = ⟨G, A, R, D, M, C, review⟩ where G is goals, A activities, R: A → roles, D ⊆ A × A a precedence DAG, M monitoring criteria, C contingency rules (condition → action). Valid iff every a ∈ A links to some g ∈ G, R is total, and D is acyclic.
 
 ## 16. Parameters and ranges
-- common definition of massive transfusion | MT_def | 10 or more | red cell units in 24 h | [S3, moderate]
+- ATLS definition of massive transfusion | MT_def | more than 10 | units of blood in 24 h | [S3, moderate]
 - PROPPR high-ratio arm plasma:platelets:red cells | ratio_1 | 1:1:1 | units ratio | [S4, high]
 
 ## 17. Computational realization
@@ -104,11 +104,12 @@ If plans with explicit contingencies and dependencies produced no faster escalat
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, CarePlan resource definition.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, massive transfusion (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, massive transfusion (page not verified); definition as summarized in American College of Surgeons Committee on Trauma, 2018, ATLS 10th edition offers new insights into managing trauma patients, Bulletin of the American College of Surgeons, June 2018; verified 2026-12-18.
 - S4: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 
 ## 24. Known gaps and limitations
 The frozen definition lists six components but does not say which are necessary; this record requires goals, roles, monitoring and review. No predicate names this class although plan contingencies are a main source of obligations for P008. The massive transfusion definition varies (alternatives use units per hour), so it is graded moderate.
+S3 corrected 2026-12-18: massive transfusion definition changed from "10 or more red cell units in 24 h" to the ATLS 10th edition definition, more than 10 units in 24 h or more than 4 units in 1 h.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

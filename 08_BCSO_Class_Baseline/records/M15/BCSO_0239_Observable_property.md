@@ -98,10 +98,10 @@ If the same property name observed by two admissible procedures gave values that
 - A45 Reference contextuality: the property's reference interval names its population and method.
 
 ## 23. Source register
-- S1: SNOMED International, SNOMED CT Editorial Guide, Observable entity hierarchy (version to confirm).
-- S2: Regenstrief Institute, LOINC Users' Guide, six-axis model (version to confirm).
+- S1: SNOMED International, SNOMED CT Editorial Guide, online edition at docs.snomed.org, Domain specific modeling, Observable entity (continuously updated; version not pinned). Verified 2026-12-18.
+- S2: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, six-axis model. Verified 2026-12-18.
 - S3: W3C and OGC, 2017, Semantic Sensor Network Ontology (SOSA/SSN), W3C Recommendation 19 October 2017.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, chapter/page not verified. Verified 2026-12-18.
 - S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S6: Teasdale G and Jennett B, 1974, Assessment of coma and impaired consciousness: a practical scale, Lancet 2(7872):81 to 84.
 

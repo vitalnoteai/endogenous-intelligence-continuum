@@ -17,7 +17,7 @@ import re
 
 from bcso_records import (ALWAYS_REQUIRED, AXIOMS, CHECK, CITATION, CONNECTIONS, EVIDENCE_SECTION,
                           EVIDENCE_TAG, FACT_SECTIONS, GRAPH, JUDGMENT, NOT_WARRANTED, PARAMETERS,
-                          PREDICATES, REGISTER_ENTRY, SECTIONS, SOURCES, STATUS, all_records,
+                          MAX_TIER, PREDICATES, REGISTER_ENTRY, SECTIONS, SOURCES, STATUS, all_records,
                           load_classes, load_constraints, load_predicates, load_relations,
                           parse_record, record_path, split_ids)
 
@@ -118,7 +118,7 @@ def check_record(record, classes, relations, constraints, predicates):
     for link in record["links"]:
         key = (link["relation"], link["target"])
         if link["relation"] not in relations:
-            problems.append(f"relation {link['relation']} is not one of the 100 BCSOR relations")
+            problems.append(f"relation {link['relation']} is not a BCSOR relation in this release")
         if link["target"] not in classes:
             problems.append(f"link target {link['target']} is not a real BCSO class")
         if link["target"] == cid:
@@ -174,6 +174,9 @@ def main():
         nw = sum(1 for row in members if row["id"] in records for n, (t, b) in records[row["id"]]["sections"].items() if NOT_WARRANTED.match(b))
         links = sum(len(records[row["id"]]["links"]) for row in members if row["id"] in records)
         status = "FAIL" if bad else "PASS"
+        if not members:
+            print(f"{module}: no classes in scope at tier {MAX_TIER}")
+            continue
         print(f"{module} {members[0]['module_name']}: {status} ({len(members)} classes, {links} links, {nw} sections marked not warranted)")
         for cid, msgs in sorted(bad.items()):
             for msg in msgs:

@@ -71,7 +71,7 @@ In a recommender experiment, a new algorithm raises click-through, which raises 
 With exposure A, mediator M and outcome Y, the natural direct effect is E[Y^{a, M^{a′}}] − E[Y^{a′, M^{a′}}] and the natural indirect effect is E[Y^{a, M^{a}}] − E[Y^{a, M^{a′}}]; they sum to the total effect [S6, high] [S7, high]. Identification requires no unmeasured exposure-outcome, exposure-mediator and mediator-outcome confounding, and no mediator-outcome confounder affected by the exposure [S1, high].
 
 ## 16. Parameters and ranges
-- critical oxygen delivery threshold (approximate, adult) | DO2_crit | about 4 to 8 | mL O2/kg/min | [S3, low]
+- critical oxygen delivery threshold (approximate, adult) | DO2_crit | about 4 to 8 | mL O2/kg/min | [authoring judgment]
 
 ## 17. Computational realization
 A `MediatorRole` assertion `{variable_ref, question_ref, path[], interaction_flag}`. RT05 refuses to include a declared mediator in the adjustment set of a total-effect estimate and refuses to label a direct or indirect effect identified unless the four no-confounding conditions are declared. RT08 uses mediator declarations to warn when a proposed intervention targets an intermediate whose link to the outcome is not established. [authoring judgment]
@@ -96,16 +96,17 @@ If intervening to hold the declared mediator fixed left the exposure's effect on
 - A49 Estimand declaration: total, natural direct and natural indirect effects are different estimands and must be named.
 
 ## 23. Source register
-- S1: VanderWeele TJ, 2015, Explanation in Causal Inference: Methods for Mediation and Interaction, Oxford University Press (page to confirm).
+- S1: VanderWeele TJ, 2015, Explanation in Causal Inference: Methods for Mediation and Interaction, Oxford University Press; chapter/page not verified. Verified 2026-12-18.
 - S2: Greenland S, Pearl J and Robins JM, 1999, Causal diagrams for epidemiologic research, Epidemiology 10(1), 37 to 48.
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and oxygen transport chapters (edition and page to confirm).
-- S4: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
-- S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, circulatory shock and oxygen transport chapters; chapter/page not verified. Verified 2026-12-18.
+- S4: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
+- S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2), H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305. Verified 2026-12-18.
 - S6: Robins JM and Greenland S, 1992, Identifiability and exchangeability for direct and indirect effects, Epidemiology 3(2), 143 to 155.
 - S7: Pearl J, 2001, Direct and indirect effects, Proceedings of the Seventeenth Conference on Uncertainty in Artificial Intelligence, 411 to 420.
 
 ## 24. Known gaps and limitations
 The critical DO2 value is population and method dependent and graded low. Role subclassing is in tension with A48. BCSOR:001 part of is used for mediator-in-mechanism; a "lies on path of" relation would be more exact.
+Source check 2026-12-18: the critical DO2 range (4 to 8 mL O2/kg/min) was not found in Guyton and Hall (S3); its basis is changed from [S3, low] to [authoring judgment] pending a primary source.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

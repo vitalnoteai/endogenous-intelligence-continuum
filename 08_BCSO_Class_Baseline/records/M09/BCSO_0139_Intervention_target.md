@@ -95,12 +95,13 @@ If interventions declared to target X changed outcomes only through a variable o
 - A53 Scale binding: the target is declared at a scale.
 
 ## 23. Source register
-- S1: Rang HP, Dale MM et al., Rang and Dale's Pharmacology, haemostasis and thrombosis chapter, fibrinolytic and antifibrinolytic drugs (edition and page to confirm).
+- S1: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: the parent "Entity, process, or relation" is a disjunction, not a class in the registry, so no is_a link can be built; the class is better modelled as a role. P018's source basis names BCSO:0133 and BCSO:0114 but not this class, although its "proxy improvement" clause is about targets. No relation links a target to the indicator used as its proxy; a "proxy for" relation would help.
+Source check 2026-12-18: Rang and Dale's Pharmacology register entry corrected to the current 10th edition (2023), whose first author is Ritter JM, not Rang HP.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -61,7 +61,7 @@ Measurement acts fail by pre-analytical error (venous sample labelled arterial, 
 The act itself is documented by method, device, calibration status, operator, specimen type and times of collection, receipt and result [S5, high]. Each measurement yields a quantity value with a unit and, where the profile requires it, an uncertainty statement [S1, high].
 
 ## 11. Temporal behaviour
-Point-of-care blood gas results arrive within minutes; central laboratory results take tens of minutes; a cuff cycle takes under a minute [authoring judgment]. Collection time, not result time, is the phenomenon time [S5, high].
+Point-of-care blood gas results arrive within minutes; central laboratory results take tens of minutes; a cuff cycle takes under a minute [authoring judgment]. Collection time is recorded as part of the pre-examination process [S5, high]; collection time, not result time, is the phenomenon time [authoring judgment].
 
 ## 12. Clinical reasoning use
 Question: what value did this property have, under which procedure, and how far can that value be trusted? Ignoring the defining parts (quantity, scale, procedure, calibration) leads to adding a point-of-care haemoglobin to a laboratory haemoglobin trend as if they were one series, or to reading a GCS sum as a ratio quantity. [authoring judgment]
@@ -103,14 +103,15 @@ If a profile could interpret measurement results correctly and reproducibly with
 - A44 Procedure dependence: procedure choice changes results (cuff against arterial line, point-of-care against laboratory).
 
 ## 23. Source register
-- S1: JCGM 200:2012, International vocabulary of metrology, basic and general concepts and associated terms (VIM), 3rd edition, entry 2.1 measurement (entry to confirm).
-- S2: Regenstrief Institute, LOINC Users' Guide, six-axis model (version to confirm).
+- S1: JCGM 200:2012, International vocabulary of metrology, basic and general concepts and associated terms (VIM), 3rd edition, entry 2.1 measurement (definition checked against the JCGM online text). Verified 2026-12-18.
+- S2: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, six-axis model. Verified 2026-12-18.
 - S3: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S5: ISO 15189:2022, Medical laboratories, requirements for quality and competence (clause to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, chapter/page not verified. Verified 2026-12-18.
+- S5: ISO 15189:2022, Medical laboratories, requirements for quality and competence, 4th edition, clauses 7.2 pre-examination processes and 7.3.6 documentation of examination procedures. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition lists "calibration state" as a defining part, which fits instrument measurement but not scored clinical scales such as GCS, where inter-rater training plays the role of calibration; the record allows "not applicable" and the profile must decide. The relation set has no "has calibration state" link from an act (BCSOR:083 runs from sensor or procedure), so calibration is reached through the procedure.
+Source check 2026-12-18: the claim that collection time is the phenomenon time was split; ISO 15189 (S5) supports recording collection time, and the phenomenon-time reading is authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

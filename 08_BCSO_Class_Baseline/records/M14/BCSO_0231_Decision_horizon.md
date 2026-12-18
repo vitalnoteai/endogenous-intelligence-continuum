@@ -95,7 +95,7 @@ If decisions made with an explicit horizon showed no difference in omissions of 
 - A51 Decision objective explicitness: a recommendation must state objectives, benefits and harms over a stated period.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; initial assessment and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S2: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
 - S3: Lerner EB and Moscati RM, 2001, The golden hour: scientific fact or medical "urban legend"?, Academic Emergency Medicine 8(7), 758 to 760.
 

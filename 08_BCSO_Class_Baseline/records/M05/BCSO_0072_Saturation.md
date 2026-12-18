@@ -46,7 +46,7 @@ A time-indexed system state of a loop or effector: at or near a limit, with gain
 Not warranted: saturation is a control-theoretic state, and no clinical terminology code matches it cleanly.
 
 ## 8. Physiological exemplar
-As haemorrhage deepens, heart rate approaches its age-limited maximum and arteriolar constriction approaches its limit; beyond this, further loss lowers cardiac output and pressure steeply [S1, high]. Near the edge, small further losses produce large falls in pressure because compensation is saturated [S2, moderate].
+As haemorrhage deepens, heart rate approaches its age-limited maximum and arteriolar constriction approaches its limit; beyond this, further loss lowers cardiac output and pressure steeply [S1, high]. Near about 30 percent loss in conscious mammals pressure can fall steeply, but Schadt and Ludbrook attribute this to an active sympathoinhibitory switch (phase II), not to effectors reaching their limits, so a steep fall is not by itself proof of saturation [S2, moderate].
 
 ## 9. Failure and pathophysiology
 A saturated loop stops correcting errors: negative feedback is effectively open-loop. Hidden saturation is dangerous because output still looks in range until the last increment. [authoring judgment]
@@ -95,15 +95,16 @@ If, at heart rates near the declared maximum, further blood loss still produced 
 - A56 Regime awareness: beyond saturation the dynamics change, so local linear predictions do not hold.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock (chapter/page not verified); verified 2026-12-18.
+- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 - S6: Tanaka H, Monahan KD and Seals DR, 2001, Age-predicted maximal heart rate revisited, Journal of the American College of Cardiology 37(1).
 - S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P004.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S2 (Schadt and Ludbrook 1991) attributes the steep pressure fall near 30 percent loss to an active sympathoinhibitory switch, not to saturation; field 8 corrected.
 Maximum heart rate rules have wide individual error (Tanaka proposed 208 minus 0.7 times age as a better fit). The phase II fall in heart rate is not saturation: it is an active reflex switch, and the records must not label it as freed headroom.
 
 ## 25. Status and claim maturity

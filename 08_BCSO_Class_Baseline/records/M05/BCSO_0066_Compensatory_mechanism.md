@@ -48,7 +48,7 @@ Not warranted: compensatory mechanisms are named physiological pathways, not cod
 In haemorrhage, compensatory mechanisms in order of speed: arterial baroreflex (seconds) raising heart rate, contractility and arteriolar and venous tone; chemoreceptor and CNS ischaemic responses at low pressure; adrenomedullary catecholamines; renin-angiotensin-aldosterone and vasopressin (minutes); transcapillary refill of plasma from interstitium (hours); renal salt and water retention and thirst (hours to days) [S1, high]. Venous constriction mobilizes blood from capacitance veins, which hold most of the circulating volume [S2, moderate].
 
 ## 9. Failure and pathophysiology
-Each mechanism has a ceiling and a cost. The baroreflex saturates; at around 30 percent loss in conscious mammals a sympathoinhibitory, vagally mediated phase can override it, with bradycardia and hypotension [S3, moderate]. Intense vasoconstriction protects pressure while starving the gut and kidney [S1, high].
+Each mechanism has a ceiling and a cost. The baroreflex saturates; at around 30 percent loss in conscious mammals a sympathoinhibitory phase can override it, with withdrawal of sympathetic vasoconstrictor drive, relative or absolute bradycardia and a profound fall in arterial pressure [S3, moderate]. Intense vasoconstriction protects pressure while starving the gut and kidney [S1, high].
 
 ## 10. Observables and measurement
 Mechanism activity is inferred: heart rate and heart-rate variability (baroreflex), muscle sympathetic nerve activity in research (bursts/min), plasma renin activity, vasopressin, catecholamines [S3, moderate].
@@ -94,13 +94,14 @@ If blocking the named mechanism (for example baroreceptor denervation in an expe
 - A14 Causal-claim burden: "causes compensation" holds under a declared physiological model.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; nervous regulation of the circulation and circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Rothe CF, 1983, Reflex control of veins and vascular capacitance, Physiological Reviews 63(4).
-- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S3 (Schadt and Ludbrook 1991) describes phase II as sympathetic withdrawal with relative or absolute bradycardia; the unverified "vagally mediated" wording was removed from field 9.
 The definition does not separate the mechanism from its realization in a case. The same structure switches role across the bleed (compensatory, then failure-contributing in phase II), which a static class assignment cannot capture.
 
 ## 25. Status and claim maturity

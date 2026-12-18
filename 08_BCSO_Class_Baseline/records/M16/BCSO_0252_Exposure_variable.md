@@ -101,13 +101,13 @@ If effect estimates for haemorrhage interventions proved invariant to time zero 
 - A49 Estimand declaration: the exposure contrast is a mandatory part of any estimate.
 
 ## 23. Source register
-- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters on consistency and time-varying treatments; page to confirm).
-- S2: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32.
-- S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
-- S4: Snyder CW et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 362.
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapter 3 (observational studies, consistency) and chapter 19 (time-varying treatments); page not verified. Verified 2026-12-18.
+- S2: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
+- S3: CRASH-2 collaborators (Roberts I, Shakur H et al.), 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101, doi:10.1016/S0140-6736(11)60278-X. Verified 2026-12-18.
+- S4: Snyder CW, Weinberg JA, McGwin G et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 364 including published discussion, doi:10.1097/TA.0b013e318196c3ac, PMID 19204508. Verified 2026-12-18.
 - S5: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5), 471 to 482.
-- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (page to confirm).
-- S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter 3; page to confirm).
+- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press; chapter/page not verified. Verified 2026-12-18.
+- S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 3 (starts p. 65). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the frozen definition includes "condition" (a non-manipulable state such as sex or genotype), for which interventions and counterfactuals are contested; profiles must say whether non-manipulable exposures are allowed. The subclassing under Causal variable presents a role as a type, in tension with A48. Relation wished: an "assigned at" or "has time zero" relation; BCSOR:069 starts at is used for time zero.

@@ -102,8 +102,8 @@ If closed encounters with complete handoff packets showed no fewer omitted activ
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, Encounter resource definition.
-- S2: American Medical Association, CPT Professional Edition, emergency department evaluation and management codes 99281 to 99285 (edition year and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
+- S2: American Medical Association, CPT 2026 Professional Edition, AMA Press, Chicago, emergency department evaluation and management codes 99281 to 99285 (page not verified); verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; initial assessment chapter and chapter 3, Shock (initial assessment chapter number and pages not verified); verified 2026-12-18.
 - S4: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd, and 42 CFR 489.24(d)(4), delay in examination or treatment.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 

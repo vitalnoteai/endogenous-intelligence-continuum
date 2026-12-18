@@ -102,7 +102,7 @@ If repeated structured assessments after each intervention detected no more dete
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, ClinicalImpression resource definition; Regenstrief Institute, LOINC panels for assessment instruments.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; initial assessment chapter and chapter 3, Shock, Table 3.1 (initial assessment chapter number and pages not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: Teasdale G and Jennett B, 1974, Assessment of coma and impaired consciousness: a practical scale, Lancet 2(7872):81 to 84.
 

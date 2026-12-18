@@ -98,8 +98,8 @@ If claims made at different declared scales could be routinely interchanged with
 - A54 Aggregation transparency: moving between scales names a rule and keeps the uncertainty it introduces.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on nervous regulation of the circulation and circulatory shock (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on nervous regulation of the circulation and circulatory shock; chapter/page not verified; verified 2026-12-18.
+- S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter; chapter/page not verified; verified 2026-12-18.
 - S3: Ince C, 2015, Hemodynamic coherence and the rationale for monitoring the microcirculation, Critical Care 19(Suppl 3):S8.
 - S4: Simon HA, 1962, The architecture of complexity, Proceedings of the American Philosophical Society 106(6):467 to 482.
 

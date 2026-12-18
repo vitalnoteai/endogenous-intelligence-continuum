@@ -90,7 +90,7 @@ Open the loop (block the sensor). If the controller's actions do not change in r
 - A05 Action is not success: only feedback shows whether action worked.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; nervous regulation of the circulation (chapter/page not verified); verified 2026-12-18.
 - S2: Julien C, 2006, The enigma of Mayer waves: facts and models, Cardiovascular Research 70(1).
 - S3: La Rovere MT, Pinna GD and Raczak G, 2008, Baroreflex sensitivity: measurement and clinical implications, Annals of Noninvasive Electrocardiology 13(2).
 - S4: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.

@@ -94,7 +94,7 @@ If analogies used only to generate hypotheses were no more productive than rando
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A28, A59), Mapping_kinds_v2.2.csv, TM_levels_v2.2.csv and UBSRL_predicates_v2.2.csv (P012).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, baroreceptor reflex and baroreceptor resetting (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure, baroreceptor reflex and resetting (page not verified); verified 2026-12-18.
 - S3: Gentner D, 1983, Structure-mapping: a theoretical framework for analogy, Cognitive Science 7(2):155 to 170.
 
 ## 24. Known gaps and limitations

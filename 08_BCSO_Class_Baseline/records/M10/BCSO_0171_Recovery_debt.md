@@ -46,16 +46,16 @@ An instance requires apparent functional normalization, a profile-defined measur
 Not warranted: recovery debt is defined only inside a profile's own criteria, and there is no external code for the neutral construct.
 
 ## 8. Physiological exemplar
-Oxygen debt accumulated during haemorrhagic hypoperfusion predicts survival in animal models, and its repayment after resuscitation lags behind normalization of pressure [S1, low] [S2, moderate]. Clinically, persistent elevation of lactate or base deficit after haemodynamic normalization marks ongoing hypoperfusion and is associated with worse outcome [S3, moderate] [S4, high].
+Oxygen deficit accumulated during haemorrhagic hypotension predicted death in dogs, with a deficit of about 120 mL/kg as the LD50 [S1, low]; in a canine model, oxygen debt, lactate and base excess predicted mortality better than blood pressure and cardiac output (LD50 values 113.5 mL/kg, 12.9 mmol/L and −18.8 mmol/L) [S3, moderate]. A model built on animal data suggests that the debt repaid in the first 2 hours of resuscitation, rather than restoration of volume per se, influences organ damage [S2, low]. Clinically, lactate and base deficit are recommended to estimate and monitor the extent of bleeding and shock [S4, high].
 
 ## 9. Failure and pathophysiology
-Unpaid debt leads to organ dysfunction after apparent recovery, to vulnerability to a second insult, and to repeat failure on early return to load [S2, moderate] [authoring judgment]. The reasoning failure is the one A08 guards against: discharging or stepping down on normal output while debt remains.
+Unpaid debt leads to organ dysfunction after apparent recovery, to vulnerability to a second insult, and to repeat failure on early return to load [S2, low] [authoring judgment]. The reasoning failure is the one A08 guards against: discharging or stepping down on normal output while debt remains.
 
 ## 10. Observables and measurement
 Profile-defined: lactate (mmol/L), base deficit (mmol/L), central venous oxygen saturation (percent), in other domains deconditioning measures or tissue-repair markers [S3, moderate] [S4, high].
 
 ## 11. Temporal behaviour
-Present from apparent normalization until repaid; lactate-based debt usually clears over hours once perfusion is adequate, tissue and reserve debts over days to weeks [S3, moderate].
+Present from apparent normalization until repaid; lactate-based debt usually clears over hours once perfusion is adequate, tissue and reserve debts over days to weeks [authoring judgment].
 
 ## 12. Clinical reasoning use
 Question: the numbers look normal, but what is still owed? Ignoring it produces apparent recovery and early step-down [authoring judgment].
@@ -97,15 +97,16 @@ If patients with positive recovery debt by the profile's criteria at apparent no
 - A34 Semantic determinacy: debt exists only with profile-defined units and criteria.
 
 ## 23. Source register
-- S1: Crowell JW and Smith EE, 1964, Oxygen deficit and irreversible hemorrhagic shock in dogs, American Journal of Physiology 206 (page to confirm).
-- S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2) (page to confirm).
-- S3: Dunham CM et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2) (page to confirm).
+- S1: Crowell JW and Smith EE, 1964, Oxygen deficit and irreversible hemorrhagic shock, American Journal of Physiology 206(2):313 to 316, doi:10.1152/ajplegacy.1964.206.2.313 (canine experiments); verified 2026-12-18.
+- S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2):113 to 122, doi:10.1097/SHK.0b013e3181b8569d (review); verified 2026-12-18.
+- S3: Dunham CM, Siegel JH, Weireter L et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2):231 to 243, doi:10.1097/00003246-199102000-00020 (canine model); verified 2026-12-18.
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: making a quality's existence conditional on a profile ("expressed only where a target-domain profile defines measurable criteria") mixes ontology with profile governance; the record treats "not applicable" as distinct from zero. P010 does not name this class though it is the clearest input to ApparentRecovery. There is no relation saying a recovery process repays recovery debt or that recovery reserve pays it.
+Source check 2026-12-18: S3 (Dunham 1991) is a canine model, not a clinical study; the clinical claim now rests on S4 alone and the lactate-clearance timing is authoring judgment. S1 title corrected (no "in dogs" in the published title). S2 restated to its abstract and graded low.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

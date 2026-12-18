@@ -55,7 +55,7 @@ Serial lactate after injury: in a trauma cohort, patients whose lactate normalis
 The known lesson from the haemorrhage case test: a falling heart rate is a trend, not a recovery. At about 30 percent blood loss, phase II sympathoinhibition can make heart rate fall while pressure collapses [S3, moderate]. A trend must be read with the other variables, never alone. Other failures: trends drawn across a change of measurement method (cuff to arterial line), and regression to the mean after an extreme first value. [authoring judgment]
 
 ## 10. Observables and measurement
-Any repeated observation: vital signs (beats/min, mmHg), lactate (mmol/L), haemoglobin (g/dL), shock index (dimensionless). Reliability depends on sampling interval, measurement noise, and whether the method is constant [S2, high] [authoring judgment].
+Any repeated observation: vital signs (beats/min, mmHg), lactate (mmol/L), haemoglobin (g/dL), shock index (dimensionless). Reliability depends on sampling interval, measurement noise, and whether the method is constant [authoring judgment].
 
 ## 11. Temporal behaviour
 A trend exists only over its window; it is recomputed as data arrive and can reverse. Short windows are fast but noisy; long windows are stable but late. [authoring judgment]
@@ -99,11 +99,12 @@ If, in a haemorrhage dataset, heart-rate trend alone classified recovery and dec
 
 ## 23. Source register
 - S1: Abramson D et al., 1993, Lactate clearance and survival following injury, Journal of Trauma 35(4), 584 to 589.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P003 names AdverseSustainabilityTrend as a term, but its source basis does not list Trend BCSO:0223, so the class that should supply the term is not formally bound. Minimum point counts and noise models are left to profiles.
+Source check 2026-12-18: the trend-reliability statement in field 10 is not supported by ATLS (S2) and now rests on authoring judgment only.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

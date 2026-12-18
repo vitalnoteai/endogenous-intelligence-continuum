@@ -116,11 +116,11 @@ Move one interaction from inside the declared boundary to outside it. If every o
 - A37 Multi-scale consistency: a claim at one system level is not projected to another without an aggregation or decomposition model.
 
 ## 23. Source register
-- S1: von Bertalanffy L, 1968, General System Theory: Foundations, Development, Applications (edition and page to confirm). 
+- S1: von Bertalanffy L, 1968, General System Theory: Foundations, Development, Applications, George Braziller (New York); chapter/page not verified; verified 2026-12-18.
 - S2: Simon HA, 1962, The architecture of complexity, Proceedings of the American Philosophical Society 106(6).
 - S3: Simon HA and Ando A, 1961, Aggregation of variables in dynamic systems, Econometrica 29(2).
-- S4: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulation chapters (edition and page to confirm).
-- S5: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition (page to confirm).
+- S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), Unit IV The Circulation, chapters 14 to 24; chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
+- S5: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition, John Wiley & Sons (New York), macroscopic balances; chapter/page not verified; verified 2026-12-18.
 - S6: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
 - S7: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.

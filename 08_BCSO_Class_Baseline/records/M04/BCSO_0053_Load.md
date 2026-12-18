@@ -92,8 +92,8 @@ If a declared load measure rises without any change in that component's energy u
 - A53 Scale binding: load is located on a component at a declared scale.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac muscle, coronary circulation and haemorrhage chapters (edition and page to confirm).
-- S2: Ponikowski P et al., 2016, 2016 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 37(27) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, cardiac muscle, coronary circulation and haemorrhage chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Ponikowski P et al., 2016, 2016 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 37(27):2129-2200, doi:10.1093/eurheartj/ehw128; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition calls load a "burden", close to Adaptive burden BCSO:0069; the record separates instantaneous load from accumulated burden. The rate-pressure product range is authoring judgment.

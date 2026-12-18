@@ -57,7 +57,7 @@ Adaptability works on slower scales than regulation: hours (volume), days to wee
 Planning discharge after a bleed depends on how fast this patient can adapt; a patient with poor marrow or renal function needs longer follow-up of haemoglobin. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
-Iron supplementation supports red cell recovery after blood loss when iron is deficient [Evidence: guideline] [S2, moderate].
+Iron supplementation supports red cell recovery after blood loss when iron is deficient [Evidence: expert consensus] [S2, moderate].
 
 ## 14. Non-biological realization
 A software platform that reconfigures capacity under load; mapping kind heuristic, TM0. [authoring judgment]
@@ -89,11 +89,12 @@ If the declared modifiable elements do not change when conditions change within 
 - A39 Model-error allowance: adaptation implies changing conditions the model must represent.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, red blood cells and erythropoiesis (edition and page to confirm).
-- S2: Shander A et al., 2023, Recommendations from the International Consensus Conference on Anemia Management in Surgical Patients (ICCAMS), Annals of Surgery 277(4) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; red blood cells and erythropoiesis (chapter/page not verified); verified 2026-12-18.
+- S2: Shander A et al., 2023, Recommendations from the International Consensus Conference on Anemia Management in Surgical Patients (ICCAMS), Annals of Surgery 277(4), 581 to 590, doi:10.1097/SLA.0000000000005721 (modified RAND Delphi expert consensus; published online 2022); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition joins structural change and policy change; the record does not separate them.
+Source check 2026-12-18: ICCAMS (S2) is a modified Delphi consensus, so its field 13 evidence tag is corrected from guideline to expert consensus; Annals of Surgery 277(4), 581 to 590, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

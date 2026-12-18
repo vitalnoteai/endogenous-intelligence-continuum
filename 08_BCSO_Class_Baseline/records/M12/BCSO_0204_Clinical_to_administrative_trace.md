@@ -98,7 +98,7 @@ If complete traces did not let auditors resolve a higher proportion of documenta
 
 ## 23. Source register
 - S1: W3C, 2013, PROV-DM: The PROV Data Model, W3C Recommendation; HL7 International, FHIR Release 4 (4.0.1), 2019, Provenance resource definition.
-- S2: HL7 International Da Vinci Project, Clinical Data Exchange (CDex) implementation guide (version to confirm).
+- S2: HL7 International Da Vinci Project, Clinical Data Exchange (CDex) implementation guide STU 2 (version 2.1.0, 2025), FHIR R4, Provenance guidance for direct query and task-based exchange; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P013 and P014 name Audit trail BCSO:0182 but not this class, although this trace is the main replay target for administrative decisions; the binding here is by role. A54 Aggregation transparency is relevant to rolled-up claim lines but is not bound because the trace records aggregation rather than performing it.

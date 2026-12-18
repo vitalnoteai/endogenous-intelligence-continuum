@@ -96,13 +96,13 @@ If series with declared sampling designs led to no different conclusions than se
 - A37 Multi-scale consistency: sample statistics are projected to populations only through a declared design or model.
 
 ## 23. Source register
-- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples, sampling clauses (clause numbers to confirm).
+- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples, 2nd edition, ISO/TC 211, sampling clauses (clause numbers not verified). Verified 2026-12-18.
 - S2: W3C and OGC, 2017, Semantic Sensor Network Ontology (SOSA/SSN), Sampling and Sample classes, W3C Recommendation 19 October 2017.
-- S3: HL7 International, FHIR R4, Specimen resource (version to confirm).
+- S3: HL7 International, FHIR Release 4 (v4.0.1, 2019), Specimen resource, Specimen.collection element. Verified 2026-12-18.
 - S4: Shannon CE, 1949, Communication in the presence of noise, Proceedings of the IRE 37(1):10 to 21.
 - S5: Hernán MA, Hernández-Díaz S and Robins JM, 2004, A structural approach to selection bias, Epidemiology 15(5):615 to 625.
 - S6: Agniel D, Kohane IS and Weber GM, 2018, Biases in electronic health record data due to processes within the healthcare system: retrospective observational study, BMJ 361:k1479.
-- S7: Cochran WG, 1977, Sampling Techniques, 3rd edition, Wiley (chapter to confirm).
+- S7: Cochran WG, 1977, Sampling Techniques, 3rd edition, New York, John Wiley and Sons (ISBN 0-471-16240-X); chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition joins two senses: physical sampling (a specimen) and statistical or signal sampling (cases, time points). Profiles may need to type them. The causal consequences of sampling belong to Selection mechanism BCSO:0258, but no relation joins a process to the mechanism it realizes; "realized in" (BCSOR:005) is for functions. Field 8's claim about cuff intervals missing events is authoring judgment, not a cited finding.

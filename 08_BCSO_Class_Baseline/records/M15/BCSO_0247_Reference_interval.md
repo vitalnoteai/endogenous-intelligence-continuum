@@ -46,7 +46,7 @@ An instance is the central 95 percent of a measured quantity in a defined health
 CLSI EP28 defines how laboratories establish, transfer and verify reference intervals [S1, high]. In FHIR, Observation.referenceRange carries low, high, type, appliesTo and age, which matches this class within a clinical profile [S2, high].
 
 ## 8. Physiological exemplar
-In the haemorrhage case, arterial lactate in healthy resting adults usually lies below about 2 mmol/L, and 2 mmol/L is the threshold used in the Sepsis-3 septic shock definition [S3, high]. Haemoglobin reference intervals differ by sex and laboratory, roughly 13.5 to 17.5 g/dL in adult men and 12 to 15.5 g/dL in adult women [S4, moderate]. In acute haemorrhage a haemoglobin within the reference interval does not exclude major blood loss, because concentration falls only as plasma volume is restored [S5, high].
+In the haemorrhage case, arterial lactate in healthy resting adults usually lies below about 2 mmol/L, and 2 mmol/L is the threshold used in the Sepsis-3 septic shock definition [S3, high]. Haemoglobin reference intervals differ by sex, method and laboratory; commonly quoted adult intervals are roughly 13.5 to 17.5 g/dL in men and 12 to 15.5 g/dL in women, but each laboratory's own interval governs [authoring judgment]. In acute haemorrhage a haemoglobin within the reference interval does not exclude major blood loss, because concentration falls only as plasma volume is restored [S5, high].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when "within reference interval" is read as "healthy" or "no problem" (A08), when an interval from one population or method is applied to another (A45), and when a reference limit is used as a decision threshold without consequence analysis. By construction, 5 percent of healthy people fall outside a central 95 percent interval [S1, high].
@@ -98,13 +98,13 @@ If population-specific and method-specific intervals never changed interpretatio
 
 ## 23. Source register
 - S1: Clinical and Laboratory Standards Institute, 2010, EP28-A3c Defining, establishing, and verifying reference intervals in the clinical laboratory, 3rd edition.
-- S2: HL7 International, FHIR R4, Observation.referenceRange (version to confirm).
+- S2: HL7 International, FHIR Release 4 (v4.0.1, 2019), Observation resource, Observation.referenceRange element. Verified 2026-12-18.
 - S3: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.
-- S4: Burtis CA and Bruns DE (eds), Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, reference information tables (edition and page to confirm).
-- S5: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition widens the class to "operating regime" and "state", which admits engineering baselines and condition-specific bands; this record keeps the population reading primary. The Sepsis-3 lactate threshold is a decision criterion, used here only as an approximate upper reference value; exact upper limits are laboratory-specific. The relation set has no relation from an interval to the reference population as a class, so the population is an attribute.
+Source check 2026-12-18: former S4 (Tietz reference information tables) removed because the haemoglobin intervals could not be checked against the cited table; the intervals are now marked authoring judgment and S4 is left unused.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

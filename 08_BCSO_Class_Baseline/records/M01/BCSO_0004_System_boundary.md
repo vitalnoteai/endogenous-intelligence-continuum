@@ -94,9 +94,9 @@ Run a mass balance across the declared boundary. If it fails to close, some flow
 - A31 Boundary-condition obligation: models built on a boundary state their validity limits.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, body fluid compartments (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 25 (body fluid compartments); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Levick JR and Michel CC, 2010, Microvascular fluid exchange and the revised Starling principle, Cardiovascular Research 87(2).
-- S3: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition (page to confirm).
+- S3: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition, John Wiley & Sons (New York), macroscopic balances; chapter/page not verified; verified 2026-12-18.
 - S4: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
 

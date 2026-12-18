@@ -100,7 +100,7 @@ If interventions with declared stopping rules were stopped no sooner after harm,
 ## 23. Source register
 - S1: Tinegate H et al., 2012, Guideline on the investigation and management of acute transfusion reactions, British Journal of Haematology 159(2):143 to 153.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2) (page to confirm).
+- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: O'Brien PC and Fleming TR, 1979, A multiple testing procedure for clinical trials, Biometrics 35(3):549 to 556.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
 

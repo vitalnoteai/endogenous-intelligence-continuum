@@ -92,9 +92,9 @@ If blocking one of the declared mechanisms consistently removed the whole functi
 - A30 Counterexample obligation: a degeneracy claim says which blocking experiment would refute it.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on nervous and hormonal regulation of arterial pressure (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on nervous and hormonal regulation of arterial pressure; chapter/page not verified; verified 2026-12-18.
 - S2: Edelman GM and Gally JA, 2001, Degeneracy and complexity in biological systems, Proceedings of the National Academy of Sciences USA 98(24):13763 to 13768.
-- S3: Miller RD et al., Miller's Anesthesia, chapters on spinal anaesthesia and on renin-angiotensin system antagonists and induction hypotension (edition and page to confirm).
+- S3: Gropper MA et al. (eds), 2020, Miller's Anesthesia, 9th edition, Elsevier, chapters on spinal anaesthesia and on renin-angiotensin system antagonists and induction hypotension; chapter/page not verified; verified 2026-12-18.
 - S4: Tononi G, Sporns O and Edelman GM, 1999, Measures of degeneracy and redundancy in biological networks, Proceedings of the National Academy of Sciences USA 96(6):3257 to 3262.
 - S5: Khanna A et al., 2017, Angiotensin II for the treatment of vasodilatory shock, New England Journal of Medicine 377(5):419 to 430.
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.

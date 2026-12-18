@@ -101,9 +101,9 @@ If attaching authority to persons instead of roles produced no more authority-af
 - A38 Goal plurality: when objectives conflict, the profile must name the role holding decision authority.
 
 ## 23. Source register
-- S1: Arp R, Smith B and Spear AD, 2015, Building Ontologies with Basic Formal Ontology, MIT Press, chapter on specifically dependent continuants (page to confirm); ISO/IEC 21838-2:2021.
+- S1: Arp R, Smith B and Spear AD, 2015, Building Ontologies with Basic Formal Ontology, MIT Press (Cambridge, MA), treatment of roles as realizable entities, chapter/page not verified; and ISO/IEC 21838-2:2021, Information technology, Top-level ontologies (TLO), Part 2: Basic Formal Ontology (BFO), edition 1; verified 2026-12-18.
 - S2: Sandhu RS, Coyne EJ, Feinstein HL and Youman CE, 1996, Role-based access control models, IEEE Computer 29(2):38 to 47.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, teamwork appendix (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), optional chapter ATLS and Trauma Team Resource Management; page not verified; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007.
 
 ## 24. Known gaps and limitations

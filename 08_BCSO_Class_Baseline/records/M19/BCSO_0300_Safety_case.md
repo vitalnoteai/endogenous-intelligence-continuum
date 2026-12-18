@@ -103,7 +103,7 @@ If a deployment covered by a valid, reviewed safety case suffered harms from a d
 - A57 Hazard primacy: high-consequence deployment requires hazards and their handling to be argued before optimization claims.
 
 ## 23. Source register
-- S1: ISO/IEC/IEEE 15026-2:2022, Systems and software engineering: systems and software assurance, Part 2 assurance case (clause to confirm; earlier edition 2011).
+- S1: ISO/IEC/IEEE 15026-2:2022, Systems and software engineering: systems and software assurance, Part 2: Assurance case (2nd edition; replaces the 2011 edition); clause not verified; verified 2026-12-18.
 - S2: UK Ministry of Defence, Defence Standard 00-56, Safety Management Requirements for Defence Systems, issue 4, 2007, definition of safety case (page to confirm).
 - S3: NHS England (formerly NHS Digital), DCB0129 Clinical Risk Management: its Application in the Manufacture of Health IT Systems, and DCB0160 Clinical Risk Management: its Application in the Deployment and Use of Health IT Systems (version and clause to confirm).
 - S4: Haddon-Cave C, 2009, The Nimrod Review: an independent review into the broader issues surrounding the loss of the RAF Nimrod MR2 aircraft XV230 in Afghanistan in 2006, HC 1025, The Stationery Office (chapter to confirm).

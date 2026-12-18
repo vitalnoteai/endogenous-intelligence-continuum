@@ -4,7 +4,7 @@ label: Control effort
 module: M03
 parent: Quality
 constraints: A08, A06
-predicates: none
+predicates: P003
 links:
   - BCSOR:023 BCSO:0050 | depletes: sustained effort depletes reserve
   - BCSOR:022 BCSO:0069 | increases burden on: effort carries adaptive burden
@@ -74,7 +74,7 @@ Instantaneous |u(t)| or normalized u/u_max; cumulative cost J = ∫ |u(t)| dt. [
 A derived quantity per loop from effector outputs, normalized to baseline and maximum. It is the ControlEffortAboveBaseline term of predicate P003 [S4, high]. RT05 refuses to evaluate system health without effort when effort is material (A08). [authoring judgment]
 
 ## 18. Predicate roles
-P003 StrainedCompensation(Z_t, Profile) reads ControlEffortAboveBaseline as an input term [S4, high]. The frozen source basis of P003 lists BCSO:0050, 0069, 0072 and 0073, not this class, so the predicate is not bound in the front matter; the dependency is recorded here and in field 24. [authoring judgment]
+- P003 StrainedCompensation(Z_t, Profile): this class supplies the ControlEffortAboveBaseline input term [S4, high]. RC-3.0 adds BCSO:0042 to the P003 source basis and states that effort is read on the channels the domain profile names, and that a falling effort proxy during Decompensated must not be read as strain resolving, because effector failure also lowers measured effort. [authoring judgment]
 
 ## 19. Executable check
 `effort(loop)` returns value, baseline and fraction of maximum. It refuses a value without a baseline or without a known maximum.
@@ -91,16 +91,17 @@ If patients with higher measured effort at equal output do not have smaller marg
 - A06 Reserve contextuality: effort uses reserve defined against demand and horizon.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003.
-- S5: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 - S7: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: P003 uses ControlEffortAboveBaseline but its source basis omits BCSO:0042; a later release could add it. No validated universal effort scale exists across loops.
+Finding for the frozen core: P003 uses ControlEffortAboveBaseline but its RC-2.2 source basis omits BCSO:0042; the RC-3.0 draft adds it (RC-2.3 change). No validated universal effort scale exists across loops.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

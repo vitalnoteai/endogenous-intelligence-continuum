@@ -46,10 +46,10 @@ A role-bearing entity or process: the same thing (cold, a toxin, an open wound w
 Not warranted: stressor is a relational role over many domains, and no single external code captures it.
 
 ## 8. Physiological exemplar
-Haemorrhage is the stressor; it triggers sympathetic activation, adrenal catecholamine release, renin-angiotensin activation, vasopressin release and ACTH-cortisol release, with hormone levels rising as loss increases [S1, moderate]. Selye's original observation was that diverse noxious agents produce a common, nonspecific response pattern [S2, moderate].
+Haemorrhage is the stressor. In conscious mammals the first, compensatory phase is baroreflex sympathetic vasoconstriction, apparently augmented by renin release; adrenal catecholamine and vasopressin release contribute little at first and rise mainly in a second phase that begins after about 30 percent loss of blood volume [S1, moderate]. Cortisol and catecholamines are the principal mediators of the general stress response [S4, moderate]. Selye's original observation was that diverse noxious agents produce a common, nonspecific response pattern [S2, moderate].
 
 ## 9. Failure and pathophysiology
-A stressor fails the system when demand outruns compensatory capacity, or when the response itself causes harm (sustained splanchnic and renal vasoconstriction in haemorrhage) [S1, moderate]. Reasoning fails when one stressor is tracked and a second (hypothermia, acidosis) is missed; ATLS treats these as compounding [S3, high].
+A stressor fails the system when demand outruns compensatory capacity, or when the response itself causes harm (sustained splanchnic and renal vasoconstriction in haemorrhage) [authoring judgment]. Reasoning fails when one stressor is tracked and a second (hypothermia, acidosis) is missed; ATLS treats these as compounding [S3, high].
 
 ## 10. Observables and measurement
 The stressor itself is measured in its own terms (estimated blood loss in mL, temperature in degrees C); its effect is read from the stress response (heart rate, catecholamines, cortisol) [S1, moderate].
@@ -93,12 +93,13 @@ If removing a declared stressor produced no fall in regulatory demand or burden,
 - A58 Adversarial distinction: strategic stressors are modelled separately from random ones.
 
 ## 23. Source register
-- S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S2: Selye H, 1936, A syndrome produced by diverse nocuous agents, Nature 138:32.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S4: McEwen BS, 1998, Protective and damaging effects of stress mediators, New England Journal of Medicine 338(3).
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S1 (Schadt and Ludbrook 1991) places adrenal catecholamine and vasopressin release mainly in phase II, not in a graded rise with loss; field 8 corrected, cortisol re-cited to S4, and the harm clause in field 9 marked authoring judgment.
 Finding for the frozen core: the parent "Entity or process" is a union type; the class reads more naturally as a role (Role BCSO:0173) borne by an entity or process relative to a system. "Capable of" makes membership dispositional and model-dependent.
 
 ## 25. Status and claim maturity

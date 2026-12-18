@@ -102,13 +102,14 @@ If interventions with complete rationales were no more often matched to the corr
 - A50 Transportability burden: applying evidence from a trial population to this patient declares the transport assumption.
 
 ## 23. Source register
-- S1: Rang HP, Dale MM et al., Rang and Dale's Pharmacology, haemostasis and thrombosis chapter (edition and page to confirm).
+- S1: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734):23 to 32.
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P018.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: no BCSOR relation links a rationale to the evidence set it cites or the mechanism hypothesis it uses; BCSOR:029 evidence for runs from evidence to proposition, and BCSOR:040 justified by runs from the intervention. Relations such as "cites evidence" and "uses mechanism" would let the graph carry the definition's own content. P018 does not name this class in its source basis.
+Source check 2026-12-18: Rang and Dale's Pharmacology register entry corrected to the current 10th edition (2023), whose first author is Ritter JM, not Rang HP.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -105,7 +105,7 @@ If base deficit or lactate class at admission did not stratify transfusion need 
 ## 23. Source register
 - S1: FDA-NIH Biomarker Working Group, 2016, BEST (Biomarkers, EndpointS, and other Tools) Resource, glossary and biomarker categories.
 - S2: Regenstrief Institute, LOINC; Unified Code for Units of Measure (UCUM); HL7 International, FHIR Release 4 (4.0.1), 2019, Observation resource.
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and acid-base chapters (edition and page to confirm).
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 24, Circulatory Shock and Its Treatment, and chapter 31, Acid-Base Regulation (page not verified); verified 2026-12-18.
 - S4: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
 - S5: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.

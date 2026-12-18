@@ -98,7 +98,7 @@ If two independent reviewers given the same record set could not reconstruct who
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (v4.0.1), 2019, Observation resource (hl7.org/fhir/R4/observation.html).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The definition bundles "interpretation" into the record, which blurs the boundary with Finding BCSO:0098 (whose frozen parent is "Observation", not this class). The frozen relation set has no "derived from" or "result of" relation from record to act; BCSOR:075 points act to record only, so this record uses BCSOR:044 follows as the nearest outgoing link.

@@ -93,7 +93,7 @@ Remove the required entity. If the dependent continues unchanged across the hori
 - A55 Network reserve semantics: reserve accounting follows dependency and routing.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cerebral and renal circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 62 (cerebral blood flow) and chapter 27 (glomerular filtration and renal blood flow); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Avizienis A, Laprie JC, Randell B and Landwehr C, 2004, Basic concepts and taxonomy of dependable and secure computing, IEEE Transactions on Dependable and Secure Computing 1(1).
 - S3: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
 

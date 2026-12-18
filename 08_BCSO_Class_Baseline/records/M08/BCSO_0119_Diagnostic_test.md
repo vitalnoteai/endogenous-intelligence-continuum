@@ -104,9 +104,9 @@ If FAST results did not change the probability of intra-abdominal haemorrhage in
 - A44 Procedure dependence: the procedure is kept because it changes the result (for example, FAST operator and windows).
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment, shock and abdominal trauma chapters (page to confirm).
-- S2: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews, CD012669 (pooled values to confirm).
-- S3: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, initial assessment, shock and abdominal trauma chapters (chapter numbers and pages not verified); verified 2026-12-18.
+- S2: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews 2018(12):CD012669, doi:10.1002/14651858.CD012669.pub2; 34 studies, 8635 participants of all ages, target condition any thoracoabdominal injury, pooled sensitivity 0.74 (95% CI 0.65 to 0.81) and specificity 0.96 (95% CI 0.94 to 0.98); children-only pooled sensitivity 0.62 and specificity 0.91; verified 2026-12-18.
+- S3: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 5 (Measuring the Accuracy of Diagnostic Information, from p. 93); verified 2026-12-18.
 - S4: Bossuyt PM et al., 2015, STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies, BMJ 351:h5527.
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, ServiceRequest, DiagnosticReport and Observation resources.
 

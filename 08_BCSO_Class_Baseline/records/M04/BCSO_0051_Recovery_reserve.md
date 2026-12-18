@@ -96,15 +96,16 @@ If patients with low estimated recovery reserve (for example poor lactate cleara
 - A23 Recovery burden test: recovery is not inferred if burden remains beyond what this reserve can repair.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, haemorrhage and red cell chapters (edition and page to confirm).
-- S2: Dunham CM et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2) (page to confirm).
-- S3: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2) (page to confirm).
-- S4: Crowell JW and Smith EE, 1964, Oxygen deficit and irreversible hemorrhagic shock in dogs, American Journal of Physiology 206 (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, haemorrhage and red cell chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Dunham CM et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2):231-243, doi:10.1097/00003246-199102000-00020 (canine model); verified 2026-12-18.
+- S3: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2):113-122, doi:10.1097/SHK.0b013e3181b8569d; verified 2026-12-18.
+- S4: Crowell JW and Smith EE, 1964, Oxygen deficit and irreversible hemorrhagic shock, American Journal of Physiology 206(2):313-316, doi:10.1152/ajplegacy.1964.206.2.313 (dogs; LD50 at an oxygen deficit of about 120 mL/kg); verified 2026-12-18.
 - S5: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005, P009 and P010.
 
 ## 24. Known gaps and limitations
 The lactate threshold is borrowed from the septic shock definition and is used here only as a flag. Recovery reserve and compensatory capacity overlap physiologically; the frozen core has no relation saying one draws down the other.
+Source check 2026-12-18: S4 (Crowell and Smith 1964) corrected title is "Oxygen deficit and irreversible hemorrhagic shock" (no "in dogs"), issue 2.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

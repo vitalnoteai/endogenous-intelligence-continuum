@@ -95,7 +95,7 @@ If cutting the declared coupling (for example controlling the bleeding source) d
 - A56 Regime awareness: closed cascades can cross tipping points beyond which removing the initiator does not restore the system.
 
 ## 23. Source register
-- S1: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8) (page to confirm).
+- S1: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8):672 to 679, doi:10.1097/00005373-198208000-00004, PMID 6980992; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: Marshall JC et al., 1995, Multiple organ dysfunction score: a reliable descriptor of a complex clinical outcome, Critical Care Medicine 23(10).
 - S4: Perrow C, 1984, Normal Accidents: Living with High-Risk Technologies, Basic Books.

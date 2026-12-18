@@ -102,9 +102,9 @@ If, when the alternative is actually taken, observed states repeatedly fall outs
 
 ## 23. Source register
 - S1: Guyton AC, Coleman TG and Granger HJ, 1972, Circulation: overall regulation, Annual Review of Physiology 34, 13 to 46.
-- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter 7, counterfactuals; page to confirm).
-- S4: Wood AJ, Wollenberg BF and Sheblé GB, 2013, Power Generation, Operation, and Control, 3rd edition, Wiley (contingency analysis chapter; page to confirm).
+- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2), H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305. Verified 2026-12-18.
+- S3: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 7, The Logic of Structure-Based Counterfactuals (starts p. 201). Verified 2026-12-18.
+- S4: Wood AJ, Wollenberg BF and Sheblé GB, 2014, Power Generation, Operation, and Control, 3rd edition, Wiley (library imprint year 2014), chapter Power System Security; page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition includes "condition", so counterfactuals over non-manipulable conditions are in scope and their meaning is contested. There is no frozen relation for "computed under" an alternative; BCSOR:020 responds to and BCSOR:018 constrained by are used. No UBSRL predicate distinguishes hypothetical from actual state arguments.

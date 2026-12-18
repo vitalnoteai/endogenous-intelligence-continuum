@@ -69,7 +69,7 @@ For a serial path with stage capacities C_i, end-to-end capacity C_path = min_i 
 
 ## 16. Parameters and ranges
 - fibrinogen critical level in dilutional coagulopathy | Fib_crit | about 1.0 | g/L | [S3, moderate]
-- blood loss at which fibrinogen reached critical level, red-cell replacement | L_fib | about 140 to 150 | percent of blood volume | [S3, moderate]
+- blood loss at which fibrinogen reached critical level, red-cell replacement | L_fib | about 142 (95% CI 117 to 169) | percent of blood volume | [S3, moderate]
 
 ## 17. Computational realization
 A role assignment `{bearer_ref, path_ref, conditions, time, evidence}` computed by RT05 (semantic validator) from capacities along a declared path; RT08 (planner) uses it to rank interventions; the assignment is versioned in RT06 (event-sourced state store) so that a moved bottleneck is a new assertion. [authoring judgment]
@@ -92,14 +92,15 @@ If relieving the declared bottleneck does not raise end-to-end performance while
 - A37 Multi-scale consistency: a bottleneck at one scale (a vessel) is not projected to another (the organism) without a model.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport chapter (edition and page to confirm).
-- S2: Bassett DR and Howley ET, 2000, Limiting factors for maximum oxygen uptake and determinants of endurance performance, Medicine and Science in Sports and Exercise 32(1) (page to confirm).
-- S3: Hiippala ST, Myllyla GJ and Vahtera EM, 1995, Hemostatic factors and replacement of major blood loss with plasma-poor red cell concentrates, Anesthesia and Analgesia 81(2) (page to confirm).
-- S4: Goldratt EM and Cox J, 1984, The Goal: A Process of Ongoing Improvement, North River Press (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport chapter (chapter/page not verified); verified 2026-12-18.
+- S2: Bassett DR Jr and Howley ET, 2000, Limiting factors for maximum oxygen uptake and determinants of endurance performance, Medicine and Science in Sports and Exercise 32(1):70-84, doi:10.1097/00005768-200001000-00012; verified 2026-12-18.
+- S3: Hiippala ST, Myllyla GJ and Vahtera EM, 1995, Hemostatic factors and replacement of major blood loss with plasma-poor red cell concentrates, Anesthesia and Analgesia 81(2):360-365, doi:10.1097/00000539-199508000-00026; fibrinogen fell to 1.0 g/L at about 142 percent blood loss (95% CI 117 to 169) and platelets to 50 × 10^9/L at about 230 percent; verified 2026-12-18.
+- S4: Goldratt EM and Cox J, The Goal: A Process of Ongoing Improvement, North River Press, first published 1984 (subtitle and edition vary across printings; edition used and page not verified); verified 2026-12-18.
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
 The frozen definition has a typographic break ("end-to- end") that is quoted verbatim. For product-form physiology (DO2 = Q × CaO2) there is no strict single bottleneck, and the elasticity criterion is authoring judgment. No frozen relation expresses "is the bottleneck of" a path; constrained by plus contributes to are used.
+Source check 2026-12-18: S3 (Hiippala 1995) gives 142 percent (95% CI 117 to 169) blood loss for fibrinogen at 1.0 g/L; L_fib corrected from 140-150 to about 142.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

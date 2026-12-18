@@ -103,8 +103,8 @@ If grouping encounters by declared organizing criterion carried no more handoff-
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, EpisodeOfCare and Encounter resource definitions.
-- S2: Centers for Medicare and Medicaid Services, Bundled Payments for Care Improvement Advanced model documentation, episode definitions (year and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: Centers for Medicare and Medicaid Services Innovation Center, BPCI Advanced model web page, model overview: a Clinical Episode covers the anchor inpatient stay or outpatient procedure and the 90 days that follow (accessed 2026-12-18; page not applicable); verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition allows three organizing criteria (condition, goal, period) without stating which wins when they disagree; a profile must choose. The parent Process aggregate is not itself a BCSO class, so is_a resolves outside the registry. No frozen relation says "groups" or "member of" for non-mereological membership; has part is used.

@@ -50,7 +50,7 @@ An instance names the adverse consequence, the comparator (another option, a bas
 Not warranted: harm as a valued assessment has no clean terminology code; adverse event codes describe realized events under Adverse effect BCSO:0149.
 
 ## 8. Physiological exemplar
-In an exploratory analysis of CRASH-2, tranexamic acid given more than 3 hours after injury was associated with an increase in death due to bleeding against placebo, while earlier treatment reduced it [S1, moderate]. Transfusion carries its own harms against no transfusion: transfusion-associated circulatory overload, transfusion-related acute lung injury, haemolytic reactions and infection [S2, high]. Crystalloid given to restore a normal pressure in uncontrolled haemorrhage dilutes clotting factors and can increase bleeding [S3, high].
+In an exploratory analysis of CRASH-2, tranexamic acid given more than 3 hours after injury was associated with an increase in death due to bleeding against placebo, while earlier treatment reduced it [S1, moderate]. Transfusion carries its own harms against no transfusion: transfusion-associated circulatory overload and transfusion-related acute lung injury [S2, high], as well as haemolytic reactions and transfusion-transmitted infection [authoring judgment]. Crystalloid given to restore a normal pressure in uncontrolled haemorrhage dilutes clotting factors and can increase bleeding [S3, high].
 
 ## 9. Failure and pathophysiology
 Reasoning about harm fails when harms are not looked for because the intervention seems beneficial (A21), when rare harms are dismissed because a trial was too small to see them, when a harm is assessed against the wrong comparator, and when irreversible harms are weighted like reversible ones (A36) [S2, high] [authoring judgment].
@@ -59,7 +59,7 @@ Reasoning about harm fails when harms are not looked for because the interventio
 Harm is assessed from adverse event observations (event counts, rates per unit transfused, time to onset) in the compared groups, with contrast measures such as absolute risk increase and number needed to harm [S4, high]. Rare harms are measured by haemovigilance and observational data rather than trials [S2, high].
 
 ## 11. Temporal behaviour
-Harms have their own onset windows: haemolytic reactions within minutes, transfusion-related lung injury within 6 hours of transfusion, thrombosis over days, infection later [S2, high]. The assessment horizon must cover the slowest relevant harm or say that it does not. [authoring judgment]
+Harms have their own onset windows: transfusion-related acute lung injury during or within 6 hours of transfusion and circulatory overload up to 12 hours [S2, high]; haemolytic reactions can begin within minutes, thrombosis develops over days and infection later [authoring judgment]. The assessment horizon must cover the slowest relevant harm or say that it does not. [authoring judgment]
 
 ## 12. Clinical reasoning use
 Question: what can this option make worse, against what, and can it be undone? The error from ignoring the class is choosing on benefit alone, or continuing an intervention past the window in which its benefit outweighs its harm. [authoring judgment]
@@ -103,12 +103,13 @@ If assessing harm concurrently with benefit, against a declared comparator and h
 
 ## 23. Source register
 - S1: CRASH-2 collaborators (Roberts I et al.), 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
-- S2: Serious Hazards of Transfusion (SHOT), Annual SHOT Report, United Kingdom haemovigilance scheme, definitions of transfusion reactions (year and page to confirm).
+- S2: Serious Hazards of Transfusion (SHOT) Steering Group, Annual SHOT Report 2019, United Kingdom haemovigilance scheme, chapter 17 Pulmonary complications (Malhotra P et al.), definitions of TRALI (during or within 6 hours of transfusion) and TACO (during or up to 12 hours) (page not verified); verified 2026-12-18.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S4: Hernán MA and Robins JM, Causal Inference: What If, 2020, Chapman and Hall/CRC (chapter and page to confirm).
+- S4: Hernán MA and Robins JM, Causal Inference: What If, 2020, Chapman and Hall/CRC, Boca Raton (chapter/page not verified); bibliographic details not web-verified on 2026-12-18 (search budget exhausted); flagged for a later check.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: as with Benefit BCSO:0269, there is no "assesses" relation from a harm to the adverse effect or complication it assesses, so that tie is an attribute. BCSOR:048 has adverse effect runs from intervention to outcome, not from assessment. The definition names a "safety objective" as one possible reference, which overlaps Safety invariant BCSO:0181; a harm that crosses an invariant should block, not be traded, and the frozen core does not say so for this class. Haemovigilance definitions and time windows differ between schemes.
+Source check 2026-12-18: S2 was an unspecified SHOT report year; it is now the Annual SHOT Report 2019, chapter 17, which supports the TACO and TRALI claims and windows only, so haemolytic reaction, infection and thrombosis claims were re-marked as authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

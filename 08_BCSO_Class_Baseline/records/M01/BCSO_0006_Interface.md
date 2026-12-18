@@ -95,9 +95,9 @@ Block the proposed interface in a model. If the crossing continues unchanged, th
 - A42 Measurement determinacy: quantities crossing an interface identify quantity kind and unit.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, capillary fluid exchange (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 16 (microcirculation and capillary fluid exchange); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Levick JR and Michel CC, 2010, Microvascular fluid exchange and the revised Starling principle, Cardiovascular Research 87(2).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 - S4: Karnopp DC, Margolis DL and Rosenberg RC, 2012, System Dynamics: Modeling, Simulation, and Control of Mechatronic Systems, 5th edition, Wiley.
 
 ## 24. Known gaps and limitations

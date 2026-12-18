@@ -56,7 +56,7 @@ Not warranted: a claim is a payment request, and its exemplar is the administrat
 Claims fail by missing or invalid data (rejected before adjudication), by codes unsupported by documentation, by missing authorization, by late filing, and by duplicate submission. Medicare claims must be filed within 12 months of the date of service [S3, high]. [authoring judgment]
 
 ## 10. Observables and measurement
-First-pass acceptance rate, rejection reasons, days to submission, days in accounts receivable, and denial rate by reason [S4, moderate].
+Clean claim rate, days from final bill to submission, net days in accounts receivable and remittance denial rate [S4, moderate]; rejection and denial reasons are tracked alongside them. [authoring judgment]
 
 ## 11. Temporal behaviour
 Submitted days to weeks after service; Medicare timely filing limit 12 months from date of service [S3, high]. Replacement and void claims create a version chain that must remain reconstructable (A35). [authoring judgment]
@@ -101,10 +101,11 @@ If claims assembled with line-level provenance to documentation showed no lower 
 - S1: 45 CFR 162.1102, standards for health care claims or equivalent encounter information transaction; ASC X12 837 implementation guides 005010X222A1 and 005010X223A2.
 - S2: HL7 International, FHIR Release 4 (4.0.1), 2019, Claim resource definition.
 - S3: 42 CFR 424.44, Time limits for filing claims.
-- S4: Healthcare Financial Management Association, MAP Keys revenue cycle key performance indicators (edition to confirm).
+- S4: Healthcare Financial Management Association, 2023, MAP Keys: Indicators of Revenue Cycle Excellence, 2023 edition (including Clean Claim Rate CL-1, Days in Final Billed Not Submitted to Payer PB-2, Remittance Denial Rate AR-5 and Net Days in Accounts Receivable FM-1; page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition says "covered healthcare services", but claims are also submitted for services the provider expects to be denied (for example to obtain a denial for secondary payers); this record treats coverage as asserted, not established. Non-US systems (for example DRG-based case submissions) use different structures.
+S4 corrected 2026-12-18: field 10 metrics aligned with the HFMA MAP Keys 2023 edition; reason tracking marked as authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

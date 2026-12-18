@@ -96,7 +96,7 @@ If people receiving a declared palliative intervention reported no reduction in 
 - A52 Value plurality: a single score is not value-neutral; the person's preferences govern.
 
 ## 23. Source register
-- S1: World Health Organization, 2002, National cancer control programmes: policies and managerial guidelines, 2nd edition, definition of palliative care (page to confirm).
+- S1: World Health Organization, 2002, National cancer control programmes: policies and managerial guidelines, 2nd edition, Geneva: World Health Organization, ISBN 92 4 154557 7, definition of palliative care in the executive summary, pp. xv to xvi; verified 2026-12-18.
 - S2: Temel JS et al., 2010, Early palliative care for patients with metastatic non-small-cell lung cancer, New England Journal of Medicine 363(8):733 to 742.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P018.
 

@@ -98,13 +98,13 @@ If randomized and properly adjusted observational estimates for haemorrhage inte
 - A48 Causal role contextuality: a variable is a confounder only for a stated question.
 
 ## 23. Source register
-- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters 7, 12 and 19 to 21; page to confirm).
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapters 7, 12 and 19 to 21; page not verified. Verified 2026-12-18.
 - S2: Greenland S, Pearl J and Robins JM, 1999, Causal diagrams for epidemiologic research, Epidemiology 10(1), 37 to 48.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, chapter 3, Shock (page not verified). Verified 2026-12-18.
 - S4: VanderWeele TJ and Ding P, 2017, Sensitivity analysis in observational research: introducing the E-value, Annals of Internal Medicine 167(4), 268 to 274.
-- S5: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
-- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (chapter on observational causal studies; page to confirm).
-- S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (section 3.3, back-door criterion; page to confirm).
+- S5: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
+- S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 11, Observational Causal Studies (starts p. 137). Verified 2026-12-18.
+- S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, section 3.3, Controlling Confounding Bias (p. 78), and 3.3.1, The Back-Door Criterion (p. 79). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition says "causally influences both", which excludes variables that are only proxies for a common cause yet are standardly adjusted as confounders; profiles must say how proxies are tagged. Role subclassing is in tension with A48. Relation wished: "adjusted for in" linking a variable to an estimate.

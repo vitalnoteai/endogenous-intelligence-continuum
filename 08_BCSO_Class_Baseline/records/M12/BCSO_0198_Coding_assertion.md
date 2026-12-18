@@ -102,8 +102,8 @@ If requiring a linked source span for every code did not reduce unsupported code
 
 ## 23. Source register
 - S1: 45 CFR 162.1002, Medical data code sets adopted under HIPAA Administrative Simplification.
-- S2: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM Tabular List and ICD-10-PCS tables, and American Medical Association CPT Professional Edition (release years and code applicability to confirm).
-- S3: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM Official Guidelines for Coding and Reporting, sections II.H (inpatient uncertain diagnosis) and IV.H (outpatient uncertain diagnosis) (fiscal year to confirm).
+- S2: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM FY2027 code release (R57.1, T79.4XXA and D62 confirmed); Centers for Medicare and Medicaid Services, ICD-10-PCS FY2026 order file (30233N1 Transfusion of Nonautologous Red Blood Cells into Peripheral Vein, Percutaneous Approach, confirmed); American Medical Association, CPT 2026 Professional Edition, 36430 transfusion, blood or blood components (page not verified); verified 2026-12-18.
+- S3: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM Official Guidelines for Coding and Reporting FY2027 (effective 1 October 2026), section II.H Uncertain Diagnosis (inpatient) and section IV.H Uncertain diagnosis (outpatient); verified 2026-12-18.
 - S4: O'Malley KJ et al., 2005, Measuring diagnoses: ICD code accuracy, Health Services Research 40(5 Pt 2):1620 to 1639.
 
 ## 24. Known gaps and limitations

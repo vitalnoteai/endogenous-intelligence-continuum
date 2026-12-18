@@ -49,7 +49,7 @@ An instance is "oscillometric non-invasive blood pressure, upper arm, adult cuff
 In a laboratory profile the LOINC method axis and the device identifier carry the procedure; FHIR Observation.method and Observation.device hold it in the record [S1, high] [S2, high]. ISO 15189 requires laboratories to document and validate examination procedures [S3, high].
 
 ## 8. Physiological exemplar
-In a hypotensive trauma patient, oscillometric and invasive arterial pressure diverge: in a large intraoperative comparison, non-invasive readings tended to be higher than invasive readings in the hypotensive range, so the non-invasive procedure can underestimate the severity of hypotension [S4, moderate]. Invasive measurement depends on transducer levelling: a transducer 10 cm below the heart reads about 7.4 mmHg too high [S5, high]. The procedure is therefore part of the meaning of a pressure value in haemorrhage.
+In a hypotensive trauma patient, oscillometric and invasive arterial pressure diverge: in a large intraoperative comparison, non-invasive readings tended to be higher than invasive readings in the hypotensive range, so the non-invasive procedure can underestimate the severity of hypotension [S4, moderate]. Invasive measurement depends on transducer levelling: a transducer 10 cm below the heart reads about 7.4 mmHg too high, since 1 mmHg equals about 1.36 cmH2O [S5, high]. The procedure is therefore part of the meaning of a pressure value in haemorrhage.
 
 ## 9. Failure and pathophysiology
 Procedures fail by misuse (wrong cuff size: a cuff too small reads high), by operation outside validity conditions (oscillometry in atrial fibrillation or profound shock), by poor dynamic response of a fluid-filled arterial line (overdamping lowers systolic and raises diastolic readings; underdamping exaggerates systolic) [S6, high], and by undocumented version changes in algorithms. [authoring judgment]
@@ -99,11 +99,11 @@ If cuff and arterial-line pressures, or point-of-care and laboratory lactates, a
 - A44 Procedure dependence: the procedure is preserved because it changes results.
 
 ## 23. Source register
-- S1: Regenstrief Institute, LOINC Users' Guide, method axis (version to confirm).
-- S2: HL7 International, FHIR R4, Observation.method and Observation.device (version to confirm).
-- S3: ISO 15189:2022, Medical laboratories, requirements for quality and competence (clause to confirm).
+- S1: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, method axis. Verified 2026-12-18.
+- S2: HL7 International, FHIR Release 4 (v4.0.1, 2019), Observation resource, Observation.method and Observation.device elements. Verified 2026-12-18.
+- S3: ISO 15189:2022, Medical laboratories, requirements for quality and competence, 4th edition, clauses 7.3.2 verification and 7.3.3 validation of examination methods, 7.3.6 documentation of examination procedures, 6.5 equipment calibration and metrological traceability. Verified 2026-12-18.
 - S4: Wax DB, Lin HM and Leibowitz AB, 2011, Invasive and concomitant noninvasive intraoperative blood pressure monitoring: observed differences in measurements and associated therapeutic interventions, Anesthesiology 115(5):973 to 978.
-- S5: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, pressure measurement (edition and page to confirm).
+- S5: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (ISBN 978-0-323-59712-8), pressure measurement (1 mmHg ≈ 1.36 cmH2O); chapter/page not verified. Verified 2026-12-18.
 - S6: Gardner RM, 1981, Direct blood pressure measurement: dynamic response requirements, Anesthesiology 54(3):227 to 236.
 - S7: Bland JM and Altman DG, 1986, Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 1(8476):307 to 310.
 - S8: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.

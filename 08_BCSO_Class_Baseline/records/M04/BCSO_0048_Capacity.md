@@ -48,13 +48,13 @@ An instance is the maximum rate or amount of a declared function, under declared
 Not warranted: Capacity is a neutral quality; specific capacities such as maximal oxygen uptake are coded as observables in a physiology or exercise profile.
 
 ## 8. Physiological exemplar
-Cardiac output rises from about 5 L/min at rest to about 20 to 25 L/min at maximal exercise in a healthy young adult, a cardiac reserve of about 300 to 400 percent, and higher in trained athletes [S1, high]. Maximal oxygen uptake in untrained young adults is commonly about 35 to 45 mL/kg/min [S2, moderate]. In healthy people maximal oxygen uptake is limited mainly by oxygen delivery, that is by cardiac output capacity [S2, moderate].
+Cardiac output rises from about 5 L/min at rest to about 20 to 25 L/min at maximal exercise in a healthy young adult, a cardiac reserve of about 300 to 400 percent, and higher in trained athletes [S1, high]. Maximal oxygen uptake in untrained young adults is commonly about 35 to 45 mL/kg/min [authoring judgment]. In healthy people maximal oxygen uptake is limited mainly by oxygen delivery, that is by cardiac output capacity [S2, moderate].
 
 ## 9. Failure and pathophysiology
 Capacity falls with heart failure (reduced maximal stroke volume), with chronotropic incompetence or beta blockade, and functionally with hypovolaemia, because the Frank-Starling curve cannot be climbed without preload [S1, high]. Reasoning fails when a capacity measured under one set of conditions is applied under another (A01). [authoring judgment]
 
 ## 10. Observables and measurement
-Maximal oxygen uptake by cardiopulmonary exercise testing (mL/kg/min), maximal cardiac output by thermodilution or Fick during exercise (L/min). Acutely ill patients cannot be tested to maximum, so capacity is usually estimated rather than measured [S2, moderate] [authoring judgment].
+Maximal oxygen uptake by cardiopulmonary exercise testing (mL/kg/min), maximal cardiac output by thermodilution or Fick during exercise (L/min). Acutely ill patients cannot be tested to maximum, so capacity is usually estimated rather than measured [authoring judgment].
 
 ## 11. Temporal behaviour
 Capacity changes slowly with training or disease (weeks to years) and quickly with conditions such as preload loss or drugs (minutes) [S1, high]. The same system has a higher short-horizon than long-horizon capacity. [authoring judgment]
@@ -75,7 +75,7 @@ C = sup over admissible inputs u ∈ U(conditions) of the function rate f(u) ove
 - resting cardiac output, adult | Q_rest | 4 to 6 | L/min | [S1, high]
 - maximal cardiac output, healthy young adult | Q_max | about 20 to 25 | L/min | [S1, high]
 - cardiac reserve, young adult | CR | about 300 to 400 | percent above rest | [S1, high]
-- maximal oxygen uptake, untrained young adult | VO2max | about 35 to 45 | mL/kg/min | [S2, moderate]
+- maximal oxygen uptake, untrained young adult | VO2max | about 35 to 45 | mL/kg/min | [authoring judgment]
 
 ## 17. Computational realization
 A `Capacity` value attached to a function or component: `{function_ref, value, unit, conditions, horizon, scale, method}`. RT04 (type and unit checker) enforces unit compatibility (A43); RT05 (semantic validator) refuses using a capacity outside its declared conditions; RT08 (planner) uses capacity as an upper bound when evaluating feasible actions. [authoring judgment]
@@ -99,11 +99,12 @@ If the system is observed sustaining a rate above the declared capacity under th
 - A53 Scale binding: organ, organism and service capacities differ and must be declared.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output and exercise chapters (edition and page to confirm).
-- S2: Bassett DR and Howley ET, 2000, Limiting factors for maximum oxygen uptake and determinants of endurance performance, Medicine and Science in Sports and Exercise 32(1) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, cardiac output and exercise chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Bassett DR Jr and Howley ET, 2000, Limiting factors for maximum oxygen uptake and determinants of endurance performance, Medicine and Science in Sports and Exercise 32(1):70-84, doi:10.1097/00005768-200001000-00012; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 "Maximum or feasible" covers two different things: the absolute ceiling and a feasible level under constraints. The record treats feasible as capacity under declared conditions; a profile may need both. Capacity in critically ill patients is almost never measured.
+Source check 2026-12-18: S2 (Bassett and Howley 2000) supports oxygen delivery as the main limit on VO2max but gives no untrained VO2max range or statement about acutely ill patients; those claims are now authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

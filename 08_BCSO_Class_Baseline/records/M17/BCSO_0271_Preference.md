@@ -71,7 +71,7 @@ Patient decision aids increase knowledge, the accuracy of risk perception and th
 Pairwise human preference labels used to train a reward model in reinforcement learning from human feedback, or a customer's ranked delivery options in a logistics system. Mapping kind: functional; TM0. [authoring judgment]
 
 ## 15. Mathematical representation
-A binary relation ≽_h on an option set X for holder h (x ≽_h y: h weakly prefers x to y), complete and transitive when rational in the classical sense, or a choice function C_h(S) ⊆ S for subsets S of X [S5, high]. Representation by a utility U_h with x ≽_h y ⇔ U_h(x) ≥ U_h(y) exists for complete, transitive orderings on countable sets [S5, high]. Group aggregation is a declared function F(≽_1, …, ≽_n), subject to Arrow's impossibility result [S3, high].
+A binary relation ≽_h on an option set X for holder h (x ≽_h y: h weakly prefers x to y), complete and transitive when rational in the classical sense, or a choice function C_h(S) ⊆ S for subsets S of X [S5, high]. Representation by a utility U_h with x ≽_h y ⇔ U_h(x) ≥ U_h(y) exists for every complete, transitive ordering on a finite set [S5, high]; extension to countable sets is a standard result not taken from S5 [authoring judgment]. Group aggregation is a declared function F(≽_1, …, ≽_n), subject to Arrow's impossibility result [S3, high].
 
 ## 16. Parameters and ranges
 Not warranted: a preference is an ordering specific to a holder and decision, so no population numbers apply to it.
@@ -99,14 +99,15 @@ If recording holder, provenance and scope of preferences did not change how ofte
 - A52 Value plurality: aggregating preferences is not value-neutral without an explicit rule and authority.
 
 ## 23. Source register
-- S1: Klein AA et al., Association of Anaesthetists guidelines: anaesthesia and peri-operative care for Jehovah's Witnesses and patients who refuse blood, Anaesthesia 2019 (volume and page to confirm).
+- S1: Klein AA et al., 2019, Association of Anaesthetists: anaesthesia and peri-operative care for Jehovah's Witnesses and patients who refuse blood, Anaesthesia 74(1):74 to 82, doi:10.1111/anae.14441, PMID 30270470; verified 2026-12-18.
 - S2: Barry MJ and Edgman-Levitan S, 2012, Shared decision making: the pinnacle of patient-centered care, New England Journal of Medicine 366(9):780 to 781.
-- S3: Arrow KJ, Social Choice and Individual Values, 1951, Wiley (2nd edition 1963; page to confirm).
+- S3: Arrow KJ, Social Choice and Individual Values, 1951, Wiley, New York (2nd edition 1963; page not verified; 1951 date confirmed through Baumol's review, Econometrica 1952, doi:10.2307/1907815; 3rd edition Yale University Press, doi:10.12987/9780300186987; publisher of the 1951 and 1963 editions not separately web-checked); verified 2026-12-18.
 - S4: Stacey D et al., 2017, Decision aids for people facing health treatment or screening decisions, Cochrane Database of Systematic Reviews 4:CD001431.
-- S5: Mas-Colell A, Whinston MD and Green JR, Microeconomic Theory, 1995, Oxford University Press, chapter 1 (page to confirm).
+- S5: Mas-Colell A, Whinston MD and Green JR, Microeconomic Theory, 1995, Oxford University Press, New York, chapter 1 (page not verified; existence and date confirmed through a 1996 review, Estudios económicos, doi:10.52292/j.estudecon.1996.463; chapter content not web-checked); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: BCSOR:091 has preference runs from holder to preference, but there is no inverse "held by", so a preference record cannot name its holder by a link and carries it as an attribute. A refusal of treatment acts as a hard constraint, yet Preference is not a Requirement or Contraindication in the frozen hierarchy; profiles must say when a preference becomes a block. Capacity and legal validity of a refusal are jurisdiction-specific and not modelled here.
+Source check 2026-12-18: field 15 cited S5 chapter 1 for utility representation on countable sets; that chapter, as recalled and not yet web-checked, states the result for finite sets, so the S5 claim was narrowed to finite sets and the countable extension marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

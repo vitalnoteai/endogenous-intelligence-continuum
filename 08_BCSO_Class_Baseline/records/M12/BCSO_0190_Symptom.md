@@ -62,7 +62,7 @@ Symptoms are reported at a time and may describe a recall period ("in the last 2
 Question: what does the patient experience that the examination cannot show? Ignoring symptoms misses early haemorrhage clues such as postural light-headedness before vital signs change. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
-Analgesia for trauma pain is recommended and does not impair diagnostic accuracy of abdominal examination [Evidence: RCT] [S5, moderate]. Treating a symptom does not treat its condition; analgesia does not stop the haemorrhage. [authoring judgment]
+In adults with acute abdominal pain (not specifically trauma), a Cochrane review of randomised trials found that opioid analgesia did not increase the risk of diagnostic error or of error in treatment decisions [Evidence: RCT] [S5, moderate]. Treating a symptom does not treat its condition; analgesia does not stop the haemorrhage. [authoring judgment]
 
 ## 14. Non-biological realization
 An operator's report of "the controls feel sluggish" in an aircraft, an experience-based report that instruments may not yet show. Mapping kind: heuristic; TM0. [authoring judgment]
@@ -96,13 +96,14 @@ If recording reporter provenance and inability-to-report explicitly did not redu
 
 ## 23. Source register
 - S1: SNOMED International, SNOMED CT clinical finding hierarchy; HL7 International, FHIR Release 4 (4.0.1), 2019, Observation and QuestionnaireResponse resources.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock and abdominal trauma chapters (page to confirm).
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, thirst and body fluid regulation (edition and page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, and abdominal and pelvic trauma chapter (abdominal chapter number and pages not verified); verified 2026-12-18.
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 29, Urine Concentration and Dilution; Regulation of Extracellular Fluid Osmolarity and Sodium Concentration, thirst (page not verified); verified 2026-12-18.
 - S4: US Food and Drug Administration, 2009, Guidance for Industry: Patient-Reported Outcome Measures: Use in Medical Product Development to Support Labeling Claims.
-- S5: Manterola C, Vial M, Moraga J and Astudillo P, 2011, Analgesia in patients with acute abdominal pain, Cochrane Database of Systematic Reviews (issue and page to confirm).
+- S5: Manterola C, Vial M, Moraga J and Astudillo P, 2011, Analgesia in patients with acute abdominal pain, Cochrane Database of Systematic Reviews 2011, issue 1, CD005660, doi:10.1002/14651858.CD005660.pub3; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition allows a proxy, but does not say whether a proxy-reported symptom keeps full evidential weight; a profile must declare it. A patient's report of confusion versus an examiner's observation of confusion moves the same manifestation across the sign/symptom line. The Cochrane review covers acute abdominal pain broadly, not trauma specifically, so the analgesia claim is graded moderate.
+S5 corrected 2026-12-18: the Cochrane review (CD005660.pub3) covers adults with acute abdominal pain, not trauma, and makes no recommendation; the field 13 claim was rewritten to its finding.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

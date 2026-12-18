@@ -104,10 +104,11 @@ If outcomes were no better for patients kept inside the declared window than for
 ## 23. Source register
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S2: Bickell WH et al., 1994, Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries, New England Journal of Medicine 331(17):1105 to 1109.
-- S3: Rang HP, Dale MM et al., Rang and Dale's Pharmacology, chapter on how drugs act and drug safety, therapeutic index (edition and page to confirm).
+- S3: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter/page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The definition covers intensity or exposure but not time; time windows (tranexamic acid within 3 hours) are common clinical usage of "window" and are handled here as preconditions. The permissive pressure target is a window on an achieved variable rather than on a dose, which the definition admits only loosely. No relation links the window to Benefit BCSO:0269 and Harm BCSO:0270, which define its bounds.
+Source check 2026-12-18: Rang and Dale's Pharmacology register entry corrected to the current 10th edition (2023), whose first author is Ritter JM, not Rang HP.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

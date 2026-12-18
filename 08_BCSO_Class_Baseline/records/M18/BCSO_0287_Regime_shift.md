@@ -98,9 +98,9 @@ If, across the declared tipping point, the relations between variables (for exam
 
 ## 23. Source register
 - S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, PMID 33577122; pages not verified; verified 2026-12-18.
 - S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944(1), 489 to 491 (page to confirm).
-- S4: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapter on oxygen transport and circulatory shock (edition and page to confirm).
+- S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapter on oxygen transport and circulatory shock; chapter/page not verified; verified 2026-12-18.
 - S5: Scheffer M et al., 2009, Early-warning signals for critical transitions, Nature 461:53 to 59.
 - S6: Scheffer M et al., 2001, Catastrophic shifts in ecosystems, Nature 413:591 to 596.
 - S7: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.

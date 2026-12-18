@@ -99,12 +99,13 @@ If closed-loop referral tracking did not reduce the proportion of referrals with
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, ServiceRequest resource definition.
-- S2: Integrating the Healthcare Enterprise, IT Infrastructure / Patient Care Coordination, 360 Exchange Closed Loop Referral (360X) profile (version to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, transfer to definitive care chapter (page to confirm).
+- S2: Integrating the Healthcare Enterprise, IHE Patient Care Coordination Technical Framework Supplement, 360 Exchange Closed Loop Referral (360X), Rev. 1.2, Trial Implementation, 14 April 2021; verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 13, Transfer to Definitive Care (page not verified); verified 2026-12-18.
 - S4: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd(c), restricting transfers until the individual is stabilized.
 
 ## 24. Known gaps and limitations
 The frozen definition joins "request" and "transfer", which have different responsibility consequences; this record uses a type attribute to separate advice, shared care and transfer. No frozen relation expresses "accepted by". Coverage referral requirements vary by plan and do not apply to emergency care.
+S2 corrected 2026-12-18: 360X is an IHE Patient Care Coordination supplement (Rev. 1.2, 2021), not an IT Infrastructure profile.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

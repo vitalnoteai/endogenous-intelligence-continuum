@@ -96,9 +96,9 @@ If draining the declared pool below its floor leaves every process that is said 
 - A55 Network reserve semantics: accessibility and time to mobilize decide how much of a pool is usable.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, blood volume and circulation chapters (edition and page to confirm).
-- S2: Lumb AB, Nunn's Applied Respiratory Physiology, oxygen stores section (edition and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, blood volume and circulation chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Lumb AB and Thomas CR, 2021, Nunn and Lumb's Applied Respiratory Physiology, 9th edition, Elsevier, ISBN 978-0-7020-7908-5, oxygen stores section (chapter/page not verified); verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
 - S4: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P005.
 

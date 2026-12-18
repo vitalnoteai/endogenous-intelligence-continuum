@@ -74,7 +74,7 @@ A typed quantity r with amount R(t) ≥ 0 in a declared unit, and a set of proce
 - oxygen carrying constant of haemoglobin | k_Hb | 1.34 to 1.39 | mL O2/g | [S1, high]
 - resting oxygen delivery, adult | DO2 | about 900 to 1100 | mL/min | [S1, high]
 - resting oxygen consumption, adult | VO2 | about 200 to 300 | mL/min | [S1, high]
-- plasma fibrinogen, adult reference | Fib | about 2 to 4 | g/L | [S2, moderate]
+- plasma fibrinogen, adult reference | Fib | about 2 to 4 | g/L | [authoring judgment]
 
 ## 17. Computational realization
 A `Resource` type record `{id, kind, quantity_kind, unit, consumable, required_by[], floor}` resolved by RT03 (ontology and profile resolver); amounts are time-indexed values in RT06 (event-sourced state store); RT04 (type and unit checker) refuses arithmetic across incompatible resource units. The `floor` field feeds the CriticalResourcesAboveFloor term of P001 and the Resources(a, Z_t) term of P007. [authoring judgment]
@@ -97,13 +97,14 @@ If a quantity declared as a resource for a process can be driven to zero with no
 - A34 Semantic determinacy: each resource must declare quantity kind and unit for deterministic validation.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport and circulation chapters (edition and page to confirm).
-- S2: Hess JR et al., 2008, The coagulopathy of trauma: a review of mechanisms, Journal of Trauma 65(4) (page to confirm).
-- S3: Lumb AB, Nunn's Applied Respiratory Physiology, oxygen stores section (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport and circulation chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Hess JR et al., 2008, The coagulopathy of trauma: a review of mechanisms, Journal of Trauma 65(4):748-754, doi:10.1097/TA.0b013e3181877a9c; verified 2026-12-18.
+- S3: Lumb AB and Thomas CR, 2021, Nunn and Lumb's Applied Respiratory Physiology, 9th edition, Elsevier, ISBN 978-0-7020-7908-5, oxygen stores section (chapter/page not verified); verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P007.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: the definition lists capacity and authority, which are a quality (BCSO:0048) and a governance object (BCSO:0174), under a parent Entity; Resource is better read as a role borne by quantities than as a kind. The consumable/enabling distinction is not in the frozen definition's structure and is added here as an attribute.
+Source check 2026-12-18: S2 (Hess 2008) abstract does not state a fibrinogen reference interval, so the Fib row basis is now authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

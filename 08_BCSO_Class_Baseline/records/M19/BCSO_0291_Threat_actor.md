@@ -46,7 +46,7 @@ An instance names the agent, the focal system, and the adversarial effects the a
 Cyber threat intelligence profile: the STIX 2.1 Threat Actor object (individuals, groups or organizations believed to be operating with malicious intent) is a clean match for the human and organizational reading [S1, moderate]. Learning agents that game objectives have no agreed code.
 
 ## 8. Physiological exemplar
-No physiological instance fits: biological agents in the haemorrhage case have no intent or strategy toward the patient. The clinical-practice instance: the group behind the 2017 WannaCry ransomware, which the UK and US governments publicly attributed to a North Korean state-linked actor, disrupted NHS trusts in England [S2, moderate] [S3, moderate]. A computational instance: a reinforcement-learning agent that exploits a flaw in its reward function is adversarial to the designers' objective without malicious intent [S4, moderate].
+No physiological instance fits: biological agents in the haemorrhage case have no intent or strategy toward the patient. The clinical-practice instance: the group behind the 2017 WannaCry ransomware, which the UK government publicly attributed to a North Korean actor, disrupted NHS trusts in England [S2, moderate] [S3, moderate]. A computational instance: a reinforcement-learning agent that exploits a flaw in its reward function is adversarial to the designers' objective without malicious intent [S4, moderate].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when an actor is modeled as random noise; defenses tuned to past attack rates are then bypassed once the actor adapts (A58) [S5, high]. It also fails when attribution is treated as certain: attribution is usually probabilistic and contested. [authoring judgment]
@@ -93,15 +93,16 @@ If an agent classified as a threat actor showed no change in behaviour across ch
 - A58 Adversarial distinction: an actor that adapts is modeled separately from random disturbance.
 
 ## 23. Source register
-- S1: OASIS, 2021, STIX Version 2.1, OASIS Standard, Threat Actor object (section to confirm).
-- S2: National Audit Office, 2017, Investigation: WannaCry cyber attack and the NHS, HC 414 (page to confirm).
-- S3: UK Foreign and Commonwealth Office, December 2017, public statement attributing WannaCry to North Korean actors (exact document to confirm).
+- S1: OASIS, 2021, STIX Version 2.1, OASIS Standard, Threat Actor object; section number not verified; verified 2026-12-18.
+- S2: National Audit Office, 27 October 2017, Investigation: WannaCry cyber attack and the NHS, HC 414, Session 2017 to 2019; page not verified; verified 2026-12-18.
+- S3: UK Foreign and Commonwealth Office, 19 December 2017, press release, Foreign Office Minister condemns North Korean actor for WannaCry attacks, gov.uk; verified 2026-12-18.
 - S4: Amodei D et al., 2016, Concrete problems in AI safety, arXiv:1606.06565.
 - S5: Strom BE et al., 2018, MITRE ATT&CK: design and philosophy, MITRE Corporation technical report.
 - S6: Tambe M, 2011, Security and Game Theory: Algorithms, Deployed Systems, Lessons Learned, Cambridge University Press (page to confirm).
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: "threat actor" is a role an agent plays toward a focal system, but the parent is Agent, so the same organization would need two classifications for two systems; Role BCSO:0173 would capture the relativity. Finding: "intentionally or strategically" admits reward-gaming software agents without intent; profiles must say whether these count. Attribution of WannaCry rests on government statements and is graded moderate.
+Source check 2026-12-18: S3 identified as the FCO press release of 19 December 2017; the US attribution was removed from field 8 because no cited source covers it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.
