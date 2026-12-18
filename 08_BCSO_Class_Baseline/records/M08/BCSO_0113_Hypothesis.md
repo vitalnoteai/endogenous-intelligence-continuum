@@ -100,10 +100,10 @@ If clinicians or systems that record hypotheses as separate, evaluable objects w
 - A30 Counterexample obligation: a hypothesis must name observations that would count against it.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S2: Elstein AS, Shulman LS and Sprafka SA, 1978, Medical Problem Solving: An Analysis of Clinical Reasoning, Harvard University Press (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
+- S2: Elstein AS, Shulman LS and Sprafka SA, 1978, Medical Problem Solving: An Analysis of Clinical Reasoning, Harvard University Press (chapter/page not verified); verified 2026-12-18.
 - S3: Graber ML, Franklin N and Gordon R, 2005, Diagnostic error in internal medicine, Archives of Internal Medicine 165(13):1493 to 1499.
-- S4: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S4: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 3 (Probability: Quantifying Uncertainty, from p. 27) and chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61); verified 2026-12-18.
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource, verificationStatus value set.
 
 ## 24. Known gaps and limitations

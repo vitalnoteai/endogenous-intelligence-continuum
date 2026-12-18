@@ -97,10 +97,10 @@ If the event recorded as an incident did not, on review, violate or come within 
 
 ## 23. Source register
 - S1: World Health Organization, 2009, Conceptual Framework for the International Classification for Patient Safety, version 1.1, final technical report (page to confirm).
-- S2: National Institute of Standards and Technology, 2012, SP 800-61 Revision 2, Computer Security Incident Handling Guide, definitions (page to confirm).
-- S3: Serious Hazards of Transfusion (SHOT) steering group, Annual SHOT Report, incorrect blood component transfused and near miss chapters (year and page to confirm).
+- S2: Cichonski P, Millar T, Grance T and Scarfone K, National Institute of Standards and Technology, 2012, SP 800-61 Revision 2, Computer Security Incident Handling Guide, definitions; page not verified; verified 2026-12-18.
+- S3: Serious Hazards of Transfusion (SHOT) Steering Group, Annual SHOT Report 2023 (published 2024), Chapter 10 Incorrect Blood Component Transfused (IBCT), with the near miss chapter; near miss chapter number and pages not verified; verified 2026-12-18.
 - S4: Reason J, 2000, Human error: models and management, BMJ 320(7237):768 to 770.
-- S5: Soutar R et al., 2023, Guideline on the investigation and management of acute transfusion reactions, British Journal of Haematology (volume and pages to confirm).
+- S5: Soutar R et al., British Society for Haematology, 2023, Guideline on the investigation and management of acute transfusion reactions, British Journal of Haematology, doi:10.1111/bjh.18789; volume and pages not verified; verified 2026-12-18.
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008.
 
 ## 24. Known gaps and limitations

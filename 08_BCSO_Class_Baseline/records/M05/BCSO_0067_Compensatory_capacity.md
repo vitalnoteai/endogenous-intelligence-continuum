@@ -97,11 +97,11 @@ If individuals with a higher estimated compensatory capacity did not tolerate mo
 - A53 Scale binding: whole-body capacity does not imply capacity of each organ bed.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S2: Schiller AM, Howard JT and Convertino VA, 2017, The physiology of blood loss and shock: new insights from a human laboratory model of hemorrhage, Experimental Biology and Medicine 242(8) (page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
-- S5: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock (chapter/page not verified); verified 2026-12-18.
+- S2: Schiller AM, Howard JT and Convertino VA, 2017, The physiology of blood loss and shock: new insights from a human laboratory model of hemorrhage, Experimental Biology and Medicine 242(8):874 to 883, doi:10.1177/1535370217694099; verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
+- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11:1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
+- S5: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8):588 to 595, doi:10.1056/NEJMra002709; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 "Magnitude or duration" bundles two different ceilings; a profile must say which. The relation to Reserve capacity BCSO:0050 is close; the frozen relation set has no "bounded by reserve of" relation distinct from constrained by.

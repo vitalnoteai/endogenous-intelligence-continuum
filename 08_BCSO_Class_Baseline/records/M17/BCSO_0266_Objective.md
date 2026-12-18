@@ -102,9 +102,9 @@ If decision records in a governed setting could be fully reconstructed and audit
 - A51 Decision objective explicitness: a recommendation must name its objective.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S3: Keeney RL and Raiffa H, 1976, Decisions with Multiple Objectives: Preferences and Value Tradeoffs, Wiley (chapter and page to confirm).
+- S3: Keeney RL and Raiffa H, 1976, Decisions with Multiple Objectives: Preferences and Value Tradeoffs, Wiley, New York; reissued by Cambridge University Press, 1993, doi:10.1017/CBO9781139174084 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition lists "value" among the things an objective can be, which overlaps with Preference BCSO:0271 and Utility BCSO:0267; profiles must state whether a value is held as an objective or as a preference. There is no relation for "objective conflicts with objective" (BCSOR:033 is epistemic), so conflicts are recorded in the priority attribute rather than as links. The boundary with Care goal BCSO:0192, whose parent is Target state specification, depends on that record.

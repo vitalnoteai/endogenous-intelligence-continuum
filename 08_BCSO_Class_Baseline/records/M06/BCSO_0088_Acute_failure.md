@@ -96,7 +96,7 @@ If a failure labelled acute shows, on review of earlier data, the same deviation
 
 ## 23. Source register
 - S1: KDIGO Acute Kidney Injury Work Group, 2012, KDIGO clinical practice guideline for acute kidney injury, Kidney International Supplements 2(1).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P004.
 
 ## 24. Known gaps and limitations

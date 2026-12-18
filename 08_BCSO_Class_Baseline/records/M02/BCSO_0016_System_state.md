@@ -93,14 +93,15 @@ If two patients with the same recorded state diverge in a way the analysis is su
 - A12 Uncertainty explicitness: missing and uncertain components are not silently normal.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, classes of haemorrhage (page to confirm).
-- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock, classification of haemorrhage (Table 3-1); page not verified; verified 2026-12-18.
+- S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11:1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S3: Abur A and Exposito AG, 2004, Power System State Estimation: Theory and Implementation, Marcel Dekker.
 - S4: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.X.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
 
 ## 24. Known gaps and limitations
 "Sufficient for a declared analysis" has no test in the frozen core; the falsifier in field 20 is the only operational check.
+Source check 2026-12-18: Convertino et al. 2021: PubMed lists issue 1 and the publisher issue 2, so it is cited by volume and pages, 11:1531-1574 (doi:10.1002/cphy.c200016).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

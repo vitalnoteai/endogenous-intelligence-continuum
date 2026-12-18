@@ -93,8 +93,8 @@ If treating censored results as exact numbers at the limit produced no change in
 
 ## 23. Source register
 - S1: Clinical and Laboratory Standards Institute, 2012, EP17-A2 Evaluation of detection capability for clinical laboratory measurement procedures, 2nd edition.
-- S2: HL7 International, FHIR R4, Quantity data type, comparator element (version to confirm).
-- S3: Collet JP et al., 2021, 2020 ESC Guidelines for the management of acute coronary syndromes in patients presenting without persistent ST-segment elevation, European Heart Journal 42(14):1289 to 1367 (algorithm figure and assay table to confirm).
+- S2: HL7 International, FHIR Release 4 (v4.0.1, 2019), Quantity data type, comparator element. Verified 2026-12-18.
+- S3: Collet JP et al., 2021, 2020 ESC Guidelines for the management of acute coronary syndromes in patients presenting without persistent ST-segment elevation, European Heart Journal 42(14):1289 to 1367, doi:10.1093/eurheartj/ehaa575, PMID 32860058; 0 h/1 h algorithm and assay-specific cut-off table, figure and table numbers not verified. Verified 2026-12-18.
 - S4: Armbruster DA and Pry T, 2008, Limit of blank, limit of detection and limit of quantitation, Clinical Biochemist Reviews 29(Suppl 1):S49 to S52.
 
 ## 24. Known gaps and limitations

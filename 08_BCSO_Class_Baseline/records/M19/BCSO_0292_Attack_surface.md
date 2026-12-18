@@ -97,8 +97,8 @@ If a penetration test or incident shows adversarial influence entering through a
 - A58 Adversarial distinction: the surface is defined against an adaptive adversary, not random faults.
 
 ## 23. Source register
-- S1: National Institute of Standards and Technology, 2020, SP 800-53 Revision 5, Security and Privacy Controls for Information Systems and Organizations, glossary entry "attack surface" (page to confirm).
-- S2: US Food and Drug Administration, 31 July 2015, safety communication on cybersecurity vulnerabilities of the Hospira Symbiq infusion system (exact title to confirm).
+- S1: National Institute of Standards and Technology (Joint Task Force), 2020, SP 800-53 Revision 5, Security and Privacy Controls for Information Systems and Organizations, Appendix A glossary entry "attack surface" (also in the NIST CSRC online glossary); page not verified; verified 2026-12-18.
+- S2: US Food and Drug Administration, 31 July 2015, safety communication on cybersecurity vulnerabilities of the Hospira Symbiq Infusion System; exact title not verified; verified 2026-12-18.
 - S3: US Food and Drug Administration, 2023, Cybersecurity in Medical Devices: Quality System Considerations and Content of Premarket Submissions, final guidance (section to confirm).
 - S4: Manadhata PK and Wing JM, 2011, An attack surface metric, IEEE Transactions on Software Engineering 37(3):371 to 386.
 

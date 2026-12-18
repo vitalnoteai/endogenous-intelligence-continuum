@@ -104,11 +104,11 @@ If the predicted responses that distinguish competing mechanism hypotheses (for 
 - A53 Scale binding: the mechanism is stated at a declared scale.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock and thoracic trauma chapters (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock and thoracic trauma chapters (chapter numbers and pages not verified); verified 2026-12-18.
 - S2: Croskerry P, 2003, The importance of cognitive errors in diagnosis and strategies to minimize them, Academic Medicine 78(8):775 to 780.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734):23 to 32.
-- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter to confirm).
+- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, ISBN 978-0-521-89560-6 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 No BCSOR relation links a mechanism hypothesis to the Mechanism BCSO:0116 it proposes ("proposes" or "is about"), so that pointer lives in attributes. P017 names this class and Nonresponse BCSO:0150, but the predicate acts on the differential, so the M08 records also bind P017 on Differential set BCSO:0115 and Diagnostic revision BCSO:0132.

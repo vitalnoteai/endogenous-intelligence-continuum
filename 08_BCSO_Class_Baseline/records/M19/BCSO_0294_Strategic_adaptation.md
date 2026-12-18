@@ -50,7 +50,7 @@ An instance names the agent, the model, rule, intervention, incentive or detecto
 Not warranted: strategic adaptation spans economics, security and machine learning, and no agreed external code matches the class.
 
 ## 8. Physiological exemplar
-No physiological process responds strategically to a model or rule, so the honest instance is clinical-administrative. Bevan and Hood documented gaming in the English NHS under targets with sanctions, including emergency department responses to the four-hour waiting target such as holding patients in ambulances so that the clock did not start; such behaviour improved the reported indicator without the improvement it was meant to show [S1, moderate]. The target was set at 98 percent of patients within four hours and later reduced to 95 percent [S1, moderate] [S2, low].
+No physiological process responds strategically to a model or rule, so the honest instance is clinical-administrative. Bevan and Hood documented gaming in the English NHS under targets with sanctions, including emergency department responses to the four-hour waiting target such as holding patients in ambulances so that the clock did not start; such behaviour improved the reported indicator without the improvement it was meant to show [S1, moderate]. The operational standard stood at 98 percent of patients within four hours until 2010, when it was reduced to 95 percent [S2, high].
 
 ## 9. Failure and pathophysiology
 Goodhart's law: when a measure becomes a target, strategic adaptation decouples it from what it measured [S3, moderate]. In machine learning, strategic classification shows that a classifier trained on past behaviour loses accuracy once people adapt to it, and performative prediction formalizes models that change the distribution they predict [S4, moderate] [S5, moderate]. The reasoning failure is to read the indicator's improvement as the system's improvement (A03, A05). [authoring judgment]
@@ -74,8 +74,8 @@ Search-engine optimization gaming a ranking algorithm; a reinforcement-learning 
 Agent best response: given the system's rule or model g, the agent chooses x' = argmax over x' of [U(g(x')) − c(x, x')], with c the cost of changing from x to x' [S4, moderate]. Performative stability: a model θ is stable if θ = argmin over θ' of E_{z∼D(θ)} L(z, θ'), where D(θ) is the data distribution induced by deploying θ [S5, moderate].
 
 ## 16. Parameters and ranges
-- English emergency department four-hour standard, original | target_4h_initial | 98 | percent of attendances | [S1, moderate]
-- English emergency department four-hour standard, revised | target_4h_revised | 95 | percent of attendances | [S2, low]
+- English emergency department four-hour standard, before the 2010 revision | target_4h_initial | 98 | percent of attendances | [S2, high]
+- English emergency department four-hour standard, revised | target_4h_revised | 95 | percent of attendances | [S2, high]
 
 ## 17. Computational realization
 A `StrategicAdaptation` record attached to an agent and the rule, model or detector it responds to. RT11 (monitor) watches rewarded indicators against unrewarded audit measures and raises a reassessment obligation when they diverge (P017). RT05 (semantic validator) refuses to treat a model deployed among adaptive agents as validated on pre-deployment data alone (A39, A58). [authoring judgment]
@@ -102,7 +102,7 @@ If removing or changing the rule, incentive or detector left the agent's behavio
 
 ## 23. Source register
 - S1: Bevan G and Hood C, 2006, What's measured is what matters: targets and gaming in the English public health care system, Public Administration 84(3):517 to 538.
-- S2: UK Department of Health, 2010, Revision to the operating framework for the NHS in England 2010/11, change of four-hour standard to 95 percent (exact document to confirm).
+- S2: Department of Health (Flory D, Deputy NHS Chief Executive), 2010, The Quarter: Quarter 4 2009/10, Gateway reference 14939; states that the four-hour A&E threshold was changed from 98 percent to 95 percent and that the Revision to the NHS Operating Framework for 2010/11 was published on 21 June 2010; page not verified; verified 2026-12-18.
 - S3: Manheim D and Garrabrant S, 2018, Categorizing variants of Goodhart's law, arXiv:1803.04585.
 - S4: Hardt M, Megiddo N, Papadimitriou C and Wootters M, 2016, Strategic classification, Proceedings of the 2016 ACM Conference on Innovations in Theoretical Computer Science.
 - S5: Perdomo JC, Zrnic T, Mendler-Dünner C and Hardt M, 2020, Performative prediction, Proceedings of the 37th International Conference on Machine Learning.
@@ -110,7 +110,7 @@ If removing or changing the rule, incentive or detector left the agent's behavio
 - S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent Adaptation BCSO:0064 is "change that improves fit ... and modifies future system response"; strategic adaptation is by another agent and need not improve the focal system's fit, so inheritance of Adaptation's semantics is partial. A parent such as Process or a dedicated "Agent behaviour change" would fit better. The revised four-hour figure rests on a source not yet located and is graded low.
+Finding for the frozen core: the parent Adaptation BCSO:0064 is "change that improves fit ... and modifies future system response"; strategic adaptation is by another agent and need not improve the focal system's fit, so inheritance of Adaptation's semantics is partial. A parent such as Process or a dedicated "Agent behaviour change" would fit better. Source check 2026-12-18: S2 re-identified as the Department of Health's The Quarter, Q4 2009/10, which states the 98 to 95 percent change; the 98 percent figure is re-cited to S2 because Bevan and Hood (S1) do not state it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

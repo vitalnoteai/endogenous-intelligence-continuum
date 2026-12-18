@@ -100,12 +100,12 @@ If deficits recorded under this definition disappeared on repeat measurement as 
 ## 23. Source register
 - S1: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1):1 to 138.
 - S2: Chawla LS, Eggers PW, Star RA and Kimmel PL, 2014, Acute kidney injury and chronic kidney disease as interconnected syndromes, New England Journal of Medicine 371(1):58 to 66.
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, red cell chapter (edition and page to confirm).
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
-Residual deficit and Residual dysfunction BCSO:0094 (M06) overlap; the frozen core gives no relation between them, and the test in field 3 is authoring judgment. The 90-day CKD threshold is renal-specific; other domains need their own plateau rules. The eGFR threshold of 60 for more than three months is given in the AKI guideline's comparison of AKI, AKD and CKD; table number and page to confirm.
+Residual deficit and Residual dysfunction BCSO:0094 (M06) overlap; the frozen core gives no relation between them, and the test in field 3 is authoring judgment. The 90-day CKD threshold is renal-specific; other domains need their own plateau rules. The eGFR threshold of 60 for more than three months is given in the AKI guideline's comparison of AKI, AKD and CKD; table number and page not verified.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

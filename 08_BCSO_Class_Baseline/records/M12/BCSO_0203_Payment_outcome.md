@@ -53,10 +53,10 @@ ASC X12 835 claim status and adjustment segments, with group codes (CO contractu
 Not warranted: a payment outcome is a financial disposition, and it says nothing about the patient's physiological state or recovery.
 
 ## 9. Failure and pathophysiology
-Reasoning fails when a payment outcome is read as a clinical outcome (a paid claim does not mean good care, A46), when a pend is treated as a denial or as payment (A12), and when denial reasons are not traced back to the documentation gap that caused them. [authoring judgment] [S3, moderate]
+Reasoning fails when a payment outcome is read as a clinical outcome (a paid claim does not mean good care, A46), when a pend is treated as a denial or as payment (A12), and when denial reasons are not traced back to the documentation gap that caused them. [authoring judgment]
 
 ## 10. Observables and measurement
-Paid, allowed and patient-responsibility amounts (currency), adjustment reason codes, days from submission to payment, denial rate and appeal overturn rate [S1, high] [S3, moderate].
+Paid, allowed and patient-responsibility amounts (currency), adjustment reason codes, days from submission to payment and denial rate [S1, high] [S3, moderate]; appeal overturn rate is also tracked. [authoring judgment]
 
 ## 11. Temporal behaviour
 Produced days to weeks after submission; pends resolve later; appeals can reverse a denial months afterwards, producing a new outcome version. Appeal deadlines run from the notice date. [authoring judgment]
@@ -98,12 +98,13 @@ If tracing denial reason codes back to their documentation gaps did not reduce r
 - A46 Outcome realization distinction: a financial outcome is not a clinical outcome assessment and implies no recovery.
 
 ## 23. Source register
-- S1: ASC X12 835 Health Care Claim Payment/Advice implementation guide 005010X221A1; X12 Claim Adjustment Reason Code list and Claim Adjustment Group Codes (current versions to confirm).
+- S1: ASC X12, 835 Health Care Claim Payment/Advice implementation guide 005010X221A1; X12 Claim Adjustment Reason Code list (16, 29, 50 and 197 confirmed) and Claim Adjustment Group Codes (CO, OA, PI, PR confirmed), as published on x12.org (accessed 2026-12-18); verified 2026-12-18.
 - S2: HL7 International, FHIR Release 4 (4.0.1), 2019, ClaimResponse resource definition.
-- S3: Healthcare Financial Management Association, MAP Keys revenue cycle key performance indicators (edition to confirm).
+- S3: Healthcare Financial Management Association, 2023, MAP Keys: Indicators of Revenue Cycle Excellence, 2023 edition (including Clean Claim Rate CL-1, Days in Final Billed Not Submitted to Payer PB-2, Remittance Denial Rate AR-5 and Net Days in Accounts Receivable FM-1; page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the parent "Outcome" is not a registry class; Outcome realization BCSO:0233 is the nearest, and its definition is aimed at system outcomes, so the maps to link is approximate. The frozen definition includes "pended", which is not a final disposition; the record treats pended as provisional. No frozen relation expresses "results from" a process; the inverse is given in Adjudication as precedes.
+S3 corrected 2026-12-18: HFMA MAP Keys removed as support for the reasoning-failure and appeal-overturn statements, which it does not contain; those remain authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

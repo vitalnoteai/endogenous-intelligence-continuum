@@ -58,7 +58,7 @@ Measured from time-stamped initiator to the first observation meeting the respon
 A fixed property of a given pathway in a given state, but it changes with state: autonomic neuropathy, beta-blockade and hypothermia lengthen or abolish reflex responses. [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: has enough time passed to expect a response? Judging a vasopressor, a fluid bolus or a transfusion requires its expected latency; reassessment of nonresponse becomes mandatory only once adequate exposure, including latency, has elapsed (A20) [authoring judgment] [S2, high].
+Question: has enough time passed to expect a response? Judging a vasopressor, a fluid bolus or a transfusion requires its expected latency; reassessment of nonresponse becomes mandatory only once adequate exposure, including latency, has elapsed (A20) [authoring judgment].
 
 ## 13. Intervention and pharmacological evidence
 Tranexamic acid in bleeding trauma should be started within three hours of injury, because the CRASH-2 exploratory analysis found benefit early and possible harm late [Evidence: RCT] [S3, moderate].
@@ -95,12 +95,13 @@ If nonresponse declared before the expected latency predicted true nonresponse a
 - A34 Semantic determinacy: latency needs a declared unit.
 
 ## 23. Source register
-- S1: Eckberg DL and Sleight P, 1992, Human Baroreflexes in Health and Disease, Oxford University Press (page to confirm).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation and circulatory shock (edition and page to confirm).
+- S1: Eckberg DL and Sleight P, 1992, Human Baroreflexes in Health and Disease, Monographs of the Physiological Society, Oxford University Press, doi:10.1093/oso/9780198576938.001.0001 (chapter/page not verified); verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; nervous regulation of the circulation and circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: BCSOR:071 has latency is used by six other records with this class as target, but there is no relation for the window of expected response, so P017's "expected temporal window" is represented here by authorial binding. The tranexamic acid window is a time-from-onset limit rather than a latency in the strict sense; it is cited in fields 9 and 13 only, not as a latency parameter.
+Source check 2026-12-18: the reassessment rule in field 12 is not a Guyton and Hall (S2) statement; the S2 citation there was dropped.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

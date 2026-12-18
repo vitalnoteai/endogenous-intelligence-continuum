@@ -52,7 +52,7 @@ An instance names the decision context, the risk measured, the acceptable range 
 Medical device profile: ISO 14971 requires the manufacturer to define criteria for risk acceptability, which corresponds to this class for device risks [S1, moderate]. Other domains have no clean code. [authoring judgment]
 
 ## 8. Physiological exemplar
-Trauma systems accept deliberate overtriage to limit undertriage: the American College of Surgeons Committee on Trauma has set targets of undertriage below 5 percent with overtriage of 25 to 35 percent accepted [S2, moderate]. The asymmetry follows the physiology: a patient in compensated class II haemorrhage can look stable on blood pressure while losing volume, and a missed patient may decompensate before reaching definitive care [S3, high].
+Trauma systems accept deliberate overtriage to limit undertriage: the American College of Surgeons Committee on Trauma has set targets of undertriage at or below 5 percent with overtriage of 25 to 35 percent accepted [S2, moderate]. The asymmetry follows the physiology: a patient in compensated class II haemorrhage can look stable on blood pressure while losing volume, and a missed patient may decompensate before reaching definitive care [S3, high].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when tolerance is implicit, so each clinician applies a different one; when tolerance set for one context (a mature trauma centre with blood on site) is carried into another (a remote site with hours to transfer); when a tolerance is relaxed without authority; and when risk attitude is confused with risk estimate, so a frightening estimate is lowered instead of the tolerance being stated [S4, moderate] [authoring judgment].
@@ -76,7 +76,7 @@ A bank's declared risk appetite, such as a value-at-risk limit for a trading des
 Either a constraint ρ(X) ≤ τ, where ρ is a declared risk measure (probability of an event, expected loss, or a tail measure such as conditional value at risk) and τ the tolerance, or an attitude encoded in the curvature of a utility function, with the Arrow–Pratt coefficient r(x) = −U''(x)/U'(x) > 0 for risk aversion [S5, high]. A tiered tolerance (intolerable above τ_high, broadly acceptable below τ_low, reduce as low as reasonably practicable between) is the ALARP form [S4, moderate].
 
 ## 16. Parameters and ranges
-- undertriage target for major trauma | UT_max | below 5 | percent | [S2, moderate]
+- undertriage target for major trauma | UT_max | 5 or less | percent | [S2, moderate]
 - accepted overtriage to meet the undertriage target | OT_acc | 25 to 35 | percent | [S2, moderate]
 - individual annual fatality risk at the boundary of broadly acceptable, UK framework | τ_low | about 1 in 1,000,000 | per year | [S4, moderate]
 
@@ -104,14 +104,15 @@ If declaring and auditing a tolerance produced no reduction in unexplained varia
 - A51 Decision objective explicitness: a normative recommendation identifies the policy and authority, including the tolerance applied.
 
 ## 23. Source register
-- S1: International Organization for Standardization, ISO 14971:2019, Medical devices: application of risk management to medical devices (clause to confirm).
-- S2: American College of Surgeons Committee on Trauma, Resources for Optimal Care of the Injured Patient, 2014, field triage and performance improvement chapters (page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S4: Health and Safety Executive, 2001, Reducing risks, protecting people: HSE's decision-making process, HSE Books (page to confirm).
+- S1: International Organization for Standardization, ISO 14971:2019, Medical devices: application of risk management to medical devices, 3rd edition, 2019 (clause not verified); verified 2026-12-18.
+- S2: American College of Surgeons Committee on Trauma, Resources for Optimal Care of the Injured Patient 2014, American College of Surgeons, Chicago (chapter/page not verified; the undertriage and overtriage targets were confirmed through a secondary citation of this edition, PMC5732627, not in the primary text); verified 2026-12-18.
+- S3: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
+- S4: Health and Safety Executive, 2001, Reducing risks, protecting people: HSE's decision-making process, HSE Books, ISBN 0 7176 2151 0 (paragraph not verified; the 1 in 1,000,000 per year figure in field 16 could not be read in the accessible copy); verified 2026-12-18.
 - S5: Pratt JW, 1964, Risk aversion in the small and in the large, Econometrica 32(1/2):122 to 136.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: there is no relation from a tolerance to the Risk BCSO:0129 it applies to; that tie is an attribute. The link to Decision threshold BCSO:0130 uses maps to (BCSOR:064), a translation relation, because no "operationalized as" relation exists. The definition merges two different objects, an acceptable range (a constraint) and an attitude (a utility curvature); profiles must say which they hold, because they validate differently. Triage targets are programme-level and vary between trauma systems.
+Source check 2026-12-18: the 2014 ACS COT undertriage target is 5 percent or less (the record said below 5), confirmed only through a secondary citation; the HSE broadly acceptable boundary of 1 in 1,000,000 per year was not readable in the accessible copy of R2P2 and stays unverified at paragraph level.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

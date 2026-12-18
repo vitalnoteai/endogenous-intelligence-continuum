@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `08_BCSO_Class_Baseline/`: a 25-field record for each of the 300 classes in frozen BCSO-UBSRL RC-2.2. It includes a typed graph built only from the 100 BCSOR relations, a module checker with reject tests, and a baroreflex haemorrhage case test whose strict mode reads all 300 records. RC-2.2 is copied byte for byte and is not edited.
+- Add a source-verification pass over the BCSO records (`reports/SOURCE_VERIFICATION_2026-12-18.md`). Corrected values and narrowed claims are logged in each record's field 24, and 23 entries remain flagged. Add a draft RC-2.3 change proposal of 124 evidence-backed changes (`reports/RC-2.3_CHANGE_PROPOSAL.md`). It is a proposal only, and RC-2.2 stays frozen.
 - Add `08_External_Replication/`, a registered replication protocol for the core EIC results: five evidence tiers, ten hash-pinned inputs, fixed pass criteria, a decision-rule audit of all promotion receipts, new-seed endpoints including a pre-registered test of a relative promotion gate, and standard-library scoring tools. Existing data and scripts are unchanged; analysis inputs are pinned to the 1.2.0 commit `70ef560`.
 
 ## 1.2.0 — 2026-12-18

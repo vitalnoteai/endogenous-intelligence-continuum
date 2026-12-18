@@ -49,7 +49,7 @@ An instance is a belief distribution over the differential after a named update:
 Not warranted: posterior belief states are reasoning artifacts with no code in clinical terminologies or record standards.
 
 ## 8. Physiological exemplar
-A hypotensive blunt-trauma patient with prior P(intra-abdominal bleeding) = 0.4 (odds 0.67). A positive FAST with LR+ near 18 gives posterior odds about 12, probability about 0.92; a negative FAST with LR− near 0.27 gives posterior odds about 0.18, probability about 0.15 [S1, moderate] [S2, high]. A posterior of 0.15 is still too high to stop looking for abdominal bleeding in an unstable patient. [authoring judgment]
+A hypotensive blunt-trauma patient with prior P(intra-abdominal bleeding) = 0.4 (odds 0.67). A positive FAST with LR+ near 18 (pooled for any thoracoabdominal injury, applied here to the intra-abdominal question) gives posterior odds about 12, probability about 0.92; a negative FAST with LR− near 0.27 gives posterior odds about 0.18, probability about 0.15 [S1, moderate] [S2, high]. A posterior of 0.15 is still too high to stop looking for abdominal bleeding in an unstable patient. [authoring judgment]
 
 ## 9. Failure and pathophysiology
 Posteriors fail when correlated evidence is counted as independent, when likelihoods from another population are used, or when an update is applied twice (double counting the same result entered by two people) [S2, high]. Under-updating from anchoring and over-updating from vivid recent cases are recognized cognitive failures [S3, high]. A posterior built on heart rate as evidence of improving compensation fails at the phase II switch, near 30 percent blood loss, where heart rate falls as the patient worsens [S4, moderate].
@@ -101,8 +101,8 @@ If posteriors produced by the declared procedure were not better calibrated agai
 - A35 Version provenance: the procedure and likelihood versions are identifiable later.
 
 ## 23. Source register
-- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews, CD012669 (pooled values to confirm).
-- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews 2018(12):CD012669, doi:10.1002/14651858.CD012669.pub2; 34 studies, 8635 participants of all ages, target condition any thoracoabdominal injury, pooled sensitivity 0.74 (95% CI 0.65 to 0.81) and specificity 0.96 (95% CI 0.94 to 0.98); children-only pooled sensitivity 0.62 and specificity 0.91; verified 2026-12-18.
+- S2: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61); verified 2026-12-18.
 - S3: Tversky A and Kahneman D, 1974, Judgment under uncertainty: heuristics and biases, Science 185(4157):1124 to 1131.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S5: Brier GW, 1950, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78(1):1 to 3.

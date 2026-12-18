@@ -47,7 +47,7 @@ An instance is a real harm with a named suspected cause and a stated causality g
 - Incoming: Intervention BCSO:0133 has adverse effect (BCSOR:048); Recurrence-prevention BCSO:0164 has adverse effect.
 
 ## 7. Domain profile bindings
-In a pharmacovigilance profile, adverse events are coded in MedDRA and the causality grade follows the WHO-UMC system [S1, high]. These codes belong to the profile, not the neutral class. [authoring judgment]
+In a pharmacovigilance profile, adverse events are coded in a terminology such as MedDRA [authoring judgment] and the causality grade follows the WHO-UMC system [S1, high]. These codes belong to the profile, not the neutral class. [authoring judgment]
 
 ## 8. Physiological exemplar
 During haemorrhage resuscitation, recognised adverse effects of the interventions include hypocalcaemia from citrate in stored blood, dilutional coagulopathy and hypothermia from large crystalloid volumes, transfusion-associated circulatory overload and transfusion-related acute lung injury; the European trauma guideline recommends monitoring and maintaining ionised calcium in the normal range during massive transfusion and limiting crystalloid [S2, high].
@@ -103,7 +103,7 @@ If harms graded "probable" by this record's method recurred no more often on rec
 - A46 Outcome realization distinction: the realized harm, its assessment as harm (BCSO:0270) and the specification of acceptable harm are distinct.
 
 ## 23. Source register
-- S1: Uppsala Monitoring Centre, The use of the WHO-UMC system for standardised case causality assessment (document date and page to confirm).
+- S1: World Health Organization and Uppsala Monitoring Centre, The use of the WHO-UMC system for standardised case causality assessment, World Health Organization, published 5 June 2013 (3 pages); verified 2026-12-18.
 - S2: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S3: Naranjo CA et al., 1981, A method for estimating the probability of adverse drug reactions, Clinical Pharmacology and Therapeutics 30(2):239 to 245.
 - S4: Kleinman S et al., 2004, Toward an understanding of transfusion-related acute lung injury: statement of a consensus panel, Transfusion 44(12):1774 to 1789.
@@ -112,6 +112,7 @@ If harms graded "probable" by this record's method recurred no more often on rec
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition puts a causal-evidence status inside an Outcome realization, which A46 says should stay separate from assessments; a profile should store the grade as an attached assertion. Adverse effect and Complication BCSO:0170 overlap when the intervention causes a complication; the separating test in field 3 is authoring judgment. The ionised calcium range varies by laboratory and should be taken from the local reference interval.
+Source check 2026-12-18: the WHO-UMC document (S1) does not prescribe MedDRA coding; that part of the claim is now authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

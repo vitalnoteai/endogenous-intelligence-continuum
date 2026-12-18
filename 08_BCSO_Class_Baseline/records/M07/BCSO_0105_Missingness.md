@@ -97,7 +97,7 @@ If decisions taken with missing items declared explicitly were no different in e
 - S1: HL7 International, FHIR Release 4 (v4.0.1), 2019, Observation.dataAbsentReason and DataAbsentReason code system.
 - S2: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
 - S3: Agniel D, Kohane IS and Weber GM, 2018, Biases in electronic health record data due to processes within the healthcare system: retrospective observational study, BMJ 361:k1479.
-- S4: Little RJA and Rubin DB, Statistical Analysis with Missing Data, 3rd edition, Wiley, 2019 (chapter 1; page to confirm).
+- S4: Little RJA and Rubin DB, 2019, Statistical Analysis with Missing Data, 3rd edition, Wiley, Hoboken NJ, doi:10.1002/9781119482260; chapter 1, Introduction, pp. 1 to 28; verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
 
 ## 24. Known gaps and limitations

@@ -97,8 +97,8 @@ If states flagged as overload (demand above capacity over the horizon) were not 
 ## 23. Source register
 - S1: Shibutani K et al., 1983, Critical level of oxygen delivery in anesthetized man, Critical Care Medicine 11(8).
 - S2: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and oxygen transport (edition and page to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock and oxygen transport (chapter/page not verified); verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Capacity is rarely measured in real time; overload is usually inferred after the fact from lactate. The everyday clinical term "fluid overload" collides with this label.

@@ -88,7 +88,7 @@ If the regulated variable settles at a value unrelated to the declared reference
 - A04 Targeted regulation: a regulated variable references a target, expressed to the controller as a reference.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; nervous regulation of the circulation (chapter/page not verified); verified 2026-12-18.
 - S2: Kirchheim HR, 1976, Systemic arterial baroreceptor reflexes, Physiological Reviews 56(1).
 - S3: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 

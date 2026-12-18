@@ -103,10 +103,10 @@ If transport decisions made without tests proved as reliable, against later targ
 - S2: Hernán MA and Robins JM, 2016, Using big data to emulate a target trial when a randomized trial is not available, American Journal of Epidemiology 183(8), 758 to 764.
 - S3: Bareinboim E and Pearl J, 2016, Causal inference and the data-fusion problem, Proceedings of the National Academy of Sciences 113(27), 7345 to 7352.
 - S4: PATCH-Trauma Investigators and the ANZICS Clinical Trials Group, 2023, Prehospital tranexamic acid for severe trauma, New England Journal of Medicine 389(2), 127 to 136.
-- S5: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
+- S5: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
 - S6: Degtiar I and Rose S, 2023, A review of generalizability and transportability, Annual Review of Statistics and Its Application 10, 501 to 524.
 - S7: Stuart EA, Cole SR, Bradshaw CP and Leaf PJ, 2011, The use of propensity scores to assess the generalizability of results from randomized trials, Journal of the Royal Statistical Society Series A 174(2), 369 to 386.
-- S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (page to confirm).
+- S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: no BCSOR relation means "tests" (from a test to the assumption it evaluates); BCSOR:018 constrained by is used. BCSOR:076 uses procedure targets Measurement procedure BCSO:0244, which is narrower than a test protocol. BCSOR:075 has result is typed for observation acts. The frozen definition contains the typo "source- target", quoted verbatim. Reading PATCH-Trauma as a transport test of CRASH-2 is the author's framing, not the trial's stated aim.

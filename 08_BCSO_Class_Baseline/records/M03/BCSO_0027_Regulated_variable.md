@@ -52,7 +52,7 @@ Mean arterial pressure is the variable the arterial baroreflex regulates: barore
 When a regulated variable is held while others move, the regulated variable stops being informative: in compensated haemorrhage MAP is normal precisely because it is regulated, so the deficit shows in the variables that pay for it (heart rate, peripheral perfusion, lactate) [S3, high].
 
 ## 10. Observables and measurement
-MAP by arterial line (continuous) or oscillometric cuff (intermittent, less accurate in shock), in mmHg [S1, high].
+MAP by arterial line (continuous) or oscillometric cuff (intermittent, less accurate in shock), in mmHg. [authoring judgment]
 
 ## 11. Temporal behaviour
 Baroreflex correction of MAP begins within one or two heart beats and approaches its new steady state over tens of seconds [S4, moderate].
@@ -93,15 +93,17 @@ If perturbing the variable produces no corrective response from the declared reg
 - A05 Action is not success: control action does not entail regulation success.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; nervous regulation of the circulation (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S4: Kirchheim HR, 1976, Systemic arterial baroreceptor reflexes, Physiological Reviews 56(1).
 - S5: Sperry JL et al., 2008, Early use of vasopressors after injury: caution before constriction, Journal of Trauma 64(1).
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
 The vasopressor evidence is observational and confounded by severity, hence low confidence.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
+Source check 2026-12-18: the oscillometric-cuff accuracy remark in field 10 is not a Guyton and Hall (S1) statement and is now marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

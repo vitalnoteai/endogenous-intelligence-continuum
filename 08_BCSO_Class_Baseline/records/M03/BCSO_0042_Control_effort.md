@@ -91,16 +91,17 @@ If patients with higher measured effort at equal output do not have smaller marg
 - A06 Reserve contextuality: effort uses reserve defined against demand and horizon.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003.
-- S5: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 - S7: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: P003 uses ControlEffortAboveBaseline but its source basis omits BCSO:0042; a later release could add it. No validated universal effort scale exists across loops.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -90,7 +90,7 @@ If states classified on either side of the declared transition do not differ in 
 
 ## 23. Source register
 - S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 24 (circulatory shock); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P004.
 
 ## 24. Known gaps and limitations

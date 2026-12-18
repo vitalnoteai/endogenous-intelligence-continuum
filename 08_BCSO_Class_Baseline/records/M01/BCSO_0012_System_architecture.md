@@ -90,8 +90,8 @@ Two systems with the same architecture record that behave differently under the 
 - A35 Version provenance: the architecture version used in a decision is identifiable later.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, overview of the circulation and vascular distensibility (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapters 14 and 15 (overview of the circulation; vascular distensibility); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 - S3: ISO/IEC/IEEE 42010:2022, Software, systems and enterprise: Architecture description.
 
 ## 24. Known gaps and limitations

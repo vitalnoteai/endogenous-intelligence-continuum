@@ -99,7 +99,7 @@ If coupling between the proposed subsystem and a sibling is as strong and as fas
 - A53 Scale binding: the level at which the subsystem is declared must be stated.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 18 (nervous regulation of the circulation); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Simon HA, 1962, The architecture of complexity, Proceedings of the American Philosophical Society 106(6).
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
 

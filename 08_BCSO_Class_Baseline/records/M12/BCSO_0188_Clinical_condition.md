@@ -104,9 +104,9 @@ If representing conditions with explicit verification status and context produce
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource definition; SNOMED International, SNOMED CT clinical finding hierarchy.
-- S2: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM Tabular List, R57.1 and T79.4 (fiscal year release to confirm).
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S2: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM FY2027 code release (effective 1 October 2026): R57.1 Hypovolemic shock and T79.4XXA Traumatic shock, initial encounter; verified 2026-12-18.
+- S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 24, Circulatory Shock and Its Treatment (page not verified); verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, Table 3.1 classes of haemorrhage (page not verified); verified 2026-12-18.
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S6: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734):23 to 32; and 2011, timing analysis, Lancet 377(9771):1096 to 1101.
 

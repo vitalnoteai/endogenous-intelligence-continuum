@@ -103,7 +103,7 @@ If gating orders on authority, preconditions and contraindications produced no f
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, ServiceRequest and MedicationRequest resource definitions.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, blood replacement (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, blood replacement (page not verified); verified 2026-12-18.
 - S3: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734):23 to 32.
 - S4: Radley DC et al., 2013, Reduction in medication errors in hospitals due to adoption of computerized provider order entry systems, Journal of the American Medical Informatics Association 20(3):470 to 476.
 

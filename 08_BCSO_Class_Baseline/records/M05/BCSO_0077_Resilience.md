@@ -99,7 +99,7 @@ If systems rated more resilient did not restore function faster or more complete
 - A56 Regime awareness: beyond a tipping point, restoration may not occur.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and red blood cells (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock and red blood cells (chapter/page not verified); verified 2026-12-18.
 - S2: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
 - S3: Scheffer M et al., 2009, Early-warning signals for critical transitions, Nature 461(7260).
 - S4: Holling CS, 1973, Resilience and stability of ecological systems, Annual Review of Ecology and Systematics 4.

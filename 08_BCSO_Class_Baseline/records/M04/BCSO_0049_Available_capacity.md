@@ -92,9 +92,9 @@ If a patient is observed reaching an output above the computed available capacit
 - A55 Network reserve semantics: access routes and dependencies limit what is usable.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output and venous return chapters (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, cardiac output and venous return chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Monnet X, Marik PE and Teboul JL, 2016, Prediction of fluid responsiveness: an update, Annals of Intensive Care 6:111.
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005.
 
 ## 24. Known gaps and limitations

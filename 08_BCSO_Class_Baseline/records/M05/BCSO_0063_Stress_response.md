@@ -45,7 +45,7 @@ A process, multi-effector and coordinated. Parent Process fits. [authoring judgm
 Not warranted: stress response is a coordinated multi-system pattern with no single clean external code.
 
 ## 8. Physiological exemplar
-In acute haemorrhage: baroreceptor unloading raises sympathetic outflow (tachycardia, arteriolar and venous constriction); adrenaline and noradrenaline rise; renin, angiotensin II, aldosterone and vasopressin rise; ACTH and cortisol rise [S1, moderate]. The general pattern of sympathetic and HPA activation is the core of the stress system [S2, moderate].
+In acute haemorrhage: baroreceptor unloading raises sympathetic outflow (tachycardia, arteriolar and venous constriction), augmented by renin release; in conscious mammals adrenal catecholamine and vasopressin release contribute little to this first phase and rise mainly in the second phase, after about 30 percent loss [S1, moderate]. ACTH and cortisol rise as part of hypothalamic-pituitary-adrenal activation [S2, moderate]. The general pattern of sympathetic and HPA activation is the core of the stress system [S2, moderate].
 
 ## 9. Failure and pathophysiology
 Failure modes: insufficient response (autonomic failure, beta blockade, elderly patients), excessive or prolonged response (organ ischaemia from vasoconstriction, hyperglycaemia, immune suppression), and inappropriate switching (the phase II sympathoinhibitory response at about 30 percent loss) [S1, moderate] [S2, moderate].
@@ -54,7 +54,7 @@ Failure modes: insufficient response (autonomic failure, beta blockade, elderly 
 Heart rate (beats/min), blood pressure (mmHg), plasma catecholamines (pg/mL), cortisol (nmol/L), glucose (mmol/L), and in trauma the shock index (dimensionless) [S1, moderate] [S3, moderate].
 
 ## 11. Temporal behaviour
-Layered: baroreflex autonomic response within seconds, catecholamine release within a minute, RAAS and vasopressin over minutes, cortisol over tens of minutes, and gene-level changes over hours [S1, moderate].
+Layered: baroreflex autonomic response within seconds, augmented by renin release [S1, moderate]; in conscious mammals adrenal catecholamine and vasopressin release become prominent only at the phase II switch near 30 percent loss [S1, moderate]; cortisol over tens of minutes and gene-level changes over hours [authoring judgment].
 
 ## 12. Clinical reasoning use
 Question: how hard is the organism working, and in which systems? A brisk stress response with normal pressure means compensation, not safety (A05). [authoring judgment]
@@ -92,12 +92,13 @@ If haemorrhage of a stated size did not raise sympathetic and hormonal markers i
 - A37 Multi-scale consistency: whole-body markers do not establish what is happening in each organ bed.
 
 ## 23. Source register
-- S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S2: Chrousos GP, 2009, Stress and disorders of the stress system, Nature Reviews Endocrinology 5(7).
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S1 (Schadt and Ludbrook 1991) places adrenal catecholamine and vasopressin release mainly in phase II near 30 percent loss; fields 8 and 11 corrected, ACTH-cortisol re-cited to S2, and the cortisol and gene-level timings marked authoring judgment.
 "Perceived threat" brings in cognition and appraisal, which the cardiovascular exemplar does not exercise. No validated composite stress-response intensity scale exists.
 
 ## 25. Status and claim maturity

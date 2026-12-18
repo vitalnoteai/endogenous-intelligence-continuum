@@ -99,10 +99,10 @@ If a causal model could be specified, estimated and audited using quantities tha
 - A53 Scale binding: the scale at which the variable is defined must be declared when projection could change meaning.
 
 ## 23. Source register
-- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters 1 to 3 and 9; page to confirm).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock and cardiac output chapters (edition and page to confirm).
-- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter 1; page to confirm).
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapters 1 to 3 and 9; page not verified. Verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, circulatory shock and cardiac output chapters; chapter/page not verified. Verified 2026-12-18.
+- S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2), H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305. Verified 2026-12-18.
+- S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 1 (starts p. 1). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the six M16 role classes (BCSO:0252 to BCSO:0257) are frozen as subclasses of this class, which presents roles as types, while A48 says roles are not timeless intrinsic types. This record treats the subclasses as role-bearing variables relative to a question. Frozen-core finding: the parent State variable does not cleanly cover decision, assignment or selection-indicator variables. A relation such as "node of" or "conditions on" would be clearer than BCSOR:001 part of for model membership.

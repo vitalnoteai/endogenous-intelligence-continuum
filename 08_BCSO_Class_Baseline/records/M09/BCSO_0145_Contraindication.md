@@ -50,7 +50,7 @@ An instance links a condition to an intervention with a strength: permissive hyp
 Not warranted: the neutral class has no single clean code; specific contraindications are expressed in drug knowledge bases per product, not as one concept.
 
 ## 8. Physiological exemplar
-In bleeding trauma patients without brain injury, a systolic pressure target of about 80 to 90 mmHg is recommended until bleeding is stopped, but in severe traumatic brain injury (GCS 8 or less) a mean arterial pressure of 80 mmHg or more is recommended instead, which makes permissive hypotension contraindicated in that condition [S1, moderate]. Suppressing a compensatory tachycardia in a bleeding patient removes support for blood pressure and can precipitate collapse [S2, high].
+In bleeding trauma patients without brain injury, a systolic pressure target of about 80 to 90 mmHg is recommended until bleeding is stopped, but in severe traumatic brain injury (GCS 8 or less) a mean arterial pressure of 80 mmHg or more is recommended instead, which makes permissive hypotension contraindicated in that condition [S1, moderate]. Beta-adrenergic and calcium channel blockers can significantly alter the haemodynamic response to haemorrhage [S2, high]; suppressing a compensatory tachycardia in a bleeding patient removes support for blood pressure and may precipitate collapse [authoring judgment].
 
 ## 9. Failure and pathophysiology
 Contraindications fail when not checked, when the condition is unknown and read as absent, when a relative contraindication is treated as absolute (withholding a needed intervention) or the reverse. Alert fatigue from many low-value contraindication warnings leads to overrides of important ones. [authoring judgment]
@@ -102,12 +102,13 @@ If patients given an intervention despite a declared contraindication had no mor
 
 ## 23. Source register
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P016.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: P007 does not name this class in its source basis, though its HardContraindication term depends on it. The definition covers "prohibited, discouraged, or requires exceptional justification", three strengths; only "hard" is named by A18 and P007, so a profile must map the three strengths to hard and relative. BCSOR:092 has risk tolerance is typed from agents or policies, so BCSOR:018 constrained by is used instead to reach risk tolerance.
+Source check 2026-12-18: ATLS (S2) states only that beta-blockers and calcium channel blockers alter the haemodynamic response to haemorrhage; the claim that suppressing tachycardia precipitates collapse is now authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

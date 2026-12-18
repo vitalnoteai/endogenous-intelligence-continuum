@@ -106,9 +106,9 @@ If two observation acts with the same feature, property, procedure and time yiel
 - A44 Procedure dependence: the procedure is part of the act because cuff and arterial line give different values.
 
 ## 23. Source register
-- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples (clause numbers to confirm).
+- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples, 2nd edition, ISO/TC 211 (clause numbers not verified). Verified 2026-12-18.
 - S2: W3C and OGC, 2017, Semantic Sensor Network Ontology (SOSA/SSN), W3C Recommendation 19 October 2017.
-- S3: HL7 International, FHIR R4, Observation resource (version and page to confirm).
+- S3: HL7 International, FHIR Release 4 (v4.0.1, 2019), Observation resource, hl7.org/fhir/R4/observation.html. Verified 2026-12-18.
 - S4: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S5: Wax DB, Lin HM and Leibowitz AB, 2011, Invasive and concomitant noninvasive intraoperative blood pressure monitoring: observed differences in measurements and associated therapeutic interventions, Anesthesiology 115(5):973 to 978.
 

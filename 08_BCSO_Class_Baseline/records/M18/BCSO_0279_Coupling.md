@@ -99,7 +99,7 @@ If perturbing the declared source (for example, a controlled change in venous re
 - A53 Scale binding: the scale of each coupled relatum is stated.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on cardiac output, venous return and their regulation (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on cardiac output, venous return and their regulation; chapter/page not verified; verified 2026-12-18.
 - S2: Michard F et al., 2000, Relation between respiratory changes in arterial pulse pressure and fluid responsiveness in septic patients with acute circulatory failure, American Journal of Respiratory and Critical Care Medicine 162(1):134 to 138.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: Ince C, 2015, Hemodynamic coherence and the rationale for monitoring the microcirculation, Critical Care 19(Suppl 3):S8.

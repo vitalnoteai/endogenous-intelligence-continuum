@@ -94,7 +94,7 @@ Remove the component in a model and leave the boundary unchanged. If no output a
 - A01 Contextualized identity: component status is relative to a declared system and context.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, heart as a pump (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 9 (cardiac muscle; the heart as a pump); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Astrom KJ and Murray RM, 2008, Feedback Systems: An Introduction for Scientists and Engineers, Princeton University Press.
 
 ## 24. Known gaps and limitations

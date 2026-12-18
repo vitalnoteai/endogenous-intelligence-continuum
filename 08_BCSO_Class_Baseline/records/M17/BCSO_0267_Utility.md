@@ -71,7 +71,7 @@ Not warranted: utility is a representation of preference, and no drug or procedu
 The reward function of a reinforcement-learning agent, or the expected-revenue score used to rank offers in a recommender. Mapping kind: functional; TM0. [authoring judgment]
 
 ## 15. Mathematical representation
-A function U: Ω → ℝ (interval) or a weak order ≽ on Ω (ordinal), with Ω the set of outcomes or trajectories. Under the von Neumann–Morgenstern axioms, preferences over lotteries are represented by expected utility E_p[U], and U is unique up to a positive affine transformation; an ordinal utility is unique only up to a strictly increasing transformation [S2, high]. A multi-attribute utility U(x_1, …, x_n) = Σ w_i u_i(x_i) holds only under mutual preferential and utility independence [S3, high].
+A function U: Ω → ℝ (interval) or a weak order ≽ on Ω (ordinal), with Ω the set of outcomes or trajectories. Under the von Neumann–Morgenstern axioms, preferences over lotteries are represented by expected utility E_p[U], and U is unique up to a positive affine transformation; an ordinal utility is unique only up to a strictly increasing transformation [S2, high]. A multi-attribute utility has the additive form U(x_1, …, x_n) = Σ w_i u_i(x_i) only under additive independence; mutual utility independence alone gives the multiplicative form [S3, high].
 
 ## 16. Parameters and ranges
 - utility anchor for dead | U_dead | 0 | dimensionless | [S1, high]
@@ -101,13 +101,14 @@ If, for a decision maker whose choices satisfy the representation axioms, the op
 - A52 Value plurality: a single utility score is not value-neutral unless the aggregation rule and authority are explicit.
 
 ## 23. Source register
-- S1: Drummond MF, Sculpher MJ, Claxton K, Stoddart GL and Torrance GW, Methods for the Economic Evaluation of Health Care Programmes, 4th edition, 2015, Oxford University Press, chapter on measuring and valuing effects (page to confirm).
-- S2: von Neumann J and Morgenstern O, Theory of Games and Economic Behavior, 2nd edition, 1947, Princeton University Press (page to confirm).
-- S3: Keeney RL and Raiffa H, 1976, Decisions with Multiple Objectives: Preferences and Value Tradeoffs, Wiley (chapter and page to confirm).
+- S1: Drummond MF, Sculpher MJ, Claxton K, Stoddart GL and Torrance GW, Methods for the Economic Evaluation of Health Care Programmes, 4th edition, 2015, Oxford University Press, chapter on measuring and valuing effects (chapter/page not verified); bibliographic details not web-verified on 2026-12-18 (search budget exhausted); flagged for a later check.
+- S2: von Neumann J and Morgenstern O, Theory of Games and Economic Behavior, 2nd edition, 1947, Princeton University Press; 60th anniversary edition 2007, doi:10.1515/9781400829460 (page not verified; the 1947 date of the 2nd edition was not separately web-checked); verified 2026-12-18.
+- S3: Keeney RL and Raiffa H, 1976, Decisions with Multiple Objectives: Preferences and Value Tradeoffs, Wiley, New York; reissued by Cambridge University Press, 1993, doi:10.1017/CBO9781139174084 (chapter/page not verified); verified 2026-12-18.
 - S4: Kahneman D and Tversky A, 1979, Prospect theory: an analysis of decision under risk, Econometrica 47(2):263 to 291.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: there is no relation "represents" from a utility to the preference it represents; the link runs the other way, from Preference BCSO:0271 with maps to (BCSOR:064), a translation relation used here outside its translation family. BCSOR:089 has utility is restricted to outcomes and options, so a utility cannot point back to the decision context it was declared for except through attributes. Adaptation to disability is a known source of disagreement between predicted and experienced utility, and no field captures it beyond the time stamp.
+Source check 2026-12-18: field 15 said the additive multi-attribute utility holds under mutual preferential and utility independence; in Keeney and Raiffa (S3) the additive form needs additive independence, and mutual utility independence gives the multiplicative form, so the sentence was corrected.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

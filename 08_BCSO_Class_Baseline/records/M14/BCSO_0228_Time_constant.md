@@ -97,7 +97,7 @@ If diastolic pressure decays in a given profile were systematically non-exponent
 
 ## 23. Source register
 - S1: Westerhof N, Lankhaar JW and Westerhof BE, 2009, The arterial Windkessel, Medical and Biological Engineering and Computing 47(2), 131 to 141.
-- S2: Rowland M and Tozer TN, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, chapter on elimination and half-life (edition and page to confirm).
+- S2: Rowland M and Tozer TN, 2010, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins, ISBN 978-0-7817-5009-7; elimination and half-life (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the parent Temporal quality is not a class in the 300-class registry, and it differs from the parent Quality used for Rate of change and Persistence; the reason for the split is not stated. The Windkessel τ value is graded low pending a confirmed population source.

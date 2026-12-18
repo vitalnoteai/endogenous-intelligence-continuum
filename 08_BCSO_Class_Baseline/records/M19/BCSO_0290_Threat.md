@@ -51,7 +51,7 @@ An instance names a threat source (actor, process, environmental condition or fa
 Information security profile: NIST SP 800-30 "threat", any circumstance or event with the potential to adversely impact operations, assets or individuals through a system via unauthorized access, destruction, disclosure, modification of information or denial of service, is a close match for the security reading [S1, high]. The frozen definition is wider: it includes failure mechanisms with no actor and harms outside information systems.
 
 ## 8. Physiological exemplar
-No physiological instance fits the modeled, exploitation-oriented sense of this class. The honest clinical instance: in 2017 the WannaCry ransomware disrupted many NHS trusts in England; the National Audit Office reported that affected trusts had unpatched or unsupported Windows systems and that thousands of appointments and operations were cancelled [S2, moderate]. A trust's threat model before the attack would have named ransomware, its propagation pathway (an SMB vulnerability) and the harm (loss of clinical systems).
+No physiological instance fits the modeled, exploitation-oriented sense of this class. The honest clinical instance: in 2017 the WannaCry ransomware disrupted many NHS trusts in England; the National Audit Office reported that affected trusts had unpatched or unsupported Windows systems and that at least 81 of 236 trusts were affected, with 6,912 cancelled appointments identified and over 19,000 estimated in total [S2, high]. A trust's threat model before the attack would have named ransomware, its propagation pathway (an SMB vulnerability) and the harm (loss of clinical systems).
 
 ## 9. Failure and pathophysiology
 Threat models fail by omission (the pathway that was used was not modeled), by staleness (the actor's capability changed), and by treating an adaptive adversary as random disturbance, which underestimates likelihood once defenses are known (A58) [S3, high] [authoring judgment].
@@ -101,13 +101,14 @@ If incidents repeatedly occur by pathways that the threat model rated as negligi
 - A58 Adversarial distinction: adaptive threats are modeled separately from random disturbance.
 
 ## 23. Source register
-- S1: National Institute of Standards and Technology, 2012, SP 800-30 Revision 1, Guide for Conducting Risk Assessments, glossary and appendices on threat and likelihood scales (page to confirm).
-- S2: National Audit Office, 2017, Investigation: WannaCry cyber attack and the NHS, HC 414 (figures and page to confirm).
+- S1: National Institute of Standards and Technology (Joint Task Force Transformation Initiative), 2012, SP 800-30 Revision 1, Guide for Conducting Risk Assessments, glossary and appendices on threat and likelihood scales; page not verified; verified 2026-12-18.
+- S2: National Audit Office, 27 October 2017, Investigation: WannaCry cyber attack and the NHS, HC 414, Session 2017 to 2019; at least 81 of 236 trusts affected, 6,912 cancelled appointments identified and over 19,000 estimated; page not verified; verified 2026-12-18.
 - S3: Shostack A, 2014, Threat Modeling: Designing for Security, Wiley (page to confirm).
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P016.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: the definition says "exploit vulnerability", but BCSO has no Vulnerability class; the record carries vulnerability as an attribute of the pathway and of Attack surface BCSO:0292. Finding: no relation links a threat model to the actor it is about ("is about" or "has threat source"), so the tie to Threat actor BCSO:0291 is prose only.
+Source check 2026-12-18: S2 (NAO HC 414) confirmed; the vague "thousands" of cancellations replaced with the NAO figures (6,912 identified, over 19,000 estimated; at least 81 of 236 trusts).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

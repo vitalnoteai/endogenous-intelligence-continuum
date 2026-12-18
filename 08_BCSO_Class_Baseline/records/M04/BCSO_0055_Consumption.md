@@ -94,9 +94,9 @@ If a declared consumption flow is stopped and the pool's decline is unchanged, t
 - A37 Multi-scale consistency: whole-body oxygen consumption is not projected to a single organ without a decomposition model.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport and metabolism chapters (edition and page to confirm).
-- S2: Hess JR et al., 2008, The coagulopathy of trauma: a review of mechanisms, Journal of Trauma 65(4) (page to confirm).
-- S3: Brohi K et al., 2003, Acute traumatic coagulopathy, Journal of Trauma 54(6) (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport and metabolism chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Hess JR et al., 2008, The coagulopathy of trauma: a review of mechanisms, Journal of Trauma 65(4):748-754, doi:10.1097/TA.0b013e3181877a9c; verified 2026-12-18.
+- S3: Brohi K et al., 2003, Acute traumatic coagulopathy, Journal of Trauma 54(6):1127-1130, doi:10.1097/01.TA.0000069184.82147.06; verified 2026-12-18.
 - S4: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734).
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 

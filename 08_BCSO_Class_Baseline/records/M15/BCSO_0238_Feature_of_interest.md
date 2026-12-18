@@ -94,11 +94,11 @@ If separating the specimen from the ultimate feature never changed an interpreta
 - A53 Scale binding: specimen, organ, patient and population features differ in meaning.
 
 ## 23. Source register
-- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples (clause numbers to confirm).
+- S1: ISO 19156:2023, Geographic information, Observations, measurements and samples, 2nd edition, ISO/TC 211 (clause numbers not verified). Verified 2026-12-18.
 - S2: W3C and OGC, 2017, Semantic Sensor Network Ontology (SOSA/SSN), W3C Recommendation 19 October 2017.
-- S3: HL7 International, FHIR R4, Observation and Specimen resources (version to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S5: Burtis CA and Bruns DE (eds), Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, specimen collection and handling, lactate (edition and page to confirm).
+- S3: HL7 International, FHIR Release 4 (v4.0.1, 2019), Observation and Specimen resources. Verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, chapter/page not verified. Verified 2026-12-18.
+- S5: Burtis CA and Bruns DE (eds), 2015, Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 7th edition, Elsevier Saunders (ISBN 978-1-4557-4165-6), specimen collection and handling, lactate; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen parent Entity is wide: the definition admits processes, states and populations, which in a stricter upper ontology are not entities in the continuant sense. The class is a role, so one entity can be a feature of interest in one act and not in another. The relation set has no "has observable property" link from a feature to its property, so that link is reached only through the observation act (BCSOR:074).

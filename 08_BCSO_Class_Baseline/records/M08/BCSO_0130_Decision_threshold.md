@@ -108,14 +108,15 @@ If decisions made with the declared threshold produced no better expected outcom
 
 ## 23. Source register
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S2: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 350 (pages to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S2: Nunez TC, Voskresensky IV, Dossett LA, Shinall R, Dutton WD and Cotton BA, 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352, doi:10.1097/TA.0b013e3181961c35; verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
 - S4: Pauker SG and Kassirer JP, 1980, The threshold approach to clinical decision making, New England Journal of Medicine 302(20):1109 to 1117.
 - S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S6: Hébert PC et al., 1999, A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care, New England Journal of Medicine 340(6):409 to 417.
 
 ## 24. Known gaps and limitations
 P018 refers to an "action threshold" that is not a frozen class; this record identifies it with Decision threshold BCSO:0130 by authoring judgment. The frozen relation set has no "applies to" relation between a threshold and the measured quantity, so the quantity is an attribute; BCSOR:079 has unit captures only its unit.
+Source check 2026-12-18: S2 (Nunez 2009) page range corrected from 346 to 350 to 346 to 352 and DOI added; the cited ABC score content matched the abstract.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

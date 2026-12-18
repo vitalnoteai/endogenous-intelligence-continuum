@@ -41,7 +41,7 @@ An instance is mmHg, kPa, mmol/L, g/dL, g/L, /min, mL/kg/h, s.
 - Incoming: Capacity BCSO:0048, State variable BCSO:0017, Target range BCSO:0019 and Quantity value BCSO:0241 have units; Quantity kind BCSO:0240 admits units.
 
 ## 7. Domain profile bindings
-UCUM is the standard unit code system in HL7 FHIR and LOINC, with codes such as mm[Hg], mmol/L, g/dL and /min [S1, high] [S2, high]. The SI brochure defines the coherent SI units and lists mmHg among units outside the SI accepted for specific uses [S3, high].
+UCUM is the standard unit code system in HL7 FHIR and LOINC, with codes such as mm[Hg], mmol/L, g/dL and /min [S1, high] [S2, high]. The SI Brochure defines the coherent SI units; its 8th edition lists the millimetre of mercury among other non-SI units, with its value in pascals [S3, high].
 
 ## 8. Physiological exemplar
 Arterial pressure is reported in mmHg in most clinical settings and in kPa in some; 1 kPa is about 7.5 mmHg [S3, high]. In the arterial line, a 10 cm height error of the transducer relative to the heart corresponds to about 7.4 mmHg, because 1 mmHg equals about 1.36 cmH2O [S4, high]. Haemoglobin is reported in g/dL in some countries and in g/L in others, a factor of 10 [S2, high].
@@ -93,13 +93,14 @@ If free-text units in a profile produced no more interpretation errors than code
 - A43 Unit compatibility: comparison requires compatible units or validated conversion.
 
 ## 23. Source register
-- S1: Schadow G and McDonald CJ, The Unified Code for Units of Measure (UCUM), Regenstrief Institute (version to confirm).
-- S2: Regenstrief Institute, LOINC Users' Guide, example units (version to confirm).
-- S3: Bureau International des Poids et Mesures, 2019, The International System of Units (SI Brochure), 9th edition, table of non-SI units (page to confirm).
-- S4: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, pressure measurement and units (edition and page to confirm).
+- S1: Schadow G and McDonald CJ, The Unified Code for Units of Measure (UCUM), Regenstrief Institute and the UCUM Organization, ucum.org (specification version not verified). Verified 2026-12-18.
+- S2: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, example units. Verified 2026-12-18.
+- S3: Bureau International des Poids et Mesures, 2006, The International System of Units (SI Brochure), 8th edition, Table 8, other non-SI units (lists the millimetre of mercury, 1 mmHg ≈ 133.322 Pa); page not verified. Verified 2026-12-18.
+- S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (ISBN 978-0-323-59712-8), pressure measurement and units; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 "Preferably reused" leaves profiles free to mint local units; the record recommends refusal of non-UCUM units in consequence-bearing use. Counts per time (heart rate, respiratory rate) have the dimension of frequency; UCUM annotations distinguish them only informally.
+Source check 2026-12-18: S3 re-cited from the SI Brochure 9th edition (2019) to the 8th edition (2006), because the millimetre of mercury was found in the 8th edition's Table 8 but not in the 9th edition's list of accepted non-SI units.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

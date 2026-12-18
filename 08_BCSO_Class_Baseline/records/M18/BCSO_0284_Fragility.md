@@ -98,7 +98,7 @@ If patients judged fragile by the record's criteria showed no greater loss of fu
 - A56 Regime awareness: fragility near a tipping point is not assumed to be reversible along the same path.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S1: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter, classes of haemorrhage; chapter/page not verified; verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Higgs A et al., 2018, Guidelines for the management of tracheal intubation in critically ill adults, British Journal of Anaesthesia 120(2):323 to 352.
 - S4: Taleb NN and Douady R, 2013, Mathematical definition, mapping, and detection of (anti)fragility, Quantitative Finance 13(11):1677 to 1689.

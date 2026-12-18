@@ -96,14 +96,14 @@ If a declared identification assumption were violated (shown by a negative contr
 - A31 Boundary-condition obligation: the assumption fixes the limits within which the identified effect is valid.
 
 ## 23. Source register
-- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters 3, 7 and 19; page to confirm).
-- S2: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter 3; page to confirm).
-- S3: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
-- S4: Snyder CW et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 362.
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapters 3, 7 and 19; page not verified. Verified 2026-12-18.
+- S2: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 3 (starts p. 65). Verified 2026-12-18.
+- S3: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
+- S4: Snyder CW, Weinberg JA, McGwin G et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 364 including published discussion, doi:10.1097/TA.0b013e318196c3ac, PMID 19204508. Verified 2026-12-18.
 - S5: Westreich D and Cole SR, 2010, Invited commentary: positivity in practice, American Journal of Epidemiology 171(6), 674 to 677.
 - S6: Lipsitch M, Tchetgen Tchetgen E and Cohen T, 2010, Negative controls: a tool for detecting confounding and bias in observational studies, Epidemiology 21(3), 383 to 388.
 - S7: VanderWeele TJ and Ding P, 2017, Sensitivity analysis in observational research: introducing the E-value, Annals of Internal Medicine 167(4), 268 to 274.
-- S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (chapter on interference; page to confirm).
+- S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 22, Leakage and Interference between Variants (starts p. 226). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The positivity flag thresholds are authoring judgment; practice varies. The frozen core has no "tests" relation from a check or sensitivity analysis to an assumption; BCSOR:067 has counterexample covers only refutation. BCSOR:001 part of is used for assumption-in-model, matching the Causal model definition's "makes explicit causal assumptions".

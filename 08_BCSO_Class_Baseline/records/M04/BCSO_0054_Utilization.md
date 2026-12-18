@@ -94,8 +94,8 @@ If systems at high measured utilization of a declared capacity show no greater s
 - A43 Unit compatibility: numerator and denominator must share quantity kind and unit.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport and exercise chapters (edition and page to confirm).
-- S2: Kleinrock L, 1975, Queueing Systems, Volume 1: Theory, Wiley (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport and exercise chapters (chapter/page not verified); verified 2026-12-18.
+- S2: Kleinrock L, 1975, Queueing Systems, Volume 1: Theory, Wiley (chapter/page not verified); verified 2026-12-18.
 - S3: Bagust A, Place M and Posnett JW, 1999, Dynamics of bed use in accommodating emergency admissions: stochastic simulation model, BMJ 319(7203).
 
 ## 24. Known gaps and limitations

@@ -94,7 +94,7 @@ If blocking the proposed maladaptive mechanism did not improve outcomes under th
 ## 23. Source register
 - S1: Frey N and Olson EN, 2003, Cardiac hypertrophy: the good, the bad, and the ugly, Annual Review of Physiology 65.
 - S2: Packer M, 1992, The neurohormonal hypothesis: a theory to explain the mechanism of disease progression in heart failure, Journal of the American College of Cardiology 20(1).
-- S3: Heidenreich PA et al., 2022, 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure, Circulation 145(18) (page to confirm).
+- S3: Heidenreich PA et al., 2022, 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines, Circulation 145(18):e895 to e1032, doi:10.1161/CIR.0000000000001063; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Finding for the frozen core: the definition says "adaptation that becomes harmful", so the class reads as a subclass of Adaptation BCSO:0064, but its frozen parent is Process. No BCSOR relation expresses "becomes" (a role change over time), so the link to Adaptation uses follows. The haemorrhage exemplar does not exercise maladaptation.

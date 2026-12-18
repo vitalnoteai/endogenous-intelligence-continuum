@@ -95,8 +95,8 @@ If treating a validated clinical score as interval (averaging, differencing) nev
 ## 23. Source register
 - S1: Stevens SS, 1946, On the theory of scales of measurement, Science 103(2684):677 to 680.
 - S2: Teasdale G and Jennett B, 1974, Assessment of coma and impaired consciousness: a practical scale, Lancet 2(7872):81 to 84.
-- S3: Regenstrief Institute, LOINC Users' Guide, scale type axis (version to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S3: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, scale type axis. Verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, classes of haemorrhage; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition lists "score" beside nominal, ordinal, interval and ratio, as if it were a fifth type; a score is a composite whose type must still be declared. BCSOR:095 is declared for lower-scale elements and aggregation rules; using it for item-to-score aggregation is a stretch of the multiscale family. Original GCS has the verbal item untestable in intubated patients, which a scale descriptor must allow.

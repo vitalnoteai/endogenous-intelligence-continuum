@@ -108,12 +108,12 @@ If including method, sample time and context with results did not change how oft
 - A45 Reference contextuality: the reference interval names its population and method.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
 - S2: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: Vincent JL, Quintairos e Silva A, Couto L and Taccone FS, 2016, The value of blood lactate kinetics in critically ill patients: a systematic review, Critical Care 20:257.
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, Observation and DiagnosticReport resources.
-- S6: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S6: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61) and chapter 5 (Measuring the Accuracy of Diagnostic Information, from p. 93); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition folds interpretation into the result; A41 separates act from result but no axiom separates a raw result from its interpretation, so a reinterpretation (for example, against a new reference interval) either amends the result or creates a new one, and profiles must choose. A43 is enforced by the check here but is not bound as a constraint, to keep it with the measurement classes in M15.

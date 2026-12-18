@@ -57,7 +57,7 @@ Not warranted: estimates are study-specific results, and reporting standards (CO
 CRASH-2: death due to bleeding 4.9 percent with tranexamic acid versus 5.7 percent with placebo, relative risk 0.85 (95 percent CI 0.76 to 0.96); all-cause death 14.5 versus 16.0 percent, relative risk 0.91 (0.85 to 0.97) [S1, high]. PROPPR: no significant difference in 24-hour or 30-day all-cause mortality between 1:1:1 and 1:1:2 ratios, with more haemostasis and fewer early exsanguination deaths in the 1:1:1 group [S2, moderate].
 
 ## 9. Failure and pathophysiology
-Estimates fail by violated identification assumptions (unmeasured confounding, selection), by estimator misspecification, by uncertainty that ignores clustering or multiplicity, and by being applied to a population or horizon other than the estimand's [S3, high]. Observational ratio studies that produced large apparent benefits of high plasma ratios illustrate estimates distorted by survival bias [S4, moderate].
+Estimates fail by violated identification assumptions (unmeasured confounding, selection), by estimator misspecification, by uncertainty that ignores clustering or multiplicity, and by being applied to a population or horizon other than the estimand's [S3, high]. Observational ratio studies that produced large apparent benefits of high plasma ratios illustrate estimates distorted by survival bias: in one massively transfused cohort (n = 134) the relative risk of death for a high versus low plasma to red cell ratio was 0.37 (95 percent CI 0.22 to 0.64) when ratio was fixed at 24 hours, and 0.84 (0.47 to 1.50, not significant) once transfusion timing was modelled [S4, moderate].
 
 ## 10. Observables and measurement
 An estimate is computed from observed data; its reported value, interval, estimator and analysis population are the observables. Trial estimates are expected to follow a pre-specified estimand with pre-specified sensitivity analyses for its assumptions [S5, high]; reproducing an estimate also needs the analysis code and data version. [authoring judgment]
@@ -108,13 +108,13 @@ If estimates reported without estimands, intervals or assumptions led to decisio
 - A50 Transportability burden: use in another population requires declared transport assumptions.
 
 ## 23. Source register
-- S1: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734), 23 to 32.
+- S1: CRASH-2 trial collaborators (Shakur H, Roberts I et al.), 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32, doi:10.1016/S0140-6736(10)60835-5. Verified 2026-12-18.
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5), 471 to 482.
-- S3: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (part II; page to confirm).
-- S4: Snyder CW et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 362.
-- S5: International Council for Harmonisation, 2019, E9(R1) addendum on estimands and sensitivity analysis in clinical trials, Step 4 (section numbering to confirm).
-- S6: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23, 98 (recommendation numbering to confirm).
-- S7: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (page to confirm).
+- S3: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), part II (chapters 11 to 18); page not verified. Verified 2026-12-18.
+- S4: Snyder CW, Weinberg JA, McGwin G et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 364 including published discussion, doi:10.1097/TA.0b013e318196c3ac, PMID 19204508. Verified 2026-12-18.
+- S5: International Council for Harmonisation, 2019, E9(R1) addendum on estimands and sensitivity analysis in clinical trials to the guideline on statistical principles for clinical trials, Step 4 (section numbering not verified). Verified 2026-12-18.
+- S6: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23, article 98 (recommendation number not verified). Verified 2026-12-18.
+- S7: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press; chapter/page not verified. Verified 2026-12-18.
 - S8: Rosenbaum PR and Rubin DB, 1983, The central role of the propensity score in observational studies for causal effects, Biometrika 70(1), 41 to 55.
 
 ## 24. Known gaps and limitations

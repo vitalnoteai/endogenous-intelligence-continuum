@@ -99,8 +99,8 @@ If regional flows measured directly during haemorrhage matched resting-fraction 
 - A12 Uncertainty explicitness: an allocation outside the rule's state is UNKNOWN, not normal.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on local and humoral control of blood flow and circulatory shock, table of resting blood flow to organs (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on local and humoral control of blood flow and circulatory shock, table of resting blood flow to organs; chapter/page not verified; verified 2026-12-18.
+- S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter; chapter/page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition allows "allocated or interpreted", which covers both quantitative allocation and qualitative interpretation; the second is hard to check deterministically (A34). The frozen core has no relation from a rule to the operating state in which it holds; moderated by is used as the nearest fit. Resting flow fractions vary across textbooks and individuals.

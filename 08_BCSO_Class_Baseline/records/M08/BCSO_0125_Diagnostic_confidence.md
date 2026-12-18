@@ -95,8 +95,8 @@ If confidence values on the declared scale showed no relation to the observed ra
 - A39 Model-error allowance: calibration records where the inference model is inadequate.
 
 ## 23. Source register
-- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews, CD012669 (pooled values to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, abdominal trauma chapter (page to confirm).
+- S1: Stengel D et al., 2018, Point-of-care ultrasonography for diagnosing thoracoabdominal injuries in patients with blunt trauma, Cochrane Database of Systematic Reviews 2018(12):CD012669, doi:10.1002/14651858.CD012669.pub2; 34 studies, 8635 participants of all ages, target condition any thoracoabdominal injury, pooled sensitivity 0.74 (95% CI 0.65 to 0.81) and specificity 0.96 (95% CI 0.94 to 0.98); children-only pooled sensitivity 0.62 and specificity 0.91; verified 2026-12-18.
+- S2: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, abdominal trauma chapter (chapter numbers and pages not verified); verified 2026-12-18.
 - S3: Meyer AND, Payne VL, Meeks DW, Rao R and Singh H, 2013, Physicians' diagnostic accuracy, confidence, and resource requests: a vignette study, JAMA Internal Medicine 173(21):1952 to 1958.
 - S4: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource, verificationStatus value set.
 - S5: Van Calster B et al., 2019, Calibration: the Achilles heel of predictive analytics, BMC Medicine 17:230.

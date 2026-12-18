@@ -94,8 +94,8 @@ If independent mappers given the same source and target and the same definitions
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, Mapping_kinds_v2.2.csv and A_constraints_v2.2.csv (A28, A59).
 - S2: Miles A and Bechhofer S (editors), 2009, SKOS Simple Knowledge Organization System Reference, W3C Recommendation, section on mapping properties.
-- S3: HL7 International, FHIR R5 specification, ConceptMap relationship value set (section to confirm).
-- S4: Centers for Medicare and Medicaid Services, ICD-10-CM General Equivalence Mappings documentation and user's guide (edition and page to confirm).
+- S3: HL7 International, 2023, FHIR Release 5 (5.0.0), ConceptMapRelationship value set and code system concept-map-relationship (section 4.3.2.6): related-to, equivalent, source-is-narrower-than-target, source-is-broader-than-target, not-related-to; verified 2026-12-18.
+- S4: National Center for Health Statistics and Centers for Medicare and Medicaid Services, 2018, Diagnosis Code Set General Equivalence Mappings: ICD-10-CM to ICD-9-CM and ICD-9-CM to ICD-10-CM, Documentation and User's Guide, 2018 release, approximate flag (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the definition lists "identity" and "causal", while Mapping_kinds_v2.2.csv names them "identity/reuse" and "causal/mechanistic"; the record treats them as the same values. The frozen set has no "has TM level" relation, so the type-versus-maturity comparison lives only in attributes. The partial order of kinds is authoring judgment, not frozen.

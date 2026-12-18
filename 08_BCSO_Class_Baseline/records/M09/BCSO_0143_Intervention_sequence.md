@@ -98,8 +98,8 @@ If teams following a typed dependency-and-condition sequence made no fewer order
 - A17 Precondition enforcement: a step is not executable while its precondition, including prior completion, is unmet.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
-- S2: Hodgetts TJ, Mahoney PF, Russell MQ and Byers M, 2006, ABC to <C>ABC: redefining the military trauma paradigm, Emergency Medicine Journal 23(10):745 to 746 (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 1 Initial Assessment and Management (pp. 2 to 21) and chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
+- S2: Hodgetts TJ, Mahoney PF, Russell MQ and Byers M, 2006, ABC to <C>ABC: redefining the military trauma paradigm, Emergency Medicine Journal 23(10):745 to 746, doi:10.1136/emj.2006.039610 (commentary); verified 2026-12-18.
 - S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007.
 
 ## 24. Known gaps and limitations

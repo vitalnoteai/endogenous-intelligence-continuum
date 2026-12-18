@@ -98,10 +98,10 @@ If, after loss of one declared support, the function left its target in most cas
 - A55 Network reserve semantics: switching to a redundant pathway takes time and routing.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on renal function, hepatic circulation and acute kidney injury (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, vascular access (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on renal function, hepatic circulation and acute kidney injury; chapter/page not verified; verified 2026-12-18.
+- S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter, vascular access; chapter/page not verified; verified 2026-12-18.
 - S3: Kitano H, 2004, Biological robustness, Nature Reviews Genetics 5:826 to 837.
-- S4: International Electrotechnical Commission, IEC 61508-6, Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6, annex on common-cause failure (edition and page to confirm).
+- S4: International Electrotechnical Commission, IEC 61508-6:2010 (edition 2.0), Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3, annex on common-cause failure; annex and page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 "Sufficiently substitutable" has no threshold in the frozen definition, so the redundancy count depends on a profile criterion. The boundary with Degeneracy BCSO:0282 is a matter of degree of structural similarity. The frozen core has no relation for "defeated by" a common cause; moderated by is used.

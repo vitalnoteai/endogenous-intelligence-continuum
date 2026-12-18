@@ -97,8 +97,8 @@ If the failure labelled chronic resolves fully within the domain interval withou
 ## 23. Source register
 - S1: KDIGO CKD Work Group, 2013, KDIGO 2012 clinical practice guideline for the evaluation and management of chronic kidney disease, Kidney International Supplements 3(1).
 - S2: McDonagh TA et al., 2021, 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 42(36).
-- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac failure (edition and page to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter and geriatric trauma chapter (page to confirm).
+- S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 22, Cardiac Failure (page not verified); verified 2026-12-18.
+- S4: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter and geriatric trauma chapter (chapter/page not verified); verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P005.
 
 ## 24. Known gaps and limitations

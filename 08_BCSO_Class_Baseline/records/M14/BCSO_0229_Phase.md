@@ -94,7 +94,7 @@ If, in haemorrhage recordings, heart rate did not fall at the onset of pressure 
 
 ## 23. Source register
 - S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S2: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944(1), 489 to 491 (page to confirm).
+- S2: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944 vol. 1, 489 to 491 (no DOI found); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The 30 percent figure comes largely from animal and volunteer studies; anaesthesia, beta-blockade and age alter phase II. There is no relation for "has phase" from a response to its phases; the record uses part of to Trajectory instead. Phase and Stage BCSO:0127 overlap in clinical usage.

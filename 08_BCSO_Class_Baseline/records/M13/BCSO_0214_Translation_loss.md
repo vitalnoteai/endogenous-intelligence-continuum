@@ -70,8 +70,8 @@ Compressing a 500 Hz arterial waveform to one MAP value per minute in a monitori
 For source content set C_s and target content set C_t with a mapping f, loss L = C_s \ f⁻¹(C_t), itemized and typed. Where an information measure is defined, a scalar summary is H(S) − I(S; T), the source entropy not recoverable from the target; this applies only to distributional content, not to causal structure. [authoring judgment]
 
 ## 16. Parameters and ranges
-- approximate number of ICD-9-CM diagnosis codes | n_ICD9 | about 14,000 | codes | [S4, moderate]
-- approximate number of ICD-10-CM diagnosis codes | n_ICD10 | about 68,000 | codes | [S4, moderate]
+- approximate number of ICD-9-CM diagnosis codes | n_ICD9 | about 14,500 | codes | [S4, moderate]
+- approximate number of ICD-10-CM diagnosis codes | n_ICD10 | about 70,000 | codes | [S4, moderate]
 
 ## 17. Computational realization
 A `LossDeclaration` emitted by compilers and adapters (RT13, RT14 in the P015 cross-reference) for every construct not marked preserved, stored with the mapping in RT06 (event-sourced state store). RT05 (semantic validator) refuses a compiled artifact whose constructs are marked preserved without target support, and refuses downstream use that depends on a lost item. [authoring judgment]
@@ -98,11 +98,12 @@ If decisions made from translated representations with declared loss were no bet
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv (P015) and A_constraints_v2.2.csv (A12, A28, A54).
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Centers for Disease Control and Prevention and Centers for Medicare and Medicaid Services, ICD-10-CM Tabular List, chapter 18, R57 shock codes (fiscal year edition to confirm).
-- S4: Centers for Medicare and Medicaid Services, ICD-10-CM General Equivalence Mappings documentation and user's guide (edition and page to confirm).
+- S3: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM FY2027 code release (effective 1 October 2026), chapter 18 (R00 to R99), category R57 Shock, including R57.1 Hypovolemic shock; verified 2026-12-18.
+- S4: National Center for Health Statistics and Centers for Medicare and Medicaid Services, 2018, Diagnosis Code Set General Equivalence Mappings: ICD-10-CM to ICD-9-CM and ICD-9-CM to ICD-10-CM, Documentation and User's Guide, 2018 release, approximate and combination entries (pages not verified) and code set sizes, about 14,500 ICD-9-CM and about 70,000 ICD-10-CM codes (page 3); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: P015 is the predicate built for this class but its frozen source basis names only BCSO:0205, so the checker does not require this record to bind P015. The parent Quality assumes a single bearer, while loss inheres in a source-target pair. The code counts are approximate and edition-dependent.
+S4 corrected 2026-12-18: code set sizes changed from about 14,000 and about 68,000 to about 14,500 (ICD-9-CM) and about 70,000 (ICD-10-CM), per the 2018 GEMs user's guide, page 3.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

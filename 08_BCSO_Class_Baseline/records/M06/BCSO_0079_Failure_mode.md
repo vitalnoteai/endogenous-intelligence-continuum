@@ -70,7 +70,7 @@ An FMEA row for a ventilator: "loss of supply gas pressure; effect, no ventilati
 A tuple FM = (item, requirement, manner, effects, severity, detectability). Failure of item i under mode m at time t: requirement predicate Req_i(x_i(t)) = FALSE with the deviation pattern matching manner m.
 
 ## 16. Parameters and ranges
-- FMEA severity, occurrence and detection rating scale | S, O, D | 1 to 10 each, typical | ordinal | [S1, moderate]
+- FMEA severity, occurrence and detection rating scale | S, O, D | 1 to 10 each, common practice (scale in IEC 60812 not verified) | ordinal | [authoring judgment]
 
 ## 17. Computational realization
 A `FailureMode` catalogue entry, versioned, loaded by RT05 as part of the domain profile; RT07 (differential and inference engine) uses the catalogue to keep competing modes representable until excluded (A11). Each entry declares at least one observable effect so it can be discriminated. [authoring judgment]
@@ -95,13 +95,14 @@ If a system fails a declared requirement in a way that no catalogued mode for th
 - A57 Hazard primacy: high-consequence deployments must identify material failure modes and their hazards before optimization.
 
 ## 23. Source register
-- S1: IEC 60812:2018, Failure modes and effects analysis (FMEA and FMECA), International Electrotechnical Commission (clause to confirm).
+- S1: IEC 60812:2018, Failure modes and effects analysis (FMEA and FMECA), edition 3.0, International Electrotechnical Commission, 2018 (clause not verified); verified 2026-12-18.
 - S2: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the parent Information content entity makes Failure mode a description, but its subclasses Latent failure BCSO:0087, Acute failure BCSO:0088, Chronic failure BCSO:0089 and Common-cause failure BCSO:0092 are defined as failure conditions or states ("failure condition present", "persistent failure state"), which are not information entities. The hierarchy mixes type-of-failure descriptions with failure occurrences. The governed by (BCSOR:059) link stretches a governance relation to mean "defined against a requirement"; a relation "fails to satisfy" would be cleaner. The 1 to 10 rating scale is common FMEA practice and varies by organization.
+Source check 2026-12-18: the 1 to 10 severity, occurrence and detection scale could not be traced to a clause of IEC 60812:2018, so its field 16 basis was changed from [S1, moderate] to authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

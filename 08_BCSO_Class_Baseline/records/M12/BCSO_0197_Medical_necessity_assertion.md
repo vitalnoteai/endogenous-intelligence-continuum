@@ -99,7 +99,7 @@ If three-valued criterion evaluation with linked evidence did not change denial 
 
 ## 23. Source register
 - S1: Social Security Act section 1862(a)(1)(A), 42 U.S.C. 1395y(a)(1)(A).
-- S2: Centers for Medicare and Medicaid Services, Medicare Program Integrity Manual (Pub. 100-08), chapter 13, local coverage determinations (section to confirm).
+- S2: Centers for Medicare and Medicaid Services, Medicare Program Integrity Manual (Pub. 100-08), chapter 13, Local Coverage Determinations, Rev. 863, 2019, sections 13.1.1 (LCD definition and statutory authority) and 13.5.4 (reasonable and necessary provisions in LCDs); verified 2026-12-18.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: US Department of Health and Human Services Office of Inspector General, 2022, Some Medicare Advantage organization denials of prior authorization requests raise concerns about beneficiary access to medically necessary care, OEI-09-18-00260.
 

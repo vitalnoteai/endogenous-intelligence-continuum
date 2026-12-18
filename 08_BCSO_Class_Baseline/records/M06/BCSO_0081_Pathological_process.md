@@ -49,7 +49,7 @@ An instance is a process that is unfolding, with a named effect it produces, mai
 Not warranted: pathological processes are coded by specific type in clinical profiles, with no general code.
 
 ## 8. Physiological exemplar
-Ongoing haemorrhage from a solid-organ injury is a pathological process: it depletes circulating volume and red cell mass, reducing oxygen delivery, until stopped by haemostasis or surgery [S1, high]. Acute traumatic coagulopathy is a second process, driven by tissue injury and hypoperfusion, which maintains bleeding [S2, moderate].
+Ongoing haemorrhage from a solid-organ injury is a pathological process: it depletes circulating volume and red cell mass, reducing oxygen delivery, until stopped by haemostasis or surgery [S1, high]. Acute traumatic coagulopathy is a second process that sustains bleeding: in 1,088 severely injured patients it was present on arrival in about 24 percent, tracked injury severity rather than the volume of intravenous fluid given, and was associated with higher mortality (46 versus 11 percent) [S2, moderate]. That hypoperfusion drives it comes from later work not in this register [authoring judgment].
 
 ## 9. Failure and pathophysiology
 Processes that feed back on their own drivers accelerate: bleeding causes hypoperfusion, acidosis and hypothermia, which impair coagulation and increase bleeding [S3, moderate]. A reasoning failure is to treat the effect while the process continues, for example filling the circulation while bleeding is uncontrolled [S1, high].
@@ -97,15 +97,16 @@ If stopping the declared process (for example confirmed haemostasis) leaves the 
 - A14 Causal-claim burden: the link from process to effect needs a declared causal model.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S2: Brohi K, Singh J, Heron M and Coats T, 2003, Acute traumatic coagulopathy, Journal of Trauma 54(6) (page to confirm).
-- S3: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8) (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
+- S2: Brohi K, Singh J, Heron M and Coats T, 2003, Acute traumatic coagulopathy, Journal of Trauma 54(6):1127 to 1130, doi:10.1097/01.TA.0000069184.82147.06, PMID 12813333; verified 2026-12-18.
+- S3: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8):672 to 679, doi:10.1097/00005373-198208000-00004, PMID 6980992; verified 2026-12-18.
 - S4: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S5: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P009.
 
 ## 24. Known gaps and limitations
 The definition includes "damage", which no BCSO class defines; damage and dysfunction are not the same (a scar is damage with little dysfunction). The boundary with Failure mechanism BCSO:0082 (also "a causal process") rests on occurrence versus explanation and is not stated in the frozen core.
+Source check 2026-12-18: S2 (Brohi 2003) shows acute traumatic coagulopathy tied to injury severity on arrival, not to hypoperfusion; the field 8 claim was rewritten to the abstract's findings and the hypoperfusion mechanism marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

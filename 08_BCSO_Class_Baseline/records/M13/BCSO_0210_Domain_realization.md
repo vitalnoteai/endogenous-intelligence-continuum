@@ -47,7 +47,7 @@ An instance is one target-domain thing plus the assertion that it instantiates a
 Not warranted: a domain realization is the binding target itself, and it takes whatever local code its own profile assigns.
 
 ## 8. Physiological exemplar
-In the ED haemorrhage profile, mean arterial pressure realizes Regulated variable BCSO:0027; the carotid sinus and aortic arch baroreceptors realize Sensor BCSO:0029; the sympathetic outflow to heart and arterioles realizes Effector BCSO:0032 [S2, high]. Arterial-line MAP is the observed value of the realized variable, not the variable itself; an over- or under-damped transducer system distorts systolic and diastolic readings while MAP is less affected [S3, moderate].
+In the ED haemorrhage profile, mean arterial pressure realizes Regulated variable BCSO:0027; the carotid sinus and aortic arch baroreceptors realize Sensor BCSO:0029; the sympathetic outflow to heart and arterioles realizes Effector BCSO:0032 [S2, high]. Arterial-line MAP is the observed value of the realized variable, not the variable itself; an underdamped transducer system overestimates systolic and underestimates diastolic pressure, and an overdamped one does the reverse [S3, moderate].
 
 ## 9. Failure and pathophysiology
 Realizations fail when the target thing does not have the properties the class requires: for example, declaring CPU utilization a Regulated variable in a system with no controller acting on it (the class requires a target and regulation, A04). A second failure is binding the measurement in place of the state (A03): treating a heart-rate reading as "control effort" rather than one noisy observable of it, which the hemorrhage test showed fails in phase II [S4, moderate].
@@ -96,13 +96,14 @@ If a declared realization behaved, under the profile's own tests, in ways the BC
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv and A_constraints_v2.2.csv (A03, A04, A29).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation (edition and page to confirm).
-- S3: Saugel B et al., 2020, How to measure blood pressure using an arterial catheter: a systematic 5-step approach, Critical Care 24:172 (details to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure (page not verified); verified 2026-12-18.
+- S3: Saugel B, Kouz K, Meidert AS, Schulte-Uentrop L and Romagnoli S, 2020, How to measure blood pressure using an arterial catheter: a systematic 5-step approach, Critical Care 24:172, doi:10.1186/s13054-020-02859-w; verified 2026-12-18.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S5: Kundur P, 1994, Power System Stability and Control, McGraw-Hill, chapters on frequency control and load shedding (page to confirm).
+- S5: Kundur P, 1994, Power System Stability and Control, McGraw-Hill, New York, ISBN 978-0-07-035958-1; chapter Control of Active Power and Reactive Power for frequency control; load-shedding chapter and pages not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Entity or process" does not cover variables, relations or rules, which the frozen definition admits as realizers. The frozen relation set has no "instantiates" or "realizes class" relation, so the core link of a realization to its BCSO class lives only in attributes and cannot appear in the graph. S3 bibliographic details should be confirmed.
+Frozen-core finding: the parent "Entity or process" does not cover variables, relations or rules, which the frozen definition admits as realizers. The frozen relation set has no "instantiates" or "realizes class" relation, so the core link of a realization to its BCSO class lives only in attributes and cannot appear in the graph.
+S3 corrected 2026-12-18: Saugel et al. 2020 describe the systolic and diastolic errors of under- and overdamping but say nothing about mean arterial pressure; the claim that MAP is less affected was removed.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

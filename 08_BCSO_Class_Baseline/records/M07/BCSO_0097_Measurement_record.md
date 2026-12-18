@@ -106,11 +106,11 @@ If two records with identical declared quantity kind, unit, procedure, time and 
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (v4.0.1), 2019, Observation resource and vital signs profile.
-- S2: Regenstrief Institute, LOINC, codes 8867-4, 8480-6 and 8462-4 (release to confirm).
+- S2: Regenstrief Institute, LOINC version 2.83, codes 8867-4 Heart rate, 8480-6 Systolic blood pressure and 8462-4 Diastolic blood pressure, all status ACTIVE (checked against the LOINC 2.83 code system on the HL7 terminology server tx.fhir.org); verified 2026-12-18.
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S4: Burtis CA and Bruns DE (eds), Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, pre-analytical variables and lactate (edition and page to confirm).
+- S4: Burtis CA and Bruns DE (eds), 2014, Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 7th edition, Elsevier Saunders, St Louis; pre-analytical variables and lactate (chapter/page not verified); verified 2026-12-18.
 - S5: Stergiou GS et al., 2018, A universal standard for the validation of blood pressure measuring devices: AAMI/ESH/ISO collaboration statement, Hypertension 71(3):368 to 374.
-- S6: ISO 80601-2-61, Particular requirements for basic safety and essential performance of pulse oximeter equipment (edition and clause to confirm).
+- S6: ISO 80601-2-61:2017, Medical electrical equipment, Part 2-61: Particular requirements for basic safety and essential performance of pulse oximeter equipment, 2nd edition, ISO/IEC, published 2017-12 (clause not verified); verified 2026-12-18.
 - S7: JCGM 100:2008, Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM), section 6.
 - S8: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18):1726 to 1734.
 

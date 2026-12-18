@@ -99,8 +99,8 @@ If the declared hypotheses predicted the same result distribution for the action
 
 ## 23. Source register
 - S1: Monnet X et al., 2006, Passive leg raising predicts fluid responsiveness in the critically ill, Critical Care Medicine 34(5):1402 to 1407.
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and shock chapters (page to confirm).
-- S3: Raiffa H and Schlaifer R, 1961, Applied Statistical Decision Theory, Harvard University (chapter and page to confirm).
+- S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 1 Initial Assessment and Management (pp. 2 to 21) and chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
+- S3: Raiffa H and Schlaifer R, 1961, Applied Statistical Decision Theory, Boston: Division of Research, Graduate School of Business Administration, Harvard University; chapter/page not verified; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006, P007, P017.
 
 ## 24. Known gaps and limitations

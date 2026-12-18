@@ -93,13 +93,14 @@ If a variable declared homeostatically regulated drifts freely under disturbance
 - A07 Compensation distinction: in-range output may hide persisting deficit.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, regulation of arterial pressure and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; regulation of arterial pressure and circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Cannon WB, 1932, The Wisdom of the Body, W. W. Norton.
-- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, classes of haemorrhage (page to confirm).
+- S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen definition says "viable bounds" while A04 speaks of targets; the record links both Target state and Viability envelope with has target, leaving their priority to the context (A38).
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

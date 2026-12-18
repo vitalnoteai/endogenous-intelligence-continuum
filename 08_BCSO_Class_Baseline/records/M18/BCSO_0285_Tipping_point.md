@@ -49,13 +49,13 @@ An instance names the space (state, parameter or load), the variables that defin
 Not warranted: tipping points are model features with no clean external terminology code; specific physiological thresholds are coded with their measured variables.
 
 ## 8. Physiological exemplar
-Oxygen consumption is normally independent of delivery because extraction rises as delivery falls; below a critical delivery, consumption becomes delivery-dependent and anaerobic metabolism raises lactate [S1, high]. Measured critical delivery in anaesthetized patients was about 330 mL/min/m² [S2, moderate], and in critically ill patients it averaged around 4 mL/kg/min with wide individual variation [S3, low]. In haemorrhage, a second tipping point is the switch to phase II sympathoinhibition near 30 percent blood loss, when heart rate and pressure fall together [S4, moderate]; heart rate falling there is failure, not recovery. [authoring judgment]
+Oxygen consumption is normally independent of delivery because extraction rises as delivery falls; below a critical delivery, consumption becomes delivery-dependent and anaerobic metabolism raises lactate [S1, high]. Measured critical delivery in anaesthetized patients was about 330 mL/min/m² [S2, moderate], and in critically ill patients it was 3.8 ± 1.5 mL/kg/min in septic and 4.5 ± 1.3 mL/kg/min in nonseptic patients, with no significant difference between the groups [S3, moderate]. In haemorrhage, a second tipping point is the switch to phase II sympathoinhibition near 30 percent blood loss, when heart rate and pressure fall together [S4, moderate]; heart rate falling there is failure, not recovery. [authoring judgment]
 
 ## 9. Failure and pathophysiology
 Systems near a tipping point lose resilience: small perturbations take longer to decay, and variance and autocorrelation rise ("critical slowing down") [S5, moderate]. The reasoning failure is to extrapolate linear behaviour across the boundary: the gentle fall in central venous saturation above critical delivery does not predict the abrupt rise in lactate below it. A second failure is to treat a population mean as the patient's tipping point (A12). [authoring judgment]
 
 ## 10. Observables and measurement
-A tipping point is located by observing the change in dynamics (for example, the inflection in the oxygen consumption-delivery relation, or a rise in lactate in mmol/L) or anticipated from early-warning statistics on time series [S1, high] [S5, moderate]. Measuring critical delivery requires paired delivery and consumption measurements and is subject to mathematical coupling when both are derived from the same variables [S3, low].
+A tipping point is located by observing the change in dynamics (for example, the inflection in the oxygen consumption-delivery relation, or a rise in lactate in mmol/L) or anticipated from early-warning statistics on time series [S1, high] [S5, moderate]. Measuring critical delivery requires paired delivery and consumption measurements and is subject to mathematical coupling when both are derived from the same variables [authoring judgment].
 
 ## 11. Temporal behaviour
 The boundary can move: critical delivery rises with metabolic rate (fever, shivering) and the phase II switch depends on the rate of blood loss [S1, high] [S4, moderate]. Early-warning signals appear before the crossing, on the time scale of the system's slowest recovery [S5, moderate].
@@ -74,7 +74,7 @@ For dynamics dx/dt = f(x, μ), a tipping point is a parameter value μ* at which
 
 ## 16. Parameters and ranges
 - critical oxygen delivery, anaesthetized adults | DO2crit | about 330 | mL/min/m² | [S2, moderate]
-- critical oxygen delivery, critically ill adults | DO2crit_ICU | about 4 (wide variation) | mL/kg/min | [S3, low]
+- critical oxygen delivery, critically ill adults | DO2crit_ICU | 3.8 ± 1.5 (septic) to 4.5 ± 1.3 (nonseptic) | mL/kg/min | [S3, moderate]
 - blood loss at which phase II sympathoinhibition typically appears | L_phaseII | about 30 | percent of blood volume | [S4, moderate]
 
 ## 17. Computational realization
@@ -100,9 +100,9 @@ If oxygen consumption, lactate and other dynamics varied smoothly and proportion
 - A12 Uncertainty explicitness: an unknown individual tipping point is not replaced by a population mean silently.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on oxygen transport and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on oxygen transport and circulatory shock; chapter/page not verified; verified 2026-12-18.
 - S2: Shibutani K et al., 1983, Critical level of oxygen delivery in anesthetized man, Critical Care Medicine 11(8):640 to 643.
-- S3: Ronco JJ et al., 1993, Identification of the critical oxygen delivery for anaerobic metabolism in critically ill septic and nonseptic humans, JAMA 270(14):1724 to 1730 (values to confirm).
+- S3: Ronco JJ, Fenwick JC, Tweeddale MG et al., 1993, Identification of the critical oxygen delivery for anaerobic metabolism in critically ill septic and nonseptic humans, JAMA 270(14):1724 to 1730, doi:10.1001/jama.1993.03510140084034; critical delivery 3.8 ± 1.5 (septic) and 4.5 ± 1.3 (nonseptic) mL/min/kg; verified 2026-12-18.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S5: Scheffer M et al., 2009, Early-warning signals for critical transitions, Nature 461:53 to 59.
 - S6: Scheffer M et al., 2001, Catastrophic shifts in ecosystems, Nature 413:591 to 596.
@@ -110,6 +110,7 @@ If oxygen consumption, lactate and other dynamics varied smoothly and proportion
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the parent Information content entity fits a declared or estimated boundary, but the bifurcation the declaration describes is a feature of the dynamics, not an information artifact; a record may need both readings. The frozen core has no relation from a tipping point to the regimes it separates other than precedes Regime shift. Individual critical delivery is not measurable at the bedside, so the class is mostly used with population estimates.
+Source check 2026-12-18: S3 (Ronco 1993) values confirmed as 3.8 ± 1.5 (septic) and 4.5 ± 1.3 (nonseptic) mL/kg/min and the grade raised to moderate; the mathematical-coupling remark is not in the S3 abstract and is now marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

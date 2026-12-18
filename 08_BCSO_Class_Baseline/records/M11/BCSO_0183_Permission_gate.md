@@ -108,7 +108,7 @@ If fault injection showed that actions blocked by the gate were executed anyway 
 ## 23. Source register
 - S1: van der Sijs H, Aarts J, Vulto A and Berg M, 2006, Overriding of drug safety alerts in computerized physician order entry, Journal of the American Medical Informatics Association 13(2):138 to 147.
 - S2: Robinson S et al., 2018, The administration of blood components: a British Society for Haematology guideline, Transfusion Medicine 28(1):3 to 21.
-- S3: OASIS, 2013, eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, data-flow model (section to confirm).
+- S3: OASIS, 2013, eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, 22 January 2013, section 3.1 Data-flow model (policy enforcement point and policy decision point); verified 2026-12-18.
 - S4: Schneider FB, 2000, Enforceable security policies, ACM Transactions on Information and System Security 3(1):30 to 50.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P016, including runtime_crossref.
 

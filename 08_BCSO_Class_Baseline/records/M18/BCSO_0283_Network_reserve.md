@@ -100,8 +100,8 @@ If the time and quantity of products actually reaching bleeding patients were pr
 
 ## 23. Source register
 - S1: Gelman S, 2008, Venous function and central venous pressure: a physiologic approach, Anesthesiology 108(4):735 to 748.
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on venous return and blood reservoirs (edition and page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, blood replacement (page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on venous return and blood reservoirs; chapter/page not verified; verified 2026-12-18.
+- S3: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter, blood replacement; chapter/page not verified; verified 2026-12-18.
 - S4: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S5: Buldyrev SV et al., 2010, Catastrophic cascade of failures in interdependent networks, Nature 464:1025 to 1028.
 - S6: Ford LR and Fulkerson DR, 1956, Maximal flow through a network, Canadian Journal of Mathematics 8:399 to 404.

@@ -106,12 +106,12 @@ If selectively blocking a declared activity of the mechanism (for example, baror
 - A53 Scale binding: the scale is declared.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021 (published June 2020), Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, chapter 18 (Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure) and chapter 24 (Circulatory Shock and Its Treatment) (pages not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
 - S4: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734):23 to 32.
 - S5: Machamer P, Darden L and Craver CF, 2000, Thinking about mechanisms, Philosophy of Science 67(1):1 to 25.
-- S6: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter to confirm).
+- S6: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, ISBN 978-0-521-89560-6 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The frozen parent "Process or relational structure" is a disjunction, not a single upper-level class; validators cannot type-check an instance against it without a profile choice. Mechanism sits in M08 Diagnostic Reasoning although it is a world-side class, not a reasoning object; Mechanism hypothesis BCSO:0114 is the reasoning object. No BCSOR relation lets a hypothesis point to the mechanism it proposes.

@@ -94,7 +94,7 @@ If preventing or removing the declared factor before onset does not change the p
 - A48 Causal role contextuality: "etiologic" is a role relative to a declared process and model, not an intrinsic type.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, initial assessment and abdominal trauma chapters (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; initial assessment and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Rothman KJ, 1976, Causes, American Journal of Epidemiology 104(6).
 - S3: Hill AB, 1965, The environment and disease: association or causation?, Proceedings of the Royal Society of Medicine 58(5).
 

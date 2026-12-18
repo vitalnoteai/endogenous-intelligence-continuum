@@ -94,8 +94,8 @@ If blocking the declared mechanism (for example decompressing a suspected tensio
 - A14 Causal-claim burden: "causes" links need a declared causal model.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, cardiac output and venous return (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, thoracic trauma and shock chapters (page to confirm).
+- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 20, Cardiac Output, Venous Return, and Their Regulation (page not verified); verified 2026-12-18.
+- S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; thoracic trauma and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S3: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
 

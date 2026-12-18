@@ -97,7 +97,7 @@ If patients classed as partial responders had the same subsequent course as full
 - A46 Outcome realization distinction: meeting one criterion does not imply global recovery.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), Table 3-2 and section on patterns of patient response to initial fluid resuscitation; specific page not verified; verified 2026-12-18.
 - S2: Eisenhauer EA et al., 2009, New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1), European Journal of Cancer 45(2):228 to 247.
 - S3: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S4: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).

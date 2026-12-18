@@ -99,9 +99,9 @@ If a claim held equally well inside and outside a declared boundary condition, a
 
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A12, A31, A39, A56) and UBSRL_predicates_v2.2.csv (P012).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, overview of the circulation: blood flow, pressure and resistance, Poiseuille's law and Reynolds number (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance, with chapters 18 and 19 for reflex versus renal time scales (page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, pitfalls in elderly, beta-blocked and paced patients (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, confounding factors in elderly, beta-blocked and paced patients (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: "Boundary condition" collides with the mathematical term (values fixed on a domain boundary for a differential equation); the frozen definition means a validity limit. The frozen relations have no "explained by" link from a counterexample to the condition that accounts for it, so that relation is held only in attributes.

@@ -106,7 +106,7 @@ If assessments that declared comparator, value model and horizon gave decisions 
 - S1: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734):23 to 32.
 - S2: CRASH-2 collaborators (Roberts I et al.), 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S4: Hernán MA and Robins JM, Causal Inference: What If, 2020, Chapman and Hall/CRC (chapter and page to confirm).
+- S4: Hernán MA and Robins JM, Causal Inference: What If, 2020, Chapman and Hall/CRC, Boca Raton (chapter/page not verified); bibliographic details not web-verified on 2026-12-18 (search budget exhausted); flagged for a later check.
 - S5: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 
 ## 24. Known gaps and limitations

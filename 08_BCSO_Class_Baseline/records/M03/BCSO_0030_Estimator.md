@@ -91,7 +91,7 @@ If the estimator's outputs are no better than a constant guess at predicting the
 - A39 Model-error allowance: out-of-distribution inputs are flagged.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, classes of haemorrhage (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: Mutschler M et al., 2013, A critical reappraisal of the ATLS classification of hypovolaemic shock: does it really reflect clinical reality?, Resuscitation 84(3).
 - S4: Abur A and Exposito AG, 2004, Power System State Estimation: Theory and Implementation, Marcel Dekker.

@@ -50,7 +50,7 @@ An instance has a before state where P002 Compensated held, an after state where
 Not warranted: "decompensated shock" is a clinical phrase without a single agreed code matching this transition class.
 
 ## 8. Physiological exemplar
-In haemorrhage beyond about 30 percent of blood volume (ATLS class III to IV), systolic pressure falls [S1, high]. In conscious mammals the fall is often abrupt: a sympathoinhibitory, vagally mediated phase II begins near 30 percent loss, with bradycardia or a fall in heart rate, loss of vasoconstriction and hypotension [S2, moderate]. Barcroft and colleagues showed the same pattern in human volunteers after venesection: fainting with slowing of the heart and forearm vasodilation [S3, moderate].
+In haemorrhage beyond about 30 percent of blood volume (ATLS class III to IV), systolic pressure falls [S1, high]. In conscious mammals the fall is often abrupt: a sympathoinhibitory phase II begins near 30 percent loss, with relative or absolute bradycardia, withdrawal of sympathetic vasoconstrictor drive and a profound fall in arterial pressure [S2, moderate]. Barcroft and colleagues showed the same pattern in human volunteers after venesection: fainting with slowing of the heart and forearm vasodilation [S3, moderate].
 
 ## 9. Failure and pathophysiology
 Causes: saturation of effectors, exhaustion of mediators, reflex switching (phase II), blockade (anaesthetic induction, beta blockade), and positive feedback (coronary hypoperfusion weakening the heart, acidosis reducing vascular tone) [S2, moderate] [S4, high]. The reasoning failure found in the case test: at phase II heart rate falls (in the synthetic case from 128 to 88 beats/min) while pressure collapses, so a heart-rate-only effort measure reads "effort down" at the onset of decompensation. Detection must key on the regulated function and multi-channel effort, not on heart rate. [authoring judgment]
@@ -62,7 +62,7 @@ Fall of MAP below target (mmHg), systolic below about 90 mmHg, falling or parado
 Can be abrupt (minutes, reflex switch) or gradual (hours, exhaustion). Below the regime boundary it may become irreversible, so recovery does not simply retrace the path (A56) [S4, high].
 
 ## 12. Clinical reasoning use
-Question: has compensation failed, and why? The error from ignoring the class is reading a falling heart rate in a bleeding patient as improvement. In the trauma setting a relative bradycardia with hypotension is a sign of severe, not resolving, haemorrhage [S2, moderate].
+Question: has compensation failed, and why? The error from ignoring the class is reading a falling heart rate in a bleeding patient as improvement. In conscious mammals a relative bradycardia with hypotension marks severe hypovolaemia (about 30 percent loss), not resolution [S2, moderate]; carrying this to the trauma bay is an extrapolation [authoring judgment].
 
 ## 13. Intervention and pharmacological evidence
 Haemorrhage control and balanced blood-product resuscitation, with activation of a massive transfusion protocol [Evidence: guideline] [S1, high]. In PROPPR, 1:1:1 versus 1:1:2 plasma:platelet:red cell ratios did not differ in 24-hour or 30-day mortality, but 1:1:1 achieved haemostasis more often and reduced deaths from exsanguination at 24 hours [Evidence: RCT] [S6, high].
@@ -102,15 +102,16 @@ If, in monitored haemorrhage, function loss occurred without any prior period in
 - A56 Regime awareness: across this transition, dynamics are not assumed reversible.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
-- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944(1), 489 to 491 (page to confirm).
-- S4: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock, progressive and irreversible shock (edition and page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
+- S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
+- S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 243(6294):489 to 491, doi:10.1016/S0140-6736(00)74173-0; verified 2026-12-18.
+- S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock, progressive and irreversible shock (chapter/page not verified); verified 2026-12-18.
 - S5: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
 - S6: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5).
 - S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P004.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S2 (Schadt and Ludbrook 1991) does not state vagal mediation of phase II; fields 8 and 12 reworded to its terms, and the trauma-bay extrapolation in field 12 marked authoring judgment. S3 (Barcroft et al. 1944) was matched by title, journal metadata and the companion 1945 J Physiol paper; its full text was not read.
 Finding from the case test: P004 detection in the gate run keyed on function leaving target, which works; but the effort proxy (heart rate) inverts at the same moment, so P003 flips to FALSE at decompensation. The frozen P003 has no clause stating that strain does not end by failing. "Can no longer" implies a capacity judgment the transition record alone cannot verify.
 
 ## 25. Status and claim maturity

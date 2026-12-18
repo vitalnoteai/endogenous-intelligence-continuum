@@ -94,9 +94,9 @@ If a profile could compare and threshold values safely using dimension alone, wi
 - A43 Unit compatibility: comparison and arithmetic require compatible kinds.
 
 ## 23. Source register
-- S1: JCGM 200:2012, International vocabulary of metrology (VIM), 3rd edition, entries 1.2 kind of quantity and 1.7 quantity dimension (entries to confirm).
-- S2: QUDT.org, Quantities, Units, Dimensions and Types ontology, QuantityKind vocabulary (version to confirm).
-- S3: Regenstrief Institute, LOINC Users' Guide, property axis (version to confirm).
+- S1: JCGM 200:2012, International vocabulary of metrology, basic and general concepts and associated terms (VIM), 3rd edition, entries 1.2 kind of quantity and 1.7 quantity dimension. Verified 2026-12-18.
+- S2: QUDT.org, Quantities, Units, Dimensions and Data Types (QUDT) ontologies, Quantity Kinds vocabulary, release 2.1, qudt.org. Verified 2026-12-18.
+- S3: Regenstrief Institute, LOINC Users' Guide, online edition at loinc.org (section "Major parts of a LOINC term"); release version not pinned, property axis. Verified 2026-12-18.
 - S4: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? Critical Care 17(4):R172.
 - S5: Hébert PC et al., 1999, A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care, New England Journal of Medicine 340(6):409 to 417.
 - S6: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.

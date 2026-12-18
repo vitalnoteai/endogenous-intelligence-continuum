@@ -102,8 +102,8 @@ If authorization records that carry rule versions, evidence links and reasons sh
 
 ## 23. Source register
 - S1: 45 CFR 162.1302, standards for referral certification and authorization transaction; ASC X12 278 implementation guide 005010X217.
-- S2: HL7 International Da Vinci Project, Prior Authorization Support (PAS) implementation guide (version to confirm).
-- S3: Centers for Medicare and Medicaid Services, 2024, Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Advancing Interoperability and Improving Prior Authorization Processes (CMS-0057-F), Federal Register 89 (page to confirm).
+- S2: HL7 International Da Vinci Project, Prior Authorization Support (PAS) implementation guide STU 2 (version 2.2.1, 2026), FHIR R4; verified 2026-12-18.
+- S3: Centers for Medicare and Medicaid Services, 2024, Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Advancing Interoperability and Improving Prior Authorization Processes (CMS-0057-F), Federal Register 89, 8758 to 8988, 8 February 2024, document 2024-00895; verified 2026-12-18.
 - S4: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd, and 42 CFR 489.24(d)(4), delay in examination or treatment.
 - S5: US Department of Health and Human Services Office of Inspector General, 2022, Some Medicare Advantage organization denials of prior authorization requests raise concerns about beneficiary access to medically necessary care, OEI-09-18-00260.
 

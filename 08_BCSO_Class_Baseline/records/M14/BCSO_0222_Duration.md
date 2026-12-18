@@ -47,7 +47,7 @@ An instance names a bearer (process, state or intervention), a length of time wi
 Not warranted: duration is a generic quantity whose unit would bind through a units profile such as UCUM, which the unit-of-measure record owns, not this class.
 
 ## 8. Physiological exemplar
-Duration of hypotension carries risk beyond its depth: in non-cardiac surgery, intraoperative mean arterial pressure under 55 mmHg was associated with acute kidney injury and myocardial injury, with risk rising with the time spent below that level, even for short exposures [S1, moderate]. In haemorrhage, the duration of hypoperfusion is what the oxygen debt and lactate integrate [S2, high].
+Duration of hypotension carries risk beyond its depth: in non-cardiac surgery, intraoperative mean arterial pressure under 55 mmHg was associated with acute kidney injury and myocardial injury, with risk rising with the time spent below that level, even for short exposures [S1, moderate]. In haemorrhage, the duration of hypoperfusion is what the oxygen debt and lactate integrate [S2, moderate].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when depth is judged without duration (a brief dip and a prolonged plateau at the same nadir are not equivalent) and when cumulative and contiguous durations are mixed [S1, moderate] [authoring judgment]. Durations also fail when their ends are censored and the censored value is read as the full value. [authoring judgment]
@@ -97,10 +97,11 @@ If outcome risk in a validated cohort depended only on nadir and not on time bel
 
 ## 23. Source register
 - S1: Walsh M et al., 2013, Relationship between intraoperative mean arterial pressure and clinical outcomes after noncardiac surgery: toward an empirical definition of hypotension, Anesthesiology 119(3), 507 to 515.
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 The surgical hypotension evidence is observational and from a different setting than trauma; transfer to haemorrhage is by analogy. Overlap with Intervention duration BCSO:0142 is by design (subclass by meaning) but the frozen core gives it parent Temporal specification rather than Duration, so the subclass link is not formal; reported as a frozen-core finding.
+Source check 2026-12-18: Guyton and Hall (S2) does not frame lactate as integrating hypoperfusion duration in those terms; grade lowered from high to moderate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

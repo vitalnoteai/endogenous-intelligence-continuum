@@ -96,8 +96,8 @@ If cutting the declared interactions (for example, pharmacological baroreflex bl
 - A54 Aggregation transparency: its higher-scale representation names a rule that includes interactions.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, chapters on arterial pressure regulation (edition and page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, chapters on arterial pressure regulation; chapter/page not verified; verified 2026-12-18.
+- S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter; chapter/page not verified; verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: Anderson PW, 1972, More is different, Science 177(4047):393 to 396.
 - S5: Bedau MA, 1997, Weak emergence, Philosophical Perspectives 11:375 to 399.

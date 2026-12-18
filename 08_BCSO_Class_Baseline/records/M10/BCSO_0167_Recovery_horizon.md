@@ -97,13 +97,13 @@ If recovery declared at the end of this horizon is followed by relapse or deteri
 - A34 Semantic determinacy: the horizon has an anchor, unit and length.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, haemorrhage and red cell chapters (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1):1 to 138.
 - S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005 and P009.
 
 ## 24. Known gaps and limitations
-The definition covers "recovery or stability", so the same class serves Stabilization BCSO:0156 intervals, which may need shorter horizons. The 3-to-5 time-constant rule is authoring judgment. The KDIGO acute kidney disease interval is from later KDIGO consensus work as well as the 2012 guideline; confirm the exact source.
+The definition covers "recovery or stability", so the same class serves Stabilization BCSO:0156 intervals, which may need shorter horizons. The 3-to-5 time-constant rule is authoring judgment. The KDIGO acute kidney disease interval is cited here to the 2012 guideline (S2); later KDIGO consensus work also uses it, and the exact table and page in the guideline are not verified.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

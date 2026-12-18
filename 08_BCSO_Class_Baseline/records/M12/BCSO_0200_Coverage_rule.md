@@ -96,8 +96,8 @@ If computable, versioned coverage rules evaluated at ordering time did not reduc
 - A35 Version provenance: the rule version used in adjudication is identifiable later.
 
 ## 23. Source register
-- S1: Social Security Act section 1869(f)(1)(B), national coverage determination; Centers for Medicare and Medicaid Services, Medicare Program Integrity Manual (Pub. 100-08), chapter 13, local coverage determinations (section to confirm).
-- S2: HL7 International Da Vinci Project, Coverage Requirements Discovery (CRD) and Documentation Templates and Rules (DTR) implementation guides (version to confirm).
+- S1: Social Security Act section 1869(f)(1)(B), definition of national coverage determination, and section 1869(f)(2)(B), definition of local coverage determination (42 U.S.C. 1395ff); Centers for Medicare and Medicaid Services, Medicare Program Integrity Manual (Pub. 100-08), chapter 13, Local Coverage Determinations, Rev. 863, 2019, sections 13.1.1 (LCD definition and statutory authority) and 13.5.4 (reasonable and necessary provisions in LCDs); verified 2026-12-18.
+- S2: HL7 International Da Vinci Project, Coverage Requirements Discovery (CRD) implementation guide STU 2.2 (version 2.2.1, 2026) and Documentation Templates and Rules (DTR) implementation guide STU 2.2 (version 2.2.0, 2026), FHIR R4; verified 2026-12-18.
 - S3: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd, and 42 CFR 489.24(d)(4), delay in examination or treatment.
 
 ## 24. Known gaps and limitations

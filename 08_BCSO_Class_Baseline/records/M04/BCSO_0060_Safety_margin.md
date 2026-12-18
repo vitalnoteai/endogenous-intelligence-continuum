@@ -45,7 +45,7 @@ A relational quality: a distance in state space between a current state and a de
 Not warranted: Safety margin is a neutral derived quality, and no clinical terminology codes margins apart from the variables they are computed on.
 
 ## 8. Physiological exemplar
-Resting oxygen delivery of about 1000 mL/min (about 14 mL/kg/min in a 70 kg adult) against a critical delivery estimated around 4 mL/kg/min gives a margin of roughly threefold [S1, high] [S2, low]. In haemorrhage, the margin in blood volume is the distance from the current loss to the 30 to 40 percent range at which compensation commonly fails [S3, high].
+Resting oxygen delivery of about 1000 mL/min (about 14 mL/kg/min in a 70 kg adult) against a critical delivery estimated at about 3.8 to 4.5 mL/kg/min gives a margin of roughly three- to fourfold [S1, high] [S2, low]. In haemorrhage, the margin in blood volume is the distance from the current loss to the 30 to 40 percent range at which compensation commonly fails [S3, high].
 
 ## 9. Failure and pathophysiology
 Near the boundary, compensation saturates and small further losses produce large falls in pressure, so a margin that looks moderate can vanish abruptly; across a tipping point the return path may differ from the path in (A56) [S3, high] [authoring judgment].
@@ -63,16 +63,16 @@ The margin shrinks as loss continues and as the boundary moves inward with hypot
 In bleeding trauma patients without brain injury, guidelines recommend a target systolic pressure of about 80 to 90 mmHg until major bleeding is stopped, a deliberate trade of pressure margin for reduced bleeding [Evidence: guideline] [S5, moderate].
 
 ## 14. Non-biological realization
-Engineering safety factor, the ratio of failure load to working load [S6, low]. Mapping kind: structural; TM0.
+Engineering safety factor, the ratio of capacity to load (for a structure, failure load to working load); most engineered and biological components fall between about 1.2 and 10 [S6, moderate]. Mapping kind: structural; TM0.
 
 ## 15. Mathematical representation
 m(t) = d(x(t), ∂K), the distance from state x(t) to the boundary ∂K of envelope K under a declared metric, or the ratio form m = x_crit / x(t); trend dm/dt; a probability-of-crossing form P(x(t+H) ∉ K) when uncertainty is material.
 
 ## 16. Parameters and ranges
 - resting oxygen delivery per kg, adult | DO2_rest | about 13 to 15 | mL/kg/min | [S1, high]
-- critical oxygen delivery, critically ill | DO2_crit | about 4 | mL/kg/min | [S2, low]
+- critical oxygen delivery, critically ill | DO2_crit | about 3.8 to 4.5 | mL/kg/min | [S2, low]
 - target systolic pressure during uncontrolled bleeding | SBP_target | about 80 to 90 | mmHg | [S5, moderate]
-- typical biological safety factors | SF | about 1.2 to 10 | dimensionless | [S6, low]
+- typical safety factors, engineered and biological components | SF | about 1.2 to 10 | dimensionless | [S6, moderate]
 
 ## 17. Computational realization
 A derived value computed by RT05 (semantic validator) from the state in RT06 (event-sourced state store) and the envelope; RT11 (monitor) raises an obligation when margin or its trend crosses a profile threshold; RT09 (assurance kernel) refuses actions whose expected effect leaves a margin below the profile minimum, and refuses to treat an UNKNOWN margin as adequate. [authoring judgment]
@@ -96,16 +96,17 @@ If patients with smaller computed margins cross the boundary no more often or so
 - A56 Regime awareness: near a tipping point the margin does not imply reversible dynamics.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, oxygen transport chapter (edition and page to confirm).
-- S2: Ronco JJ et al., 1993, Identification of the critical oxygen delivery for anaerobic metabolism in critically ill septic and nonseptic humans, JAMA 270(14) (page to confirm).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport chapter (chapter/page not verified); verified 2026-12-18.
+- S2: Ronco JJ et al., 1993, Identification of the critical oxygen delivery for anaerobic metabolism in critically ill septic and nonseptic humans, JAMA 270(14):1724-1730, doi:10.1001/jama.1993.03510140084034; critical DO2 3.8 ± 1.5 (septic) and 4.5 ± 1.3 (nonseptic) mL/min/kg, critical extraction ratio 0.61 and 0.59, n = 18 during withdrawal of life support; verified 2026-12-18.
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
 - S4: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S6: Diamond JM, 2002, Quantitative evolutionary design, Journal of Physiology 542(Pt 2) (page to confirm).
+- S6: Diamond J, 2002, Quantitative evolutionary design, Journal of Physiology 542(Pt 2):337-345, doi:10.1113/jphysiol.2002.018366; safety factor defined as capacity/load, about 1.2 to 10 for most engineered and biological components; verified 2026-12-18.
 - S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P003.
 
 ## 24. Known gaps and limitations
 The critical oxygen delivery value is population- and method-dependent and graded low. The frozen definition allows margins from state or from load, which need different metrics; a profile must declare which.
+Source check 2026-12-18: S2 (Ronco 1993) group means are 3.8 and 4.5 mL/kg/min, so DO2_crit is now stated as 3.8 to 4.5 and the margin as three- to fourfold; S6 (Diamond 2002) defines the safety factor as capacity/load and its 1.2-10 range covers engineered and biological components, grade raised to moderate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

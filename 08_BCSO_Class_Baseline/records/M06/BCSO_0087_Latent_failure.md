@@ -94,10 +94,10 @@ If raising demand or applying the exposing test never produces the predicted man
 - A12 Uncertainty explicitness: an untested item is UNKNOWN, not working.
 
 ## 23. Source register
-- S1: Blow O, Magliore L, Claridge JA, Butler K and Young JS, 1999, The golden hour and the silver day: detection and correction of occult hypoperfusion within 24 hours improves outcome from major trauma, Journal of Trauma 47(5) (page to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S1: Blow O, Magliore L, Claridge JA, Butler K and Young JS, 1999, The golden hour and the silver day: detection and correction of occult hypoperfusion within 24 hours improves outcome from major trauma, Journal of Trauma 47(5):964 to 969, doi:10.1097/00005373-199911000-00028, PMID 10568731; verified 2026-12-18.
+- S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Reason J, 2000, Human error: models and management, BMJ 320(7237).
-- S4: IEC 61508-6:2010, Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6, Annex B (clause to confirm).
+- S4: IEC 61508-6:2010, Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3, edition 2.0, International Electrotechnical Commission, 2010; Annex B, B.3, where the channel equivalent mean down time for dangerous undetected failures is T1/2 + MRT (page not verified; edition 2.0 is current, edition 3 expected about 2027); verified 2026-12-18.
 - S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P009.
 
 ## 24. Known gaps and limitations

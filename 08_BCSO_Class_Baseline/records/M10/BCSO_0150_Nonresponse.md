@@ -103,15 +103,15 @@ If cases labelled nonresponse under this record's rules were no more likely, on 
 - A46 Outcome realization distinction: nonresponse is an assessment, separate from the observed response and from the criterion.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), Table 3-2 and section on patterns of patient response to initial fluid resuscitation; specific page not verified; verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
-There is no frozen class for implementation failure, which the definition excludes by requiring adequate exposure; profiles need somewhere to put it. "Meaningful" in the definition is not operationalized; it must come from the response criterion. ATLS 10th edition reduced emphasis on large crystalloid volumes; the 1 L figure should be confirmed against the edition in use.
+There is no frozen class for implementation failure, which the definition excludes by requiring adequate exposure; profiles need somewhere to put it. "Meaningful" in the definition is not operationalized; it must come from the response criterion. ATLS 10th edition gives the usual initial warmed isotonic bolus as 1 liter for adults and 20 mL/kg for children under 40 kg (chapter 3); other editions or local protocols may differ.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

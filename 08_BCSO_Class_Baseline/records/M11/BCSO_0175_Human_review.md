@@ -60,7 +60,7 @@ Automation bias: reviewers accept automated output without independent verificat
 Review latency (minutes), modification and rejection rate (proportion of items), and proportion of reviews in which the basis was opened are observable from logs [authoring judgment]. A modification rate near zero is consistent either with a very accurate source or with rubber-stamping, so it cannot be read alone [S3, moderate].
 
 ## 11. Temporal behaviour
-Review takes time, and the item may become stale while it waits. In acute haemorrhage the decision horizon is minutes, so pre-authorized protocol actions with retrospective review are used instead of prospective review for every step [S4, high]. [authoring judgment]
+Review takes time, and the item may become stale while it waits. In acute haemorrhage the decision horizon is minutes, and ATLS directs early activation of a massive transfusion protocol in patients likely to need it [S4, moderate]; using such pre-authorized protocol actions with retrospective review instead of prospective review for every step is an inference from that. [authoring judgment]
 
 ## 12. Clinical reasoning use
 Question: has a qualified human, who saw the basis, approved this before it became authoritative? In the emergency department, a decision-support suggestion to activate massive transfusion (for example from an ABC score of 2 or more) is reviewed by the team leader, who also weighs mechanism, response to initial fluids and FAST findings [S5, moderate]. Ignoring the class means automated output becomes authoritative state silently, which A33 forbids.
@@ -103,7 +103,7 @@ If, across audited items, reviewer verdicts are statistically independent of whe
 - S1: European Union, 2024, Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14, Human oversight.
 - S2: US Food and Drug Administration, 2022, Clinical Decision Support Software: Guidance for Industry and Food and Drug Administration Staff, September 2022 (criterion on independent review of the basis).
 - S3: Goddard K, Roudsari A and Wyatt JC, 2012, Automation bias: a systematic review of frequency, effect mediators, and mitigators, Journal of the American Medical Informatics Association 19(1):121 to 127.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 - S5: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352.
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P016.
 

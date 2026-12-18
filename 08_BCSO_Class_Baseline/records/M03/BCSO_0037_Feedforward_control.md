@@ -48,10 +48,10 @@ Central command at exercise onset: heart rate and ventilation rise before metabo
 Feedforward is only as good as its prediction; wrong predictions produce unneeded action (anticipatory tachycardia without demand) or none when needed. [authoring judgment]
 
 ## 10. Observables and measurement
-Identified by response preceding measurable error, for example heart rate rising within a second of voluntary exercise onset before blood gases change [S1, high].
+Identified by response preceding measurable error, for example heart rate and arterial pressure rising at the onset of voluntary exercise, before blood gases change [S1, high].
 
 ## 11. Temporal behaviour
-Leads the disturbance by its lead time; in exercise, under a second [S1, high].
+Leads the disturbance by its lead time; in exercise, the response begins at or immediately after onset, within seconds [S1, moderate].
 
 ## 12. Clinical reasoning use
 Clinical feedforward is activating a massive transfusion protocol on predicted need rather than waiting for laboratory evidence of loss; scores such as shock index support that prediction [S2, moderate].
@@ -88,13 +88,14 @@ If anticipatory actions occur no earlier than feedback actions would have, there
 - A39 Model-error allowance: predictive control must represent model inadequacy.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, regulation during exercise (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; regulation during exercise (chapter/page not verified); verified 2026-12-18.
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734).
 - S4: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
 The frozen parent "Control process" is not among the 300 classes even though Controller and Control action are.
+Source check 2026-12-18: the sub-second lead time attributed to Guyton and Hall (S1) could not be confirmed; fields 10 and 11 softened to onset within seconds.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

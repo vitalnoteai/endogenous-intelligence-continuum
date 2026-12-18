@@ -63,7 +63,7 @@ Question: does the average effect apply to this patient, given their characteris
 Guidance for tranexamic acid in bleeding trauma patients emphasizes early administration, within 3 hours of injury, reflecting effect modification by time [Evidence: guideline] [S6, moderate]. The timing analysis that motivated this was exploratory within a randomized trial [Evidence: RCT] [S2, moderate].
 
 ## 14. Non-biological realization
-In an online experiment, a new interface helps new users and slightly harms expert users, so user tenure modifies the treatment effect; heterogeneous-treatment-effect analysis is standard practice [S7, moderate]. Mapping kind: identity/reuse.
+In an online experiment, a new interface helps new users and slightly harms expert users, so user tenure modifies the treatment effect; checking treatment effects by segment is a recommended trustworthiness check [S7, moderate]. Mapping kind: identity/reuse.
 
 ## 15. Mathematical representation
 V modifies the effect of A on Y on the difference scale if E[Y^{a} − Y^{a′} | V = v] varies with v; on the ratio scale if E[Y^{a} | V = v] / E[Y^{a′} | V = v] varies with v [S1, high]. The conditional average treatment effect τ(v) is the function to estimate. [S1, high]
@@ -96,16 +96,17 @@ If a preregistered replication found no difference in tranexamic acid effect acr
 - A50 Transportability burden: differences in modifier distribution between populations are the main reason effects fail to transport, so transport assumptions must address them.
 
 ## 23. Source register
-- S1: VanderWeele TJ, 2015, Explanation in Causal Inference: Methods for Mediation and Interaction, Oxford University Press (part on interaction and effect modification; page to confirm).
-- S2: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
+- S1: VanderWeele TJ, 2015, Explanation in Causal Inference: Methods for Mediation and Interaction, Oxford University Press, parts on interaction and effect modification; chapter/page not verified. Verified 2026-12-18.
+- S2: CRASH-2 collaborators (Roberts I, Shakur H et al.), 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101, doi:10.1016/S0140-6736(11)60278-X. Verified 2026-12-18.
 - S3: VanderWeele TJ and Robins JM, 2007, Four types of effect modification: a classification based on directed acyclic graphs, Epidemiology 18(5), 561 to 568.
-- S4: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
+- S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, chapter 3, Shock (page not verified). Verified 2026-12-18.
 - S5: Sun X, Briel M, Walter SD and Guyatt GH, 2010, Is a subgroup effect believable? Updating criteria to evaluate the credibility of subgroup analyses, BMJ 340, c117.
-- S6: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23, 98 (recommendation numbering to confirm).
-- S7: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (chapter on heterogeneous treatment effects; page to confirm).
+- S6: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23, article 98 (recommendation number not verified). Verified 2026-12-18.
+- S7: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 3, Twyman's Law and Experimentation Trustworthiness, section Segment Differences (p. 52). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: BCSOR:084 has causal role has range "Information content entity", but the role classes themselves are Causal variables, not information content entities; links here target Causal model BCSO:0117 as the place the role is declared. The CRASH-2 subgroup values are from an exploratory analysis and graded moderate. Relation wished: "modifies" from a variable to an effect (the inverse of BCSOR:027).
+Source check 2026-12-18: S7 (Kohavi et al.) has no chapter on heterogeneous treatment effects; it is re-pointed to the Segment Differences section of chapter 3, and the claim it supports is softened from "standard practice" to a recommended check.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

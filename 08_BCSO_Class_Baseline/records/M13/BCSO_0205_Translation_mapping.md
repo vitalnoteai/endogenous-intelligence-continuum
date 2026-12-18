@@ -117,9 +117,9 @@ If mappings that pass P012 for a declared use failed in that use as often as map
 - S1: BCSO-UBSRL RC-2.2 frozen release, Mapping_kinds_v2.2.csv, TM_levels_v2.2.csv and A_constraints_v2.2.csv (A28, A31, A35, A59).
 - S2: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P012 and P015.
 - S3: Matentzoglu N et al., 2022, A Simple Standard for Sharing Ontological Mappings (SSSOM), Database (Oxford) 2022:baac035.
-- S4: HL7 International, FHIR R5 specification, ConceptMap resource (section to confirm).
-- S5: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, nervous regulation of the circulation, baroreceptor reflex (edition and page to confirm).
-- S6: Kundur P, 1994, Power System Stability and Control, McGraw-Hill, chapter on frequency and automatic generation control (page to confirm).
+- S4: HL7 International, 2023, FHIR Release 5 (5.0.0), ConceptMap resource, group.element.target (section number not verified); verified 2026-12-18.
+- S5: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure (page not verified); verified 2026-12-18.
+- S6: Kundur P, 1994, Power System Stability and Control, McGraw-Hill, New York, ISBN 978-0-07-035958-1; chapter Control of Active Power and Reactive Power, frequency and automatic generation control (page not verified); verified 2026-12-18.
 - S7: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 
 ## 24. Known gaps and limitations

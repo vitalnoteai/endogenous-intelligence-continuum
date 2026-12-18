@@ -65,7 +65,7 @@ Hours to days for nitrates and catecholamines; partially reversible after a drug
 Question: is the falling response tolerance, or something new (worsening disease, wrong diagnosis)? The class guards against assuming tolerance by default. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
-A daily nitrate-free interval limits nitrate tolerance [Evidence: expert consensus] [S1, moderate]. In catecholamine-refractory vasodilatory shock, adding vasopressin, which acts on a different receptor, can restore pressure response [Evidence: mechanistic] [S2, moderate].
+A daily nitrate-free interval limits nitrate tolerance [Evidence: expert consensus] [S1, moderate]. In catecholamine-refractory vasodilatory shock, vasopressin, acting through its own vascular smooth-muscle receptor rather than adrenergic receptors, raises arterial pressure and potentiates the vasoconstrictor effect of noradrenaline [Evidence: mechanistic] [S2, moderate].
 
 ## 14. Non-biological realization
 Alarm fatigue in an operations team, where repeated alerts draw weaker responses. Mapping kind: heuristic; TM0. [authoring judgment]
@@ -99,10 +99,11 @@ If the response did not recover after a drug-free interval and the dose-response
 
 ## 23. Source register
 - S1: Münzel T, Daiber A and Mülsch A, 2005, Explaining the phenomenon of nitrate tolerance, Circulation Research 97(7).
-- S2: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8).
-- S3: Rang HP et al., Rang and Dale's Pharmacology, drug-receptor interactions and tolerance (edition and page to confirm).
+- S2: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8):588 to 595, doi:10.1056/NEJMra002709; verified 2026-12-18.
+- S3: Rang HP, Dale MM, Ritter JM and Flower RJ, 2007, Rang and Dale's Pharmacology, 6th edition, Churchill Livingstone (Elsevier), Edinburgh; chapter How drugs act: general principles, drug-receptor interactions and tolerance (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
+Source check 2026-12-18: S2 (Landry and Oliver 2001) supports a pressor effect and noradrenaline potentiation by vasopressin, not restoration of a pressure response as such; field 13 reworded.
 The M03 Sensor record originally linked baroreceptor resetting to this class (now corrected to Trend BCSO:0223); resetting is better described as adaptation (BCSO:0064), since it shifts the operating point rather than requiring higher intensity for the same effect. The frozen parent System quality fits poorly for drug-specific tolerance, which is a property of an input-system pair.
 
 ## 25. Status and claim maturity

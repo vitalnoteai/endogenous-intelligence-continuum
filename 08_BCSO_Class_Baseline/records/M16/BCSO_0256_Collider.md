@@ -45,7 +45,7 @@ An instance is a common effect on a path: "arrived at hospital alive" is influen
 Not warranted: collider status is a structural property of a path in a stated model, and no clinical terminology codes variables by path structure.
 
 ## 8. Physiological exemplar
-In trauma research, studies restricted to patients who reached the emergency department alive or who survived long enough to be transfused condition on a variable influenced by both injury severity and early interventions; by the structural account of selection bias this can induce spurious association between them [S1, high] [authoring judgment]. In massive-transfusion registries, receiving a high plasma ratio required surviving long enough to receive it, so survival time is on a collider-like path that inflated apparent benefit [S3, moderate].
+In trauma research, studies restricted to patients who reached the emergency department alive or who survived long enough to be transfused condition on a variable influenced by both injury severity and early interventions; by the structural account of selection bias this can induce spurious association between them [S1, high] [authoring judgment]. In massive-transfusion registries, receiving a high plasma ratio required surviving long enough to receive it, which inflated the apparent benefit [S3, moderate]; reading survival time as lying on a collider-like path is an interpretation the source does not state [authoring judgment].
 
 ## 9. Failure and pathophysiology
 The reasoning failure is adjusting for or restricting on everything that "might matter". Adjusting for a post-injury variable caused both by the exposure and by an unmeasured determinant of the outcome induces association where none exists [S1, high]. The "obesity paradox" and similar paradoxes in selected cohorts are commonly explained in part by collider stratification [S4, moderate].
@@ -96,12 +96,13 @@ If restricting haemorrhage analyses to survivors-to-admission produced the same 
 ## 23. Source register
 - S1: Hernán MA, Hernández-Díaz S and Robins JM, 2004, A structural approach to selection bias, Epidemiology 15(5), 615 to 625.
 - S2: Cole SR et al., 2010, Illustrating bias due to conditioning on a collider, International Journal of Epidemiology 39(2), 417 to 420.
-- S3: Snyder CW et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 362.
-- S4: Banack HR and Kaufman JS, 2014, The obesity paradox: understanding the effect of obesity on mortality among individuals with cardiovascular disease, Preventive Medicine 62, 96 to 102 (page to confirm).
-- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (section 1.2.3, d-separation; page to confirm).
+- S3: Snyder CW, Weinberg JA, McGwin G et al., 2009, The relationship of blood product ratio to mortality: survival benefit or survival bias?, Journal of Trauma 66(2), 358 to 364 including published discussion, doi:10.1097/TA.0b013e318196c3ac, PMID 19204508. Verified 2026-12-18.
+- S4: Banack HR and Kaufman JS, 2014, The obesity paradox: understanding the effect of obesity on mortality among individuals with cardiovascular disease, Preventive Medicine 62, 96 to 102, doi:10.1016/j.ypmed.2014.02.003. Verified 2026-12-18.
+- S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, section 1.2.3, The d-Separation Criterion (p. 16). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: collider status is path-relative, so a subclass of Causal variable cannot express it fully; the record stores the path. Role subclassing is in tension with A48. The survival-bias exemplar mixes immortal-time bias and collider stratification, which are related but not identical. Relation wished: "conditioned on in" from a variable to an analysis.
+Source check 2026-12-18: Snyder 2009 (S3) describes survival bias, not collider stratification; the collider reading is now marked authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

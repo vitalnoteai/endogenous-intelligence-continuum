@@ -91,7 +91,7 @@ If cross-level coupling is as strong and fast as within-level coupling, the prop
 - A54 Aggregation transparency: cross-level rules preserve uncertainty and loss.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, organization of the body (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 1 (functional organization of the human body); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11), lactate as a perfusion marker.
 - S3: Simon HA, 1962, The architecture of complexity, Proceedings of the American Philosophical Society 106(6).
 - S4: Simon HA and Ando A, 1961, Aggregation of variables in dynamic systems, Econometrica 29(2).

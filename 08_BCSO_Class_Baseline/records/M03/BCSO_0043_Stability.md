@@ -90,15 +90,16 @@ If trajectories from small perturbations within the declared class fail to retur
 - A31 Boundary-condition obligation: stability claims state their conditions.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, regulation of arterial pressure and circulatory shock (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; regulation of arterial pressure and circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Julien C, 2006, The enigma of Mayer waves: facts and models, Cardiovascular Research 70(1).
-- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11(1) (page to confirm).
+- S4: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
 - S5: Kundur P, 1994, Power System Stability and Control, McGraw-Hill.
 - S6: Strogatz SH, 2015, Nonlinear Dynamics and Chaos, 2nd edition, Westview Press.
 
 ## 24. Known gaps and limitations
 Stability of physiological loops is rarely computed from validated models; most clinical stability judgments are probes, not proofs.
+Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

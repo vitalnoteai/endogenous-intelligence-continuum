@@ -103,8 +103,8 @@ If systems or patients certified to be in the safe state for a context had harm 
 - A32 Safety priority: reaching or keeping a safe state dominates performance optimization.
 
 ## 23. Source register
-- S1: International Organization for Standardization, ISO 26262-1:2018, Road vehicles: functional safety, Part 1 vocabulary, safe state and fault tolerant time interval (clause to confirm).
-- S2: International Electrotechnical Commission, IEC 61508-4:2010, Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 4 definitions (clause to confirm).
+- S1: International Organization for Standardization, ISO 26262-1:2018, Road vehicles: functional safety, Part 1: Vocabulary, definitions of safe state and fault tolerant time interval; clause numbers not verified; verified 2026-12-18.
+- S2: International Electrotechnical Commission, IEC 61508-4:2010 (edition 2.0), Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 4: Definitions and abbreviations; clause not verified; verified 2026-12-18.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: Rotondo MF et al., 1993, Damage control: an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
 - S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).

@@ -100,9 +100,9 @@ If a source listed as a hazard could not, under any credible condition in the de
 - A57 Hazard primacy: a high-consequence deployment identifies its material hazards before optimization claims are accepted.
 
 ## 23. Source register
-- S1: International Organization for Standardization, ISO 14971:2019, Medical devices: application of risk management to medical devices, terms and definitions and risk control clauses (clause numbers to confirm).
-- S2: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
-- S3: Serious Hazards of Transfusion (SHOT) steering group, Annual SHOT Report, incorrect blood component transfused chapter (year and page to confirm).
+- S1: International Organization for Standardization, ISO 14971:2019, Medical devices: application of risk management to medical devices, 3rd edition, terms and definitions and risk control clauses; clause numbers not verified; verified 2026-12-18.
+- S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter, classes of haemorrhage; chapter/page not verified; verified 2026-12-18.
+- S3: Serious Hazards of Transfusion (SHOT) Steering Group, Annual SHOT Report 2023 (published 2024), Chapter 10 Incorrect Blood Component Transfused (IBCT) and Chapter 3 Headline data: deaths, major morbidity and ABO-incompatible transfusions; page not verified; verified 2026-12-18.
 - S4: Leveson NG, 2011, Engineering a Safer World: Systems Thinking Applied to Safety, MIT Press (page to confirm).
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P007.

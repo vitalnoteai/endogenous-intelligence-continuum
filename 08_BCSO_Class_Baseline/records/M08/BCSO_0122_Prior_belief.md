@@ -99,13 +99,14 @@ If posterior probabilities computed from registry-based priors were no better ca
 - A45 Reference contextuality: a base-rate prior names its population and setting.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter (page to confirm).
-- S2: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 350 (pages to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock chapter (chapter numbers and pages not verified); verified 2026-12-18.
+- S2: Nunez TC, Voskresensky IV, Dossett LA, Shinall R, Dutton WD and Cotton BA, 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352, doi:10.1097/TA.0b013e3181961c35; verified 2026-12-18.
 - S3: Tversky A and Kahneman D, 1974, Judgment under uncertainty: heuristics and biases, Science 185(4157):1124 to 1131.
-- S4: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell (chapter and page to confirm).
+- S4: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 3 (Probability: Quantifying Uncertainty, from p. 27) and chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Prior and posterior are roles of one belief state relative to an evidence item; the frozen core models them as two classes, so the same object can be an instance of both at different references. A profile needs an identity rule to avoid duplication. "Belief state" is undefined in the frozen core.
+Source check 2026-12-18: S2 (Nunez 2009) page range corrected from 346 to 350 to 346 to 352 and DOI added; the cited ABC score content matched the abstract.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

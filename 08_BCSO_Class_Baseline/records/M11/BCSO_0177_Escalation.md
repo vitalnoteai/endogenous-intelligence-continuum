@@ -107,7 +107,7 @@ If, in audited deterioration events, escalations meeting this record's condition
 ## 23. Source register
 - S1: Royal College of Physicians, 2017, National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS, report of a working party, London.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, response to initial fluid resuscitation (page to confirm).
+- S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock, response to initial resuscitation; page not verified; verified 2026-12-18.
 - S4: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352.
 - S5: Hillman K et al. (MERIT study investigators), 2005, Introduction of the medical emergency team (MET) system: a cluster-randomised controlled trial, Lancet 365(9477):2091 to 2097.
 - S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008, P016, including runtime_crossref.

@@ -98,7 +98,7 @@ If a time-aligned replay of the device logs showed b starting before a ended, th
 - A19 Sequence semantics: a required sequence is a dependency, not only an order; this class does not stand in for one.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 - S2: Lamport L, 1978, Time, clocks, and the ordering of events in a distributed system, Communications of the ACM 21(7), 558 to 565.
 - S3: Allen JF, 1983, Maintaining knowledge about temporal intervals, Communications of the ACM 26(11), 832 to 843.
 

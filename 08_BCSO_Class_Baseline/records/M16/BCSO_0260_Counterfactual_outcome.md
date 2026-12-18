@@ -98,10 +98,10 @@ If, for units in which both arms can be observed sequentially without carry-over
 - A46 Outcome realization distinction: the potential outcome, the realized outcome and its assessment are distinct objects.
 
 ## 23. Source register
-- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters 1, 3 and 17; page to confirm).
+- S1: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC (citation form recommended by the authors; book available online), chapters 1, 3 and 17; page not verified. Verified 2026-12-18.
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5), 471 to 482.
-- S3: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments, Cambridge University Press (page to confirm).
-- S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press (chapter 7; page to confirm).
+- S3: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press; chapter/page not verified. Verified 2026-12-18.
+- S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 7 (starts p. 201). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 BCSOR:007 has state variable is used to tie a counterfactual outcome to its variable; a "value of" relation would be more exact. The frozen core has no class for the consistency or no-interference assumptions specifically; they fall under Identification assumption BCSO:0263.

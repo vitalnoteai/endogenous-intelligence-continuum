@@ -111,8 +111,8 @@ If a state-dependent policy produced no better outcomes than a fixed schedule of
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S4: Sutton RS and Barto AG, Reinforcement Learning: An Introduction, 2nd edition, 2018, MIT Press (chapter and page to confirm).
-- S5: Puterman ML, Markov Decision Processes: Discrete Stochastic Dynamic Programming, 1994, Wiley (page to confirm).
+- S4: Sutton RS and Barto AG, Reinforcement Learning: An Introduction, 2nd edition, 2018, MIT Press, Cambridge MA (chapter/page not verified); bibliographic details not web-verified on 2026-12-18 (search budget exhausted); flagged for a later check.
+- S5: Puterman ML, Markov Decision Processes: Discrete Stochastic Dynamic Programming, 1994, Wiley, New York, doi:10.1002/9780470316887 (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
 Frozen-core finding: the label "Decision policy" sits beside Policy BCSO:0179 (governance) with no relation that distinguishes "chooses within" from "permits"; governed by (BCSOR:059) is used here. BCSOR:012 controlled by runs from a process to a controller or policy, but there is no relation from a policy to the process it controls. BCSOR:091 and BCSOR:092 are worded for an agent, role or policy; their use from a decision policy assumes "policy" in their domain includes decision policies, which the frozen core does not say.

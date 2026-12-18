@@ -101,9 +101,9 @@ If grading the perturbation (estimated percent volume lost and rate) added nothi
 - A58 Adversarial distinction: random disturbance and adaptive adversaries are modelled separately.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock chapter, classes of haemorrhage (page to confirm).
-- S2: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, circulatory shock (edition and page to confirm).
-- S3: Schiller AM, Howard JT and Convertino VA, 2017, The physiology of blood loss and shock: new insights from a human laboratory model of hemorrhage, Experimental Biology and Medicine 242(8) (page to confirm).
+- S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
+- S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock (chapter/page not verified); verified 2026-12-18.
+- S3: Schiller AM, Howard JT and Convertino VA, 2017, The physiology of blood loss and shock: new insights from a human laboratory model of hemorrhage, Experimental Biology and Medicine 242(8):874 to 883, doi:10.1177/1535370217694099; verified 2026-12-18.
 - S4: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations

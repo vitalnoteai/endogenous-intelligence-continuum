@@ -99,9 +99,9 @@ If, for a calibrated decision model, acquiring information with high computed va
 - A39 Model-error allowance: value of information depends on the decision model and must allow for its inadequacy.
 
 ## 23. Source register
-- S1: American College of Surgeons, Advanced Trauma Life Support Student Course Manual, 10th edition, 2018, shock and abdominal trauma chapters (page to confirm).
+- S1: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Pauker SG and Kassirer JP, 1980, The threshold approach to clinical decision making, New England Journal of Medicine 302(20):1109 to 1117.
-- S3: Raiffa H and Schlaifer R, Applied Statistical Decision Theory, 1961, Harvard University Graduate School of Business Administration (page to confirm).
+- S3: Raiffa H and Schlaifer R, Applied Statistical Decision Theory, 1961, Division of Research, Graduate School of Business Administration, Harvard University, Boston (page not verified; 1961 date confirmed through contemporary reviews in Technometrics 3(3), 1961, doi:10.2307/1266736, and Econometrica 30(3), 1962, doi:10.2307/1909900; publisher not separately web-checked); verified 2026-12-18.
 - S4: Howard RA, 1966, Information value theory, IEEE Transactions on Systems Science and Cybernetics SSC-2(1):22 to 26.
 
 ## 24. Known gaps and limitations

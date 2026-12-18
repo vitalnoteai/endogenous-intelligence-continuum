@@ -95,7 +95,7 @@ If the declared adaptation left the response to a later standard perturbation un
 - A56 Regime awareness: an adapted system may not return along the same path when conditions reverse.
 
 ## 23. Source register
-- S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, red blood cells, anaemia and oxygen transport (edition and page to confirm).
+- S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; red blood cells, anaemia and oxygen transport (chapter/page not verified); verified 2026-12-18.
 - S2: Convertino VA, 1991, Blood volume: its adaptation to endurance training, Medicine and Science in Sports and Exercise 23(12).
 
 ## 24. Known gaps and limitations

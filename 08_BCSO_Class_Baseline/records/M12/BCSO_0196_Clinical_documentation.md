@@ -102,7 +102,7 @@ If documentation with enforced provenance and append-only amendment did not impr
 
 ## 23. Source register
 - S1: HL7 International, FHIR Release 4 (4.0.1), 2019, Composition and DocumentReference resources; HL7 CDA Release 2; Regenstrief Institute, LOINC Document Ontology.
-- S2: American Medical Association, CPT Professional Edition, critical care services 99291 and 99292 (edition year and page to confirm).
+- S2: American Medical Association, CPT 2026 Professional Edition, AMA Press, Chicago, critical care services 99291 (first 30 to 74 minutes) and 99292 (each additional 30 minutes) (page not verified); verified 2026-12-18.
 - S3: Tsou AY et al., 2017, Safe practices for copy and paste in the EHR: systematic review, recommendations, and novel model for health IT collaboration, Applied Clinical Informatics 8(1):12 to 34.
 
 ## 24. Known gaps and limitations

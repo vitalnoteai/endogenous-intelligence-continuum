@@ -43,16 +43,16 @@ An instance is "standard uncertainty 0.1 mmol/L" for a lactate result, "expanded
 - Incoming: Quantity value BCSO:0241 and Measurement procedure BCSO:0244 have uncertainty; Measurement record BCSO:0097 has measurement uncertainty (BCSOR:081), expected from M07.
 
 ## 7. Domain profile bindings
-The GUM (JCGM 100) defines the evaluation and expression of measurement uncertainty, and ISO 15189 requires medical laboratories to evaluate it for quantitative examinations [S1, high] [S2, high].
+The GUM (JCGM 100) defines the evaluation and expression of measurement uncertainty, and ISO 15189 requires medical laboratories to evaluate and maintain the measurement uncertainty of measured quantity values for their intended use, where relevant [S1, high] [S2, high].
 
 ## 8. Physiological exemplar
-In the haemorrhage case, lactate rising from 4.6 to 4.8 mmol/L over 20 minutes may be within measurement uncertainty and not a trend; a rise from 2.5 to 4.8 mmol/L is not [authoring judgment]. Visual estimation of blood loss by emergency physicians has been reported as inaccurate, so an estimated blood loss is a value with large, qualitatively graded uncertainty [S3, low].
+In the haemorrhage case, lactate rising from 4.6 to 4.8 mmol/L over 20 minutes may be within measurement uncertainty and not a trend; a rise from 2.5 to 4.8 mmol/L is not [authoring judgment]. Visual estimation of blood loss by emergency physicians has been reported as inaccurate (in one simulation study only 8 percent of estimates fell within 20 percent of the true volume), so an estimated blood loss is a value with large, qualitatively graded uncertainty [S3, low].
 
 ## 9. Failure and pathophysiology
 Reasoning fails when uncertainty is dropped and every change is read as real, or when an uncertain value is collapsed into normal (A12). A combined uncertainty computed as if components were independent understates doubt when they are correlated, as when two measurements share one calibration [S1, high].
 
 ## 10. Observables and measurement
-Type A evaluation from repeated measurements (standard deviation of the mean); Type B from calibration certificates, manufacturer specifications and prior data [S1, high]. Laboratories commonly estimate it from internal quality control imprecision and bias data [S2, high].
+Type A evaluation from repeated measurements (standard deviation of the mean); Type B from calibration certificates, manufacturer specifications and prior data [S1, high]. Laboratories commonly estimate it from internal quality control imprecision and bias data [authoring judgment].
 
 ## 11. Temporal behaviour
 Characteristic of the procedure and its calibration state; it grows as calibration drifts and is reset at recalibration. [authoring judgment]
@@ -96,13 +96,14 @@ If decisions that ignored measurement uncertainty made no more false-trend or th
 - A54 Aggregation transparency: combining components or deriving measures preserves and propagates uncertainty.
 
 ## 23. Source register
-- S1: JCGM 100:2008, Evaluation of measurement data, Guide to the expression of uncertainty in measurement (GUM) (sections to confirm).
-- S2: ISO 15189:2022, Medical laboratories, requirements for quality and competence, measurement uncertainty clause (clause to confirm).
-- S3: Ashburn JC, Harrison T, Ham JJ and Strote J, 2012, Emergency physician estimation of blood loss, Western Journal of Emergency Medicine 13(4):376 to 379 (details to confirm).
+- S1: JCGM 100:2008, Evaluation of measurement data, Guide to the expression of uncertainty in measurement (GUM 1995 with minor corrections), section 4 evaluating standard uncertainty (Type A and Type B); subsection numbers not verified. Verified 2026-12-18.
+- S2: ISO 15189:2022, Medical laboratories, requirements for quality and competence, 4th edition, clause 7.3.4 evaluation of measurement uncertainty. Verified 2026-12-18.
+- S3: Ashburn JC, Harrison T, Ham JJ and Strote J, 2012, Emergency physician estimation of blood loss, Western Journal of Emergency Medicine 13(4):376 to 379, doi:10.5811/westjem.2011.9.6669, PMID 22942938 (page range not independently verified). Verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
 
 ## 24. Known gaps and limitations
 Measurement uncertainty in GUM sense rarely accompanies bedside vital signs; profiles will need procedure-level defaults. The record binds P006 although its frozen source basis names only BCSO:0101 Evidence set; this is an addition, not a requirement. BCSOR:001 (mereological) is used for components of an uncertainty budget, which are information parts, not material parts. The blood-loss estimation source should be checked for its exact findings before reliance.
+Source check 2026-12-18: S3 (Ashburn 2012) checked against its abstract (mean error 116 percent, 8 percent of estimates within 20 percent); the ISO 15189 claim was corrected to the wording of clause 7.3.4, and the quality-control estimation claim was downgraded to authoring judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -106,8 +106,8 @@ If prognoses from the declared model were poorly calibrated against observed out
 - S1: Boyd CR, Tolson MA and Copes WS, 1987, Evaluating trauma care: the TRISS method, Journal of Trauma 27(4):370 to 378.
 - S2: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
 - S3: Van Calster B et al., 2019, Calibration: the Achilles heel of predictive analytics, BMC Medicine 17:230.
-- S4: Steyerberg EW, 2019, Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating, 2nd edition, Springer (chapter to confirm).
-- S5: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC (chapters to confirm).
+- S4: Steyerberg EW, 2019, Clinical Prediction Models: A Practical Approach to Development, Validation, and Updating, 2nd edition, Springer (Statistics for Biology and Health), doi:10.1007/978-3-030-16399-0 (chapter/page not verified); verified 2026-12-18.
+- S5: Hernán MA and Robins JM, 2020, Causal Inference: What If, Chapman and Hall/CRC, Boca Raton (authors' recommended citation; chapter/page not verified); verified 2026-12-18.
 - S6: HL7 International, FHIR Release 4 (4.0.1), 2019, ClinicalImpression and RiskAssessment resources.
 
 ## 24. Known gaps and limitations

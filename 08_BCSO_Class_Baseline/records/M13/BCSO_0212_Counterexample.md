@@ -99,7 +99,7 @@ If a recorded counterexample, reproduced under its stated conditions, showed the
 ## 23. Source register
 - S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A30, A40) and UBSRL_predicates_v2.2.csv (P012, P018).
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944(1), 489 to 491 (page to confirm).
+- S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944, vol. I, 489 to 491 (volume and pages confirmed from citing literature; DOI not verified); verified 2026-12-18.
 - S4: Echt DS et al., 1991, Mortality and morbidity in patients receiving encainide, flecainide, or placebo: the Cardiac Arrhythmia Suppression Trial, New England Journal of Medicine 324(12):781 to 788.
 - S5: Wong A et al., 2021, External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients, JAMA Internal Medicine 181(8):1065 to 1070.
 

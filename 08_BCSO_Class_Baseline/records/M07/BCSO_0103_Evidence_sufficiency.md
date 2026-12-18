@@ -101,7 +101,7 @@ If, under the declared requirements, actions taken on sets judged sufficient had
 ## 23. Source register
 - S1: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
 - S2: Pauker SG and Kassirer JP, 1980, The threshold approach to clinical decision making, New England Journal of Medicine 302(20):1109 to 1117.
-- S3: American College of Surgeons Trauma Quality Improvement Program, ACS TQIP Massive Transfusion in Trauma Guidelines, 2014 (page to confirm).
+- S3: American College of Surgeons Trauma Quality Improvement Program, 2014 (released October 2014), ACS TQIP Massive Transfusion in Trauma Guidelines, American College of Surgeons, Chicago; Triggers for Initiating Massive Transfusion, p. 4; verified 2026-12-18.
 - S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
 
 ## 24. Known gaps and limitations
