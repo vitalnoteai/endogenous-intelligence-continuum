@@ -48,6 +48,14 @@ python 04_Reproduction/verify_release.py
 
 See the [reproduction guide](04_Reproduction/README.md) for expected outputs and integrity maintenance.
 
+## Development program
+
+The [architecture development program](07_Development_Program/README.md) is an executable workflow over this public record. It sources one recorded relationship, tests candidate readings against the archived evidence, and abstains when that evidence does not support the claim. It is the development program. It is not a new scientific result and it is not a claim of superintelligence.
+
+```sh
+python 07_Development_Program/workflow.py
+```
+
 ## Repository organization
 
 ```text
@@ -59,6 +67,7 @@ See the [reproduction guide](04_Reproduction/README.md) for expected outputs and
 05_Deposit_Metadata/ Methods, rights, and provenance
   legacy/           Historical deposit metadata (reference only)
 06_Future_State_of_Computation/  Scientific Research Series II
+07_Development_Program/  Executable development program
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory
 SHA256SUMS.txt      Current release checksums
