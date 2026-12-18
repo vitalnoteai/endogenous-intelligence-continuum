@@ -1,8 +1,8 @@
 {
   "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
   "frozen_core": "BCSO-UBSRL-RC-2.2",
-  "node_count": 12,
-  "edge_count": 62,
+  "node_count": 28,
+  "edge_count": 130,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -75,13 +75,116 @@
       "label": "System architecture",
       "module": "M01",
       "record": "records/M01/BCSO_0012_System_architecture.md"
+    },
+    {
+      "id": "BCSO:0013",
+      "label": "Function",
+      "module": "M02",
+      "record": "records/M02/BCSO_0013_Function.md"
+    },
+    {
+      "id": "BCSO:0014",
+      "label": "Process",
+      "module": "M02",
+      "record": "records/M02/BCSO_0014_Process.md"
+    },
+    {
+      "id": "BCSO:0015",
+      "label": "System process",
+      "module": "M02",
+      "record": "records/M02/BCSO_0015_System_process.md"
+    },
+    {
+      "id": "BCSO:0016",
+      "label": "System state",
+      "module": "M02",
+      "record": "records/M02/BCSO_0016_System_state.md"
+    },
+    {
+      "id": "BCSO:0017",
+      "label": "State variable",
+      "module": "M02",
+      "record": "records/M02/BCSO_0017_State_variable.md"
+    },
+    {
+      "id": "BCSO:0018",
+      "label": "Target state",
+      "module": "M02",
+      "record": "records/M02/BCSO_0018_Target_state.md"
+    },
+    {
+      "id": "BCSO:0019",
+      "label": "Target range",
+      "module": "M02",
+      "record": "records/M02/BCSO_0019_Target_range.md"
+    },
+    {
+      "id": "BCSO:0020",
+      "label": "Viability envelope",
+      "module": "M02",
+      "record": "records/M02/BCSO_0020_Viability_envelope.md"
+    },
+    {
+      "id": "BCSO:0021",
+      "label": "Operating point",
+      "module": "M02",
+      "record": "records/M02/BCSO_0021_Operating_point.md"
+    },
+    {
+      "id": "BCSO:0022",
+      "label": "Trajectory",
+      "module": "M02",
+      "record": "records/M02/BCSO_0022_Trajectory.md"
+    },
+    {
+      "id": "BCSO:0023",
+      "label": "Transition",
+      "module": "M02",
+      "record": "records/M02/BCSO_0023_Transition.md"
+    },
+    {
+      "id": "BCSO:0024",
+      "label": "Outcome specification",
+      "module": "M02",
+      "record": "records/M02/BCSO_0024_Outcome_specification.md"
+    },
+    {
+      "id": "BCSO:0025",
+      "label": "Functional performance",
+      "module": "M02",
+      "record": "records/M02/BCSO_0025_Functional_performance.md"
+    },
+    {
+      "id": "BCSO:0026",
+      "label": "Functional loss",
+      "module": "M02",
+      "record": "records/M02/BCSO_0026_Functional_loss.md"
+    },
+    {
+      "id": "BCSO:0233",
+      "label": "Outcome realization",
+      "module": "M02",
+      "record": "records/M02/BCSO_0233_Outcome_realization.md"
+    },
+    {
+      "id": "BCSO:0234",
+      "label": "Outcome assessment",
+      "module": "M02",
+      "record": "records/M02/BCSO_0234_Outcome_assessment.md"
     }
   ],
   "upper_level_parents": [
+    "UPPER:Dependent continuant",
+    "UPPER:Disposition",
     "UPPER:Entity",
     "UPPER:Entity aggregate",
+    "UPPER:Entity or process",
     "UPPER:Information content entity",
-    "UPPER:Relational entity"
+    "UPPER:Occurrent",
+    "UPPER:Quality",
+    "UPPER:Quality or information-bearing entity",
+    "UPPER:Relational entity",
+    "UPPER:System state specification"
   ],
   "edges": [
     {
@@ -505,6 +608,466 @@
       "relation_label": "maps to",
       "target": "BCSO:0001",
       "note": "maps to: an architecture describes a system"
+    },
+    {
+      "source": "BCSO:0013",
+      "relation": "is_a",
+      "target": "UPPER:Disposition",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0013",
+      "relation": "BCSOR:005",
+      "relation_label": "realized in",
+      "target": "BCSO:0015",
+      "note": "realized in: a function is realized in a system process"
+    },
+    {
+      "source": "BCSO:0013",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0025",
+      "note": "has state variable: functional performance characterizes how well the function is realized"
+    },
+    {
+      "source": "BCSO:0013",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0020",
+      "note": "constrained by: a function must be realized within the viability envelope"
+    },
+    {
+      "source": "BCSO:0013",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: realizing a function consumes resources"
+    },
+    {
+      "source": "BCSO:0014",
+      "relation": "is_a",
+      "target": "UPPER:Occurrent",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0014",
+      "relation": "BCSOR:069",
+      "relation_label": "starts at / ends at",
+      "target": "BCSO:0220",
+      "note": "starts at: a process has an onset"
+    },
+    {
+      "source": "BCSO:0014",
+      "relation": "BCSOR:070",
+      "relation_label": "persists for",
+      "target": "BCSO:0222",
+      "note": "persists for: a process has a duration"
+    },
+    {
+      "source": "BCSO:0014",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0023",
+      "note": "causes: processes produce transitions between states"
+    },
+    {
+      "source": "BCSO:0015",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0015",
+      "relation": "BCSOR:002",
+      "relation_label": "has process / process of",
+      "target": "BCSO:0001",
+      "note": "process of: a system process is defined relative to a focal system"
+    },
+    {
+      "source": "BCSO:0015",
+      "relation": "BCSOR:015",
+      "relation_label": "consumes",
+      "target": "BCSO:0046",
+      "note": "consumes: system processes consume resources"
+    },
+    {
+      "source": "BCSO:0015",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0016",
+      "note": "causes: system processes change system state"
+    },
+    {
+      "source": "BCSO:0016",
+      "relation": "is_a",
+      "target": "UPPER:Dependent continuant",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0016",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0017",
+      "note": "has state variable: a state is characterized by state variables"
+    },
+    {
+      "source": "BCSO:0016",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0020",
+      "note": "constrained by: a state is judged against the viability envelope"
+    },
+    {
+      "source": "BCSO:0016",
+      "relation": "BCSOR:072",
+      "relation_label": "has trend",
+      "target": "BCSO:0022",
+      "note": "has trend: a sequence of states forms a trajectory"
+    },
+    {
+      "source": "BCSO:0016",
+      "relation": "BCSOR:011",
+      "relation_label": "estimated by",
+      "target": "BCSO:0030",
+      "note": "estimated by: latent state is inferred by an estimator"
+    },
+    {
+      "source": "BCSO:0017",
+      "relation": "is_a",
+      "target": "UPPER:Quality or information-bearing entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0017",
+      "relation": "BCSOR:077",
+      "relation_label": "has quantity kind",
+      "target": "BCSO:0240",
+      "note": "has quantity kind: each variable has a quantity kind"
+    },
+    {
+      "source": "BCSO:0017",
+      "relation": "BCSOR:079",
+      "relation_label": "has unit",
+      "target": "BCSO:0242",
+      "note": "has unit: quantitative variables carry a unit"
+    },
+    {
+      "source": "BCSO:0017",
+      "relation": "BCSOR:010",
+      "relation_label": "sensed by",
+      "target": "BCSO:0029",
+      "note": "sensed by: observable variables are acquired by a sensor"
+    },
+    {
+      "source": "BCSO:0017",
+      "relation": "BCSOR:082",
+      "relation_label": "has reference interval",
+      "target": "BCSO:0247",
+      "note": "has reference interval: interpretation uses a declared reference interval"
+    },
+    {
+      "source": "BCSO:0018",
+      "relation": "is_a",
+      "target": "UPPER:System state specification",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0018",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0019",
+      "note": "has part: a target state is specified through target ranges on variables"
+    },
+    {
+      "source": "BCSO:0018",
+      "relation": "BCSOR:059",
+      "relation_label": "governed by",
+      "target": "BCSO:0179",
+      "note": "governed by: targets are set by policy or protocol"
+    },
+    {
+      "source": "BCSO:0018",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0020",
+      "note": "constrained by: a target state must lie inside the viability envelope"
+    },
+    {
+      "source": "BCSO:0019",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0019",
+      "relation": "BCSOR:079",
+      "relation_label": "has unit",
+      "target": "BCSO:0242",
+      "note": "has unit: a range is expressed in a unit"
+    },
+    {
+      "source": "BCSO:0019",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0247",
+      "note": "maps to: a target range is not the reference interval but is often compared with it"
+    },
+    {
+      "source": "BCSO:0019",
+      "relation": "BCSOR:031",
+      "relation_label": "has provenance",
+      "target": "BCSO:0109",
+      "note": "has provenance: who set the range and on what basis"
+    },
+    {
+      "source": "BCSO:0020",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0020",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0060",
+      "note": "has state variable: distance to the envelope edge is characterized as the safety margin"
+    },
+    {
+      "source": "BCSO:0020",
+      "relation": "BCSOR:024",
+      "relation_label": "causes",
+      "target": "BCSO:0074",
+      "note": "causes: leaving the envelope is decompensation"
+    },
+    {
+      "source": "BCSO:0020",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0050",
+      "note": "moderated by: reserve capacity changes how close the edge is"
+    },
+    {
+      "source": "BCSO:0021",
+      "relation": "is_a",
+      "target": "BCSO:0016",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0021",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0018",
+      "note": "maps to: an operating point may be planned to sit inside a target"
+    },
+    {
+      "source": "BCSO:0021",
+      "relation": "BCSOR:007",
+      "relation_label": "has state variable",
+      "target": "BCSO:0060",
+      "note": "has state variable: distance from the operating point to limits is the safety margin"
+    },
+    {
+      "source": "BCSO:0021",
+      "relation": "BCSOR:094",
+      "relation_label": "valid at scale",
+      "target": "BCSO:0010",
+      "note": "valid at scale: an operating point is declared at a hierarchy level"
+    },
+    {
+      "source": "BCSO:0022",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0022",
+      "relation": "BCSOR:072",
+      "relation_label": "has trend",
+      "target": "BCSO:0223",
+      "note": "has trend: a trajectory has a trend"
+    },
+    {
+      "source": "BCSO:0022",
+      "relation": "BCSOR:073",
+      "relation_label": "changes at rate",
+      "target": "BCSO:0224",
+      "note": "changes at rate: a trajectory has a rate of change"
+    },
+    {
+      "source": "BCSO:0022",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0023",
+      "note": "has part: transitions are segments of a trajectory"
+    },
+    {
+      "source": "BCSO:0022",
+      "relation": "BCSOR:018",
+      "relation_label": "constrained by",
+      "target": "BCSO:0020",
+      "note": "constrained by: a trajectory is judged against the viability envelope"
+    },
+    {
+      "source": "BCSO:0023",
+      "relation": "is_a",
+      "target": "BCSO:0014",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0023",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0016",
+      "note": "precedes / follows: a transition connects a prior state to a later state"
+    },
+    {
+      "source": "BCSO:0023",
+      "relation": "BCSOR:026",
+      "relation_label": "mediated by",
+      "target": "BCSO:0014",
+      "note": "mediated by: a transition is driven by underlying processes"
+    },
+    {
+      "source": "BCSO:0023",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0287",
+      "note": "maps to: some transitions are regime shifts"
+    },
+    {
+      "source": "BCSO:0024",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0024",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0233",
+      "note": "maps to: an outcome specification is instantiated by an outcome realization"
+    },
+    {
+      "source": "BCSO:0024",
+      "relation": "BCSOR:001",
+      "relation_label": "has part / part of",
+      "target": "BCSO:0232",
+      "note": "has part: an outcome specification includes its outcome horizon"
+    },
+    {
+      "source": "BCSO:0024",
+      "relation": "BCSOR:088",
+      "relation_label": "has objective",
+      "target": "BCSO:0266",
+      "note": "has objective: an outcome is specified for an objective"
+    },
+    {
+      "source": "BCSO:0025",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0025",
+      "relation": "BCSOR:077",
+      "relation_label": "has quantity kind",
+      "target": "BCSO:0240",
+      "note": "has quantity kind: performance is expressed as a quantity"
+    },
+    {
+      "source": "BCSO:0025",
+      "relation": "BCSOR:027",
+      "relation_label": "moderated by",
+      "target": "BCSO:0042",
+      "note": "moderated by: the same performance can cost different control effort"
+    },
+    {
+      "source": "BCSO:0025",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0026",
+      "note": "maps to: reduced performance relative to reference is functional loss"
+    },
+    {
+      "source": "BCSO:0026",
+      "relation": "is_a",
+      "target": "UPPER:Quality",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0026",
+      "relation": "BCSOR:028",
+      "relation_label": "manifests as",
+      "target": "BCSO:0095",
+      "note": "manifests as: functional loss shows as manifestations"
+    },
+    {
+      "source": "BCSO:0026",
+      "relation": "BCSOR:037",
+      "relation_label": "has severity",
+      "target": "BCSO:0126",
+      "note": "has severity: functional loss is graded"
+    },
+    {
+      "source": "BCSO:0026",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0078",
+      "note": "maps to: functional loss is the quality side of dysfunction"
+    },
+    {
+      "source": "BCSO:0233",
+      "relation": "is_a",
+      "target": "UPPER:Entity or process",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0233",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0024",
+      "note": "maps to: a realization instantiates or is evaluated against a specification"
+    },
+    {
+      "source": "BCSO:0233",
+      "relation": "BCSOR:060",
+      "relation_label": "recorded in",
+      "target": "BCSO:0096",
+      "note": "recorded in: the realization is documented in an observation record"
+    },
+    {
+      "source": "BCSO:0233",
+      "relation": "BCSOR:044",
+      "relation_label": "precedes / follows",
+      "target": "BCSO:0234",
+      "note": "precedes / follows: the realization precedes its assessment"
+    },
+    {
+      "source": "BCSO:0234",
+      "relation": "is_a",
+      "target": "UPPER:Information content entity",
+      "note": "frozen parent"
+    },
+    {
+      "source": "BCSO:0234",
+      "relation": "BCSOR:029",
+      "relation_label": "evidence for",
+      "target": "BCSO:0024",
+      "note": "evidence for: an assessment states whether the specification was met"
+    },
+    {
+      "source": "BCSO:0234",
+      "relation": "BCSOR:055",
+      "relation_label": "reviewed by",
+      "target": "BCSO:0175",
+      "note": "reviewed by: assessments can be reviewed by humans"
+    },
+    {
+      "source": "BCSO:0234",
+      "relation": "BCSOR:032",
+      "relation_label": "has uncertainty",
+      "target": "BCSO:0104",
+      "note": "has uncertainty: an assessment carries uncertainty"
     }
   ]
 }
