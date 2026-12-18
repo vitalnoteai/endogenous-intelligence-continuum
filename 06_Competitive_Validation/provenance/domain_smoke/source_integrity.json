@@ -1,0 +1,149 @@
+{
+  "checked_at": "2026-12-10T19:42:24.522695+00:00",
+  "archive_count": 28,
+  "python_files_verified": 489,
+  "changed_python_files": [],
+  "passed": true,
+  "archives": [
+    {
+      "archive": "BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+      "python_files_verified": 9
+    },
+    {
+      "archive": "BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "python_files_verified": 8
+    },
+    {
+      "archive": "BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+      "python_files_verified": 6
+    },
+    {
+      "archive": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "python_files_verified": 5
+    },
+    {
+      "archive": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "python_files_verified": 16
+    },
+    {
+      "archive": "BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+      "python_files_verified": 10
+    },
+    {
+      "archive": "BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+      "python_files_verified": 12
+    },
+    {
+      "archive": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+      "python_files_verified": 8
+    },
+    {
+      "archive": "BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+      "python_files_verified": 17
+    },
+    {
+      "archive": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+      "python_files_verified": 8
+    },
+    {
+      "archive": "BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+      "python_files_verified": 99
+    },
+    {
+      "archive": "BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "archive_sha256": "0b077d491ea33b5c3be11b72d207494078b5f3a0c779181035aed14100c57bb2",
+      "python_files_verified": 81
+    },
+    {
+      "archive": "BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+      "python_files_verified": 3
+    },
+    {
+      "archive": "BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+      "python_files_verified": 5
+    },
+    {
+      "archive": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+      "python_files_verified": 4
+    },
+    {
+      "archive": "BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "archive_sha256": "62cd2b6613d6f7895e8de37c975c8fe5850a14ecf1967170c54fc5d0f0a40f30",
+      "python_files_verified": 5
+    },
+    {
+      "archive": "BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+      "python_files_verified": 10
+    },
+    {
+      "archive": "BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+      "python_files_verified": 13
+    },
+    {
+      "archive": "BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+      "python_files_verified": 10
+    },
+    {
+      "archive": "BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "archive_sha256": "c58d3febf5501ce440c3e4e1e477efc475a8d62ec204da795000de2abda35dd1",
+      "python_files_verified": 3
+    },
+    {
+      "archive": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+      "python_files_verified": 92
+    },
+    {
+      "archive": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "archive_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+      "python_files_verified": 6
+    },
+    {
+      "archive": "BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "python_files_verified": 9
+    },
+    {
+      "archive": "BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+      "python_files_verified": 8
+    },
+    {
+      "archive": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "archive_sha256": "2b351d41e5ab2b33e805857cbc158a0966e250d54c203dfa5fe8cdd5981d244a",
+      "python_files_verified": 8
+    },
+    {
+      "archive": "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "python_files_verified": 7
+    },
+    {
+      "archive": "BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "python_files_verified": 20
+    },
+    {
+      "archive": "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "python_files_verified": 7
+    }
+  ]
+}

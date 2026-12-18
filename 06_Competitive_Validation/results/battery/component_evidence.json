@@ -1,0 +1,85 @@
+{
+  "retrieved_on": "2026-12-10",
+  "components": [
+    {
+      "part": "Sungrow SC125HX / SC125HX-US",
+      "source_type": "manufacturer product page; manufacturer datasheet in government project appendix; California Energy Commission equipment listing",
+      "manufacturer_url": "https://www.sungrowpower.com/kr/en/products/c-i-energy-storage-system/b-sc125hx-sc210hx",
+      "ratings_primary_appendix_url": "https://www.caib.es/sites/energiaicanviclimatic/f/576067",
+      "ratings_page": 149,
+      "regulator_url": "https://solarequipment.energy.ca.gov/Home/InvertersList?ManufacturerID=-1&ModelNameID=-1&Rows=9999&Submit=Search&sort=ModelName&sortdir=DESC",
+      "web_refs": [
+        "turn815347462search0",
+        "turn689587522search18",
+        "turn689587522search3"
+      ],
+      "values": {
+        "nominal_kVA": 127,
+        "CEC_maximum_continuous_kW": 127.37342898,
+        "AC_voltage_V": 690,
+        "DC_min_V": 1000,
+        "DC_max_V": 1500,
+        "DC_current_limit_A": 143,
+        "manufacturer_peak_efficiency": 0.99,
+        "CEC_weighted_efficiency": 0.985,
+        "ambient_without_derating_C": 45
+      },
+      "use": "Two units limited to 250 kW total. CEC-weighted figure is a discharge benchmark, not a guaranteed load point or independently measured charge efficiency. 98.5% symmetric is a conditional scenario; 99% constant is optimistic ceiling. Product web page has inconsistent unrelated download metadata; voltage and current values come from the published manufacturer datasheet appendix."
+    },
+    {
+      "part": "EPC 50A 1400",
+      "source_type": "manufacturer datasheet revision 1v11 dated 2026-05-28",
+      "url": "https://epicpowerconverters.com/wp-content/uploads/2023/06/EPC-bidirectional-dc-dc-converters-buck-boost-series-rev1.11.pdf",
+      "web_ref": "turn815347462view0",
+      "values": {
+        "low_side_current_A": 50,
+        "max_power_kW": 57.7,
+        "high_side_operating_V": [
+          200,
+          1400
+        ],
+        "low_side_operating_V": [
+          0,
+          1348
+        ],
+        "peak_efficiency": 0.9954,
+        "derating_may_apply_above_C": 40
+      },
+      "voltage_conditions": {
+        "discharge_low_to_high": "Vlow >= 0.02 Vhigh + 10",
+        "charge_high_to_low": "Vlow <= 0.97 Vhigh - 10"
+      },
+      "use": "Four fault/low-voltage paths; cap both current and power. Published curves include control and cooling. Complete loss map at proposed ratios is not validated; use original 98.6% assumption plus 99.54% peak ceiling. No numerical high-temperature derating curve is supplied, so paths are disabled above 40 C in conservative stress cases."
+    },
+    {
+      "part": "Sensata Gigavac HX24, 24V coil",
+      "source_type": "manufacturer datasheet",
+      "url": "https://www.sensata.com/sites/default/files/a/sensata-gigavac-hx24-series-open-epoxy-contactors-datasheet.pdf",
+      "web_refs": [
+        "turn815347462search5",
+        "turn815347462search6"
+      ],
+      "values": {
+        "voltage_rating_V": 1500,
+        "continuous_current_A": 400,
+        "max_contact_resistance_ohm_at_rated_current": 0.0004,
+        "coil_hold_power_W_at_25C": 2.3
+      },
+      "use": "Explicit on-state I-squared-R and energized coil loss. Ratings do not certify the assembled pack, fault interruption, isolation coordination or deadtime. Only steady-state/contact-closed calculation is supported."
+    },
+    {
+      "part": "Tesla Megapack four-hour public benchmark",
+      "source_type": "manufacturer published product details accessed 2026-12-10",
+      "url": "https://www.tesla.com/megapack/design",
+      "web_ref": "turn815347462view1",
+      "values": {
+        "power_kW": 979,
+        "energy_kWh": 3916,
+        "roundtrip_efficiency": 0.937,
+        "AC_voltage_V": 480
+      },
+      "use": "Contextual target. Public page does not identify a full efficiency map, test temperature, auxiliary-energy period or cell inventory matching this model. Cannot treat simulated RTE as a product certification or controlled Tesla comparison."
+    }
+  ],
+  "cost_status": "Component ratings verified in primary sources; procurement/integration quotes not obtained. Original cost model retained for context only."
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:peak-validation:receipt:1.0",
+  "title": "Peak evidence receipt, including honest nonqualifying examples",
+  "description": "A syntactically valid receipt is not evidence of superiority. The executable assessor performs hashes, identity, temporal, physical and statistical gates. Null execution timestamps explicitly represent unavailable provenance and cannot qualify a product claim.",
+  "type": "object",
+  "required": ["schema_version", "run_id", "domain_id", "comparator_id", "system_role", "system_kind", "measurement_scope", "execution_origin", "identity", "contract_sha256", "cluster_id", "independence", "matched", "native_artifacts", "trace_artifact"],
+  "properties": {
+    "schema_version": {"const": "peak-receipt/1.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "domain_id": {"type": "string", "pattern": "^D(0[1-9]|[12][0-9]|30)$"},
+    "comparator_id": {"type": "string", "minLength": 1},
+    "system_role": {"enum": ["user", "comparator"]},
+    "system_kind": {"enum": ["commercial_product", "deployed_public_product", "research_prototype", "model_component", "optimization_component", "fixture"]},
+    "measurement_scope": {"enum": ["whole_product", "whole_system", "model_component", "fixture"]},
+    "execution_origin": {"enum": ["actual_product_run", "actual_system_run", "actual_source_simulation", "marketing_summary", "fixture"]},
+    "identity": {
+      "type": "object", "required": ["product_name", "version", "build"],
+      "properties": {"product_name": {"type": "string"}, "version": {"type": "string"}, "build": {"type": "string"}}
+    },
+    "run_started_at": {"type": ["string", "null"], "format": "date-time"},
+    "run_finished_at": {"type": ["string", "null"], "format": "date-time"},
+    "contract_sha256": {"$ref": "#/$defs/hash"},
+    "cluster_id": {"type": "string", "minLength": 1},
+    "independence": {
+      "type": "object", "required": ["status", "unit_id"],
+      "properties": {"status": {"type": "string"}, "unit_id": {"type": "string"}, "evidence_artifact": {"$ref": "#/$defs/artifact"}}
+    },
+    "matched": {"type": "object", "additionalProperties": {"$ref": "#/$defs/hash"}},
+    "matched_artifacts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/artifact"}},
+    "native_artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "identity_artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}},
+    "normalizer_artifact": {"$ref": "#/$defs/artifact"},
+    "trace_artifact": {"$ref": "#/$defs/artifact"}
+  },
+  "$defs": {
+    "hash": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "artifact": {
+      "type": "object", "required": ["path", "sha256"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "sha256": {"$ref": "#/$defs/hash"}, "role": {"type": "string"}}
+    }
+  }
+}

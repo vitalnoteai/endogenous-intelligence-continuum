@@ -1,0 +1,11 @@
+{
+  "original_path": "/workspace/scratch/f092e7a7efe4/competitive_validation/domain_smoke/extracted/D14/BCSO_UBSRL_DataCenter_DEV0041_v1_2/fastcore.py",
+  "original_sha256": "3e3dd0c3f8562c937c8bd88fa4e159fc0eb65298f34795fef202ae2f0d95eda5",
+  "revision_sha256": "0085ee06ef62857f5f8a7a7b878643e935c743d99d7948444d93a53e8ae85b2d",
+  "changes": [
+    "Generalized physical rack inventory; eight nodes per rack preserved",
+    "Made UPS discharge and charging ratings explicit design parameters",
+    "Preserved rack power, network fault, cooling fault, chiller derating, source shortfall, conservation and recovery equations",
+    "Extended same dispatch logic to added hardware; revised controller comparison remains on exactly matched hardware"
+  ]
+}

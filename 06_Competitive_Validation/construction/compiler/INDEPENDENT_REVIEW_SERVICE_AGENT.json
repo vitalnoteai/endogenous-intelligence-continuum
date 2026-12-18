@@ -1,0 +1,41 @@
+{
+  "reviewer": "systems_construction_v2; separate coding agent in same session, not an independent external laboratory",
+  "reviewed_source_sha256": {
+    "vectorized_engine.py": "07fd0e4e6a6e33d76754463aeffc75e7d5eab45230197ae139ca0d20825cb73a",
+    "run_experiment.py": "b8a3507d6976efda49dd31694e5140eba1088ccb4209b1971f64ddb1dc2d3721",
+    "PROTOCOL.md": "526f3310498272d2828e117be18aa507ab223097c24990c4ae5941a60b19d440"
+  },
+  "overall": "No blocking integrity defect found in code read; reporting scope restrictions below apply",
+  "findings": [
+    {
+      "topic": "State updates",
+      "result": "Tuple assignment preserves simultaneous burden propagation. Reserve and queue transitions retain original flow equations and no in-place aliasing was found."
+    },
+    {
+      "topic": "Catalog optimality",
+      "result": "CATALOG enumerates all six integer genes in [0,2] with weighted capital<=8. Exhaustive selection uses original lexicographic rank on four training streams. Scope is finite declared grammar only."
+    },
+    {
+      "topic": "Analytic substitutions",
+      "result": "Access cuts are explicitly restricted to the four-node native topology. Dominant eigenvalue is the analytic nonnegative2x2 formula; repair reachability retains the original necessary bound. Do not generalize these to arbitrary networks."
+    },
+    {
+      "topic": "Held-out separation",
+      "result": "Each profile completes all arm searches and writes selected configurations before generating stream202. Test forcing is absent from candidate evaluation."
+    },
+    {
+      "topic": "Query accounting",
+      "result": "154 exhaustive candidates versus32/64 search candidates are explicitly stated. Equal proposal budget is false. CPU and rollout counts are distinct; no equal-query efficiency claim is warranted."
+    },
+    {
+      "topic": "Stress labeling",
+      "result": "Arrival factors1/1.25/1.5/2 are an offered-load stress sweep. They do not establish certified peak operating capacity or every-interval full service. Original feasibility allows six-step terminal recovery and queue<=0.5, while static access/path tests remain anchored to nominal profile need."
+    },
+    {
+      "topic": "Timing interpretation",
+      "result": "Rotated execution order and paired cluster summaries support within-environment implementation timing comparisons; they do not benchmark commercial agents or establish production hardware throughput."
+    }
+  ],
+  "existing_parity_receipt": "parity.json",
+  "review_method": "Independent source inspection plus original grammar/config inspection; existing parity executions were not repeated."
+}

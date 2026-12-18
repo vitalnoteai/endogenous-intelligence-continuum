@@ -1,0 +1,9 @@
+{
+  "all_selection_hashes_match": true,
+  "experiment_rerun": false,
+  "raw_sha256": "079ca6885c7ee0e2ee5bc87ddcbbcc2bd2f6400d76155bafac53d5801a69c3ae",
+  "reason": "Final summary serialization hit ENOSPC after all128 experiment records and selections were written. Recalculated summary from those immutable records after clearing reproducible package cache and duplicate climate inputs.",
+  "records": 128,
+  "source_unchanged": true,
+  "summary_sha256": "42f758fb81d30935ca23ac2df695e4acbe93058212ba23619de2b1e6bce9e57c"
+}

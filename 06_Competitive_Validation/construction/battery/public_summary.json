@@ -1,0 +1,37 @@
+{
+  "system": "D15 battery construction revision",
+  "evidence_type": "executed computational model",
+  "physical_product_validation": false,
+  "universal_competitor_superiority": false,
+  "service_cases": 384,
+  "service_passes": 384,
+  "peak_brackets": 48,
+  "peak_simulations": 480,
+  "module_service": "250kW net for4h/day;72h;dailySOCrestored",
+  "assembly": {
+    "AC_V": 480,
+    "net_kW": 1000,
+    "net_kWh_per_day": 4000,
+    "cases": 48,
+    "passed": 48,
+    "cells": 6300,
+    "PCS_channels": 20,
+    "cooling_loops": 8,
+    "reference_net_RTE_range": [
+      0.9247766002445292,
+      0.9268404943519348
+    ]
+  },
+  "manufacturer_targets": {
+    "Tesla_Megapack_4h": {
+      "published_AC_kW": 979,
+      "published_energy_kWh": 3916,
+      "published_RTE": 0.937,
+      "power_energy_exceeded_in_model": true,
+      "RTE_exceeded_in_model": false,
+      "physical_comparison_complete": false
+    }
+  },
+  "scope": "Preserved original experiments; new held-out seeds; full auxiliary accounting. Component-rating, charging-curve, thermal calibration, cost and hardware validation remain requirements.",
+  "frozen_protocol_sha256": "fb59c6c837715c5b8f7dd7ceb6d07a2c3d2f9bb83c659dea8090d748a7afc628"
+}

@@ -1,0 +1,69 @@
+{
+  "experiment": "G5 exact scientific-output acceleration",
+  "version": 1,
+  "scope": "Implementation efficiency only; no market comparison and no changed scientific objective or qualification rule.",
+  "changes": [
+    "Only compute nonpropagating queue/burden probes inside the declared final persistence window",
+    "Hoist candidate-invariant arrays and repeated stacks",
+    "Hoist constant target-column detection from each proposal scoring call",
+    "Use set membership for catalogue and an equivalent preallocated prediction vector"
+  ],
+  "validation_seeds": [
+    73001,
+    73002,
+    73003,
+    73004,
+    73005,
+    73006,
+    73007,
+    73008,
+    73009,
+    73010,
+    73011,
+    73012,
+    73013,
+    73014,
+    73015,
+    73016
+  ],
+  "families": [
+    "access",
+    "burden",
+    "recovery",
+    "joint_shifted"
+  ],
+  "methods": [
+    "engineering_with_compiler",
+    "engineering_without_compiler",
+    "engineering_without_compiler_64"
+  ],
+  "seed_stage": "final",
+  "training_streams": [
+    101,
+    102,
+    103,
+    104
+  ],
+  "heldout_stream": 202,
+  "repetitions_per_profile_method": 1,
+  "timing_design": "Sequential paired runs with alternating original/optimized order; warmup uses old development seed 62001; CPU time is primary because shared-host load can vary.",
+  "primary_acceptance": "Every canonical search output and held-out evaluation must match exactly after removing measured timing and the two intentionally reduced probe counters.",
+  "timing_endpoint": "Ratio of summed original to optimized CPU seconds, reported separately per arm; bootstrap by seed across all four profile families.",
+  "excluded_equality_fields": [
+    "elapsed_seconds",
+    "search_seconds",
+    "search_cpu_seconds",
+    "one_step_burden_probes",
+    "one_step_queue_probes"
+  ],
+  "unchanged_counts": "Candidate evaluations, flow LPs, eigenvalue solves, BFS calls, training rollouts, reserve/debt updates, candidate scores and surrogate fits must remain identical.",
+  "bootstrap_repetitions": 20000,
+  "analysis_bootstrap_seed": 20261210,
+  "limitations": [
+    "Single shared CPU environment",
+    "Only the declared G5 configuration and candidate grammar",
+    "No semantic/utility improvement claimed",
+    "Not a commercial-product benchmark"
+  ],
+  "no_post_holdout_tuning": true
+}

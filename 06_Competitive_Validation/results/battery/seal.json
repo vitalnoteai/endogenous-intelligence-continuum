@@ -1,0 +1,12 @@
+{
+  "sealed_at_utc": "2026-12-10T21:08:01.658948+00:00",
+  "protocol_sha256": "580e6c450c7b7a89d4b967e970bf0e46fab9b24dc510f39286961bccb2a44569",
+  "files_sha256": {
+    "battery_model.py": "5517a9e6140c57fb2a54c6001b6c152794d84c73f483db5124aabfed3a1a7c64",
+    "run_revision.py": "4a7a6bc38534c1b327e463647d77ceeed97d56087ef79d2f1ee91f4ec5c79c15",
+    "source_snapshot/execute.py": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+    "source_snapshot/ASSUMPTIONS.json": "687d662ea79d2464c5e415b4b7516006defb2a78324f7818e8e81d07c4e46f22",
+    "component_evidence.json": "5621e2e9d1c99e9a7c2ddc9f0922bf4bc534f0dbeb1eed06e2255a74c0714aad"
+  },
+  "fresh_cases_started": false
+}

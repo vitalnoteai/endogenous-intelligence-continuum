@@ -1,0 +1,834 @@
+{
+  "design_method": "Periodic conservation-constrained HiGHS MILP plus predeclared 5% resource margin",
+  "designs": [
+    {
+      "additional_resource_points": 43.2591237498898,
+      "constructed": {
+        "base_critical": 5.0,
+        "base_routine": 3.5,
+        "burden_per_m": 0.65,
+        "burden_threshold": 0.08,
+        "capacity": 30.636458237053844,
+        "capacity_loss": 0.36,
+        "charge_eff": 0.95,
+        "decay": 0.86,
+        "mobilize_cap": 5.505747884897559,
+        "mode": "queued",
+        "name": "AI service operations synthesized full-service configuration",
+        "overload": 2.45,
+        "recharge_cap": 2.3100000000000005,
+        "reserve_cap": 23.1,
+        "source_loss": 0.62,
+        "unit": "requests"
+      },
+      "cost_definition": "Abstract normalized resource points, not dollars",
+      "domain": "D02",
+      "optimization": {
+        "burden_start_end": 2.4682218412663257,
+        "hourly_design_dispatch": [
+          {
+            "burden": 2.4682218412663257,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 0
+          },
+          {
+            "burden": 2.12267078348904,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 1
+          },
+          {
+            "burden": 1.8254968738005743,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 2
+          },
+          {
+            "burden": 1.5699273114684937,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 3
+          },
+          {
+            "burden": 1.3501374878629047,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 4
+          },
+          {
+            "burden": 1.161118239562098,
+            "mobilize": 0.0,
+            "recharge": 1.1578947368421069,
+            "reserve": 20.9,
+            "source_factor": 0.76,
+            "t": 5
+          },
+          {
+            "burden": 0.9985616860234051,
+            "mobilize": 0.0,
+            "recharge": -0.0,
+            "reserve": 22.0,
+            "source_factor": 0.76,
+            "t": 6
+          },
+          {
+            "burden": 0.8587630499801286,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 21.999999999999996,
+            "source_factor": 0.76,
+            "t": 7
+          },
+          {
+            "burden": 0.7385362229829109,
+            "mobilize": 2.267397686655018,
+            "recharge": 0.0,
+            "reserve": 21.999999999999996,
+            "source_factor": 0.4712,
+            "t": 8
+          },
+          {
+            "burden": 2.108949648091065,
+            "mobilize": 2.760746519693954,
+            "recharge": 0.0,
+            "reserve": 19.732602313344977,
+            "source_factor": 0.4712,
+            "t": 9
+          },
+          {
+            "burden": 3.608181935159386,
+            "mobilize": 3.3004701430385497,
+            "recharge": 0.0,
+            "reserve": 16.971855793651024,
+            "source_factor": 0.4712,
+            "t": 10
+          },
+          {
+            "burden": 5.248342057212129,
+            "mobilize": 3.890927786977537,
+            "recharge": 0.0,
+            "reserve": 13.671385650612478,
+            "source_factor": 0.4712,
+            "t": 11
+          },
+          {
+            "burden": 7.04267723073783,
+            "mobilize": 4.536888449446789,
+            "recharge": 0.0,
+            "reserve": 9.78045786363494,
+            "source_factor": 0.4712,
+            "t": 12
+          },
+          {
+            "burden": 9.005679910574944,
+            "mobilize": 5.243569414188151,
+            "recharge": 0.0,
+            "reserve": 5.243569414188151,
+            "source_factor": 0.4712,
+            "t": 13
+          },
+          {
+            "burden": 11.15320484231675,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 0.0,
+            "source_factor": 0.76,
+            "t": 14
+          },
+          {
+            "burden": 9.591756164392404,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 2.09,
+            "source_factor": 0.76,
+            "t": 15
+          },
+          {
+            "burden": 8.248910301377467,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 4.18,
+            "source_factor": 0.76,
+            "t": 16
+          },
+          {
+            "burden": 7.094062859184622,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 6.27,
+            "source_factor": 0.76,
+            "t": 17
+          },
+          {
+            "burden": 6.100894058898775,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 8.36,
+            "source_factor": 0.76,
+            "t": 18
+          },
+          {
+            "burden": 5.246768890652946,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 10.45,
+            "source_factor": 0.76,
+            "t": 19
+          },
+          {
+            "burden": 4.512221245961533,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 12.54,
+            "source_factor": 0.76,
+            "t": 20
+          },
+          {
+            "burden": 3.880510271526919,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 14.629999999999999,
+            "source_factor": 0.76,
+            "t": 21
+          },
+          {
+            "burden": 3.33723883351315,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 16.72,
+            "source_factor": 0.76,
+            "t": 22
+          },
+          {
+            "burden": 2.870025396821309,
+            "mobilize": 0.0,
+            "recharge": 2.2,
+            "reserve": 18.81,
+            "source_factor": 0.76,
+            "t": 23
+          }
+        ],
+        "initial_periodic_burden": 2.4682218412663257,
+        "maximum_constraint_residual": 4.440892098500626e-15,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_resource_points": 67.86585414275218,
+        "outage_hours_per_day": 6,
+        "reserve_start_end": 20.9,
+        "solution_capacities": {
+          "mobilization": 5.243569414188151,
+          "recharge": 2.2,
+          "reserve": 22.0,
+          "source": 29.177579273384612
+        },
+        "solver": "SciPy HiGHS MILP",
+        "source_floor_during_outage": 0.4712,
+        "source_floor_normal": 0.76,
+        "status": 0,
+        "sustained_peak_service": 15.75
+      },
+      "original": {
+        "base_critical": 5.0,
+        "base_routine": 3.5,
+        "burden_per_m": 0.65,
+        "burden_threshold": 0.08,
+        "capacity": 10.0,
+        "capacity_loss": 0.36,
+        "charge_eff": 0.95,
+        "decay": 0.86,
+        "mobilize_cap": 4.0,
+        "mode": "queued",
+        "name": "AI service operations",
+        "overload": 2.45,
+        "recharge_cap": 2.2,
+        "reserve_cap": 18.0,
+        "source_loss": 0.62,
+        "unit": "requests"
+      }
+    },
+    {
+      "additional_resource_points": 44.54403431092715,
+      "constructed": {
+        "base_critical": 11.5,
+        "base_routine": 5.5,
+        "burden_per_m": 0.18,
+        "burden_threshold": 0.08,
+        "capacity": 61.12333473631254,
+        "capacity_loss": 1.1,
+        "charge_eff": 0.9,
+        "decay": 0.89,
+        "mobilize_cap": 10.240869563782688,
+        "mode": "instantaneous",
+        "name": "Islanded electrical microgrid synthesized full-service configuration",
+        "overload": 2.05,
+        "recharge_cap": 4.7250000000000005,
+        "reserve_cap": 44.76315789473685,
+        "source_loss": 0.57,
+        "unit": "MWh"
+      },
+      "cost_definition": "Abstract normalized resource points, not dollars",
+      "domain": "D03",
+      "optimization": {
+        "burden_start_end": 2.034899617177072,
+        "hourly_design_dispatch": [
+          {
+            "burden": 2.034899617177072,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 0
+          },
+          {
+            "burden": 1.8110606592875937,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 1
+          },
+          {
+            "burden": 1.6118439867659584,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 2
+          },
+          {
+            "burden": 1.4345411482217032,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 3
+          },
+          {
+            "burden": 1.2767416219173158,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 4
+          },
+          {
+            "burden": 1.136300043506411,
+            "mobilize": 0.0,
+            "recharge": 2.368421052631583,
+            "reserve": 40.5,
+            "source_factor": 0.76,
+            "t": 5
+          },
+          {
+            "burden": 1.0113070387207068,
+            "mobilize": 0.0,
+            "recharge": -0.0,
+            "reserve": 42.631578947368425,
+            "source_factor": 0.76,
+            "t": 6
+          },
+          {
+            "burden": 0.9000632644614288,
+            "mobilize": 0.0,
+            "recharge": -0.0,
+            "reserve": 42.631578947368425,
+            "source_factor": 0.76,
+            "t": 7
+          },
+          {
+            "burden": 0.8010563053706719,
+            "mobilize": 4.738420404697651,
+            "recharge": 0.0,
+            "reserve": 42.631578947368425,
+            "source_factor": 0.4332,
+            "t": 8
+          },
+          {
+            "burden": 1.5658557846254746,
+            "mobilize": 5.579699831877934,
+            "recharge": 0.0,
+            "reserve": 37.89315854267077,
+            "source_factor": 0.4332,
+            "t": 9
+          },
+          {
+            "burden": 2.3979576180547006,
+            "mobilize": 6.495011848650085,
+            "recharge": 0.0,
+            "reserve": 32.31345871079284,
+            "source_factor": 0.4332,
+            "t": 10
+          },
+          {
+            "burden": 3.303284412825699,
+            "mobilize": 7.49087132289818,
+            "recharge": 0.0,
+            "reserve": 25.818446862142757,
+            "source_factor": 0.4332,
+            "t": 11
+          },
+          {
+            "burden": 4.288279965536544,
+            "mobilize": 8.574366430880112,
+            "recharge": 0.0,
+            "reserve": 18.327575539244577,
+            "source_factor": 0.4332,
+            "t": 12
+          },
+          {
+            "burden": 5.359955126885956,
+            "mobilize": 9.753209108364464,
+            "recharge": 0.0,
+            "reserve": 9.753209108364464,
+            "source_factor": 0.4332,
+            "t": 13
+          },
+          {
+            "burden": 6.5259377024341045,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 0.0,
+            "source_factor": 0.76,
+            "t": 14
+          },
+          {
+            "burden": 5.808084555166353,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 4.05,
+            "source_factor": 0.76,
+            "t": 15
+          },
+          {
+            "burden": 5.169195254098053,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 8.1,
+            "source_factor": 0.76,
+            "t": 16
+          },
+          {
+            "burden": 4.600583776147268,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 12.149999999999999,
+            "source_factor": 0.76,
+            "t": 17
+          },
+          {
+            "burden": 4.094519560771069,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 16.2,
+            "source_factor": 0.76,
+            "t": 18
+          },
+          {
+            "burden": 3.644122409086251,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 20.249999999999996,
+            "source_factor": 0.76,
+            "t": 19
+          },
+          {
+            "burden": 3.2432689440867626,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 24.299999999999997,
+            "source_factor": 0.76,
+            "t": 20
+          },
+          {
+            "burden": 2.886509360237219,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 28.35,
+            "source_factor": 0.76,
+            "t": 21
+          },
+          {
+            "burden": 2.5689933306111246,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 32.4,
+            "source_factor": 0.76,
+            "t": 22
+          },
+          {
+            "burden": 2.286404064243901,
+            "mobilize": 0.0,
+            "recharge": 4.5,
+            "reserve": 36.45,
+            "source_factor": 0.76,
+            "t": 23
+          }
+        ],
+        "initial_periodic_burden": 2.034899617177072,
+        "maximum_constraint_residual": 7.815970093361102e-14,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_resource_points": 69.08957780238676,
+        "outage_hours_per_day": 6,
+        "reserve_start_end": 40.5,
+        "solution_capacities": {
+          "mobilization": 9.753209108364464,
+          "recharge": 4.5,
+          "reserve": 42.631578947368425,
+          "source": 58.212699748869085
+        },
+        "solver": "SciPy HiGHS MILP",
+        "source_floor_during_outage": 0.4332,
+        "source_floor_normal": 0.76,
+        "status": 0,
+        "sustained_peak_service": 29.075
+      },
+      "original": {
+        "base_critical": 11.5,
+        "base_routine": 5.5,
+        "burden_per_m": 0.18,
+        "burden_threshold": 0.08,
+        "capacity": 20.0,
+        "capacity_loss": 1.1,
+        "charge_eff": 0.9,
+        "decay": 0.89,
+        "mobilize_cap": 7.0,
+        "mode": "instantaneous",
+        "name": "Islanded electrical microgrid",
+        "overload": 2.05,
+        "recharge_cap": 4.5,
+        "reserve_cap": 28.0,
+        "source_loss": 0.57,
+        "unit": "MWh"
+      }
+    },
+    {
+      "additional_resource_points": 38.31985355645692,
+      "constructed": {
+        "base_critical": 51.0,
+        "base_routine": 27.0,
+        "burden_per_m": 0.06,
+        "burden_threshold": 0.08,
+        "capacity": 254.3884259057949,
+        "capacity_loss": 2.1,
+        "charge_eff": 0.85,
+        "decay": 0.93,
+        "mobilize_cap": 48.68168929417352,
+        "mode": "instantaneous",
+        "name": "Water distribution network synthesized full-service configuration",
+        "overload": 2.05,
+        "recharge_cap": 26.5354944143218,
+        "reserve_cap": 235.49189235246814,
+        "source_loss": 0.6,
+        "unit": "m3"
+      },
+      "cost_definition": "Abstract normalized resource points, not dollars",
+      "domain": "D04",
+      "optimization": {
+        "burden_start_end": 6.767045569159976,
+        "hourly_design_dispatch": [
+          {
+            "burden": 6.767045569159976,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 0
+          },
+          {
+            "burden": 6.293352379318778,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 1
+          },
+          {
+            "burden": 5.852817712766464,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 2
+          },
+          {
+            "burden": 5.4431204728728115,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 3
+          },
+          {
+            "burden": 5.062102039771715,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 4
+          },
+          {
+            "burden": 4.707754896987695,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 5
+          },
+          {
+            "burden": 4.3782120541985545,
+            "mobilize": 0.0,
+            "recharge": 0.0,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 6
+          },
+          {
+            "burden": 4.071737210404657,
+            "mobilize": 0.0,
+            "recharge": 13.192823100978698,
+            "reserve": 213.06409308080447,
+            "source_factor": 0.76,
+            "t": 7
+          },
+          {
+            "burden": 3.7867156056763314,
+            "mobilize": 29.024843521403692,
+            "recharge": 0.0,
+            "reserve": 224.27799271663636,
+            "source_factor": 0.45599999999999996,
+            "t": 8
+          },
+          {
+            "burden": 5.26313612456321,
+            "mobilize": 32.12532661106613,
+            "recharge": 0.0,
+            "reserve": 195.25314919523268,
+            "source_factor": 0.45599999999999996,
+            "t": 9
+          },
+          {
+            "burden": 6.822236192507753,
+            "mobilize": 35.39943675374968,
+            "recharge": 0.0,
+            "reserve": 163.12782258416655,
+            "source_factor": 0.45599999999999996,
+            "t": 10
+          },
+          {
+            "burden": 8.46864586425719,
+            "mobilize": 38.85689706442348,
+            "recharge": 0.0,
+            "reserve": 127.72838583041687,
+            "source_factor": 0.45599999999999996,
+            "t": 11
+          },
+          {
+            "burden": 10.207254477624597,
+            "mobilize": 42.5079751524948,
+            "recharge": 0.0,
+            "reserve": 88.87148876599339,
+            "source_factor": 0.45599999999999996,
+            "t": 12
+          },
+          {
+            "burden": 12.043225173340566,
+            "mobilize": 46.36351361349859,
+            "recharge": 0.0,
+            "reserve": 46.36351361349859,
+            "source_factor": 0.45599999999999996,
+            "t": 13
+          },
+          {
+            "burden": 13.982010228016645,
+            "mobilize": 0.0,
+            "recharge": 23.21654393869278,
+            "reserve": 0.0,
+            "source_factor": 0.76,
+            "t": 14
+          },
+          {
+            "burden": 13.00326951205548,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 19.73406234788853,
+            "source_factor": 0.76,
+            "t": 15
+          },
+          {
+            "burden": 12.093040646211596,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 41.21517687376808,
+            "source_factor": 0.76,
+            "t": 16
+          },
+          {
+            "burden": 11.246527800976786,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 62.696291399647635,
+            "source_factor": 0.76,
+            "t": 17
+          },
+          {
+            "burden": 10.45927085490841,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 84.17740592552718,
+            "source_factor": 0.76,
+            "t": 18
+          },
+          {
+            "burden": 9.727121895064823,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 105.65852045140673,
+            "source_factor": 0.76,
+            "t": 19
+          },
+          {
+            "burden": 9.046223362410288,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 127.13963497728628,
+            "source_factor": 0.76,
+            "t": 20
+          },
+          {
+            "burden": 8.412987727041568,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 148.62074950316583,
+            "source_factor": 0.76,
+            "t": 21
+          },
+          {
+            "burden": 7.824078586148659,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 170.10186402904537,
+            "source_factor": 0.76,
+            "t": 22
+          },
+          {
+            "burden": 7.276393085118253,
+            "mobilize": 0.0,
+            "recharge": 25.271899442211236,
+            "reserve": 191.58297855492492,
+            "source_factor": 0.76,
+            "t": 23
+          }
+        ],
+        "initial_periodic_burden": 6.767045569159976,
+        "maximum_constraint_residual": 3.339550858072471e-13,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "mip_gap": 0.0,
+        "objective_resource_points": 63.1617902116407,
+        "outage_hours_per_day": 6,
+        "reserve_start_end": 213.06409308080447,
+        "solution_capacities": {
+          "mobilization": 46.36351361349859,
+          "recharge": 25.271899442211236,
+          "reserve": 224.2779927166363,
+          "source": 242.27469133885228
+        },
+        "solver": "SciPy HiGHS MILP",
+        "source_floor_during_outage": 0.45599999999999996,
+        "source_floor_normal": 0.76,
+        "status": 0,
+        "sustained_peak_service": 131.55
+      },
+      "original": {
+        "base_critical": 51.0,
+        "base_routine": 27.0,
+        "burden_per_m": 0.06,
+        "burden_threshold": 0.08,
+        "capacity": 90.0,
+        "capacity_loss": 2.1,
+        "charge_eff": 0.85,
+        "decay": 0.93,
+        "mobilize_cap": 35.0,
+        "mode": "instantaneous",
+        "name": "Water distribution network",
+        "overload": 2.05,
+        "recharge_cap": 22.0,
+        "reserve_cap": 205.0,
+        "source_loss": 0.6,
+        "unit": "m3"
+      }
+    }
+  ],
+  "evidence_class": "authored_abstract_simulation",
+  "hours": 72,
+  "limitations": [
+    "No external product executed",
+    "Abstract model rates are not validated tokens/second or hydraulic network outputs",
+    "Resource-point prices are declared optimization weights; they are not capital quotes",
+    "The executed synthetic source factors and conservation equations do not validate physical infrastructure"
+  ],
+  "operational_policy": "Current observation only, minimum reserve discharge for full service followed by surplus recharge",
+  "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/domain_smoke/extracted/shared_D02_D04/BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+  "source_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "test_scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "test_seeds": [
+    941009,
+    942040,
+    943071,
+    944102,
+    945133,
+    946164,
+    947195,
+    948226,
+    949257,
+    950288,
+    951319,
+    952350,
+    953381,
+    954412,
+    955443,
+    956474,
+    957505,
+    958536,
+    959567,
+    960598,
+    961629,
+    962660,
+    963691,
+    964722,
+    965753,
+    966784,
+    967815,
+    968846,
+    969877,
+    970908,
+    971939,
+    972970,
+    974001,
+    975032,
+    976063,
+    977094,
+    978125,
+    979156,
+    980187,
+    981218
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "3bece1c7aba35a5a01fee41de19cd0b99d1d190fbb6aa08eae2d75650ffa86a3",
+  "manifest_entries_checked": 5854,
+  "all_file_hashes_pass": true,
+  "reproduced_final_summary_sha256": "883ebc000b056996d594fde64f77463721b18908a4b4ed45d1c5164e1e318826",
+  "final_arithmetic_exact": true,
+  "development_smoke": "Tunis 1980 Loam, native forecast threshold60 horizon0.5, 175mm gross and 3.6mm/day",
+  "development_smoke_absolute_differences": {
+    "yield_part_t_ha": 0.0,
+    "gross_irrigation_mm": 0.0,
+    "irrigation_mm": 0.0,
+    "biomass_t_ha": 0.0
+  },
+  "no_new_final_physics_execution": true,
+  "prior_extraction_and_exact_numeric_replay_archive_sha256": "876f937166e8b8851a09f47a7ae73fc5776d120a57eb72e28c91ae84434c66c7",
+  "repack_changes": "Only report wording and development audit clarified that budget_trigger/throughput prototypes were unexecuted; model, controllers, frozen protocol and numerical records unchanged."
+}

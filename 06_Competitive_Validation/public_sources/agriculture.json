@@ -1,0 +1,136 @@
+{
+  "domain": "D25 agricultural irrigation",
+  "retrieved_date": "2026-12-10",
+  "comparison_status": "Public external benchmarks; not matched commercial head-to-head results",
+  "entries": [
+    {
+      "product_or_method": "Netafim corn drip irrigation",
+      "evidence_type": "manufacturer summary",
+      "source_url": "https://www.netafim.com/en/crop-knowledge/corn/",
+      "source_date": null,
+      "web_citation_ref": "turn162550452view1",
+      "crop": "corn",
+      "location": null,
+      "numbers": {
+        "yield_gain_vs_center_pivot_up_to_pct": 20,
+        "same_applied_water_claim": true,
+        "yield_gain_vs_furrow_up_to_pct": 40,
+        "water_saving_vs_furrow_up_to_pct": 50,
+        "nutrient_and_labor_saving_vs_furrow_up_to_pct": 30,
+        "advertised_yield_range_t_ha": [
+          15,
+          18
+        ]
+      },
+      "conditions": "Upper-bound product-family claims; same-water statement pertains to center pivots. No common cultivar, grain moisture, weather, soil, season or uncertainty supplied. Not GrowSphere-only measured effect."
+    },
+    {
+      "product_or_method": "Netafim SDI-E, Todd Rokey farm",
+      "evidence_type": "manufacturer case study of named commercial farm",
+      "source_url": "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+      "source_date": null,
+      "web_citation_ref": "turn162550452view3",
+      "crop": "corn and soybean",
+      "location": "Sabetha, Kansas, USA",
+      "numbers": {
+        "irrigated_area_acres": 127,
+        "corn_baseline_bu_ac": 160,
+        "corn_reported_bu_ac": 241,
+        "corn_change_calculated_pct": 50.62500000000001,
+        "fertilizer_cost_baseline_usd_corn_ac": 56,
+        "fertilizer_cost_hybrid_usd_corn_ac": 32,
+        "fertilizer_cost_reduction_calculated_pct": 42.85714285714286,
+        "soybean_baseline_bu_ac": 65,
+        "soybean_reported_bu_ac": 75,
+        "distribution_uniformity_pct": 90
+      },
+      "conditions": "Subsurface drip with swine effluent, blended nutrients, no-till and management changes. Irrigation volume, exact dates, matched control assignment and uncertainty not provided. Fertilizer cost is not total lifecycle cost."
+    },
+    {
+      "product_or_method": "Netafim drip installed by NutraDrip at PTI",
+      "evidence_type": "installation partner summary of named field trials",
+      "source_url": "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+      "source_date": null,
+      "data_years": "2019-2025",
+      "web_citation_ref": "turn263169232view0",
+      "crop": "corn",
+      "location": "Pontiac, Illinois, USA",
+      "numbers": {
+        "mean_yield_increase_bu_ac": 55.7,
+        "annual_increase_range_bu_ac": [
+          28.8,
+          105.2
+        ],
+        "subsurface_vs_surface_2025_increase_bu_ac": 7.4,
+        "economic_value_labeled_ROI_usd_ac": 245.3
+      },
+      "conditions": "Summary does not reproduce full controls/costs/uncertainty. ROI label is retained as reported and not interpreted as audited net profit. Main yield comparator must be taken from full PTI protocol; it is not restated on this one-page source."
+    },
+    {
+      "product_or_method": "Netafim/NutraDrip high-management corn, PTI",
+      "evidence_type": "trial operator primary research page",
+      "source_url": "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+      "source_date": null,
+      "data_years": "2019-2023",
+      "web_citation_ref": "turn312242726view0",
+      "crop": "corn",
+      "location": "Pontiac, Illinois, USA",
+      "numbers": {
+        "mean_yield_increase_bu_ac": 57.6,
+        "additional_mean_gross_income_usd_ac": 259.7,
+        "highest_integrated_high_management_yield_2023_bu_ac": 403
+      },
+      "conditions": "Intensive management, drainage, reservoir recycling, and in-season fertigation. Record yield pertains to the larger high-management program, not the isolated controller effect. Gross income is not net profit."
+    },
+    {
+      "product_or_method": "Subsurface drip versus mid-elevation spray application",
+      "evidence_type": "peer-reviewed primary study / USDA ARS research summary",
+      "source_url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+      "doi": "10.13031/trans.13314",
+      "source_date": "2019-10-22",
+      "data_years": [
+        2013,
+        2016
+      ],
+      "web_citation_ref": "turn263169232view1",
+      "crop": "corn",
+      "location": "Bushland, Texas, USA",
+      "numbers": {
+        "total_crop_water_use_reduction_pct": [
+          17,
+          18
+        ],
+        "yield_increase_pct": [
+          0,
+          20
+        ],
+        "water_use_efficiency_increase_pct": [
+          18,
+          46
+        ],
+        "higher_evaporation_under_spray_mm": [
+          138,
+          151
+        ],
+        "large_weighing_lysimeters": 4,
+        "lysimeters_per_application_method": 2
+      },
+      "conditions": "Dry Southern High Plains. Water endpoint is crop water use, not just irrigation applied. No GrowSphere algorithm is evaluated; strong public agronomic reference, not branded product head-to-head."
+    },
+    {
+      "product_or_method": "Netafim GrowSphere",
+      "evidence_type": "manufacturer launch announcement and product pages",
+      "source_url": "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/",
+      "source_date": "2026-08-13",
+      "web_citation_ref": "turn162550452view2",
+      "crop": "multiple",
+      "location": "multiple countries",
+      "numbers": {
+        "reported_deployed_area_hectares_more_than": 100000
+      },
+      "conditions": "Adoption metric only. Reviewed official GrowSphere pages do not supply a crop/yield/water controlled-trial denominator suitable for computing a direct performance ratio against this simulation."
+    }
+  ],
+  "local_experiment_reference": "comparison_v1/summary.json",
+  "interpretation": "The repaired extracted policy gains 81.9548% over its own direct transfer. That does not imply beating a product whose percentage uses a different baseline. Use public numbers as external targets with their original denominators."
+}

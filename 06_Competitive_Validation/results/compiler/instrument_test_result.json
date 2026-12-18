@@ -1,0 +1,9 @@
+{
+  "command": "python -m unittest discover -v -s competitive_validation/compiler/optimized -p test_benchmark.py",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "status": "PASS",
+  "elapsed_seconds_reported": 1.882,
+  "implementation_seal_sha256": "f13f89a9e8002cf0e80ba0825f8f639072d4d5faf2bd6dc8dac5e70f57504eb7"
+}

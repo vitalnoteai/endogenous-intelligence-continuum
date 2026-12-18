@@ -1,0 +1,441 @@
+{
+  "title": "Industrial public quantitative benchmark register",
+  "as_of": "2026-12-10",
+  "scope": "Primary public figures for nine product categories. These are attributed published outcomes or potential-benefit claims, not head-to-head executions against the user system.",
+  "selection": "Prioritize relevant, specified denominators and named deployments over the largest marketing percentage. Product build often absent. Current market-best leadership is not established by these cases.",
+  "directly_comparable_records": 0,
+  "records": [
+    {
+      "domain_id": "D17",
+      "product": "Dassault Systèmes DELMIA Ortems",
+      "product_build": "Not stated in the performance source",
+      "study": "Ortakçı Glass planning and scheduling deployment",
+      "publication_date": "2024 (document copyright)",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "productivity change",
+          "value": 20,
+          "unit": "percent relative increase",
+          "direction": "higher",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "machine setup time change",
+          "value": 25,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "customer service level change",
+          "value": 40,
+          "unit": "percent relative increase",
+          "direction": "higher",
+          "qualifier": "reported"
+        }
+      ],
+      "baseline": "Ortakçı pre-deployment operations; absolute starting values and evaluation window not published.",
+      "conditions": "Glass/mirror manufacturing; planning and scheduling deployment with process changes. No matched competitor experiment or confidence intervals.",
+      "evidence_type": "Vendor-published customer case study",
+      "primary_url": "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf",
+      "source_ref": "turn470695945view0",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "shipped_per_hour",
+        "lead_time_min",
+        "fulfillment_fraction",
+        "daily_operating_cost_usd"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "User results simulate a different factory; public productivity definition, demand mix and asset denominator are unavailable.",
+      "safe_wording": "Dassault Systèmes reports a 20% productivity increase and 25% setup-time reduction at Ortakçı following DELMIA Ortems deployment. These are customer-specific reference outcomes."
+    },
+    {
+      "domain_id": "D20",
+      "product": "PTV Optima",
+      "product_build": "Not stated in the performance source",
+      "study": "City of York real-time signal optimization",
+      "publication_date": "2024-06-11",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "peak journey time change",
+          "value": 8,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "up to"
+        }
+      ],
+      "baseline": "Before-versus-after operation at selected York junctions; exact before/after journey times, sample size and uncertainty not published.",
+      "conditions": "15-minute rolling traffic forecasts recommend signal strategies; city operators implement them. Selected junctions and peak periods.",
+      "evidence_type": "Vendor-reported before/after field deployment",
+      "primary_url": "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+      "source_ref": "turn187830838search5",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "average_completed_trip_min",
+        "intersection_delay_min_per_completed",
+        "emergency_response_mean_min"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Different road network, traveler demand and peak denominator; generic traffic travel time is not emergency-response time.",
+      "safe_wording": "PTV reports peak journey-time improvements of up to 8% in a before-and-after evaluation of selected York junctions using Optima-assisted signal management."
+    },
+    {
+      "domain_id": "D21",
+      "product": "Siemens ATO over ETCS with TPS.live and Sidytrac",
+      "product_build": "Not stated in the performance source",
+      "study": "Urban railway automation solution benefit claims",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "network capacity change",
+          "value": 30,
+          "unit": "percent relative increase",
+          "direction": "higher",
+          "qualifier": "up to"
+        },
+        {
+          "metric": "punctuality change",
+          "value": 15,
+          "unit": "percent improvement, denominator unspecified",
+          "direction": "higher",
+          "qualifier": "up to"
+        },
+        {
+          "metric": "energy consumption change",
+          "value": 30,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "up to"
+        }
+      ],
+      "baseline": "Baseline, punctuality definition and sample size are not specified on the solution page.",
+      "conditions": "Urban passenger rail solution bundle. Page describes prospective Hamburg deployment; values cannot be assigned to TPS.live alone or a national freight study.",
+      "evidence_type": "Vendor solution-level potential-benefit claims",
+      "primary_url": "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html",
+      "source_ref": "turn470695945view2",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "on_time_pct",
+        "mean_delay_days",
+        "completion_pct",
+        "energy_gal_per_delivered_ton_mile"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Passenger-versus-freight task, infrastructure bundle, energy units and punctuality denominator differ; improvement percentages are not percentage points.",
+      "safe_wording": "Siemens advertises up to 30% greater capacity and 15% improved punctuality for an urban ATO-over-ETCS solution including TPS.live. This is a solution claim, not a matched freight-dispatch benchmark."
+    },
+    {
+      "domain_id": "D22",
+      "product": "Kaleris/Navis N4 and automated terminal equipment",
+      "product_build": "Not stated in the performance source",
+      "study": "Qingdao New Qianwan Terminal",
+      "publication_date": "2022-09-22",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "single-machine crane productivity",
+          "value": 43.23,
+          "unit": "container moves/hour",
+          "direction": "higher",
+          "qualifier": "reported event record"
+        },
+        {
+          "metric": "truck turnaround",
+          "value": 13,
+          "unit": "minutes",
+          "direction": "lower",
+          "qualifier": "reported mean during cited operation"
+        },
+        {
+          "metric": "typical container moves",
+          "value": 33,
+          "unit": "moves/hour",
+          "direction": "higher",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "manual-terminal typical container moves",
+          "value": 21,
+          "unit": "moves/hour",
+          "direction": "higher",
+          "qualifier": "comparison reported without matched assets"
+        }
+      ],
+      "baseline": "Santos Express unloading event, 31 December 2018, 1,992 containers; typical manual-terminal comparison is a separate denominator.",
+      "conditions": "N4 integrated with automated cranes, vehicles and terminal systems. Equipment and staffing differ from manual terminals.",
+      "evidence_type": "Vendor-published named customer operational case study",
+      "primary_url": "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/",
+      "source_ref": "turn470695945view3",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "sts_productivity_moves_per_crane_hr",
+        "vessel_turnaround_mean_h",
+        "mean_yard_dwell_h"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Crane-hour definitions can be aligned prospectively; terminal size, vessel mix, equipment, idle-time treatment and disturbance inputs are unmatched.",
+      "safe_wording": "Kaleris reports 43.23 container moves per hour in a specified Qingdao unloading event using N4 within an automated terminal. The result measures the combined terminal operation.",
+      "supplemental_study": {
+        "product": "Kaleris Terminal Truck Optimization (TT-O)",
+        "study": "Port of Tanjung Pelepas deployment",
+        "date": "2025",
+        "metrics": [
+          {
+            "metric": "quay crane waiting time change",
+            "value": 20,
+            "unit": "percent relative reduction",
+            "direction": "lower",
+            "qualifier": "reported"
+          },
+          {
+            "metric": "truck cycle time change",
+            "value": 13,
+            "unit": "percent relative reduction",
+            "direction": "lower",
+            "qualifier": "reported"
+          },
+          {
+            "metric": "fuel consumption change",
+            "value": 7,
+            "unit": "percent relative reduction",
+            "direction": "lower",
+            "qualifier": "reported"
+          }
+        ],
+        "conditions": "Reported within two months of TT-O deployment; product-specific version and full baselines absent. Separate from Qingdao/N4 event.",
+        "url": "https://kaleris.com/news/kaleris-and-ptp-win-top-supply-chain-for-advanced-optimization/",
+        "source_ref": "turn208523667view0",
+        "evidence_type": "Vendor/customer deployment press release"
+      }
+    },
+    {
+      "domain_id": "D23",
+      "product": "Kinaxis Maestro component optimization",
+      "product_build": "Not stated in the performance source",
+      "study": "Celestica excess-component build planning",
+      "publication_date": "2025-08-15",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "average excess and obsolete inventory mitigation",
+          "value": 10,
+          "unit": "percent per customer",
+          "direction": "higher",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "average value from excess plus current supply",
+          "value": 400000,
+          "unit": "USD/customer",
+          "direction": "higher",
+          "qualifier": "greater than"
+        },
+        {
+          "metric": "average value from excess on-hand components alone",
+          "value": 250000,
+          "unit": "USD/customer",
+          "direction": "higher",
+          "qualifier": "greater than"
+        }
+      ],
+      "baseline": "Customer excess/obsolete inventory and prior Excel/macro planning; number of evaluated customers and realized-versus-potential value split not stated.",
+      "conditions": "Plans respect customer inventory, available supply, purchase budget and revenue rules; Celestica operates more than 40 locations.",
+      "evidence_type": "Vendor-published named customer case narrative",
+      "primary_url": "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story",
+      "source_ref": "turn470695945view4",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "finished_stock",
+        "raw_stock",
+        "waste",
+        "fill_rate",
+        "cash_per_served"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "User supply-flow model does not expose the same excess/obsolete inventory cohort or saleable assembly-revenue calculation.",
+      "safe_wording": "Kinaxis reports 10% average mitigation of excess and obsolete inventory per customer in Celestica’s Maestro component-optimization work.",
+      "leadership_note": "Kinaxis reports Leader recognition in Gartner’s 2026 process and discrete supply-chain planning quadrants. This verifies the vendor’s attributed claim, not best performance on every task.",
+      "leadership_url": "https://investors.kinaxis.com/news-releases/news-release-details/2026/Kinaxis-Recognized-as-a-Leader-in-the-2026-Gartner-Magic-Quadrant-Reports-for-Supply-Chain-Planning/default.aspx",
+      "leadership_ref": "turn620378480search4"
+    },
+    {
+      "domain_id": "D24",
+      "product": "DHI WEST",
+      "product_build": "Not stated in the performance source",
+      "study": "Bjergmarken wastewater plant side-stream hydrolysis retrofit",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "aeration energy reduction",
+          "value": 20,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "greater than, model-predicted"
+        }
+      ],
+      "baseline": "Existing activated-return-sludge process compared with side-stream hydrolysis at the same Danish plant.",
+      "conditions": "Calibrated historical plant model; extreme festival loading and cold conditions evaluated; retrofit followed by longitudinal confirmation described without raw data.",
+      "evidence_type": "Vendor-published calibrated-model retrofit case with subsequent field confirmation reported",
+      "primary_url": "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+      "source_ref": "turn781181426view0",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "gross_energy_kwh_m3",
+        "net_energy_kwh_m3",
+        "compliant_hours_pct",
+        "TN_mg_l",
+        "TP_mg_l"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "User gross/net plant energy differs from aeration-only energy. Influent, process layout, effluent requirements and baseline technology are unmatched.",
+      "safe_wording": "DHI reports that a calibrated WEST model predicted more than 20% aeration-energy savings for the Bjergmarken retrofit, with subsequent operating data described as confirming the prediction.",
+      "source_ambiguity": "The result panel says energy reduction <22%, while the main text says modeled aeration savings >20%. Preserve the >20% modeled claim; do not silently turn the panel into an exact 22% measured saving."
+    },
+    {
+      "domain_id": "D28",
+      "product": "Nokia Network Services Platform (NSP)",
+      "product_build": "Not stated in the performance source",
+      "study": "Analysys Mason commissioned IP-network automation benefit study",
+      "publication_date": "2021-10-05",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "mean time to repair reduction",
+          "value": 71,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "up to, extrapolated"
+        },
+        {
+          "metric": "operating cost avoidance",
+          "value": 65,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "up to, extrapolated"
+        }
+      ],
+      "baseline": "Manual/pre-automation domain-controller processes; more than 60 operator data points combine achieved and expected benefits.",
+      "conditions": "Service fulfillment, network lifecycle and service assurance. Expected benefits extrapolated from operator interviews; not a fixed topology/fault benchmark.",
+      "evidence_type": "Nokia-issued commissioned-study press release hosted by GlobeNewswire; primary issuer statement",
+      "primary_url": "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html",
+      "source_ref": "turn208523667view2",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "delivery_pct",
+        "critical_pct",
+        "latency_ms",
+        "cash_usd"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Published MTTR relates to repair/operations workflows; source service snapshots and simulated recovery need explicit incident starts, repair completion and shared faults.",
+      "safe_wording": "Nokia’s 2021 commissioned study estimated up to 71% shorter repair time and 65% operating-cost avoidance for IP-network automation, using operator data and extrapolation.",
+      "supplemental_primary_url": "https://www.nokia.com/asset/f/206858/",
+      "supplemental_source_ref": "turn781181426view1",
+      "leadership_note": "Issuer release attributes leading market-share status to Analysys Mason in 2021; current best-in-category performance remains unverified."
+    },
+    {
+      "domain_id": "D29",
+      "product": "Palo Alto Networks Cortex XSOAR",
+      "product_build": "Not stated in the performance source",
+      "study": "Forvia Faurecia SOC automation deployment",
+      "publication_date": null,
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "SOC productivity change",
+          "value": 70,
+          "unit": "percent relative increase",
+          "direction": "higher",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "manual alert workload change",
+          "value": 99,
+          "unit": "percent relative reduction",
+          "direction": "lower",
+          "qualifier": "one cited alert episode"
+        }
+      ],
+      "baseline": "Former manual SOC processes. A new internal deployment produced nearly 20,000 alerts, of which fewer than 200 needed manual handling.",
+      "conditions": "Approximately 70,000 endpoints; six-person SOC; playbooks and existing SIEM/EDR integrations. No fixed false-negative rate or controlled attack corpus disclosed.",
+      "evidence_type": "Vendor-published customer case with named operational testimony",
+      "primary_url": "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks",
+      "source_ref": "turn781181426view2",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "analyst_backlog_events",
+        "repair_labor_h",
+        "recovery_hours",
+        "availability",
+        "detection_precision"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Alert automation fraction is not detection recall, service availability or attack prevention. Productivity denominator and false-response costs are unaligned.",
+      "safe_wording": "Palo Alto Networks reports 70% higher SOC productivity at Forvia. In one nearly 20,000-alert episode, fewer than 200 alerts required manual handling through the XSOAR-supported workflow."
+    },
+    {
+      "domain_id": "D30",
+      "product": "FICO Falcon Fraud Manager plus Yapı Kredi custom analytics",
+      "product_build": "Not stated in the performance source",
+      "study": "Yapı Kredi fraud-management program",
+      "publication_date": "2025-01-30",
+      "retrieved_at": "2026-12-10",
+      "metrics": [
+        {
+          "metric": "fraud loss change",
+          "value": 98.7,
+          "unit": "percent relative reduction over seven years",
+          "direction": "lower",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "fraud attempts blocked",
+          "value": 98,
+          "unit": "percent of attempts",
+          "direction": "higher",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "average transaction-analysis response",
+          "value": 4,
+          "unit": "milliseconds",
+          "direction": "lower",
+          "qualifier": "reported"
+        },
+        {
+          "metric": "false-positive ratio",
+          "value": 10,
+          "unit": "reported ratio; exact denominator details not disclosed",
+          "direction": "lower",
+          "qualifier": "approximately; denominator details not disclosed"
+        }
+      ],
+      "baseline": "Seven-year operational change after 2017 adoption. Previous false-positive ratios approximately 30:1 and pre-Falcon >200:1.",
+      "conditions": "More than 40 million monetary and nonmonetary transactions/day; custom data, machine-learning scores, staffing and >1,000 rules also changed.",
+      "evidence_type": "Vendor-issued named customer case / award press release",
+      "primary_url": "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology",
+      "source_ref": "turn820216712view1",
+      "leadership_scope": "UNVERIFIED_AS_CURRENT_CATEGORY_BEST",
+      "mapped_source_metrics": [
+        "fraud_loss_usd",
+        "fraud_detection_recall",
+        "false_positive_rate"
+      ],
+      "direct_comparison_allowed": false,
+      "direct_comparison_reason": "Real-bank fraud mix differs from synthetic labels. The 10:1 ratio is not the source false_positive_rate; 4 ms fraud analysis is not settlement latency.",
+      "safe_wording": "FICO reports a 98.7% seven-year reduction in fraud losses at Yapı Kredi, where Falcon operates with the bank’s custom analytics. The reported 4 ms response measures fraud analysis.",
+      "settlement_product": "FIS Open Payment Framework",
+      "settlement_quantitative_benchmark": "No adequately specified primary public throughput/liquidity benchmark located in this search. A third-party payment-hub table was excluded.",
+      "settlement_primary_url": "https://www.fisglobal.com/products/open-payment-framework",
+      "settlement_source_ref": "turn719948327search2",
+      "leadership_note": "FIS reports Leader placement in Gartner’s 2026 Banking Payment Hub Platforms quadrant. FICO self-describes payments-fraud leadership; these categories and tasks differ.",
+      "leadership_url": "https://www.fisglobal.com/about-us/media-room/press-release/2026/fis-named-a-leader-in-gartner-magic-quadrant-for-banking-payment-hub-platforms",
+      "leadership_ref": "turn621613731search2"
+    }
+  ]
+}

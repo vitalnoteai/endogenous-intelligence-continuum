@@ -1,0 +1,10 @@
+{
+ "as_of":"2026-12-10",
+ "comparison_rule":"Public product numbers are targets. A calculated value crossing a target is not independent physical or commercial proof. Compare the same AC/DC meter boundary, duration and auxiliary treatment. Do not combine best numbers from different products or configurations.",
+ "targets":[
+  {"manufacturer":"Tesla","model":"Megapack 4h","power_kW":979,"energy_kWh":3916,"AC_V":480,"RTE":0.937,"url":"https://www.tesla.com/megapack/design","boundary":"Interconnection480VAC; public order page does not fully specify the complete RTE test/auxiliary conditions."},
+  {"manufacturer":"Sungrow","model":"PowerTitan3.0 US","duration_h":4,"energy_kWh":6900,"RTE_excluding_aux":0.936,"RTE_including_aux":0.92,"url":"https://www.sungrowpower.com/au/en/newsdetail/6668","boundary":"Manufacturer describes anACBlock; explicitly distinguishes auxiliary-inclusive92% from93.6%without auxiliary load."},
+  {"manufacturer":"Peak Energy","model":"Grid Storage1","duration_h":4,"power_DC_kW":775,"usable_energy_kWh":3100,"DC_voltage_V":[750,1500],"RTE_DC":0.96,"url":"https://peakenergy.com/product/grid-storage-1","boundary":"ExplicitlyDCround-trip efficiency. Cannot compare96%directly to the candidate'sACmetered RTE."},
+  {"manufacturer":"CATL","model":"TENER H","durations_h":[4,8],"container_energy_kWh":9008,"RTE_up_to":0.96,"url":"https://www.catl.com/en/news/6977.html","boundary":"Source states up to96%for4/8h; AC/DC and auxiliary boundary unspecified. Contextual target only."}
+ ]
+}

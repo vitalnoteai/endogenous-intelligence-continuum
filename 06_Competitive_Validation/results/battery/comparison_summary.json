@@ -1,0 +1,2222 @@
+[
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "normal",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9147664786681725,
+        "raw_ac_meter_rte": 0.9148381913336162,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.75870599814755,
+        "cell_heat_kwh": 11.237421101947763,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 48.88256736258707,
+        "dcdc_loss_kwh": 1.6614408152964137,
+        "stored_energy_change_kwh": -0.06855207993116608,
+        "max_temperature_C": 32.986799235254914,
+        "max_cell_current_A": 51.58772459188397,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8824546348975297,
+        "raw_ac_meter_rte": 0.8824546349007488,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.941757927803053,
+        "cell_heat_kwh": 11.489647762889973,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 49.807886243851755,
+        "dcdc_loss_kwh": 32.3228908262798,
+        "stored_energy_change_kwh": -3.559108563422342e-09,
+        "max_temperature_C": 33.02453136229336,
+        "max_cell_current_A": 52.50951346280008,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9156154198856973,
+        "raw_ac_meter_rte": 0.9156899212059812,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.53565188083851,
+        "cell_heat_kwh": 11.235809511988847,
+        "contact_heat_kwh": 1.092370369221138,
+        "pcs_loss_kwh": 48.86544767054373,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.07108456025243015,
+        "max_temperature_C": 32.986994142523436,
+        "max_cell_current_A": 51.57235816900856,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03316078498816753,
+        "95pct_ci": [
+          0.03314495604509825,
+          0.03317706673927062
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 0.0,
+        "95pct_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "normal",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9118611555442893,
+        "raw_ac_meter_rte": 0.9118859310426543,
+        "delivered_kwh": 877.8507737943073,
+        "unserved_kwh": 122.14922620569268,
+        "aux_kwh": 13.795282963080558,
+        "cell_heat_kwh": 15.494276219088704,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.73553657454434,
+        "dcdc_loss_kwh": 1.82633696849456,
+        "stored_energy_change_kwh": -0.026154571468595122,
+        "max_temperature_C": 33.98772862463489,
+        "max_cell_current_A": 64.87714720366354,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8796612487092093,
+        "raw_ac_meter_rte": 0.8796612487127334,
+        "delivered_kwh": 863.6326171199471,
+        "unserved_kwh": 136.3673828800529,
+        "aux_kwh": 13.899303401720497,
+        "cell_heat_kwh": 15.43253313120924,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.86185363569652,
+        "dcdc_loss_kwh": 34.952323642304826,
+        "stored_energy_change_kwh": -3.998607667199394e-09,
+        "max_temperature_C": 33.92602677058457,
+        "max_cell_current_A": 65.79327121443492,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9120924374214456,
+        "raw_ac_meter_rte": 0.9121061549473147,
+        "delivered_kwh": 877.9682975382457,
+        "unserved_kwh": 122.03170246175432,
+        "aux_kwh": 13.88409176353687,
+        "cell_heat_kwh": 15.494653907442384,
+        "contact_heat_kwh": 1.5064246854457874,
+        "pcs_loss_kwh": 53.73346699033213,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.014472831214391135,
+        "max_temperature_C": 33.988179656908734,
+        "max_cell_current_A": 64.87072549270765,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.032431188712236415,
+        "95pct_ci": [
+          0.032407631190281866,
+          0.03245965508339061
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": -14.335680418298582,
+        "95pct_ci": [
+          -14.65707384113557,
+          -14.011902041556832
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "one_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.907261103860335,
+        "raw_ac_meter_rte": 0.9072778031126258,
+        "delivered_kwh": 658.4899414119718,
+        "unserved_kwh": 141.5100585880282,
+        "aux_kwh": 13.277454466373065,
+        "cell_heat_kwh": 12.332416318678396,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 40.32929903416601,
+        "dcdc_loss_kwh": 1.370681558117255,
+        "stored_energy_change_kwh": -0.013333698201577704,
+        "max_temperature_C": 34.23807105933074,
+        "max_cell_current_A": 69.20174957920875,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8820860728180736,
+        "raw_ac_meter_rte": 0.8820860728216444,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 13.021006959238978,
+        "cell_heat_kwh": 11.77499523550322,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 49.8165729034249,
+        "dcdc_loss_kwh": 32.32839667973856,
+        "stored_energy_change_kwh": -3.7592258195218164e-09,
+        "max_temperature_C": 33.645916436387715,
+        "max_cell_current_A": 60.27095550238415,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9093005409234719,
+        "raw_ac_meter_rte": 0.9093005409249547,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.668579663488542,
+        "cell_heat_kwh": 11.515023810129106,
+        "contact_heat_kwh": 1.128886041040366,
+        "pcs_loss_kwh": 49.0396216872651,
+        "dcdc_loss_kwh": 5.445012031105784,
+        "stored_energy_change_kwh": -1.4425012295760098e-09,
+        "max_temperature_C": 33.14999981292061,
+        "max_cell_current_A": 57.18139480158766,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.027214468105398237,
+        "95pct_ci": [
+          0.027208964789303465,
+          0.027220063769344768
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 0.0,
+        "95pct_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "one_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9025364606167738,
+        "raw_ac_meter_rte": 0.9025863174430863,
+        "delivered_kwh": 657.0760237254945,
+        "unserved_kwh": 342.92397627450555,
+        "aux_kwh": 14.014625694602856,
+        "cell_heat_kwh": 15.241691295997999,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 40.32966656877015,
+        "dcdc_loss_kwh": 1.3706501783546008,
+        "stored_energy_change_kwh": -0.04020761874161849,
+        "max_temperature_C": 35.207430773791366,
+        "max_cell_current_A": 86.51301286997555,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.879212715231303,
+        "raw_ac_meter_rte": 0.8792127152361251,
+        "delivered_kwh": 850.0275032447462,
+        "unserved_kwh": 149.97249675525381,
+        "aux_kwh": 13.911465706296564,
+        "cell_heat_kwh": 15.438858853193205,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.02094211645374,
+        "dcdc_loss_kwh": 34.40652018022989,
+        "stored_energy_change_kwh": -4.990866386833659e-09,
+        "max_temperature_C": 34.44050826132779,
+        "max_cell_current_A": 75.48011507739162,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9060595986184854,
+        "raw_ac_meter_rte": 0.9060729722560096,
+        "delivered_kwh": 817.2227583381755,
+        "unserved_kwh": 182.77724166182452,
+        "aux_kwh": 13.59275720956628,
+        "cell_heat_kwh": 14.808614002250561,
+        "contact_heat_kwh": 1.447891959513912,
+        "pcs_loss_kwh": 50.16931231494478,
+        "dcdc_loss_kwh": 4.711023807849547,
+        "stored_energy_change_kwh": -0.013342884798959176,
+        "max_temperature_C": 34.383804243897195,
+        "max_cell_current_A": 76.22240248126012,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.02684688338718251,
+        "95pct_ci": [
+          0.026819806427323532,
+          0.026875805539388075
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 32.804744906570704,
+        "95pct_ci": [
+          30.539295935454913,
+          35.61143754288879
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "hot",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9082733394733861,
+        "raw_ac_meter_rte": 0.9083440376545691,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.010690487093548,
+        "cell_heat_kwh": 11.237421101947763,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 48.88256736258707,
+        "dcdc_loss_kwh": 1.6614408152964137,
+        "stored_energy_change_kwh": -0.06855207993116608,
+        "max_temperature_C": 40.15817962410467,
+        "max_cell_current_A": 51.58772459188397,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8764116689853816,
+        "raw_ac_meter_rte": 0.8764116689885568,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.19261532910044,
+        "cell_heat_kwh": 11.489647762889973,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 49.807886243851755,
+        "dcdc_loss_kwh": 32.3228908262798,
+        "stored_energy_change_kwh": -3.559108563422342e-09,
+        "max_temperature_C": 40.215167531824605,
+        "max_cell_current_A": 52.50951346280008,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9076776950104273,
+        "raw_ac_meter_rte": 0.9077509101129364,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 20.176494715134083,
+        "cell_heat_kwh": 11.235809511988847,
+        "contact_heat_kwh": 1.092370369221138,
+        "pcs_loss_kwh": 48.86544767054373,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.07108456025243015,
+        "max_temperature_C": 40.15798545791058,
+        "max_cell_current_A": 51.57235816900856,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.031266026025045704,
+        "95pct_ci": [
+          0.0312505278078245,
+          0.03128199682204549
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 0.0,
+        "95pct_ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "hot",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9059936521961316,
+        "raw_ac_meter_rte": 0.9060181098809227,
+        "delivered_kwh": 877.8507737943073,
+        "unserved_kwh": 122.14922620569268,
+        "aux_kwh": 20.03004171539636,
+        "cell_heat_kwh": 15.494276219088704,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.73553657454434,
+        "dcdc_loss_kwh": 1.82633696849456,
+        "stored_energy_change_kwh": -0.026154571468595122,
+        "max_temperature_C": 41.161609823363854,
+        "max_cell_current_A": 64.87714720366354,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.874106665649413,
+        "raw_ac_meter_rte": 0.8741066656528926,
+        "delivered_kwh": 863.6326171199471,
+        "unserved_kwh": 136.3673828800529,
+        "aux_kwh": 20.13809353616133,
+        "cell_heat_kwh": 15.43253313120924,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.86185363569652,
+        "dcdc_loss_kwh": 34.952323642304826,
+        "stored_energy_change_kwh": -3.998607667199394e-09,
+        "max_temperature_C": 41.13223602890024,
+        "max_cell_current_A": 65.79327121443492,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9052435101454764,
+        "raw_ac_meter_rte": 0.9052570224039101,
+        "delivered_kwh": 877.9682975382457,
+        "unserved_kwh": 122.03170246175432,
+        "aux_kwh": 21.166861932643414,
+        "cell_heat_kwh": 15.494653907442384,
+        "contact_heat_kwh": 1.5064246854457874,
+        "pcs_loss_kwh": 53.73346699033213,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.014472831214391135,
+        "max_temperature_C": 41.16191183315164,
+        "max_cell_current_A": 64.87072549270765,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03113684449606348,
+        "95pct_ci": [
+          0.031112313535872817,
+          0.031165617401993972
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": -14.335680418298582,
+        "95pct_ci": [
+          -14.65707384113557,
+          -14.011902041556832
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "hot_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.8997761888928095,
+        "raw_ac_meter_rte": 0.8997926180742073,
+        "delivered_kwh": 658.4899414119718,
+        "unserved_kwh": 141.5100585880282,
+        "aux_kwh": 19.315181195590508,
+        "cell_heat_kwh": 12.332416318678396,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 40.32929903416601,
+        "dcdc_loss_kwh": 1.370681558117255,
+        "stored_energy_change_kwh": -0.013333698201577704,
+        "max_temperature_C": 41.34025574460286,
+        "max_cell_current_A": 69.20174957920875,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8760584816719832,
+        "raw_ac_meter_rte": 0.8760584816755054,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.261080455097478,
+        "cell_heat_kwh": 11.77499523550322,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 49.8165729034249,
+        "dcdc_loss_kwh": 32.32839667973856,
+        "stored_energy_change_kwh": -3.7592258195218164e-09,
+        "max_temperature_C": 40.90027478836292,
+        "max_cell_current_A": 60.27095550238415,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.8987804530177064,
+        "raw_ac_meter_rte": 0.8988128245914754,
+        "delivered_kwh": 658.6429663781018,
+        "unserved_kwh": 141.35703362189815,
+        "aux_kwh": 20.30995513588087,
+        "cell_heat_kwh": 12.333477585181736,
+        "contact_heat_kwh": 1.1990880985593355,
+        "pcs_loss_kwh": 40.33309341638454,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.026375315077842743,
+        "max_temperature_C": 41.34498619327488,
+        "max_cell_current_A": 69.19932801334694,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.02272197134572329,
+        "95pct_ci": [
+          0.022614934181207035,
+          0.02281812095745838
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 141.35703362189815,
+        "95pct_ci": [
+          141.01337903864987,
+          141.67889350630503
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "hot_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.8951481971842856,
+        "raw_ac_meter_rte": 0.8951972350580768,
+        "delivered_kwh": 657.0760237254945,
+        "unserved_kwh": 342.92397627450555,
+        "aux_kwh": 20.02366142395563,
+        "cell_heat_kwh": 15.241691295997999,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 40.32966656877015,
+        "dcdc_loss_kwh": 1.3706501783546008,
+        "stored_energy_change_kwh": -0.04020761874161849,
+        "max_temperature_C": 42.069731715869615,
+        "max_cell_current_A": 86.51301286997555,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8735843971480726,
+        "raw_ac_meter_rte": 0.8735843971528331,
+        "delivered_kwh": 850.0275032447462,
+        "unserved_kwh": 149.97249675525381,
+        "aux_kwh": 20.14038078144454,
+        "cell_heat_kwh": 15.438858853193205,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 53.02094211645374,
+        "dcdc_loss_kwh": 34.40652018022989,
+        "stored_energy_change_kwh": -4.990866386833659e-09,
+        "max_temperature_C": 41.526860537062916,
+        "max_cell_current_A": 75.48011507739162,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.8943161713466175,
+        "raw_ac_meter_rte": 0.8943460385571917,
+        "delivered_kwh": 656.9820320182771,
+        "unserved_kwh": 343.0179679817229,
+        "aux_kwh": 20.585336434807196,
+        "cell_heat_kwh": 15.242473612518177,
+        "contact_heat_kwh": 1.4819071567726003,
+        "pcs_loss_kwh": 40.327783567537395,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.024504407642709225,
+        "max_temperature_C": 42.06925293860199,
+        "max_cell_current_A": 86.53189583820313,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.02073177419854491,
+        "95pct_ci": [
+          0.02060087475820533,
+          0.020850221583516473
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 193.0454712264691,
+        "95pct_ci": [
+          192.82760109638275,
+          193.30876469862233
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "multiple_faults",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.880203200412297,
+        "raw_ac_meter_rte": 0.8802032004191904,
+        "delivered_kwh": 368.5019669159374,
+        "unserved_kwh": 431.4980330840626,
+        "aux_kwh": 13.297329616251035,
+        "cell_heat_kwh": 10.863218944350544,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 22.687614061396793,
+        "dcdc_loss_kwh": 0.7710295158823979,
+        "stored_energy_change_kwh": -2.7832527393911732e-09,
+        "max_temperature_C": 39.301626754665996,
+        "max_cell_current_A": 140.00000000985673,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8804858222874046,
+        "raw_ac_meter_rte": 0.8804858222918568,
+        "delivered_kwh": 773.1386017469049,
+        "unserved_kwh": 26.861398253095096,
+        "aux_kwh": 13.217260525247411,
+        "cell_heat_kwh": 12.262060718644468,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 48.1707577243504,
+        "dcdc_loss_kwh": 31.2599410022084,
+        "stored_energy_change_kwh": -4.362163963378407e-09,
+        "max_temperature_C": 34.05984989637378,
+        "max_cell_current_A": 68.92240483507223,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.8989307590481481,
+        "raw_ac_meter_rte": 0.9007485460832215,
+        "delivered_kwh": 661.7947418759286,
+        "unserved_kwh": 138.2052581240714,
+        "aux_kwh": 12.445335949914897,
+        "cell_heat_kwh": 11.628331767796086,
+        "contact_heat_kwh": 1.1452832925084238,
+        "pcs_loss_kwh": 40.7209437333158,
+        "dcdc_loss_kwh": 8.63658211194953,
+        "stored_energy_change_kwh": -1.3153905532966874,
+        "max_temperature_C": 34.66948752475111,
+        "max_cell_current_A": 122.82392674013629,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.01844493676074361,
+        "95pct_ci": [
+          0.01665326258156677,
+          0.020451550319000363
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 111.3438598709763,
+        "95pct_ci": [
+          84.1016758411206,
+          138.9943683785168
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "legacy_assumption",
+    "scenario": "multiple_faults",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.8756268123161846,
+        "raw_ac_meter_rte": 0.8756441834609253,
+        "delivered_kwh": 367.19783614717016,
+        "unserved_kwh": 632.8021638528298,
+        "aux_kwh": 13.804882099754106,
+        "cell_heat_kwh": 12.822389362548805,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 22.666700569999108,
+        "dcdc_loss_kwh": 0.7702889807508657,
+        "stored_energy_change_kwh": -0.011460410048499625,
+        "max_temperature_C": 39.301626754077105,
+        "max_cell_current_A": 140.00000000838116,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8780428253934282,
+        "raw_ac_meter_rte": 0.8780428253969532,
+        "delivered_kwh": 792.5818245230403,
+        "unserved_kwh": 207.41817547695973,
+        "aux_kwh": 13.817522111661686,
+        "cell_heat_kwh": 14.720721846313523,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 49.44763665785383,
+        "dcdc_loss_kwh": 32.087569865600884,
+        "stored_energy_change_kwh": -3.7707650335505605e-09,
+        "max_temperature_C": 34.44110032153382,
+        "max_cell_current_A": 75.48237226932737,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.8942338284232936,
+        "raw_ac_meter_rte": 0.9054958035511458,
+        "delivered_kwh": 639.942960659937,
+        "unserved_kwh": 360.05703934006306,
+        "aux_kwh": 13.076653753818098,
+        "cell_heat_kwh": 14.183184739800188,
+        "contact_heat_kwh": 1.3927629454926298,
+        "pcs_loss_kwh": 39.26806975549803,
+        "dcdc_loss_kwh": 7.951381382750501,
+        "stored_energy_change_kwh": -7.722560859148437,
+        "max_temperature_C": 36.15550075348749,
+        "max_cell_current_A": 116.02607650332152,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.016191003029865418,
+        "95pct_ci": [
+          0.014610922427241125,
+          0.018110326487466678
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 152.63886386310332,
+        "95pct_ci": [
+          113.46896243912852,
+          193.63461435405043
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "normal",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9410038300640787,
+        "raw_ac_meter_rte": 0.9410220537610852,
+        "delivered_kwh": 799.9927962875518,
+        "unserved_kwh": 0.00720371244824447,
+        "aux_kwh": 12.717859947901033,
+        "cell_heat_kwh": 11.055950906354209,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 24.743840930498205,
+        "dcdc_loss_kwh": 1.6378411742676318,
+        "stored_energy_change_kwh": -0.016461635218675497,
+        "max_temperature_C": 32.92480698571236,
+        "max_cell_current_A": 50.815708624623056,
+        "guard_failures": 0,
+        "full_service_cases": 15,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9078198528683614,
+        "raw_ac_meter_rte": 0.90781985287126,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.891206435557933,
+        "cell_heat_kwh": 11.270639705461234,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 25.207854596764037,
+        "dcdc_loss_kwh": 31.862404368108898,
+        "stored_energy_change_kwh": -3.2205065281232237e-09,
+        "max_temperature_C": 32.97717593198469,
+        "max_cell_current_A": 51.72277773120688,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9403228824264974,
+        "raw_ac_meter_rte": 0.9403305421053475,
+        "delivered_kwh": 797.3512149990711,
+        "unserved_kwh": 2.648785000928915,
+        "aux_kwh": 12.43445156193589,
+        "cell_heat_kwh": 11.01929914541509,
+        "contact_heat_kwh": 1.0713207502486892,
+        "pcs_loss_kwh": 24.67510460163524,
+        "dcdc_loss_kwh": 1.403318551058795,
+        "stored_energy_change_kwh": -0.006903892525329525,
+        "max_temperature_C": 32.90990288369098,
+        "max_cell_current_A": 50.50580070805438,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.032503029558136,
+        "95pct_ci": [
+          0.03249099519046621,
+          0.032525862380468555
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 2.648785000928915,
+        "95pct_ci": [
+          2.647922974974798,
+          2.649579921871923
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "normal",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9386884045906281,
+        "raw_ac_meter_rte": 0.938705882503807,
+        "delivered_kwh": 878.9575246946697,
+        "unserved_kwh": 121.0424753053303,
+        "aux_kwh": 13.614562767262749,
+        "cell_heat_kwh": 14.767329510459614,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.226175888777902,
+        "dcdc_loss_kwh": 1.8021305925669155,
+        "stored_energy_change_kwh": -0.0174327659205602,
+        "max_temperature_C": 33.84582825292053,
+        "max_cell_current_A": 63.432499204901056,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9049210965930286,
+        "raw_ac_meter_rte": 0.9049210965969661,
+        "delivered_kwh": 876.1250910119998,
+        "unserved_kwh": 123.87490898800024,
+        "aux_kwh": 13.924348419576678,
+        "cell_heat_kwh": 15.517600953546054,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.65581761800997,
+        "dcdc_loss_kwh": 34.9555674805452,
+        "stored_energy_change_kwh": -4.432294531397929e-09,
+        "max_temperature_C": 33.972054710694024,
+        "max_cell_current_A": 65.04528324427417,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9346893920528891,
+        "raw_ac_meter_rte": 0.9347411416958626,
+        "delivered_kwh": 888.2617636782015,
+        "unserved_kwh": 111.7382363217985,
+        "aux_kwh": 13.701639068966823,
+        "cell_heat_kwh": 14.718935349152467,
+        "contact_heat_kwh": 1.4310076033898234,
+        "pcs_loss_kwh": 27.5754403623911,
+        "dcdc_loss_kwh": 4.639527312091369,
+        "stored_energy_change_kwh": -0.05257604460457799,
+        "max_temperature_C": 33.92238892845665,
+        "max_cell_current_A": 62.96606274637823,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.029768295459860587,
+        "95pct_ci": [
+          0.029723608205040417,
+          0.0298167196760627
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": -12.136672666201743,
+        "95pct_ci": [
+          -12.367307309818866,
+          -11.906858981887996
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "one_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9339606349522153,
+        "raw_ac_meter_rte": 0.9339639463634315,
+        "delivered_kwh": 666.3843475354952,
+        "unserved_kwh": 133.61565246450482,
+        "aux_kwh": 13.175859029282844,
+        "cell_heat_kwh": 11.923574904935174,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 20.652864308199728,
+        "dcdc_loss_kwh": 1.3670299507683095,
+        "stored_energy_change_kwh": -0.0025286760965315125,
+        "max_temperature_C": 34.1945325185473,
+        "max_cell_current_A": 67.62751592928436,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9074955905455478,
+        "raw_ac_meter_rte": 0.9074955905495203,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.95871333689767,
+        "cell_heat_kwh": 11.50968779529808,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 25.21156516402766,
+        "dcdc_loss_kwh": 31.867016862961847,
+        "stored_energy_change_kwh": -4.025096700388531e-09,
+        "max_temperature_C": 33.61061299134535,
+        "max_cell_current_A": 59.36386320381396,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9336197576150094,
+        "raw_ac_meter_rte": 0.9336460296589083,
+        "delivered_kwh": 793.8485440536169,
+        "unserved_kwh": 6.151455946383074,
+        "aux_kwh": 12.438359441287327,
+        "cell_heat_kwh": 11.222127412630744,
+        "contact_heat_kwh": 1.100484277403399,
+        "pcs_loss_kwh": 24.656496152013112,
+        "dcdc_loss_kwh": 7.025064059332476,
+        "stored_energy_change_kwh": -0.023913996223654976,
+        "max_temperature_C": 33.071226734438426,
+        "max_cell_current_A": 51.773267434084545,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.026124167069461614,
+        "95pct_ci": [
+          0.02609751664239018,
+          0.02615683470261328
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 6.151455946383074,
+        "95pct_ci": [
+          6.150197000351911,
+          6.152586102016367
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "one_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9296210620413197,
+        "raw_ac_meter_rte": 0.9296677396744861,
+        "delivered_kwh": 667.140280116655,
+        "unserved_kwh": 332.85971988334495,
+        "aux_kwh": 13.842254634568775,
+        "cell_heat_kwh": 14.577771691776745,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 20.716035650139485,
+        "dcdc_loss_kwh": 1.3711904820985175,
+        "stored_energy_change_kwh": -0.036011366218247076,
+        "max_temperature_C": 35.22779256728785,
+        "max_cell_current_A": 84.37766972599813,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9044856845666993,
+        "raw_ac_meter_rte": 0.9044856845691132,
+        "delivered_kwh": 862.3448459802603,
+        "unserved_kwh": 137.6551540197397,
+        "aux_kwh": 13.930097958630627,
+        "cell_heat_kwh": 15.499642213205757,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.224339336949072,
+        "dcdc_loss_kwh": 34.410127273545925,
+        "stored_energy_change_kwh": -2.350176941945392e-09,
+        "max_temperature_C": 34.49439258951986,
+        "max_cell_current_A": 74.34176032965375,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9292297938687606,
+        "raw_ac_meter_rte": 0.933004266665811,
+        "delivered_kwh": 851.9045215507504,
+        "unserved_kwh": 148.09547844924964,
+        "aux_kwh": 13.6964258439091,
+        "cell_heat_kwh": 14.280637849620216,
+        "contact_heat_kwh": 1.3975708769198252,
+        "pcs_loss_kwh": 26.464948462737446,
+        "dcdc_loss_kwh": 9.041757150967516,
+        "stored_energy_change_kwh": -3.637225227851509,
+        "max_temperature_C": 34.14967750440895,
+        "max_cell_current_A": 68.33588695702159,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.024744109302061223,
+        "95pct_ci": [
+          0.024564512175594962,
+          0.024936723388333103
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 10.440324429509925,
+        "95pct_ci": [
+          10.238825561259544,
+          10.660886897153427
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "hot",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9341371452450693,
+        "raw_ac_meter_rte": 0.934155103915433,
+        "delivered_kwh": 799.9927962875518,
+        "unserved_kwh": 0.00720371244824447,
+        "aux_kwh": 18.967156818816356,
+        "cell_heat_kwh": 11.055950906354209,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 24.743840930498205,
+        "dcdc_loss_kwh": 1.6378411742676318,
+        "stored_energy_change_kwh": -0.016461635218675497,
+        "max_temperature_C": 40.11344451271018,
+        "max_cell_current_A": 50.815708624623056,
+        "guard_failures": 0,
+        "full_service_cases": 15,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9014279332619495,
+        "raw_ac_meter_rte": 0.9014279332648074,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.139919796411686,
+        "cell_heat_kwh": 11.270639705461234,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 25.207854596764037,
+        "dcdc_loss_kwh": 31.862404368108898,
+        "stored_energy_change_kwh": -3.2205065281232237e-09,
+        "max_temperature_C": 40.157588334286984,
+        "max_cell_current_A": 51.72277773120688,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9313080447557329,
+        "raw_ac_meter_rte": 0.9313341770030974,
+        "delivered_kwh": 700.0,
+        "unserved_kwh": 100.0,
+        "aux_kwh": 19.46046812842064,
+        "cell_heat_kwh": 9.595501581549513,
+        "contact_heat_kwh": 0.9328959870950916,
+        "pcs_loss_kwh": 21.64214031545103,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.02108199785388365,
+        "max_temperature_C": 39.63717389756313,
+        "max_cell_current_A": 50.50580070805438,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.029880111493783536,
+        "95pct_ci": [
+          0.029854984847616745,
+          0.029911300453966734
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 100.0,
+        "95pct_ci": [
+          100.0,
+          100.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "hot",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9324735802685099,
+        "raw_ac_meter_rte": 0.9324908274973698,
+        "delivered_kwh": 878.9575246946697,
+        "unserved_kwh": 121.0424753053303,
+        "aux_kwh": 19.85534053086881,
+        "cell_heat_kwh": 14.767329510459614,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.226175888777902,
+        "dcdc_loss_kwh": 1.8021305925669155,
+        "stored_energy_change_kwh": -0.0174327659205602,
+        "max_temperature_C": 41.00518451934233,
+        "max_cell_current_A": 63.432499204901056,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.89913296781738,
+        "raw_ac_meter_rte": 0.8991329678212673,
+        "delivered_kwh": 876.1250910119998,
+        "unserved_kwh": 123.87490898800024,
+        "aux_kwh": 20.15695128147646,
+        "cell_heat_kwh": 15.517600953546054,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.65581761800997,
+        "dcdc_loss_kwh": 34.9555674805452,
+        "stored_energy_change_kwh": -4.432294531397929e-09,
+        "max_temperature_C": 41.16144330012463,
+        "max_cell_current_A": 65.04528324427417,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9257267763866077,
+        "raw_ac_meter_rte": 0.9257516888321714,
+        "delivered_kwh": 625.0,
+        "unserved_kwh": 375.0,
+        "aux_kwh": 19.10707326515621,
+        "cell_heat_kwh": 10.645131878094215,
+        "contact_heat_kwh": 1.0349433770369378,
+        "pcs_loss_kwh": 19.358066181918048,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.018162473312330008,
+        "max_temperature_C": 39.79454273034785,
+        "max_cell_current_A": 62.96606274637823,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.026593808569227856,
+        "95pct_ci": [
+          0.026563119461934546,
+          0.02662812038575992
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 251.12509101199976,
+        "95pct_ci": [
+          250.84313806760292,
+          251.43383038507636
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "hot_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9261216839002477,
+        "raw_ac_meter_rte": 0.9261249408756793,
+        "delivered_kwh": 666.3843475354952,
+        "unserved_kwh": 133.61565246450482,
+        "aux_kwh": 19.2151839148973,
+        "cell_heat_kwh": 11.923574904935174,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 20.652864308199728,
+        "dcdc_loss_kwh": 1.3670299507683095,
+        "stored_energy_change_kwh": -0.0025286760965315125,
+        "max_temperature_C": 41.26977615527514,
+        "max_cell_current_A": 67.62751592928436,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9011183099876219,
+        "raw_ac_meter_rte": 0.9011183099915389,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.197486109815575,
+        "cell_heat_kwh": 11.50968779529808,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 25.21156516402766,
+        "dcdc_loss_kwh": 31.867016862961847,
+        "stored_energy_change_kwh": -4.025096700388531e-09,
+        "max_temperature_C": 40.882695183115516,
+        "max_cell_current_A": 59.36386320381396,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9188002960651568,
+        "raw_ac_meter_rte": 0.9188416287419869,
+        "delivered_kwh": 500.0,
+        "unserved_kwh": 300.0,
+        "aux_kwh": 18.69259393567156,
+        "cell_heat_kwh": 9.113061076092727,
+        "contact_heat_kwh": 0.8859920490645707,
+        "pcs_loss_kwh": 15.496276211187222,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.024461788502861737,
+        "max_temperature_C": 40.1525029820484,
+        "max_cell_current_A": 67.361020725985,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.017681986077534857,
+        "95pct_ci": [
+          0.01757526995269288,
+          0.01777711786411847
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 300.0,
+        "95pct_ci": [
+          300.0,
+          300.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "hot_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9218932649058914,
+        "raw_ac_meter_rte": 0.9219391619327436,
+        "delivered_kwh": 667.140280116655,
+        "unserved_kwh": 332.85971988334495,
+        "aux_kwh": 19.858016942457823,
+        "cell_heat_kwh": 14.577771691776745,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 20.716035650139485,
+        "dcdc_loss_kwh": 1.3711904820985175,
+        "stored_energy_change_kwh": -0.036011366218247076,
+        "max_temperature_C": 41.970709369780934,
+        "max_cell_current_A": 84.37766972599813,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.8986201404445553,
+        "raw_ac_meter_rte": 0.898620140446938,
+        "delivered_kwh": 862.3448459802603,
+        "unserved_kwh": 137.6551540197397,
+        "aux_kwh": 20.153259672676672,
+        "cell_heat_kwh": 15.499642213205757,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 27.224339336949072,
+        "dcdc_loss_kwh": 34.410127273545925,
+        "stored_energy_change_kwh": -2.350176941945392e-09,
+        "max_temperature_C": 41.53579463667613,
+        "max_cell_current_A": 74.34176032965375,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9139695173802744,
+        "raw_ac_meter_rte": 0.914031773104808,
+        "delivered_kwh": 500.0,
+        "unserved_kwh": 500.0,
+        "aux_kwh": 19.027676491453207,
+        "cell_heat_kwh": 11.394553997771059,
+        "contact_heat_kwh": 1.1078038608944085,
+        "pcs_loss_kwh": 15.534202971341983,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.03724260518285405,
+        "max_temperature_C": 40.76721892885771,
+        "max_cell_current_A": 84.39168481965223,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.015349376935719174,
+        "95pct_ci": [
+          0.015223775269198861,
+          0.01546391985663411
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 362.3448459802603,
+        "95pct_ci": [
+          362.06735128123455,
+          362.6484489577024
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "multiple_faults",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9077241234498035,
+        "raw_ac_meter_rte": 0.9077241234553388,
+        "delivered_kwh": 374.436528186925,
+        "unserved_kwh": 425.563471813075,
+        "aux_kwh": 13.110341482549302,
+        "cell_heat_kwh": 10.146918503904054,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 11.657263404262267,
+        "dcdc_loss_kwh": 0.7715762284490669,
+        "stored_energy_change_kwh": -2.424741296636057e-09,
+        "max_temperature_C": 39.167177427405576,
+        "max_cell_current_A": 140.00000000902503,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9059064797262849,
+        "raw_ac_meter_rte": 0.9059064797297401,
+        "delivered_kwh": 779.7883340492263,
+        "unserved_kwh": 20.211665950773757,
+        "aux_kwh": 13.18383865890187,
+        "cell_heat_kwh": 12.115442514112335,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 24.588521860825285,
+        "dcdc_loss_kwh": 31.079209002061358,
+        "stored_energy_change_kwh": -3.1275675382858026e-09,
+        "max_temperature_C": 34.093428431698,
+        "max_cell_current_A": 67.88434810120967,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9231930767748888,
+        "raw_ac_meter_rte": 0.9262099490269606,
+        "delivered_kwh": 688.4422172151972,
+        "unserved_kwh": 111.55778278480287,
+        "aux_kwh": 12.397989926167769,
+        "cell_heat_kwh": 11.312691870376735,
+        "contact_heat_kwh": 1.115497466981059,
+        "pcs_loss_kwh": 21.453871466053666,
+        "dcdc_loss_kwh": 11.116200189843696,
+        "stored_energy_change_kwh": -2.1084893179938575,
+        "max_temperature_C": 34.579193885199494,
+        "max_cell_current_A": 86.20206695609983,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.017286597048603913,
+        "95pct_ci": [
+          0.01585648765728844,
+          0.01894464802588574
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 91.34611683402912,
+        "95pct_ci": [
+          60.992703780775656,
+          121.75745644830387
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "cec_symmetric_proxy",
+    "scenario": "multiple_faults",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9040375426854094,
+        "raw_ac_meter_rte": 0.9040784021242394,
+        "delivered_kwh": 373.8767102449856,
+        "unserved_kwh": 626.1232897550144,
+        "aux_kwh": 13.512070171013576,
+        "cell_heat_kwh": 11.703608763225814,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 11.66343684133366,
+        "dcdc_loss_kwh": 0.7719725234251129,
+        "stored_energy_change_kwh": -0.023536492166272183,
+        "max_temperature_C": 39.1671774272383,
+        "max_cell_current_A": 140.00000000990116,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9033048435445552,
+        "raw_ac_meter_rte": 0.9033048435498531,
+        "delivered_kwh": 804.0916753052443,
+        "unserved_kwh": 195.90832469475572,
+        "aux_kwh": 13.827835661665826,
+        "cell_heat_kwh": 14.750782598813785,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 25.38990745767296,
+        "dcdc_loss_kwh": 32.09140562348417,
+        "stored_energy_change_kwh": -5.089631827104313e-09,
+        "max_temperature_C": 34.49570501317446,
+        "max_cell_current_A": 74.34390051080436,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9189756180034707,
+        "raw_ac_meter_rte": 0.9322945883341871,
+        "delivered_kwh": 687.2101487215332,
+        "unserved_kwh": 312.7898512784668,
+        "aux_kwh": 13.286645815734277,
+        "cell_heat_kwh": 13.656287674378143,
+        "contact_heat_kwh": 1.343200013114613,
+        "pcs_loss_kwh": 21.352512564705336,
+        "dcdc_loss_kwh": 11.071218192728717,
+        "stored_energy_change_kwh": -8.807807408037206,
+        "max_temperature_C": 36.01558166939933,
+        "max_cell_current_A": 109.87463693865244,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.01567077445891546,
+        "95pct_ci": [
+          0.014472257849684506,
+          0.017177596520751657
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 116.88152658371109,
+        "95pct_ci": [
+          89.35985012931266,
+          147.28503402175193
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "normal",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.950482323648678,
+        "raw_ac_meter_rte": 0.9505156963742505,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.699896173464825,
+        "cell_heat_kwh": 10.9781977485786,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.37029298523953,
+        "dcdc_loss_kwh": 1.6295487033173113,
+        "stored_energy_change_kwh": -0.029548993987958738,
+        "max_temperature_C": 32.89593786608386,
+        "max_cell_current_A": 50.5455675680648,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9169139663979764,
+        "raw_ac_meter_rte": 0.9169139664017385,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.882924701871605,
+        "cell_heat_kwh": 11.230265654540663,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.676897739099104,
+        "dcdc_loss_kwh": 31.70180243904209,
+        "stored_energy_change_kwh": -3.692719019454671e-09,
+        "max_temperature_C": 32.98011463717576,
+        "max_cell_current_A": 51.447493030487145,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9509081103346415,
+        "raw_ac_meter_rte": 0.9509229788825849,
+        "delivered_kwh": 798.7984509309172,
+        "unserved_kwh": 1.2015490690828194,
+        "aux_kwh": 12.410601013144994,
+        "cell_heat_kwh": 10.957155891046526,
+        "contact_heat_kwh": 1.0652790449628566,
+        "pcs_loss_kwh": 16.344808713263483,
+        "dcdc_loss_kwh": 0.4611849601908418,
+        "stored_energy_change_kwh": -0.01313036604145168,
+        "max_temperature_C": 32.89159444565525,
+        "max_cell_current_A": 50.23873938666244,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03399414393666508,
+        "95pct_ci": [
+          0.03397122199300609,
+          0.034022705857498024
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 1.2015490690828194,
+        "95pct_ci": [
+          1.2006770492007384,
+          1.2023520013280962
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "normal",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9481772636802916,
+        "raw_ac_meter_rte": 0.9482106015897022,
+        "delivered_kwh": 882.4469093733569,
+        "unserved_kwh": 117.5530906266431,
+        "aux_kwh": 13.608245239407804,
+        "cell_heat_kwh": 14.73790515713985,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.083966952322413,
+        "dcdc_loss_kwh": 1.8001185861924165,
+        "stored_energy_change_kwh": -0.03271935531500958,
+        "max_temperature_C": 33.86138854707362,
+        "max_cell_current_A": 63.09574842474881,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9140869816762363,
+        "raw_ac_meter_rte": 0.9140869816796866,
+        "delivered_kwh": 880.6438491492372,
+        "unserved_kwh": 119.35615085076279,
+        "aux_kwh": 13.921199569989533,
+        "cell_heat_kwh": 15.50020193354783,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.39031651862244,
+        "dcdc_loss_kwh": 34.95804269958202,
+        "stored_energy_change_kwh": -3.547796723069041e-09,
+        "max_temperature_C": 33.983320609766466,
+        "max_cell_current_A": 64.70133502493937,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9474473202628553,
+        "raw_ac_meter_rte": 0.9474955754007244,
+        "delivered_kwh": 895.3182849600125,
+        "unserved_kwh": 104.68171503998747,
+        "aux_kwh": 13.65027162039432,
+        "cell_heat_kwh": 14.689596513153225,
+        "contact_heat_kwh": 1.4281552165565636,
+        "pcs_loss_kwh": 18.356429543843305,
+        "dcdc_loss_kwh": 1.53672176575876,
+        "stored_energy_change_kwh": -0.04813761387462989,
+        "max_temperature_C": 33.91366063751959,
+        "max_cell_current_A": 62.63401241394492,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.033360338586619055,
+        "95pct_ci": [
+          0.03333089030819034,
+          0.033393060424462766
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": -14.67443581077531,
+        "95pct_ci": [
+          -14.90766594802153,
+          -14.441967494258272
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "one_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9434054414374617,
+        "raw_ac_meter_rte": 0.9434277596718488,
+        "delivered_kwh": 669.2650490542292,
+        "unserved_kwh": 130.73495094577083,
+        "aux_kwh": 13.16852092822097,
+        "cell_heat_kwh": 11.89194358762319,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 13.72254024082779,
+        "dcdc_loss_kwh": 1.365968438866792,
+        "stored_energy_change_kwh": -0.01677931375012065,
+        "max_temperature_C": 34.173576139611875,
+        "max_cell_current_A": 67.26866099355381,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9165956214950852,
+        "raw_ac_meter_rte": 0.9165956214991525,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 12.94833205884003,
+        "cell_heat_kwh": 11.461056155969896,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.6792739377222,
+        "dcdc_loss_kwh": 31.706255601592588,
+        "stored_energy_change_kwh": -4.148731136410788e-09,
+        "max_temperature_C": 33.62336741407626,
+        "max_cell_current_A": 59.046496318933734,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9484688846980719,
+        "raw_ac_meter_rte": 0.9484746692511942,
+        "delivered_kwh": 795.9976673599158,
+        "unserved_kwh": 4.002332640084206,
+        "aux_kwh": 12.42496963748708,
+        "cell_heat_kwh": 11.122920974476854,
+        "contact_heat_kwh": 1.0908864447894615,
+        "pcs_loss_kwh": 16.30852854849696,
+        "dcdc_loss_kwh": 2.2999208998173897,
+        "stored_energy_change_kwh": -0.005117215433472211,
+        "max_temperature_C": 33.09610671689182,
+        "max_cell_current_A": 51.26468615843051,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03187326320298669,
+        "95pct_ci": [
+          0.03185670676107789,
+          0.03189209663182151
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 4.002332640084206,
+        "95pct_ci": [
+          4.001061855415173,
+          4.00347082817461
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "one_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9389478976286767,
+        "raw_ac_meter_rte": 0.9389898128046921,
+        "delivered_kwh": 670.5873296123173,
+        "unserved_kwh": 329.41267038768274,
+        "aux_kwh": 13.849786544167344,
+        "cell_heat_kwh": 14.604961389078642,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 13.776694077062956,
+        "dcdc_loss_kwh": 1.3713443619972585,
+        "stored_energy_change_kwh": -0.0318607365074115,
+        "max_temperature_C": 35.260373629418424,
+        "max_cell_current_A": 83.93076734126619,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9136470753536209,
+        "raw_ac_meter_rte": 0.9136470753569386,
+        "delivered_kwh": 866.7930317542414,
+        "unserved_kwh": 133.20696824575862,
+        "aux_kwh": 13.926766946231236,
+        "cell_heat_kwh": 15.481798583007189,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.10339309793925,
+        "dcdc_loss_kwh": 34.412569438703,
+        "stored_energy_change_kwh": -3.574399443095899e-09,
+        "max_temperature_C": 34.51474839739068,
+        "max_cell_current_A": 73.94350008119937,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.945191272131171,
+        "raw_ac_meter_rte": 0.9521458504058223,
+        "delivered_kwh": 860.1534860499669,
+        "unserved_kwh": 139.8465139500331,
+        "aux_kwh": 13.716064813872155,
+        "cell_heat_kwh": 14.434100303133325,
+        "contact_heat_kwh": 1.4124720770741348,
+        "pcs_loss_kwh": 17.586205531802804,
+        "dcdc_loss_kwh": 2.7288714668411798,
+        "stored_energy_change_kwh": -6.536487348776454,
+        "max_temperature_C": 34.20211148123803,
+        "max_cell_current_A": 68.04695626885734,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03154419677755009,
+        "95pct_ci": [
+          0.03140652370727197,
+          0.031710953230030335
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 6.639545704274511,
+        "95pct_ci": [
+          6.436477992656384,
+          6.8636765487554054
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "hot",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9434779905288581,
+        "raw_ac_meter_rte": 0.9435108731647613,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 18.9484708088876,
+        "cell_heat_kwh": 10.9781977485786,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.37029298523953,
+        "dcdc_loss_kwh": 1.6295487033173113,
+        "stored_energy_change_kwh": -0.029548993987958738,
+        "max_temperature_C": 40.09193316792526,
+        "max_cell_current_A": 50.5455675680648,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9103952075802098,
+        "raw_ac_meter_rte": 0.9103952075839185,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.130282066552816,
+        "cell_heat_kwh": 11.230265654540663,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.676897739099104,
+        "dcdc_loss_kwh": 31.70180243904209,
+        "stored_energy_change_kwh": -3.692719019454671e-09,
+        "max_temperature_C": 40.151547465339966,
+        "max_cell_current_A": 51.447493030487145,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9405780260952428,
+        "raw_ac_meter_rte": 0.9406030401383697,
+        "delivered_kwh": 700.0,
+        "unserved_kwh": 100.0,
+        "aux_kwh": 19.44129198955339,
+        "cell_heat_kwh": 9.536441837269258,
+        "contact_heat_kwh": 0.927154067512289,
+        "pcs_loss_kwh": 14.318328479145208,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.019783540119163945,
+        "max_temperature_C": 39.62262024786131,
+        "max_cell_current_A": 50.23873938666244,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.03018281851503301,
+        "95pct_ci": [
+          0.03015109098603851,
+          0.03022103811324779
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 100.0,
+        "95pct_ci": [
+          100.0,
+          100.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "hot",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9418627007168966,
+        "raw_ac_meter_rte": 0.9418955960292085,
+        "delivered_kwh": 882.4469093733569,
+        "unserved_kwh": 117.5530906266431,
+        "aux_kwh": 19.84781594354304,
+        "cell_heat_kwh": 14.73790515713985,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.083966952322413,
+        "dcdc_loss_kwh": 1.8001185861924165,
+        "stored_energy_change_kwh": -0.03271935531500958,
+        "max_temperature_C": 41.002558074447705,
+        "max_cell_current_A": 63.09574842474881,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9082128035607722,
+        "raw_ac_meter_rte": 0.9082128035641786,
+        "delivered_kwh": 880.6438491492372,
+        "unserved_kwh": 119.35615085076279,
+        "aux_kwh": 20.15240493563885,
+        "cell_heat_kwh": 15.50020193354783,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.39031651862244,
+        "dcdc_loss_kwh": 34.95804269958202,
+        "stored_energy_change_kwh": -3.547796723069041e-09,
+        "max_temperature_C": 41.1669185333425,
+        "max_cell_current_A": 64.70133502493937,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9348972660782215,
+        "raw_ac_meter_rte": 0.9349347917450688,
+        "delivered_kwh": 625.0,
+        "unserved_kwh": 375.0,
+        "aux_kwh": 19.09407290971941,
+        "cell_heat_kwh": 10.59168675382624,
+        "contact_heat_kwh": 1.029747323288662,
+        "pcs_loss_kwh": 12.807148899678111,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.02682432212235142,
+        "max_temperature_C": 39.78622014052385,
+        "max_cell_current_A": 62.63401241394492,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.026684462517449402,
+        "95pct_ci": [
+          0.026655533524566993,
+          0.026717751813406704
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 255.6438491492372,
+        "95pct_ci": [
+          255.35988063356854,
+          255.954947040982
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "hot_fault",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.935442802011546,
+        "raw_ac_meter_rte": 0.9354647379177041,
+        "delivered_kwh": 669.2650490542292,
+        "unserved_kwh": 130.73495094577083,
+        "aux_kwh": 19.20719864460431,
+        "cell_heat_kwh": 11.89194358762319,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 13.72254024082779,
+        "dcdc_loss_kwh": 1.365968438866792,
+        "stored_energy_change_kwh": -0.01677931375012065,
+        "max_temperature_C": 41.26289292577011,
+        "max_cell_current_A": 67.26866099355381,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9100914733452801,
+        "raw_ac_meter_rte": 0.9100914733492899,
+        "delivered_kwh": 800.0,
+        "unserved_kwh": 0.0,
+        "aux_kwh": 19.18593295582631,
+        "cell_heat_kwh": 11.461056155969896,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.6792739377222,
+        "dcdc_loss_kwh": 31.706255601592588,
+        "stored_energy_change_kwh": -4.148731136410788e-09,
+        "max_temperature_C": 40.88395262264074,
+        "max_cell_current_A": 59.046496318933734,
+        "guard_failures": 0,
+        "full_service_cases": 16,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9278672007916811,
+        "raw_ac_meter_rte": 0.9279345300277295,
+        "delivered_kwh": 500.0,
+        "unserved_kwh": 300.0,
+        "aux_kwh": 18.670999545729625,
+        "cell_heat_kwh": 9.065745135565841,
+        "contact_heat_kwh": 0.8813918881800122,
+        "pcs_loss_kwh": 10.252106638868753,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.03908482624997589,
+        "max_temperature_C": 40.14282734125143,
+        "max_cell_current_A": 67.0046763613379,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.01777572744640092,
+        "95pct_ci": [
+          0.017671349350741446,
+          0.017868864079564978
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 300.0,
+        "95pct_ci": [
+          300.0,
+          300.0
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "hot_fault",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9311069613615488,
+        "raw_ac_meter_rte": 0.9311481779091595,
+        "delivered_kwh": 670.5873296123173,
+        "unserved_kwh": 329.41267038768274,
+        "aux_kwh": 19.86411323511035,
+        "cell_heat_kwh": 14.604961389078642,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 13.776694077062956,
+        "dcdc_loss_kwh": 1.3713443619972585,
+        "stored_energy_change_kwh": -0.0318607365074115,
+        "max_temperature_C": 42.0015072834186,
+        "max_cell_current_A": 83.93076734126619,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.907694268236585,
+        "raw_ac_meter_rte": 0.9076942682398595,
+        "delivered_kwh": 866.7930317542414,
+        "unserved_kwh": 133.20696824575862,
+        "aux_kwh": 20.14860665539765,
+        "cell_heat_kwh": 15.481798583007189,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 18.10339309793925,
+        "dcdc_loss_kwh": 34.412569438703,
+        "stored_energy_change_kwh": -3.574399443095899e-09,
+        "max_temperature_C": 41.54574014694875,
+        "max_cell_current_A": 73.94350008119937,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9229793354016556,
+        "raw_ac_meter_rte": 0.9230194701788974,
+        "delivered_kwh": 500.0,
+        "unserved_kwh": 500.0,
+        "aux_kwh": 19.004037300040373,
+        "cell_heat_kwh": 11.33997262256301,
+        "contact_heat_kwh": 1.1024973383047372,
+        "pcs_loss_kwh": 10.277468948772139,
+        "dcdc_loss_kwh": 0.0,
+        "stored_energy_change_kwh": -0.023549082938913557,
+        "max_temperature_C": 40.759646003165685,
+        "max_cell_current_A": 83.94413635931429,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.015285067165070672,
+        "95pct_ci": [
+          0.015161415965565986,
+          0.01539829018985125
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 366.7930317542414,
+        "95pct_ci": [
+          366.51353340375863,
+          367.09902471011446
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "multiple_faults",
+    "power_request_kw": 200,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9167726841345647,
+        "raw_ac_meter_rte": 0.9167765412780315,
+        "delivered_kwh": 376.2509953143308,
+        "unserved_kwh": 423.7490046856692,
+        "aux_kwh": 13.112134378230797,
+        "cell_heat_kwh": 10.153151654612973,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 7.7497480874498255,
+        "dcdc_loss_kwh": 0.7714060077040844,
+        "stored_energy_change_kwh": -0.002002737630746765,
+        "max_temperature_C": 39.167177427732156,
+        "max_cell_current_A": 140.00000000968691,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9150304682584358,
+        "raw_ac_meter_rte": 0.9150304682609748,
+        "delivered_kwh": 782.1646052761935,
+        "unserved_kwh": 17.835394723806537,
+        "aux_kwh": 13.179984582301845,
+        "cell_heat_kwh": 12.09421584871766,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.316571866856357,
+        "dcdc_loss_kwh": 31.016535841477292,
+        "stored_energy_change_kwh": -2.7517472744875704e-09,
+        "max_temperature_C": 34.109427571439106,
+        "max_cell_current_A": 67.52116660777452,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.94202514603647,
+        "raw_ac_meter_rte": 0.9452995421757786,
+        "delivered_kwh": 695.3307791132829,
+        "unserved_kwh": 104.66922088671708,
+        "aux_kwh": 12.3861946524128,
+        "cell_heat_kwh": 11.274412431112562,
+        "contact_heat_kwh": 1.1117852940027064,
+        "pcs_loss_kwh": 14.25739063506516,
+        "dcdc_loss_kwh": 3.6342108327527916,
+        "stored_energy_change_kwh": -2.223837135651671,
+        "max_temperature_C": 34.621914868005575,
+        "max_cell_current_A": 76.58050990423112,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.026994677778034222,
+        "95pct_ci": [
+          0.026227957658072926,
+          0.02773129680714615
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 86.83382616291055,
+        "95pct_ci": [
+          55.8948914564826,
+          117.64798755124501
+        ]
+      }
+    }
+  },
+  {
+    "efficiency_case": "published_peak_ceiling",
+    "scenario": "multiple_faults",
+    "power_request_kw": 250,
+    "designs": {
+      "baseline": {
+        "energy_accounted_rte": 0.9130503704887933,
+        "raw_ac_meter_rte": 0.9130503704954099,
+        "delivered_kwh": 375.79150962301355,
+        "unserved_kwh": 624.2084903769864,
+        "aux_kwh": 13.514542452034195,
+        "cell_heat_kwh": 11.712715675398067,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 7.756198467101861,
+        "dcdc_loss_kwh": 0.77203948942847,
+        "stored_energy_change_kwh": -2.3456152575818123e-09,
+        "max_temperature_C": 39.167177427535634,
+        "max_cell_current_A": 140.000000009779,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "retained": {
+        "energy_accounted_rte": 0.9124490799156997,
+        "raw_ac_meter_rte": 0.9124490799203839,
+        "delivered_kwh": 808.2383185164872,
+        "unserved_kwh": 191.7616814835128,
+        "aux_kwh": 13.82484478110537,
+        "cell_heat_kwh": 14.734920553839999,
+        "contact_heat_kwh": 0.0,
+        "pcs_loss_kwh": 16.883527647851437,
+        "dcdc_loss_kwh": 32.09365613575714,
+        "stored_energy_change_kwh": -5.047354534326587e-09,
+        "max_temperature_C": 34.51633097793259,
+        "max_cell_current_A": 73.94559996570297,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      },
+      "revised": {
+        "energy_accounted_rte": 0.9385439037473048,
+        "raw_ac_meter_rte": 0.9861147240063146,
+        "delivered_kwh": 694.8535517558412,
+        "unserved_kwh": 305.1464482441588,
+        "aux_kwh": 13.081488134104358,
+        "cell_heat_kwh": 13.490576324699802,
+        "contact_heat_kwh": 1.3265757123406257,
+        "pcs_loss_kwh": 13.983159548272628,
+        "dcdc_loss_kwh": 3.5323188764279645,
+        "stored_energy_change_kwh": -30.742501890269082,
+        "max_temperature_C": 36.2098202202429,
+        "max_cell_current_A": 107.1294889312274,
+        "guard_failures": 0,
+        "full_service_cases": 0,
+        "cases": 16
+      }
+    },
+    "paired_revised_minus_retained": {
+      "energy_accounted_rte": {
+        "mean_difference": 0.026094823831605177,
+        "95pct_ci": [
+          0.025437010691257443,
+          0.026663188955089272
+        ]
+      },
+      "unserved_kwh": {
+        "mean_difference": 113.384766760646,
+        "95pct_ci": [
+          85.06736256899782,
+          144.50885798119089
+        ]
+      }
+    }
+  }
+]

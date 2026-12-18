@@ -1,0 +1,53 @@
+{
+  "reason": "No-body failures skip the scorer loop; frozen raw truth-call fields describe scheduled work for those rows.",
+  "method": "Derived accounting reconciliation from the sealed scorer branch and immutable selected_body fields; not a new performance trial.",
+  "unchanged": [
+    "all held-out task outcomes",
+    "all construction primitive counts",
+    "all selected bodies",
+    "all protocol and selection seals"
+  ],
+  "source_summary_sha256": "b281e17e45e0bea473698902e21813669cb243953309596cb182bef6b58ad053",
+  "arms": {
+    "compositional_retention": {
+      "task_attempts": 240,
+      "procedures_executed": 240,
+      "no_body_failures": 0,
+      "input_cases_executed": 30720,
+      "scheduled_evaluator_primitive_calls": 2138112,
+      "reconciled_evaluator_primitive_calls": 2138112
+    },
+    "enumerative_retention": {
+      "task_attempts": 240,
+      "procedures_executed": 144,
+      "no_body_failures": 96,
+      "input_cases_executed": 18432,
+      "scheduled_evaluator_primitive_calls": 1474560,
+      "reconciled_evaluator_primitive_calls": 811008
+    },
+    "compositional_frozen": {
+      "task_attempts": 240,
+      "procedures_executed": 240,
+      "no_body_failures": 0,
+      "input_cases_executed": 30720,
+      "scheduled_evaluator_primitive_calls": 2138112,
+      "reconciled_evaluator_primitive_calls": 2138112
+    },
+    "enumerative_frozen": {
+      "task_attempts": 240,
+      "procedures_executed": 48,
+      "no_body_failures": 192,
+      "input_cases_executed": 6144,
+      "scheduled_evaluator_primitive_calls": 1155072,
+      "reconciled_evaluator_primitive_calls": 172032
+    }
+  },
+  "totals": {
+    "task_attempts": 960,
+    "procedures_executed": 672,
+    "no_body_failures": 288,
+    "input_cases_executed": 86016,
+    "scheduled_evaluator_primitive_calls": 6905856,
+    "reconciled_evaluator_primitive_calls": 5259264
+  }
+}

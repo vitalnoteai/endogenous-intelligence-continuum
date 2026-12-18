@@ -1,0 +1,49 @@
+{
+  "reviewer": "systems_construction_v2, separate coding agent in same session",
+  "review_status": "No blocking correctness issue found in inspected development revision; final protocol not yet frozen",
+  "reviewed_sha256": {
+    "run_fao_case_v3.py": "811726141209559312653aa3915a8838551e8e5c0c782d528fb769657e277ecf",
+    "native_mpc.py": "54994c633498586604882e0cbb3d2e9d3f5dee5e9281e9791599da38034e0deb",
+    "weather_contract.py": "84bead3cf28f9c04ac896bf20737a00e1e553c6ee9f306ffb88a4e991c798c73",
+    "build_climatology.py": "9a026739b95b93c50bfa7580b402dbad45f56981c381704fe7862972d2c45663",
+    "development_climatology.json": "b3e7a8cf319d0dbb4539fdd11a53e768a8ac5ce239b00cc6487fa8d9a9748372"
+  },
+  "experiment": "Re-executed saved day49 candidate00 with separate output directory and exact saved weather/irrigation inputs",
+  "replay_receipt": "replay_prefix_comparison.json",
+  "findings": [
+    {
+      "topic": "Future input visibility",
+      "assessment": "Planner receives consecutive observed prefix and current-day native meteorological getters; remaining weather comes from the four development-year arithmetic mean. No future final-year weather access was found in planner code."
+    },
+    {
+      "topic": "Observed-state reconstruction",
+      "assessment": "All48 historical days exactly matched rainfall, ETo, temperature, applied net irrigation, accumulated GDD, flowering threshold, canopy, root-zone water/capacity and potential evapotranspiration. Forecast-dependent initialization did not alter the tested observed prefix."
+    },
+    {
+      "topic": "Climate coverage",
+      "assessment": "Daily source interval checks reject missing requested dates before FAO execution. Canonical source SHA values remain unchanged after replay; forecast files unlink hard links before overwrite."
+    },
+    {
+      "topic": "Water accounting",
+      "assessment": "All adapter decisions are capped by common gross seasonal allocation, gross daily capacity and declared efficiency; net application is independently reconciled with native FAO seasonal irrigation."
+    },
+    {
+      "topic": "Forecast limits",
+      "assessment": "Arithmetic daily mean rainfall spreads storm events and can bias yield/runoff/evaporation predictions. This is forecast misspecification rather than hidden test access."
+    },
+    {
+      "topic": "Development versus final data",
+      "assessment": "The four-year climatology contains development years used for tuning, so those development evaluations are in-sample forecast assessments. Untouched final years are required for generalization claims."
+    },
+    {
+      "topic": "Hardware fairness",
+      "assessment": "Final controller contrast should retain a tuned native arm at the same wetted fraction, delivery efficiency, daily capacity and seasonal allocation. Any hardware increase must be attributed and priced separately."
+    },
+    {
+      "topic": "Daily timing",
+      "assessment": "Current-day rain and ETo are realized daily model observations. No assertion of real-time intraday weather forecast accuracy follows."
+    }
+  ],
+  "changes_made_to_reviewed_source": false,
+  "universal_commercial_irrigation_superiority_established": false
+}

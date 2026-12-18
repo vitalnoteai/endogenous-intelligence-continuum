@@ -1,0 +1,304 @@
+{
+  "studies": [
+    {
+      "directory": "development_v2",
+      "configuration_count": 96,
+      "configurations_per_family": {
+        "reference": 48,
+        "stage": 48
+      },
+      "development_years": [
+        1979,
+        1980,
+        1986,
+        1990
+      ],
+      "soils": [
+        "Loam",
+        "SandyLoam",
+        "ClayLoam"
+      ],
+      "valid_completed_case_count": 1152,
+      "no_failed_or_guard_violating_rows": true,
+      "forecast_rollouts": 0,
+      "rows_sha256": "ac4f14cbcaf95765bc0fd7361d24a7876f8e2c1ae98bba9eb8c2b3c69e776900",
+      "configs_sha256": "80faa9ea3f6ffada071943b7957865df0c360f2161d0fe347facc1728c926301",
+      "best_configurations": [
+        {
+          "index": 57,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 50,
+            "critical_threshold": 20,
+            "late_threshold": 100,
+            "horizon": 0,
+            "critical_start": 0.7,
+            "critical_end": 1.25
+          },
+          "mean_yield": 10.908877876360124,
+          "mean_water": 175.0
+        },
+        {
+          "index": 59,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 50,
+            "critical_threshold": 40,
+            "late_threshold": 100,
+            "horizon": 0,
+            "critical_start": 0.7,
+            "critical_end": 1.25
+          },
+          "mean_yield": 10.908877876360124,
+          "mean_water": 175.0
+        },
+        {
+          "index": 61,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 50,
+            "critical_threshold": 60,
+            "late_threshold": 100,
+            "horizon": 0,
+            "critical_start": 0.7,
+            "critical_end": 1.25
+          },
+          "mean_yield": 10.905972105830523,
+          "mean_water": 175.0
+        }
+      ]
+    },
+    {
+      "directory": "development_window",
+      "configuration_count": 90,
+      "configurations_per_family": {
+        "stage": 90
+      },
+      "development_years": [
+        1979,
+        1980,
+        1986,
+        1990
+      ],
+      "soils": [
+        "Loam",
+        "SandyLoam",
+        "ClayLoam"
+      ],
+      "valid_completed_case_count": 1080,
+      "no_failed_or_guard_violating_rows": true,
+      "forecast_rollouts": 0,
+      "rows_sha256": "7a19ef6604a74f273ef128436ccd43914433ee7d25ba39aeaca07691d603cd9f",
+      "configs_sha256": "497f9b20c28e9f4c3941836eab8c02c126d0d61977f2dba56f9812050d6fc854",
+      "best_configurations": [
+        {
+          "index": 61,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 100,
+            "critical_threshold": 10,
+            "late_threshold": 100,
+            "horizon": 0,
+            "critical_start": 0.6,
+            "critical_end": 1.3
+          },
+          "mean_yield": 10.914536073803724,
+          "mean_water": 175.0
+        },
+        {
+          "index": 64,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 100,
+            "critical_threshold": 30,
+            "late_threshold": 100,
+            "horizon": 0,
+            "critical_start": 0.6,
+            "critical_end": 1.3
+          },
+          "mean_yield": 10.914536073803724,
+          "mean_water": 175.0
+        },
+        {
+          "index": 54,
+          "config": {
+            "family": "stage",
+            "policy": "stage_trigger",
+            "early_threshold": 70,
+            "critical_threshold": 10,
+            "late_threshold": 70,
+            "horizon": 0,
+            "critical_start": 0.6,
+            "critical_end": 1.0
+          },
+          "mean_yield": 10.892923659795656,
+          "mean_water": 175.0
+        }
+      ]
+    },
+    {
+      "directory": "development_pacing",
+      "configuration_count": 70,
+      "configurations_per_family": {
+        "paced_reference": 16,
+        "paced_stage": 54
+      },
+      "development_years": [
+        1979,
+        1980,
+        1986,
+        1990
+      ],
+      "soils": [
+        "Loam",
+        "SandyLoam",
+        "ClayLoam"
+      ],
+      "valid_completed_case_count": 840,
+      "no_failed_or_guard_violating_rows": true,
+      "forecast_rollouts": 0,
+      "rows_sha256": "2e2c681fce4604926d21afb9e8713db46d0b2570e971f9bd72839b9ecbaba8ba",
+      "configs_sha256": "a1f08dc926f743dc0fec8a31f5b2205060f15ee6432e8b557d77f95f7fd14ec6",
+      "best_configurations": [
+        {
+          "index": 11,
+          "config": {
+            "family": "paced_reference",
+            "policy": "paced_trigger",
+            "early_threshold": 60,
+            "critical_threshold": 60,
+            "late_threshold": 60,
+            "horizon": 0.5,
+            "critical_start": 0.4,
+            "critical_end": 1.2,
+            "early_rate": 1.0,
+            "critical_rate": 1.0,
+            "late_rate": 1.0
+          },
+          "mean_yield": 10.898536474955392,
+          "mean_water": 175.0
+        },
+        {
+          "index": 15,
+          "config": {
+            "family": "paced_reference",
+            "policy": "paced_trigger",
+            "early_threshold": 80,
+            "critical_threshold": 80,
+            "late_threshold": 80,
+            "horizon": 0.5,
+            "critical_start": 0.4,
+            "critical_end": 1.2,
+            "early_rate": 1.0,
+            "critical_rate": 1.0,
+            "late_rate": 1.0
+          },
+          "mean_yield": 10.803016369514138,
+          "mean_water": 175.0
+        },
+        {
+          "index": 50,
+          "config": {
+            "family": "paced_stage",
+            "policy": "paced_trigger",
+            "early_threshold": 40,
+            "critical_threshold": 20,
+            "late_threshold": 60,
+            "horizon": 0.5,
+            "critical_start": 0.6,
+            "critical_end": 1.2,
+            "early_rate": 0.25,
+            "critical_rate": 1.0,
+            "late_rate": 0.75
+          },
+          "mean_yield": 10.771968895041981,
+          "mean_water": 175.0
+        }
+      ]
+    },
+    {
+      "directory": "development_construction",
+      "configuration_count": 28,
+      "configurations_per_family": {
+        "hardware_reference": 20,
+        "hardware_stage": 4,
+        "hardware_mpc": 4
+      },
+      "development_years": [
+        1979,
+        1980,
+        1986,
+        1990
+      ],
+      "soils": [
+        "Loam",
+        "SandyLoam",
+        "ClayLoam"
+      ],
+      "valid_completed_case_count": 336,
+      "no_failed_or_guard_violating_rows": true,
+      "forecast_rollouts": 2270,
+      "rows_sha256": "b411a8222acdc2ae4ff029a7cac955edb67aedbe311caaa1d065b8aad3f65abf",
+      "configs_sha256": "dd2007734222dc1ba49e4649f08eb388278046e1509bbd3b3bff8333b6236fca",
+      "best_configurations": [
+        {
+          "index": 1,
+          "config": {
+            "family": "hardware_reference",
+            "policy": "native_forecast",
+            "raw_threshold": 40,
+            "horizon": 0.5,
+            "wetting_percent": 20
+          },
+          "mean_yield": 11.105574814690236,
+          "mean_water": 175.0
+        },
+        {
+          "index": 6,
+          "config": {
+            "family": "hardware_mpc",
+            "policy": "native_mpc",
+            "horizon": 0.5,
+            "mpc_start": 35,
+            "mpc_interval": 14,
+            "wetting_percent": 20
+          },
+          "mean_yield": 11.035786881887823,
+          "mean_water": 175.0
+        },
+        {
+          "index": 2,
+          "config": {
+            "family": "hardware_reference",
+            "policy": "native_forecast",
+            "raw_threshold": 60,
+            "horizon": 0.5,
+            "wetting_percent": 20
+          },
+          "mean_yield": 11.010197270316313,
+          "mean_water": 175.0
+        }
+      ]
+    }
+  ],
+  "total_distinct_case_records": 3408,
+  "total_candidate_configurations_including_repeated_baselines": 284,
+  "total_internal_forecast_rollouts": 2270,
+  "interruption": {
+    "study": "development_pacing",
+    "cause": "Filesystem capacity exhausted while writing copied model inputs; no numerical failure inferred",
+    "recovery": "Content-verified hard-link deduplication reclaimed 1320922844 bytes; resumed only cases without complete valid result.json",
+    "preserved_initial_rows": "development_pacing/rows_before_disk_recovery.jsonl",
+    "preserved_initial_log": "development_pacing.log",
+    "resumed_log": "development_pacing_resumed.log",
+    "exact_total_subprocess_attempts": "Not claimed: failed file writes prevented a complete initial-attempt ledger; all completed final case records preserved"
+  },
+  "unexecuted_design": "develop_capacity.py was prepared but not run; excluded from engineering evidence",
+  "development_forecast_status": "Daily mean climatology includes the same four development years; development forecast scores are in-sample assessments. No final year contributes to forecast construction or controller selection.",
+  "additional_unexecuted_policy": "The standalone budget_trigger variant is implemented but was not selected for any executed search. It is excluded from numerical evidence."
+}

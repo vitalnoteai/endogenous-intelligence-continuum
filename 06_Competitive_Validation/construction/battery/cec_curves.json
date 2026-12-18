@@ -1,0 +1,157 @@
+{
+  "retrieved_date": "2026-12-10",
+  "source_url": "https://solarequipment.energy.ca.gov/Home/DownloadtoExcel?filename=InvertersList",
+  "landing_url": "https://solarequipment.energy.ca.gov/Home/InverterBatteryList?sort=WeightedEfficiency&sortdir=DESC",
+  "export_data_date": "2026-11-23",
+  "sha256": "536190eab782429cee00fe671a0808f7656929b7c1213b0bdd301bd33d95c4f0",
+  "worksheet": "Battery_Inverters",
+  "models": {
+    "SI125TULT10 {480V}": {
+      "manufacturer": "Star Charge Americas Corp.",
+      "model": "SI125TULT10 {480V}",
+      "description": "125 kW, 480 Vac, Bi-directional Transformerless Grid Support Utility Interactive Inverter",
+      "maximum_measured_continuous_output_kW": 124.346,
+      "nominal_AC_V": 480,
+      "CEC_weighted_discharge_efficiency_percent": 99,
+      "night_tare_W": 0.32,
+      "test_DC_voltages_V": [
+        750,
+        840,
+        1050
+      ],
+      "test_AC_output_kW": [
+        12.434600000000001,
+        24.869200000000003,
+        37.3038,
+        62.173,
+        93.2595,
+        124.346
+      ],
+      "measured_discharge_efficiency_percent": [
+        [
+          98.93586789686724,
+          99.44631887672257,
+          99.31519656777398,
+          99.1853666536193,
+          98.93663148120052,
+          98.56875815821172
+        ],
+        [
+          98.4421728828875,
+          99.02140253218579,
+          99.12177345760122,
+          99.05169690797975,
+          98.82518913862249,
+          98.57415826864599
+        ],
+        [
+          96.7748580631496,
+          98.28902308906554,
+          98.60167288697872,
+          98.67924668941943,
+          98.55006205385169,
+          98.21720905032771
+        ]
+      ],
+      "evidence_limits": "DC points are efficiency-test input voltages. They are not an independently established full operating range. This table contains no charging curve, temperature derating curve, or absolute DC current rating."
+    },
+    "SC125CX-US {480V}": {
+      "manufacturer": "Sungrow Power Supply Co., Ltd.",
+      "model": "SC125CX-US {480V}",
+      "description": "125 kW, 480 Vac, Bi-directional, Grid Support Utility Interactive Energy Storage Inverter",
+      "maximum_measured_continuous_output_kW": 125.38479987999999,
+      "nominal_AC_V": 480,
+      "CEC_weighted_discharge_efficiency_percent": 98.5,
+      "night_tare_W": 18.9,
+      "test_DC_voltages_V": [
+        767,
+        850,
+        935
+      ],
+      "test_AC_output_kW": [
+        12.538479987999999,
+        25.076959975999998,
+        37.615439964,
+        62.692399939999994,
+        94.03859990999999,
+        125.38479987999999
+      ],
+      "measured_discharge_efficiency_percent": [
+        [
+          97.77094016943356,
+          98.45696497437086,
+          98.60020210095577,
+          98.65770672510475,
+          98.57049895957228,
+          98.44312101723783
+        ],
+        [
+          97.62411731599798,
+          98.34498254320917,
+          98.52696660841313,
+          98.58733067423721,
+          98.51622779775789,
+          98.41201238690579
+        ],
+        [
+          97.37471296686115,
+          98.15423308823145,
+          98.33893673853264,
+          98.42395051500263,
+          98.367442351973,
+          98.27620372110744
+        ]
+      ],
+      "evidence_limits": "DC points are efficiency-test input voltages. They are not an independently established full operating range. This table contains no charging curve, temperature derating curve, or absolute DC current rating."
+    },
+    "SC125HX-US {690V}": {
+      "manufacturer": "Sungrow Power Supply Co., Ltd.",
+      "model": "SC125HX-US {690V}",
+      "description": "127 kW, 690 Vac, Bi-directional, Grid Support Utility Interactive Energy Storage Inverter",
+      "maximum_measured_continuous_output_kW": 127.37342898,
+      "nominal_AC_V": 690,
+      "CEC_weighted_discharge_efficiency_percent": 98.5,
+      "night_tare_W": 4.62,
+      "test_DC_voltages_V": [
+        1000,
+        1250,
+        1500
+      ],
+      "test_AC_output_kW": [
+        12.737342898000001,
+        25.474685796000003,
+        38.212028694,
+        63.68671449,
+        95.530071735,
+        127.37342898
+      ],
+      "measured_discharge_efficiency_percent": [
+        [
+          98.04575180586346,
+          98.75080537168856,
+          98.91703863085668,
+          98.9724281701392,
+          98.82675335795379,
+          98.45982130945961
+        ],
+        [
+          95.9976285286707,
+          98.00280581197934,
+          98.4179727676801,
+          98.68333208737214,
+          98.59208467366793,
+          98.52973103532324
+        ],
+        [
+          95.65077031095306,
+          97.48871909733596,
+          98.0882456856848,
+          98.34979880861367,
+          98.31893921850522,
+          98.23886350036388
+        ]
+      ],
+      "evidence_limits": "DC points are efficiency-test input voltages. They are not an independently established full operating range. This table contains no charging curve, temperature derating curve, or absolute DC current rating."
+    }
+  }
+}

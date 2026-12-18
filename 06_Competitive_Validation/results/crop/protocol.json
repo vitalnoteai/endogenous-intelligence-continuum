@@ -1,0 +1,434 @@
+{
+  "title": "FAO AquaCrop 7.3 external-model irrigation transfer comparison v1",
+  "frozen_at_utc": "2026-12-10T20:46:07.196409+00:00",
+  "official_source_commit": "227bca87ee9b0e083ee262baf77908e38ba378a0",
+  "source_url": "https://github.com/un-fao/fao-AquaCrop",
+  "engine_source_modified": false,
+  "development_years": [
+    1979,
+    1980,
+    1986,
+    1990
+  ],
+  "final_evaluation_years": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002
+  ],
+  "location": "Tunis",
+  "soils": [
+    "Loam",
+    "SandyLoam",
+    "ClayLoam"
+  ],
+  "crop": "MaizeGDD.CRO",
+  "start_month": 5,
+  "start_day": 1,
+  "days": 150,
+  "gross_seasonal_water_budget_mm": 175,
+  "gross_daily_supply_cap_mm": 3.6,
+  "delivery_efficiency": 0.93,
+  "initial_water": "Official default, field capacity",
+  "families": {
+    "native_raw": [
+      {
+        "policy": "native_raw",
+        "raw_threshold": 5.0
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 8.958333333333334
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 12.916666666666668
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 16.875
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 20.833333333333336
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 24.791666666666668
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 28.75
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 32.70833333333333
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 36.66666666666667
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 40.625
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 44.583333333333336
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 48.541666666666664
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 52.5
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 56.458333333333336
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 60.416666666666664
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 64.375
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 68.33333333333334
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 72.29166666666667
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 76.25
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 80.20833333333333
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 84.16666666666667
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 88.125
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 92.08333333333333
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 96.04166666666667
+      },
+      {
+        "policy": "native_raw",
+        "raw_threshold": 100.0
+      }
+    ],
+    "native_forecast": [
+      {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 20
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 40
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 60
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 80
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 0,
+        "raw_threshold": 100
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 1,
+        "raw_threshold": 20
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 1,
+        "raw_threshold": 40
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 1,
+        "raw_threshold": 60
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 1,
+        "raw_threshold": 80
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 1,
+        "raw_threshold": 100
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 2,
+        "raw_threshold": 20
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 2,
+        "raw_threshold": 40
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 2,
+        "raw_threshold": 60
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 2,
+        "raw_threshold": 80
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 2,
+        "raw_threshold": 100
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 4,
+        "raw_threshold": 20
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 4,
+        "raw_threshold": 40
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 4,
+        "raw_threshold": 60
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 4,
+        "raw_threshold": 80
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 4,
+        "raw_threshold": 100
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 7,
+        "raw_threshold": 20
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 7,
+        "raw_threshold": 40
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 7,
+        "raw_threshold": 60
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 7,
+        "raw_threshold": 80
+      },
+      {
+        "policy": "native_forecast",
+        "horizon": 7,
+        "raw_threshold": 100
+      }
+    ],
+    "reserve_shortfall": [
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 0,
+        "reserve_target": 0.2
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 0,
+        "reserve_target": 0.3
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 0,
+        "reserve_target": 0.4
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 0,
+        "reserve_target": 0.5
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 0,
+        "reserve_target": 0.6
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 1,
+        "reserve_target": 0.2
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 1,
+        "reserve_target": 0.3
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 1,
+        "reserve_target": 0.4
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 1,
+        "reserve_target": 0.5
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 1,
+        "reserve_target": 0.6
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 2,
+        "reserve_target": 0.2
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 2,
+        "reserve_target": 0.3
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 2,
+        "reserve_target": 0.4
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 2,
+        "reserve_target": 0.5
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 2,
+        "reserve_target": 0.6
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.2
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.3
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.4
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.5
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 4,
+        "reserve_target": 0.6
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 7,
+        "reserve_target": 0.2
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 7,
+        "reserve_target": 0.3
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 7,
+        "reserve_target": 0.4
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 7,
+        "reserve_target": 0.5
+      },
+      {
+        "policy": "reserve_shortfall",
+        "horizon": 7,
+        "reserve_target": 0.6
+      }
+    ]
+  },
+  "development_model_runs_per_family": 300,
+  "selection": "Maximum mean dry yield across all 12 development cases, then minimum mean gross irrigation, then earliest grid index. All cases must satisfy all guardrails.",
+  "final_arms": [
+    "source_rule_fixed",
+    "reserve_shortfall_tuned",
+    "native_raw80",
+    "native_raw_tuned",
+    "native_forecast_tuned"
+  ],
+  "primary_comparison": [
+    "reserve_shortfall_tuned",
+    "native_forecast_tuned"
+  ],
+  "secondary_comparisons": [
+    [
+      "reserve_shortfall_tuned",
+      "native_raw_tuned"
+    ],
+    [
+      "source_rule_fixed",
+      "native_raw80"
+    ],
+    [
+      "reserve_shortfall_tuned",
+      "source_rule_fixed"
+    ]
+  ],
+  "endpoint": "Paired mean difference in dry maize yield, t/ha. Each weather year is one cluster containing three soils.",
+  "interval": "10000 paired weather-year bootstrap resamples; random seed 128317; percentile two-sided 95% interval.",
+  "minimum_useful_yield_margin_t_ha": 0.1,
+  "water_noninferiority_margin_mm": 5,
+  "joint_success_rule": "Lower one-sided 95% yield-difference bound > 0.1 t/ha AND upper one-sided 95% gross-water difference bound < 5 mm.",
+  "missing_data_rule": "Retain and report failures. Do not silently omit any case; stop selection or inference if a required case fails.",
+  "current_information": "Each policy may observe current root-zone water, crop/soil characteristics, current ETo, current native Epot/Tpot, known current rain/runoff/drainage, date and remaining water allocation. No future weather observations are supplied.",
+  "forecast_description": "Forecasts are persistence projections of current demand. Native RAW uses its official current-step trigger; native_forecast generalizes its demand horizon. reserve_shortfall retains the D25 calendar crop-demand and adaptive-gain logic, but corrects available-water subtraction before requesting irrigation.",
+  "transfer_boundary": "Only the original D25 irrigation-request rule is ported. Original storage network, crosslinks, pathogen control, nutrient flows, engineering cost model and autonomous design generator are not evaluated.",
+  "known_development_inspection": "Davis 1996 and Brussels 1980 diagnostics; Tunis 1980 native smoke. None are final-evaluation years. Calendar-day native maize path fails upstream; GDD model is used unchanged.",
+  "commercial_products_executed": 0,
+  "claim_limit": "External-model simulation evidence about specified policies, not a commercial irrigation-platform benchmark or field validation."
+}

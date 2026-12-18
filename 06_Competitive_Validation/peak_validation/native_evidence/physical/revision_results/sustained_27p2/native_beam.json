@@ -1,0 +1,1253 @@
+{
+  "case": {
+    "id": "sustained_27p2",
+    "ordinal": 10,
+    "scale": 1.6,
+    "type": "capacity"
+  },
+  "input_sha256": "f06a91881c810a05938682f940311974c038f2c7fbe6ec5119096e95b26f7c48",
+  "method": "native_beam",
+  "solver_receipts": [],
+  "summary": {
+    "certificate_count": 0,
+    "cpu_seconds": 0.21062077199999862,
+    "critical_missed": 0.0,
+    "final_burden": 0.0,
+    "final_reserve": 28.0,
+    "max_conservation_residual": 0.0,
+    "max_decision_seconds": 0.0036577770006260835,
+    "routine_missed": 230.39999999999975,
+    "score": 19.200000000000017,
+    "steps": 72,
+    "sustainable_guard_pass": false,
+    "total_offered_mwh": 1958.4,
+    "total_served_mwh": 1728.0000000000005,
+    "wall_seconds": 0.21065609800098173
+  },
+  "trajectory": [
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 0
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 1
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 2
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 3
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 4
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 5
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 6
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 7
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 8
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 9
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 10
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 11
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 12
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 13
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 14
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 15
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 16
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 17
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 18
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 19
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 20
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 21
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 22
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 23
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 24
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 25
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 26
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 27
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 28
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 29
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 30
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 31
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 32
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 33
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 34
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 35
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 36
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 37
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 38
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 39
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 40
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 41
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 42
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 43
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 44
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 45
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 46
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 47
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 48
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 49
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 50
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 51
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 52
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 53
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 54
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 55
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 56
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 57
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 58
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 59
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 60
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 61
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 62
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 63
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 64
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 65
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 66
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 67
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 68
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 69
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 70
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 0.2666666666666669,
+      "routine_missed": 3.200000000000003,
+      "state": {
+        "burden": 0.0,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 28.0
+      },
+      "t": 71
+    }
+  ]
+}

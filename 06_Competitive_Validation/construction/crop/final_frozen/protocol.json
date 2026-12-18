@@ -1,0 +1,601 @@
+{
+  "version": "crop-phase3-final-1",
+  "frozen_at_utc": "2026-12-10T22:04:35.675868+00:00",
+  "selection_complete_before_final_execution": true,
+  "development_years": [
+    1979,
+    1980,
+    1986,
+    1990
+  ],
+  "unused_final_years": [
+    1981,
+    1982,
+    1983,
+    1984,
+    1985,
+    1987,
+    1988,
+    1989,
+    1991,
+    1992,
+    1993,
+    1994
+  ],
+  "phase2_final_years_excluded": [
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002
+  ],
+  "soils": [
+    "Loam",
+    "SandyLoam",
+    "ClayLoam"
+  ],
+  "case_count": 180,
+  "arms": {
+    "phase2_strong_reference": {
+      "policy": "native_forecast",
+      "raw_threshold": 60,
+      "horizon": 0,
+      "wetting_percent": 100
+    },
+    "refreshed_strong_reference": {
+      "policy": "native_forecast",
+      "raw_threshold": 60,
+      "horizon": 0.5,
+      "wetting_percent": 100
+    },
+    "phenology_construction": {
+      "policy": "stage_trigger",
+      "early_threshold": 100,
+      "critical_threshold": 10,
+      "late_threshold": 100,
+      "horizon": 0,
+      "critical_start": 0.6,
+      "critical_end": 1.3,
+      "wetting_percent": 100
+    },
+    "localized_native_construction": {
+      "policy": "native_forecast",
+      "raw_threshold": 40,
+      "horizon": 0.5,
+      "wetting_percent": 20
+    },
+    "localized_mpc_construction": {
+      "policy": "native_mpc",
+      "horizon": 0.5,
+      "mpc_start": 35,
+      "mpc_interval": 14,
+      "wetting_percent": 20
+    }
+  },
+  "common_resources": {
+    "gross_seasonal_water_mm": 175,
+    "gross_daily_capacity_mm": 3.6,
+    "delivery_efficiency": 0.93,
+    "initial_soil_water": "field capacity as in Phase 2",
+    "crop": "official MaizeGDD.CRO",
+    "planting_date": "May 1",
+    "requested_days": 150
+  },
+  "hardware_change": {
+    "original": "sprinkler mode, 100% surface wetting",
+    "localized": "drip mode, 20% surface wetting",
+    "same_water_budget_and_daily_capacity": true,
+    "inferred_capital_energy_or_maintenance_cost": null,
+    "interpretation": "Modeled irrigation delivery geometry change; no field installation or manufacturing qualification inferred"
+  },
+  "forecast_information": "Current and observed weather/state plus frozen four-development-year daily mean climatology. Final future weather never passed to the MPC planner.",
+  "model": {
+    "official_Fao_commit": "227bca87ee9b0e083ee262baf77908e38ba378a0",
+    "source_files_unchanged": true,
+    "source_python_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "aquacrop.py": "42aab9789bd9370fbb7be162135ec43b2108fafd6dc358e417e90a0de9fb79b5",
+      "modules/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "modules/_global.py": "88e76a21c69c0b1ef787f8240f8296d68ba6f517a4af37dc01686dea3abd9c37",
+      "modules/climprocessing.py": "7ed93c95e5dac9bede34d3ec123a286f2ca2838a5460664023133d4cf7cfe0bf",
+      "modules/debugtrace.py": "b3db10a8b58297fa3d1bbe1f929a1bbbf6ff429bdbf6311c72f52f9b27816d1a",
+      "modules/defaultcropsoil.py": "e6b6a41f9cac69f8953d12bc2a47bcd0dc431919a00fa927b6d0b967d5bc92bd",
+      "modules/infosresults.py": "de2f43f05927f5a732d581867a7441796dda799b57bece1dbe87f9537c8e0fcf",
+      "modules/initialsettings.py": "5a1a80c1f57a40712456fef7ad5e5d993824741673280888ab28264ae6132964",
+      "modules/kinds.py": "e6d10855489d7b968d3d7702477413efacc188116f7d8d69ce97d76cd6140906",
+      "modules/preparefertilitysalinity.py": "bf1dfe32f49579d51fd50dc1a58ad05b200133165467b61695c8882010622d04",
+      "modules/progresswindow.py": "327807f1d94dfd5f023fce847af650fec8895f0ac687a4d2b083b06e7000eb4f",
+      "modules/project_input.py": "389bd4f4b00a071865038f04dfd6b5810448c7b3bea9cb91a1c521d17fcd33a0",
+      "modules/rootunit.py": "a5ade678945f54b615dd004edce0de088ac08ce5eddd501cb9a7327d6665bd84",
+      "modules/run.py": "c5ad77ee750f8852265d955dbb6327b95ed3d2cc19a17562f99b4d712e51f336",
+      "modules/simul.py": "92463b72de887b615027b57a72e09613000d8fb417e1921180c9f4d901a14585",
+      "modules/startunit.py": "6c3b0c28007357a104320077ee6163fcd18ad107d20e33391156531c4ac17056",
+      "modules/tempprocessing.py": "943957dafef5df33ee591e403149132f3b242f5e95b8bc7ebfa42b725d053c33",
+      "modules/utils.py": "4e5a2560709e1753e907181b93a8d59cb16bc9014f24d1533e2560fcade12de1",
+      "testing.py": "d745f7d74a64fc5cacac110d867aa12284999a1be7faeb3c5ddeb9f7fd97fc31"
+    }
+  },
+  "code_and_forecast_sha256": {
+    "run_fao_case_v3.py": "811726141209559312653aa3915a8838551e8e5c0c782d528fb769657e277ecf",
+    "native_mpc.py": "54994c633498586604882e0cbb3d2e9d3f5dee5e9281e9791599da38034e0deb",
+    "weather_contract.py": "84bead3cf28f9c04ac896bf20737a00e1e553c6ee9f306ffb88a4e991c798c73",
+    "development_climatology.json": "b3e7a8cf319d0dbb4539fdd11a53e768a8ac5ce239b00cc6487fa8d9a9748372",
+    "run_final.py": "a16b6acb4b7486c5418cf5d4a84297e9d6120ed91863d860add16777a7d7e813",
+    "freeze_final.py": "4571caccd7cb882f9dee2fef655ab2a9da9ff634555e7da834e3d83b36d03f9c",
+    "analyze_final.py": "92612bc5bb1f3ccf20b68f00c00d10058a04bd66d06411d9c6d78bb47359c31e"
+  },
+  "weather_coverage": {
+    "1981": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1981-05-01",
+        "requested_last": "1981-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1981-05-01",
+        "requested_last": "1981-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1981-05-01",
+        "requested_last": "1981-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1982": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1982-05-01",
+        "requested_last": "1982-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1982-05-01",
+        "requested_last": "1982-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1982-05-01",
+        "requested_last": "1982-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1983": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1983-05-01",
+        "requested_last": "1983-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1983-05-01",
+        "requested_last": "1983-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1983-05-01",
+        "requested_last": "1983-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1984": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1984-05-01",
+        "requested_last": "1984-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1984-05-01",
+        "requested_last": "1984-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1984-05-01",
+        "requested_last": "1984-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1985": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1985-05-01",
+        "requested_last": "1985-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1985-05-01",
+        "requested_last": "1985-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1985-05-01",
+        "requested_last": "1985-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1987": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1987-05-01",
+        "requested_last": "1987-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1987-05-01",
+        "requested_last": "1987-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1987-05-01",
+        "requested_last": "1987-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1988": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1988-05-01",
+        "requested_last": "1988-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1988-05-01",
+        "requested_last": "1988-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1988-05-01",
+        "requested_last": "1988-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1989": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1989-05-01",
+        "requested_last": "1989-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1989-05-01",
+        "requested_last": "1989-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1989-05-01",
+        "requested_last": "1989-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1991": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1991-05-01",
+        "requested_last": "1991-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1991-05-01",
+        "requested_last": "1991-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1991-05-01",
+        "requested_last": "1991-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1992": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1992-05-01",
+        "requested_last": "1992-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1992-05-01",
+        "requested_last": "1992-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1992-05-01",
+        "requested_last": "1992-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1993": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1993-05-01",
+        "requested_last": "1993-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1993-05-01",
+        "requested_last": "1993-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1993-05-01",
+        "requested_last": "1993-09-27",
+        "full_daily_coverage": true
+      }
+    ],
+    "1994": [
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Tnx",
+        "sha256": "137069740fd4a9b19fe429090b037a979dc64a234a7f0263b4cd54a0adf9550d",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1994-05-01",
+        "requested_last": "1994-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.ETo",
+        "sha256": "983c29d8fc25764a8c2d68fc26c01d0e53d8b98ba582825a35ca849d6f38a0f0",
+        "first": "1979-01-01",
+        "last": "2002-12-31",
+        "records": 8766,
+        "mode": "daily",
+        "requested_first": "1994-05-01",
+        "requested_last": "1994-09-27",
+        "full_daily_coverage": true
+      },
+      {
+        "source": "/workspace/scratch/f092e7a7efe4/competitive_validation/phase2/crop/official_examples/DATA/Tunis.Plu",
+        "sha256": "ea5984818e9f455f58cf8796ff0c72551ae3c706ce1c944c316b1c05aff20978",
+        "first": "1979-01-01",
+        "last": "2002-05-31",
+        "records": 8552,
+        "mode": "daily",
+        "requested_first": "1994-05-01",
+        "requested_last": "1994-09-27",
+        "full_daily_coverage": true
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "name": "controller_same_hardware",
+      "left": "localized_mpc_construction",
+      "right": "localized_native_construction"
+    },
+    {
+      "name": "localized_hardware_and_retuning",
+      "left": "localized_native_construction",
+      "right": "refreshed_strong_reference"
+    },
+    {
+      "name": "phenology_same_hardware",
+      "left": "phenology_construction",
+      "right": "refreshed_strong_reference"
+    },
+    {
+      "name": "mpc_complete_construction",
+      "left": "localized_mpc_construction",
+      "right": "refreshed_strong_reference"
+    },
+    {
+      "name": "localized_vs_phase2_strongest",
+      "left": "localized_native_construction",
+      "right": "phase2_strong_reference"
+    }
+  ],
+  "statistics": {
+    "unit": "weather year; average paired soil differences within each weather year",
+    "weather_year_clusters": 12,
+    "bootstrap_repetitions": 10000,
+    "seed": 918221,
+    "reset_generator_per_contrast": true,
+    "generator": "numpy.random.default_rng / PCG64",
+    "interval": "2.5/97.5 percentile two-sided; 5th percentile lower one-sided and 95th percentile upper one-sided"
+  },
+  "qualification": {
+    "yield_lower_one_sided_95_must_exceed_t_ha": 0.1,
+    "gross_water_upper_one_sided_95_must_be_less_than_mm": 5.0,
+    "all_physical_guards_required": true,
+    "adverse_case_retention": "All 12 specified weather years and all three soil types retained regardless of direction; per-year and worst-case regressions reported."
+  },
+  "claims_excluded": [
+    "Commercial product execution",
+    "Field validation",
+    "Global optimum of irrigation control",
+    "Industry-wide superiority",
+    "Measured capex or energy advantage"
+  ]
+}

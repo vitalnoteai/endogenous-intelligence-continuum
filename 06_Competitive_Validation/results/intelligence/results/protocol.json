@@ -1,0 +1,80 @@
+{
+  "analysis": "Percentile bootstrap of 16 independent input-seed lineage blocks, families and tasks kept together; pointwise intervals",
+  "arms": [
+    "compositional_retention",
+    "enumerative_retention",
+    "compositional_frozen",
+    "enumerative_frozen"
+  ],
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 184467,
+  "construction_seed_base": 15732601,
+  "cost_reporting": "Construction primitive calls include source target and internal verification execution; dynamic-program bookkeeping is not a primitive call. Separate wall time and external scoring calls retained.",
+  "domains": [
+    "modular_arithmetic",
+    "text_transformation",
+    "sequence_transformation"
+  ],
+  "external_holdout_inputs_per_domain_lineage": 128,
+  "holdout_seed_base": 17962301,
+  "initial_seed_base": 12712301,
+  "initial_training_repeats": [
+    1,
+    2,
+    4
+  ],
+  "known_limits": [
+    "Three designer-authored mechanism families, fixed task sequence and grammar.",
+    "New input seeds do not constitute independent discovery of new mechanism families.",
+    "No evidence of general intelligence or market leadership from this experiment.",
+    "The source enumerator searches up to three callable tokens; compositional inference allows longer combinations.",
+    "Frozen-library arms intentionally ablate newly retained skills and serve as mechanism controls.",
+    "Timing is local diagnostic evidence and can be affected by concurrent load."
+  ],
+  "lineages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "minimum_meaningful_pass_rate_advantage": 0.05,
+  "primary_comparison": [
+    "compositional_retention",
+    "enumerative_retention"
+  ],
+  "primary_estimand": "Equal-weight mean lineage difference in exact held-out task pass rate",
+  "protocol_id": "procedure-inheritance-20261210-v1",
+  "scope": "Authored finite program grammar; no commercial or frontier-agent comparison",
+  "search_primitive_budget_per_task": 2500,
+  "secondary_comparisons": [
+    [
+      "compositional_retention",
+      "compositional_frozen"
+    ],
+    [
+      "enumerative_retention",
+      "enumerative_frozen"
+    ]
+  ],
+  "selection_separation": "Fixed external inputs excluded from all source draws. All task bodies sealed before separate-process external scoring; no adaptation from external results.",
+  "targets": [
+    7,
+    11,
+    15,
+    23,
+    31
+  ],
+  "total_primitive_budget_per_task": 120000
+}

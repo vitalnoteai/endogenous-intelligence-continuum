@@ -1,0 +1,12 @@
+{
+  "artifact_sha256": {
+    "external_oracle.py": "ac6ad4490281fd12775ef344124c1b4a2d826ac7b1c56d674adaf992876f2f98",
+    "run_mechanism_benchmark.py": "98242aff3986495f6c2d8c0a05bfda016b9530a99f31b4a2232cfb7785890814",
+    "test_admission_separation.py": "9a24c360d14e2e9c0c449d42a296ebdd0327f2954967e947b412f0aa21675d94",
+    "working/GHRI_Engine/ocrir/engine.py": "be6030b5083847d4b12b56017ffb2f4f95b3d2a4631a1346497ce7fb7624e356",
+    "working/GHRI_Engine/ocrir/recursive_core.py": "522308c7edf3afe68102dc89cf8cfd12e90702f61e134d56dba3042a9768654f",
+    "working/GHRI_Engine/vendor/regulated_learner/recursive_learning.py": "d35757478fce72c5723c3fdc716eae83f033717b38428dc13e2b56ffcd08f850"
+  },
+  "frozen_at_utc": "2026-12-10T19:37:42.694002+00:00",
+  "protocol_sha256": "824c8d3926c1af6c3c2225e6a6f94a3c5661d7592136b90b85a8118bddb9f720"
+}

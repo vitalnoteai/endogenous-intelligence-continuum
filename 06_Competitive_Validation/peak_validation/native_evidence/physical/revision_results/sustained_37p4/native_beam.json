@@ -1,0 +1,1253 @@
+{
+  "case": {
+    "id": "sustained_37p4",
+    "ordinal": 11,
+    "scale": 2.2,
+    "type": "capacity"
+  },
+  "input_sha256": "7c674cf8f9e32e6711a937aa7d09292c2ce55d6f667a7c11046952fd5494ce7c",
+  "method": "native_beam",
+  "solver_receipts": [],
+  "summary": {
+    "certificate_count": 0,
+    "cpu_seconds": 0.11389470999999673,
+    "critical_missed": 112.57664966064476,
+    "final_burden": 0.004640078109972329,
+    "final_reserve": 4.221186947819454,
+    "max_conservation_residual": 3.552713678800501e-15,
+    "max_decision_seconds": 0.0024677609999343986,
+    "routine_missed": 871.2000000000011,
+    "score": 285.2595889456873,
+    "steps": 72,
+    "sustainable_guard_pass": false,
+    "total_offered_mwh": 2692.8,
+    "total_served_mwh": 1709.0233503393542,
+    "wall_seconds": 0.1139199009994627
+  },
+  "trajectory": [
+    {
+      "action": {
+        "mobilize": 1.3000000000000007,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 1.1206533333333337,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.23400000000000012,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 26.7
+      },
+      "t": 0
+    },
+    {
+      "action": {
+        "mobilize": 1.5574000000000012,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 1.2291517790476192,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.4885920000000003,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 25.142599999999998
+      },
+      "t": 1
+    },
+    {
+      "action": {
+        "mobilize": 1.8374512000000003,
+        "recharge": 0.0
+      },
+      "conservation_residual": -3.552713678800501e-15,
+      "critical_missed": 0.0,
+      "penalty": 1.3533266594133337,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.7655880960000003,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 23.305148799999998
+      },
+      "t": 2
+    },
+    {
+      "action": {
+        "mobilize": 2.1421469056000007,
+        "recharge": 0.0
+      },
+      "conservation_residual": -3.552713678800501e-15,
+      "critical_missed": 0.0,
+      "penalty": 1.4945575006798024,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.0669598484480005,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 21.163001894399997
+      },
+      "t": 3
+    },
+    {
+      "action": {
+        "mobilize": 2.4736558332928027,
+        "recharge": 0.0
+      },
+      "conservation_residual": 3.552713678800501e-15,
+      "critical_missed": 0.0,
+      "penalty": 1.6543452274062915,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.394852315111425,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 18.689346061107194
+      },
+      "t": 4
+    },
+    {
+      "action": {
+        "mobilize": 2.8343375466225673,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.0,
+      "penalty": 1.8343228455132836,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.7515993188412304,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 15.855008514484627
+      },
+      "t": 5
+    },
+    {
+      "action": {
+        "mobilize": 3.2267592507253546,
+        "recharge": 0.0
+      },
+      "conservation_residual": -3.552713678800501e-15,
+      "critical_missed": 0.0,
+      "penalty": 2.036267065442262,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 2.139740058899259,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 12.628249263759272
+      },
+      "t": 6
+    },
+    {
+      "action": {
+        "mobilize": 1.75,
+        "recharge": 0.0
+      },
+      "conservation_residual": -3.552713678800501e-15,
+      "critical_missed": 1.9037140647891846,
+      "penalty": 4.477272633942258,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 2.2193686524203406,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 10.878249263759272
+      },
+      "t": 7
+    },
+    {
+      "action": {
+        "mobilize": 1.75,
+        "recharge": 0.0
+      },
+      "conservation_residual": 3.552713678800501e-15,
+      "critical_missed": 1.9913055176623757,
+      "penalty": 4.672156135774698,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 2.2902381006541033,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 9.128249263759272
+      },
+      "t": 8
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 3.819261910719515,
+      "penalty": 6.8901524524055695,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 2.038311909582152,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 9.128249263759272
+      },
+      "t": 9
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 3.5421431005403683,
+      "penalty": 6.510869174207044,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.8140975995281152,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 9.128249263759272
+      },
+      "t": 10
+    },
+    {
+      "action": {
+        "mobilize": 1.75,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.5455073594809292,
+      "penalty": 4.137007056610359,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.9295468635800226,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 11
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 3.4225015499380262,
+      "penalty": 6.422119771949305,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.71729670858622,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 12
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 3.1890263794448437,
+      "penalty": 6.102570088600969,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.5283940706417358,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 13
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.98123347770591,
+      "penalty": 5.818170870420948,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.3602707228711448,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 14
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.79629779515826,
+      "penalty": 5.565055566240732,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.210640943355319,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 15
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.6317050376908533,
+      "penalty": 5.339782945520341,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.0774704395862338,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 16
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.485217483544858,
+      "penalty": 5.139290313079189,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.9589486912317481,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 17
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.3548435603549223,
+      "penalty": 4.960851870206564,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.8534643351962559,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 7.3782492637592725
+      },
+      "t": 18
+    },
+    {
+      "action": {
+        "mobilize": 1.75,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.4888107687158829,
+      "penalty": 2.7657416560499315,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 1.0745832583246677,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 19
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.482041584157134,
+      "penalty": 5.209943565450525,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.9563790999089543,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 20
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.35201700989985,
+      "penalty": 5.031983264817054,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.8511773989189694,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 21
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.236295138810867,
+      "penalty": 4.873598597253267,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.7575478850378827,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 22
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.133302673541671,
+      "penalty": 4.732636243121494,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.6742176176837157,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 23
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 2.0416393794520893,
+      "penalty": 4.607179747944219,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.600053679738507,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 24
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.9600590477123596,
+      "penalty": 4.495523467236443,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.5340477749672712,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 25
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.8874525524639978,
+      "penalty": 4.396149377406518,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.47530251972087134,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 26
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.8228327716929584,
+      "penalty": 4.30770643745789,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.4230192425515755,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 27
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.7653211668067321,
+      "penalty": 4.228992220903608,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.3764871258709022,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 28
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.7141358384579917,
+      "penalty": 4.158936568170298,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.335073542025103,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 5.6282492637592725
+      },
+      "t": 29
+    },
+    {
+      "action": {
+        "mobilize": 1.4070623159398181,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 0.2615185802877953,
+      "penalty": 2.459329326410081,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.5514866692715089,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 30
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.9066353361986614,
+      "penalty": 4.482706884761163,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.49082313565164293,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 31
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.8399054492168077,
+      "penalty": 4.391375912778666,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.4368325907299622,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 32
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.7805158498029598,
+      "penalty": 4.310091347714246,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.3887810057496664,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 33
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.7276591063246336,
+      "penalty": 4.237748084806911,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.3460150951172031,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 34
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.6806166046289235,
+      "penalty": 4.173362580819382,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.30795343465431074,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 35
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.6387487781197443,
+      "penalty": 4.116059482270485,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.27407855684233656,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 36
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.6014864125265724,
+      "penalty": 4.065059724561964,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.24392991558967955,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 37
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.568322907148648,
+      "penalty": 4.0196699402013785,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.2170976248748148,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 38
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.5388073873622972,
+      "penalty": 3.9792730321204592,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.19321688613858518,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 39
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.512538574752444,
+      "penalty": 3.94331978392844,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.17196302866334082,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 40
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.4891593315296738,
+      "penalty": 3.911321393037542,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.15304709551037332,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 41
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.4683518050614097,
+      "penalty": 3.882842825144645,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.13621191500423227,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 42
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.4498331065046557,
+      "penalty": 3.8574968997199672,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.12122860435376673,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 43
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.433351464789144,
+      "penalty": 3.8349390260920035,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.10789345787485238,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 44
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.418682803662339,
+      "penalty": 3.8148625185631166,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.09602517750861862,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 45
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.4056276952594828,
+      "penalty": 3.7969944268624074,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.08546240798267057,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 46
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3940086487809396,
+      "penalty": 3.781091825248774,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.07606154310457681,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 47
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.383667697415035,
+      "penalty": 3.76693850981264,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.06769477336307336,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 48
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3744642506993827,
+      "penalty": 3.7543420590744834,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.060248348293135294,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 49
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3662731831224484,
+      "penalty": 3.7431312179175196,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.05362102998089041,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 50
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.358983132978981,
+      "penalty": 3.7331535692878273,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.047722716682992466,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 51
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3524949883512924,
+      "penalty": 3.724273462007398,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.042473217847863294,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 52
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3467205396326491,
+      "penalty": 3.716370166527814,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.03780116388459833,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 53
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3415812802730578,
+      "penalty": 3.709336233550987,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.033643035857292516,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 54
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3370073394430229,
+      "penalty": 3.7030760332016124,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.02994230191299034,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 55
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3329365321042914,
+      "penalty": 3.6975044548906686,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.026648648702561402,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 56
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3293135135728171,
+      "penalty": 3.6925457501939247,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.023717297345279647,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 57
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.32608902707981,
+      "penalty": 3.6881325030138283,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.021108394637298886,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 58
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3232192341010283,
+      "penalty": 3.6842047130235356,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.018786471227196008,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 59
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3206651183499147,
+      "penalty": 3.680708979932179,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.016719959392204446,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 60
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3183919553314247,
+      "penalty": 3.677597777480872,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.014880763859061957,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 61
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3163688402449694,
+      "penalty": 3.6748288072992095,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.013243879834565143,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 62
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3145682678180215,
+      "penalty": 3.6723644238375277,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.011787053052762977,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 63
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3129657583580396,
+      "penalty": 3.6701711225566322,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.01049047721695905,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 64
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3115395249386559,
+      "penalty": 3.668219084416635,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.009336524723093554,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 65
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3102701771954024,
+      "penalty": 3.6664817704720365,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.008309507003553264,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 66
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3091404577039079,
+      "penalty": 3.664935561061344,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.007395461233162405,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 67
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.30813500735648,
+      "penalty": 3.6635594346858307,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.00658196049751454,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 68
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.307240156547266,
+      "penalty": 3.66233468221162,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.005857944842787941,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 69
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3064437393270687,
+      "penalty": 3.661244652509576,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.005213570910081268,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 70
+    },
+    {
+      "action": {
+        "mobilize": 0.0,
+        "recharge": 0.0
+      },
+      "conservation_residual": 0.0,
+      "critical_missed": 1.3057349280010904,
+      "penalty": 3.660274526074754,
+      "routine_missed": 12.100000000000001,
+      "state": {
+        "burden": 0.004640078109972329,
+        "q_critical": 0.0,
+        "q_routine": 0.0,
+        "reserve": 4.221186947819454
+      },
+      "t": 71
+    }
+  ]
+}

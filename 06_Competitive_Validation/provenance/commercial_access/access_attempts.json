@@ -1,0 +1,45 @@
+[
+  {
+    "product": "IBM Turbonomic",
+    "domain": "D14",
+    "attempted_url": "https://www.ibm.com/account/reg/us-en/signup?formid=urx-53965",
+    "surface": "cloud_browser",
+    "status": "BLOCKED_ACCESS",
+    "observed": "HTTP 403; Site Unavailable. Unable to access this site. One reload reproduced failure.",
+    "issue_id": "8d4a1fc5-7cbb-478e-8075-8375a4c8a013",
+    "benchmark_status": "NOT_RUN",
+    "observed_date_utc": "2026-12-10",
+    "observed_time_precision": "day; tool did not retain exact second",
+    "record_created_at_utc": "2026-12-10T20:40:42.537807+00:00",
+    "performance_evidence": false,
+    "leadership_status": "CANDIDATE_NOT_RANKED"
+  },
+  {
+    "product": "Nokia NSP",
+    "domain": "D28",
+    "attempted_url": "https://network.developer.nokia.com/api-documentation/",
+    "surface": "cloud_browser",
+    "status": "BLOCKED_ACCESS",
+    "observed_url": "https://network.developer.nokia.com/accounts/login/?next=/api-documentation/",
+    "observed": "Visible email/password and Nokia SSO login; no authenticated session.",
+    "benchmark_status": "NOT_RUN",
+    "observed_date_utc": "2026-12-10",
+    "observed_time_precision": "day; tool did not retain exact second",
+    "record_created_at_utc": "2026-12-10T20:40:42.537807+00:00",
+    "performance_evidence": false,
+    "leadership_status": "CANDIDATE_NOT_RANKED"
+  },
+  {
+    "product": "DHI WEST",
+    "attempted_url": "https://support.dhigroup.com/download/?Category=Installation+File&Product=WEST&Version=2026",
+    "surface": "web_open_from_official_product_download_link",
+    "status": "BLOCKED_DOWNLOAD",
+    "observed": "OneLogin required. No files for download. You do not have permissions to view these records. Licensing required.",
+    "benchmark_status": "NOT_RUN",
+    "observed_date_utc": "2026-12-10",
+    "observed_time_precision": "day; tool did not retain exact second",
+    "record_created_at_utc": "2026-12-10T20:40:42.537807+00:00",
+    "performance_evidence": false,
+    "leadership_status": "CANDIDATE_NOT_RANKED"
+  }
+]

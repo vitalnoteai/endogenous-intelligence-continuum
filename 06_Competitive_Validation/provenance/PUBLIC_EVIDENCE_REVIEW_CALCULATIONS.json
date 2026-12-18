@@ -1,0 +1,93 @@
+{
+  "review_type": "independent arithmetic reanalysis without engine rerun",
+  "grid_matrix_reuse": {
+    "rows": 768,
+    "unique_cases": 256,
+    "independent_seed_clusters": 16,
+    "all_agreement": true,
+    "cold_cpu": 13.086378202999919,
+    "revision_cpu": 11.275388361000028,
+    "reduction_percent": 13.83873990119543,
+    "bootstrap_95ci": [
+      10.215796728074029,
+      17.35187633680894
+    ],
+    "native_builds": [
+      2304,
+      768
+    ],
+    "peak_cases": 10,
+    "peak_no_shedding_max_GW": {
+      "BCSO_selected": 957.0000000000001,
+      "authored_matched_reference": 957.0000000000001
+    },
+    "peak_max_source_energy_balance_error_GW": 0.0010648564718520603
+  },
+  "crop": {
+    "rows": 120,
+    "arms": 5,
+    "paired_environments": 24,
+    "independent_year_clusters": 8,
+    "years": [
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002
+    ],
+    "soils": [
+      "ClayLoam",
+      "Loam",
+      "SandyLoam"
+    ],
+    "comparisons": [
+      {
+        "left": "reserve_shortfall_tuned",
+        "right": "native_forecast_tuned",
+        "mean_yield_delta": -0.017040956558547354,
+        "ci95": [
+          -0.025694979435411026,
+          -0.008576129697095796
+        ],
+        "mean_gross_water_delta": 0.0,
+        "joint_success": false
+      },
+      {
+        "left": "reserve_shortfall_tuned",
+        "right": "native_raw_tuned",
+        "mean_yield_delta": 0.004526407906919234,
+        "ci95": [
+          -0.012821146433665312,
+          0.023294330102354044
+        ],
+        "mean_gross_water_delta": 0.0,
+        "joint_success": false
+      },
+      {
+        "left": "source_rule_fixed",
+        "right": "native_raw80",
+        "mean_yield_delta": -4.745700636163133,
+        "ci95": [
+          -5.859738368086191,
+          -3.2617229605605
+        ],
+        "mean_gross_water_delta": 2.225000000000017,
+        "joint_success": false
+      },
+      {
+        "left": "reserve_shortfall_tuned",
+        "right": "source_rule_fixed",
+        "mean_yield_delta": 4.817645946214452,
+        "ci95": [
+          3.3252508700639605,
+          5.933916728129123
+        ],
+        "mean_gross_water_delta": 0.0,
+        "joint_success": true
+      }
+    ]
+  }
+}

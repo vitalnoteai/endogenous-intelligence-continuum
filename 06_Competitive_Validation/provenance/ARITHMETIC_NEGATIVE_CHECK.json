@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "Single copied CSV CPU value increased by 1.0 second; original public files unchanged.",
+  "expected_verifier_exit": 1,
+  "observed_verifier_exit": 1,
+  "verifier_status": "FAIL",
+  "failed_checks_detected": 4,
+  "failure_labels": [
+    "input SHA256: results/grid/paired_dispatches.csv",
+    "grid cold_total_cpu_seconds",
+    "grid paired_cpu_reduction_percent",
+    "grid seed_cluster_bootstrap_95ci_cpu_reduction_percent"
+  ],
+  "expensive_experiments_rerun": false,
+  "created_at_utc": "2026-12-10T21:18:43.778708+00:00"
+}

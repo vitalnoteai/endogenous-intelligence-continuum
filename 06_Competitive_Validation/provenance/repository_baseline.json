@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "9c0fbe073ce3776a873c9656208eeb924b6a8042",
+  "repository": "vitalnoteai/endogenous-intelligence-continuum",
+  "date": "2026-12-10",
+  "scope": "Curated public comparison data and new locally executed experimental results; original manuscript and data preserved.",
+  "author_held_sources": "Full proprietary source remains excluded under existing Rights_and_Access.md; owner evidence bundle preserves source and protocols.",
+  "restricted_benchmark_exclusion": "Gurobi evaluation output is excluded because the included license prohibits publishing Product benchmarks. Genuine internal execution occurred, but no commercial performance numbers are public here.",
+  "baseline_source_sha256": {
+    "01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf": "067dd567557f6212c476a6649b5cfd4cb8f3f7d34f214e1a966b2b3b11a82905",
+    "02_Supplement/Supplement_S1.pdf": "0bd160b5b69efb6e0b8e91118e2bd47f1170609380d32f6bcaaf5ad56f0ef808",
+    "03_Data/Thirty_Domain_Atlas.csv": "4512a6a53150f339d3c650adbf84fed07850a37e1ea277f1a219d029a4020cda",
+    "03_Data/Domain_Source_Crosswalk.csv": "69db1d3470c117996c78c8345a6e540c71db18a3a51ceb95adb1476ff8d1edb5",
+    "03_Data/EIC/unified_comparison.json": "d3d8d5f8c115fd6ae9c705f04406a3580316c57f3b083d514a9e903d07829fcd",
+    "03_Data/EIC/causal_discovery_validation.json": "324ac74231b2273696467fbd9ecb538790fd717c59c64d695c0700221752356f",
+    "03_Data/EIC/trial_values.csv": "7f8d4af33399705540261b1f11ee11b76986745f2b1b4dc936759767dde599d0",
+    "03_Data/EIC/controller_summary_original.txt": "7fc8128b12d60cc94572d068ba6459c09a08ab3b5c20574c2caf7883461c3528"
+  }
+}

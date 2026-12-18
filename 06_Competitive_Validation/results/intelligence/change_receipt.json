@@ -1,0 +1,15 @@
+{
+  "source_archive": "BCSO_UBSRL_One_Continuum_Intelligence_Engine.zip",
+  "original_source_sha256": "36abf43752352eaef005476b8bf737cbdd813f532e7621c67fb8f39c66caecec",
+  "patched_source_sha256": "522308c7edf3afe68102dc89cf8cfd12e90702f61e134d56dba3042a9768654f",
+  "patch": "admission_separation.patch",
+  "tests_original": {
+    "run": 3,
+    "failures": 2
+  },
+  "tests_patched": {
+    "run": 3,
+    "failures": 0
+  },
+  "description": "Removed final-report accuracy from structural and fallback promotion predicates. Admission still requires development and separate gate verification."
+}

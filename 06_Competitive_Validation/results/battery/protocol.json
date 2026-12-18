@@ -1,0 +1,104 @@
+{
+  "revision": "R4 conditional conversion and selective isolation v1",
+  "frozen_at_utc": "2026-12-10T21:08:01.658690+00:00",
+  "design": "Four 320S strings, each sixteen 20S modules; unchanged 1280 LF280K cells. Healthy compatible strings connect to a common DC bus after matching/precharge checks; shortened strings are independently regulated. Two 127 kVA Sungrow SC125HX-class PCS units are software capped at a common 250 kW. Four EPC 50A 1400-class fault/voltage support paths are individually limited to 50 A and 57.7 kW. Original selective single-module bypass is retained; two faults in one branch isolate that branch.",
+  "switching": "Two series isolation contacts per 20S module, normally open shunt contact, normally open rack isolation and converter/direct-path interlocks. HX24 published 0.4 milliohm contact resistance and 2.3 W holding-coil power are included for closed paths. No live short-circuit switching or transient safety certification is claimed.",
+  "controls": "Direct branches obey a common-bus KCL solution, not independent arbitrary current allocation. A shortened string never enters the direct parallel group. Converter voltage/current headroom gates are enforced. EPC path is disabled above 40 C ambient because its datasheet does not specify a numerical above-40 C derating curve. Cooling pump is disabled when requested total heat removal is below 100 W; heat removal is also zero in that state.",
+  "unchanged_resources": {
+    "cell_count": 1280,
+    "cell_Ah": 280,
+    "nominal_cell_V": 3.2,
+    "nominal_energy_kWh": 1146.88,
+    "soc_window": [
+      0.1,
+      0.9
+    ],
+    "cell_current_limit_A": 140,
+    "system_PCS_cap_kW": 250,
+    "cooling_loops": 4
+  },
+  "model_retained_assumptions": "Source approximate linear LFP OCV, 0.45 milliohm cell DC resistance, capacity/SOC dispersion, thermal coefficients, COP 3.3. These remain uncalibrated pack assumptions.",
+  "efficiency_cases": {
+    "legacy_assumption": "97.1% one-way PCS retained from original source; identifies topology/control contribution. Regulated path 98.6%.",
+    "cec_symmetric_proxy": "98.5% CEC-weighted SC125HX-US discharge efficiency used as a symmetric charge/discharge scenario. CEC weighted efficiency is not a guaranteed efficiency at this duty; reverse efficiency is not separately validated. Regulated path 98.6% retained assumption.",
+    "published_peak_ceiling": "99% published PCS maximum and 99.54% EPC maximum used at every operating point, solely as an optimistic bound. This is not a measured or guaranteed efficiency curve."
+  },
+  "designs": [
+    "baseline",
+    "retained",
+    "revised"
+  ],
+  "fresh_seeds": [
+    204001,
+    204002,
+    204003,
+    204004,
+    204005,
+    204006,
+    204007,
+    204008,
+    204009,
+    204010,
+    204011,
+    204012,
+    204013,
+    204014,
+    204015,
+    204016
+  ],
+  "scenarios": [
+    "normal",
+    "one_fault",
+    "hot",
+    "hot_fault",
+    "multiple_faults"
+  ],
+  "duties_kW": [
+    200,
+    250
+  ],
+  "discharge_hours": 4,
+  "recharge_window_hours": [
+    6,
+    11
+  ],
+  "total_duration_hours": 24,
+  "time_step_hours": 0.25,
+  "peak_envelope": "For first eight fresh seeds, normal and one_fault, measure largest constant four-hour power from 100 to 250 kW with 10 bisection iterations. Feasibility requires <=0.001 kWh unmet demand and all electrical/thermal proxy guards. This is output-envelope measurement, not policy tuning.",
+  "statistical_unit": "Paired seed; 10000 seed bootstrap resamples for mean changes; random seed 18274. Scenario results remain separate.",
+  "primary_metrics": [
+    "energy_accounted_rte",
+    "delivered_kwh",
+    "unserved_kwh",
+    "peak_cell_temperature_C",
+    "peak_cell_current_A",
+    "aux_kwh",
+    "maximum_step_energy_residual_kwh"
+  ],
+  "energy_accounting": "Stored energy uses the exact antiderivative of the retained linear OCV model. Midpoint OCV integration conserves energy each step. Raw meter RTE and end-minus-start stored energy are also recorded. Energy-accounted RTE equals output/(output+all modeled irreversible and auxiliary losses), avoiding a gain from ending at lower SOC.",
+  "guards": {
+    "SOC": [
+      0.1,
+      0.9
+    ],
+    "cell_current_A": 140,
+    "PCS_power_kW": 250,
+    "cell_temperature_proxy_C": 45,
+    "step_energy_residual_kWh": 1e-07
+  },
+  "resistance_sensitivity": "Repeat normal 200 kW cases for first eight fresh seeds at 0.35 and 0.65 milliohm cell DC resistance for every design and efficiency case. These are the original research sensitivity bounds, not new manufacturer measurements.",
+  "capex_ceiling_USD": 370304,
+  "capex_rule": "No budget pass is assigned without vendor prices and integration quotations. Original BOS and bypass-assembly prices were assumptions. Report a bill-of-material delta and procurement ceiling, not a fabricated quote.",
+  "public_target": {
+    "vendor": "Tesla",
+    "product": "Megapack 4-hour configuration",
+    "RTE": 0.937,
+    "power_kW": 979,
+    "energy_kWh": 3916,
+    "AC_voltage": 480,
+    "source_url": "https://www.tesla.com/megapack/design",
+    "comparison": "Contextual public target; different cells, size, voltage boundary, auxiliary treatment, measurement protocol and hardware maturity. No head-to-head claim."
+  },
+  "no_retuning": "Revision and test design are sealed before any fresh seed or peak-envelope run. Failures and adverse cases are retained.",
+  "known_development_cases": "Only original seed 20261105 was used for implementation checks. Water-filling and energy accounting were corrected before sealing."
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:peak-validation:trace:1.0",
+  "title": "Normalized chronological completed-service measurements",
+  "description": "All times are seconds; flow amounts are quantities completed during an interval, not rates or utilization labels. An empty interval list honestly represents an unsupported static snapshot and is rejected as sustained evidence. JSON numbers must also pass the executable finite check.",
+  "type": "object",
+  "required": ["schema_version", "intervals", "target_offered_capacity", "initial_backlog", "initial_reserves"],
+  "properties": {
+    "schema_version": {"const": "peak-trace/1.0"},
+    "target_offered_capacity": {"type": "number", "exclusiveMinimum": 0},
+    "claimed_capacity": {"type": "number", "minimum": 0},
+    "initial_backlog": {"type": "number", "minimum": 0},
+    "initial_reserves": {"$ref": "#/$defs/reserves"},
+    "cost_unit": {"type": ["string", "null"]},
+    "reserve_kinds": {"type": "object", "additionalProperties": {"type": "string"}},
+    "intervals": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["start_s", "end_s", "offered", "served", "qualified", "backlog", "reserves", "quality"],
+        "properties": {
+          "start_s": {"type": "number"}, "end_s": {"type": "number"},
+          "offered": {"type": "number", "minimum": 0}, "served": {"type": "number", "minimum": 0},
+          "qualified": {"type": "number", "minimum": 0}, "backlog": {"type": "number", "minimum": 0},
+          "cost": {"type": ["number", "null"], "minimum": 0},
+          "reserves": {"$ref": "#/$defs/reserves"},
+          "quality": {"type": "object", "additionalProperties": {"type": "number"}}
+        }
+      }
+    },
+    "soc_cycles": {"type": "array", "items": {"type": "object", "required": ["start_interval", "end_interval_exclusive"], "properties": {"start_interval": {"type": "integer", "minimum": 0}, "end_interval_exclusive": {"type": "integer", "minimum": 1}}}}
+  },
+  "$defs": {"reserves": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0}}}
+}

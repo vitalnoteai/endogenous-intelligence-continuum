@@ -1,0 +1,1100 @@
+{
+  "schema_version": "peak-trace/1.0",
+  "scope": "authored_single_bus_model",
+  "source_mapping": "One original t is one hour; served = critical+routine arrivals minus recorded misses. Reserves and queues are original post-step states.",
+  "service_quantity_unit": "delivered MWh",
+  "cost_unit": null,
+  "target_offered_capacity": 37.400000000000006,
+  "initial_backlog": 0.0,
+  "initial_reserves": {
+    "battery_MWh": 28.0
+  },
+  "reserve_units": {
+    "battery_MWh": "MWh"
+  },
+  "reserve_kinds": {
+    "battery_MWh": "energy_stock"
+  },
+  "intervals": [
+    {
+      "start_s": 0,
+      "end_s": 3600,
+      "offered": 37.400000000000006,
+      "served": 25.300000000000047,
+      "qualified": 25.300000000000047,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 26.699999999999957
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 3600,
+      "end_s": 7200,
+      "offered": 37.400000000000006,
+      "served": 25.300000000000004,
+      "qualified": 25.300000000000004,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 25.14259999999995
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 7200,
+      "end_s": 10800,
+      "offered": 37.400000000000006,
+      "served": 25.30000000000001,
+      "qualified": 25.30000000000001,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 23.30514879999993
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 10800,
+      "end_s": 14400,
+      "offered": 37.400000000000006,
+      "served": 25.300000000000004,
+      "qualified": 25.300000000000004,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 21.16300189439992
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 14400,
+      "end_s": 18000,
+      "offered": 37.400000000000006,
+      "served": 25.299999999999997,
+      "qualified": 25.299999999999997,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 18.689346061107113
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 18000,
+      "end_s": 21600,
+      "offered": 37.400000000000006,
+      "served": 25.30000000000001,
+      "qualified": 25.30000000000001,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 15.855008514484524
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 21600,
+      "end_s": 25200,
+      "offered": 37.400000000000006,
+      "served": 22.703380734234635,
+      "qualified": 22.703380734234635,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 15.224868529524526
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 25200,
+      "end_s": 28800,
+      "offered": 37.400000000000006,
+      "served": 22.64531240902086,
+      "qualified": 22.64531240902086,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 14.739972670336012
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 28800,
+      "end_s": 32400,
+      "offered": 37.400000000000006,
+      "served": 22.723625779418953,
+      "qualified": 22.723625779418953,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 14.283108240148522
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 32400,
+      "end_s": 36000,
+      "offered": 37.400000000000006,
+      "served": 22.797411918576422,
+      "qualified": 22.797411918576422,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 13.852654765210978
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 36000,
+      "end_s": 39600,
+      "offered": 37.400000000000006,
+      "served": 22.866932541990998,
+      "qualified": 22.866932541990998,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 13.44708545002095
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 39600,
+      "end_s": 43200,
+      "offered": 37.400000000000006,
+      "served": 22.93243423560356,
+      "qualified": 22.93243423560356,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 13.064961761862628
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 43200,
+      "end_s": 46800,
+      "offered": 37.400000000000006,
+      "served": 22.99414933042558,
+      "qualified": 22.99414933042558,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 12.704928328407965
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 46800,
+      "end_s": 50400,
+      "offered": 37.400000000000006,
+      "served": 23.05229672660463,
+      "qualified": 23.05229672660463,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 12.365708130283425
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 50400,
+      "end_s": 54000,
+      "offered": 37.400000000000006,
+      "served": 23.107082669851707,
+      "qualified": 23.107082669851707,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 12.046097971550338
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 54000,
+      "end_s": 57600,
+      "offered": 37.400000000000006,
+      "served": 23.158701482983524,
+      "qualified": 23.158701482983524,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 11.744964212033235
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 57600,
+      "end_s": 61200,
+      "offered": 37.400000000000006,
+      "served": 23.20733625517544,
+      "qualified": 23.20733625517544,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 11.461238746358523
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 61200,
+      "end_s": 64800,
+      "offered": 37.400000000000006,
+      "served": 23.253159491368727,
+      "qualified": 23.253159491368727,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 11.193915215441857
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 64800,
+      "end_s": 68400,
+      "offered": 37.400000000000006,
+      "served": 23.29633372413665,
+      "qualified": 23.29633372413665,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 10.942045436986042
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 68400,
+      "end_s": 72000,
+      "offered": 37.400000000000006,
+      "served": 23.337012090178582,
+      "qualified": 23.337012090178582,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 10.704736042329145
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 72000,
+      "end_s": 75600,
+      "offered": 37.400000000000006,
+      "served": 23.37533887348789,
+      "qualified": 23.37533887348789,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 10.481145307713492
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 75600,
+      "end_s": 79200,
+      "offered": 37.400000000000006,
+      "served": 23.411450017119527,
+      "qualified": 23.411450017119527,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 10.270480168736357
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 79200,
+      "end_s": 82800,
+      "offered": 37.400000000000006,
+      "served": 23.445473605372655,
+      "qualified": 23.445473605372655,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 10.071993407392958
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 82800,
+      "end_s": 86400,
+      "offered": 37.400000000000006,
+      "served": 23.477530318099,
+      "qualified": 23.477530318099,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.884981001734005
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 86400,
+      "end_s": 90000,
+      "offered": 37.400000000000006,
+      "served": 23.507733858747734,
+      "qualified": 23.507733858747734,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.70877962873744
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 7.105427357601002e-15
+      }
+    },
+    {
+      "start_s": 90000,
+      "end_s": 93600,
+      "offered": 37.400000000000006,
+      "served": 23.536191357665594,
+      "qualified": 23.536191357665594,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.54276431153707
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 93600,
+      "end_s": 97200,
+      "offered": 37.400000000000006,
+      "served": 23.56300375208246,
+      "qualified": 23.56300375208246,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.386346202662985
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 97200,
+      "end_s": 100800,
+      "offered": 37.400000000000006,
+      "served": 23.588266144130344,
+      "qualified": 23.588266144130344,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.238970495431024
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 100800,
+      "end_s": 104400,
+      "offered": 37.400000000000006,
+      "served": 23.612068138165625,
+      "qualified": 23.612068138165625,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 9.100114456073033
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 104400,
+      "end_s": 108000,
+      "offered": 37.400000000000006,
+      "served": 23.63449415859082,
+      "qualified": 23.63449415859082,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.969285569628129
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 108000,
+      "end_s": 111600,
+      "offered": 37.400000000000006,
+      "served": 23.6556237493035,
+      "qualified": 23.6556237493035,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.846019793018398
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 111600,
+      "end_s": 115200,
+      "offered": 37.400000000000006,
+      "served": 23.675531855834237,
+      "qualified": 23.675531855834237,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.72987990911289
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 115200,
+      "end_s": 118800,
+      "offered": 37.400000000000006,
+      "served": 23.694289091174433,
+      "qualified": 23.694289091174433,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.620453975941734
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 118800,
+      "end_s": 122400,
+      "offered": 37.400000000000006,
+      "served": 23.71196198623675,
+      "qualified": 23.71196198623675,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.517353865560017
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 122400,
+      "end_s": 126000,
+      "offered": 37.400000000000006,
+      "served": 23.728613225836774,
+      "qualified": 23.728613225836774,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.420213887378639
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 126000,
+      "end_s": 129600,
+      "offered": 37.400000000000006,
+      "served": 23.74430187103267,
+      "qualified": 23.74430187103267,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.32868949107936
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 129600,
+      "end_s": 133200,
+      "offered": 37.400000000000006,
+      "served": 23.759083568611707,
+      "qualified": 23.759083568611707,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.242456044513109
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 133200,
+      "end_s": 136800,
+      "offered": 37.400000000000006,
+      "served": 23.773010748466255,
+      "qualified": 23.773010748466255,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.161207682247197
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 136800,
+      "end_s": 140400,
+      "offered": 37.400000000000006,
+      "served": 23.786132809559987,
+      "qualified": 23.786132809559987,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.084656220676862
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 140400,
+      "end_s": 144000,
+      "offered": 37.400000000000006,
+      "served": 23.79849629514328,
+      "qualified": 23.79849629514328,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 8.012530135853451
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 144000,
+      "end_s": 147600,
+      "offered": 37.400000000000006,
+      "served": 23.810145057839627,
+      "qualified": 23.810145057839627,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.944573600403468
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 147600,
+      "end_s": 151200,
+      "offered": 37.400000000000006,
+      "served": 23.821120415188688,
+      "qualified": 23.821120415188688,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.880545576122472
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 151200,
+      "end_s": 154800,
+      "offered": 37.400000000000006,
+      "served": 23.831461296197155,
+      "qualified": 23.831461296197155,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.820218959025519
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 154800,
+      "end_s": 158400,
+      "offered": 37.400000000000006,
+      "served": 23.841204379418137,
+      "qualified": 23.841204379418137,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.763379773821373
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 158400,
+      "end_s": 162000,
+      "offered": 37.400000000000006,
+      "served": 23.85038422304779,
+      "qualified": 23.85038422304779,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.709826414953609
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 162000,
+      "end_s": 165600,
+      "offered": 37.400000000000006,
+      "served": 23.859033387501555,
+      "qualified": 23.859033387501555,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.659368931516463
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 165600,
+      "end_s": 169200,
+      "offered": 37.400000000000006,
+      "served": 23.867182550904133,
+      "qualified": 23.867182550904133,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.611828353509098
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 169200,
+      "end_s": 172800,
+      "offered": 37.400000000000006,
+      "served": 23.87486061790323,
+      "qualified": 23.87486061790323,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.567036057038534
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 172800,
+      "end_s": 176400,
+      "offered": 37.400000000000006,
+      "served": 23.88209482219269,
+      "qualified": 23.88209482219269,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.524833166219749
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 176400,
+      "end_s": 180000,
+      "offered": 37.400000000000006,
+      "served": 23.888910823109043,
+      "qualified": 23.888910823109043,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.48506998965136
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 180000,
+      "end_s": 183600,
+      "offered": 37.400000000000006,
+      "served": 23.895332796643736,
+      "qualified": 23.895332796643736,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.447605489468261
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 183600,
+      "end_s": 187200,
+      "offered": 37.400000000000006,
+      "served": 23.901383521194226,
+      "qualified": 23.901383521194226,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.412306781087751
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 187200,
+      "end_s": 190800,
+      "offered": 37.400000000000006,
+      "served": 23.907084458357524,
+      "qualified": 23.907084458357524,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.37904866187509
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 190800,
+      "end_s": 194400,
+      "offered": 37.400000000000006,
+      "served": 23.91245582905352,
+      "qualified": 23.91245582905352,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.3477131670563915
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 194400,
+      "end_s": 198000,
+      "offered": 37.400000000000006,
+      "served": 23.917516685247314,
+      "qualified": 23.917516685247314,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.318189151303972
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 198000,
+      "end_s": 201600,
+      "offered": 37.400000000000006,
+      "served": 23.922284977525877,
+      "qualified": 23.922284977525877,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.290371894509573
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 201600,
+      "end_s": 205200,
+      "offered": 37.400000000000006,
+      "served": 23.92677761876731,
+      "qualified": 23.92677761876731,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.264162730347979
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 205200,
+      "end_s": 208800,
+      "offered": 37.400000000000006,
+      "served": 23.9310105441304,
+      "qualified": 23.9310105441304,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.239468696312675
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 208800,
+      "end_s": 212400,
+      "offered": 37.400000000000006,
+      "served": 23.934998767575472,
+      "qualified": 23.934998767575472,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.216202203982854
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 212400,
+      "end_s": 216000,
+      "offered": 37.400000000000006,
+      "served": 23.938756435118215,
+      "qualified": 23.938756435118215,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.19428072835196
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 216000,
+      "end_s": 219600,
+      "offered": 37.400000000000006,
+      "served": 23.942296875004885,
+      "qualified": 23.942296875004885,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.173626515115875
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 219600,
+      "end_s": 223200,
+      "offered": 37.400000000000006,
+      "served": 23.94563264498681,
+      "qualified": 23.94563264498681,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.154166304882557
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 223200,
+      "end_s": 226800,
+      "offered": 37.400000000000006,
+      "served": 23.948775576862083,
+      "qualified": 23.948775576862083,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.135831073324886
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 226800,
+      "end_s": 230400,
+      "offered": 37.400000000000006,
+      "served": 23.951736818442306,
+      "qualified": 23.951736818442306,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.1185557863550795
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 230400,
+      "end_s": 234000,
+      "offered": 37.400000000000006,
+      "served": 23.954526873093343,
+      "qualified": 23.954526873093343,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.102279169452244
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 3.552713678800501e-15
+      }
+    },
+    {
+      "start_s": 234000,
+      "end_s": 237600,
+      "offered": 37.400000000000006,
+      "served": 23.95715563699013,
+      "qualified": 23.95715563699013,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.086943490324903
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 237600,
+      "end_s": 241200,
+      "offered": 37.400000000000006,
+      "served": 23.95963243421793,
+      "qualified": 23.95963243421793,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.072494354137647
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 241200,
+      "end_s": 244800,
+      "offered": 37.400000000000006,
+      "served": 23.9619660498443,
+      "qualified": 23.9619660498443,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.058880510575565
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 244800,
+      "end_s": 248400,
+      "offered": 37.400000000000006,
+      "served": 23.964164761079353,
+      "qualified": 23.964164761079353,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.046053672062093
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 248400,
+      "end_s": 252000,
+      "offered": 37.400000000000006,
+      "served": 23.966236366634412,
+      "qualified": 23.966236366634412,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.033968342485648
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 252000,
+      "end_s": 255600,
+      "offered": 37.400000000000006,
+      "served": 23.96818821438395,
+      "qualified": 23.96818821438395,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.022581655827158
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 255600,
+      "end_s": 259200,
+      "offered": 37.400000000000006,
+      "served": 23.970027227427664,
+      "qualified": 23.970027227427664,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 7.011853224116771
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    }
+  ]
+}

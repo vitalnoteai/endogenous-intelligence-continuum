@@ -1,0 +1,40 @@
+{
+  "agreement_passes": 768,
+  "all_correctness_gates_pass": true,
+  "cases": 256,
+  "claim": "Correctness-qualified local acceleration",
+  "cold_lp_calls": 2304,
+  "cold_native_model_builds": 2304,
+  "cold_simplex_iterations": 145581,
+  "cold_total_cpu_seconds": 13.086378202999919,
+  "cold_total_wall_seconds": 13.135872174005272,
+  "completed_at_utc": "2026-12-10T20:56:31.280909+00:00",
+  "highest_served_load_in_frozen_sweep_GW": {
+    "BCSO_selected": 973.8688649531216,
+    "authored_matched_reference": 974.0850535194869
+  },
+  "limitations": "Instrumented local synthetic dispatch timing, not production deployment or market-product superiority. No retuning after holdout. No Gurobi evaluation data used. Native solver state cleared between same-matrix solves.",
+  "maximum_objective_relative_difference": 0.0,
+  "maximum_primal_residual": 5.6985527407960035e-12,
+  "maximum_solution_absolute_difference": 0.0,
+  "paired_cpu_reduction_percent": 13.83873990119543,
+  "paired_dispatches": 768,
+  "paired_repeats": 3,
+  "peak_load_agreement_passes": 10,
+  "peak_load_cases": 10,
+  "persistent_lp_calls": 2304,
+  "persistent_native_basis_reuses": 0,
+  "persistent_native_model_builds": 768,
+  "persistent_simplex_iterations": 145581,
+  "persistent_solver_state_resets": 1536,
+  "persistent_total_cpu_seconds": 11.275388361000028,
+  "persistent_total_wall_seconds": 11.301955050010292,
+  "physical_agreement_passes": 768,
+  "protocol_sha256": "153236a4a34169cf6a871580adc17e2ba31df4ea4b3cf4b9c3591e7f34d5b048",
+  "seed_cluster_bootstrap_95ci_cpu_reduction_percent": [
+    10.215796728074029,
+    17.35187633680894
+  ],
+  "seeds": 16,
+  "software": "Public upstream HiGHS 1.16.1"
+}

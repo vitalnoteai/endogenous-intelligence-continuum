@@ -1,0 +1,68 @@
+{
+  "source_hash_matches": true,
+  "rows": [
+    {
+      "model": "SI125TULT10 {480V}",
+      "checks": {
+        "power": true,
+        "voltages": true,
+        "load_points": true,
+        "efficiency_surface": true
+      }
+    },
+    {
+      "model": "SC125CX-US {480V}",
+      "checks": {
+        "power": true,
+        "voltages": true,
+        "load_points": true,
+        "efficiency_surface": true
+      }
+    },
+    {
+      "model": "SC125HX-US {690V}",
+      "checks": {
+        "power": true,
+        "voltages": true,
+        "load_points": true,
+        "efficiency_surface": true
+      }
+    }
+  ],
+  "column_headers": {
+    "11": "Maximum Continuous Output Power at Unity Power Factor",
+    "12": "Nominal Voltage",
+    "13": "Weighted Efficiency",
+    "28": "Night Tare Loss",
+    "31": "Voltage Minimum",
+    "32": "Voltage Nominal",
+    "33": "Voltage Maximum",
+    "34": "Power Level",
+    "35": "Power Level",
+    "36": "Power Level",
+    "37": "Power Level",
+    "38": "Power Level",
+    "39": "Power Level",
+    "40": "Efficiency @Vmin,",
+    "41": "Efficiency @Vmin,",
+    "42": "Efficiency @Vmin,",
+    "43": "Efficiency @Vmin,",
+    "44": "Efficiency @Vmin,",
+    "45": "Efficiency @Vmin,",
+    "46": "Efficiency @Vmin,",
+    "47": "Efficiency @Vnom",
+    "48": "Efficiency @Vnom",
+    "49": "Efficiency @Vnom",
+    "50": "Efficiency @Vnom",
+    "51": "Efficiency @Vnom",
+    "52": "Efficiency @Vnom",
+    "53": "Efficiency @Vnom",
+    "54": "Efficiency @Vmax",
+    "55": "Efficiency @Vmax",
+    "56": "Efficiency @Vmax",
+    "57": "Efficiency @Vmax",
+    "58": "Efficiency @Vmax",
+    "59": "Efficiency @Vmax"
+  },
+  "header_row": 15
+}

@@ -1,0 +1,1100 @@
+{
+  "schema_version": "peak-trace/1.0",
+  "scope": "authored_single_bus_model",
+  "source_mapping": "One original t is one hour; served = critical+routine arrivals minus recorded misses. Reserves and queues are original post-step states.",
+  "service_quantity_unit": "delivered MWh",
+  "cost_unit": null,
+  "target_offered_capacity": 20.4,
+  "initial_backlog": 0.0,
+  "initial_reserves": {
+    "battery_MWh": 28.0
+  },
+  "reserve_units": {
+    "battery_MWh": "MWh"
+  },
+  "reserve_kinds": {
+    "battery_MWh": "energy_stock"
+  },
+  "intervals": [
+    {
+      "start_s": 0,
+      "end_s": 3600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 3600,
+      "end_s": 7200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 7200,
+      "end_s": 10800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 10800,
+      "end_s": 14400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 14400,
+      "end_s": 18000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 18000,
+      "end_s": 21600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 21600,
+      "end_s": 25200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 25200,
+      "end_s": 28800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 28800,
+      "end_s": 32400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 32400,
+      "end_s": 36000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 36000,
+      "end_s": 39600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 39600,
+      "end_s": 43200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 43200,
+      "end_s": 46800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 46800,
+      "end_s": 50400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 50400,
+      "end_s": 54000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 54000,
+      "end_s": 57600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 57600,
+      "end_s": 61200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 61200,
+      "end_s": 64800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 64800,
+      "end_s": 68400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 68400,
+      "end_s": 72000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 72000,
+      "end_s": 75600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 75600,
+      "end_s": 79200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 79200,
+      "end_s": 82800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 82800,
+      "end_s": 86400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 86400,
+      "end_s": 90000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 90000,
+      "end_s": 93600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 93600,
+      "end_s": 97200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 97200,
+      "end_s": 100800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 100800,
+      "end_s": 104400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 104400,
+      "end_s": 108000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 108000,
+      "end_s": 111600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 111600,
+      "end_s": 115200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 115200,
+      "end_s": 118800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 118800,
+      "end_s": 122400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 122400,
+      "end_s": 126000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 126000,
+      "end_s": 129600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 129600,
+      "end_s": 133200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 133200,
+      "end_s": 136800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 136800,
+      "end_s": 140400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 140400,
+      "end_s": 144000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 144000,
+      "end_s": 147600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 147600,
+      "end_s": 151200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 151200,
+      "end_s": 154800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 154800,
+      "end_s": 158400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 158400,
+      "end_s": 162000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 162000,
+      "end_s": 165600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 165600,
+      "end_s": 169200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 169200,
+      "end_s": 172800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 172800,
+      "end_s": 176400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 176400,
+      "end_s": 180000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 180000,
+      "end_s": 183600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 183600,
+      "end_s": 187200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 187200,
+      "end_s": 190800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 190800,
+      "end_s": 194400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 194400,
+      "end_s": 198000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 198000,
+      "end_s": 201600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 201600,
+      "end_s": 205200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 205200,
+      "end_s": 208800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 208800,
+      "end_s": 212400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 212400,
+      "end_s": 216000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 216000,
+      "end_s": 219600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 219600,
+      "end_s": 223200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 223200,
+      "end_s": 226800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 226800,
+      "end_s": 230400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 230400,
+      "end_s": 234000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 234000,
+      "end_s": 237600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 237600,
+      "end_s": 241200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 241200,
+      "end_s": 244800,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 244800,
+      "end_s": 248400,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 248400,
+      "end_s": 252000,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 252000,
+      "end_s": 255600,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    },
+    {
+      "start_s": 255600,
+      "end_s": 259200,
+      "offered": 20.4,
+      "served": 20.4,
+      "qualified": 20.4,
+      "backlog": 0.0,
+      "reserves": {
+        "battery_MWh": 28.0
+      },
+      "cost": null,
+      "quality": {
+        "absolute_conservation_residual": 0.0
+      }
+    }
+  ]
+}

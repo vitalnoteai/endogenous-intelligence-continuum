@@ -1,0 +1,439 @@
+{
+  "completed_stochastic_seeds": 8,
+  "completed_sustained_cases": 4,
+  "elapsed_seconds": 84.89739606500007,
+  "failures": [],
+  "limitations": [
+    "Uncalibrated authored burden, single bus and short forecast.",
+    "No voltage, frequency, transient, field or market-leadership validation.",
+    "Peak changes demand only; reserve, source, current and recharge capacities remain fixed."
+  ],
+  "max_pypsa_replay_error": 4.440892098500626e-14,
+  "max_spot_objective_error": 2.020605904817785e-14,
+  "maximum_tested_sustainable_mw": {
+    "direct_original": 24.000000000000004,
+    "exact_revision": 24.000000000000004,
+    "native_beam": 24.000000000000004
+  },
+  "methods": {
+    "direct_original": {
+      "certificate_count": 0.0,
+      "cpu_seconds": 0.23238050512499922,
+      "critical_missed": 1.2944018365754641,
+      "final_burden": 0.5719101743149947,
+      "final_reserve": 27.999999999999996,
+      "routine_missed": 49.048379648809544,
+      "score": 10.342395218764437,
+      "wall_seconds": 0.23269497387491356
+    },
+    "exact_revision": {
+      "certificate_count": 22.0,
+      "cpu_seconds": 0.0729584271250005,
+      "critical_missed": 1.2944018365754693,
+      "final_burden": 0.5719101743149942,
+      "final_reserve": 27.999999999999996,
+      "routine_missed": 49.04837964880955,
+      "score": 10.342395218764445,
+      "wall_seconds": 0.07300045875012984
+    },
+    "native_beam": {
+      "certificate_count": 0.0,
+      "cpu_seconds": 0.09205888799999903,
+      "critical_missed": 1.2944018365754553,
+      "final_burden": 0.5719101743149949,
+      "final_reserve": 28.0,
+      "routine_missed": 49.854564292021095,
+      "score": 10.347658790703797,
+      "wall_seconds": 0.09214518849989872
+    }
+  },
+  "paired_differences": {
+    "direct_original_minus_revision": {
+      "cpu_seconds": {
+        "ci95": [
+          0.13766808624999846,
+          0.1870272486249997
+        ],
+        "mean": 0.15942207799999872,
+        "negative_seeds": 0,
+        "positive_seeds": 8,
+        "seed_count": 8
+      },
+      "critical_missed": {
+        "ci95": [
+          -2.2870594307278225e-14,
+          7.327471962526033e-15
+        ],
+        "mean": -5.10702591327572e-15,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "final_burden": {
+        "ci95": [
+          -6.591949208711867e-16,
+          2.1545265571631944e-15
+        ],
+        "mean": 4.544975507059235e-16,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "final_reserve": {
+        "ci95": [
+          0.0,
+          1.3322676295501878e-15
+        ],
+        "mean": 4.440892098500626e-16,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "routine_missed": {
+        "ci95": [
+          -1.2434497875801753e-14,
+          0.0
+        ],
+        "mean": -6.217248937900877e-15,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "score": {
+        "ci95": [
+          -2.2315482794965646e-14,
+          2.55351295663786e-15
+        ],
+        "mean": -7.771561172376096e-15,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "wall_seconds": {
+        "ci95": [
+          0.13781958749996193,
+          0.18786917174952578
+        ],
+        "mean": 0.15969451512478372,
+        "negative_seeds": 0,
+        "positive_seeds": 8,
+        "seed_count": 8
+      }
+    },
+    "native_beam_minus_revision": {
+      "cpu_seconds": {
+        "ci95": [
+          -0.005075450000001081,
+          0.0410304527499982
+        ],
+        "mean": 0.01910046087499854,
+        "negative_seeds": 2,
+        "positive_seeds": 6,
+        "seed_count": 8
+      },
+      "critical_missed": {
+        "ci95": [
+          -3.175237850427948e-14,
+          -2.220446049250313e-15
+        ],
+        "mean": -1.3988810110276972e-14,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "final_burden": {
+        "ci95": [
+          -6.696032617270475e-16,
+          2.55351295663786e-15
+        ],
+        "mean": 6.904199434387692e-16,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "final_reserve": {
+        "ci95": [
+          0.0,
+          1.0658141036401503e-14
+        ],
+        "mean": 3.552713678800501e-15,
+        "negative_seeds": 0,
+        "positive_seeds": 0,
+        "seed_count": 8
+      },
+      "routine_missed": {
+        "ci95": [
+          0.18361675544409817,
+          1.5135172080140515
+        ],
+        "mean": 0.8061846432115445,
+        "negative_seeds": 0,
+        "positive_seeds": 5,
+        "seed_count": 8
+      },
+      "score": {
+        "ci95": [
+          -0.017271319487062398,
+          0.023393778661043862
+        ],
+        "mean": 0.005263571939352674,
+        "negative_seeds": 1,
+        "positive_seeds": 4,
+        "seed_count": 8
+      },
+      "wall_seconds": {
+        "ci95": [
+          -0.005187854875430276,
+          0.040984236249187234
+        ],
+        "mean": 0.019144729749768885,
+        "negative_seeds": 2,
+        "positive_seeds": 6,
+        "seed_count": 8
+      }
+    }
+  },
+  "peak_results": [
+    {
+      "case": {
+        "id": "sustained_20p4",
+        "ordinal": 8,
+        "scale": 1.2,
+        "type": "capacity"
+      },
+      "methods": {
+        "direct_original": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.5390782449999989,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.17560856999989483,
+          "routine_missed": 0.0,
+          "score": 0.0,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1468.8,
+          "total_served_mwh": 1468.8,
+          "wall_seconds": 0.5428648149991204
+        },
+        "exact_revision": {
+          "certificate_count": 72,
+          "cpu_seconds": 0.00587369200000154,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.0025644170000305166,
+          "replay_error": 0.0,
+          "routine_missed": 0.0,
+          "score": 0.0,
+          "spot_objective_error": 1.2547567772950659e-15,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1468.8,
+          "total_served_mwh": 1468.8,
+          "wall_seconds": 0.005881021001187037
+        },
+        "native_beam": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.2424996719999939,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.017746550000083516,
+          "routine_missed": 0.0,
+          "score": 0.0,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1468.8,
+          "total_served_mwh": 1468.8,
+          "wall_seconds": 0.2505905639991397
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "sustained_24p0",
+        "ordinal": 9,
+        "scale": 1.411764705882353,
+        "type": "capacity"
+      },
+      "methods": {
+        "direct_original": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.5003715920000005,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.01233759700153314,
+          "routine_missed": 2.5579538487363607e-13,
+          "score": 2.131628207280299e-14,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1728.0000000000002,
+          "total_served_mwh": 1728.0,
+          "wall_seconds": 0.5004079150003236
+        },
+        "exact_revision": {
+          "certificate_count": 72,
+          "cpu_seconds": 0.00629606799999749,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.0027334599999448983,
+          "replay_error": 3.552713678800501e-15,
+          "routine_missed": 2.5579538487363607e-13,
+          "score": 2.131628207280299e-14,
+          "spot_objective_error": 7.832110025627595e-15,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1728.0000000000002,
+          "total_served_mwh": 1728.0,
+          "wall_seconds": 0.006301461999100866
+        },
+        "native_beam": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.18334168199999823,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.003994591999799013,
+          "routine_missed": 2.5579538487363607e-13,
+          "score": 2.131628207280299e-14,
+          "steps": 72,
+          "sustainable_guard_pass": true,
+          "total_offered_mwh": 1728.0000000000002,
+          "total_served_mwh": 1728.0,
+          "wall_seconds": 0.1833594150011777
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "sustained_27p2",
+        "ordinal": 10,
+        "scale": 1.6,
+        "type": "capacity"
+      },
+      "methods": {
+        "direct_original": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.3447300240000004,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.009791201999178156,
+          "routine_missed": 230.39999999999975,
+          "score": 19.200000000000017,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 1958.4,
+          "total_served_mwh": 1728.0000000000005,
+          "wall_seconds": 0.3472590279998258
+        },
+        "exact_revision": {
+          "certificate_count": 72,
+          "cpu_seconds": 0.0038392379999976356,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.00039967900011106394,
+          "replay_error": 0.0,
+          "routine_missed": 230.39999999999975,
+          "score": 19.200000000000017,
+          "spot_objective_error": 2.020605904817785e-14,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 1958.4,
+          "total_served_mwh": 1728.0000000000005,
+          "wall_seconds": 0.0038538610006071394
+        },
+        "native_beam": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.21062077199999862,
+          "critical_missed": 0.0,
+          "final_burden": 0.0,
+          "final_reserve": 28.0,
+          "max_conservation_residual": 0.0,
+          "max_decision_seconds": 0.0036577770006260835,
+          "routine_missed": 230.39999999999975,
+          "score": 19.200000000000017,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 1958.4,
+          "total_served_mwh": 1728.0000000000005,
+          "wall_seconds": 0.21065609800098173
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "sustained_37p4",
+        "ordinal": 11,
+        "scale": 2.2,
+        "type": "capacity"
+      },
+      "methods": {
+        "direct_original": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.9546632950000031,
+          "critical_missed": 110.04189649988592,
+          "final_burden": 0.034862092082074775,
+          "final_reserve": 7.011853224116745,
+          "max_conservation_residual": 7.105427357601002e-15,
+          "max_decision_seconds": 0.019252273999882163,
+          "routine_missed": 871.200000000001,
+          "score": 270.8646825381633,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 2692.8,
+          "total_served_mwh": 1711.5581035001135,
+          "wall_seconds": 0.9560763629997382
+        },
+        "exact_revision": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.9780819420000029,
+          "critical_missed": 110.04189649988598,
+          "final_burden": 0.034862092082075975,
+          "final_reserve": 7.011853224116771,
+          "max_conservation_residual": 7.105427357601002e-15,
+          "max_decision_seconds": 0.16412014300112787,
+          "replay_error": 4.263256414560601e-14,
+          "routine_missed": 871.200000000001,
+          "score": 270.8646825381635,
+          "spot_objective_error": 1.4210854715202004e-14,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 2692.8,
+          "total_served_mwh": 1711.558103500113,
+          "wall_seconds": 0.9781766039996
+        },
+        "native_beam": {
+          "certificate_count": 0,
+          "cpu_seconds": 0.11389470999999673,
+          "critical_missed": 112.57664966064476,
+          "final_burden": 0.004640078109972329,
+          "final_reserve": 4.221186947819454,
+          "max_conservation_residual": 3.552713678800501e-15,
+          "max_decision_seconds": 0.0024677609999343986,
+          "routine_missed": 871.2000000000011,
+          "score": 285.2595889456873,
+          "steps": 72,
+          "sustainable_guard_pass": false,
+          "total_offered_mwh": 2692.8,
+          "total_served_mwh": 1709.0233503393542,
+          "wall_seconds": 0.1139199009994627
+        }
+      }
+    }
+  ],
+  "scope": "Executed prototype revision versus source beam and actual HiGHS exact backend on the author synthetic microgrid; no commercial controller or electrical hardware."
+}
