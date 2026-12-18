@@ -53,9 +53,10 @@ SYNTHETIC values used because no record gives a number:
 3. Titration (0409 rule, SYNTHETIC curve): checking every 2.5 min reaches 65 mmHg at 7.5 min, peak 66 mmHg, final rate 14 microgram/min; checking every 9.6 min reaches it at 19.2 min, peak 65 mmHg, final rate 12 microgram/min.
 4. Desensitization (0328, phi_inf 0.6, tau 35 min): after 4 h the rule holds MAP 64 mmHg at 28 microgram/min (0.40 microgram/kg/min), against 14 microgram/min without it.
 5. Handover (0409 u_max 0.25 to 0.50 microgram/kg/min = 18 to 35 microgram/min): handover to a second agent IS triggered.
+5b. Refractory state: the 4-hour rate is below the refractory threshold (35 microgram/min); Treatment-refractory state BCSO:0441 holds the individual patient's state (0329 Intervention resistance is population-level).
 6. Beta-blockade (0518, 0635): the dose-ratio rule DR = 1 + [B]/K_B is given only symbolically, so the shift of the heart-rate response cannot be computed from the records. Qualitatively the records agree that a blunted heart-rate rise under beta-blockade is receptor blockade, not absent shock (0635, 0311).
-7. P017 ReassessmentRequired: source basis BCSO:0150; BCSO:0114; BCSO:0437; bound by 20 records incl. 0437 and 0456. A rate climbing toward handover with MAP still below target is nonresponse, so P017 is TRUE at step 5 if handover is reached.
-8. P018 MechanismMatched: bound by 9 records. Link from Mechanism of action 0524 to Mechanism hypothesis 0114: present (BCSOR:126 counteracts, added at this gate). The graph can now carry the claim that noradrenaline's alpha-1 agonism answers the vasoplegia hypothesis; P018 still needs the profile's evidence threshold to be TRUE.
+7. P017 ReassessmentRequired: source basis BCSO:0150; BCSO:0114; BCSO:0437; bound by 22 records incl. 0437 and 0456. A rate climbing toward handover with MAP still below target is nonresponse, so P017 is TRUE at step 5 if handover is reached.
+8. P018 MechanismMatched: bound by 10 records. Link from Mechanism of action 0524 to Mechanism hypothesis 0114: present (BCSOR:126 counteracts, added at this gate). The graph can now carry the claim that noradrenaline's alpha-1 agonism answers the vasoplegia hypothesis; P018 still needs the profile's evidence threshold to be TRUE.
 
 ## D. Expectations
 
@@ -73,7 +74,6 @@ SYNTHETIC values used because no record gives a number:
 
 - The label constants do not close: ln2 x Vd / CL = 1.97 min but the stated half-life is 2.4 min (22% apart). A one-compartment runtime must pick one; the records flag it in field 24 of 0577/0578.
 - Titration rule 0409 checks pressure every 2.5 min, but a rate change needs 9.6 min to reach 94% of its new steady state. A rule that steps the rate on each check reacts to a concentration still rising, so it overshoots unless the step is sized for that lag. The record does not say which.
-- Refractory shock (rate above 35 microgram/min, 0329 field 16) is recorded as a dose threshold, but the 0329 definition (heritable or persistent change in a target population) excludes a single patient's vasopressor-refractory shock. The runtime has a number for refractoriness and no class that holds the individual state; Treatment-refractory state BCSO:0441 is Tier 2.
 
 Structural steps fully joined: 12/12
 

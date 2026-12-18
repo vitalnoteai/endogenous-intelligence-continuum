@@ -254,10 +254,14 @@ def main():
     out.append(f"5. Handover (0409 u_max {P['u_max'][0]:.2f} to {P['u_max'][-1]:.2f} microgram/kg/min = {min(u_max):.0f} to "
                f"{max(u_max):.0f} microgram/min): handover to a second agent {'IS' if handover else 'is NOT'} triggered.")
     D_ref = P.get("D_refractory", [0.5])[0] * WEIGHT
-    findings.append(f"Refractory shock (rate above {D_ref:.0f} microgram/min, 0329 field 16) is recorded as a dose threshold, but "
-                    "the 0329 definition (heritable or persistent change in a target population) excludes a single patient's "
-                    "vasopressor-refractory shock. The runtime has a number for refractoriness and no class that holds the "
-                    "individual state; Treatment-refractory state BCSO:0441 is Tier 2.")
+    if "BCSO:0441" in records:
+        out.append(f"5b. Refractory state: the 4-hour rate is {'ABOVE' if rate_end >= D_ref else 'below'} the refractory threshold "
+                   f"({D_ref:.0f} microgram/min); Treatment-refractory state BCSO:0441 holds the individual patient's state "
+                   "(0329 Intervention resistance is population-level).")
+    else:
+        findings.append(f"Refractory shock (rate above {D_ref:.0f} microgram/min, 0329 field 16) is recorded as a dose threshold, but "
+                        "the 0329 definition (heritable or persistent change in a target population) excludes a single patient's "
+                        "vasopressor-refractory shock, and Treatment-refractory state BCSO:0441 is not yet in scope.")
     dr = P.get("DR") and P["DR"][0] or None
     out.append("6. Beta-blockade (0518, 0635): the dose-ratio rule DR = 1 + [B]/K_B is given only symbolically, so the "
                "shift of the heart-rate response cannot be computed from the records. Qualitatively the records agree that "
