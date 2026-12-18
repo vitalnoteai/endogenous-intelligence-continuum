@@ -34,7 +34,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE / "tools"))
 from bcso_records import (PARAMETERS, PREDICATES, all_records, load_classes,  # noqa: E402
-                          load_predicates, parse_record, split_ids)
+                          load_predicates, parse_record, rc3_active, split_ids)
 
 GATE = {"M01", "M02", "M03"}
 ALL_MODULES = {f"M{i:02d}" for i in range(1, 20)}
@@ -740,8 +740,10 @@ def main():
         ("finding", "HR-only effort inverts at phase II: HR effort falls from t=30 to t=35 while SI stays above the "
                     "0042 strain flag (effort does not fall; HR is not an effort measure past the switch)",
          lambda: effort[35] < effort[30] and si_flag is not None and R[35]["si"] >= si_flag["lo"]),
-        ("finding", "P003 source_basis omits Control effort BCSO:0042, although 0042 field 18 reads P003 as using it",
-         lambda: "BCSO:0042" not in basis_p003 and "P003" in f18_42),
+        (("fixed", "RC-3.0: P003 source_basis includes Control effort BCSO:0042 and 0042 field 18 gives its P003 role",
+          lambda: "BCSO:0042" in basis_p003 and "P003" in f18_42) if rc3_active() else
+         ("finding", "P003 source_basis omits Control effort BCSO:0042, although 0042 field 18 reads P003 as using it",
+          lambda: "BCSO:0042" not in basis_p003 and "P003" in f18_42)),
         ("finding", "Frozen P010 text has no precondition of a prior deficit: by its text alone it is TRUE at baseline",
          lambda: S[0]["P010 (frozen text alone)"] is True),
         ("proxy", "P002 proxy TRUE at class II (t=20)", lambda: verdicts[2][1] is True),

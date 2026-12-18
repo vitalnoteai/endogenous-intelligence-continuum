@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 712,
+  "file_count": 720,
   "files": [
     {
       "path": ".gitattributes",
@@ -1844,6 +1844,11 @@
       "bytes": 3789
     },
     {
+      "path": "08_BCSO_Class_Baseline/AUTHORING_BRIEF_RC3.md",
+      "sha256": "04b4a71f61141b46c3b9a6ac9f718c28f61dcec6b6315c74b3314447d9515726",
+      "bytes": 5856
+    },
+    {
       "path": "08_BCSO_Class_Baseline/SOURCE_VERIFICATION_BRIEF.md",
       "sha256": "2f8e5e0c9274803b483fcbf4f46318c40aa0c5e623d929375077db047243a6be",
       "bytes": 2990
@@ -1895,8 +1900,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/graph/bcso_graph.json",
-      "sha256": "299081e43a650df24c3e4600de410e3258d4f3a9665afcd9b4cb2e924e4f94bd",
-      "bytes": 378259
+      "sha256": "0682047cce754a5b04b4f53b9daa07e1119270b86323ce273dac499a2a86cdcb",
+      "bytes": 378920
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M01/BCSO_0001_System.md",
@@ -2115,8 +2120,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0042_Control_effort.md",
-      "sha256": "ca073527e817fabafdc98ef6b9c5f3cda50b1680152086132304280dcc3a17d0",
-      "bytes": 6670
+      "sha256": "a5e005c53c500b066531a38ad0a6edd9d6730127d1edeabae9648200fbe57ea5",
+      "bytes": 6783
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M03/BCSO_0043_Stability.md",
@@ -2365,8 +2370,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0092_Common_cause_failure.md",
-      "sha256": "36e2dd2eacc02760152c72434bd38e4b3996a2fa9fc69a3b5172e28914f316f1",
-      "bytes": 11550
+      "sha256": "c7074e363404159be0ef43e694a3b785b40c1e7f0fd4414f165cfda83fb2427a",
+      "bytes": 11619
     },
     {
       "path": "08_BCSO_Class_Baseline/records/M06/BCSO_0093_Secondary_dysfunction.md",
@@ -3399,6 +3404,36 @@
       "bytes": 11098
     },
     {
+      "path": "08_BCSO_Class_Baseline/release_rc3/BCSOR_relations_rc3_additions.csv",
+      "sha256": "5bcc4f9eeb8b4c2e1705094e8f1037d61040746256f5ddacb990b7da66ef9423",
+      "bytes": 5576
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/release_rc3/BCSO_classes_rc3_additions.csv",
+      "sha256": "29f1668ff1a9afe3ccc12aecc4d5744394b8d8319a44306f7428ba71a7c93c6a",
+      "bytes": 219960
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/release_rc3/README.md",
+      "sha256": "99765ec3bdc141a9a1d063e58b8086a3365741c155abac99c1d62c9cac15186a",
+      "bytes": 2828
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/release_rc3/UBSRL_predicates_rc3.csv",
+      "sha256": "13900c4255a9fee93b58325e8926eb81bc2fc3451b7e6278b973df71b6cb96a2",
+      "bytes": 5602
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/release_rc3/class_overrides.csv",
+      "sha256": "6ae9b595b9d34ff9655f6d5f3c5b40982923f5385d6f725f7565412419a656c8",
+      "bytes": 63
+    },
+    {
+      "path": "08_BCSO_Class_Baseline/release_rc3/scope.json",
+      "sha256": "e5dac03e0cfaa8556706fbce95ef63c15ada10f70e64bdfcfd40c9d6826b6e3b",
+      "bytes": 141
+    },
+    {
       "path": "08_BCSO_Class_Baseline/reports/BASELINE_FINDINGS.md",
       "sha256": "9e5e1fdd7044231f2c2732a0ec24e3eb1510eea35ce2226a45f15bb229ecd036",
       "bytes": 6488
@@ -3440,8 +3475,8 @@
     },
     {
       "path": "08_BCSO_Class_Baseline/tests/case_baroreflex_hemorrhage.py",
-      "sha256": "a0b6ed5ea72b8e45ee7b10d4916f683ac8058e870b36e12b5b5203cdb713315a",
-      "bytes": 46210
+      "sha256": "57ee116f1d40c66c11354d043eecc93776aa6507a95af547607d19efbc828469",
+      "bytes": 46432
     },
     {
       "path": "08_BCSO_Class_Baseline/tests/test_checker_rejects.py",
@@ -3449,19 +3484,24 @@
       "bytes": 3244
     },
     {
+      "path": "08_BCSO_Class_Baseline/tests/test_frozen_core.py",
+      "sha256": "ca858f17fafa41306e399187ddc02c7b2ce4881c10bba0318b06731a630d8cfc",
+      "bytes": 1571
+    },
+    {
       "path": "08_BCSO_Class_Baseline/tools/bcso_records.py",
-      "sha256": "5b4d1d73b100ad8e11851cf14ae68f5704611dcea238296e8d84b53214d05ca2",
-      "bytes": 5046
+      "sha256": "644677f4adf8e6a04d808096964f6a882eb46598289430909e669f75e42c2d64",
+      "bytes": 6697
     },
     {
       "path": "08_BCSO_Class_Baseline/tools/build_graph.py",
-      "sha256": "287da1f82afcddbae3bca4a0c63903adc587a3344f11f83d6a86493ca58ada96",
-      "bytes": 2599
+      "sha256": "357928068e69d1c1d9ddbd72730f61296175711c343c3d4df7bc203ec0e34c81",
+      "bytes": 2701
     },
     {
       "path": "08_BCSO_Class_Baseline/tools/check_module.py",
-      "sha256": "a6a209d4b795b14b27276acb7560c2a63b8a8cd24a83f9f541766b21eb6c183d",
-      "bytes": 9748
+      "sha256": "b3fb79e9ecfb22454e06b233d6ac4f6b05630a8982c2e636bef6bb11c0bd3ef6",
+      "bytes": 9876
     },
     {
       "path": "08_BCSO_Class_Baseline/tools/collect_field24.py",

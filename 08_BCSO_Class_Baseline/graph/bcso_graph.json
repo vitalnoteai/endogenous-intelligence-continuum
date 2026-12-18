@@ -1,6 +1,7 @@
 {
-  "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
+  "description": "BCSO development-layer connection graph generated from records/. Non-normative; frozen RC-2.2 plus the RC-3.0 draft layer in release_rc3/.",
   "frozen_core": "BCSO-UBSRL-RC-2.2",
+  "release_layer": "RC-3.0-draft",
   "node_count": 300,
   "edge_count": 1544,
   "nodes": [
@@ -1848,7 +1849,7 @@
       "source": "BCSO:0001",
       "relation": "is_a",
       "target": "UPPER:Entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0001",
@@ -1917,7 +1918,7 @@
       "source": "BCSO:0002",
       "relation": "is_a",
       "target": "BCSO:0001",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0002",
@@ -1958,7 +1959,7 @@
       "source": "BCSO:0003",
       "relation": "is_a",
       "target": "UPPER:Entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0003",
@@ -1992,7 +1993,7 @@
       "source": "BCSO:0004",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0004",
@@ -2026,7 +2027,7 @@
       "source": "BCSO:0005",
       "relation": "is_a",
       "target": "UPPER:Entity aggregate",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0005",
@@ -2053,7 +2054,7 @@
       "source": "BCSO:0006",
       "relation": "is_a",
       "target": "UPPER:Relational entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0006",
@@ -2087,7 +2088,7 @@
       "source": "BCSO:0007",
       "relation": "is_a",
       "target": "UPPER:Relational entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0007",
@@ -2114,7 +2115,7 @@
       "source": "BCSO:0008",
       "relation": "is_a",
       "target": "UPPER:Relational entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0008",
@@ -2148,7 +2149,7 @@
       "source": "BCSO:0009",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0009",
@@ -2175,7 +2176,7 @@
       "source": "BCSO:0010",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0010",
@@ -2202,7 +2203,7 @@
       "source": "BCSO:0011",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0011",
@@ -2236,7 +2237,7 @@
       "source": "BCSO:0012",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0012",
@@ -2270,7 +2271,7 @@
       "source": "BCSO:0013",
       "relation": "is_a",
       "target": "UPPER:Disposition",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0013",
@@ -2304,7 +2305,7 @@
       "source": "BCSO:0014",
       "relation": "is_a",
       "target": "UPPER:Occurrent",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0014",
@@ -2331,7 +2332,7 @@
       "source": "BCSO:0015",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0015",
@@ -2358,7 +2359,7 @@
       "source": "BCSO:0016",
       "relation": "is_a",
       "target": "UPPER:Dependent continuant",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0016",
@@ -2392,7 +2393,7 @@
       "source": "BCSO:0017",
       "relation": "is_a",
       "target": "UPPER:Quality or information-bearing entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0017",
@@ -2426,7 +2427,7 @@
       "source": "BCSO:0018",
       "relation": "is_a",
       "target": "UPPER:System state specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0018",
@@ -2453,7 +2454,7 @@
       "source": "BCSO:0019",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0019",
@@ -2473,7 +2474,7 @@
       "source": "BCSO:0020",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0020",
@@ -2500,7 +2501,7 @@
       "source": "BCSO:0021",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0021",
@@ -2527,7 +2528,7 @@
       "source": "BCSO:0022",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0022",
@@ -2561,7 +2562,7 @@
       "source": "BCSO:0023",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0023",
@@ -2588,7 +2589,7 @@
       "source": "BCSO:0024",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0024",
@@ -2615,7 +2616,7 @@
       "source": "BCSO:0025",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0025",
@@ -2642,7 +2643,7 @@
       "source": "BCSO:0026",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0026",
@@ -2669,7 +2670,7 @@
       "source": "BCSO:0233",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0233",
@@ -2696,7 +2697,7 @@
       "source": "BCSO:0234",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0234",
@@ -2723,7 +2724,7 @@
       "source": "BCSO:0027",
       "relation": "is_a",
       "target": "BCSO:0017",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0027",
@@ -2757,7 +2758,7 @@
       "source": "BCSO:0028",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0028",
@@ -2784,7 +2785,7 @@
       "source": "BCSO:0029",
       "relation": "is_a",
       "target": "UPPER:Functional entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0029",
@@ -2818,7 +2819,7 @@
       "source": "BCSO:0030",
       "relation": "is_a",
       "target": "UPPER:Functional entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0030",
@@ -2845,7 +2846,7 @@
       "source": "BCSO:0031",
       "relation": "is_a",
       "target": "UPPER:Functional entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0031",
@@ -2879,7 +2880,7 @@
       "source": "BCSO:0032",
       "relation": "is_a",
       "target": "UPPER:Functional entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0032",
@@ -2913,7 +2914,7 @@
       "source": "BCSO:0033",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0033",
@@ -2947,7 +2948,7 @@
       "source": "BCSO:0034",
       "relation": "is_a",
       "target": "UPPER:Information flow",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0034",
@@ -2974,7 +2975,7 @@
       "source": "BCSO:0035",
       "relation": "is_a",
       "target": "BCSO:0034",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0035",
@@ -3001,7 +3002,7 @@
       "source": "BCSO:0036",
       "relation": "is_a",
       "target": "BCSO:0034",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0036",
@@ -3028,7 +3029,7 @@
       "source": "BCSO:0037",
       "relation": "is_a",
       "target": "UPPER:Control process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0037",
@@ -3055,7 +3056,7 @@
       "source": "BCSO:0038",
       "relation": "is_a",
       "target": "UPPER:Control process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0038",
@@ -3082,7 +3083,7 @@
       "source": "BCSO:0039",
       "relation": "is_a",
       "target": "UPPER:Regulatory process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0039",
@@ -3116,7 +3117,7 @@
       "source": "BCSO:0040",
       "relation": "is_a",
       "target": "UPPER:Adaptive process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0040",
@@ -3143,7 +3144,7 @@
       "source": "BCSO:0041",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0041",
@@ -3170,7 +3171,7 @@
       "source": "BCSO:0042",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0042",
@@ -3197,7 +3198,7 @@
       "source": "BCSO:0043",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0043",
@@ -3224,7 +3225,7 @@
       "source": "BCSO:0044",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0044",
@@ -3251,7 +3252,7 @@
       "source": "BCSO:0045",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0045",
@@ -3278,7 +3279,7 @@
       "source": "BCSO:0046",
       "relation": "is_a",
       "target": "UPPER:Entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0046",
@@ -3312,7 +3313,7 @@
       "source": "BCSO:0047",
       "relation": "is_a",
       "target": "UPPER:Entity aggregate",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0047",
@@ -3339,7 +3340,7 @@
       "source": "BCSO:0048",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0048",
@@ -3373,7 +3374,7 @@
       "source": "BCSO:0049",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0049",
@@ -3400,7 +3401,7 @@
       "source": "BCSO:0050",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0050",
@@ -3434,7 +3435,7 @@
       "source": "BCSO:0051",
       "relation": "is_a",
       "target": "BCSO:0050",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0051",
@@ -3461,7 +3462,7 @@
       "source": "BCSO:0052",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0052",
@@ -3488,7 +3489,7 @@
       "source": "BCSO:0053",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0053",
@@ -3515,7 +3516,7 @@
       "source": "BCSO:0054",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0054",
@@ -3542,7 +3543,7 @@
       "source": "BCSO:0055",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0055",
@@ -3576,7 +3577,7 @@
       "source": "BCSO:0056",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0056",
@@ -3617,7 +3618,7 @@
       "source": "BCSO:0057",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0057",
@@ -3644,7 +3645,7 @@
       "source": "BCSO:0058",
       "relation": "is_a",
       "target": "UPPER:System role",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0058",
@@ -3671,7 +3672,7 @@
       "source": "BCSO:0059",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0059",
@@ -3698,7 +3699,7 @@
       "source": "BCSO:0060",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0060",
@@ -3725,7 +3726,7 @@
       "source": "BCSO:0061",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0061",
@@ -3759,7 +3760,7 @@
       "source": "BCSO:0062",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0062",
@@ -3793,7 +3794,7 @@
       "source": "BCSO:0063",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0063",
@@ -3827,7 +3828,7 @@
       "source": "BCSO:0064",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0064",
@@ -3861,7 +3862,7 @@
       "source": "BCSO:0065",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0065",
@@ -3909,7 +3910,7 @@
       "source": "BCSO:0066",
       "relation": "is_a",
       "target": "BCSO:0116",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0066",
@@ -3943,7 +3944,7 @@
       "source": "BCSO:0067",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0067",
@@ -3977,7 +3978,7 @@
       "source": "BCSO:0068",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0068",
@@ -4011,7 +4012,7 @@
       "source": "BCSO:0069",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0069",
@@ -4045,7 +4046,7 @@
       "source": "BCSO:0070",
       "relation": "is_a",
       "target": "BCSO:0069",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0070",
@@ -4079,7 +4080,7 @@
       "source": "BCSO:0071",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0071",
@@ -4120,7 +4121,7 @@
       "source": "BCSO:0072",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0072",
@@ -4154,7 +4155,7 @@
       "source": "BCSO:0073",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0073",
@@ -4188,7 +4189,7 @@
       "source": "BCSO:0074",
       "relation": "is_a",
       "target": "BCSO:0023",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0074",
@@ -4229,7 +4230,7 @@
       "source": "BCSO:0075",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0075",
@@ -4263,7 +4264,7 @@
       "source": "BCSO:0076",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0076",
@@ -4304,7 +4305,7 @@
       "source": "BCSO:0077",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0077",
@@ -4345,7 +4346,7 @@
       "source": "BCSO:0078",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0078",
@@ -4379,7 +4380,7 @@
       "source": "BCSO:0079",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0079",
@@ -4406,7 +4407,7 @@
       "source": "BCSO:0080",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0080",
@@ -4447,7 +4448,7 @@
       "source": "BCSO:0081",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0081",
@@ -4481,7 +4482,7 @@
       "source": "BCSO:0082",
       "relation": "is_a",
       "target": "BCSO:0116",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0082",
@@ -4508,7 +4509,7 @@
       "source": "BCSO:0083",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0083",
@@ -4535,7 +4536,7 @@
       "source": "BCSO:0084",
       "relation": "is_a",
       "target": "UPPER:Entity or quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0084",
@@ -4562,7 +4563,7 @@
       "source": "BCSO:0085",
       "relation": "is_a",
       "target": "UPPER:Event",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0085",
@@ -4596,7 +4597,7 @@
       "source": "BCSO:0086",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0086",
@@ -4623,7 +4624,7 @@
       "source": "BCSO:0087",
       "relation": "is_a",
       "target": "BCSO:0079",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0087",
@@ -4650,7 +4651,7 @@
       "source": "BCSO:0088",
       "relation": "is_a",
       "target": "BCSO:0079",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0088",
@@ -4677,7 +4678,7 @@
       "source": "BCSO:0089",
       "relation": "is_a",
       "target": "BCSO:0079",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0089",
@@ -4704,7 +4705,7 @@
       "source": "BCSO:0090",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0090",
@@ -4738,7 +4739,7 @@
       "source": "BCSO:0091",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0091",
@@ -4765,7 +4766,7 @@
       "source": "BCSO:0092",
       "relation": "is_a",
       "target": "BCSO:0079",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0092",
@@ -4792,7 +4793,7 @@
       "source": "BCSO:0093",
       "relation": "is_a",
       "target": "BCSO:0078",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0093",
@@ -4819,7 +4820,7 @@
       "source": "BCSO:0094",
       "relation": "is_a",
       "target": "BCSO:0078",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0094",
@@ -4846,7 +4847,7 @@
       "source": "BCSO:0095",
       "relation": "is_a",
       "target": "UPPER:Dependent continuant or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0095",
@@ -4880,7 +4881,7 @@
       "source": "BCSO:0096",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0096",
@@ -4907,7 +4908,7 @@
       "source": "BCSO:0097",
       "relation": "is_a",
       "target": "BCSO:0096",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0097",
@@ -4955,7 +4956,7 @@
       "source": "BCSO:0098",
       "relation": "is_a",
       "target": "UPPER:Observation",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0098",
@@ -4989,7 +4990,7 @@
       "source": "BCSO:0099",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0099",
@@ -5030,7 +5031,7 @@
       "source": "BCSO:0100",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0100",
@@ -5071,7 +5072,7 @@
       "source": "BCSO:0101",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0101",
@@ -5112,7 +5113,7 @@
       "source": "BCSO:0102",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0102",
@@ -5146,7 +5147,7 @@
       "source": "BCSO:0103",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0103",
@@ -5180,7 +5181,7 @@
       "source": "BCSO:0104",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0104",
@@ -5214,7 +5215,7 @@
       "source": "BCSO:0105",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0105",
@@ -5241,7 +5242,7 @@
       "source": "BCSO:0106",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0106",
@@ -5275,7 +5276,7 @@
       "source": "BCSO:0107",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0107",
@@ -5295,7 +5296,7 @@
       "source": "BCSO:0108",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0108",
@@ -5322,7 +5323,7 @@
       "source": "BCSO:0109",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0109",
@@ -5342,7 +5343,7 @@
       "source": "BCSO:0110",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0110",
@@ -5369,7 +5370,7 @@
       "source": "BCSO:0111",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0111",
@@ -5403,7 +5404,7 @@
       "source": "BCSO:0112",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0112",
@@ -5444,7 +5445,7 @@
       "source": "BCSO:0113",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0113",
@@ -5478,7 +5479,7 @@
       "source": "BCSO:0114",
       "relation": "is_a",
       "target": "BCSO:0113",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0114",
@@ -5519,7 +5520,7 @@
       "source": "BCSO:0115",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0115",
@@ -5560,7 +5561,7 @@
       "source": "BCSO:0116",
       "relation": "is_a",
       "target": "UPPER:Process or relational structure",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0116",
@@ -5608,7 +5609,7 @@
       "source": "BCSO:0117",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0117",
@@ -5656,7 +5657,7 @@
       "source": "BCSO:0118",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0118",
@@ -5690,7 +5691,7 @@
       "source": "BCSO:0119",
       "relation": "is_a",
       "target": "UPPER:Planned process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0119",
@@ -5738,7 +5739,7 @@
       "source": "BCSO:0120",
       "relation": "is_a",
       "target": "BCSO:0100",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0120",
@@ -5786,7 +5787,7 @@
       "source": "BCSO:0121",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0121",
@@ -5820,7 +5821,7 @@
       "source": "BCSO:0122",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0122",
@@ -5861,7 +5862,7 @@
       "source": "BCSO:0123",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0123",
@@ -5902,7 +5903,7 @@
       "source": "BCSO:0124",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0124",
@@ -5964,7 +5965,7 @@
       "source": "BCSO:0125",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0125",
@@ -5991,7 +5992,7 @@
       "source": "BCSO:0126",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0126",
@@ -6025,7 +6026,7 @@
       "source": "BCSO:0127",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0127",
@@ -6059,7 +6060,7 @@
       "source": "BCSO:0128",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0128",
@@ -6100,7 +6101,7 @@
       "source": "BCSO:0129",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0129",
@@ -6141,7 +6142,7 @@
       "source": "BCSO:0130",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0130",
@@ -6189,7 +6190,7 @@
       "source": "BCSO:0131",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0131",
@@ -6216,7 +6217,7 @@
       "source": "BCSO:0132",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0132",
@@ -6264,7 +6265,7 @@
       "source": "BCSO:0133",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0133",
@@ -6326,7 +6327,7 @@
       "source": "BCSO:0134",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0134",
@@ -6367,7 +6368,7 @@
       "source": "BCSO:0135",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0135",
@@ -6408,7 +6409,7 @@
       "source": "BCSO:0136",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0136",
@@ -6456,7 +6457,7 @@
       "source": "BCSO:0137",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0137",
@@ -6497,7 +6498,7 @@
       "source": "BCSO:0138",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0138",
@@ -6538,7 +6539,7 @@
       "source": "BCSO:0139",
       "relation": "is_a",
       "target": "UPPER:Entity, process, or relation",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0139",
@@ -6572,7 +6573,7 @@
       "source": "BCSO:0140",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0140",
@@ -6613,7 +6614,7 @@
       "source": "BCSO:0141",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0141",
@@ -6647,7 +6648,7 @@
       "source": "BCSO:0142",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0142",
@@ -6681,7 +6682,7 @@
       "source": "BCSO:0143",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0143",
@@ -6729,7 +6730,7 @@
       "source": "BCSO:0144",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0144",
@@ -6763,7 +6764,7 @@
       "source": "BCSO:0145",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0145",
@@ -6804,7 +6805,7 @@
       "source": "BCSO:0146",
       "relation": "is_a",
       "target": "UPPER:Relational entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0146",
@@ -6838,7 +6839,7 @@
       "source": "BCSO:0152",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0152",
@@ -6879,7 +6880,7 @@
       "source": "BCSO:0153",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0153",
@@ -6913,7 +6914,7 @@
       "source": "BCSO:0154",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0154",
@@ -6947,7 +6948,7 @@
       "source": "BCSO:0147",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0147",
@@ -6988,7 +6989,7 @@
       "source": "BCSO:0148",
       "relation": "is_a",
       "target": "UPPER:Observation",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0148",
@@ -7029,7 +7030,7 @@
       "source": "BCSO:0149",
       "relation": "is_a",
       "target": "BCSO:0233",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0149",
@@ -7070,7 +7071,7 @@
       "source": "BCSO:0150",
       "relation": "is_a",
       "target": "BCSO:0234",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0150",
@@ -7118,7 +7119,7 @@
       "source": "BCSO:0151",
       "relation": "is_a",
       "target": "BCSO:0234",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0151",
@@ -7152,7 +7153,7 @@
       "source": "BCSO:0155",
       "relation": "is_a",
       "target": "BCSO:0023",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0155",
@@ -7200,7 +7201,7 @@
       "source": "BCSO:0156",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0156",
@@ -7234,7 +7235,7 @@
       "source": "BCSO:0157",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0157",
@@ -7282,7 +7283,7 @@
       "source": "BCSO:0158",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0158",
@@ -7323,7 +7324,7 @@
       "source": "BCSO:0159",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0159",
@@ -7364,7 +7365,7 @@
       "source": "BCSO:0160",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0160",
@@ -7405,7 +7406,7 @@
       "source": "BCSO:0161",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0161",
@@ -7439,7 +7440,7 @@
       "source": "BCSO:0162",
       "relation": "is_a",
       "target": "UPPER:Event",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0162",
@@ -7473,7 +7474,7 @@
       "source": "BCSO:0163",
       "relation": "is_a",
       "target": "BCSO:0129",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0163",
@@ -7507,7 +7508,7 @@
       "source": "BCSO:0164",
       "relation": "is_a",
       "target": "BCSO:0134",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0164",
@@ -7555,7 +7556,7 @@
       "source": "BCSO:0165",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0165",
@@ -7589,7 +7590,7 @@
       "source": "BCSO:0166",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0166",
@@ -7623,7 +7624,7 @@
       "source": "BCSO:0167",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0167",
@@ -7650,7 +7651,7 @@
       "source": "BCSO:0168",
       "relation": "is_a",
       "target": "BCSO:0162",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0168",
@@ -7684,7 +7685,7 @@
       "source": "BCSO:0169",
       "relation": "is_a",
       "target": "BCSO:0162",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0169",
@@ -7718,7 +7719,7 @@
       "source": "BCSO:0170",
       "relation": "is_a",
       "target": "BCSO:0233",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0170",
@@ -7766,7 +7767,7 @@
       "source": "BCSO:0171",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0171",
@@ -7793,7 +7794,7 @@
       "source": "BCSO:0235",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0235",
@@ -7841,7 +7842,7 @@
       "source": "BCSO:0172",
       "relation": "is_a",
       "target": "UPPER:Entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0172",
@@ -7882,7 +7883,7 @@
       "source": "BCSO:0173",
       "relation": "is_a",
       "target": "UPPER:Specifically dependent continuant",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0173",
@@ -7923,7 +7924,7 @@
       "source": "BCSO:0174",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0174",
@@ -7964,7 +7965,7 @@
       "source": "BCSO:0175",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0175",
@@ -8005,7 +8006,7 @@
       "source": "BCSO:0176",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0176",
@@ -8053,7 +8054,7 @@
       "source": "BCSO:0177",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0177",
@@ -8101,7 +8102,7 @@
       "source": "BCSO:0178",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0178",
@@ -8149,7 +8150,7 @@
       "source": "BCSO:0179",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0179",
@@ -8197,7 +8198,7 @@
       "source": "BCSO:0180",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0180",
@@ -8231,7 +8232,7 @@
       "source": "BCSO:0181",
       "relation": "is_a",
       "target": "BCSO:0180",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0181",
@@ -8272,7 +8273,7 @@
       "source": "BCSO:0182",
       "relation": "is_a",
       "target": "BCSO:0109",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0182",
@@ -8313,7 +8314,7 @@
       "source": "BCSO:0183",
       "relation": "is_a",
       "target": "UPPER:Control relation",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0183",
@@ -8368,7 +8369,7 @@
       "source": "BCSO:0184",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0184",
@@ -8416,7 +8417,7 @@
       "source": "BCSO:0185",
       "relation": "is_a",
       "target": "UPPER:Process aggregate",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0185",
@@ -8471,7 +8472,7 @@
       "source": "BCSO:0186",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0186",
@@ -8519,7 +8520,7 @@
       "source": "BCSO:0187",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0187",
@@ -8567,7 +8568,7 @@
       "source": "BCSO:0188",
       "relation": "is_a",
       "target": "UPPER:Pathological state or health state",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0188",
@@ -8608,7 +8609,7 @@
       "source": "BCSO:0189",
       "relation": "is_a",
       "target": "BCSO:0098",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0189",
@@ -8649,7 +8650,7 @@
       "source": "BCSO:0190",
       "relation": "is_a",
       "target": "BCSO:0098",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0190",
@@ -8683,7 +8684,7 @@
       "source": "BCSO:0191",
       "relation": "is_a",
       "target": "BCSO:0099",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0191",
@@ -8731,7 +8732,7 @@
       "source": "BCSO:0192",
       "relation": "is_a",
       "target": "UPPER:Target state specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0192",
@@ -8765,7 +8766,7 @@
       "source": "BCSO:0193",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0193",
@@ -8813,7 +8814,7 @@
       "source": "BCSO:0194",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0194",
@@ -8861,7 +8862,7 @@
       "source": "BCSO:0195",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0195",
@@ -8909,7 +8910,7 @@
       "source": "BCSO:0196",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0196",
@@ -8957,7 +8958,7 @@
       "source": "BCSO:0197",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0197",
@@ -8998,7 +8999,7 @@
       "source": "BCSO:0198",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0198",
@@ -9046,7 +9047,7 @@
       "source": "BCSO:0199",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0199",
@@ -9087,7 +9088,7 @@
       "source": "BCSO:0200",
       "relation": "is_a",
       "target": "BCSO:0179",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0200",
@@ -9121,7 +9122,7 @@
       "source": "BCSO:0201",
       "relation": "is_a",
       "target": "BCSO:0184",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0201",
@@ -9169,7 +9170,7 @@
       "source": "BCSO:0202",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0202",
@@ -9224,7 +9225,7 @@
       "source": "BCSO:0203",
       "relation": "is_a",
       "target": "UPPER:Outcome",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0203",
@@ -9265,7 +9266,7 @@
       "source": "BCSO:0204",
       "relation": "is_a",
       "target": "BCSO:0109",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0204",
@@ -9299,7 +9300,7 @@
       "source": "BCSO:0205",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0205",
@@ -9368,7 +9369,7 @@
       "source": "BCSO:0206",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0206",
@@ -9388,7 +9389,7 @@
       "source": "BCSO:0207",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0207",
@@ -9415,7 +9416,7 @@
       "source": "BCSO:0208",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0208",
@@ -9435,7 +9436,7 @@
       "source": "BCSO:0209",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0209",
@@ -9469,7 +9470,7 @@
       "source": "BCSO:0210",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0210",
@@ -9496,7 +9497,7 @@
       "source": "BCSO:0211",
       "relation": "is_a",
       "target": "BCSO:0180",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0211",
@@ -9523,7 +9524,7 @@
       "source": "BCSO:0212",
       "relation": "is_a",
       "target": "BCSO:0100",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0212",
@@ -9557,7 +9558,7 @@
       "source": "BCSO:0213",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0213",
@@ -9584,7 +9585,7 @@
       "source": "BCSO:0214",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0214",
@@ -9611,7 +9612,7 @@
       "source": "BCSO:0215",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0215",
@@ -9638,7 +9639,7 @@
       "source": "BCSO:0216",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0216",
@@ -9665,7 +9666,7 @@
       "source": "BCSO:0217",
       "relation": "is_a",
       "target": "BCSO:0205",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0217",
@@ -9720,7 +9721,7 @@
       "source": "BCSO:0218",
       "relation": "is_a",
       "target": "BCSO:0109",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0218",
@@ -9740,7 +9741,7 @@
       "source": "BCSO:0219",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0219",
@@ -9774,7 +9775,7 @@
       "source": "BCSO:0220",
       "relation": "is_a",
       "target": "UPPER:Temporal boundary",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0220",
@@ -9801,7 +9802,7 @@
       "source": "BCSO:0221",
       "relation": "is_a",
       "target": "UPPER:Temporal boundary",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0221",
@@ -9828,7 +9829,7 @@
       "source": "BCSO:0222",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0222",
@@ -9855,7 +9856,7 @@
       "source": "BCSO:0223",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0223",
@@ -9889,7 +9890,7 @@
       "source": "BCSO:0224",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0224",
@@ -9916,7 +9917,7 @@
       "source": "BCSO:0225",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0225",
@@ -9950,7 +9951,7 @@
       "source": "BCSO:0226",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0226",
@@ -9984,7 +9985,7 @@
       "source": "BCSO:0227",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0227",
@@ -10011,7 +10012,7 @@
       "source": "BCSO:0228",
       "relation": "is_a",
       "target": "UPPER:Temporal quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0228",
@@ -10038,7 +10039,7 @@
       "source": "BCSO:0229",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0229",
@@ -10065,7 +10066,7 @@
       "source": "BCSO:0230",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0230",
@@ -10092,7 +10093,7 @@
       "source": "BCSO:0231",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0231",
@@ -10119,7 +10120,7 @@
       "source": "BCSO:0232",
       "relation": "is_a",
       "target": "UPPER:Temporal specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0232",
@@ -10146,7 +10147,7 @@
       "source": "BCSO:0236",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0236",
@@ -10194,7 +10195,7 @@
       "source": "BCSO:0237",
       "relation": "is_a",
       "target": "BCSO:0236",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0237",
@@ -10235,7 +10236,7 @@
       "source": "BCSO:0238",
       "relation": "is_a",
       "target": "UPPER:Entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0238",
@@ -10262,7 +10263,7 @@
       "source": "BCSO:0239",
       "relation": "is_a",
       "target": "UPPER:Quality or disposition",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0239",
@@ -10296,7 +10297,7 @@
       "source": "BCSO:0240",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0240",
@@ -10316,7 +10317,7 @@
       "source": "BCSO:0241",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0241",
@@ -10357,7 +10358,7 @@
       "source": "BCSO:0242",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0242",
@@ -10377,7 +10378,7 @@
       "source": "BCSO:0243",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0243",
@@ -10397,7 +10398,7 @@
       "source": "BCSO:0244",
       "relation": "is_a",
       "target": "UPPER:Plan specification",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0244",
@@ -10431,7 +10432,7 @@
       "source": "BCSO:0245",
       "relation": "is_a",
       "target": "BCSO:0104",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0245",
@@ -10458,7 +10459,7 @@
       "source": "BCSO:0246",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0246",
@@ -10478,7 +10479,7 @@
       "source": "BCSO:0247",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0247",
@@ -10505,7 +10506,7 @@
       "source": "BCSO:0248",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0248",
@@ -10532,7 +10533,7 @@
       "source": "BCSO:0249",
       "relation": "is_a",
       "target": "BCSO:0014",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0249",
@@ -10559,7 +10560,7 @@
       "source": "BCSO:0250",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0250",
@@ -10586,7 +10587,7 @@
       "source": "BCSO:0251",
       "relation": "is_a",
       "target": "BCSO:0017",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0251",
@@ -10613,7 +10614,7 @@
       "source": "BCSO:0252",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0252",
@@ -10647,7 +10648,7 @@
       "source": "BCSO:0253",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0253",
@@ -10674,7 +10675,7 @@
       "source": "BCSO:0254",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0254",
@@ -10708,7 +10709,7 @@
       "source": "BCSO:0255",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0255",
@@ -10735,7 +10736,7 @@
       "source": "BCSO:0256",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0256",
@@ -10762,7 +10763,7 @@
       "source": "BCSO:0257",
       "relation": "is_a",
       "target": "BCSO:0251",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0257",
@@ -10782,7 +10783,7 @@
       "source": "BCSO:0258",
       "relation": "is_a",
       "target": "BCSO:0116",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0258",
@@ -10816,7 +10817,7 @@
       "source": "BCSO:0259",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0259",
@@ -10850,7 +10851,7 @@
       "source": "BCSO:0260",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0260",
@@ -10884,7 +10885,7 @@
       "source": "BCSO:0261",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0261",
@@ -10925,7 +10926,7 @@
       "source": "BCSO:0262",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0262",
@@ -10980,7 +10981,7 @@
       "source": "BCSO:0263",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0263",
@@ -11007,7 +11008,7 @@
       "source": "BCSO:0264",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0264",
@@ -11048,7 +11049,7 @@
       "source": "BCSO:0265",
       "relation": "is_a",
       "target": "UPPER:Planned process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0265",
@@ -11082,7 +11083,7 @@
       "source": "BCSO:0266",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0266",
@@ -11123,7 +11124,7 @@
       "source": "BCSO:0267",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0267",
@@ -11164,7 +11165,7 @@
       "source": "BCSO:0268",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0268",
@@ -11205,7 +11206,7 @@
       "source": "BCSO:0269",
       "relation": "is_a",
       "target": "BCSO:0234",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0269",
@@ -11246,7 +11247,7 @@
       "source": "BCSO:0270",
       "relation": "is_a",
       "target": "BCSO:0234",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0270",
@@ -11287,7 +11288,7 @@
       "source": "BCSO:0271",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0271",
@@ -11328,7 +11329,7 @@
       "source": "BCSO:0272",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0272",
@@ -11369,7 +11370,7 @@
       "source": "BCSO:0273",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0273",
@@ -11424,7 +11425,7 @@
       "source": "BCSO:0274",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0274",
@@ -11479,7 +11480,7 @@
       "source": "BCSO:0275",
       "relation": "is_a",
       "target": "UPPER:Quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0275",
@@ -11520,7 +11521,7 @@
       "source": "BCSO:0276",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0276",
@@ -11547,7 +11548,7 @@
       "source": "BCSO:0277",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0277",
@@ -11581,7 +11582,7 @@
       "source": "BCSO:0278",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0278",
@@ -11615,7 +11616,7 @@
       "source": "BCSO:0279",
       "relation": "is_a",
       "target": "UPPER:Relational entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0279",
@@ -11649,7 +11650,7 @@
       "source": "BCSO:0280",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0280",
@@ -11676,7 +11677,7 @@
       "source": "BCSO:0281",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0281",
@@ -11710,7 +11711,7 @@
       "source": "BCSO:0282",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0282",
@@ -11737,7 +11738,7 @@
       "source": "BCSO:0283",
       "relation": "is_a",
       "target": "BCSO:0050",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0283",
@@ -11771,7 +11772,7 @@
       "source": "BCSO:0284",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0284",
@@ -11805,7 +11806,7 @@
       "source": "BCSO:0285",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0285",
@@ -11839,7 +11840,7 @@
       "source": "BCSO:0286",
       "relation": "is_a",
       "target": "UPPER:System quality",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0286",
@@ -11866,7 +11867,7 @@
       "source": "BCSO:0287",
       "relation": "is_a",
       "target": "BCSO:0023",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0287",
@@ -11900,7 +11901,7 @@
       "source": "BCSO:0288",
       "relation": "is_a",
       "target": "UPPER:Entity or process",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0288",
@@ -11934,7 +11935,7 @@
       "source": "BCSO:0289",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0289",
@@ -11975,7 +11976,7 @@
       "source": "BCSO:0290",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0290",
@@ -12016,7 +12017,7 @@
       "source": "BCSO:0291",
       "relation": "is_a",
       "target": "BCSO:0172",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0291",
@@ -12043,7 +12044,7 @@
       "source": "BCSO:0292",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0292",
@@ -12070,7 +12071,7 @@
       "source": "BCSO:0293",
       "relation": "is_a",
       "target": "BCSO:0061",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0293",
@@ -12097,7 +12098,7 @@
       "source": "BCSO:0294",
       "relation": "is_a",
       "target": "BCSO:0064",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0294",
@@ -12131,7 +12132,7 @@
       "source": "BCSO:0295",
       "relation": "is_a",
       "target": "BCSO:0116",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0295",
@@ -12165,7 +12166,7 @@
       "source": "BCSO:0296",
       "relation": "is_a",
       "target": "BCSO:0133",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0296",
@@ -12206,7 +12207,7 @@
       "source": "BCSO:0297",
       "relation": "is_a",
       "target": "UPPER:Event",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0297",
@@ -12233,7 +12234,7 @@
       "source": "BCSO:0298",
       "relation": "is_a",
       "target": "BCSO:0135",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0298",
@@ -12281,7 +12282,7 @@
       "source": "BCSO:0299",
       "relation": "is_a",
       "target": "BCSO:0016",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0299",
@@ -12315,7 +12316,7 @@
       "source": "BCSO:0300",
       "relation": "is_a",
       "target": "UPPER:Information content entity",
-      "note": "frozen parent"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0300",
