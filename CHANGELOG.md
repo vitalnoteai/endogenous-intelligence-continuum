@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-12-10
 
+- Add `08_External_Replication/`, a registered replication protocol for the core EIC results: five evidence tiers, ten hash-pinned inputs, fixed pass criteria, a decision-rule audit of all promotion receipts, new-seed endpoints including a pre-registered test of a relative promotion gate, and standard-library scoring tools. No existing file other than this changelog, the README and the release inventory changes.
+
 - Add further constructed D02/D03/D04/D14 resource and dispatch revisions, independently converted battery strings, and a complete localized-irrigation/MPC construction with frozen evaluations.
 - Add exhaustive batched construction with unchanged finite-model selections and 99.37% lower search CPU, plus source hashes and recorded negative utility findings.
 - Add 3,335 independent arithmetic checks for the new outputs; preserve all failures and commercial-comparison limitations.
