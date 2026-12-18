@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 1302,
+  "file_count": 1303,
   "files": [
     {
       "path": ".gitattributes",
@@ -6344,6 +6344,11 @@
       "bytes": 84334
     },
     {
+      "path": "08_BCSO_Class_Baseline/reports/RC3_RUNTIME_IMPACT.md",
+      "sha256": "736506c12c7e4d6541ae02127fcbbc36ae2daf736975d74d73691962539a9ed3",
+      "bytes": 14998
+    },
+    {
       "path": "08_BCSO_Class_Baseline/reports/SOURCE_VERIFICATION_2026-12-18.md",
       "sha256": "f9565ee9eefd6718e07c27c3205dc52133b280c3f3f4c8a322c53c89c5ba6d15",
       "bytes": 4840
@@ -6495,8 +6500,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "3b32e21190a67b51d995fa7833fe2aa21f08cf697750f70446282f73a992c160",
-      "bytes": 5144
+      "sha256": "a0818bb952bcc5147dbdc9324e0bd3fa68e2fec47958be431db6ead633435cb7",
+      "bytes": 6483
     },
     {
       "path": "CITATION.cff",
