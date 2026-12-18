@@ -9,7 +9,7 @@ links:
   - BCSOR:014 BCSO:0031 | feeds back to: a sensor sends state information to a controller
   - BCSOR:083 BCSO:0248 | has calibration state: a sensor has a calibration state
   - BCSOR:074 BCSO:0239 | observes: a sensor observes an observable property
-  - BCSOR:072 BCSO:0076 | has trend: sensors adapt over time (tolerance)
+  - BCSOR:072 BCSO:0223 | has trend: sensor output drifts as receptors reset
 ---
 # BCSO:0029 Sensor
 
@@ -38,7 +38,7 @@ A functional entity defined by what it does (acquire state information), whether
 - feeds back to (BCSOR:014) BCSO:0031 Controller: baroreceptor afferents reach the nucleus tractus solitarius.
 - has calibration state (BCSOR:083) BCSO:0248 Calibration state: a zeroed and levelled arterial transducer.
 - observes (BCSOR:074) BCSO:0239 Observable property: arterial wall stretch as a proxy for pressure.
-- has trend (BCSOR:072) BCSO:0076 Tolerance: baroreceptors adapt and reset to sustained pressure.
+- has trend (BCSOR:072) BCSO:0223 Trend: baroreceptors reset toward a sustained pressure over hours to days, so the sensor's output drifts; resetting is adaptation (BCSO:0064), not tolerance.
 
 ## 7. Domain profile bindings
 Not warranted: Sensor is a neutral role; biological receptors and medical devices carry codes in their own domain profiles.

@@ -7,7 +7,7 @@ constraints: A05, A25, A32
 predicates: none
 links:
   - BCSOR:013 BCSO:0032 | acts through: a controller acts through effectors
-  - BCSOR:093 BCSO:0273 | uses decision rule: a controller applies a control policy
+  - BCSOR:093 BCSO:0273 | uses decision rule: a controller applies a decision rule
   - BCSOR:018 BCSO:0048 | constrained by: controller output is limited by capacity
   - BCSOR:024 BCSO:0033 | causes: a controller selects control actions
 ---
@@ -24,7 +24,7 @@ A functional entity defined by selecting action. Parent fits. [authoring judgmen
 ## 3. Scope and distinctions
 - Effector BCSO:0032: carries out the action; the controller selects it.
 - Estimator BCSO:0030: supplies state; the controller uses it.
-- Decision policy BCSO:0274: the rule; the controller is what applies it.
+- Decision policy BCSO:0274: the governing policy that selects which decision rules apply; the controller executes a rule and is not itself the policy.
 - Agent BCSO:0172: may be a controller, but agency adds authority and accountability.
 
 ## 4. Necessary conditions

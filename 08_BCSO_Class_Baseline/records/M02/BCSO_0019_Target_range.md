@@ -7,7 +7,6 @@ constraints: A04, A43, A45
 predicates: none
 links:
   - BCSOR:079 BCSO:0242 | has unit: a range is expressed in a unit
-  - BCSOR:064 BCSO:0247 | maps to: a target range is not the reference interval but is often compared with it
   - BCSOR:031 BCSO:0109 | has provenance: who set the range and on what basis
 ---
 # BCSO:0019 Target range
@@ -22,7 +21,7 @@ An information artifact: a set of admissible values for one variable. Parent fit
 
 ## 3. Scope and distinctions
 - Target state BCSO:0018: the joint region across variables.
-- Reference interval BCSO:0247: a population description of usual values; a target range is a chosen admissible set and can lie outside it.
+- Reference interval BCSO:0247: a population description of usual values; a target range is a chosen admissible set and can lie outside it, as a permissive-hypotension range sits below the population reference interval on purpose. No link is asserted because no BCSOR relation expresses this contrast.
 - Safety margin BCSO:0060: distance from a limit; not the admissible set itself.
 
 ## 4. Necessary conditions
@@ -35,7 +34,6 @@ An information artifact: a set of admissible values for one variable. Parent fit
 ## 6. Connections
 - is_a Information content entity (frozen parent, upper level).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmHg.
-- maps to (BCSOR:064) BCSO:0247 Reference interval: a permissive-hypotension range sits below the population reference interval on purpose.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the guideline or clinician that set the range.
 
 ## 7. Domain profile bindings

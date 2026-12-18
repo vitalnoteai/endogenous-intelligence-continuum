@@ -2,7 +2,7 @@
   "description": "BCSO development-layer connection graph generated from records/. Non-normative; RC-2.2 frozen registry controls.",
   "frozen_core": "BCSO-UBSRL-RC-2.2",
   "node_count": 300,
-  "edge_count": 1545,
+  "edge_count": 1544,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -2464,13 +2464,6 @@
     },
     {
       "source": "BCSO:0019",
-      "relation": "BCSOR:064",
-      "relation_label": "maps to",
-      "target": "BCSO:0247",
-      "note": "maps to: a target range is not the reference interval but is often compared with it"
-    },
-    {
-      "source": "BCSO:0019",
       "relation": "BCSOR:031",
       "relation_label": "has provenance",
       "target": "BCSO:0109",
@@ -2818,8 +2811,8 @@
       "source": "BCSO:0029",
       "relation": "BCSOR:072",
       "relation_label": "has trend",
-      "target": "BCSO:0076",
-      "note": "has trend: sensors adapt over time (tolerance)"
+      "target": "BCSO:0223",
+      "note": "has trend: sensor output drifts as receptors reset"
     },
     {
       "source": "BCSO:0030",
@@ -2866,7 +2859,7 @@
       "relation": "BCSOR:093",
       "relation_label": "uses decision rule",
       "target": "BCSO:0273",
-      "note": "uses decision rule: a controller applies a control policy"
+      "note": "uses decision rule: a controller applies a decision rule"
     },
     {
       "source": "BCSO:0031",

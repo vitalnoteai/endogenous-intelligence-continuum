@@ -44,7 +44,7 @@ A system quality: a change in the dose-response relation after repeated exposure
 - has trend (BCSOR:072) BCSO:0223 Trend: falling response at fixed dose, or rising dose at fixed response.
 - moderated by (BCSOR:027) BCSO:0141 Dose or intensity: continuous high-dose exposure produces tolerance faster.
 - contributes to (BCSOR:025) BCSO:0150 Nonresponse: a tolerant patient may look like a nonresponder.
-- Incoming: Sensor BCSO:0029 links to it with has trend for baroreceptor resetting, which this record treats as adaptation rather than tolerance (field 24).
+- Baroreceptor resetting is treated as adaptation (BCSO:0064), not tolerance; the Sensor record BCSO:0029 now links resetting to Trend BCSO:0223 instead (field 24).
 
 ## 7. Domain profile bindings
 Not warranted: drug tolerance is coded per agent in clinical terminologies, so no single code matches this cross-domain class.
@@ -103,7 +103,7 @@ If the response did not recover after a drug-free interval and the dose-response
 - S3: Rang HP et al., Rang and Dale's Pharmacology, drug-receptor interactions and tolerance (edition and page to confirm).
 
 ## 24. Known gaps and limitations
-The M03 Sensor record links baroreceptor resetting to this class; resetting is better described as adaptation (BCSO:0064), since it shifts the operating point rather than requiring higher intensity for the same effect. The frozen parent System quality fits poorly for drug-specific tolerance, which is a property of an input-system pair.
+The M03 Sensor record originally linked baroreceptor resetting to this class (now corrected to Trend BCSO:0223); resetting is better described as adaptation (BCSO:0064), since it shifts the operating point rather than requiring higher intensity for the same effect. The frozen parent System quality fits poorly for drug-specific tolerance, which is a property of an input-system pair.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.
