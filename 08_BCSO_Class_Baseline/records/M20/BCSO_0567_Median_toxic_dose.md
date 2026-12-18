@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0567, label Median toxic dose, module M20 Pharmacodynamics & Modulation, release parent Information content entity.
 Release definition (RC-3.0 draft, Tier 3): "The dose producing a specified toxic effect in 50% of a population (TD50); the median lethal dose is a special case."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 Scope note for this record: it treats the class as a pharmacological construct, the harm-side partner of Median effective dose BCSO:0566 in the therapeutic index. It deliberately gives no dose figures for any named agent, in field 16 or anywhere else, because such figures belong to product labels, poisons information services and regulatory dossiers and not to an ontology record.
 
 ## 2. Ontological category
@@ -114,7 +114,7 @@ If, for a defined endpoint, route, population and window, independent studies re
 - S4: Rowland M and Tozer TN, 2011, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins; variability and special population chapters (edition and page to confirm); not opened in this session, graded moderate.
 - S5: United States Code of Federal Regulations, 21 CFR 320.33, criteria for drugs with a narrow therapeutic ratio; cited as the regulatory use of a ratio of medians; regulation text not opened in this session, graded moderate.
 - S6: Organisation for Economic Co-operation and Development, Test Guidelines for acute toxicity, which replaced classical lethal-endpoint median determinations with endpoint-specific and reduced-animal methods; cited for the move away from a single lethal median; guidelines not opened in this session, graded moderate.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P007, P016 and P017.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P007, P016 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition treats "a specified toxic effect" as one kind of endpoint, but harms differ in reversibility and consequence, and two medians for one agent under different endpoints are not comparable; the release has no class for endpoint severity in this construction, so the record requires the endpoint definition as an attribute and asks a validator to refuse comparison. Second finding: the definition makes the median lethal dose a special case, which is formally right and practically misleading, since that construction has largely been replaced in regulatory toxicology; the record keeps the class but gives no values of either kind. Third: a ratio of medians is a crude margin whenever the two distributions differ in slope, and the release has no class for the slope of a quantal curve, so it sits here as a required attribute, as it does in BCSO:0566. Fourth: the record gives no numeric exemplar row in field 16 for the class's own quantity, because no agent-independent value exists and agent-specific values belong to labelling rather than to a class record; this is a deliberate departure from the Tier 1 gate's preference for a numeric exemplar row wherever a sourced number exists. Fifth: no relation in this release expresses "is the harm-side counterpart of", so the pairing with Median effective dose BCSO:0566 is carried only through their shared links to Therapeutic index BCSO:0428 and Quantal dose-response relationship BCSO:0556.

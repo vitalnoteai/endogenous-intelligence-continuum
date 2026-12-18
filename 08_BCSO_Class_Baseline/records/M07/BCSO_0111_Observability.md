@@ -14,9 +14,9 @@ links:
 # BCSO:0111 Observability
 
 ## 1. Identity
-ID BCSO:0111, label Observability, module M07 Observation & Evidence, frozen parent System quality.
-Frozen definition: "Degree to which relevant internal state can be inferred from available observations over a specified interval and model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0111, label Observability, module M07 Observation & Evidence, RC-3.0 parent System quality.
+RC-3.0 definition: "Degree to which relevant internal state can be inferred from available observations over a specified interval and model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the system together with its sensors and model. Parent System quality fits, provided the sensor set and model are part of the declared system. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names the state, the observations, the interval and the model: "circ
 - `state_vars[]` (BCSO:0017), `observations[]` (sensor channels), `model_ref`, `interval` (BCSO:0230), `degree` (Boolean rank condition, or graded via estimation error covariance), `noise_model` (BCSO:0107), `regime` where valid (A39).
 
 ## 6. Connections
-- is_a System quality (frozen parent, upper level).
+- is_a System quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0029 Sensor: adding an arterial line or cardiac output monitor raises observability of stroke volume.
 - constrained by (BCSOR:018) BCSO:0230 Observation window: some states become observable only over time, from trends.
 - moderated by (BCSOR:027) BCSO:0107 Noise: a state formally observable may be poorly estimated when noise is large.
@@ -78,7 +78,7 @@ For ẋ = Ax + Bu, y = Cx, the system is observable over an interval if rank O =
 An observability assessment attached to each estimated state in RT06 (event-sourced state store), computed offline for the profile's model and online from the estimator's covariance. RT05 (semantic validator) marks a state UNKNOWN when observability is below the profile floor, rather than presenting an estimate as known. RT08 (planner) can rank diagnostic actions by how much they raise observability. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Observability. Every predicate that tests latent state (P001 Viable, P002 Compensated, P005 ReserveAdequate) depends on the state being observable enough; low observability drives their terms to UNKNOWN, so the class is an indirect input. [authoring judgment]
+No release predicate names Observability. Every predicate that tests latent state (P001 Viable, P002 Compensated, P005 ReserveAdequate) depends on the state being observable enough; low observability drives their terms to UNKNOWN, so the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `observable(model, sensors, interval)` refuses to certify observability without a declared model, refuses to transfer a result to a different sensor set or model, and refuses to present an estimate of a state below the observability floor as a measured value.
@@ -102,7 +102,7 @@ If a state declared observable from a sensor set could not be estimated to withi
 - S4: Kalman RE, 1960, A new approach to linear filtering and prediction problems, Journal of Basic Engineering 82(1):35 to 45.
 
 ## 24. Known gaps and limitations
-The frozen core has no class for parameter identifiability, which is often the harder problem in physiological models. The parent System quality fits only if sensors and model are inside the declared system; the definition depends on "available observations", which belong to the observer. There is no frozen relation from observability to the model it is relative to; BCSOR:018 constrained by to Causal model BCSO:0117 would be a stretch for a state-space model.
+The RC-2.2 core, carried into RC-3.0 has no class for parameter identifiability, which is often the harder problem in physiological models. The parent System quality fits only if sensors and model are inside the declared system; the definition depends on "available observations", which belong to the observer. There is no release relation from observability to the model it is relative to; BCSOR:018 constrained by to Causal model BCSO:0117 would be a stretch for a state-space model.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

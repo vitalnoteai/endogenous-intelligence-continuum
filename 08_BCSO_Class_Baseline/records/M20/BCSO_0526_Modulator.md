@@ -15,9 +15,9 @@ links:
 # BCSO:0526 Modulator
 
 ## 1. Identity
-ID BCSO:0526, label Modulator, module M20 Pharmacodynamics & Modulation, frozen parent Role.
-Frozen definition: "An entity bearing the role of producing modulation of a target function through a specific interaction with a target."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0526, label Modulator, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Role.
+RC-3.0 definition: "An entity bearing the role of producing modulation of a target function through a specific interaction with a target."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role, borne by a drug, hormone, transmitter or other control input, defined by the process it produces (Modulation BCSO:0525) and by the interaction through which it produces it. The definition's two "target" uses are different: the target function that is modulated, and the pharmacological target acted at. Parent Role fits. [authoring judgment]
@@ -86,7 +86,7 @@ A modulator is a parameter map M: theta -> theta' on the modulated function's pa
 A `ModulatorRole` edge `{entity_ref, pharmacological_target_ref, modulated_function_ref, parameter, direction, m_max, K_B, reversibility, origin}`, distinct from the ligand and agonist edges so that one substance can hold several roles with different claims. RT03 (ontology and profile resolver) resolves both targets; RT05 (semantic validator) refuses a modulator edge that names no modulated function or no parameter, and refuses to treat it as a drive term in the dynamics; RT07 applies it as a parameter transform and propagates the ceiling; RT11 (monitor) downgrades the evidential weight of channels whose gain the modulator has lowered; RT09 (assurance kernel) requires reversibility and ceiling before an escalation plan leans on further modulation (A36). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. An active modulator changes which channels P002 Compensated and P003 StrainedCompensation may read, since the frozen text for P003 requires control effort to be assessed on profile-named channels and not a single proxy [S10, high]. A modulator proposed as therapy is an action argument to P007 ActionAdmissible and must satisfy P018 MechanismMatched through its mechanism-of-action record.
+No release predicate names this class. An active modulator changes which channels P002 Compensated and P003 StrainedCompensation may read, since the text inherited from RC-2.2 for P003 requires control effort to be assessed on profile-named channels and not a single proxy [S10, high]. A modulator proposed as therapy is an action argument to P007 ActionAdmissible and must satisfy P018 MechanismMatched through its mechanism-of-action record.
 
 ## 19. Executable check
 `modulator_valid(edge)` requires an entity, a pharmacological target, a modulated function, a parameter, a direction and either a ceiling or an explicit declaration that the mechanism is non-saturable. It refuses an edge naming only one of the two targets; refuses to classify an entity as a modulator of a function that is not represented in the model; refuses an unbounded magnitude for a cooperativity-based mechanism; and refuses to let a modulator stand in for a drive input when the native signal is absent.
@@ -115,7 +115,7 @@ If the entity produced its full effect in a preparation where the modulated func
 - S7: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305.
 - S8: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S9: Christopoulos A and Kenakin T, 2002, G protein-coupled receptor allosterism and complexing, Pharmacological Reviews 54(2):323 to 374; page range not independently verified.
-- S10: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P003, P007 and P018.
+- S10: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P003, P007 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition uses "target" twice with two meanings, the modulated function and the entity acted at, which a reader can easily conflate; the record splits them into two attributes and two links, and a later release should reword the definition. Second finding: the class is placed under Role while its own subclasses Activator BCSO:0532 and Inhibitor BCSO:0540 are defined by their effect on a non-receptor target's activity, which is a drive change rather than a parameter change for that target; an enzyme inhibitor is a modulator of the pathway but a blocker of the enzyme, and the hierarchy does not record which reading applies. Third: the release offers no relation for "has parameter changed", so the parameter is carried as an attribute rather than as a link.

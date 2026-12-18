@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0855, label Algorithm, module M28 Physical, Chemical & Information Foundations, release parent Plan specification (upper level), tier 2.
 Release definition (RC-3.0 draft): "A finite, unambiguous specification of steps that transforms inputs into outputs and terminates for admissible inputs."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a plan specification whose steps are definite enough to be executed without judgment. Parent Plan specification fits; an algorithm is the subset of plans that are finite, unambiguous and terminating on admissible inputs. Its execution is a separate occurrent, Computation BCSO:0859. [authoring judgment]

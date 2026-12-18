@@ -14,30 +14,31 @@ links:
 # BCSO:0106 Evidence conflict
 
 ## 1. Identity
-ID BCSO:0106, label Evidence conflict, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "Condition in which evidence items support incompatible or materially inconsistent propositions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0106, label Evidence conflict, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A recorded assessment that evidence items support incompatible or materially inconsistent propositions, instantiated as a class only when the conflict carries attributes such as status or resolution, each instance reifying exactly one conflicts with edge."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-The definition says "condition", but the parent is Information content entity. The record treats the class as the explicit representation of that condition: a conflict object that names the items and the incompatible propositions. [authoring judgment]
+The definition says "condition", but the parent is Information content entity. The record treats the class as the explicit representation of that condition: a conflict object that names the items and the incompatible propositions, carries its status and resolution, and reifies exactly one conflicts with edge. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names at least two items and why they cannot both be right as stated: "SpO2 98 percent versus arterial PaO2 52 mmHg on the same sample time"; "cuff systolic 110 mmHg versus arterial-line systolic 78 mmHg".
 - Uncertainty BCSO:0104: incomplete confidence; conflict is one source of it, but two items can agree and still be uncertain.
 - Missingness BCSO:0105: absent items; conflict needs items present.
 - Noise BCSO:0107: random scatter; a conflict is material, beyond what declared uncertainty explains.
-- BCSOR:033 conflicts with: the relation between two items; this class is the object that records the conflict, its status and resolution.
+- BCSOR:033 conflicts with: the relation between two items, which RC-3.0 C070 made the default way to state a conflict. This class is used only when the conflict needs its own status and resolution, and each instance reifies exactly one such edge.
 
 ## 4. Necessary conditions
 - At least two evidence items.
 - Propositions they support that are incompatible, or values that differ by more than their combined declared uncertainty.
 - Materiality: the difference matters for some declared use.
+- Exactly one BCSOR:033 conflicts with edge that the instance reifies, and an attribute the edge cannot carry (status, resolution); without one the conflict stays a relation and no instance is warranted.
 
 ## 5. Required attributes
-- `items[]`, `propositions[]`, `discrepancy` (with units, where quantitative), `combined_uncertainty`, `materiality_use`, `status` (open, explained, resolved, escalated), `resolution` (which item preferred, why, by whom), `time` (A02).
+- `items[]`, `propositions[]`, `discrepancy` (with units, where quantitative), `combined_uncertainty`, `materiality_use`, `status` (open, explained, resolved, escalated), `resolution` (which item preferred, why, by whom), `time` (A02), `conflicts_with_edge_ref` (the single conflicts with edge this instance stands for).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0100 Evidence item: the items in conflict.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: until resolved, the proposition stays uncertain.
 - escalates to (BCSOR:057) BCSO:0175 Human review: a material conflict that the system cannot resolve goes to a clinician.
@@ -78,10 +79,10 @@ Conflict(e₁, e₂, U) holds if the propositions are incompatible, or if |x₁ 
 A `Conflict` object in RT06 (event-sourced state store) created by RT05 (semantic validator) when it detects incompatible items. RT11 (monitor) tracks open conflicts; RT09 (assurance kernel) treats propositions under an open material conflict as UNKNOWN. Escalation to human review follows the profile. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Evidence conflict. P006 EvidenceSufficient includes integrity and uncertainty policy, which an open conflict violates, and P017 ReassessmentRequired can be triggered by material new evidence that conflicts with the working hypothesis; the class is an indirect input to both. [authoring judgment]
+No release predicate names Evidence conflict. P006 EvidenceSufficient includes integrity and uncertainty policy, which an open conflict violates, and P017 ReassessmentRequired can be triggered by material new evidence that conflicts with the working hypothesis; the class is an indirect input to both. [authoring judgment]
 
 ## 19. Executable check
-`detect_conflict(e1, e2, use)` flags a conflict when values differ beyond combined uncertainty or propositions are incompatible; the evaluator refuses to resolve a conflict by averaging without a declared rule, and refuses to close a conflict without a recorded resolution and resolver.
+`detect_conflict(e1, e2, use)` flags a conflict when values differ beyond combined uncertainty or propositions are incompatible; the evaluator refuses to resolve a conflict by averaging without a declared rule, refuses to instantiate the class for a conflict that reifies no conflicts with edge or more than one, and refuses to close a conflict without a recorded resolution and resolver.
 
 ## 20. Falsifier
 If items flagged as in conflict turned out, on reference measurement, to agree within their declared uncertainties as often as unflagged items, the detection rule or the declared uncertainties are wrong.
@@ -101,7 +102,7 @@ If items flagged as in conflict turned out, on reference measurement, to agree w
 - S3: JCGM 100:2008, Evaluation of measurement data: Guide to the expression of uncertainty in measurement (GUM), section 6.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition calls the class a "condition" while the parent is Information content entity. BCSOR:033 conflicts with exists as a relation between items, so there are two ways to state a conflict (relation and object); a profile must say which is authoritative. BCSOR:057 escalates to targets an agent, role or authority; Human review is a process, which fits the semantics ("higher authority/capability process") better than the range.
+Finding, still open at RC-3.0: the definition calls the class a "condition" while the parent is Information content entity. RC-3.0 C049 fixed this by restating it as "a recorded assessment", but C070, applied after it to the same field, rewrote the definition from the RC-2.2 text and brought "condition" back, so the mismatch with the parent stands in the canonical text; this record continues to read the class as the recorded representation of that condition. C070 did settle the other half: the conflicts with relation is the default and an instance of this class reifies exactly one edge, so a profile no longer has to say which is authoritative. BCSOR:057 escalates to targets an agent, role or authority; Human review is a process, which fits the semantics ("higher authority/capability process") better than the range.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

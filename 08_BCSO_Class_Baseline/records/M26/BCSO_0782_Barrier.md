@@ -106,7 +106,7 @@ If removing factors coded as barriers produced no change in performance of the n
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; environmental factors, definitions of barriers and facilitators, qualifiers (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
 - S3: United Nations, 2006, Convention on the Rights of Persons with Disabilities, Article 9 Accessibility.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P009.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P009.
 
 ## 24. Known gaps and limitations
 The ICF restricts barriers to environmental factors; the release parent Contextual factor also covers personal factors, so the class admits personal barriers the ICF does not code. BCSOR:080 has scale is declared for measurement records or variables; it is used here for the barrier's qualifier. No relation says "removed by"; Accommodation BCSO:0780 links in with targets. Wished relation: "limits / limited by" between a contextual factor and the function it limits (BCSOR:111 inhibits covers processes and capacities, not functioning in general).

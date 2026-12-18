@@ -106,7 +106,7 @@ If systems where interventions with assessed net harm were avoided fared no bett
 - S2: Welch HG and Black WC, 2010, Overdiagnosis in cancer, Journal of the National Cancer Institute 102(9):605 to 613.
 - S3: McNeil JJ et al. (ASPREE Investigator Group), 2018, Effect of aspirin on cardiovascular events and bleeding in the healthy elderly, New England Journal of Medicine 379(16):1509 to 1518.
 - S4: Asfar P et al. (SEPSISPAM Investigators), 2014, High versus low blood-pressure target in patients with septic shock, New England Journal of Medicine 370(17):1583 to 1593.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P018.
 
 ## 24. Known gaps and limitations
 Release finding: the parent Preventive intervention (an Intervention, a Process) fits awkwardly because the typical realization is an omission; a parent "Decision policy" (like Watchful waiting BCSO:0396) or a dual typing would be more honest. Jamoulle's original definition also includes protecting patients from medical interventions that are ethically unacceptable; the release definition keeps only the harm-benefit test. Applying the class to acute care (pressor targets) is an extension of a primary care concept [authoring judgment]. Wished relation: "refrains from / withheld in" (decision to the intervention not done). Counteracts (BCSOR:126) is used against a prospective iatrogenic process, not a diagnosed maintained mechanism, which stretches its semantics.

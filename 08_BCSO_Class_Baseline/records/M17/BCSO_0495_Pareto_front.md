@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0495, label Pareto front, module M17 Decision, Objective & Value Semantics, release parent Information content entity, tier 2.
 Release definition (RC-3.0 draft): "The set of alternatives for which no objective can be improved without worsening another."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a set defined relative to a declared set of alternatives and objectives. Parent fits. [authoring judgment]

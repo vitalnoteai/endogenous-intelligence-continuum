@@ -1,38 +1,71 @@
-# BCSO-UBSRL RC-3.0 draft release layer
+# BCSO-UBSRL RC-3.0
 
-Status: draft, non-normative. RC-2.2 in `../frozen_core/` is frozen and is never edited;
-`tests/test_frozen_core.py` fails if a single byte changes. Everything RC-3.0 adds or corrects
-lives in this folder and is merged on top of RC-2.2 by `tools/bcso_records.py` when the tools run.
+Status: **canonical**. RC-3.0 supersedes RC-2.2, which the owner released from frozen status
+on 2026-12-18. RC-2.2 is kept in `../../archive/RC-2.2/` byte for byte, with
+`tests/test_frozen_core.py` failing if a single byte changes, so the checksums published with
+the manuscript still verify and a claim made against RC-2.2 can still be re-read
+(`BCSO_RELEASE=2.2` makes every tool load the archived tables instead of this release). The
+records track this release, so running the record checker in RC-2.2 mode now reports
+differences rather than passing: that mode is for reading the archived tables, and
+`tests/test_frozen_core.py` is what proves they have not moved.
 
-## Files
+## What is in the release
 
-| File | What it holds | Origin |
-|---|---|---|
-| `BCSO_classes_rc3_additions.csv` | 580 new classes, BCSO:0301 to BCSO:0880, with definition, parent, module, tier, why each is needed, its non-biological translation note and the source areas it came from | The expansion inventory (578 candidates from 12 domain walks after de-duplication and homonym splitting) plus Obligation (BCSO:0446) and Implementation failure (BCSO:0437) from the RC-2.3 proposal |
-| `BCSOR_relations_rc3_additions.csv` | 25 new relations, BCSOR:101 to BCSOR:125 | 101 to 119 from RC-2.3 changes C089 to C106 (relations record authors asked for); 120 to 125 the modulation chain (binds, modulates, acts at, administered by route, transformed into, has exposure) |
-| `UBSRL_predicates_rc3.csv` | The 18 predicates with RC-2.3 corrections to P002, P003, P008, P017 and P018 | `../reports/RC-2.3_CHANGE_PROPOSAL.md` |
-| `class_overrides.csv` | Field changes to RC-2.2 classes (currently one: BCSO:0211 parent becomes Obligation) | RC-2.3 change C051 |
-| `scope.json` | `in_scope_through_tier`: the highest tier whose records all exist and pass | Raised by the graph owner after each wave |
+| File | What it holds |
+|---|---|
+| `BCSO_classes_v3.0.csv` | 880 classes: the 300 inherited from RC-2.2 (tier 0) plus 580 added here (tier 1: 122, tier 2: 353, tier 3: 105) |
+| `BCSOR_relations_v3.0.csv` | 126 relations: 100 inherited, 101 to 119 from the RC-2.3 change list, 120 to 125 the modulation chain, 126 `counteracts / counteracted by` |
+| `UBSRL_predicates_v3.0.csv` | the 18 predicates, with the RC-2.3 corrections applied |
+| `A_constraints_v3.0.csv` | the 60 A-axioms |
+| `CM_levels_v3.0.csv`, `TM_levels_v3.0.csv`, `Mapping_kinds_v3.0.csv` | carried forward unchanged |
+| `CHANGES_FROM_RC2.2.csv` | every difference from RC-2.2, one row per field: the change id, the old value, the new value and why |
+| `change_accounting.json` | each of the 124 RC-2.3 proposal items, as applied, already satisfied, or deferred |
+| `manifest-sha256.txt` | SHA-256 of every file above |
+| `source/` | what the release is built from (see below) |
 
-New modules: M20 Pharmacodynamics & Modulation, M21 Pharmacokinetics & Exposure,
-M22 Signalling & Neuromodulation, M23 Cognition & Learning, M24 Biological Organization & Function,
-M25 Defense, Immunity & Repair, M26 Population, Prevention & Functioning,
-M27 Knowledge Generation & Learning Systems, M28 Physical, Chemical & Information Foundations.
-The other new classes extend M01 to M19.
+The tables are **built, not hand-edited**:
 
-## Tiers and scope
+    python3 tools/build_release.py           # rebuild from the archive plus source/
+    python3 tools/build_release.py --check    # fail if the committed tables differ
 
-Tier 1 (122 classes) holds the hubs other classes hang from and the modulation chain
-(target, ligand, binding, efficacy, exposure, clearance, dose, response). Tier 2 (353) and
-Tier 3 (105) add breadth. Parent links never point to a higher tier than the child.
+The build refuses to apply two changes to the same cell, because the second would silently
+revert the first. That check caught three such collisions in this release.
 
-`BCSO_MAX_TIER` sets which tiers are in scope for one command; its default is the value in
-`scope.json`. An override that points at a new class applies only once that class is in scope.
-`BCSO_RELEASE=2.2` switches the layer off and reads RC-2.2 alone; under 2.2 the checker
-reports one expected difference (BCSO:0092 is no longer bound to P002, an RC-2.3 fix).
+## What `source/` holds
 
-## What this layer does not do
+| File | What it holds |
+|---|---|
+| `class_additions.csv` | the 580 added classes, with the reason each is needed, its non-biological translation note and the domain walk it came from |
+| `relation_additions.csv` | the 26 added relations, each naming the change it came from |
+| `predicate_edits_rc3.csv` | the corrected predicate table |
+| `class_overrides.csv` | a parent moved onto a class added here |
+| `rc23_applied.csv` | the field-level application of the 124-item RC-2.3 proposal: target, field, new value, status, rationale |
+| `scope.json` | how far down the tiers the tools currently read; `BCSO_MAX_TIER` overrides it |
 
-It does not change runtime code. Classes, relations and predicate texts are vocabulary
-and rules that the records and checker enforce; RT01 to RT14 use them only when code is written
-that reads them. See `../reports/RC3_RUNTIME_IMPACT.md` once Tier 1 is complete.
+## The RC-2.3 proposal, item by item
+
+124 items: **88 applied** here, **34 already satisfied** by a class, relation or predicate the
+release adds, **12 deferred**. The deferred ones, with the reason on the record in
+`source/rc23_applied.csv`:
+
+- `C033`, `C034` ask for upper-level parent classes (Disposition, Quality and the rest) that
+  the release does not register at all. Three applied changes point a parent at one of those
+  labels, so those parents are still unregistered nodes.
+- `C053` to `C058` ask for six classes the expansion did not add (Proposition, Belief state,
+  Vulnerability, Resource loss, Remission criterion, Unauthorized deviation). Each is still a
+  live gap named in the field 24 of the records that need it.
+- `C081` asks for Recovery horizon to be re-parented under Outcome horizon. The definition
+  change is applied; the parent move is not, because records and graph exports cite it.
+- `C107` asks for inverse readings on eight published relations. There is no column to put
+  them in, and writing them into the label turns 258 existing links into links whose
+  direction is no longer stated.
+- `C109` asks to narrow `maps to`, which 103 link lines use, about a third of them for a
+  correspondence that no other relation expresses.
+- `C124` asks for a direction rule that does not fit `starts at / ends at`, where both
+  readings run from subject to object.
+
+## What this release does not change
+
+No runtime code reads these tables. The records name which runtime component should consume a
+class, but that naming is the records' own; the repository holds no canonical RT01 to RT14
+list. Every class added here is at claim maturity CM0.

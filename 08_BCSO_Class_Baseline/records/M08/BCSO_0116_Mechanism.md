@@ -16,12 +16,12 @@ links:
 # BCSO:0116 Mechanism
 
 ## 1. Identity
-ID BCSO:0116, label Mechanism, module M08 Diagnostic Reasoning, frozen parent Process or relational structure.
-Frozen definition: "A causally organized set of entities and activities through which a phenomenon is produced under stated conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0116, label Mechanism, module M08 Diagnostic Reasoning, RC-3.0 parent Process or relational structure.
+RC-3.0 definition: "A causally organized set of entities and activities through which a phenomenon is produced under stated conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A process together with its organized participants: entities, activities and their organization. The frozen parent "Process or relational structure" is a disjunction, which fits the dual reading (the running process, or the standing organization that produces it), but leaves the category underdetermined for a given instance. [authoring judgment]
+A process together with its organized participants: entities, activities and their organization. The release parent "Process or relational structure" is a disjunction, which fits the dual reading (the running process, or the standing organization that produces it), but leaves the category underdetermined for a given instance. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a real causal organization in a named system: the arterial baroreflex (baroreceptors, afferent nerves, brainstem nuclei, sympathetic and vagal efferents, heart and arterioles) producing tachycardia and vasoconstriction when pressure falls; bleeding from a splenic laceration producing loss of circulating volume.
@@ -41,7 +41,7 @@ An instance is a real causal organization in a named system: the arterial barore
 - `entities[]`, `activities[]`, `organization` (graph or description), `phenomenon_ref`, `conditions[]`, `scale` (A53), `time_scale`, `evidence_refs[]`.
 
 ## 6. Connections
-- is_a Process or relational structure (frozen parent, upper level).
+- is_a Process or relational structure (release parent, upper level).
 - has part (BCSOR:001) BCSO:0003 Component: the participating entities.
 - has process (BCSOR:002) BCSO:0014 Process: its activities.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: the observable effects, for example hypotension and tachycardia.
@@ -85,7 +85,7 @@ A mechanism is a structured tuple M = (E, A, O, C), with entities E, activities 
 A `Mechanism` node in the system model with typed entity and activity references, an organization graph, conditions and scale. RT03 (ontology and profile resolver) stores it; RT05 (semantic validator) checks that a mechanism is invoked only inside its conditions; RT08 (planner) uses it to locate intervention targets. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0116 in its source basis; P018 takes the mechanism hypothesis BCSO:0114, not the mechanism itself.
+Not warranted: no release UBSRL predicate names BCSO:0116 in its source basis; P018 takes the mechanism hypothesis BCSO:0114, not the mechanism itself.
 
 ## 19. Executable check
 `validate_mechanism(m)` requires entities, activities, an organization, a produced phenomenon, conditions and a scale. It refuses a mechanism with no stated conditions (A31) and refuses an instance that lists only entities, with no activities, as a parts list rather than a mechanism.
@@ -114,7 +114,7 @@ If selectively blocking a declared activity of the mechanism (for example, baror
 - S6: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, ISBN 978-0-521-89560-6 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen parent "Process or relational structure" is a disjunction, not a single upper-level class; validators cannot type-check an instance against it without a profile choice. Mechanism sits in M08 Diagnostic Reasoning although it is a world-side class, not a reasoning object; Mechanism hypothesis BCSO:0114 is the reasoning object. No BCSOR relation lets a hypothesis point to the mechanism it proposes.
+The release parent "Process or relational structure" is a disjunction, not a single upper-level class; validators cannot type-check an instance against it without a profile choice. Mechanism sits in M08 Diagnostic Reasoning although it is a world-side class, not a reasoning object; Mechanism hypothesis BCSO:0114 is the reasoning object. No BCSOR relation lets a hypothesis point to the mechanism it proposes.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

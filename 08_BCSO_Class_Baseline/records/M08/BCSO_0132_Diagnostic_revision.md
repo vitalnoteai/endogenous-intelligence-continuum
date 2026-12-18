@@ -16,9 +16,9 @@ links:
 # BCSO:0132 Diagnostic revision
 
 ## 1. Identity
-ID BCSO:0132, label Diagnostic revision, module M08 Diagnostic Reasoning, frozen parent Process.
-Frozen definition: "Reassessment that changes the maintained hypothesis set, confidence, or diagnosis in response to new evidence or nonresponse."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0132, label Diagnostic revision, module M08 Diagnostic Reasoning, RC-3.0 parent Process.
+RC-3.0 definition: "Reassessment that changes the maintained hypothesis set, confidence, or diagnosis in response to new evidence or nonresponse."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: a reasoning act over time that takes a belief state and new evidence or a response and produces a changed differential, confidence or diagnosis. Parent Process fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a dated reassessment with a trigger and a change: "15:05: after t
 - `subject_ref`, `trigger` (new evidence | nonresponse | adverse response | out-of-window response | implementation failure), `trigger_refs[]`, `before_state_ref`, `after_state_ref`, `changes[]` (added, excluded, re-weighted, diagnosis changed), `reasoning`, `performed_by`, `authorized_by` where required, `time`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - responds to (BCSOR:020) BCSO:0150 Nonresponse and BCSO:0148 Observed response.
 - follows (BCSOR:044) BCSO:0120 Diagnostic result.
 - updates belief in (BCSOR:034) BCSO:0124 Diagnosis.
@@ -81,7 +81,7 @@ Not warranted: the time allowed between trigger and revision is profile-specific
 A `DiagnosticRevision` event raised by RT11 (monitor) when P017 fires or new evidence arrives, creating a new version of the differential and diagnosis. RT11 also opens a reassessment obligation on trigger and closes it only on a recorded revision or explicit justification; RT06 (event-sourced state store) stores before and after states; an automated revision proposal does not overwrite the authoritative diagnosis without required review (A33). [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): this process is what P017 requires. When nonresponse, adverse or paradoxical response, out-of-window response, implementation failure or material new evidence occurs, P017 returns TRUE and a revision of the maintained differential must follow. P017's frozen source names BCSO:0150 and BCSO:0114, not this class; the binding records the output role.
+- P017 ReassessmentRequired(response, window, Profile): this process is what P017 requires. When nonresponse, adverse or paradoxical response, out-of-window response, implementation failure or material new evidence occurs, P017 returns TRUE and a revision of the maintained differential must follow. P017's release source names BCSO:0150 and BCSO:0114, not this class; the binding records the output role.
 
 ## 19. Executable check
 `check_revision(z)` evaluates P017 for each recorded response against its expected window. It refuses to close a reassessment obligation without a recorded revision or an explicit justified decision not to revise, refuses a change in diagnosis with no trigger and reasoning recorded (A26), and refuses an automated revision that bypasses required human review (A33).
@@ -106,10 +106,10 @@ If enforced reassessment after nonresponse did not shorten the time to correct d
 - S3: Graber ML, Franklin N and Gordon R, 2005, Diagnostic error in internal medicine, Archives of Internal Medicine 165(13):1493 to 1499.
 - S4: Croskerry P, 2003, The importance of cognitive errors in diagnosis and strategies to minimize them, Academic Medicine 78(8):775 to 780.
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, ClinicalImpression and Condition resources.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
-P017 is the predicate that requires this process, but its frozen source basis names Nonresponse BCSO:0150 and Mechanism hypothesis BCSO:0114 rather than this class or Differential set BCSO:0115. The frozen definition lists "new evidence or nonresponse" as triggers while P017 also names adverse, paradoxical and out-of-window responses and implementation failure; this record follows P017's broader list.
+P017 is the predicate that requires this process, but its release source basis names Nonresponse BCSO:0150 and Mechanism hypothesis BCSO:0114 rather than this class or Differential set BCSO:0115. The release definition lists "new evidence or nonresponse" as triggers while P017 also names adverse, paradoxical and out-of-window responses and implementation failure; this record follows P017's broader list.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -101,7 +101,7 @@ If a drug classed as a strong CYP2D6 perpetrator did not raise the AUC of sensit
 - A34 Semantic determinacy: roles, pathway and strength class are typed so checkers can compute direction.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0416.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0416.
 - S2: US Food and Drug Administration, Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers (fda.gov); access date to confirm.
 - S3: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on drug metabolism and adrenergic antagonists; edition and page to confirm.
 - S4: Smith BS, Yogaratnam D, Levasseur-Franklin KE, Forni A and Fong J, 2012, Introduction to drug pharmacokinetics in the critically ill patient, Chest 141(5):1327 to 1336.

@@ -13,9 +13,9 @@ links:
 # BCSO:0171 Recovery debt
 
 ## 1. Identity
-ID BCSO:0171, label Recovery debt, module M10 Response, Recovery & Prevention, frozen parent Quality.
-Frozen definition: "Residual restoration work or vulnerability that remains after apparent functional normalization, expressed only where a target-domain profile defines measurable criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0171, label Recovery debt, module M10 Response, Recovery & Prevention, RC-3.0 parent Quality.
+RC-3.0 definition: "Residual restoration work or vulnerability that remains after apparent functional normalization, expressed only where a target-domain profile defines measurable criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the system after apparent normalization: restoration still owed, or vulnerability still present. Parent Quality fits. The definition makes existence conditional on a profile, which is unusual for a quality (field 24). [authoring judgment]
@@ -36,7 +36,7 @@ An instance requires apparent functional normalization, a profile-defined measur
 - `headline_function_ref`, `profile_ref`, `criteria[]` with unit, `magnitude` per criterion, `assessed_at` (A02), `expected_repayment_horizon`, `recovery_reserve_ref`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: required by the definition.
 - contributes to (BCSOR:025) BCSO:0163 Recurrence risk.
 - moderated by (BCSOR:027) BCSO:0069 Adaptive burden: longer or deeper compensation leaves more to repay.
@@ -101,11 +101,11 @@ If patients with positive recovery debt by the profile's criteria at apparent no
 - S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2):113 to 122, doi:10.1097/SHK.0b013e3181b8569d (review); verified 2026-12-18.
 - S3: Dunham CM, Siegel JH, Weireter L et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2):231 to 243, doi:10.1097/00003246-199102000-00020 (canine model); verified 2026-12-18.
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: making a quality's existence conditional on a profile ("expressed only where a target-domain profile defines measurable criteria") mixes ontology with profile governance; the record treats "not applicable" as distinct from zero. P010 does not name this class though it is the clearest input to ApparentRecovery. There is no relation saying a recovery process repays recovery debt or that recovery reserve pays it.
+Release finding (inherited from RC-2.2): making a quality's existence conditional on a profile ("expressed only where a target-domain profile defines measurable criteria") mixes ontology with profile governance; the record treats "not applicable" as distinct from zero. P010 does not name this class though it is the clearest input to ApparentRecovery. There is no relation saying a recovery process repays recovery debt or that recovery reserve pays it.
 Source check 2026-12-18: S3 (Dunham 1991) is a canine model, not a clinical study; the clinical claim now rests on S4 alone and the lactate-clearance timing is authoring judgment. S1 title corrected (no "in dogs" in the published title). S2 restated to its abstract and graded low.
 
 ## 25. Status and claim maturity

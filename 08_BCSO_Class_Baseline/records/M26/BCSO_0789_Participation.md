@@ -103,7 +103,7 @@ If participation measures added nothing beyond activity and impairment measures 
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; definitions of participation, activities and participation chapters (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
 - S3: Üstün TB et al. (eds), 2010, Measuring Health and Disability: Manual for WHO Disability Assessment Schedule (WHODAS 2.0), Geneva: WHO; domain 6 participation (item count to confirm).
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P009, P010.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P009, P010.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0173 Role partly fits; participation is involvement realized through roles, not the role itself, so a reasoner would wrongly infer that holding a role is participating. A parent "Process" or a quality of involvement would fit better. No relation links participation to Participation restriction BCSO:0776 as its shortfall; wished relation "shortfall of" (or "restricts involvement in", as the Tier 1 record asked). Wanted link from Rehabilitation BCSO:0159: BCSOR:039 targets BCSO:0789, which this record cannot add. The ICF uses one list for activities and participation; a profile must say which d codes it reads as participation.

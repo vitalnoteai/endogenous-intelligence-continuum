@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0561, label Functional antagonism, module M20 Pharmacodynamics & Modulation, release parent BCSO:0551 Pharmacological antagonism.
 Release definition (RC-3.0 draft, Tier 3): "Reduction of an agonist's response by an agent acting on another target in the same cell or system that opposes it through shared downstream signalling, or by agonist-induced target loss."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A relation between two agents' effects, realised in a convergence point downstream of two distinct binding events, or in the loss of a target population. It inherits from Pharmacological antagonism BCSO:0551. The definition joins two mechanisms under one label, which the record keeps separate throughout (see field 24). [authoring judgment]
@@ -115,7 +115,7 @@ If an agent said to antagonise functionally were shown to bind the agonist's own
 - S4: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58; cited for the signature that distinguishes a depressed maximum from a parallel shift.
 - S5: Global Initiative for Asthma, 2024, Global Strategy for Asthma Management and Prevention, available from ginasthma.org; cited for reliever bronchodilator use; report not opened in this session, graded moderate.
 - S6: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P002, P003, P017 and P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002, P003, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition joins two mechanisms, downstream convergence and agonist-induced target loss, under one class. They differ in everything a runtime cares about: surmountability, time course, what reverses them, and which measurement distinguishes them. The record keeps them as a required `form` attribute, but two classes would be cleaner and a later release should consider splitting them. Second finding: the boundary with Physiological antagonism BCSO:0553 is drawn in the definition by "in the same cell or system", and "system" is wide enough to swallow the distinction; this record uses locality of the convergence node as the operational test and records that this is authoring judgment rather than a release decision. Third: the target-loss form is mediated by Desensitization BCSO:0328, a regulatory process in M05, so an antagonism class depends on a homeostatic class; the BCSOR:026 link carries this but the direction of benefit (here the loss is the therapeutic mechanism, not a failure) is not expressible in any relation in this release. Fourth: no relation expresses "converges on", which is the actual topology of the convergence form; BCSOR:026 mediated by and BCSOR:111 inhibits together approximate it.

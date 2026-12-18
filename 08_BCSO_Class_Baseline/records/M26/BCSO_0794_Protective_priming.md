@@ -108,7 +108,7 @@ If primed systems became infected or failed on later exposure to the matched thr
 - S2: Centers for Disease Control and Prevention, Epidemiology and Prevention of Vaccine-Preventable Diseases (the Pink Book), 14th edition, 2021, chapters on measles and tetanus (pages to confirm).
 - S3: Madry A, Makelov A, Schmidt L, Tsipras D and Vladu A, 2018, Towards deep learning models resistant to adversarial attacks, International Conference on Learning Representations (ICLR).
 - S4: Fine P, Eames K and Heymann DL, 2011, "Herd immunity": a rough guide, Clinical Infectious Diseases 52(7):911 to 916.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007.
 
 ## 24. Known gaps and limitations
 Release finding: under parent Primary prevention (before onset), post-exposure priming (rabies post-exposure vaccination, tetanus toxoid after a wound) sits on the boundary: exposure has happened but the condition has not begun. The record treats onset of the condition, not exposure, as the boundary, which keeps it primary; the definition should say so. The definition's "non-harmful" is too strong: priming has known adverse effects; "attenuated, with acceptable harm" would be accurate. Targets Adaptive defense (BCSOR:039) is used because no relation says "induces" (intervention to a disposition it creates); a wished relation is "induces / induced by". The route link applies BCSOR:123, declared for administration events, to the intervention as a whole.

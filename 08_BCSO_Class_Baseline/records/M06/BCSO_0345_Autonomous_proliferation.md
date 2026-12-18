@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0345, label Autonomous proliferation, module M06 Dysfunction & Pathology, release parent BCSO:0081 Pathological process, tier 2.
 Release definition (RC-3.0 draft): "Pathological process in which a component replicates independent of system-level growth signals and restraints."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: replication of a component population whose rate no longer depends on the system's growth signals and restraints. Parent Pathological process BCSO:0081 fits: it produces and propagates dysfunction. [authoring judgment]

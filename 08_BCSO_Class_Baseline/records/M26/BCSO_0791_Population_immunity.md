@@ -106,7 +106,7 @@ If populations with protected shares well above 1 − 1/R0 still sustained long 
 ## 23. Source register
 - S1: Fine P, Eames K and Heymann DL, 2011, "Herd immunity": a rough guide, Clinical Infectious Diseases 52(7):911 to 916.
 - S2: Anderson RM and May RM, 1991, Infectious Diseases of Humans: Dynamics and Control, Oxford University Press (page to confirm).
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012.
 
 ## 24. Known gaps and limitations
 The definition names "protected members" but not the mechanism; non-immune protection (behaviour, isolation) also lowers R_eff, and the class could be read to include it. The label "immunity" suggests immune mechanisms, while the non-biological translation is about any protection. BCSOR:027 moderated by is the closest available relation to Reproduction number; wished relation "threshold defined by". The threshold is a Tipping point BCSO:0285, which no relation lets this record name.

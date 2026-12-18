@@ -13,9 +13,9 @@ links:
 # BCSO:0038 Adaptive control
 
 ## 1. Identity
-ID BCSO:0038, label Adaptive control, module M03 Regulation & Control, frozen parent Control process.
-Frozen definition: "Control in which policy, parameters, or model are modified in response to changing dynamics or evidence."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0038, label Adaptive control, module M03 Regulation & Control, RC-3.0 parent Control process.
+RC-3.0 definition: "Control in which policy, parameters, or model are modified in response to changing dynamics or evidence."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A control process that changes the controller. Parent "Control process" is upper level. [authoring judgment]
@@ -33,7 +33,7 @@ A control process that changes the controller. Parent "Control process" is upper
 - `controller_ref`, `adapted_element` (policy, gain or model), `trigger`, `rate`, `bounds`, `governance` (A33).
 
 ## 6. Connections
-- is_a Control process (frozen parent, upper level).
+- is_a Control process (release parent, upper level).
 - targets (BCSOR:039) BCSO:0031 Controller: the controller's gains, policy or model are what is changed.
 - responds to (BCSOR:020) BCSO:0064 Adaptation: changed system dynamics trigger it.
 - updates belief in (BCSOR:034) BCSO:0117 Causal model: the controller's internal model is revised.
@@ -72,7 +72,7 @@ Not warranted: adaptation rates and bounds are specific to each adaptive loop, a
 A governed `ModelUpdate` event: RT07 proposes changes to models or gains, RT09 and the authority gate approve them (A33), RT06 versions them, RT12 can replay decisions with the old and new controller. The runtime never adapts its own policy silently. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Adaptive control; P014 VersionClosed requires that adapted model versions are resolvable.
+Not warranted: no release predicate names Adaptive control; P014 VersionClosed requires that adapted model versions are resolvable.
 
 ## 19. Executable check
 `propose_adaptation(controller, change)` refuses changes without a trigger, bounds or an approving authority where governance requires one.

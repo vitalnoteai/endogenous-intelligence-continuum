@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0362, label Incidental finding, module M07 Observation & Evidence, release parent BCSO:0098 Finding, tier 2.
 Release definition (RC-3.0 draft): "A finding unrelated to the diagnostic question that motivated the observation act which produced it."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact (a finding) picked out by its relation to the purpose of the act that produced it. Parent Finding fits. Incidentality is purpose-relative, not a property of the lesion. [authoring judgment]

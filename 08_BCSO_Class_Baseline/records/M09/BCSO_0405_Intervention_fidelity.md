@@ -98,11 +98,11 @@ If measured fidelity on a dimension (dose, timing) did not relate to exposure or
 - A26 Audit reconstructability: delivery events must be reconstructable.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0405.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0405.
 - S2: Carroll C, Patterson M, Wood S, Booth A, Rick J and Balain S, 2007, A conceptual framework for implementation fidelity, Implementation Science 2:40.
 - S3: Bellg AJ, Borrelli B, Resnick B et al., 2004, Enhancing treatment fidelity in health behavior change studies: best practices and recommendations from the NIH Behavior Change Consortium, Health Psychology 23(5):443 to 451.
 - S4: Smith MD and Maani CV, Norepinephrine, StatPearls, NCBI Bookshelf NBK537259, Treasure Island (FL): StatPearls Publishing; update year to confirm.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P017.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
 Release finding: as for Adherence BCSO:0400, no relation means "assessed against a specification"; BCSOR:008 has target is used. The why_needed draft [S1, high] is right that this class separates specified from delivered dose. The Tier 2 class Exposure monitoring BCSO:0599 would be the measurement process for the dose dimension (wanted link: BCSOR:010 sensed by BCSO:0599, Tier 2). The boundary with Adherence depends on who delivers; self-administration by a patient in hospital is a grey zone the profile must settle.

@@ -104,10 +104,10 @@ If responses observed during windows flagged as implementation failure predicted
 - A26 Audit reconstructability: delivered and specified values are reconstructable.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0437 (why_needed: RC-2.3 change C052).
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0437 (why_needed: RC-2.3 change C052).
 - S2: Kumar A, Roberts D, Wood KE et al., 2006, Duration of hypotension before initiation of effective antimicrobial therapy is the critical determinant of survival in human septic shock, Critical Care Medicine 34(6):1589 to 1596.
 - S3: Smith MD and Maani CV, Norepinephrine, StatPearls, NCBI Bookshelf NBK537259, Treasure Island (FL): StatPearls Publishing; update year to confirm.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P017 and P018.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P017 and P018.
 - S5: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 
 ## 24. Known gaps and limitations

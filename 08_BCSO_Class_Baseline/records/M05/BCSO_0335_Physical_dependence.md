@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0335, label Physical dependence, module M05 Stress, Adaptation & Compensation, release parent Disposition (upper level), tier 2.
 Release definition (RC-3.0 draft): "A disposition in which adaptation to an agent makes its continued presence necessary for normal function, revealed by withdrawal on removal."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A disposition, as the release parent states: a latent property of a system that is realized only when the agent is removed or reduced. Before removal it is inferred from exposure history and from counter-adaptive changes, not observed; this is why the definition pairs the disposition with its realizing event. [authoring judgment]

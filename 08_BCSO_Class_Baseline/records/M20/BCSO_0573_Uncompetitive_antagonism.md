@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0573, label Uncompetitive antagonism, module M20 Pharmacodynamics & Modulation, release parent BCSO:0551 Pharmacological antagonism.
 Release definition (RC-3.0 draft, Tier 3): "Antagonism requiring prior agonist activation of the target, so that block grows with agonist activity (use-dependence)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A relation realised in binding to a state of the target that only agonist activation creates. It inherits from Pharmacological antagonism BCSO:0551 and is the one subclass whose magnitude rises rather than falls as agonist concentration rises, which inverts the usual surmountability reasoning. [authoring judgment]
@@ -118,7 +118,7 @@ If an antagonist said to act uncompetitively produced its full block after pre-i
 - S5: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter on the heart and antiarrhythmic agents, including the limits of class I agents after myocardial infarction (chapter and page to confirm); not opened in this session, graded moderate.
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58; cited for the competitive statistic this class inverts.
 - S7: Copeland RA, Pompliano DL and Meek TD, 2006, Drug-target residence time and its implications for lead optimization, Nature Reviews Drug Discovery 5(9):730 to 739.
-- S8: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P017 and P018.
+- S8: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says "requiring prior agonist activation", which excludes the voltage-activated case, where depolarisation rather than an agonist opens the target, although local anaesthetic and antiarrhythmic use-dependent block is the largest clinical instance of the same mechanism; the record treats activation as the general condition and notes that the definition's wording is narrower than its own examples require. Second finding: the term "uncompetitive" is used in enzymology for an inhibitor binding only the enzyme-substrate complex, which is the same formal idea but a different field's usage, and nothing in the release distinguishes them; a reader coming from enzyme kinetics will find the receptor usage familiar but the examples unexpected. Third: potency in this class is protocol-defined, and the release has no class for an activity or stimulation regime, so it lives here as a required attribute; without it, stored blocking constants are not comparable. Fourth: BCSOR:045 requires prior completion of is used for the activation precondition, which is a reasonable fit for a relation whose declared use is intervention sequencing, but there is no relation expressing "binds only the activated state", so the state dependence that defines the class is carried in the attributes and in field 6 rather than in any link.

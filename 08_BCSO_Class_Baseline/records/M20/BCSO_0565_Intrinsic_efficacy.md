@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0565, label Intrinsic efficacy, module M20 Pharmacodynamics & Modulation, release parent BCSO:0521 Efficacy.
 Release definition (RC-3.0 draft, Tier 3): "Efficacy as a system-independent property of a ligand-target pair: the stimulus generated per occupied target (Furchgott)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A disposition of a ligand-target pair, inherited from Efficacy BCSO:0521, with the system term divided out: it is the per-target quantity that remains when receptor number and downstream gain are removed. The parent fits, and the subclass relation is the whole point of the class. [authoring judgment]
@@ -115,7 +115,7 @@ If a ligand's per-target stimulus, derived by the inactivation method in several
 - S4: Furchgott RF, 1966, The use of beta-haloalkylamines in the differentiation of receptors and in the determination of dissociation constants of receptor-agonist complexes, Advances in Drug Research 3:21 to 55; page range not independently verified, graded moderate.
 - S5: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S6: Kenakin T, 2011, Functional selectivity and biased receptor signaling, Journal of Pharmacology and Experimental Therapeutics 336(2):296 to 302; cited for pathway-dependence of per-target stimulus; pages not independently verified.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P012 and P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P012 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition calls the quantity "system-independent" without qualification, but independence holds only within the transduction step and pathway it was derived under; a biased ligand has a different per-target stimulus on each pathway at one target, so the definition overstates transportability and this record restricts it in field 9 and in the executable check. Second finding: the definition attributes the concept to Furchgott but the literature carries at least three incompatible normalisations (Stephenson's e, Furchgott's epsilon, relative measures), and nothing in the release obliges a record to say which it holds; A34 and the required attributes do that work here. Third: the class is Tier 3 while Efficacy BCSO:0521, its parent, is Tier 1, so the Tier 1 record had to state the transportable version as a wanted link and cannot link to it; the lead will add BCSOR:001 from BCSO:0521 afterwards. Fourth: BCSOR:112 tests / tested by is used for the Furchgott method with Irreversible antagonism BCSO:0542 as the instrument, which stretches a relation whose declared domain is planned processes and diagnostic tests; a relation "measured by method" would be cleaner, and no such relation exists in this release.

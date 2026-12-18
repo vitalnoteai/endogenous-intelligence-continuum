@@ -105,12 +105,12 @@ If interventions with a monitoring plan meeting these conditions had no fewer mi
 - A24 Handoff sufficiency: the monitoring plan is part of what a handoff must transfer.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0406.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0406.
 - S2: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S3: Hernández G, Ospina-Tascón GA, Damiani LP et al., 2019, Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock: the ANDROMEDA-SHOCK randomized clinical trial, JAMA 321(7):654 to 664.
 - S4: Smith MD and Maani CV, Norepinephrine, StatPearls, NCBI Bookshelf NBK537259, Treasure Island (FL): StatPearls Publishing; update year to confirm.
 - S5: Glasziou P, Irwig L and Mant D, 2005, Monitoring in chronic disease: a rational approach, BMJ 330(7492):644 to 648.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P016 and P017.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P016 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition includes "responsible roles", but no relation links a plan item to the role responsible for it; BCSOR:054 performed by and BCSOR:053 authorized by are for actions. A relation "assigns responsibility to" would help. The why_needed draft [S1, high] cites Glasziou's monitoring phases, which field 11 uses. Wanted link: Exposure monitoring BCSO:0599 (Tier 2) as a member of plans for drugs with level monitoring (BCSOR:118 has member BCSO:0599, Tier 2).

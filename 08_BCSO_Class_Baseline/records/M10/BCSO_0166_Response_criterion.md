@@ -14,9 +14,9 @@ links:
 # BCSO:0166 Response criterion
 
 ## 1. Identity
-ID BCSO:0166, label Response criterion, module M10 Response, Recovery & Prevention, frozen parent Information content entity.
-Frozen definition: "Defined measurement or state change used to judge intervention response."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0166, label Response criterion, module M10 Response, Recovery & Prevention, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Defined measurement or state change used to judge intervention response."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a decision rule applied to observed responses. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names a variable, a required change (absolute or relative), a window
 - `variable_ref`, `procedure_ref`, `change_type` (absolute, relative, category), `threshold` with unit (A43), `window`, `intervention_class`, `profile_ref`, `version`, `source`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has state variable (BCSOR:007) BCSO:0017 State variable: stroke volume, MAP, heart rate.
 - has boundary condition (BCSOR:066) BCSO:0230 Observation window.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure.
@@ -81,7 +81,7 @@ RC = (v, π, g, θ, W): variable v, procedure π, change function g (for example
 A versioned `ResponseCriterion` in the domain profile. RT04 (type and unit checker) checks unit compatibility between criterion and observation; RT05 (semantic validator) evaluates observed responses against it, refuses criteria authored after the observation, and refuses heart-rate-only criteria for haemorrhage response [S5, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Response criterion in its source basis. It is the yardstick for P017 ReassessmentRequired, which fires on nonresponse or out-of-window response, both defined against a criterion [S6, high]. [authoring judgment]
+No release predicate names Response criterion in its source basis. It is the yardstick for P017 ReassessmentRequired, which fires on nonresponse or out-of-window response, both defined against a criterion [S6, high]. [authoring judgment]
 
 ## 19. Executable check
 `response_criterion(variable, procedure, threshold, unit, window)` refuses a criterion with no unit, no window, a threshold smaller than the procedure's least significant change, or a creation time later than the first observation it is applied to.
@@ -105,11 +105,11 @@ If patients meeting the criterion do no better on the outcome the intervention a
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), Table 3-2 and section on patterns of patient response to initial fluid resuscitation; specific page not verified; verified 2026-12-18.
 - S3: Monnet X, Marik PE and Teboul JL, 2016, Prediction of fluid responsiveness: an update, Annals of Intensive Care 6:111.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
-The definition says "measurement or state change", which admits criteria on absolute state as well as change; profiles should say which. The ATLS categories are qualitative and need operational thresholds before they can be executed. No frozen relation links a criterion to the expected response it operationalizes.
+The definition says "measurement or state change", which admits criteria on absolute state as well as change; profiles should say which. The ATLS categories are qualitative and need operational thresholds before they can be executed. No release relation links a criterion to the expected response it operationalizes.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

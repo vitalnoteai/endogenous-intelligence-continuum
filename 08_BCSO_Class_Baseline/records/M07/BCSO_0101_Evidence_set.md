@@ -15,9 +15,9 @@ links:
 # BCSO:0101 Evidence set
 
 ## 1. Identity
-ID BCSO:0101, label Evidence set, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "A declared collection of evidence items used together for a reasoning task."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0101, label Evidence set, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared collection of evidence items used together for a reasoning task."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a declared collection with a purpose. Parent fits. The set is more than a list because its declaration names the task and the selection rule. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a named set of items bound to one reasoning task: "massive transf
 - `members[]` (evidence items), `task_ref` (question, decision or proposed action), `selection_rule` (what was sought and what was excluded), `assembled_by`, `assembled_at` (A02), `policy_ref` (BCSO:0179), `missing[]` (expected items not present, BCSO:0105), `conflicts[]` (BCSO:0106), `dependence_groups`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0100 Evidence item: the members.
 - evidence for (BCSOR:029) BCSO:0113 Hypothesis: the combined set supports, for example, the hypothesis that massive transfusion will be needed.
 - discriminates among (BCSOR:035) BCSO:0115 Differential set: haemorrhagic versus obstructive versus neurogenic shock.
@@ -82,7 +82,7 @@ E = (M, T, ρ, t, Π) with members M, task T, selection rule ρ, assembly time t
 An `EvidenceSet` object in RT06 (event-sourced state store), versioned at each assembly. RT05 (semantic validator) evaluates P006 EvidenceSufficient over it against the policy resolved by RT03 (ontology and profile resolver). RT09 (assurance kernel) uses the P006 result when gating consequence-bearing actions; an insufficient or UNKNOWN set leads to P016 abstention or escalation. [S2, high] [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): this class is the E argument. The predicate tests that required evidence exists and meets profile freshness, scope, provenance, integrity, independence and uncertainty policy for the use; its frozen source basis names BCSO:0101 [S2, high].
+- P006 EvidenceSufficient(E, Use, Profile): this class is the E argument. The predicate tests that required evidence exists and meets profile freshness, scope, provenance, integrity, independence and uncertainty policy for the use; its release source basis names BCSO:0101 [S2, high].
 - P016 SafeAbstentionRequired takes an insufficient result of P006 as one of its triggers, so this class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
@@ -102,11 +102,11 @@ If decisions taken on sets judged sufficient by the declared policy performed no
 
 ## 23. Source register
 - S1: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
-- S2: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
+- S2: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P016.
 - S3: American College of Surgeons Trauma Quality Improvement Program, 2014 (released October 2014), ACS TQIP Massive Transfusion in Trauma Guidelines, American College of Surgeons, Chicago; Triggers for Initiating Massive Transfusion, p. 4; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P006's source basis names this class but the predicate's semantics (freshness, provenance, independence) are equally about Evidence sufficiency BCSO:0103, Freshness BCSO:0110 and Provenance record BCSO:0109, which it does not name. The frozen relation set has no relation from a set to the task or decision it serves; BCSOR:040 justified by points the other way, from decision to rationale, and must be written on the decision's record.
+Release finding (inherited from RC-2.2): P006's source basis names this class but the predicate's semantics (freshness, provenance, independence) are equally about Evidence sufficiency BCSO:0103, Freshness BCSO:0110 and Provenance record BCSO:0109, which it does not name. The release relation set has no relation from a set to the task or decision it serves; BCSOR:040 justified by points the other way, from decision to rationale, and must be written on the decision's record.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

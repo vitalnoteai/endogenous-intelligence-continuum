@@ -45,7 +45,7 @@ An instance names the informant, the questioner, the questions, the channel, the
 - `informant_ref` with relation to the subject (self, proxy, professional, record), `questioner_ref`, `question_set_ref` or instrument with version, `channel` (face to face, telephone, written, interpreted), `time_of_act` and `reference_period` of the content, `reliability_assessment` with its basis, `language` and interpretation used, `result_record_ref`, `missingness` where a question was not answerable (BCSO:0105).
 
 ## 6. Connections
-- is_a BCSO:0236 Observation act (frozen parent, M15).
+- is_a BCSO:0236 Observation act (release parent, M15).
 - observes (BCSOR:074) BCSO:0190 Symptom: experienced states are reachable by no other observation act, which is this class's principal justification.
 - has result (BCSOR:075) BCSO:0096 Observation record: the answer is a record, distinct from the state it reports (A03, A41).
 - uses procedure (BCSOR:076) BCSO:0244 Measurement procedure: the question set and its administration, whose variation changes the result (A44).
@@ -111,7 +111,7 @@ If recorded histories obtained from proxies agreed with self-reports as closely 
 - A13 Provenance requirement: informant, questioner, channel and time are the provenance a high-consequence inference from a report needs.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0478.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0478.
 - S2: Hampton JR, Harrison MJ, Mitchell JR, Prichard JS and Seymour C, 1975, Relative contributions of history-taking, physical examination, and laboratory investigation to diagnosis and management of medical outpatients, BMJ 2(5969):486 to 489.
 - S3: Streiner DL, Norman GR and Cairney J, 2015, Health Measurement Scales: A Practical Guide to Their Development and Use, 5th edition, Oxford University Press; chapters on question wording and reliability, page to confirm.
 - S4: Coughlin SS, 1990, Recall bias in epidemiologic studies, Journal of Clinical Epidemiology 43(1):87 to 91.

@@ -15,9 +15,9 @@ links:
 # BCSO:0099 Indicator
 
 ## 1. Identity
-ID BCSO:0099, label Indicator, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "A variable or pattern used as evidence about a state, mechanism, risk, or outcome."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0099, label Indicator, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A variable or pattern used as evidence about a state, mechanism, risk, or outcome."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a declared variable or pattern with an evidential use. Parent fits. The indicator is the definition (shock index = heart rate / systolic pressure); its values arrive in measurement records. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a named variable or pattern together with what it is evidence abo
 - `definition` (formula or pattern rule), `inputs[]` (state variables), `target` (state, mechanism, risk or outcome), `direction`, `thresholds` with their source population (A45), `scale`, `performance` (sensitivity, specificity or calibration where known), `validity_profile` (population and setting), `time` window.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - evidence for (BCSOR:029) BCSO:0113 Hypothesis: a shock index of 1.2 supports the hypothesis of significant haemorrhage.
 - discriminates among (BCSOR:035) BCSO:0115 Differential set: lactate with a normal pressure separates occult hypoperfusion from simple tachycardia.
 - sensed by (BCSOR:010) BCSO:0029 Sensor: ECG and cuff supply the shock index inputs.
@@ -85,7 +85,7 @@ I(t) = g(x₁(t), …, x_k(t)) over input state variables; evidential strength f
 An `Indicator` definition in RT03 (ontology and profile resolver), with its formula, inputs, thresholds and validity population. RT05 (semantic validator) computes values from measurement records and refuses to evaluate an indicator outside its declared validity profile without a flag. RT08 (planner) may not choose an action whose only rationale is moving an indicator (P018). RT11 (monitor) tracks indicator trends. [authoring judgment]
 
 ## 18. Predicate roles
-- P018 MechanismMatched(intervention, hypothesis, Profile): its last clause, "proxy improvement alone is insufficient", takes indicators as the proxy; an intervention justified only by moving an indicator fails P018 [S7, high]. The frozen source basis of P018 names BCSO:0133 and BCSO:0114, not this class, so the binding is by role.
+- P018 MechanismMatched(intervention, hypothesis, Profile): its last clause, "proxy improvement alone is insufficient", takes indicators as the proxy; an intervention justified only by moving an indicator fails P018 [S7, high]. The release source basis of P018 names BCSO:0133 and BCSO:0114, not this class, so the binding is by role.
 
 ## 19. Executable check
 `evaluate_indicator(i, records, profile)` refuses to compute when any input lacks a unit or time, refuses to apply a threshold validated in another population unless the profile declares it transportable, and refuses to set a state variable from an indicator value alone (A03).
@@ -110,10 +110,10 @@ If, in the declared validity population, the indicator's value did not differ be
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S5: Hernández G et al., 2019, Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock: the ANDROMEDA-SHOCK randomized clinical trial, JAMA 321(7):654 to 664.
 - S6: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
-The frozen definition does not say whether an indicator is the variable or its value; this record takes it as the declared variable and leaves values to measurement records. The frozen relation set has no "proxy for" or "indicator of" relation that would link an indicator to the specific state it stands for; evidence for (BCSOR:029) targets a hypothesis, not a state, so the link to state is indirect.
+The release definition does not say whether an indicator is the variable or its value; this record takes it as the declared variable and leaves values to measurement records. The release relation set has no "proxy for" or "indicator of" relation that would link an indicator to the specific state it stands for; evidence for (BCSOR:029) targets a hypothesis, not a state, so the link to state is indirect.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

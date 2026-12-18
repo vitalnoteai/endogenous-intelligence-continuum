@@ -15,9 +15,9 @@ links:
 # BCSO:0071 Overload
 
 ## 1. Identity
-ID BCSO:0071, label Overload, module M05 Stress, Adaptation & Compensation, frozen parent System state.
-Frozen definition: "Condition in which demand or burden exceeds feasible capacity for the required function or time horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0071, label Overload, module M05 Stress, Adaptation & Compensation, RC-3.0 parent System state.
+RC-3.0 definition: "Condition in which demand or burden exceeds feasible capacity for the required function or time horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed system state defined by a comparison: demand or burden above feasible capacity. Parent System state fits. [authoring judgment]
@@ -36,7 +36,7 @@ A time-indexed system state defined by a comparison: demand or burden above feas
 - `function_ref`, `demand` with unit, `capacity` with unit, `horizon`, `time` (A02), `ratio` demand/capacity.
 
 ## 6. Connections
-- is_a System state (frozen parent, in M02 as BCSO:0016).
+- is_a System state (release parent, in M02 as BCSO:0016).
 - has state variable (BCSOR:007) BCSO:0052 Demand: tissue oxygen demand.
 - has state variable (BCSOR:007) BCSO:0048 Capacity: oxygen delivery achievable with the remaining volume and haemoglobin.
 - persists for (BCSOR:070) BCSO:0222 Duration: brief overload is absorbed by stores; sustained overload is not.
@@ -78,7 +78,7 @@ Overload(t, H) iff ∫_t^{t+H} D(τ) dτ > ∫_t^{t+H} C_feasible(τ) dτ, or po
 A derived state flag per function from demand and capacity estimates with uncertainty, evaluated over the profile horizon. RT05 raises it; RT11 opens an obligation to reduce demand or restore capacity. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names overload; it is a precursor to the reserve and viability terms of P003 and P001.
+Not warranted: no release predicate names overload; it is a precursor to the reserve and viability terms of P003 and P001.
 
 ## 19. Executable check
 `overload(demand, capacity, horizon)` returns TRUE, FALSE or UNKNOWN. It refuses comparison when demand and capacity have incompatible units (A43) or when no horizon is declared.

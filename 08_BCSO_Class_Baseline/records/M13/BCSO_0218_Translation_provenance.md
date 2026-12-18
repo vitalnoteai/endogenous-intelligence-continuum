@@ -4,7 +4,7 @@ label: Translation provenance
 module: M13
 parent: Provenance record
 constraints: A13, A26, A35
-predicates: none
+predicates: P013, P014
 links:
   - BCSOR:054 BCSO:0172 | performed by: the mapping and each transformation were performed by a named mapper agent, human or automated
   - BCSOR:060 BCSO:0182 | recorded in: provenance entries are written into the governed audit trail
@@ -12,16 +12,16 @@ links:
 # BCSO:0218 Translation provenance
 
 ## 1. Identity
-ID BCSO:0218, label Translation provenance, module M13 Translation, frozen parent Provenance record.
-Frozen definition: "Record of source concepts, target concepts, mapper, evidence, transformations, version, and validation history for a translation mapping."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0218, label Translation provenance, module M13 Translation, RC-3.0 parent Provenance record.
+RC-3.0 definition: "Record of source concepts, target concepts, mapper, evidence, transformations, version, and validation history for a translation mapping."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a provenance record specialized to translation mappings. Parent Provenance record BCSO:0109 fits. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the full history of one translation mapping: source and target concepts with versions, who mapped it, on what evidence, by what transformations, and every validation event since.
-- Provenance record BCSO:0109: the general class for any information. This class requires the seven translation-specific elements of the frozen definition.
+- Provenance record BCSO:0109: the general class for any information. This class requires the seven translation-specific elements of the release definition.
 - Audit trail BCSO:0182: the record of governed decisions and actions across the system. Translation provenance feeds it; an audit trail entry may cite a mapping's provenance.
 - Clinical-to-administrative trace BCSO:0204: provenance from clinical evidence to administrative artifacts within healthcare; translation provenance covers bioclinical to neutral or target-domain mappings.
 - Translation mapping BCSO:0205: the claim; provenance is the history of the claim.
@@ -37,7 +37,7 @@ An instance is the full history of one translation mapping: source and target co
 - `mapping_ref`, `source_concepts[]` with versions, `target_concepts[]` with versions, `mapper` (agent and role), `method` (manual curation, lexical matching, model-derived), `evidence_refs[]`, `transformations[]` (each with tool and version), `mapping_version`, `validation_history[]` (obligation, result, date), `created_at` and `updated_at` (A02), integrity hash.
 
 ## 6. Connections
-- is_a Provenance record (frozen parent, BCSO:0109 in M07).
+- is_a Provenance record (release parent, BCSO:0109 in M07).
 - performed by (BCSOR:054) BCSO:0172 Agent: the curator, or the automated matcher with its version.
 - recorded in (BCSOR:060) BCSO:0182 Audit trail: provenance entries become part of the governed audit record.
 - Incoming: Translation mapping BCSO:0205 and Domain realization BCSO:0210 have provenance (BCSOR:031); Mapping type BCSO:0206, Validation obligation BCSO:0211, Translation loss BCSO:0214 and Semantic drift BCSO:0215 are recorded in it (BCSOR:060).
@@ -76,7 +76,9 @@ Not warranted: provenance has required elements but no numeric parameters with m
 A `TranslationProvenance` stream in RT06 (event-sourced state store), linked to the mapping and to the audit trail. RT05 (semantic validator) refuses a mapping whose provenance lacks a required element. RT12 uses it to replay decisions (P013) and RT03 (ontology and profile resolver) resolves its version references (P014). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Translation provenance. P013 ReplayValid and P014 VersionClosed require pinned, resolvable mapping versions, which this record supplies, and P012 MappingEntitled reads validation history, which it holds; so it is an indirect input to all three [S1, high].
+- P013 ReplayValid(trace, tolerance): RC-3.0 names this class in P013's source basis [S4, high]. What the class contributes is the pinned mapping version and the transformations applied under it: replay reproduces the material normative output within tolerance only if the mapping state at the time of the decision can be reconstructed from the provenance prefix, so a thin or mutable provenance makes P013 UNKNOWN rather than TRUE [S4, high].
+- P014 VersionClosed(decision_context): RC-3.0 names this class in P014's source basis [S4, high]. What the class contributes is resolvability: every source-concept, target-concept and mapping version reference material to the decision must resolve, and an unresolvable reference makes P014 FALSE however complete the rest of the record [S4, high].
+P012 MappingEntitled reads validation history, which this record holds, so the class is also an indirect input to P012 [S1, high].
 
 ## 19. Executable check
 `check_provenance(pi)` refuses a record missing source, target, mapper, evidence, transformation, version or validation history (an empty history must be explicit), refuses a version reference that does not resolve, and refuses an entry whose hash does not chain to its predecessor.
@@ -95,12 +97,13 @@ If decisions that relied on mappings with complete translation provenance could 
 - A35 Version provenance: mapping versions used in a decision stay identifiable after later revisions.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A13, A26, A35) and UBSRL_predicates_v2.2.csv (P012, P013, P014).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A13, A26, A35) and UBSRL_predicates_v3.0.csv (P012, P013, P014).
 - S2: Lebo T, Sahoo S and McGuinness D (editors), 2013, PROV-O: The PROV Ontology, W3C Recommendation.
 - S3: Matentzoglu N et al., 2022, A Simple Standard for Sharing Ontological Mappings (SSSOM), Database (Oxford) 2022:baac035.
+- S4: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, source bases of P013 and P014.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P013 and P014 name Audit trail BCSO:0182 as their source but not this class, although mapping versions are explicitly part of what they check. "Validation history" in the definition overlaps Validation obligation BCSO:0211 status; the record keeps obligation status as the authority and the history as its log.
+RC-3.0 C013 added BCSO:0218 to the source basis of both P013 and P014, so the mapping versions they check are now bound to this class rather than reached only through Audit trail BCSO:0182. "Validation history" in the definition overlaps Validation obligation BCSO:0211 status; the record keeps obligation status as the authority and the history as its log.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

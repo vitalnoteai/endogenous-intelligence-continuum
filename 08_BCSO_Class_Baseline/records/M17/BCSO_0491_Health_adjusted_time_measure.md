@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0491, label Health-adjusted time measure, module M17 Decision, Objective & Value Semantics, release parent BCSO:0234 Outcome assessment, tier 2.
 Release definition (RC-3.0 draft): "A summary outcome measure combining time with a valuation of functional state, so time in reduced function counts less than full function (e.g. QALY, DALY)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a summary measure computed over a trajectory of health states. Parent Outcome assessment fits when it is applied to a realized trajectory. It is often applied to modelled, expected trajectories instead (field 24). [authoring judgment]

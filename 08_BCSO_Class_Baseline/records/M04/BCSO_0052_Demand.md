@@ -13,9 +13,9 @@ links:
 # BCSO:0052 Demand
 
 ## 1. Identity
-ID BCSO:0052, label Demand, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Required rate or quantity of work, resource, or function imposed on the system."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0052, label Demand, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Required rate or quantity of work, resource, or function imposed on the system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the system's situation: a requirement, not an achieved rate. Parent Quality fits. [authoring judgment]
@@ -34,7 +34,7 @@ A quality of the system's situation: a requirement, not an achieved rate. Parent
 - `function_ref`, `resource_ref` or `work_kind`, `rate` with `unit` (A43), `interval`, `context_ref` (A01), `source` (metabolic, imposed, anticipated).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - contributes to (BCSOR:025) BCSO:0053 Load: tissue oxygen demand sets the cardiac output the heart must deliver.
 - contributes to (BCSOR:025) BCSO:0057 Resource deficit: when oxygen demand exceeds delivery, an oxygen deficit accrues.
 - moderated by (BCSOR:027) BCSO:0062 Stressor: fever, shivering, sepsis and injury raise metabolic demand.
@@ -75,7 +75,7 @@ D(t) ≥ 0 in units of the resource or work rate, over interval T; deficit when 
 A `Demand` value per function and resource in RT06 (event-sourced state store). RT04 (type and unit checker) refuses comparison with capacity or supply in incompatible units; RT05 (semantic validator) refuses to compute reserve or deficit without a declared demand. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes Demand as a named input; it enters P003 and P005 only through reserve, which is bound in BCSO:0050.
+Not warranted: no release predicate takes Demand as a named input; it enters P003 and P005 only through reserve, which is bound in BCSO:0050.
 
 ## 19. Executable check
 `demand(function, resource, t)` refuses a demand without unit or interval, and refuses substituting measured consumption for demand when delivery is flagged supply-limited.
@@ -97,7 +97,7 @@ If raising the declared demand (for example by fever) does not increase the real
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-Demand is often unobservable in the very conditions where it matters (supply limitation). The frozen core has no relation from a demand to the function that imposes it.
+Demand is often unobservable in the very conditions where it matters (supply limitation). The RC-2.2 core, carried into RC-3.0 has no relation from a demand to the function that imposes it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

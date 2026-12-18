@@ -108,7 +108,7 @@ If two regimens identical in all seven declared elements produced systematically
 - A42 Measurement determinacy: doses and concentrations carry quantity kind and unit.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0402.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0402.
 - S2: Levophed (norepinephrine bitartrate) injection, US prescribing information, DailyMed (US National Library of Medicine); label version and section to confirm.
 - S3: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S4: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapter on pharmacokinetics; edition and page to confirm.

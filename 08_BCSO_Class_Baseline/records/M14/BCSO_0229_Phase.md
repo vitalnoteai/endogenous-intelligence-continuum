@@ -13,9 +13,9 @@ links:
 # BCSO:0229 Phase
 
 ## 1. Identity
-ID BCSO:0229, label Phase, module M14 Temporal Semantics, frozen parent Information content entity.
-Frozen definition: "Defined interval or regime within a lifecycle, response, recovery, or progression."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0229, label Phase, module M14 Temporal Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Defined interval or regime within a lifecycle, response, recovery, or progression."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a defined, named segment of a lifecycle or response. Parent Information content entity fits because phases are defined by criteria, though they often track real regime changes. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the containing lifecycle or response, the phase label, its ent
 - `container_ref`, `label`, `entry_criteria`, `exit_criteria`, `onset_ref`, `offset_ref`, `dominant_dynamics` (what changes between phases), `sequence_index`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - starts at (BCSOR:069) BCSO:0220 Onset: phase II begins when sympathetic outflow falls and heart rate slows.
 - ends at (BCSOR:069) BCSO:0221 Offset: phase I ends at that point.
 - part of (BCSOR:001) BCSO:0022 Trajectory: the phases partition the haemodynamic trajectory.
@@ -75,7 +75,7 @@ A partition of a time interval T into ordered sub-intervals {P_1, …, P_k}, wit
 A `Phase` segment {container_ref, label, entry and exit criteria, onset_ref, offset_ref, model_ref}. RT05 detects phase boundaries from joint variables and switches the interpretation rules used by P003 and P004; heart-rate direction is read relative to the current phase. Phase is UNKNOWN when the joint pattern is ambiguous. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Phase in its frozen source basis; phase selects which interpretation rules predicates use but is not an argument to any of them.
+Not warranted: no UBSRL predicate names Phase in its release source basis; phase selects which interpretation rules predicates use but is not an argument to any of them.
 
 ## 19. Executable check
 `validate_phase(ph)` requires a container, observable entry and exit criteria, and an onset. It refuses overlapping phases in the same container, refuses a phase assigned from a single variable when the profile declares joint criteria, and refuses to interpret a falling heart rate as improvement when phase is UNKNOWN or phase II.

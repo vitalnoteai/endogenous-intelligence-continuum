@@ -15,9 +15,9 @@ links:
 # BCSO:0270 Harm
 
 ## 1. Identity
-ID BCSO:0270, label Harm, module M17 Decision, Objective & Value Semantics, frozen parent Outcome assessment.
-Frozen definition: "An assessment of adverse consequence relative to a comparator, baseline, or safety objective under a declared value model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0270, label Harm, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Outcome assessment.
+RC-3.0 definition: "An assessment of adverse consequence relative to a comparator, baseline, or safety objective under a declared value model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: an assessment that judges a consequence adverse against a reference under a value model. It is not the adverse event itself. Parent Outcome assessment fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance names the adverse consequence, the comparator (another option, a bas
 - `consequence_ref`, `comparator_ref`, `value_model_ref`, `magnitude` with unit and contrast type, `severity`, `reversibility` (A36), `uncertainty`, `population_or_system`, `horizon`, `evidence_ref`, `time`.
 
 ## 6. Connections
-- is_a Outcome assessment (frozen parent, M02).
+- is_a Outcome assessment (release parent, M02).
 - has loss (BCSOR:090) BCSO:0268 Loss: the weight a decision gives to transfusion-associated circulatory overload or to a late-tranexamic-acid death.
 - has estimand (BCSOR:085) BCSO:0261 Causal effect: the risk difference in death from bleeding with tranexamic acid started after 3 hours, against placebo.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: rare transfusion reactions are estimated from haemovigilance reports with under-reporting.
@@ -82,7 +82,7 @@ H = g(Y^a, Y^c; V), where Y^a and Y^c are outcome distributions under the option
 A `Harm` assessment object linked to an option, a comparator, a value model and evidence, with severity and reversibility. RT05 reads it beside the matching benefit; RT09 treats a harm that crosses a safety invariant as a block, not as a weight (A32); RT11 opens a monitoring obligation for each expected harm within its onset window. An unknown harm is UNKNOWN, not zero (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names harm in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names harm in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
 `validate_harm(h)` confirms consequence, comparator, value model, magnitude with unit, reversibility, uncertainty and horizon. It refuses a harm with no comparator, refuses to record "no harm" when harm was not assessed (that is UNKNOWN), and refuses a horizon shorter than the declared onset window of the harm without a flag.
@@ -108,7 +108,7 @@ If assessing harm concurrently with benefit, against a declared comparator and h
 - S4: Hernán MA and Robins JM, Causal Inference: What If, 2020, Chapman and Hall/CRC, Boca Raton (chapter/page not verified); bibliographic details not web-verified on 2026-12-18 (search budget exhausted); flagged for a later check.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: as with Benefit BCSO:0269, there is no "assesses" relation from a harm to the adverse effect or complication it assesses, so that tie is an attribute. BCSOR:048 has adverse effect runs from intervention to outcome, not from assessment. The definition names a "safety objective" as one possible reference, which overlaps Safety invariant BCSO:0181; a harm that crosses an invariant should block, not be traded, and the frozen core does not say so for this class. Haemovigilance definitions and time windows differ between schemes.
+Release finding (inherited from RC-2.2): as with Benefit BCSO:0269, there is no "assesses" relation from a harm to the adverse effect or complication it assesses, so that tie is an attribute. BCSOR:048 has adverse effect runs from intervention to outcome, not from assessment. The definition names a "safety objective" as one possible reference, which overlaps Safety invariant BCSO:0181; a harm that crosses an invariant should block, not be traded, and the RC-2.2 core, carried into RC-3.0 does not say so for this class. Haemovigilance definitions and time windows differ between schemes.
 Source check 2026-12-18: S2 was an unspecified SHOT report year; it is now the Annual SHOT Report 2019, chapter 17, which supports the TACO and TRALI claims and windows only, so haemolytic reaction, infection and thrombosis claims were re-marked as authoring judgment.
 
 ## 25. Status and claim maturity

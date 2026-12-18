@@ -14,9 +14,9 @@ links:
 # BCSO:0204 Clinical-to-administrative trace
 
 ## 1. Identity
-ID BCSO:0204, label Clinical-to-administrative trace, module M12 Healthcare Lifecycle, frozen parent Provenance record.
-Frozen definition: "Trace linking source clinical evidence and decisions to documentation, coding, authorization, claim, and adjudication assertions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0204, label Clinical-to-administrative trace, module M12 Healthcare Lifecycle, RC-3.0 parent Provenance record.
+RC-3.0 definition: "Trace linking source clinical evidence and decisions to documentation, coding, authorization, claim, and adjudication assertions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A provenance record: a directed chain of derivation links between information artifacts. Parent Provenance record (BCSO:0109) fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance needs at least one source clinical item (observation, decision, serv
 - `nodes[]` (artifact ref, type, version), `edges[]` (from, to, derivation activity, agent, time, rule or guideline version), `root_clinical_refs[]`, `terminal_admin_refs[]`, `integrity_hash`, `created_at`.
 
 ## 6. Connections
-- is_a Provenance record (frozen parent, BCSO:0109).
+- is_a Provenance record (release parent, BCSO:0109).
 - part of (BCSOR:001) BCSO:0182 Audit trail.
 - governed by (BCSOR:059) BCSO:0179 Policy: record retention, HIPAA access and integrity rules.
 - reviewed by (BCSOR:055) BCSO:0175 Human review: compliance audit, payer audit, appeal reviewer.
@@ -78,7 +78,7 @@ Not warranted: trace completeness is a structural property, and no general numer
 A provenance graph in RT06 (event-sourced state store) written at each derivation step (documentation to code, code to claim line, claim to adjudication result); RT05 (semantic validator) checks completeness for every claim line; RT12 replays the derivation with pinned versions (P013), and version closure of the decision context is checked (P014). [authoring judgment]
 
 ## 18. Predicate roles
-- P013 ReplayValid(trace, tolerance): this class is the trace argument for clinical-to-administrative decisions; replay with pinned inputs, rules and adapters must reproduce the codes, claim lines and adjudication result. The frozen source basis names Audit trail BCSO:0182, not this class; the binding is by role [authoring judgment].
+- P013 ReplayValid(trace, tolerance): this class is the trace argument for clinical-to-administrative decisions; replay with pinned inputs, rules and adapters must reproduce the codes, claim lines and adjudication result. The release source basis names Audit trail BCSO:0182, not this class; the binding is by role [authoring judgment].
 - P014 VersionClosed(decision_context): the trace supplies the versions of documentation, code sets, coverage rules and fee schedules that must resolve for the adjudication context to be closed [authoring judgment].
 
 ## 19. Executable check
@@ -101,7 +101,7 @@ If complete traces did not let auditors resolve a higher proportion of documenta
 - S2: HL7 International Da Vinci Project, Clinical Data Exchange (CDex) implementation guide STU 2 (version 2.1.0, 2025), FHIR R4, Provenance guidance for direct query and task-based exchange; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P013 and P014 name Audit trail BCSO:0182 but not this class, although this trace is the main replay target for administrative decisions; the binding here is by role. A54 Aggregation transparency is relevant to rolled-up claim lines but is not bound because the trace records aggregation rather than performing it.
+Release finding (inherited from RC-2.2): P013 and P014 name Audit trail BCSO:0182 but not this class, although this trace is the main replay target for administrative decisions; the binding here is by role. A54 Aggregation transparency is relevant to rolled-up claim lines but is not bound because the trace records aggregation rather than performing it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

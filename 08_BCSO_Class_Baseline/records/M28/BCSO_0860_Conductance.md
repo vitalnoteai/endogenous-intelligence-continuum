@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0860, label Conductance, module M28 Physical, Chemical & Information Foundations, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "A transport coefficient relating flux to driving force; its reciprocal is resistance (Ohm, Fick, Fourier, Darcy–Poiseuille forms)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a conduit or interface: a coefficient, defined only for the pair (flux kind, driving force kind). Parent Quality fits. [authoring judgment]

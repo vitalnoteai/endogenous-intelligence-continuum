@@ -109,7 +109,7 @@ If device-related infections were reliably cured by antimicrobial therapy with t
 - A57 Hazard primacy: hazards, surveillance and a removal plan are identified before placement, not after failure.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0432.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0432.
 - S2: Blomström-Lundqvist C, Traykov V, Erba PA et al., 2020, European Heart Rhythm Association international consensus document on how to prevent, diagnose, and treat cardiac implantable electronic device infections, Europace 22(4):515 to 549; section and page to confirm.
 - S3: Baddour LM, Epstein AE, Erickson CC et al., 2010, Update on cardiovascular implantable electronic device infections and their management: a scientific statement from the American Heart Association, Circulation 121(3):458 to 477.
 - S4: Otto CM, Nishimura RA, Bonow RO et al., 2021, 2020 ACC/AHA guideline for the management of patients with valvular heart disease, Circulation 143(5):e72 to e227; section on prosthetic valve anticoagulation, page to confirm.

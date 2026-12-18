@@ -15,9 +15,9 @@ links:
 # BCSO:0531 Selectivity
 
 ## 1. Identity
-ID BCSO:0531, label Selectivity, module M20 Pharmacodynamics & Modulation, frozen parent Quality.
-Frozen definition: "The degree to which an agent acts on one target rather than others at relevant concentrations, expressed as a ratio of affinities or potencies; concentration-dependent."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0531, label Selectivity, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Quality.
+RC-3.0 definition: "The degree to which an agent acts on one target rather than others at relevant concentrations, expressed as a ratio of affinities or potencies; concentration-dependent."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of an agent, expressed as a dimensionless ratio over a named pair or set of targets, and valid only over a stated concentration range. The definition's final clause makes concentration dependence part of the concept rather than a caveat. Parent Quality fits. [authoring judgment]
@@ -86,7 +86,7 @@ Selectivity S = K_B/K_A for two targets A (intended) and B (unintended), or S_f 
 A `Selectivity` record `{agent_ref, target_a_ref, target_b_ref, measure, ratio, uncertainty, method_a, method_b, concentration_range, source_ref}`, with a derived function that returns realised selectivity at a given exposure rather than the bare ratio. RT04 (type and unit checker) enforces that both constants share units before the ratio is formed (A43); RT05 (semantic validator) refuses a selectivity assertion naming fewer than two targets, refuses to mix a binding constant with a functional one in one ratio without declaring it, and refuses a ratio quoted with no concentration range (A45); RT07 computes the realised ratio at the modelled exposure and raises the off-target engagement concentration as a dose boundary; RT11 (monitor) carries the off-target observables as harm channels (A21) whenever exposure approaches that boundary. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Realised selectivity at the current exposure is a safety input to P007 ActionAdmissible when an escalation would cross an off-target engagement concentration, and a selectivity ratio carried from an in vitro assay to a patient is a mapping-entitlement question for P012 MappingEntitled, whose frozen text requires mapping kind, boundary conditions and evidence to meet the profile contract [S8, high].
+No release predicate names this class. Realised selectivity at the current exposure is a safety input to P007 ActionAdmissible when an escalation would cross an off-target engagement concentration, and a selectivity ratio carried from an in vitro assay to a patient is a mapping-entitlement question for P012 MappingEntitled, whose text inherited from RC-2.2 requires mapping kind, boundary conditions and evidence to meet the profile contract [S8, high].
 
 ## 19. Executable check
 `realised_selectivity(agent, exposure)` returns the occupancy ratio at that exposure with the usable window. It refuses to report selectivity for a single target; refuses to combine constants from incompatible assays or units; refuses to report a bare ratio without the concentration range in which it holds; refuses to claim specificity from a finite ratio, however large; and refuses to treat a binding ratio as a functional one when the two tissues' reserve states differ or are unknown.
@@ -114,7 +114,7 @@ If, at a concentration well inside the claimed selective window, the effect attr
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics and toxicity chapters (edition and page to confirm); not verified online in this pass.
 - S6: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S7: Salpeter S, Ormiston T and Salpeter E, 2005, Cardioselective beta-blockers for reversible airway disease, Cochrane Database of Systematic Reviews, issue 4, CD002992; effect sizes not re-extracted for this record.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P012.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P012.
 
 ## 24. Known gaps and limitations
 Release finding: the definition allows the ratio to be formed from affinities or from potencies without requiring the record to say which, yet the two can differ by orders of magnitude where receptor reserve differs between the two tissues; the record carries the measure type as a required attribute and a later release should put it in the definition. Second finding: selectivity is inherently a set-valued quality over many targets, while the definition and the usual practice reduce it to a pair; a profile needing a panel has to hold several records with no class for the panel itself. Third: the sibling class Pharmacological specificity BCSO:0552, which carries the "acts only here" reading this record must contrast with, is Tier 2, so the contrast cannot be linked. Wanted links: BCSOR:033 BCSO:0552 Pharmacological specificity, Tier 2; BCSOR:117 BCSO:0554 Polypharmacology, Tier 2.

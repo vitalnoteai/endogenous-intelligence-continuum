@@ -80,7 +80,7 @@ Strength s ∈ {strong, conditional} × direction d ∈ {for, against}, assigned
 An enumerated `strength` field on each recommendation, with a required rationale. RT09 (assurance kernel) uses it in gating: strong recommendations may set default actions, conditional ones require human confirmation or a patient-preference check before RT10 executes. RT05 (semantic validator) flags strong recommendations on low or very low certainty evidence that lack a declared justification. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names BCSO:0836 in its source basis; strength reaches action gating through runtime policy, not through a frozen predicate.
+Not warranted: no UBSRL predicate names BCSO:0836 in its source basis; strength reaches action gating through runtime policy, not through a release predicate.
 
 ## 19. Executable check
 `validate_strength(r)` requires a level, a direction and a rationale naming the determinants. It refuses a strength value outside the declared scale, refuses a strength with no certainty-of-evidence rating on the same recommendation, and flags a strong recommendation on low-certainty evidence without a stated paradigmatic justification.

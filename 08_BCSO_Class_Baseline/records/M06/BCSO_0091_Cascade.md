@@ -13,9 +13,9 @@ links:
 # BCSO:0091 Cascade
 
 ## 1. Identity
-ID BCSO:0091, label Cascade, module M06 Dysfunction & Pathology, frozen parent Process.
-Frozen definition: "Propagation in which a change or failure in one part generates successive downstream changes or failures."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0091, label Cascade, module M06 Dysfunction & Pathology, RC-3.0 parent Process.
+RC-3.0 definition: "Propagation in which a change or failure in one part generates successive downstream changes or failures."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process of propagation through a structure of couplings. Parent Process fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the initiating change or failure, the ordered downstream chang
 - `initiator_ref`, `steps[]` (each with part, change, time and coupling reference), `topology_ref`, `closed_loop` (yes or no), `scale` of each step (A37).
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014 in M02).
+- is_a Process (release parent, BCSO:0014 in M02).
 - mediated by (BCSOR:026) BCSO:0279 Coupling: haemodynamic coupling of organs to the circulation, or dependency links between services.
 - contributes to (BCSOR:025) BCSO:0093 Secondary dysfunction: shock-related acute kidney injury is a downstream step.
 - mitigated by (BCSOR:099) BCSO:0296 Containment: damage-control surgery stops the bleeding source and breaks the loop.
@@ -76,7 +76,7 @@ Not warranted: propagation latencies and tolerances are specific to each coupled
 A `Cascade` trace: an ordered list of failure events linked by coupling references, built by RT07 from timestamped failures and the system topology. RT05 refuses a cascade step without a coupling and a causal model (A14). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Cascade. A cascade into a critical part makes UncontainedCriticalFailure true in P001 Viable [S6, high]. [authoring judgment]
+No release predicate names Cascade. A cascade into a critical part makes UncontainedCriticalFailure true in P001 Viable [S6, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a cascade step with no coupling between its parts, refuses a step whose downstream failure precedes its upstream cause, and refuses to label parallel failures from one cause as a cascade (that is common-cause failure).
@@ -100,10 +100,10 @@ If cutting the declared coupling (for example controlling the bleeding source) d
 - S3: Marshall JC et al., 1995, Multiple organ dysfunction score: a reliable descriptor of a complex clinical outcome, Critical Care Medicine 23(10).
 - S4: Perrow C, 1984, Normal Accidents: Living with High-Risk Technologies, Basic Books.
 - S5: Buldyrev SV, Parshani R, Paul G, Stanley HE and Havlin S, 2010, Catastrophic cascade of failures in interdependent networks, Nature 464(7291).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001.
 
 ## 24. Known gaps and limitations
-The mitigated by link (BCSOR:099) has domain "Hazard or threat"; a cascade is a process, not a hazard, so this is a stretch. Whether a closed loop is a cascade or positive feedback is not settled by the frozen core. Multiple organ dysfunction may also arise in parallel from a common cause (shock), so the same organs can be a cascade or a common-cause failure depending on the causal model.
+The mitigated by link (BCSOR:099) has domain "Hazard or threat"; a cascade is a process, not a hazard, so this is a stretch. Whether a closed loop is a cascade or positive feedback is not settled by the RC-2.2 core, carried into RC-3.0. Multiple organ dysfunction may also arise in parallel from a common cause (shock), so the same organs can be a cascade or a common-cause failure depending on the causal model.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

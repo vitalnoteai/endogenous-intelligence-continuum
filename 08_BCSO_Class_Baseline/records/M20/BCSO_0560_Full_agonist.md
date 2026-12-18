@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0560, label Full agonist, module M20 Pharmacodynamics & Modulation, release parent BCSO:0517 Agonist.
 Release definition (RC-3.0 draft, Tier 3): "An agonist able to produce the maximal response of a system (intrinsic activity of 1)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a ligand in a declared system, not an intrinsic property of the molecule: the same agent is a full agonist in one tissue and a partial agonist in another. The parent Agonist BCSO:0517 fits; the qualifier "full" is system-relative and the record treats it as such. [authoring judgment]
@@ -118,7 +118,7 @@ If an agent classified as full in a preparation were shown, with the same respon
 - S5: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S6: Kenakin T, 2011, Functional selectivity and biased receptor signaling, Journal of Pharmacology and Experimental Therapeutics 336(2):296 to 302; cited for pathway-dependent classification; pages not independently verified.
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S8: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007 and P018.
+- S8: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition fixes intrinsic activity at 1 and so has no place for super-agonism, where a ligand exceeds the reference agonist's maximum and alpha is above 1; such agents exist and the definition would classify them as something other than full agonists. The record reads alpha = 1 as "reaches the system maximum" rather than "equals exactly one". Second finding: the definition says "the maximal response of a system" without requiring the system to be declared, which is the single most consequential omission in the class, since fullness reclassifies between preparations; A53 and the BCSOR:018 link to BCSO:0571 carry that obligation here. Third: fullness is pathway-relative as well as system-relative, which the definition does not mention and Biased agonist BCSO:0535 requires. Fourth: no relation in this release expresses "is the reference for", so the role of the reference agonist, which is what alpha is computed against, is an attribute and prose only; BCSOR:113 defined against was considered but its declared domain is capacity, reserve or demand.

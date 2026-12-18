@@ -16,9 +16,9 @@ links:
 # BCSO:0545 Negative allosteric modulator
 
 ## 1. Identity
-ID BCSO:0545, label Negative allosteric modulator, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0533 Allosteric modulator.
-Frozen definition: "An allosteric modulator that decreases orthosteric agonist affinity and/or efficacy, producing allosteric antagonism (NAM)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0545, label Negative allosteric modulator, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0533 Allosteric modulator.
+RC-3.0 definition: "An allosteric modulator that decreases orthosteric agonist affinity and/or efficacy, producing allosteric antagonism (NAM)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a ligand: Allosteric modulator plus a declared negative direction of cooperativity. Like Antagonist BCSO:0518 the role is relational, but it is relational twice over, against the orthosteric ligand whose action it reduces and against the site it does not occupy, so an instance must name both. [authoring judgment]
@@ -42,7 +42,7 @@ An instance names the modulator, the target, the allosteric site and the orthost
 - `modulator_ref`, `target_ref`, `allosteric_site_ref`, `probe_ref` (the orthosteric ligand tested), `alpha` (affinity cooperativity), `beta` (efficacy cooperativity), `K_B` at the allosteric site, `system_ref`, `response_measure`, `ceiling_observed` (boolean with the maximal shift seen), `endogenous_probe_tested` (boolean), `time` of measurement.
 
 ## 6. Connections
-- is_a BCSO:0533 Allosteric modulator (frozen parent).
+- is_a BCSO:0533 Allosteric modulator (release parent).
 - binds (BCSOR:120) BCSO:0534 Allosteric site: the defining locus, which must be shown to be distinct from the orthosteric site.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the effect begins at the target as a whole, since the consequence of binding one site is a change in the behaviour of another.
 - modulates (BCSOR:121) BCSO:0516 Affinity: the apparent dissociation constant of the orthosteric agonist is raised by a factor bounded by 1/alpha.
@@ -93,7 +93,7 @@ Allosteric ternary complex model with orthosteric ligand A (dissociation constan
 A `NegativeAllostericModulator` role record `{modulator_ref, target_ref, allosteric_site_ref, probe_ref, K_B, alpha, beta, system_ref, response_measure, concentration_window, method}` plus an allosteric term in the occupancy and response blocks. RT04 (type and unit checker) enforces that alpha and beta are dimensionless and positive; RT05 (semantic validator) refuses a NAM assertion with no probe named and refuses to apply alpha measured against one probe to another without an explicit probe-transport declaration (A45); RT07 computes the bounded dose ratio and reports the saturating shift rather than extrapolating a Schild line; RT11 (monitor) presents the modulation ceiling as a dosing boundary, so that escalation past the point where the allosteric site is saturated is visible as exposure with no further effect (A21); RT09 (assurance kernel) treats the residual native signalling that the ceiling guarantees as a declared property of the intervention, which is the reason such an agent is chosen (A18). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. A NAM is a mechanism-side input to P018 MechanismMatched: the predicate requires the intervention's target and rationale to be linked explicitly, and for an allosteric agent the link must name the site and the probe, since "binds the receptor" does not distinguish a NAM from a competitive blocker or from a silent modulator [S7, high]. Through the ceiling it also bears on P007 ActionAdmissible, because an escalation plan that assumes deepening block beyond saturation is not a supportable action, and on P017 ReassessmentRequired when the native agonist surges past what a saturated modulator can offset.
+No release predicate names this class. A NAM is a mechanism-side input to P018 MechanismMatched: the predicate requires the intervention's target and rationale to be linked explicitly, and for an allosteric agent the link must name the site and the probe, since "binds the receptor" does not distinguish a NAM from a competitive blocker or from a silent modulator [S7, high]. Through the ceiling it also bears on P007 ActionAdmissible, because an escalation plan that assumes deepening block beyond saturation is not a supportable action, and on P017 ReassessmentRequired when the native agonist surges past what a saturated modulator can offset.
 
 ## 19. Executable check
 `allosteric_modulation(A, K_D, B, K_B, alpha, beta)` returns the apparent affinity, the bounded dose ratio and the modulated ceiling. It refuses to return a Schild estimate of K_B for an allosteric agent, because the Schild relation does not hold and a fitted line would be a false affinity; refuses a NAM record with alpha and beta both equal to 1, classifying it as a silent allosteric modulator instead; refuses to apply cooperativity parameters outside the declared concentration window; refuses a NAM claim with no probe named; and refuses to predict unbounded block from rising modulator concentration.
@@ -120,7 +120,7 @@ If raising the modulator concentration produced an unbounded parallel rightward 
 - S4: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics chapter, allosteric ligands (edition and page to confirm).
 - S5: Christopoulos A and Kenakin T, 2002, G protein-coupled receptor allosterism and complexing, Pharmacological Reviews 54(2):323 to 374.
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017 and P018.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says a NAM produces "allosteric antagonism", but no class with that label exists in the release; the nearest are Non-competitive antagonism BCSO:0546 and the genus Pharmacological antagonism BCSO:0551, and this record realizes the action in the genus because allosteric antagonism is not always insurmountable in the strict Emax-depressing sense when only affinity is modulated. Second finding: the definition's "and/or" bundles two mechanisms with different signatures, affinity modulation (curve shift with a ceiling) and efficacy modulation (depressed maximum); a profile must record alpha and beta separately or the class will be untestable. Third: probe dependence, which is what makes a NAM claim transportable or not, sits at Tier 3 (BCSO:0569), so the qualification this class most needs cannot be linked here. Fourth: the shared pressor and beta-blocker exemplar does not contain a NAM, so this record's primary exemplar comes from antiretroviral pharmacology; a release that wants one modulation exemplar throughout M20 will have to accept two cases or choose a different shared case. Wanted links: BCSOR:018 BCSO:0569 Probe dependence, Tier 3; BCSOR:077 BCSO:0558 Allosteric cooperativity, Tier 3 (the class that properly bears alpha and beta); BCSOR:033 BCSO:0570 Silent allosteric modulator, Tier 3.

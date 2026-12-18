@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0497, label Temporal discount factor, module M17 Decision, Objective & Value Semantics, release parent BCSO:0305 Parameter, tier 2.
 Release definition (RC-3.0 draft): "A parameter specifying how the present value of an outcome, cost or reward decreases with its delay, defining the effective horizon of valuation."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A parameter of a valuation model: fixed relative to the decisions it shapes. Parent Parameter BCSO:0305 fits. [authoring judgment]

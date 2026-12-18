@@ -20,15 +20,15 @@ CASES = {
     "core field marked not warranted": (
         "## 20. Falsifier\n", "## 20. Falsifier\nNot warranted: boundaries are declarations and cannot be falsified by any test.\n", "required core"),
     "redefined class": ("A declared criterion separating", "A physical membrane separating", "verbatim"),
-    "relation outside the 100": ("BCSOR:066 BCSO:0005", "BCSOR:101 BCSO:0005", "not one of the 100"),
-    "link to a class that does not exist": ("BCSOR:066 BCSO:0005", "BCSOR:066 BCSO:0399", "not a real BCSO class"),
+    "relation not in the release": ("BCSOR:066 BCSO:0005", "BCSOR:199 BCSO:0005", "not a BCSOR relation in this release"),
+    "link to a class that does not exist": ("BCSOR:066 BCSO:0005", "BCSOR:066 BCSO:0999", "not a real BCSO class"),
     "uncited claim in a fact field": (
         "is a crossing [S1, high]. The choice is functional; the endothelium is the criterion because it is where "
         "the Starling forces act [S2, high].",
         "is a crossing. The choice is functional; the endothelium is the criterion because it is where "
         "the Starling forces act.", "no [S#, grade] citation"),
     "citation without grade": ("[S2, high]", "[S2]", "confidence grade"),
-    "invented axiom": ("constraints: A01, A31", "constraints: A01, A31, A99", "not a frozen A-axiom"),
+    "invented axiom": ("constraints: A01, A31", "constraints: A01, A31, A99", "not an A-axiom in this release"),
     "ambiguous two-way relation": ("BCSOR:001 BCSO:0011 | part of:", "BCSOR:001 BCSO:0011 |", "two-way relation"),
 }
 

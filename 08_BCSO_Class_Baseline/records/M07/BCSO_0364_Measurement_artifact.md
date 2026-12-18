@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0364, label Measurement artifact, module M07 Observation & Evidence, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "A structured feature of an observation record produced by the acquisition or processing procedure rather than by the feature of interest."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of an observation record: a structured feature whose cause lies in the procedure. Parent Quality fits. "Structured" is what separates it from noise. [authoring judgment]

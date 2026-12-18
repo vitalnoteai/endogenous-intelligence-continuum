@@ -13,12 +13,12 @@ links:
 # BCSO:0082 Failure mechanism
 
 ## 1. Identity
-ID BCSO:0082, label Failure mechanism, module M06 Dysfunction & Pathology, frozen parent Mechanism.
-Frozen definition: "A causal process or structure that generates a failure mode or dysfunctional state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0082, label Failure mechanism, module M06 Dysfunction & Pathology, RC-3.0 parent Mechanism.
+RC-3.0 definition: "The causal structure or pattern that explains how a failure mode or dysfunctional state is generated, as distinct from an occurring process that produces it."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A mechanism: a causal process or structure, as the parent Mechanism BCSO:0116 ("process or relational structure") allows. Parent fits. A claim that a given mechanism is operating is a Mechanism hypothesis BCSO:0114, kept separate (A10). [authoring judgment]
+A mechanism: the causal structure or pattern that explains how a failure is generated, which the parent Mechanism BCSO:0116 (upper level "Process or relational structure") allows. Parent fits. RC-3.0 sets the class apart from the occurring process, so even where the explanatory pattern is process-shaped the unfolding occurrence belongs to Pathological process BCSO:0081, not here. A claim that a given mechanism is operating is a Mechanism hypothesis BCSO:0114, kept separate (A10). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names a causal organization and the failure mode or dysfunctional state it generates. Raised intrathoracic pressure compressing the venae cavae and reducing venous return generates obstructive shock in tension pneumothorax; loss of circulating volume reducing preload generates hypovolaemic low output.
@@ -28,15 +28,15 @@ An instance names a causal organization and the failure mode or dysfunctional st
 - Compensatory mechanism BCSO:0066: also a mechanism, but it preserves function.
 
 ## 4. Necessary conditions
-- A named causal process or structure.
-- A named failure mode or dysfunctional state it generates.
+- A named causal structure or pattern, which may be a standing arrangement rather than a process.
+- A named failure mode or dysfunctional state whose generation it explains.
 - A declared mechanism model linking the two (A14).
 
 ## 5. Required attributes
 - `mechanism_type` (process or structure), `generates_ref` (failure mode or dysfunction), `causal_model_ref`, `scale` (A53), `hypothesis_ref` with evidence status, `manifestations[]`.
 
 ## 6. Connections
-- is_a Mechanism (frozen parent, BCSO:0116 in M08).
+- is_a Mechanism (release parent, BCSO:0116 in M08).
 - causes (BCSOR:024) BCSO:0079 Failure mode: for example preload loss generates the hypovolaemic low-output mode.
 - causes (BCSOR:024) BCSO:0078 Dysfunction: the actual impaired oxygen delivery in this patient.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: flat neck veins and response to fluid in hypovolaemia, distended neck veins in obstruction.
@@ -75,7 +75,7 @@ Not warranted: mechanism parameters belong to the specific causal model of each 
 A `FailureMechanism` node in the causal model, referenced by mechanism hypotheses in RT07. RT08 (intervention planner) uses it for P018 MechanismMatched checks; RT05 refuses a "causes" link from it without a declared model. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Failure mechanism. It is the mechanism that P018 MechanismMatched asks an intervention to target [S4, high]. [authoring judgment]
+No release predicate names Failure mechanism. It is the mechanism that P018 MechanismMatched asks an intervention to target [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a failure mechanism with no generated failure mode or dysfunction, refuses a causal link from it with no causal model reference, and refuses a mechanism marked established with an empty evidence set.
@@ -97,10 +97,10 @@ If blocking the declared mechanism (for example decompressing a suspected tensio
 - S1: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 20, Cardiac Output, Venous Return, and Their Regulation (page not verified); verified 2026-12-18.
 - S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; thoracic trauma and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S3: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: Failure mechanism (M06) and Mechanism hypothesis BCSO:0114 (M08) need an explicit link type ("hypothesizes") that the 100 relations do not provide; the causes relation is used here under a declared model. The boundary with Pathological process BCSO:0081 is not stated in the frozen core.
+Failure mechanism (M06) and Mechanism hypothesis BCSO:0114 (M08) still need an explicit link type ("hypothesizes") that the relation set does not provide; the causes relation is used here under a declared model. RC-3.0 C082 rewrote this definition as the explanatory structure and Pathological process BCSO:0081 as the occurrence, so that boundary is now stated in the release rather than left to this record.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

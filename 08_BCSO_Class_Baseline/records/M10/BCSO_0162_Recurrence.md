@@ -14,9 +14,9 @@ links:
 # BCSO:0162 Recurrence
 
 ## 1. Identity
-ID BCSO:0162, label Recurrence, module M10 Response, Recovery & Prevention, frozen parent Event.
-Frozen definition: "Reappearance of a defined dysfunction or failure after a period meeting declared recovery or remission criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0162, label Recurrence, module M10 Response, Recovery & Prevention, RC-3.0 parent Event.
+RC-3.0 definition: "Reappearance of a defined dysfunction or failure after a period meeting declared recovery or remission criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An event: a reappearance at a time, after a qualifying period. Parent Event fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance needs a defined dysfunction or failure, a prior period meeting decla
 - `dysfunction_ref`, `prior_period_ref` (recovered or remission state, with criteria), `event_time` (A02), `surveillance_horizon`, `evidence_refs[]`, `subtype` (relapse, repeat failure, undetermined).
 
 ## 6. Connections
-- is_a Event (frozen parent, upper level).
+- is_a Event (release parent, upper level).
 - recurs after (BCSOR:051) BCSO:0235 Recovered state.
 - recurs after (BCSOR:051) BCSO:0158 Remission.
 - has boundary condition (BCSOR:066) BCSO:0230 Observation window: the surveillance horizon.
@@ -80,7 +80,7 @@ Recurrence(e, S_prior, H) = Def(e) ∧ Met(C_rec ∨ C_rem, S_prior, [t_a, t_b])
 A `Recurrence` event created by RT05 (semantic validator) when a defined dysfunction is detected by RT11 (monitor) during a surveillance window that follows a state meeting recovery or remission criteria. RT05 refuses the event if the prior state did not meet criteria and records it as persistence instead [S3, high]. [authoring judgment]
 
 ## 18. Predicate roles
-- P011 Recurrence(event, prior_state, H, Profile): this class is the event the predicate tests, and P011 names BCSO:0162 in its frozen source [S4, high]. P011 takes the event, the prior recovered or remission state and the surveillance horizon as inputs.
+- P011 Recurrence(event, prior_state, H, Profile): this class is the event the predicate tests, and P011 names BCSO:0162 in its release source [S4, high]. P011 takes the event, the prior recovered or remission state and the surveillance horizon as inputs.
 
 ## 19. Executable check
 `recurrence(event, prior_state, horizon)` refuses to return TRUE when the prior state did not meet declared recovery or remission criteria, when the event falls outside the horizon, or when the event does not meet the dysfunction's definition; with an unknown prior state it returns UNKNOWN (A12).
@@ -101,8 +101,8 @@ If events labelled recurrence under this rule were no different, in cause or cou
 ## 23. Source register
 - S1: Laine L and Peterson WL, 1994, Bleeding peptic ulcer, New England Journal of Medicine 331(11):717 to 727.
 - S2: Laine L, Barkun AN, Saltzman JR, Martel M and Leontiadis GI, 2021, ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding, American Journal of Gastroenterology 116(5):899 to 917.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P011.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P011.
 
 ## 24. Known gaps and limitations
 The ulcer rebleeding figures are pooled estimates from older series without modern endoscopic therapy and are graded moderate. The definition does not say how long the qualifying period must last; profiles must set it. Recovery or remission criteria are both admitted, but only recovery has a frozen criterion class.

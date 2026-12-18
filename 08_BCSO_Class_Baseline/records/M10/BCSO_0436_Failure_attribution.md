@@ -102,10 +102,10 @@ If attributing failures in this order (delivery and measurement before mechanism
 - A20 Nonresponse reassessment: reassessment covers mechanism, diagnosis, implementation and boundary assumptions.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0436.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0436.
 - S2: Calhoun DA, Jones D, Textor S et al., 2008, Resistant hypertension: diagnosis, evaluation, and treatment. A scientific statement from the American Heart Association Professional Education Committee, Hypertension 51(6):1403 to 1419.
 - S3: Morgan P, Van Der Graaf PH, Arrowsmith J et al., 2012, Can the flow of medicines be improved? Fundamental pharmacokinetic and pharmacological principles toward improving Phase II survival, Drug Discovery Today 17(9-10):419 to 424.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P017 and P018.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the why_needed draft [S1, high] is right that failure must be explained before switching. The seven categories overlap (implementation failure is a cause of inadequate exposure; resistance is often a target change), so a profile must allow set-valued attributions. "Resistance" maps to Intervention resistance BCSO:0329 (Tier 1); the other categories have Tier 1 classes for implementation (BCSO:0437), exposure (BCSO:0579) and target engagement (BCSO:0438) but none for measurement failure in M10 (Measurement validity BCSO:0250 is nearest). Wanted links: Treatment-refractory state BCSO:0441 (Tier 2; BCSOR:036 diagnoses) and Causality assessment BCSO:0479 (Tier 2). Relation wished for: "attributes to" from an assessment to the cause it assigns, distinct from diagnoses.

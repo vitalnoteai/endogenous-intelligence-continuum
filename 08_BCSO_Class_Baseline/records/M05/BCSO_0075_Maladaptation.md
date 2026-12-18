@@ -2,11 +2,10 @@
 id: BCSO:0075
 label: Maladaptation
 module: M05
-parent: Process
+parent: BCSO:0064
 constraints: A01, A14
 predicates: none
 links:
-  - BCSOR:044 BCSO:0064 | follows: maladaptation follows an adaptation that no longer fits
   - BCSOR:027 BCSO:0005 | moderated by: whether an adaptation is harmful depends on current conditions
   - BCSOR:022 BCSO:0069 | increases burden on: maladaptation adds cost without matching benefit
   - BCSOR:025 BCSO:0078 | contributes to: maladaptation contributes to dysfunction
@@ -14,12 +13,12 @@ links:
 # BCSO:0075 Maladaptation
 
 ## 1. Identity
-ID BCSO:0075, label Maladaptation, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "Adaptation that becomes harmful, inefficient, destabilizing, or mismatched under current conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0075, label Maladaptation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent BCSO:0064 Adaptation.
+RC-3.0 definition: "Adaptation that becomes harmful, inefficient, destabilizing, or mismatched under current conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A process: an adaptation evaluated against current conditions and found harmful. The definition says "adaptation that", which reads as a subclass of Adaptation BCSO:0064, but the frozen parent is Process (field 24). [authoring judgment]
+A process: an adaptation evaluated against current conditions and found harmful. RC-3.0 parents it to Adaptation BCSO:0064, which the definition already presupposes in "Adaptation that becomes harmful", so the harm is a further specification of an adaptation and not a separate process beside it. [authoring judgment]
 
 ## 3. Scope and distinctions
 - Adaptation BCSO:0064: improves fit. Maladaptation is the same kind of structural change, now harmful or mismatched.
@@ -28,15 +27,14 @@ A process: an adaptation evaluated against current conditions and found harmful.
 - Strategic adaptation BCSO:0294: an adversary's adaptation; unrelated sense.
 
 ## 4. Necessary conditions
-- A prior adaptation (structural or parametric change).
-- Current conditions under which it is harmful, inefficient, destabilizing or mismatched (A01).
+- An adaptation (BCSO:0064): a structural or parametric change that improved fit to the conditions it arose under.
+- Current conditions under which that same adaptation is harmful, inefficient, destabilizing or mismatched (A01).
 
 ## 5. Required attributes
 - `adaptation_ref`, `current_conditions_ref`, `harm_kind` (harmful, inefficient, destabilizing, mismatched), `evidence_refs[]`, `time`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
-- follows (BCSOR:044) BCSO:0064 Adaptation: hypertrophy that once normalized wall stress later drives failure.
+- is_a Adaptation BCSO:0064 (RC-3.0 parent): hypertrophy that once normalized wall stress and later drives failure is one adaptation under changed conditions, not a second process following the first.
 - moderated by (BCSOR:027) BCSO:0005 Environment: the same adaptation is helpful or harmful depending on conditions.
 - increases burden on (BCSOR:022) BCSO:0069 Adaptive burden: sustained neurohormonal activation adds cost.
 - contributes to (BCSOR:025) BCSO:0078 Dysfunction: remodelling and pump failure.
@@ -75,7 +73,7 @@ Not warranted: maladaptation thresholds depend on the specific adaptation and co
 An evaluation of a recorded adaptation against current conditions, with evidence and a causal model reference (A14). RT05 flags it; RT08 uses the flag to prefer interventions that block the maladaptive mechanism. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names maladaptation; P018 MechanismMatched may take it as the hypothesis an intervention targets.
+Not warranted: no release predicate names maladaptation; P018 MechanismMatched may take it as the hypothesis an intervention targets.
 
 ## 19. Executable check
 `maladaptive(adaptation, conditions)` requires a recorded adaptation, current conditions and a harm kind with evidence. It refuses a maladaptation label without a named prior adaptation, and refuses one without stated current conditions (A01).
@@ -97,7 +95,7 @@ If blocking the proposed maladaptive mechanism did not improve outcomes under th
 - S3: Heidenreich PA et al., 2022, 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines, Circulation 145(18):e895 to e1032, doi:10.1161/CIR.0000000000001063; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the definition says "adaptation that becomes harmful", so the class reads as a subclass of Adaptation BCSO:0064, but its frozen parent is Process. No BCSOR relation expresses "becomes" (a role change over time), so the link to Adaptation uses follows. The haemorrhage exemplar does not exercise maladaptation.
+RC-3.0 C020 reparented this class to Adaptation (BCSO:0064), which the definition presupposes, so the record no longer carries a BCSOR:044 follows link to Adaptation as a stand-in for the subclass relation: a maladaptation does not follow an adaptation, it is one under changed conditions. Still no BCSOR relation expresses "becomes" (the change of standing over time), so the moment at which an adaptation turns maladaptive is held only in field 11 and the conditions reference. The haemorrhage exemplar does not exercise maladaptation.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

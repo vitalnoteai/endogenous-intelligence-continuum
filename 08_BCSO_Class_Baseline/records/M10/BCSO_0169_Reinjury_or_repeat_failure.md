@@ -14,9 +14,9 @@ links:
 # BCSO:0169 Reinjury or repeat failure
 
 ## 1. Identity
-ID BCSO:0169, label Reinjury or repeat failure, module M10 Response, Recovery & Prevention, frozen parent Recurrence.
-Frozen definition: "A new failure event affecting a previously recovered structure or function, without presuming the identical mechanism."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0169, label Reinjury or repeat failure, module M10 Response, Recovery & Prevention, RC-3.0 parent Recurrence.
+RC-3.0 definition: "A new failure event affecting a previously recovered structure or function, without presuming the identical mechanism."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An event, a subclass of Recurrence BCSO:0162 defined by a new failure event rather than return of the old condition. Parent fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is a new failure event in a structure or function that had met recov
 - All of BCSO:0162, plus `affected_structure_or_function`, `precipitating_event_ref`, `mechanism_hypotheses[]` (kept open, A11), `prior_residual_deficit_ref`, `prior_recovery_debt_ref`.
 
 ## 6. Connections
-- is_a Recurrence BCSO:0162 (frozen parent, this module).
+- is_a Recurrence BCSO:0162 (release parent, this module).
 - recurs after (BCSOR:051) BCSO:0235 Recovered state.
 - moderated by (BCSOR:027) BCSO:0161 Residual deficit: reduced reserve or structural weakness.
 - moderated by (BCSOR:027) BCSO:0171 Recovery debt: incomplete reconditioning before return to load.
@@ -97,11 +97,11 @@ If repeat failures occurred no more often in people with recorded residual defic
 ## 23. Source register
 - S1: Laine L, Barkun AN, Saltzman JR, Martel M and Leontiadis GI, 2021, ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding, American Journal of Gastroenterology 116(5):899 to 917.
 - S2: Grindem H, Snyder-Mackler L, Moksnes H, Engebretsen L and Risberg MA, 2016, Simple decision rules can reduce reinjury risk by 84% after ACL reconstruction: the Delaware-Oslo ACL cohort study, British Journal of Sports Medicine 50(13):804 to 808.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P011.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P011.
 
 ## 24. Known gaps and limitations
-The label joins two ideas (reinjury, repeat failure) that a profile may want to separate. The cardiovascular exemplar fits only loosely; the musculoskeletal example comes from one cohort and is graded moderate. The frozen core has no relation reading "triggered by" from an event back to its precipitant; BCSOR:024 causes runs the other way, so this record uses a temporal follows link and leaves causation to the profile's causal model.
+The label joins two ideas (reinjury, repeat failure) that a profile may want to separate. The cardiovascular exemplar fits only loosely; the musculoskeletal example comes from one cohort and is graded moderate. The RC-2.2 core, carried into RC-3.0 has no relation reading "triggered by" from an event back to its precipitant; BCSOR:024 causes runs the other way, so this record uses a temporal follows link and leaves causation to the profile's causal model.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

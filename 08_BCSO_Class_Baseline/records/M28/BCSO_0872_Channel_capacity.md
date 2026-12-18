@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0872, label Channel capacity, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0048 Capacity, tier 3.
 Release definition (RC-3.0 draft): "The supremum of mutual information between input and output of a channel per use or per unit time."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a channel: the maximum rate at which information can be conveyed through it with arbitrarily small error. Parent Capacity BCSO:0048 ("maximum or feasible rate/amount of function ... under declared conditions") fits well: channel capacity is the information-theoretic case, with the conditions being the noise model and input constraints. [authoring judgment]

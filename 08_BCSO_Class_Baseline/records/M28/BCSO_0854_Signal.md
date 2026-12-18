@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0854, label Signal, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0017 State variable, tier 1.
 Release definition (RC-3.0 draft): "A time- or space-varying quantity that conveys information about a source to a receiver."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A state variable (a varying quantity) picked out by its role in a source-channel-receiver relation. Parent State variable BCSO:0017 fits the physical reading (ECG voltage, arterial pressure waveform, hormone concentration). The information-theoretic reading treats the signal as a random process whose information is a property of its statistical relation to the source; both readings are kept (fields 14, 15, 24). [authoring judgment]

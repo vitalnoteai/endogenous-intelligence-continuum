@@ -4,7 +4,7 @@ label: Trend
 module: M14
 parent: Information content entity
 constraints: A03, A12, A15
-predicates: none
+predicates: P003
 links:
   - BCSOR:018 BCSO:0230 | constrained by: a trend is defined only over its observation window
   - BCSOR:073 BCSO:0224 | changes at rate: the slope of the trend is a rate of change
@@ -14,9 +14,9 @@ links:
 # BCSO:0223 Trend
 
 ## 1. Identity
-ID BCSO:0223, label Trend, module M14 Temporal Semantics, frozen parent Information content entity.
-Frozen definition: "Direction and pattern of change in a variable or state over a specified interval."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0223, label Trend, module M14 Temporal Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Direction and pattern of change in a variable or state over a specified interval."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a summary derived from a series of observations, not a quality of the patient. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names a variable, an interval, a direction (rising, falling, flat) a
 - `variable_ref`, `window_ref`, `direction`, `pattern`, `slope` with unit, `n_points`, `noise_model`, `method` (endpoint difference, regression, smoothing).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0230 Observation window: the same lactate series can show a rise over one hour and a fall over six.
 - changes at rate (BCSOR:073) BCSO:0224 Rate of change: lactate clearance as percent per hour.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: two cuff pressures 5 mmHg apart are within measurement error.
@@ -79,7 +79,7 @@ For samples (t_i, x_i) in window W: slope β from least squares x_i = α + β t_
 A `Trend` object {variable_ref, window_ref, direction, pattern, slope, n, method, uncertainty}. RT05 computes it and feeds it to P003's AdverseSustainabilityTrend term and to deterioration alerts. A falling heart-rate trend is passed to the decompensation check together with pressure and perfusion, never as relief on its own. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Trend in its frozen source basis; P003 uses an AdverseSustainabilityTrend term, which a trend object could supply, but the frozen core does not bind it here.
+- P003 StrainedCompensation(Z_t, Profile): input. Trend supplies the AdverseSustainabilityTrend disjunct, the direction and pattern of a declared sustainability variable over its window, which with Compensated and ControlEffortAboveBaseline makes the compensation strained [S4, high]. P003 names this class in its source basis. The predicate's definition also holds that control effort is assessed on profile-named channels rather than a single proxy, and that a fall in an effort proxy at a step where Decompensated is TRUE is not to be read as strain resolving, so a falling effort trend is passed to the predicate with the decompensation test, never on its own [S4, high].
 
 ## 19. Executable check
 `validate_trend(tr)` requires a window, at least the declared minimum number of points, a method, and a constant measurement procedure across the window. It refuses a direction when the slope is within its uncertainty (returns indeterminate), refuses a trend spanning a method change without adjustment, and refuses to label a falling heart rate as improvement without concurrent pressure and perfusion data.
@@ -101,9 +101,10 @@ If, in a haemorrhage dataset, heart-rate trend alone classified recovery and dec
 - S1: Abramson D et al., 1993, Lactate clearance and survival following injury, Journal of Trauma 35(4), 584 to 589.
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
+- S4: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, P003.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P003 names AdverseSustainabilityTrend as a term, but its source basis does not list Trend BCSO:0223, so the class that should supply the term is not formally bound. Minimum point counts and noise models are left to profiles.
+RC-3.0 C004 added BCSO:0223 to P003's source basis, so the class that supplies the AdverseSustainabilityTrend term is now formally bound and the gap this record recorded is closed. Minimum point counts and noise models are left to profiles.
 Source check 2026-12-18: the trend-reliability statement in field 10 is not supported by ATLS (S2) and now rests on authoring judgment only.
 
 ## 25. Status and claim maturity

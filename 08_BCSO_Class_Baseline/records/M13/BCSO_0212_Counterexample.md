@@ -4,7 +4,7 @@ label: Counterexample
 module: M13
 parent: Evidence item
 constraints: A30, A40
-predicates: none
+predicates: P012
 links:
   - BCSOR:030 BCSO:0205 | evidence against: a counterexample weakens the translation mapping it was raised against
   - BCSOR:034 BCSO:0208 | updates belief in: a recorded counterexample lowers or caps mapping confidence
@@ -14,9 +14,9 @@ links:
 # BCSO:0212 Counterexample
 
 ## 1. Identity
-ID BCSO:0212, label Counterexample, module M13 Translation, frozen parent Evidence item.
-Frozen definition: "Observation or case demonstrating that a proposed mapping, axiom, or generalization fails under specified conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0212, label Counterexample, module M13 Translation, RC-3.0 parent Evidence item.
+RC-3.0 definition: "Observation or case demonstrating that a proposed mapping, axiom, or generalization fails under specified conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact of the evidence kind: an observation or case, with the conditions under which it shows failure. Parent Evidence item fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the generalization it is against, the observation or case, and
 - `target_claim_ref`, `observation_ref` or case description, `conditions`, `failure_mode` (what the claim predicted versus what happened), `status` (open, explained by boundary condition, refuted), `provenance_ref`, `observed_at` (A02).
 
 ## 6. Connections
-- is_a Evidence item (frozen parent, BCSO:0100 Evidence item in M07).
+- is_a Evidence item (release parent, BCSO:0100 Evidence item in M07).
 - evidence against (BCSOR:030) BCSO:0205 Translation mapping: the phase II observation is evidence against a control mapping that treats heart rate as effort.
 - updates belief in (BCSOR:034) BCSO:0208 Mapping confidence: confidence is lowered or capped until the case is explained.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: the case holds under its stated conditions (species, loss rate, anaesthesia).
@@ -79,7 +79,8 @@ For a general claim ∀x ∈ S: φ(x) with scope S, a counterexample is a case x
 A `Counterexample` object linked to its target claim, held in RT06 (event-sourced state store). RT05 (semantic validator) caps the confidence of any claim with an open in-scope counterexample and refuses its use above TM0 until the case is resolved. RT09 (assurance kernel) reads counterexamples when evaluating P012. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Counterexample in its source basis. P012 MappingEntitled lists counterexamples among its inputs, so this class is a direct input to P012 even though P012 does not name it [S1, high].
+- P012 MappingEntitled(mapping, use, Profile): counterexamples are one of the inputs P012 reads, and RC-3.0 names this class in its source basis [S6, high]. What the class contributes is the record of where the mapping is known to fail: an open counterexample whose conditions lie inside the mapping's declared scope blocks entitlement for the proposed use until it is explained by a declared boundary condition or refuted, and a counterexample outside that scope does not count against entitlement [S6, high].
+P018 MechanismMatched is not bound here: the CAST result in field 13 is a counterexample to surrogate reasoning, but the predicate reads the intervention and the mechanism hypothesis, not the counterexample [S6, high].
 
 ## 19. Executable check
 `check_counterexample(x, claim)` refuses to record a counterexample without conditions, refuses to count it against a claim when its conditions fall outside the claim's scope, and refuses to close an open counterexample without either a declared boundary condition or a refutation.
@@ -97,14 +98,15 @@ If a recorded counterexample, reproduced under its stated conditions, showed the
 - A40 Falsifiability: claims of cross-domain usefulness are tested in ways capable of showing failure of transfer; the results that show failure are counterexamples.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A30, A40) and UBSRL_predicates_v2.2.csv (P012, P018).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A30, A40) and UBSRL_predicates_v3.0.csv (P012, P018).
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 1944, vol. I, 489 to 491 (volume and pages confirmed from citing literature; DOI not verified); verified 2026-12-18.
 - S4: Echt DS et al., 1991, Mortality and morbidity in patients receiving encainide, flecainide, or placebo: the Cardiac Arrhythmia Suppression Trial, New England Journal of Medicine 324(12):781 to 788.
 - S5: Wong A et al., 2021, External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients, JAMA Internal Medicine 181(8):1065 to 1070.
+- S6: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, definitions and source bases of the predicates named above.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: no frozen predicate names Counterexample in its source basis, although P012 reads counterexamples directly. The definition covers counterexamples to axioms as well as mappings, which reaches outside M13. The frozen relations have no "explained by" relation linking a counterexample to the boundary condition that resolves it.
+RC-3.0 C012 added BCSO:0212 to P012's source basis, so the predicate that reads counterexamples directly now requires this record to bind it. The definition covers counterexamples to axioms as well as mappings, which reaches outside M13. The release relations have no "explained by" relation linking a counterexample to the boundary condition that resolves it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -100,7 +100,7 @@ If exposure after clearance-proportional adjustment were no closer to the intend
 - A45 Reference contextuality: population-based adjustments state the population they apply to.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0401 (definition and why_needed).
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0401 (definition and why_needed).
 - S2: Smith BS, Yogaratnam D, Levasseur-Franklin KE, Forni A and Fong J, 2012, Introduction to drug pharmacokinetics in the critically ill patient, Chest 141(5):1327 to 1336.
 - S3: Thomson PD, Melmon KL, Richardson JA et al., 1973, Lidocaine pharmacokinetics in advanced heart failure, liver disease, and renal failure in humans, Annals of Internal Medicine 78(4):499 to 508.
 - S4: US Food and Drug Administration, Drug Development and Drug Interactions: Table of Substrates, Inhibitors and Inducers (fda.gov), CYP2D6 sensitive substrates and strong inhibitors; access date to confirm.

@@ -15,9 +15,9 @@ links:
 # BCSO:0074 Decompensation
 
 ## 1. Identity
-ID BCSO:0074, label Decompensation, module M05 Stress, Adaptation & Compensation, frozen parent Transition.
-Frozen definition: "Transition in which compensatory mechanisms can no longer maintain required function or viable state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0074, label Decompensation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Transition.
+RC-3.0 definition: "Transition in which compensatory mechanisms can no longer maintain required function or viable state. A decompensation is also a regime shift when the post-transition regime is dynamically distinct from the pre-transition regime, and the record must declare whether it is."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A transition between states: from compensated to uncompensated. Parent Transition fits. [authoring judgment]
@@ -25,7 +25,7 @@ A transition between states: from compensated to uncompensated. Parent Transitio
 ## 3. Scope and distinctions
 An instance has a before state where P002 Compensated held, an after state where required function or viability is lost, and a cause in the compensatory mechanisms (saturated, exhausted, switched off or overwhelmed).
 - Deterioration BCSO:0155: any worsening. Decompensation is the specific worsening caused by failure of compensation.
-- Regime shift BCSO:0287: a qualitative change in dynamics; decompensation maps to it when a reflex switch (phase II) or positive feedback drives it.
+- Regime shift BCSO:0287: a qualitative change in dynamics. Since RC-3.0 the test is stated in the definition: a decompensation is also a regime shift when the post-transition regime is dynamically distinct from the one before it, and every record must declare whether it is. A reflex switch (phase II) or positive feedback meets the test; a decompensation that only moves the operating point within the same dynamics does not.
 - Saturation BCSO:0072 and Exhaustion BCSO:0073: states that cause decompensation.
 - Functional loss BCSO:0026: the result, not the transition.
 
@@ -33,16 +33,17 @@ An instance has a before state where P002 Compensated held, an after state where
 - A prior compensated state (deficit present, function held by compensation).
 - A later state with required function or viability lost.
 - Compensation insufficient, saturated, exhausted or failed as the reason (P004).
+- A declaration of whether the post-transition regime is dynamically distinct from the prior one, that is whether this decompensation is also a regime shift (BCSO:0287). Unknown is an admissible answer; silence is not.
 
 ## 5. Required attributes
-- `prior_state_ref`, `posterior_state_ref`, `onset_time` (A02), `cause` (saturated, exhausted, reflex switch, overwhelmed, blocked), `function_lost`.
+- `prior_state_ref`, `posterior_state_ref`, `onset_time` (A02), `cause` (saturated, exhausted, reflex switch, overwhelmed, blocked), `function_lost`, `regime_shift` (yes, no, unknown) with the dynamic distinctness it rests on.
 
 ## 6. Connections
-- is_a Transition (frozen parent, in M02 as BCSO:0023).
+- is_a Transition (RC-3.0 parent, in M02 as BCSO:0023).
 - follows (BCSOR:044) BCSO:0065 Compensation: there is no decompensation without prior compensation.
 - starts at (BCSOR:069) BCSO:0220 Onset: the time the function left its target.
 - manifests as (BCSOR:028) BCSO:0189 Sign: systolic hypotension, confusion, oliguria.
-- maps to (BCSOR:064) BCSO:0287 Regime shift: mapping kind structural; the phase II switch and the positive feedback of progressive shock change the dynamics qualitatively.
+- maps to (BCSOR:064) BCSO:0287 Regime shift: mapping kind structural; for the phase II switch and the positive feedback of progressive shock the post-transition regime is dynamically distinct, so those instances are declared regime shifts under the RC-3.0 test; instances that are not must say so.
 - escalates to (BCSOR:057) BCSO:0177 Escalation: massive transfusion, surgery, senior team.
 - Incoming: Viability envelope BCSO:0020 causes it; Positive feedback BCSO:0036, Adaptive burden BCSO:0069, Saturation BCSO:0072 and Exhaustion BCSO:0073 contribute to it.
 
@@ -83,10 +84,10 @@ A transition event at t* where Compensated(Z_{t*−}) = TRUE and [y(t*) ∉ Y_ta
 A transition event produced by comparing consecutive states. It is what P004 Decompensated detects [S7, high]. RT05 evaluates P004 from the regulated function and the compensated status of the prior state, not from a single effort channel; a fall in effort coinciding with a fall in function is a P004 candidate, never a relief signal. RT11 opens an escalation obligation on detection. [authoring judgment]
 
 ## 18. Predicate roles
-- P004 Decompensated(Z_t-1, Z_t, Profile): this class is the output; P004 names BCSO:0074 in its frozen source [S7, high]. Inputs are P002 Compensated at t−1 and the function and viability at t.
+- P004 Decompensated(Z_t-1, Z_t, Profile): this class is the output; P004 names BCSO:0074 in its RC-3.0 source basis [S7, high]. Inputs are P002 Compensated at t−1 and the function and viability at t.
 
 ## 19. Executable check
-`decompensated(z_prev, z_now)` returns TRUE, FALSE or UNKNOWN. It refuses to evaluate without a prior state (no transition without a before), refuses to call a fall in heart rate with falling pressure "improvement", and returns UNKNOWN if the prior compensated status is UNKNOWN.
+`decompensated(z_prev, z_now)` returns TRUE, FALSE or UNKNOWN. It refuses to evaluate without a prior state (no transition without a before), refuses to call a fall in heart rate with falling pressure "improvement", refuses a decompensation record that does not declare whether the post-transition regime is dynamically distinct, and returns UNKNOWN if the prior compensated status is UNKNOWN.
 
 ## 20. Falsifier
 If, in monitored haemorrhage, function loss occurred without any prior period in which function was held by measurable compensation, then those events are not decompensation in this sense.
@@ -108,11 +109,11 @@ If, in monitored haemorrhage, function loss occurred without any prior period in
 - S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock, progressive and irreversible shock (chapter/page not verified); verified 2026-12-18.
 - S5: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
 - S6: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5).
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P004.
+- S7: BCSO-UBSRL RC-3.0 release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002, P003, P004.
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S2 (Schadt and Ludbrook 1991) does not state vagal mediation of phase II; fields 8 and 12 reworded to its terms, and the trauma-bay extrapolation in field 12 marked authoring judgment. S3 (Barcroft et al. 1944) was matched by title, journal metadata and the companion 1945 J Physiol paper; its full text was not read.
-Finding from the case test: P004 detection in the gate run keyed on function leaving target, which works; but the effort proxy (heart rate) inverts at the same moment, so P003 flips to FALSE at decompensation. The frozen P003 has no clause stating that strain does not end by failing. "Can no longer" implies a capacity judgment the transition record alone cannot verify.
+Finding from the case test: P004 detection in the gate run keyed on function leaving target, which works; but the effort proxy (heart rate) inverts at the same moment, so P003 flips to FALSE at decompensation. RC-3.0 answers this in the predicate table: P003 now states that control effort is assessed on profile-named channels, not a single proxy, and that a fall in an effort proxy at a step where P004 is TRUE shall not be read as strain resolving [S7, high]. "Can no longer" implies a capacity judgment the transition record alone cannot verify.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

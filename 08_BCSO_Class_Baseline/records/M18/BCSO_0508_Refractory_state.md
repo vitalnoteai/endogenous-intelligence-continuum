@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0508, label Refractory state, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0016 System state, tier 2.
 Release definition (RC-3.0 draft): "A post-excursion state of an excitable system during which threshold is raised or a further excursion cannot be triggered."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A system state over an interval, consistent with the parent System state BCSO:0016, and strictly a consequence of a preceding excursion, so its identity conditions include that excursion (A19). It is a state, not a disposition: the disposition is Excitability BCSO:0503, and the refractory state is a temporary alteration of it. [authoring judgment]

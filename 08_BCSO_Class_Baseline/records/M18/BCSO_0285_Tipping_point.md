@@ -14,12 +14,12 @@ links:
 # BCSO:0285 Tipping point
 
 ## 1. Identity
-ID BCSO:0285, label Tipping point, module M18 Multiscale, Network & Regime Dynamics, frozen parent Information content entity.
-Frozen definition: "A boundary in state, parameter, or load space beyond which system dynamics undergo a qualitative regime change."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0285, label Tipping point, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A boundary in state, parameter, or load space beyond which system dynamics undergo a qualitative regime change."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-As declared, an information artifact: a stated boundary in a model's state, parameter or load space. The feature of the dynamics it describes (a bifurcation or basin boundary) exists in the system whether or not anyone states it; the frozen parent covers the statement, not the feature (field 24). [authoring judgment]
+As declared, an information artifact: a stated boundary in a model's state, parameter or load space. The feature of the dynamics it describes (a bifurcation or basin boundary) exists in the system whether or not anyone states it; the release parent covers the statement, not the feature (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the space (state, parameter or load), the variables that define it, the location of the boundary with uncertainty, the regimes on either side, and the evidence. Critical oxygen delivery, below which oxygen consumption becomes supply-dependent and lactate rises, is one.
@@ -38,7 +38,7 @@ An instance names the space (state, parameter or load), the variables that defin
 - `space` (state, parameter, load), `variables[]` with units, `location` with uncertainty, `regime_before`, `regime_after`, `direction` (forward, return), `evidence_basis`, `early_warning_indicators[]`, `scale`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - precedes (BCSOR:044) BCSO:0287 Regime shift: once oxygen delivery falls below critical, the switch to anaerobic metabolism follows.
 - has state variable (BCSOR:007) BCSO:0017 State variable: oxygen delivery (mL/min per kg or per m²) and oxygen consumption.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: critical delivery varies widely between patients and cannot be read off a monitor.
@@ -81,7 +81,7 @@ For dynamics dx/dt = f(x, μ), a tipping point is a parameter value μ* at which
 A `TippingPoint` record `{space, variables, location, uncertainty, regime_before, regime_after, direction, early_warning_indicators, evidence_basis}`. RT11 (monitor) computes distance to the boundary and early-warning statistics (rolling variance, lag-1 autocorrelation) and raises an obligation when they rise. RT05 (semantic validator) refuses a model that extrapolates linear dynamics across a declared tipping point (A56). RT08 (planner) treats actions that move the state toward the boundary as high-consequence. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Tipping point in its frozen source; it bounds the region in which P001 Viable and P004 Decompensated are evaluated, without being a predicate argument.
+Not warranted: no UBSRL predicate names Tipping point in its release source; it bounds the region in which P001 Viable and P004 Decompensated are evaluated, without being a predicate argument.
 
 ## 19. Executable check
 `validate_tipping_point(t)` refuses a tipping point with no regimes on either side, with a location but no uncertainty, or with a population value applied to an individual without marking it as such; `extrapolate(model, state)` refuses to extrapolate across the boundary.
@@ -109,7 +109,7 @@ If oxygen consumption, lactate and other dynamics varied smoothly and proportion
 - S7: Strogatz SH, Nonlinear Dynamics and Chaos, 2nd edition, 2015, chapter on bifurcations (page to confirm).
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent Information content entity fits a declared or estimated boundary, but the bifurcation the declaration describes is a feature of the dynamics, not an information artifact; a record may need both readings. The frozen core has no relation from a tipping point to the regimes it separates other than precedes Regime shift. Individual critical delivery is not measurable at the bedside, so the class is mostly used with population estimates.
+Release finding (inherited from RC-2.2): the parent Information content entity fits a declared or estimated boundary, but the bifurcation the declaration describes is a feature of the dynamics, not an information artifact; a record may need both readings. The RC-2.2 core, carried into RC-3.0 has no relation from a tipping point to the regimes it separates other than precedes Regime shift. Individual critical delivery is not measurable at the bedside, so the class is mostly used with population estimates.
 Source check 2026-12-18: S3 (Ronco 1993) values confirmed as 3.8 ± 1.5 (septic) and 4.5 ± 1.3 (nonseptic) mL/kg/min and the grade raised to moderate; the mathematical-coupling remark is not in the S3 abstract and is now marked authoring judgment.
 
 ## 25. Status and claim maturity

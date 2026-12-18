@@ -107,7 +107,7 @@ If titration by this rule produced no more time in the target range than fixed d
 - A43 Unit compatibility: targets, readings and steps use compatible units.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0409.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0409.
 - S2: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S3: Smith MD and Maani CV, Norepinephrine, StatPearls, NCBI Bookshelf NBK537259, Treasure Island (FL): StatPearls Publishing; update year to confirm.
 - S4: Raschke RA, Reilly BM, Guidry JR, Fontana JR and Srinivas S, 1993, The weight-based heparin dosing nomogram compared with a "standard care" nomogram: a randomized controlled trial, Annals of Internal Medicine 119(9):874 to 881.

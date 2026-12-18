@@ -15,9 +15,9 @@ links:
 # BCSO:0237 Measurement act
 
 ## 1. Identity
-ID BCSO:0237, label Measurement act, module M15 Measurement, Quantity & Data Semantics, frozen parent Observation act.
-Frozen definition: "An observation act that determines a value or category according to a defined quantity, scale, procedure, calibration state, and context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0237, label Measurement act, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Observation act.
+RC-3.0 definition: "An observation act that determines a value or category according to a defined quantity, scale, procedure, calibration state, and context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, a narrower kind of observation act. Parent Observation act BCSO:0236 fits: every measurement is an observation, not every observation is a measurement. [authoring judgment]
@@ -40,7 +40,7 @@ An instance determines a value or category under a defined quantity and scale, w
 - Inherited from BCSO:0236, plus `quantity_kind_ref`, `unit_ref` or `scale_ref`, `calibration_state_ref`, `specimen_ref` or `site`, `result_ref` (a measurement record holding a quantity value and its uncertainty).
 
 ## 6. Connections
-- is_a Observation act (frozen parent, BCSO:0236).
+- is_a Observation act (release parent, BCSO:0236).
 - has result (BCSOR:075) BCSO:0097 Measurement record: lactate 4.8 mmol/L, method, analyser, time.
 - uses procedure (BCSOR:076) BCSO:0244 Measurement procedure: amperometric lactate sensor on a blood gas analyser, whole arterial blood.
 - observes (BCSOR:074) BCSO:0239 Observable property: lactate substance concentration in blood.
@@ -83,7 +83,7 @@ A measurement function m_π: (x_p(t), c) → (v, u, U, s), where x_p is the meas
 A `MeasurementAct` event in RT06 with the attributes of field 5. RT04 (type and unit checker) checks unit and quantity-kind compatibility of the result (A43). RT05 (semantic validator) refuses a measurement result whose act has no procedure or calibration state, and refuses numeric storage of a censored result. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes the measurement act itself; predicates read the measurement records and evidence it produces.
+Not warranted: no release UBSRL predicate takes the measurement act itself; predicates read the measurement records and evidence it produces.
 
 ## 19. Executable check
 `validate_measurement_act(m)` refuses an act with no quantity kind or scale, refuses an act with no procedure, refuses a result outside the procedure's measuring interval that is stored as an exact number, and refuses a calibration state that was expired at the act time unless the result is flagged.
@@ -110,7 +110,7 @@ If a profile could interpret measurement results correctly and reproducibly with
 - S5: ISO 15189:2022, Medical laboratories, requirements for quality and competence, 4th edition, clauses 7.2 pre-examination processes and 7.3.6 documentation of examination procedures. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition lists "calibration state" as a defining part, which fits instrument measurement but not scored clinical scales such as GCS, where inter-rater training plays the role of calibration; the record allows "not applicable" and the profile must decide. The relation set has no "has calibration state" link from an act (BCSOR:083 runs from sensor or procedure), so calibration is reached through the procedure.
+The release definition lists "calibration state" as a defining part, which fits instrument measurement but not scored clinical scales such as GCS, where inter-rater training plays the role of calibration; the record allows "not applicable" and the profile must decide. The relation set has no "has calibration state" link from an act (BCSOR:083 runs from sensor or procedure), so calibration is reached through the procedure.
 Source check 2026-12-18: the claim that collection time is the phenomenon time was split; ISO 15189 (S5) supports recording collection time, and the phenomenon-time reading is authoring judgment.
 
 ## 25. Status and claim maturity

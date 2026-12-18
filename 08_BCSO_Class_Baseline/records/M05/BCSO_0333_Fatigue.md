@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0333, label Fatigue, module M05 Stress, Adaptation & Compensation, release parent BCSO:0016 System state, tier 2.
 Release definition (RC-3.0 draft): "A recoverable state of declining performance capacity or rising effort cost resulting from sustained activity, distinct from exhaustion."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A system state, time-indexed, consistent with the parent System state BCSO:0016. It is not the activity that produced it, not the symptom reported, and not the performance decrement, which is its manifestation; the definition's "or" makes it a state that can be declared either on reduced capacity or on raised effort cost, which are different observables of one state. [authoring judgment]

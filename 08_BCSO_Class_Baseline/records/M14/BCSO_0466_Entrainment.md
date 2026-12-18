@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0466, label Entrainment, module M14 Temporal Semantics, release parent BCSO:0870 Synchronization, tier 2.
 Release definition (RC-3.0 draft): "Process by which an endogenous oscillator's phase and period become synchronised to an external periodic cue (zeitgeber)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process. Parent Synchronization (Tier 2, M28) fits: entrainment is synchronization of a driven oscillator to an external periodic signal. [authoring judgment]

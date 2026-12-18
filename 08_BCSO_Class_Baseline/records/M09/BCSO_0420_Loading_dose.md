@@ -108,7 +108,7 @@ If, for a drug with linear one-compartment kinetics, the measured post-distribut
 - A43 Unit compatibility: the formula is computed only with compatible units.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0420.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0420.
 - S2: Rowland M and Tozer TN, 2011, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams & Wilkins; edition and page to confirm.
 - S3: Pfizer, LEVOPHED (norepinephrine bitartrate) injection, US prescribing information, revised 11/2020, section 12.3 (as cited in the M21 records; not opened in this session).
 - S4: Rybak MJ, Le J, Lodise TP et al., 2020, Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review, American Journal of Health-System Pharmacy 77(11):835 to 864.

@@ -15,29 +15,30 @@ links:
 # BCSO:0135 Corrective intervention
 
 ## 1. Identity
-ID BCSO:0135, label Corrective intervention, module M09 Intervention & Treatment Logic, frozen parent Intervention (BCSO:0133).
-Frozen definition: "An intervention intended to remove, reverse, compensate for, or contain an identified dysfunction or mechanism."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0135, label Corrective intervention, module M09 Intervention & Treatment Logic, RC-3.0 parent Intervention (BCSO:0133).
+RC-3.0 definition: "An intervention intended to remove or reverse an identified dysfunction or mechanism that is its declared target."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, an intervention classified by intent: acting on an identified dysfunction or its mechanism. Parent Intervention fits. [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance acts directly on an identified dysfunction or mechanism: surgical ligation or angiographic embolization of a bleeding vessel (remove the source), fibrinogen concentrate for hypofibrinogenaemia (reverse a deficit), a pelvic binder for an open-book pelvic fracture (contain).
+An instance acts directly on an identified dysfunction or mechanism: surgical ligation or angiographic embolization of a bleeding vessel (remove the source), fibrinogen concentrate for hypofibrinogenaemia (reverse a deficit), replacement of a fixed measured loss where the deficit itself is the declared target (compensate for).
 - Supportive intervention BCSO:0136: preserves function while the mechanism is unresolved. Transfusion during ongoing bleeding is supportive; stopping the bleeding is corrective. The test: does the action change the mechanism, or the consequences?
 - Rollback BCSO:0298: a subclass that returns a system to a prior known state.
-- Compensation BCSO:0065: an internal response that masks a deficit; the frozen definition's "compensate for" lets an external action that offsets a deficit fall here too (see field 24).
+- Containment BCSO:0296: limits propagation, exposure or consequence while preserving safe function. RC-3.0 C061 removed "contain" from this definition, so a pelvic binder applied to limit bleeding from an open-book pelvic fracture is containment, not correction.
+- Compensation BCSO:0065: an internal response that masks a deficit; the RC-3.0 definition still says "compensate for", so an external action that offsets a deficit falls here too (see field 24).
 - Palliative intervention BCSO:0138: does not require reversal of the primary mechanism.
 
 ## 4. Necessary conditions
 - An identified dysfunction or mechanism. Without identification the action is empirical or supportive, not corrective.
-- Intent to remove, reverse, compensate for or contain it.
+- Intent to remove, reverse or compensate for it. Limiting its spread or consequence is Containment BCSO:0296, not a mode of correction.
 
 ## 5. Required attributes
-- `dysfunction_ref` or `mechanism_ref`, `mode` (remove, reverse, compensate, contain), `identification_evidence_ref`, `reversibility` (A36), `expected_response` with monitoring criterion, plus the Intervention attributes.
+- `dysfunction_ref` or `mechanism_ref`, `mode` (remove, reverse, compensate), `identification_evidence_ref`, `reversibility` (A36), `expected_response` with monitoring criterion, plus the Intervention attributes.
 
 ## 6. Connections
-- is_a BCSO:0133 Intervention (frozen parent).
+- is_a BCSO:0133 Intervention (release parent).
 - targets (BCSOR:039) BCSO:0078 Dysfunction: the ongoing loss of vascular integrity.
 - targets (BCSOR:039) BCSO:0116 Mechanism: the bleeding source, hyperfibrinolysis.
 - requires precondition (BCSOR:041) BCSO:0124 Diagnosis: the source of bleeding must be localized (FAST, CT, examination) before targeted control.
@@ -78,7 +79,7 @@ If the deficit is a parameter or state δ(t) driving dysfunction, a corrective a
 A `CorrectiveIntervention` linked to a mechanism or dysfunction node and to the evidence that identified it. RT09 (assurance kernel) refuses a corrective label without an identified mechanism; RT11 (monitor) tracks the mechanism-level observable and raises a reassessment obligation if the deficit persists after adequate exposure (A20, P017). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Corrective intervention. It is the action argument of P018 MechanismMatched, which needs the target to match a maintained mechanism hypothesis, and of P007 ActionAdmissible [S3, high]. Nonresponse after it feeds P017 ReassessmentRequired [S3, high].
+No release predicate names Corrective intervention. It is the action argument of P018 MechanismMatched, which needs the target to match a maintained mechanism hypothesis, and of P007 ActionAdmissible [S3, high]. Nonresponse after it feeds P017 ReassessmentRequired [S3, high].
 
 ## 19. Executable check
 `validate_corrective(a)` refuses an instance with no identified dysfunction or mechanism; refuses a success claim based only on the headline output when the mechanism observable is absent; and refuses to close the deficit obligation while the deficit persists.
@@ -100,10 +101,10 @@ If the mechanism-level observable (bleeding, factor level) did not change after 
 ## 23. Source register
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61) and chapter 5 Abdominal and Pelvic Trauma (pp. 82 to 101); specific page not verified; verified 2026-12-18.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017, P018.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017, P018.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: "compensate for" in the definition overlaps with Supportive intervention BCSO:0136 and blurs A07; an external action that offsets a deficit without changing the mechanism (a transfusion replacing ongoing loss) could be classed either way. This record treats offsetting as corrective only when the deficit is the declared target (replacing a fixed loss), and as supportive when the mechanism continues. A profile must state the rule.
+Finding, still open at RC-3.0: "compensate for" in the definition overlaps with Supportive intervention BCSO:0136 and blurs A07; an external action that offsets a deficit without changing the mechanism (a transfusion replacing ongoing loss) could be classed either way. RC-3.0 C060 fixed this by dropping "compensate for" and confining the class to the dysfunction or mechanism "that is its declared target", but C061, applied after it to the same field, restored "compensate for" and dropped the declared-target clause, so the defect is back in the canonical text. This record therefore keeps its own rule: offsetting is corrective only when the deficit is the declared target (replacing a fixed loss), and supportive when the mechanism continues. A profile must state the rule. RC-3.0 C061 did settle the other boundary: "contain" is gone from the definition, so limiting spread or consequence is Containment BCSO:0296.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

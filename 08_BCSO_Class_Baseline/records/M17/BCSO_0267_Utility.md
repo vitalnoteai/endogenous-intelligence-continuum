@@ -15,9 +15,9 @@ links:
 # BCSO:0267 Utility
 
 ## 1. Identity
-ID BCSO:0267, label Utility, module M17 Decision, Objective & Value Semantics, frozen parent Information content entity.
-Frozen definition: "A declared numerical or ordered representation of preference over outcomes or trajectories for a stated decision context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0267, label Utility, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared numerical or ordered representation of preference over outcomes or trajectories for a stated decision context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a representation of preference, not the preference itself and not a property of the outcome. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance assigns numbers or ranks to outcomes or trajectories for a stated de
 - `outcome_set_ref`, `values`, `scale` (ordinal or interval) and anchors, `elicitation_method`, `source` (person, population or policy), `context_ref`, `uncertainty`, `aggregation_rule_ref` when multi-attribute, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: health-state utilities are on an interval scale anchored at dead = 0 and full health = 1; ordinal utilities allow only comparison.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: an additive or multiplicative multi-attribute utility function over survival, function and burden of treatment.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: standard gamble and time trade-off give different values for the same state.
@@ -82,7 +82,7 @@ A function U: Ω → ℝ (interval) or a weak order ≽ on Ω (ordinal), with Ω
 A `Utility` object: outcome set, value table or function, scale type, anchors, source and provenance, uncertainty. RT05 reads it when ranking options by expected utility; the runtime refuses interval arithmetic (means, expectations) on an ordinal utility, and refuses to combine utilities from different sources without a declared aggregation rule and authority (A52). RT12 stores the version used for each decision. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names utility in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names utility in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
 `validate_utility(u)` confirms a scale type, anchors, source and context. It refuses expected-utility computation on an ordinal utility, refuses a utility with no declared source, and refuses a multi-attribute utility with no aggregation rule.
@@ -107,7 +107,7 @@ If, for a decision maker whose choices satisfy the representation axioms, the op
 - S4: Kahneman D and Tversky A, 1979, Prospect theory: an analysis of decision under risk, Econometrica 47(2):263 to 291.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: there is no relation "represents" from a utility to the preference it represents; the link runs the other way, from Preference BCSO:0271 with maps to (BCSOR:064), a translation relation used here outside its translation family. BCSOR:089 has utility is restricted to outcomes and options, so a utility cannot point back to the decision context it was declared for except through attributes. Adaptation to disability is a known source of disagreement between predicted and experienced utility, and no field captures it beyond the time stamp.
+Release finding (inherited from RC-2.2): there is no relation "represents" from a utility to the preference it represents; the link runs the other way, from Preference BCSO:0271 with maps to (BCSOR:064), a translation relation used here outside its translation family. BCSOR:089 has utility is restricted to outcomes and options, so a utility cannot point back to the decision context it was declared for except through attributes. Adaptation to disability is a known source of disagreement between predicted and experienced utility, and no field captures it beyond the time stamp.
 Source check 2026-12-18: field 15 said the additive multi-attribute utility holds under mutual preferential and utility independence; in Keeney and Raiffa (S3) the additive form needs additive independence, and mutual utility independence gives the multiplicative form, so the sentence was corrected.
 
 ## 25. Status and claim maturity

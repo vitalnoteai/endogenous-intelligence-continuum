@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0353, label Multiple subsystem dysfunction, module M06 Dysfunction & Pathology, release parent BCSO:0080 Pathological state, tier 2.
 Release definition (RC-3.0 draft): "Pathological state of concurrent, progressive dysfunction of several coupled subsystems after a systemic insult, sustained by shared mediators and inter-subsystem coupling."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A state of the whole system, time-indexed and evolving. Parent Pathological state fits; the propagation process that produces it is Cascade BCSO:0091. [authoring judgment]

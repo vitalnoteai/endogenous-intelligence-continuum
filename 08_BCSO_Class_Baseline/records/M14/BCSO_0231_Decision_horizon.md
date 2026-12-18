@@ -4,7 +4,7 @@ label: Decision horizon
 module: M14
 parent: Temporal specification
 constraints: A01, A06, A51
-predicates: none
+predicates: P005
 links:
   - BCSOR:001 BCSO:0011 | part of: the system context includes the decision horizon
   - BCSOR:001 BCSO:0273 | part of: a decision rule weighs consequences over a stated horizon
@@ -13,9 +13,9 @@ links:
 # BCSO:0231 Decision horizon
 
 ## 1. Identity
-ID BCSO:0231, label Decision horizon, module M14 Temporal Semantics, frozen parent Temporal specification.
-Frozen definition: "Future interval over which predicted consequences are considered for a decision."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0231, label Decision horizon, module M14 Temporal Semantics, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Future interval over which predicted consequences are considered for a decision."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal specification attached to a decision: the forward interval of predicted consequences that the decision takes into account. Parent Temporal specification fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the decision, the horizon start and end relative to the decisi
 - `decision_ref`, `start` (usually decision time), `end` or `length`, `consequences[]`, `discounting` (if any), `reassessment_time`.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - part of (BCSOR:001) BCSO:0011 System context: A01 requires a relevant time horizon in every context; this is the reverse reading of the context's has part link.
 - part of (BCSOR:001) BCSO:0273 Decision rule: "activate massive transfusion if predicted need within the next hour exceeds threshold".
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: predictions for the next 10 minutes are firmer than for the next 6 hours.
@@ -76,7 +76,7 @@ Choose action a to optimise J(a) = E[ ∫_{t₀}^{t₀+H} g(x(τ), a) dτ + Φ(x
 A `DecisionHorizon` {decision_ref, start, length, consequences, reassessment_time}. RT08 uses it to scope predictions; RT09 refuses recommendations whose horizon is undeclared (A51); RT04 evaluates reserve adequacy against it (P005's horizon argument H). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Decision horizon in its frozen source basis; P005 takes a horizon argument H, which this class could fill, but the frozen core does not bind it here.
+- P005 ReserveAdequate(Z_t, H, Profile): input. Decision horizon fills the H argument: it supplies the declared forward interval, with its anchor and length, over which the profile-defined accessible reserve function must meet its magnitude, accessibility, mobilization-time, replenishment and horizon constraints, so the same reserve can be adequate for a short horizon and inadequate for a longer one [S4, high]. P005 names this class in its source basis, added by RC-3.0 C005. The predicate implies no universal scalar reserve equation, so this class contributes only the interval, not the reserve measure [S4, high].
 
 ## 19. Executable check
 `validate_decision_horizon(h)` requires a decision, a start, a length with unit, and a reassessment time. It refuses a normative recommendation with no declared horizon, refuses a horizon shorter than the latency of the main consequence being optimised, and refuses reserve-adequacy claims whose horizon differs from the decision's without stating it.
@@ -98,9 +98,10 @@ If decisions made with an explicit horizon showed no difference in omissions of 
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; initial assessment and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S2: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
 - S3: Lerner EB and Moscati RM, 2001, The golden hour: scientific fact or medical "urban legend"?, Academic Emergency Medicine 8(7), 758 to 760.
+- S4: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, P005.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P005 ReserveAdequate takes a horizon H and A06 requires one, yet no predicate source basis names Decision horizon, so the horizon argument is not formally bound to this class. There is no "has horizon" relation; part of is used instead.
+RC-3.0 C005 added BCSO:0231 to P005's source basis, so the horizon argument that A06 requires is now formally bound to this class. There is no "has horizon" relation; part of is used instead.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

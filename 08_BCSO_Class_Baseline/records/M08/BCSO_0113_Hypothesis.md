@@ -14,9 +14,9 @@ links:
 # BCSO:0113 Hypothesis
 
 ## 1. Identity
-ID BCSO:0113, label Hypothesis, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A proposition about state, cause, mechanism, or future behavior that is subject to evaluation against evidence."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0113, label Hypothesis, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A proposition about state, cause, mechanism, or future behavior that is subject to evaluation against evidence; a forward-looking proposition that states an outcome distribution or probability over a declared horizon is a Prognosis or a Risk, not a Hypothesis."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a proposition held by a reasoner or system, about a system. It is not the state, cause or mechanism it is about (A10). Parent Information content entity fits. [authoring judgment]
@@ -26,7 +26,7 @@ An instance is a single evaluable proposition with a declared subject and time: 
 - Mechanism hypothesis BCSO:0114: the subclass whose content is a causal process or structure. "Class III haemorrhage" is a state hypothesis; "splenic laceration bleeding into the peritoneum" is a mechanism hypothesis.
 - Diagnosis BCSO:0124: a hypothesis that has been accepted as a justified conclusion at a time. Test: has a declared acceptance step, with evidence and confidence, been recorded?
 - Differential set BCSO:0115: the maintained collection of competing hypotheses; a hypothesis is one member.
-- Prognosis BCSO:0128 and Risk BCSO:0129: predictions with a horizon. A forward-looking hypothesis becomes one of these when it is stated as a distribution or probability over outcomes under declared assumptions.
+- Prognosis BCSO:0128 and Risk BCSO:0129: predictions with a horizon. Test: does the proposition state an outcome distribution or a probability over a declared horizon? If it does, it is a Prognosis or a Risk and not a hypothesis. A forward-looking proposition that asserts an outcome categorically and carries only a support value ("pressure will fall within 15 minutes without transfusion") stays a hypothesis: the support is the reasoner's confidence in the proposition, not an outcome distribution the proposition asserts.
 - Evidence item BCSO:0100: what a hypothesis is evaluated against. The two must be separate objects (A10).
 
 ## 4. Necessary conditions
@@ -38,7 +38,7 @@ An instance is a single evaluable proposition with a declared subject and time: 
 - `subject_ref`, `content` (state, cause, mechanism or future behaviour), `kind` (state | cause | mechanism | prediction), `time` or interval, `proposed_by`, `proposed_at`, `support` (value on a declared scale, or UNKNOWN), `status` (active | excluded | decision-irrelevant | superseded | accepted), `discriminating_evidence[]`, `scale` where cross-scale meaning could change (A53).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0115 Differential set: an active hypothesis is held in the maintained differential.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: its support is never implicit certainty.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: origin, author and triggering findings.
@@ -80,10 +80,10 @@ A hypothesis h is a proposition over the system's state space X and time: h ⊆ 
 A `Hypothesis` object with an identifier, typed content, subject, time, support, status and provenance. RT05 (semantic validator) reads hypotheses when evaluating differential and threshold rules; RT11 (monitor) raises the reassessment that changes their status; RT06 (event-sourced state store) records every status change. A hypothesis can only leave the active set by an explicit, recorded transition (A11). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0113 in its source basis; P017 and P018 act on its subclass Mechanism hypothesis BCSO:0114.
+Not warranted: no release UBSRL predicate names BCSO:0113 in its source basis; P017 and P018 act on its subclass Mechanism hypothesis BCSO:0114.
 
 ## 19. Executable check
-`validate_hypothesis(h)` requires a subject, a time, a content kind and either a support value or an explicit UNKNOWN. It refuses a hypothesis with no subject or time, refuses one whose support is blank and silently read as zero (A12), and refuses a status change from active to excluded with no linked evidence or reasoning (A11).
+`validate_hypothesis(h)` requires a subject, a time, a content kind and either a support value or an explicit UNKNOWN. It refuses a hypothesis with no subject or time, refuses one whose support is blank and silently read as zero (A12), refuses a `kind` of prediction whose content is an outcome distribution or probability over a declared horizon (that content is a Prognosis BCSO:0128 or a Risk BCSO:0129), and refuses a status change from active to excluded with no linked evidence or reasoning (A11).
 
 ## 20. Falsifier
 If clinicians or systems that record hypotheses as separate, evaluable objects with support and status did no better at retaining the correct cause in the differential than those who record only a working label, the case for this class as a distinct, required object would fail.
@@ -107,7 +107,7 @@ If clinicians or systems that record hypotheses as separate, evaluable objects w
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource, verificationStatus value set.
 
 ## 24. Known gaps and limitations
-The frozen definition includes forward-looking propositions ("future behavior"), which overlaps with Prognosis BCSO:0128 and Risk BCSO:0129; this record separates them by whether a distribution or probability over outcomes with a horizon is stated, but the frozen core does not draw that line. There is no BCSOR relation for "is about" between a hypothesis and the state or mechanism it concerns, so that link is carried in attributes, not in the graph.
+RC-3.0 C073 added the exclusion to the definition, so the line against Prognosis BCSO:0128 and Risk BCSO:0129 is now drawn in the release rather than left to this record: a forward-looking proposition that states an outcome distribution or probability over a declared horizon is one of those classes. The definition still keeps "future behavior" in the genus, so a forward-looking proposition with no stated distribution remains a hypothesis and nothing in the release says which support scale it may carry. There is no BCSOR relation for "is about" between a hypothesis and the state or mechanism it concerns, so that link is carried in attributes, not in the graph.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

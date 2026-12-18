@@ -14,9 +14,9 @@ links:
 # BCSO:0078 Dysfunction
 
 ## 1. Identity
-ID BCSO:0078, label Dysfunction, module M06 Dysfunction & Pathology, frozen parent System state.
-Frozen definition: "Impairment in a function, regulation, process, or relation relative to a declared healthy or required reference."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0078, label Dysfunction, module M06 Dysfunction & Pathology, RC-3.0 parent System state.
+RC-3.0 definition: "Impairment in a function, regulation, process, or relation relative to a declared healthy or required reference."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed state of a system: the condition of being impaired against a reference. Parent System state fits; the quantity of impairment is carried by Functional loss BCSO:0026, which maps to this class. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names what is impaired (a function, a regulation, a process or a rel
 - `subject_ref` (what is impaired), `reference_ref` with its population or context (A45), `deviation` with unit or ordinal grade, `time` or interval (A02), `evidence_refs`, `uncertainty` (A12), `scale` (organ, system, patient).
 
 ## 6. Connections
-- is_a System state (frozen parent, BCSO:0016 in M02).
+- is_a System state (release parent, BCSO:0016 in M02).
 - has target (BCSOR:008) BCSO:0018 Target state: the declared healthy or required reference, for example adequate oxygen delivery for current demand.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: hypotension, tachycardia, oliguria, raised lactate.
 - has severity (BCSOR:037) BCSO:0126 Severity: graded, for example by ATLS haemorrhage class or SOFA points.
@@ -79,7 +79,7 @@ Not warranted: tolerances and references are specific to the impaired function a
 A `Dysfunction` state assertion with subject, reference, deviation, time and uncertainty. RT05 (semantic validator) refuses it without a reference and a time; RT11 (monitor) tracks it as the persisting deficit that P002 DeficitPersists reads. A missing reference yields UNKNOWN, not "no dysfunction" (A12). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Dysfunction in its source basis. It is the natural reading of DeficitPersists in P002 Compensated and of ResidualDeficitAcceptable in P009 Recovered [S5, high]. [authoring judgment]
+No release predicate names Dysfunction in its source basis. It is the natural reading of DeficitPersists in P002 Compensated and of ResidualDeficitAcceptable in P009 Recovered [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 `dysfunction(subject, reference, x, t)` returns TRUE, FALSE or UNKNOWN. It refuses an assertion with no declared reference or no time index, refuses a manifestation (for example a blood pressure value) given as the dysfunction itself, and returns UNKNOWN when the reference does not apply to the patient's population or regime.
@@ -103,10 +103,10 @@ If a declared dysfunction is present and no measurable function, regulation, pro
 - S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Kumar V, Abbas AK and Aster JC, Robbins and Cotran Pathologic Basis of Disease, 10th edition, Elsevier, ISBN 978-0-323-53113-9 (first printing year 2020 not verified; Elsevier's current listing for this ISBN shows 2025), chapter on cell injury, cell death and adaptations (chapter number and page not verified); verified 2026-12-18.
 - S4: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P009.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002 and P009.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: no BCSOR relation reads "deviates from reference"; has target (BCSOR:008) is used for the declared reference, but its domain is a regulated variable or process, not a state. The definition covers impairment of a "relation", which no other class or relation operationalizes. The frozen core does not say whether DeficitPersists in P002 means Dysfunction, Resource deficit BCSO:0057, or both.
+Release finding (inherited from RC-2.2): no BCSOR relation reads "deviates from reference"; has target (BCSOR:008) is used for the declared reference, but its domain is a regulated variable or process, not a state. The definition covers impairment of a "relation", which no other class or relation operationalizes. The RC-2.2 core, carried into RC-3.0 does not say whether DeficitPersists in P002 means Dysfunction, Resource deficit BCSO:0057, or both.
 Source check 2026-12-18: S3 (Robbins) was cited for a four-way taxonomy of dysfunction that the textbook does not state; the claim now cites S3 only for the causes of cell injury and marks the taxonomy as authoring judgment; the cited chapter 1 was replaced by an unnumbered reference to the cell injury chapter.
 
 ## 25. Status and claim maturity

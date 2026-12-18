@@ -14,9 +14,9 @@ links:
 # BCSO:0226 Persistence
 
 ## 1. Identity
-ID BCSO:0226, label Persistence, module M14 Temporal Semantics, frozen parent Quality.
-Frozen definition: "Extent to which a state, response, or relation remains present over a defined interval."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0226, label Persistence, module M14 Temporal Semantics, RC-3.0 parent Quality.
+RC-3.0 definition: "Extent to which a state, response, or relation remains present over a defined interval."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a state, response or relation, measured as an extent (fraction of time present, or present throughout yes or no) over an interval. Parent Quality fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the bearer, the interval, the presence criterion and the exten
 - `of_ref`, `criterion`, `interval`, `extent` (fraction 0 to 1, or throughout boolean), `max_gap` tolerated, `sampling_interval`, `missing_data_rule`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - persists for (BCSOR:070) BCSO:0222 Duration: the length the state must last.
 - constrained by (BCSOR:018) BCSO:0230 Observation window: persistence beyond the window is unknown.
 - part of (BCSOR:001) BCSO:0165 Recovery criterion: A22 requires a persistence horizon.
@@ -77,7 +77,7 @@ Not warranted: persistence intervals and tolerated gaps are set by each response
 A `Persistence` evaluation {of_ref, criterion, interval, extent, max_gap, missing_data_rule}. RT05 evaluates it and supplies the "throughout the declared persistence horizon" term of P009 Recovered; RT11 keeps recovery and response obligations open until it is evaluated. Gaps longer than max_gap give UNKNOWN (A12). [authoring judgment]
 
 ## 18. Predicate roles
-- P009 Recovered(Z_[t:t+H], Profile) requires viability "throughout the declared persistence horizon" and RecoveryCriteriaMet; this class supplies the throughout test over H. P009's frozen source basis does not name this class; it is bound by the author because the term is otherwise unsupplied. P010 ApparentRecovery is the case where headline function normalises but this persistence test is FALSE or UNKNOWN.
+- P009 Recovered(Z_[t:t+H], Profile) requires viability "throughout the declared persistence horizon" and RecoveryCriteriaMet; this class supplies the throughout test over H. P009's release source basis does not name this class; it is bound by the author because the term is otherwise unsupplied. P010 ApparentRecovery is the case where headline function normalises but this persistence test is FALSE or UNKNOWN.
 
 ## 19. Executable check
 `validate_persistence(p)` requires a criterion, an interval, a sampling description and a missing-data rule. It refuses to return "persistent" from a single sample, refuses to treat an unobserved gap longer than max_gap as present, and returns UNKNOWN rather than TRUE when the interval is not yet complete.
@@ -99,7 +99,7 @@ If, in trauma cohorts, a single post-bolus reading classified patients needing h
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, response to initial fluid resuscitation (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P009 depends on a persistence test, yet its source basis (BCSO:0165, BCSO:0235, BCSO:0044) omits Persistence BCSO:0226; the binding here is authorial. The ATLS response categories are qualitative; profiles must set intervals and thresholds.
+Release finding (inherited from RC-2.2): P009 depends on a persistence test, yet its source basis (BCSO:0165, BCSO:0235, BCSO:0044) omits Persistence BCSO:0226; the binding here is authorial. The ATLS response categories are qualitative; profiles must set intervals and thresholds.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

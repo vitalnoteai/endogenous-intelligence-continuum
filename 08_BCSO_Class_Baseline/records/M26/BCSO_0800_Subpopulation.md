@@ -105,7 +105,7 @@ If stratifying by declared attributes never changed estimates, thresholds or tar
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Sun X, Briel M, Walter SD and Guyatt GH, 2010, Is a subgroup effect believable? Updating criteria to evaluate the credibility of subgroup analyses, BMJ 340:c117.
 - S5: HL7 International, FHIR Release 4, Group resource, hl7.org/fhir/R4/group.html.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012.
 
 ## 24. Known gaps and limitations
 Release finding: no relation links a subpopulation to the attribute or variable that defines it (has boundary condition is used for the membership criterion); a wished relation is "stratified by / defines stratum" (population to causal variable, for example Effect modifier BCSO:0257). Part of (BCSOR:001) duplicates the is_a parent in a different sense (mereological part versus subclass); both are true and kept. The class inherits the poor fit of Population's parent Environment. S3 supports the parent population size only; the blunted heart-rate claim for beta-blocked and older patients is authoring judgment here.

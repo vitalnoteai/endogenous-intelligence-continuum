@@ -15,9 +15,9 @@ links:
 # BCSO:0100 Evidence item
 
 ## 1. Identity
-ID BCSO:0100, label Evidence item, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "An observation, record, result, model output, or justified assertion offered in support of or against a proposition."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0100, label Evidence item, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An observation, record, result, model output, or justified assertion offered in support of or against a proposition."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity in an evidential role: what makes something an evidence item is that it is offered for or against a proposition. Parent fits; the role is carried by the evidence-for and evidence-against links. [authoring judgment]
@@ -27,7 +27,7 @@ An instance is one item and one proposition it bears on, with direction: "positi
 - Observation record BCSO:0096 and Measurement record BCSO:0097: may be evidence items, but are not until offered for a proposition. Test: is there a named proposition and direction?
 - Finding BCSO:0098: an interpreted observation; one common kind of evidence item.
 - Evidence set BCSO:0101: a declared collection used together.
-- Diagnostic result BCSO:0120 and Counterexample BCSO:0212: frozen subclasses.
+- Diagnostic result BCSO:0120 and Counterexample BCSO:0212: release subclasses.
 - Hypothesis BCSO:0113: what the item bears on; kept separate (A10).
 
 ## 4. Necessary conditions
@@ -39,13 +39,13 @@ An instance is one item and one proposition it bears on, with direction: "positi
 - `content_ref`, `kind` (observation, record, result, model output, assertion), `proposition_ref`, `direction` (for, against), `strength` (likelihood ratio or qualitative grade), `quality_ref` (BCSO:0102), `provenance_ref` (BCSO:0109), `uncertainty_ref` (BCSO:0104), `time` (A02), `dependence_group` (items sharing a source).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - evidence for (BCSOR:029) BCSO:0113 Hypothesis: a positive FAST supports intra-abdominal haemorrhage.
 - evidence against (BCSOR:030) BCSO:0113 Hypothesis: a normal chest radiograph weakens massive haemothorax as the bleeding source.
 - part of (BCSOR:001) BCSO:0101 Evidence set: items are used together for a reasoning task.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty.
-- Incoming: Diagnostic result BCSO:0120 and Counterexample BCSO:0212 are subclasses (frozen parents).
+- Incoming: Diagnostic result BCSO:0120 and Counterexample BCSO:0212 are subclasses (release parents).
 
 ## 7. Domain profile bindings
 Not warranted: evidence item is a role-defined neutral class; no external terminology codes "offered as evidence" apart from the underlying content.
@@ -82,7 +82,7 @@ An item e with proposition H and direction d updates odds by its likelihood rati
 An `EvidenceItem` assertion in RT06 (event-sourced state store) with content, proposition, direction, provenance and dependence group. RT05 (semantic validator) refuses items without a proposition or provenance and keeps hypothesis and evidence as distinct nodes (A10). RT11 (monitor) watches for material new items that trigger P017. [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): "material new evidence" reopens the maintained differential, so a new evidence item is a trigger input [S3, high]. The frozen source basis of P017 names BCSO:0150 and BCSO:0114, so this binding is by role.
+- P017 ReassessmentRequired(response, window, Profile): "material new evidence" reopens the maintained differential, so a new evidence item is a trigger input [S3, high]. The release source basis of P017 names BCSO:0150 and BCSO:0114, so this binding is by role.
 - P006 EvidenceSufficient takes evidence sets built from these items; see BCSO:0101. [authoring judgment]
 
 ## 19. Executable check
@@ -104,10 +104,10 @@ If an item declared as evidence for H occurs as often when H is false as when it
 ## 23. Source register
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock, thoracic and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Jaeschke R, Guyatt GH and Sackett DL, 1994, Users' guides to the medical literature III. How to use an article about a diagnostic test. B. What are the results and will they help me in caring for my patients? JAMA 271(9):703 to 707.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P017.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P017.
 
 ## 24. Known gaps and limitations
-The frozen core has no class for "proposition"; evidence links target Hypothesis BCSO:0113, which is narrower than the definition's "proposition" (an evidence item can bear on a measurement claim or a mapping, not only a hypothesis). There is no frozen relation for dependence between items, so double counting must be handled by an attribute.
+The RC-2.2 core, carried into RC-3.0 has no class for "proposition"; evidence links target Hypothesis BCSO:0113, which is narrower than the definition's "proposition" (an evidence item can bear on a measurement claim or a mapping, not only a hypothesis). There is no release relation for dependence between items, so double counting must be handled by an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -13,9 +13,9 @@ links:
 # BCSO:0222 Duration
 
 ## 1. Identity
-ID BCSO:0222, label Duration, module M14 Temporal Semantics, frozen parent Temporal specification.
-Frozen definition: "Length of time over which a process, state, or intervention persists."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0222, label Duration, module M14 Temporal Semantics, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Length of time over which a process, state, or intervention persists."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal specification: a quantity of time attached to a bearer. Parent Temporal specification fits. A duration may be observed (how long hypotension lasted) or specified (an infusion to run for 10 minutes). [authoring judgment]
@@ -37,7 +37,7 @@ An instance names a bearer (process, state or intervention), a length of time wi
 - `of_ref`, `onset_ref`, `offset_ref` or `censored_at`, `value`, `unit`, `cumulative` (contiguous or summed episodes), `threshold` when the bearer is a threshold-defined state.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - starts at (BCSOR:069) BCSO:0220 Onset: time of injury, start of hypotension.
 - ends at (BCSOR:069) BCSO:0221 Offset: haemostasis, end of hypotension, or censoring at transfer.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: seconds, minutes, hours.
@@ -77,7 +77,7 @@ Contiguous: d = t_offset − t_onset. Cumulative under threshold θ: d_cum = ∫
 A `Duration` value {of_ref, onset_ref, offset_ref or censored_at, value, unit, cumulative}. RT05 computes it from boundaries and passes it to persistence and burden calculations; RT03 enforces a time unit and refuses unit-less arithmetic (A34, A43). A censored duration is passed as a lower bound, not a value. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Duration in its frozen source basis; durations reach predicates only indirectly through horizons and persistence tests.
+Not warranted: no UBSRL predicate names Duration in its release source basis; durations reach predicates only indirectly through horizons and persistence tests.
 
 ## 19. Executable check
 `validate_duration(d)` requires a unit, a start boundary and an end boundary or censoring flag. It refuses negative values, refuses comparison with a threshold in an incompatible unit without conversion (A43), and refuses to report a censored duration as complete.
@@ -100,7 +100,7 @@ If outcome risk in a validated cohort depended only on nadir and not on time bel
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The surgical hypotension evidence is observational and from a different setting than trauma; transfer to haemorrhage is by analogy. Overlap with Intervention duration BCSO:0142 is by design (subclass by meaning) but the frozen core gives it parent Temporal specification rather than Duration, so the subclass link is not formal; reported as a frozen-core finding.
+The surgical hypotension evidence is observational and from a different setting than trauma; transfer to haemorrhage is by analogy. Overlap with Intervention duration BCSO:0142 is by design (subclass by meaning) but the RC-2.2 core, carried into RC-3.0 gives it parent Temporal specification rather than Duration, so the subclass link is not formal; reported as a release finding.
 Source check 2026-12-18: Guyton and Hall (S2) does not frame lactate as integrating hypoperfusion duration in those terms; grade lowered from high to moderate.
 
 ## 25. Status and claim maturity

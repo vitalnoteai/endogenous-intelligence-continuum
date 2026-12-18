@@ -13,9 +13,9 @@ links:
 # BCSO:0220 Onset
 
 ## 1. Identity
-ID BCSO:0220, label Onset, module M14 Temporal Semantics, frozen parent Temporal boundary.
-Frozen definition: "Time or interval at which a state, process, manifestation, or condition begins under stated criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0220, label Onset, module M14 Temporal Semantics, RC-3.0 parent Temporal boundary.
+RC-3.0 definition: "Time or interval at which a state, process, manifestation, or condition begins under stated criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal boundary: a time point or interval attached to something that begins. Parent Temporal boundary fits. The "under stated criteria" clause makes every onset partly a declaration: the same bleed has a different onset if the criterion is injury, first hypotension or first transfusion. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names what begins, the criterion for "has begun", and a time or inte
 - `of_ref`, `criterion`, `time` or `interval[earliest, latest]`, `clock_source`, `basis` (observed, reported, inferred), `uncertainty`.
 
 ## 6. Connections
-- is_a Temporal boundary (frozen parent, upper level).
+- is_a Temporal boundary (release parent, upper level).
 - precedes (BCSOR:044) BCSO:0221 Offset: within one episode, under compatible criteria.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: an unwitnessed onset is an interval from last known well to first found abnormal.
 - recorded in (BCSOR:060) BCSO:0196 Clinical documentation: time of injury in the prehospital record, symptom onset in the triage note.
@@ -78,7 +78,7 @@ onset(x, c) = inf { t : c(x, t) = true }, the first time criterion c holds for x
 An `Onset` boundary {of_ref, criterion, interval, basis, clock_source}. RT05 computes elapsed time from it for time-gated predicates; RT09 uses the latest-possible onset (the conservative end) when it gates a time-limited action; RT03 records which criterion produced it. A missing onset is UNKNOWN and blocks onset-gated actions rather than defaulting to arrival time (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names this class in its frozen source basis; onset reaches predicates only as the start of the windows used by P009 and P011.
+Not warranted: no UBSRL predicate names this class in its release source basis; onset reaches predicates only as the start of the windows used by P009 and P011.
 
 ## 19. Executable check
 `validate_onset(o)` requires a named criterion and either a time or an interval with a clock source. It refuses an onset with no criterion, refuses a point onset whose basis is "inferred" without an interval, and, when gating a time-limited action, refuses to use arrival time as a substitute for an unknown onset.
@@ -101,7 +101,7 @@ If, in a cohort with device-verified injury times, elapsed time computed from th
 - S2: Powers WJ et al., 2019, Guidelines for the early management of patients with acute ischemic stroke: 2019 update, American Heart Association/American Stroke Association, Stroke 50(12), e344 to e418.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent Temporal boundary is not itself a BCSO class in the 300-class registry, so onset and offset cannot be reasoned about through a shared parent record. The CRASH-2 timing result comes from an exploratory subgroup analysis and is graded moderate. Criterion choice (injury, first hypotension) is left to profiles.
+Release finding (inherited from RC-2.2): the parent Temporal boundary is not itself a BCSO class in the 300-class registry, so onset and offset cannot be reasoned about through a shared parent record. The CRASH-2 timing result comes from an exploratory subgroup analysis and is graded moderate. Criterion choice (injury, first hypotension) is left to profiles.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

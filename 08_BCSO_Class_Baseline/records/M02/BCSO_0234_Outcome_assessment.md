@@ -13,9 +13,9 @@ links:
 # BCSO:0234 Outcome assessment
 
 ## 1. Identity
-ID BCSO:0234, label Outcome assessment, module M02 Function & State, frozen parent Information content entity.
-Frozen definition: "An evaluative assertion comparing an outcome realization or trajectory with one or more outcome criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0234, label Outcome assessment, module M02 Function & State, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An evaluative assertion comparing an outcome realization or trajectory with one or more outcome criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: an evaluative assertion. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An information artifact: an evaluative assertion. Parent fits. [authoring judgme
 - `realization_ref`, `criteria_refs[]`, `verdict` (met, not met, indeterminate), `assessor`, `time`, `uncertainty`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - evidence for (BCSOR:029) BCSO:0024 Outcome specification: the verdict is evidence on whether the endpoint was met.
 - reviewed by (BCSOR:055) BCSO:0175 Human review: an adjudication committee reviews cause of death.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: cause of death can be indeterminate.
@@ -73,7 +73,7 @@ Not warranted: assessments produce categorical verdicts and have no continuous p
 An `Assessment` assertion in RT06 with its criteria versions pinned (A35). RT05 refuses a verdict of "met" when any criterion variable is missing (indeterminate instead); RT12 can replay it. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Outcome assessment; recovery predicates in M10 produce verdicts of a similar shape but on recovery criteria.
+Not warranted: no release predicate names Outcome assessment; recovery predicates in M10 produce verdicts of a similar shape but on recovery criteria.
 
 ## 19. Executable check
 `assess(realization, criteria)` refuses an assessment without a realization or criteria and refuses "met" when a criterion input is missing.
@@ -90,10 +90,10 @@ If two independent assessors applying the same criteria to the same realization 
 - A23 Recovery burden test: recovery is not asserted under unacceptable compensatory burden.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv, A23 and A46.
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv, A23 and A46.
 
 ## 24. Known gaps and limitations
-The frozen core has no class for inter-assessor agreement, which the falsifier depends on.
+The RC-2.2 core, carried into RC-3.0 has no class for inter-assessor agreement, which the falsifier depends on.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

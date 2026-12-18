@@ -14,9 +14,9 @@ links:
 # BCSO:0048 Capacity
 
 ## 1. Identity
-ID BCSO:0048, label Capacity, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Maximum or feasible rate/amount of function or work achievable under declared conditions and time horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0048, label Capacity, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Maximum or feasible rate/amount of function or work achievable under declared conditions and time horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a system or component: a dispositional ceiling, realized only when the system is driven to it. Parent Quality fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is the maximum rate or amount of a declared function, under declared
 - `function_ref`, `value` with `unit` (A43), `conditions`, `horizon`, `scale` (A53), `method` (measured at maximal test, estimated, or modelled), `time` of determination.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: maximal cardiac output measured supine, warm and unmedicated does not hold under beta blockade or hypovolaemia.
 - decomposed by (BCSOR:096) BCSO:0278 Decomposition rule: whole-body oxygen transport capacity is decomposed along the cascade (ventilation, diffusion, cardiac output, haemoglobin, extraction).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: L/min, mL/kg/min.
@@ -81,7 +81,7 @@ C = sup over admissible inputs u ∈ U(conditions) of the function rate f(u) ove
 A `Capacity` value attached to a function or component: `{function_ref, value, unit, conditions, horizon, scale, method}`. RT04 (type and unit checker) enforces unit compatibility (A43); RT05 (semantic validator) refuses using a capacity outside its declared conditions; RT08 (planner) uses capacity as an upper bound when evaluating feasible actions. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes Capacity directly; it enters predicates only through reserve and available capacity, which are bound in BCSO:0050 and BCSO:0049.
+Not warranted: no release predicate takes Capacity directly; it enters predicates only through reserve and available capacity, which are bound in BCSO:0050 and BCSO:0049.
 
 ## 19. Executable check
 `capacity(function, conditions, horizon)` returns value and unit. It refuses a value without conditions or horizon, a value below current measured performance under the same conditions, and comparison with a demand in incompatible units.

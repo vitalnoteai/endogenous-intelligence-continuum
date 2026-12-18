@@ -14,9 +14,9 @@ links:
 # BCSO:0004 System boundary
 
 ## 1. Identity
-ID BCSO:0004, label System boundary, module M01 Structure & Boundary, frozen parent Information content entity.
-Frozen definition: "A declared criterion separating the focal system from its environment for a particular analysis."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0004, label System boundary, module M01 Structure & Boundary, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared criterion separating the focal system from its environment for a particular analysis."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared criterion, not a physical surface. A membrane may be used as the criterion, but the boundary is the decision to use it. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An information artifact: a declared criterion, not a physical surface. A membran
 - `crossings[]`: the interfaces through which the boundary is crossed.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0011 System context: the boundary is one element of the context.
 - has part (BCSOR:001) BCSO:0006 Interface: the venous and arterial cannulation sites, the gut and the kidney are crossing sites.
 - has boundary condition (BCSOR:066) BCSO:0005 Environment: the boundary fixes what is environment.
@@ -77,7 +77,7 @@ Not warranted: a boundary is a categorical assignment with no continuous paramet
 A versioned `Boundary` object `{id, system_ref, rule, members_in[], members_out[], crossings[], declared_by, declared_at, version}`. It is the content of Σ.B in the Sigma-to-Z crosswalk, which is held as profile/context rather than a state slot [S5, high]. RT05 rejects evidence or state that refers to an entity the boundary does not assign; RT06 stores each change as a new version so earlier decisions remain replayable (RT12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a boundary as an argument; boundaries act indirectly by fixing which state variables are in Z_t.
+Not warranted: no release predicate takes a boundary as an argument; boundaries act indirectly by fixing which state variables are in Z_t.
 
 ## 19. Executable check
 `validate_boundary(boundary, universe)` confirms every entity and interaction in the declared universe is assigned inside, outside or crossing. It refuses an unassigned item, an entity assigned to both sides, or a boundary with no declarer or date.
@@ -98,10 +98,10 @@ Run a mass balance across the declared boundary. If it fails to close, some flow
 - S2: Levick JR and Michel CC, 2010, Microvascular fluid exchange and the revised Starling principle, Cardiovascular Research 87(2).
 - S3: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition, John Wiley & Sons (New York), macroscopic balances; chapter/page not verified; verified 2026-12-18.
 - S4: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
 
 ## 24. Known gaps and limitations
-Permeable and fuzzy boundaries (the glycocalyx, partially perfused tissue) do not fit a crisp partition. The pilot doc typed this class as a "Declaration", while the frozen parent is Information content entity; the frozen parent is used here.
+Permeable and fuzzy boundaries (the glycocalyx, partially perfused tissue) do not fit a crisp partition. The pilot doc typed this class as a "Declaration", while the release parent is Information content entity; the release parent is used here.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

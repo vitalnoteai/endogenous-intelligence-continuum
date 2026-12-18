@@ -15,9 +15,9 @@ links:
 # BCSO:0275 Value of information
 
 ## 1. Identity
-ID BCSO:0275, label Value of information, module M17 Decision, Objective & Value Semantics, frozen parent Quality.
-Frozen definition: "Expected or realized improvement in decision quality attributable to obtaining additional information before action."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0275, label Value of information, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Quality.
+RC-3.0 definition: "Expected or realized improvement in decision quality attributable to obtaining additional information before action, which does not follow from uncertainty reduction alone."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a candidate information source (a test, an observation, a delay to gather data) relative to a specific decision. It exists only relative to a decision problem, a utility or loss, and current uncertainty. Parent Quality fits, as a relational quality. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names the information source, the decision it informs, the utility o
 - `information_source_ref`, `decision_ref`, `action_set`, `utility_or_loss_ref`, `prior` or belief state, `result_model` (likelihoods), `kind` (expected or realized; perfect or sample), `cost` and `latency`, `horizon`, `value` with unit, `uncertainty`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has utility (BCSOR:089) BCSO:0267 Utility: value of information is the gain in expected utility from deciding after the result.
 - mediated by (BCSOR:026) BCSO:0273 Decision rule: a positive FAST leads to laparotomy under the trauma rule; a result the rule ignores has no value.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the value depends on how uncertain the source of bleeding is before the scan.
@@ -80,10 +80,10 @@ Not warranted: value of information is specific to each decision model, prior an
 A `ValueOfInformation` quality computed for a candidate information source against a pending decision. RT05 computes or reads it when deciding whether to act now or wait; the result feeds the choice between acquiring evidence and acting, and RT12 records it. The runtime refuses to compute it without a declared decision and utility or loss, includes latency cost when the decision horizon is short, and returns UNKNOWN when the result model is missing (A12). A hypothesis can be marked decision-irrelevant for A11 only when no possible test result about it would change the action. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names value of information in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names value of information in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
-`voi(source, decision, model)` returns an expected value with unit and uncertainty. It refuses to compute without a declared decision, action set and utility or loss; refuses to report a negative expected value for costless information (that signals a model error); and refuses to rank a test above acting now without including its latency cost when the decision horizon is declared.
+`voi(source, decision, model)` returns an expected value with unit and uncertainty. It refuses to compute without a declared decision, action set and utility or loss; refuses to report a negative expected value for costless information (that signals a model error); refuses a positive value when no declared result of the source would change the chosen action, however much uncertainty it removes; and refuses to rank a test above acting now without including its latency cost when the decision horizon is declared.
 
 ## 20. Falsifier
 If, for a calibrated decision model, acquiring information with high computed value of information did not change actions or improve outcomes across repeated decisions, the computed value would be wrong for that setting.
@@ -105,7 +105,7 @@ If, for a calibrated decision model, acquiring information with high computed va
 - S4: Howard RA, 1966, Information value theory, IEEE Transactions on Systems Science and Cybernetics SSC-2(1):22 to 26.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition covers both expected and realized value; realized value can be negative after the fact while expected value of costless information cannot be, so profiles must declare which they hold. There is no relation from value of information to the diagnostic test or observation act it is a quality of; that tie is an attribute. BCSOR:089 has utility is defined from an outcome or option, and its use here treats "acquire this information" as an option. Information gain BCSO:0131 in M08 is easily confused with this class.
+Release finding (inherited from RC-2.2): the definition covers both expected and realized value; realized value can be negative after the fact while expected value of costless information cannot be, so profiles must declare which they hold. There is no relation from value of information to the diagnostic test or observation act it is a quality of; that tie is an attribute. BCSOR:089 has utility is defined from an outcome or option, and its use here treats "acquire this information" as an option. RC-3.0 C074 separated this class from Information gain BCSO:0131 in M08: information gain is now an uncertainty measure over a decision-relevant partition, independent of decision quality, and this definition states that value does not follow from uncertainty reduction alone, so the boundary is in the release rather than left to the reader.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

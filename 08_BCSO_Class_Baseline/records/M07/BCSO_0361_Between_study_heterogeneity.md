@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0361, label Between-study heterogeneity, module M07 Observation & Evidence, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "A quality denoting variation in true effects across studies beyond that expected from sampling error."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a body of evidence about one estimand: the spread of true study effects. Parent Quality fits. Statistics such as τ², Q and I² are estimates of it, not the quality itself. [authoring judgment]

@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0370, label Signal-to-noise ratio, module M07 Observation & Evidence, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "The ratio of signal power or variance to noise power or variance for a declared signal and channel."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind: a dimensionless ratio, often expressed in decibels. Parent Quantity kind fits. A particular SNR value is a quantity value of this kind for a named signal and channel. [authoring judgment]

@@ -16,9 +16,9 @@ links:
 # BCSO:0157 Recovery process
 
 ## 1. Identity
-ID BCSO:0157, label Recovery process, module M10 Response, Recovery & Prevention, frozen parent Process.
-Frozen definition: "A process through which defined function, viable state, reserve, or acceptable burden is restored toward a declared recovery criterion."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0157, label Recovery process, module M10 Response, Recovery & Prevention, RC-3.0 parent Process.
+RC-3.0 definition: "A process through which defined function, viable state, reserve, or acceptable burden is restored toward a declared recovery criterion."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, directed toward a criterion. Parent Process fits. [authoring judgment]
@@ -29,7 +29,7 @@ An instance restores at least one of function, viable state, reserve or burden t
 - Compensation BCSO:0065: holds function while the deficit persists; recovery removes the deficit (A07). Test: is the deficit getting smaller?
 - Rehabilitation BCSO:0159: a structured, planned process; recovery may be spontaneous. Rehabilitation can be part of recovery.
 - Reconditioning BCSO:0160: restores reserve or capacity after inactivity or depletion; a narrower kind of recovery.
-- Stabilization BCSO:0156: deterioration has stopped; restoration need not have begun.
+- Stabilized state BCSO:0156: deterioration has stopped; restoration need not have begun.
 
 ## 4. Necessary conditions
 - A declared recovery criterion.
@@ -40,7 +40,7 @@ An instance restores at least one of function, viable state, reserve or burden t
 - `criterion_ref`, `targets[]` (function, viability, reserve, burden), `start` (A02), `horizon_ref` (A22), `reserve_drawn`, `progress` per target, `compensation_dependence`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - draws on reserve (BCSOR:016) BCSO:0051 Recovery reserve: hepatic and renal lactate clearance, marrow capacity.
 - replenishes (BCSOR:017) BCSO:0050 Reserve capacity: plasma volume, red cell mass, glycogen.
 - meets recovery criterion (BCSOR:050) BCSO:0165 Recovery criterion.
@@ -85,7 +85,7 @@ A trajectory x(t) on [t_0, t_0 + H] with distance to criterion d(t) = dist(x(t),
 A `RecoveryProcess` record opened when a recovery criterion and horizon are declared. RT11 (monitor) tracks progress per target and holds the recovery obligation until criteria are met; RT05 (semantic validator) evaluates P010 at each step and refuses to treat headline normalization as Recovered [S5, high]. [authoring judgment]
 
 ## 18. Predicate roles
-- P010 ApparentRecovery(Z_t, Profile): P010 names BCSO:0157 in its frozen source. While a recovery process is under way, a normalized headline function with unmet criteria makes P010 TRUE [S6, high].
+- P010 ApparentRecovery(Z_t, Profile): P010 names BCSO:0157 in its release source. While a recovery process is under way, a normalized headline function with unmet criteria makes P010 TRUE [S6, high].
 - P009 Recovered is the predicate that closes the process; this class is an indirect input through progress toward criteria [S6, high].
 
 ## 19. Executable check
@@ -110,11 +110,11 @@ If, for patients in whom this record reports recovery under way, deficit markers
 - S2: Barbee RW, Reynolds PS and Ward KR, 2010, Assessing shock resuscitation strategies by oxygen debt repayment, Shock 33(2):113 to 122, doi:10.1097/SHK.0b013e3181b8569d (review); verified 2026-12-18.
 - S3: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P010 ApparentRecovery names this process in its source basis, but ApparentRecovery is a property of a state, not of the process; BCSO:0235 is the better anchor, and the process link reads as "during recovery". There is no relation saying a recovery process repays Recovery debt BCSO:0171. The lactate threshold is borrowed from Sepsis-3 as a flag only.
+Release finding (inherited from RC-2.2): P010 ApparentRecovery names this process in its source basis, but ApparentRecovery is a property of a state, not of the process; BCSO:0235 is the better anchor, and the process link reads as "during recovery". There is no relation saying a recovery process repays Recovery debt BCSO:0171. The lactate threshold is borrowed from Sepsis-3 as a flag only.
 Source check 2026-12-18: S2 (Barbee 2010) is a model-based review; its claim was restated to what the abstract reports (debt repaid in the first 2 hours influences organ damage), graded low, and removed from the hepatic-reserve claim.
 
 ## 25. Status and claim maturity

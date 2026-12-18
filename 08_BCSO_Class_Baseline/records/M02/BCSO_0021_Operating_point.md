@@ -13,9 +13,9 @@ links:
 # BCSO:0021 Operating point
 
 ## 1. Identity
-ID BCSO:0021, label Operating point, module M02 Function & State, frozen parent System state (BCSO:0016).
-Frozen definition: "A realized or planned state around which system behavior is evaluated."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0021, label Operating point, module M02 Function & State, RC-3.0 parent System state (BCSO:0016).
+RC-3.0 definition: "A realized or planned state around which system behavior is evaluated."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A system state used as a reference for evaluating behaviour, for example for linearization or for computing gains. Parent System state fits. [authoring judgment]
@@ -33,7 +33,7 @@ A system state used as a reference for evaluating behaviour, for example for lin
 - `state_ref` or planned state values, `time` or `planned_for`, `purpose` of evaluation.
 
 ## 6. Connections
-- is_a BCSO:0016 System state (frozen parent).
+- is_a BCSO:0016 System state (release parent).
 - maps to (BCSOR:064) BCSO:0018 Target state: a planned operating point is chosen inside a target region.
 - has state variable (BCSOR:007) BCSO:0060 Safety margin: distance to limits from this point.
 - valid at scale (BCSOR:094) BCSO:0010 Hierarchy level: declared at whole-body level for haemodynamics.
@@ -72,7 +72,7 @@ A point x* at which the system is linearized, dx/dt ≈ A(x − x*) + B(u − u*
 An `OperatingPoint` reference attached to any local model, gain estimate or linearization in RT07 adapters. RT05 refuses to use a gain or local model outside the declared neighbourhood of its operating point. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes an operating point; it parameterizes models that feed evidence to predicates.
+Not warranted: no release predicate takes an operating point; it parameterizes models that feed evidence to predicates.
 
 ## 19. Executable check
 `linearize(model, x_star)` refuses an operating point outside the model's validated domain and refuses to apply the result far from x_star.
@@ -93,7 +93,7 @@ If system responses measured at a new state match predictions from the old opera
 - S2: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press, linearization.
 
 ## 24. Known gaps and limitations
-The frozen definition does not require a neighbourhood of validity, which is needed for any local model.
+The release definition does not require a neighbourhood of validity, which is needed for any local model.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

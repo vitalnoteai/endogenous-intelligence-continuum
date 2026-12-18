@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0492, label Incentive structure, module M17 Decision, Objective & Value Semantics, release parent BCSO:0179 Policy, tier 2.
 Release definition (RC-3.0 draft): "A declared mapping from an agent's actions or outcomes to rewards or penalties, imposed by another party to shape behaviour."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity of policy kind: a rule set that maps measured actions or outcomes to consequences for an agent. Parent Policy fits. [authoring judgment]

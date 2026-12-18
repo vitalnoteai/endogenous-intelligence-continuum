@@ -114,7 +114,7 @@ If, in a system where only a declared parameter was changed and all states held 
 - S6: Strogatz SH, 2015, Nonlinear Dynamics and Chaos, 2nd edition, Westview Press; bifurcation chapters; edition and page to confirm.
 
 ## 24. Known gaps and limitations
-Release finding: the parent BCSO:0017 State variable contradicts the definition, which says a parameter shapes the rules "rather than being a state of it". A parameter is better placed under Information content entity or Quality, with a note that it is not a state variable. The record keeps the frozen parent and flags the tension. The parameter/state split is also time-scale relative, and nothing in the class row requires the declaring model to be named, although field 5 here does.
+Release finding: the parent BCSO:0017 State variable contradicts the definition, which says a parameter shapes the rules "rather than being a state of it". A parameter is better placed under Information content entity or Quality, with a note that it is not a state variable. The record keeps the release parent and flags the tension. The parameter/state split is also time-scale relative, and nothing in the class row requires the declaring model to be named, although field 5 here does.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

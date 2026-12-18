@@ -15,9 +15,9 @@ links:
 # BCSO:0189 Sign
 
 ## 1. Identity
-ID BCSO:0189, label Sign, module M12 Healthcare Lifecycle, frozen parent Finding.
-Frozen definition: "Observable or measurable manifestation identified by an examiner, instrument, or validated process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0189, label Sign, module M12 Healthcare Lifecycle, RC-3.0 parent Finding.
+RC-3.0 definition: "Observable or measurable manifestation identified by an examiner, instrument, or validated process."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An interpreted observation of a manifestation, identified from outside the patient's experience. Parent Finding fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance needs a manifestation, an identifying examiner, instrument or valida
 - `patient_ref`, `observable` (code), `value` or `present/absent`, `unit` where quantitative, `method` (examiner, device, procedure), `body_site` where relevant, `time`, `reference_interval_ref`, `interpretation`.
 
 ## 6. Connections
-- is_a Finding (frozen parent, BCSO:0098).
+- is_a Finding (release parent, BCSO:0098).
 - sensed by (BCSOR:010) BCSO:0236 Observation act: palpation, auscultation, monitor acquisition.
 - has reference interval (BCSOR:082) BCSO:0247 Reference interval: adult resting heart rate 60 to 100 beats/min.
 - discriminates among (BCSOR:035) BCSO:0115 Differential set: distended neck veins point toward tension pneumothorax or tamponade and away from pure hypovolaemia.
@@ -82,7 +82,7 @@ Sign s = ⟨observable o, value y, unit u, method m, t⟩ with interpretation I(
 A typed observation in RT06 (event-sourced state store) with method and unit; RT04 (type and unit checker) enforces units; RT05 (semantic validator) keeps the sign as evidence separate from the state it indicates and refuses to compute a compensatory-effort proxy from heart rate alone; RT11 (monitor) treats a falling heart rate with falling pressure as a possible decompensation event. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Sign; signs are evidence inputs to P002 and P004 through their conjuncts but the class is not a predicate argument.
+Not warranted: no release predicate names Sign; signs are evidence inputs to P002 and P004 through their conjuncts but the class is not a predicate argument.
 
 ## 19. Executable check
 `sign_valid(s)` refuses a quantitative sign with no unit or method, refuses interpretation against a reference interval whose population does not match the patient, and refuses to read a heart-rate fall as relief when blood pressure or perfusion signs are also falling.
@@ -108,7 +108,7 @@ If in a haemorrhage cohort a falling heart rate with falling pressure were follo
 - S5: Pickard A, Karlen W and Ansermino JM, 2011, Capillary refill time: is it still a useful clinical sign?, Anesthesia and Analgesia 113(1):120 to 123.
 
 ## 24. Known gaps and limitations
-The frozen definition includes "validated process", which blurs signs and biomarkers; the distinction here rests on context of use. No frozen relation expresses "identified by method" apart from sensed by. Reference intervals for heart rate in trained athletes and older adults are wider than the adult default.
+The release definition includes "validated process", which blurs signs and biomarkers; the distinction here rests on context of use. No release relation expresses "identified by method" apart from sensed by. Reference intervals for heart rate in trained athletes and older adults are wider than the adult default.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

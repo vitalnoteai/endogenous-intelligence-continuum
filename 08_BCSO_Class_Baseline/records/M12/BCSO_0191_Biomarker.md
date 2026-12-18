@@ -16,9 +16,9 @@ links:
 # BCSO:0191 Biomarker
 
 ## 1. Identity
-ID BCSO:0191, label Biomarker, module M12 Healthcare Lifecycle, frozen parent Indicator.
-Frozen definition: "Measured characteristic used as an indicator of biological state, pathogenic process, exposure, or response."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0191, label Biomarker, module M12 Healthcare Lifecycle, RC-3.0 parent Indicator.
+RC-3.0 definition: "Measured characteristic used as an indicator of biological state, pathogenic process, exposure, or response."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information-bearing indicator: a measured characteristic given an indicating role. Parent Indicator fits; the role, not the molecule, makes it a biomarker. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a measured characteristic, a declared target it indicates (sta
 - `analyte` or `characteristic` (code), `specimen`, `method`, `value`, `unit`, `time`, `reference_interval_ref`, `context_of_use`, `category` (diagnostic, monitoring, prognostic, predictive, response, safety, susceptibility), `measurement_uncertainty`.
 
 ## 6. Connections
-- is_a Indicator (frozen parent, BCSO:0099).
+- is_a Indicator (release parent, BCSO:0099).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmol/L for lactate and base deficit.
 - has reference interval (BCSOR:082) BCSO:0247 Reference interval: resting lactate under about 2 mmol/L.
 - has measurement uncertainty (BCSOR:081) BCSO:0245 Measurement uncertainty: point-of-care versus central laboratory differences.
@@ -84,7 +84,7 @@ B = ⟨characteristic x, value y ± u, unit, t, CoU⟩; indicator mapping f_CoU:
 A typed measurement in RT06 (event-sourced state store) with unit and procedure checked by RT04 (type and unit checker); RT05 (semantic validator) refuses to apply a threshold outside the biomarker's declared context of use and keeps the value as evidence, not state; RT11 (monitor) tracks trends such as lactate clearance. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Biomarker; biomarkers are evidence for terms such as BurdenAboveCeiling in P003 but the class is not a predicate argument.
+Not warranted: no release predicate names Biomarker; biomarkers are evidence for terms such as BurdenAboveCeiling in P003 but the class is not a predicate argument.
 
 ## 19. Executable check
 `biomarker_use_valid(b, use)` refuses a value with no unit or specimen, refuses comparison with a threshold whose context of use excludes the current population or setting, and refuses a causal reading from co-variation alone (A15).
@@ -111,7 +111,7 @@ If base deficit or lactate class at admission did not stratify transfusion need 
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-The frozen definition names measured characteristics but not context of use, which the BEST framework treats as essential; this record adds it as a necessary condition, a gap in the frozen text. Lactate thresholds for trauma are less standardized than for sepsis. The parent Indicator BCSO:0099 also covers composite scores, so the biomarker/indicator boundary rests on "measured characteristic".
+The release definition names measured characteristics but not context of use, which the BEST framework treats as essential; this record adds it as a necessary condition, a gap in the text inherited from RC-2.2. Lactate thresholds for trauma are less standardized than for sepsis. The parent Indicator BCSO:0099 also covers composite scores, so the biomarker/indicator boundary rests on "measured characteristic".
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -4,7 +4,7 @@ label: Translation loss
 module: M13
 parent: Quality
 constraints: A28, A54, A12
-predicates: none
+predicates: P015
 links:
   - BCSOR:060 BCSO:0218 | recorded in: declared loss is written into the mapping's provenance rather than left silent
   - BCSOR:025 BCSO:0215 | contributes to: content dropped in one translation lets meaning diverge in later reuse
@@ -13,9 +13,9 @@ links:
 # BCSO:0214 Translation loss
 
 ## 1. Identity
-ID BCSO:0214, label Translation loss, module M13 Translation, frozen parent Quality.
-Frozen definition: "Information or causal content present in the source construct that is not preserved in the target representation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0214, label Translation loss, module M13 Translation, RC-3.0 parent Quality.
+RC-3.0 definition: "Information or causal content present in the source construct that is not preserved in the target representation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a translation: the content dropped between source and target. It inheres in the source-target pair, not in either alone. Parent Quality fits, with the caveat that the bearer is a relation between two representations. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the source construct, the target representation and the specif
 - `mapping_ref`, `lost_items[]` (each typed: distinction, variable, unit or precision, temporal, causal), `severity` for the declared use, `declared_by`, `declared_at` (A02), `compensating_external_ref` where the lost content is kept elsewhere.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - recorded in (BCSOR:060) BCSO:0218 Translation provenance: the compiler's declaration of weakened or unsupported constructs.
 - contributes to (BCSOR:025) BCSO:0215 Semantic drift: once a distinction is dropped, later users read the coarser target as the whole meaning.
 - moderated by (BCSOR:027) BCSO:0206 Mapping type: a heuristic mapping is expected to lose most causal content; an equivalence claims to lose none within scope.
@@ -77,7 +77,7 @@ For source content set C_s and target content set C_t with a mapping f, loss L =
 A `LossDeclaration` emitted by compilers and adapters (RT13, RT14 in the P015 cross-reference) for every construct not marked preserved, stored with the mapping in RT06 (event-sourced state store). RT05 (semantic validator) refuses a compiled artifact whose constructs are marked preserved without target support, and refuses downstream use that depends on a lost item. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Translation loss in its source basis. P015 NoSilentSemanticLoss is the predicate it serves: P015 is TRUE only if every loss is declared, so loss declarations are the input P015 checks [S1, high].
+- P015 NoSilentSemanticLoss(compilation): this class is the declared content of the compilation P015 checks, and RC-3.0 names it in the predicate's source basis [S5, high]. What the class contributes is the itemized loss: P015 lets a compiler or adapter mark a construct preserved only where the target semantics support it, so every weakened, external or unsupported construct must appear as a loss declaration, and a construct marked preserved with an undeclared loss makes P015 FALSE and stops the target inheriting the source's authority [S5, high].
 
 ## 19. Executable check
 `declare_loss(compilation)` refuses a compilation in which any source construct lacks a preserved, weakened, external or unsupported mark, and refuses to let a target construct marked weakened carry the source construct's evidence grade.
@@ -96,13 +96,14 @@ If decisions made from translated representations with declared loss were no bet
 - A12 Uncertainty explicitness: lost content is not silently read as absent or normal.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv (P015) and A_constraints_v2.2.csv (A12, A28, A54).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv (P015) and A_constraints_v3.0.csv (A12, A28, A54).
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Centers for Medicare and Medicaid Services and National Center for Health Statistics, ICD-10-CM FY2027 code release (effective 1 October 2026), chapter 18 (R00 to R99), category R57 Shock, including R57.1 Hypovolemic shock; verified 2026-12-18.
 - S4: National Center for Health Statistics and Centers for Medicare and Medicaid Services, 2018, Diagnosis Code Set General Equivalence Mappings: ICD-10-CM to ICD-9-CM and ICD-9-CM to ICD-10-CM, Documentation and User's Guide, 2018 release, approximate and combination entries (pages not verified) and code set sizes, about 14,500 ICD-9-CM and about 70,000 ICD-10-CM codes (page 3); verified 2026-12-18.
+- S5: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, definitions and source bases of the predicates named above.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P015 is the predicate built for this class but its frozen source basis names only BCSO:0205, so the checker does not require this record to bind P015. The parent Quality assumes a single bearer, while loss inheres in a source-target pair. The code counts are approximate and edition-dependent.
+RC-3.0 C014 added BCSO:0214 to P015's source basis, so the predicate built for this class now requires this record to bind it. The parent Quality assumes a single bearer, while loss inheres in a source-target pair. The code counts are approximate and edition-dependent.
 S4 corrected 2026-12-18: code set sizes changed from about 14,000 and about 68,000 to about 14,500 (ICD-9-CM) and about 70,000 (ICD-10-CM), per the 2018 GEMs user's guide, page 3.
 
 ## 25. Status and claim maturity

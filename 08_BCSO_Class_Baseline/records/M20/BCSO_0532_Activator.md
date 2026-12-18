@@ -15,9 +15,9 @@ links:
 # BCSO:0532 Activator
 
 ## 1. Identity
-ID BCSO:0532, label Activator, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0526 Modulator.
-Frozen definition: "An agent that increases the catalytic, transport or conduction activity of a non-receptor target."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0532, label Activator, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0526 Modulator.
+RC-3.0 definition: "An agent that increases the catalytic, transport or conduction activity of a non-receptor target."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by an entity, inherited from Modulator BCSO:0526: the entity is an activator only with respect to a named non-receptor target and a named activity measure. The parent fits, with the reservation that the definition restricts the role by what the target is not (not a receptor) rather than by what the agent does, which is unusual for a role class. [authoring judgment]
@@ -25,7 +25,7 @@ A role borne by an entity, inherited from Modulator BCSO:0526: the entity is an 
 ## 3. Scope and distinctions
 An instance is a named agent raising a named activity of a named enzyme, channel or transporter: riociguat as a stimulator of soluble guanylate cyclase, a potassium channel opener such as nicorandil, a CFTR potentiator such as ivacaftor, or levosimendan as a calcium sensitiser of the cardiac myofilament [S1, moderate] [S2, moderate].
 - Inhibitor BCSO:0540: the exact counterpart, reducing the same kinds of activity. The two are mutually exclusive at a given site and activity measure, not across a target with several sites.
-- Agonist BCSO:0517: produces a receptor-mediated response. The frozen definition excludes receptor targets from this class, so channel openers acting through a receptor's own ion pore sit awkwardly between the two (see field 24).
+- Agonist BCSO:0517: produces a receptor-mediated response. The release definition excludes receptor targets from this class, so channel openers acting through a receptor's own ion pore sit awkwardly between the two (see field 24).
 - Positive allosteric modulator (BCSO:0555, Tier 2): an activator in effect, but defined by site relationship and probe dependence rather than by target kind; a PAM of a non-receptor enzyme satisfies both.
 - Modulator BCSO:0526: the genus; Activator is the sign-specified case for non-receptor targets.
 - Activation of a zymogen or a pathway by its physiological cascade is not an instance unless the entity is acting as an agent on a target.
@@ -39,7 +39,7 @@ An instance is a named agent raising a named activity of a named enzyme, channel
 - `entity_ref`, `target_ref`, `site_ref`, `activity_measure`, `direction` (increase), `EC50` with unit, `E_max` with unit, `mechanism_kind` (allosteric stimulation, cofactor supply, gating change, substrate sensitisation), `concentration_range_tested`, `system_ref`, and the monitoring plan for over-activation (A21).
 
 ## 6. Connections
-- is_a BCSO:0526 Modulator (frozen parent).
+- is_a BCSO:0526 Modulator (release parent).
 - binds (BCSOR:120) BCSO:0536 Binding site: activation starts from occupancy of a site on the target, usually not the catalytic site itself.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the enzyme, channel or transporter is the locus of initiation, which is what separates an activator from an upstream agonist.
 - modulates (BCSOR:121) BCSO:0013 Function: the object of the change is an ongoing function whose rate rises; the activator does not perform the function.

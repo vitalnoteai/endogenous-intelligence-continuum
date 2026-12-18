@@ -108,7 +108,7 @@ If patients whose critical obligations were all resolved under this model had no
 - A26 Audit reconstructability: obligation lifecycle events are reconstructable.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P008, P009, P010, P017.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P008, P009, P010, P017.
 - S2: Levy MM, Evans LE and Rhodes A, 2018, The Surviving Sepsis Campaign Bundle: 2018 update, Critical Care Medicine 46(6):997 to 1000.
 - S3: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S4: Callen JL et al., 2012, Failure to follow-up test results for ambulatory patients: a systematic review, Journal of General Internal Medicine 27(10):1334 to 1348.

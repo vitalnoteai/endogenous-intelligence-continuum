@@ -13,9 +13,9 @@ links:
 # BCSO:0215 Semantic drift
 
 ## 1. Identity
-ID BCSO:0215, label Semantic drift, module M13 Translation, frozen parent Process.
-Frozen definition: "Change in meaning of a mapped concept over time, implementation, community, or context that threatens comparability."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0215, label Semantic drift, module M13 Translation, RC-3.0 parent Process.
+RC-3.0 definition: "Change in meaning of a mapped concept over time, implementation, community, or context that threatens comparability."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: meaning changes gradually or in steps across time, implementations, communities or contexts. Parent Process fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names a mapped concept, the dimension along which its meaning change
 - `concept_ref`, `mapping_refs[]`, `dimension` (time, implementation, community, context), `reference_version`, `current_version`, `detected_at` and `onset_estimate` (A02), `evidence_refs[]`, `affected_comparisons[]`.
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014 Process in M02).
+- is_a Process (release parent, BCSO:0014 Process in M02).
 - recorded in (BCSOR:060) BCSO:0218 Translation provenance: versioned mappings and source definitions let drift be dated.
 - manifests as (BCSOR:028) BCSO:0212 Counterexample: a mapping validated on the old meaning fails on cases labelled under the new one.
 - has trend (BCSOR:072) BCSO:0223 Trend: falling inter-rater agreement or model performance over successive periods.
@@ -77,7 +77,7 @@ Let M_v(c) be the extension (set of cases labelled c) under version or context v
 A `DriftEvent` raised by RT11 (monitor) when label prevalence, agreement or model performance trends beyond a profile threshold, or when RT03 (ontology and profile resolver) sees a new version of a source definition. RT05 (semantic validator) refuses comparisons across versions that a drift event marks incompatible unless a crosswalk is declared. RT12 replays past decisions against the version in force at the time (A35). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Semantic drift. P014 VersionClosed makes drift detectable by requiring every material version to be resolvable, and P012 MappingEntitled should read an open drift event as an unmet condition, so this class is an indirect input to both [S1, high].
+No release predicate names Semantic drift. P014 VersionClosed makes drift detectable by requiring every material version to be resolvable, and P012 MappingEntitled should read an open drift event as an unmet condition, so this class is an indirect input to both [S1, high].
 
 ## 19. Executable check
 `check_drift(c, v, v_prime)` refuses to pool or compare results labelled under incompatible versions without a declared crosswalk, refuses a silent automated update of a governed definition (A33), and returns UNKNOWN when the version of a label cannot be resolved.
@@ -95,14 +95,14 @@ If a concept flagged as drifted showed no change in extension on the same underl
 - A33 No hidden semantic mutation: automated reasoning may propose a change of meaning but does not silently apply it where review is required.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A33, A35) and UBSRL_predicates_v2.2.csv (P012, P014).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A33, A35) and UBSRL_predicates_v3.0.csv (P012, P014).
 - S2: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.
 - S3: Finlayson SG et al., 2021, The clinician and dataset shift in artificial intelligence, New England Journal of Medicine 385(3):283 to 286.
 - S4: Gama J, Žliobaitė I, Bifet A, Pechenizkiy M and Bouchachia A, 2014, A survey on concept drift adaptation, ACM Computing Surveys 46(4), article 44.
 - S5: Landis JR and Koch GG, 1977, The measurement of observer agreement for categorical data, Biometrics 33(1):159 to 174.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the frozen set has no class for a definition version or a crosswalk between versions, so drift is linked to provenance and trend rather than to the two meanings it relates. Distinguishing drift (label changes) from dataset shift (population changes) needs measurements of the same cases under both versions, which are often unavailable. Kappa bands are conventional, not validated thresholds.
+Release finding (inherited from RC-2.2): the frozen set has no class for a definition version or a crosswalk between versions, so drift is linked to provenance and trend rather than to the two meanings it relates. Distinguishing drift (label changes) from dataset shift (population changes) needs measurements of the same cases under both versions, which are often unavailable. Kappa bands are conventional, not validated thresholds.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

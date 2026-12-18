@@ -12,9 +12,9 @@ links:
 # BCSO:0107 Noise
 
 ## 1. Identity
-ID BCSO:0107, label Noise, module M07 Observation & Evidence, frozen parent Quality.
-Frozen definition: "Unstructured or stochastic variation that obscures the signal relevant to a declared inference or control task."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0107, label Noise, module M07 Observation & Evidence, RC-3.0 parent Quality.
+RC-3.0 definition: "Unstructured or stochastic variation that obscures the signal relevant to a declared inference or control task."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a signal or data stream relative to a declared task. Parent fits. What counts as noise depends on the task: respiratory variation in arterial pressure is noise for mean pressure and signal for fluid responsiveness. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the signal, the task, and the variation that obscures it: "mot
 - `signal_ref`, `task_ref`, `magnitude` (standard deviation or power, with unit), `spectrum` or bandwidth where relevant, `source` (sensor, motion, electrical, biological), `stationarity`, `procedure_ref` (A44), `time` window (A02).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - contributes to (BCSOR:025) BCSO:0104 Uncertainty: noisy SpO2 widens the uncertainty on oxygenation.
 - moderated by (BCSOR:027) BCSO:0244 Measurement procedure: averaging time, filter settings and probe site change noise magnitude.
 - Incoming: Evidence quality BCSO:0102 and Observability BCSO:0111 are moderated by it.
@@ -76,7 +76,7 @@ y_k = h(x_k) + v_k, with v_k a zero-mean random process of variance σ_v² (ofte
 A noise model attached to each sensor channel, used by RT05 (semantic validator) to decide whether a change exceeds noise before it is treated as a state change, and by estimators as the measurement noise covariance. RT11 (monitor) suppresses single-sample alarms within the noise band but keeps a raw trace. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Noise. Predicates that compare state with targets (P001 Viable, P002 Compensated) need noise to decide whether a reading near a boundary is TRUE, FALSE or UNKNOWN, so the class is an indirect input. [authoring judgment]
+No release predicate names Noise. Predicates that compare state with targets (P001 Viable, P002 Compensated) need noise to decide whether a reading near a boundary is TRUE, FALSE or UNKNOWN, so the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `is_real_change(series, noise_model)` refuses to classify a change smaller than k times the noise standard deviation as real, and refuses to use a noise model fitted to a different procedure or device; it also refuses to classify structured, adaptive deviation as noise when an adversarial source is declared (A58).
@@ -100,7 +100,7 @@ If variation labelled as noise were shown to be predictable from the state of in
 - S4: Kalman RE, 1960, A new approach to linear filtering and prediction problems, Journal of Basic Engineering 82(1):35 to 45.
 
 ## 24. Known gaps and limitations
-The √N rule is a statistical identity for independent samples, not a VIM entry; S1 is cited for the random versus systematic error distinction and the rule for its basis should be confirmed against a statistics text. The frozen relation set has no relation from noise to the signal or channel it affects, so the bearer is an attribute.
+The √N rule is a statistical identity for independent samples, not a VIM entry; S1 is cited for the random versus systematic error distinction and the rule for its basis should be confirmed against a statistics text. The release relation set has no relation from noise to the signal or channel it affects, so the bearer is an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

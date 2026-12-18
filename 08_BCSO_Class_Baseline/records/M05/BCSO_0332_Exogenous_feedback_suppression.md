@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0332, label Exogenous feedback suppression, module M05 Stress, Adaptation & Compensation, release parent BCSO:0064 Adaptation, tier 2.
 Release definition (RC-3.0 draft): "Adaptation in which an externally supplied messenger engages axis feedback, downregulating endogenous emitters so that abrupt withdrawal leaves a deficient axis."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process (an adaptation occurring over time), consistent with the parent Adaptation BCSO:0064. The resulting state, a suppressed axis with reduced output capacity, is a distinct thing and is held as a system state; conflating the two makes it impossible to say when the suppression has resolved. [authoring judgment]

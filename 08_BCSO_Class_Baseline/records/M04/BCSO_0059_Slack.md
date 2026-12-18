@@ -13,9 +13,9 @@ links:
 # BCSO:0059 Slack
 
 ## 1. Identity
-ID BCSO:0059, label Slack, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Uncommitted capacity or timing margin that can absorb variability without immediate functional loss."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0059, label Slack, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Uncommitted capacity or timing margin that can absorb variability without immediate functional loss and without being mobilized by a control action."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality: unused margin, in capacity or in time. Parent Quality fits. [authoring judgment]
@@ -29,13 +29,14 @@ A quality: unused margin, in capacity or in time. Parent Quality fits. [authorin
 ## 4. Necessary conditions
 - A declared capacity or schedule.
 - A portion not committed to current demand.
+- Usable without a control action. If drawing on it requires mobilization, it is reserve capacity BCSO:0050, not slack.
 - Variability it could absorb.
 
 ## 5. Required attributes
 - `capacity_ref` or `schedule_ref`, `kind` (capacity or timing), `value` with unit, `variability_class`, `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0049 Available capacity: slack cannot exceed what is accessible and uncommitted.
 - contributes to (BCSOR:025) BCSO:0044 Robustness: unextracted venous oxygen lets small falls in delivery pass without anaerobic metabolism.
 - moderated by (BCSOR:027) BCSO:0054 Utilization: high extraction means little slack.
@@ -75,10 +76,10 @@ Slack s(t) = C_avail(t) − D(t) − committed(t) ≥ 0 for capacity, or s = dea
 A derived value computed by RT05 (semantic validator) from available capacity, demand and commitments; RT11 (monitor) flags slack below a profile threshold; RT08 (planner) refuses to schedule a discretionary procedure that would consume all slack. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate reads Slack; it is not named in any source basis and enters assessment only through reserve and robustness.
+Not warranted: no release predicate reads Slack; it is not named in any source basis and enters assessment only through reserve and robustness.
 
 ## 19. Executable check
-`slack(capacity, demand, commitments)` refuses a negative slack (that is a deficit and belongs in BCSO:0057), a value with no variability class, and a value larger than available capacity.
+`slack(capacity, demand, commitments)` refuses a negative slack (that is a deficit and belongs in BCSO:0057), a value with no variability class, a value larger than available capacity, and a margin that can be drawn on only by a declared control action, which is reserve and belongs in BCSO:0050.
 
 ## 20. Falsifier
 If systems with more measured slack fail as often under the declared variability class as systems with less, the slack measure is not capturing absorbable margin.
@@ -96,7 +97,7 @@ If systems with more measured slack fail as often under the declared variability
 - S2: Bagust A, Place M and Posnett JW, 1999, Dynamics of bed use in accommodating emergency admissions: stochastic simulation model, BMJ 319(7203).
 
 ## 24. Known gaps and limitations
-The line between slack and reserve (passive versus mobilized) is not stated in the frozen core; the record draws it here. Venous saturation is a global proxy that can be high despite regional deficit.
+RC-3.0 C066 put the passive/mobilized line in the definition: slack absorbs variability without being mobilized by a control action, which is what separates it from reserve capacity BCSO:0050, so the record no longer draws that line on its own. Venous saturation is a global proxy that can be high despite regional deficit.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

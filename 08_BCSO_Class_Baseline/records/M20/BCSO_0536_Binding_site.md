@@ -15,12 +15,12 @@ links:
 # BCSO:0536 Binding site
 
 ## 1. Identity
-ID BCSO:0536, label Binding site, module M20 Pharmacodynamics & Modulation, frozen parent Entity.
-Frozen definition: "A region of a target at which a ligand forms a specific complex."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0536, label Binding site, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Entity.
+RC-3.0 definition: "A region of a target at which a ligand forms a specific complex."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-A material entity: a located region of a larger entity, individuated by what binds there. The frozen parent Entity fits but is very general; the natural parent inside the frozen 300 would be a part-of-target class, which does not exist, so the part relation is carried by links. [authoring judgment]
+A material entity: a located region of a larger entity, individuated by what binds there. The release parent Entity fits but is very general; the natural parent inside the frozen 300 would be a part-of-target class, which does not exist, so the part relation is carried by links. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a named region of a named target: the catecholamine pocket of the human alpha-1A adrenoceptor, the ATP site of a kinase, the GABA sites at the beta-alpha subunit interfaces of GABA-A [S1, high] [S2, moderate].

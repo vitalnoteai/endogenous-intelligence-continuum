@@ -42,7 +42,7 @@ Three dimensions of reduction fit the definition: intensity (weaning noradrenali
 ## 6. Connections
 - is_a Intervention BCSO:0133 (release parent, M09).
 - triggered by (BCSOR:105) BCSO:0098 Finding: susceptibility results, falling vasopressor need.
-- requires precondition (BCSOR:041) BCSO:0156 Stabilization.
+- requires precondition (BCSOR:041) BCSO:0156 Stabilized state.
 - constrained by (BCSOR:018) BCSO:0192 Care goal.
 - follows (BCSOR:044) BCSO:0177 Escalation.
 - uses decision rule (BCSOR:093) BCSO:0409 Titration rule: weaning of noradrenaline uses the titration rule run downward.
@@ -103,7 +103,7 @@ If planned antimicrobial de-escalation in septic patients with susceptible cultu
 - A38 Goal plurality: reducing harms and burden is traded against preserving the goal, explicitly.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0415.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0415.
 - S2: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S3: Tabah A, Cotta MO, Garnacho-Montero J et al., 2016, A systematic review of the definitions, determinants, and clinical outcomes of antimicrobial de-escalation in the intensive care unit, Clinical Infectious Diseases 62(8):1009 to 1017.
 - S4: Scott IA, Hilmer SN, Reeve E et al., 2015, Reducing inappropriate polypharmacy: the process of deprescribing, JAMA Internal Medicine 175(5):827 to 834.

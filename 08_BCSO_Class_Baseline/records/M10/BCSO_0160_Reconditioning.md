@@ -15,9 +15,9 @@ links:
 # BCSO:0160 Reconditioning
 
 ## 1. Identity
-ID BCSO:0160, label Reconditioning, module M10 Response, Recovery & Prevention, frozen parent Process.
-Frozen definition: "Progressive restoration of reserve or capacity after inactivity, depletion, or prolonged dysfunction."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0160, label Reconditioning, module M10 Response, Recovery & Prevention, RC-3.0 parent Process.
+RC-3.0 definition: "Progressive restoration of reserve or capacity after inactivity, depletion, or prolonged dysfunction."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process of gradual restoration, driven by progressive load. Parent Process fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance progressively restores reserve or capacity lost to inactivity, deple
 - `cause_of_loss` (inactivity, depletion, dysfunction), `capacity_measures[]` with baseline and pre-loss level, `progression_rule`, `tolerance_limits`, `start` (A02), `horizon`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - replenishes (BCSOR:017) BCSO:0050 Reserve capacity: chronotropic and stroke-volume reserve.
 - replenishes (BCSOR:017) BCSO:0048 Capacity: peak oxygen uptake, muscle strength.
 - mediated by (BCSOR:026) BCSO:0064 Adaptation.
@@ -81,7 +81,7 @@ Capacity C(t) under training load L(t): dC/dt = k_a·f(L(t), C(t)) − k_d·(C(t
 A `Reconditioning` process with a progression rule and tolerance limits. RT08 (planner) proposes the next load step only when the last step was tolerated; RT11 (monitor) tracks capacity measures and flags a plateau below pre-loss level as a candidate residual deficit [S4, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Reconditioning in its source basis. It feeds P005 ReserveAdequate (restored reserve) and, through it, P009 Recovered [S5, high]. [authoring judgment]
+No release predicate names Reconditioning in its source basis. It feeds P005 ReserveAdequate (restored reserve) and, through it, P009 Recovered [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 `reconditioning(cause, measures, progression, tolerance)` refuses a process with no prior loss documented, no pre-loss or target level, or a progression step that exceeds the declared tolerance limit.
@@ -103,8 +103,8 @@ If graded progressive loading after documented inactivity restored capacity no f
 - S1: Saltin B et al., 1968, Response to exercise after bed rest and after training, Circulation 38(5 Suppl):VII-1 to VII-78.
 - S2: Puthucheary ZA et al., 2013, Acute skeletal muscle wasting in critical illness, JAMA 310(15):1591 to 1600.
 - S3: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005 and P009.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P005 and P009.
 
 ## 24. Known gaps and limitations
 The bed-rest and ICU figures come from small or specific cohorts and are graded moderate. There is no relation for "reverses" or "restores toward baseline", so the link to lost capacity uses replenishes. The model in field 15 is illustrative, not fitted.

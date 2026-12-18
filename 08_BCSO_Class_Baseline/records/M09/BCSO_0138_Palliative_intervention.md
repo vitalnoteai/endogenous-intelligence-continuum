@@ -15,9 +15,9 @@ links:
 # BCSO:0138 Palliative intervention
 
 ## 1. Identity
-ID BCSO:0138, label Palliative intervention, module M09 Intervention & Treatment Logic, frozen parent Intervention (BCSO:0133).
-Frozen definition: "An intervention intended to reduce burden or improve a valued outcome without requiring reversal of the primary mechanism."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0138, label Palliative intervention, module M09 Intervention & Treatment Logic, RC-3.0 parent Intervention (BCSO:0133).
+RC-3.0 definition: "An intervention intended to reduce burden or improve a valued outcome without requiring reversal of the primary mechanism."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, an intervention classified by intent: burden or valued outcome rather than mechanism. Parent Intervention fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance aims at burden or a valued outcome while accepting that the primary 
 - `burden_or_outcome_ref`, `preference_source` (person, proxy, documented directive), `primary_mechanism_ref` with reversal status, `expected_effect_on_burden`, `hazards`, plus the Intervention attributes.
 
 ## 6. Connections
-- is_a BCSO:0133 Intervention (frozen parent).
+- is_a BCSO:0133 Intervention (release parent).
 - targets (BCSOR:039) BCSO:0190 Symptom: pain, dyspnoea, distress, visible bleeding.
 - justified by (BCSOR:040) BCSO:0271 Preference: the person's priorities about comfort, time and place.
 - has utility (BCSOR:089) BCSO:0267 Utility: quality of life or symptom relief as the scored outcome.
@@ -78,7 +78,7 @@ Not warranted: palliative targets are person-specific valued outcomes, so no gen
 A `PalliativeIntervention` linked to a declared preference record and care plan. RT08 (planner) evaluates options under the person's declared utility; RT09 (assurance kernel) refuses a recommendation that substitutes a default objective for the person's declared one, and requires the authority of the person or proxy (A25). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Palliative intervention. As an intervention it is the action argument of P007 ActionAdmissible [S3, high]. P018 MechanismMatched allows a "policy relation" in place of a mechanism, which is how a palliative intervention matches without targeting the primary mechanism [S3, high].
+No release predicate names Palliative intervention. As an intervention it is the action argument of P007 ActionAdmissible [S3, high]. P018 MechanismMatched allows a "policy relation" in place of a mechanism, which is how a palliative intervention matches without targeting the primary mechanism [S3, high].
 
 ## 19. Executable check
 `validate_palliative(a)` refuses an instance with no declared burden or valued outcome, refuses one whose preference source is missing, and refuses to score it against mechanism reversal unless the person's utility includes it.
@@ -98,10 +98,10 @@ If people receiving a declared palliative intervention reported no reduction in 
 ## 23. Source register
 - S1: World Health Organization, 2002, National cancer control programmes: policies and managerial guidelines, 2nd edition, Geneva: World Health Organization, ISBN 92 4 154557 7, definition of palliative care in the executive summary, pp. xv to xvi; verified 2026-12-18.
 - S2: Temel JS et al., 2010, Early palliative care for patients with metastatic non-small-cell lung cancer, New England Journal of Medicine 363(8):733 to 742.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P018.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P018.
 
 ## 24. Known gaps and limitations
-The running haemorrhage exemplar does not fit well; the record says so and uses an oncology example. The frozen core has no class for patient-reported outcome or quality of life; Utility BCSO:0267 and Preference BCSO:0271 carry it. The boundary with Supportive intervention depends on whether recovery is expected, which the definition implies but does not state.
+The running haemorrhage exemplar does not fit well; the record says so and uses an oncology example. The RC-2.2 core, carried into RC-3.0 has no class for patient-reported outcome or quality of life; Utility BCSO:0267 and Preference BCSO:0271 carry it. The boundary with Supportive intervention depends on whether recovery is expected, which the definition implies but does not state.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

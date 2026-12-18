@@ -102,7 +102,7 @@ If results derived in one population transported to differently composed populat
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: Rose G, 1985, Sick individuals and sick populations, International Journal of Epidemiology 14(1):32 to 38.
 - S4: HL7 International, FHIR Release 4, Group resource, hl7.org/fhir/R4/group.html.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0005 Environment is a poor fit; a population is an aggregate of systems, not the surroundings of a system. The upper-level label "Entity aggregate" (the parent of Environment) would fit better. Under the current parent, a reasoner would infer that every population is some system's environment. No relation links a population to the datasets drawn from it; wished relation: "sampled from / sampling frame of". Tier 2 subclasses Subpopulation BCSO:0800 and Population at risk BCSO:0790 will hang from this class.

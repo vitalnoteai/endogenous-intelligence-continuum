@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0355, label Resource-deprivation injury, module M06 Dysfunction & Pathology, release parent BCSO:0343 Injury, tier 2.
 Release definition (RC-3.0 draft): "Injury caused by delivery of a required resource falling below demand for longer than reserve permits."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: injury whose stressor is a supply shortfall. Parent Injury BCSO:0343 fits: the shortfall, once reserve is used, exceeds the component's tolerance and produces damage. [authoring judgment]

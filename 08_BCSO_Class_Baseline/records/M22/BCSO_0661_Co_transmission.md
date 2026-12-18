@@ -114,7 +114,7 @@ If nerve-evoked vasoconstriction in a preparation were completely abolished by s
 - S2: Lundberg JM, 1996, Pharmacology of cotransmission in the autonomic nervous system: integrative aspects on amines, neuropeptides, adenosine triphosphate, amino acids and nitric oxide, Pharmacological Reviews 48(1):113 to 178.
 - S3: Herring N, 2015, Autonomic control of the heart: going beyond the classical neurotransmitters, Experimental Physiology 100(4):354 to 358.
 - S4: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
-- S5: BCSO-UBSRL RC-2.2 frozen core, A_constraints_v2.2.csv, A20 Nonresponse reassessment.
+- S5: BCSO-UBSRL RC-2.2 RC-2.2 core, carried into RC-3.0, A_constraints_v3.0.csv, A20 Nonresponse reassessment.
 
 ## 24. Known gaps and limitations
 The definition's "separable signals" is the load-bearing clause but is not stated as a necessary condition in the row; without it, any emitter that leaks two substances qualifies, so this record treats receptor-level separability as necessary and says so. "Output channel" is an engineering term inside a biological definition, which is unusual for this release and blurs the line the translation note is meant to carry. Release finding: BCSOR:024 causes was used to reach Intervention resistance BCSO:0329 because no relation expresses "accounts for the residual effect after blockade"; a relation "residual to / leaves residual" or an explicit "partially blocked by" would fit better. The activity-dependence threshold f_pep is a qualitative generalization across preparations and is graded moderate; no single sourced number applies across junctions.

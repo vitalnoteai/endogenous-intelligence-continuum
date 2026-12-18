@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0562, label Half-maximal inhibitory concentration, module M20 Pharmacodynamics & Modulation, release parent Information content entity.
 Release definition (RC-3.0 draft, Tier 3): "The concentration of an inhibitor reducing a specified response or activity by 50% under stated conditions (IC50)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 An information content entity: a fitted parameter of a curve, not a property of a molecule. The parent fits, and the definition's "under stated conditions" is the clause that makes it one, since the same inhibitor has many IC50 values. [authoring judgment]
@@ -119,7 +119,7 @@ If an inhibitor's IC50 in a competitive assay were shown to be independent of th
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S8: United States Food and Drug Administration, 2020, In Vitro Drug Interaction Studies: Cytochrome P450 Enzyme- and Transporter-Mediated Drug Interactions, guidance for industry; cited for the K_i-to-exposure comparison that triggers a clinical study; guidance not opened in this session, graded moderate.
 - S9: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162; cited for the transducer ratio that raises an apparent functional IC50.
-- S10: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012 and P018.
+- S10: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition's "under stated conditions" is the whole content of the class, but the release does not oblige a record to carry the competing ligand concentration, which is the condition that matters most; A45 and the BCSOR:018 link to Affinity BCSO:0516 carry that obligation here. Second finding: the parent Information content entity is right, but the class sits in M20 while its commonest use is in M21 pharmacokinetic interaction prediction, so the value crosses modules and a reader of M20 alone will not see that use. Third: there is no relation in this release for "corrected to", which is what the Cheng-Prusoff step does between this class and the inhibition constant; BCSOR:101 derived from runs the wrong way and BCSOR:018 constrained by only approximates it. Fourth: the "50%" in this class is a midpoint of a graded curve while the same "50%" in Median effective dose BCSO:0566 is a population fraction; nothing in the release prevents a profile from treating them alike, and a validator should refuse it.

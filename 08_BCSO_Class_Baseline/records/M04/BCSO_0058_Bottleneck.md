@@ -13,9 +13,9 @@ links:
 # BCSO:0058 Bottleneck
 
 ## 1. Identity
-ID BCSO:0058, label Bottleneck, module M04 Resource, Capacity & Reserve, frozen parent System role.
-Frozen definition: "A component, resource, interface, or process whose capacity constrains end-to- end system performance under current conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0058, label Bottleneck, module M04 Resource, Capacity & Reserve, RC-3.0 parent System role.
+RC-3.0 definition: "A component, resource, interface, or process whose capacity constrains end-to-end system performance under current conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A role borne by a component, resource, interface or process, held only while its capacity is the binding one. Parent System role fits. [authoring judgment]
@@ -35,7 +35,7 @@ A role borne by a component, resource, interface or process, held only while its
 - `bearer_ref`, `path_ref` (the end-to-end function and its elements), `capacity_ref`, `conditions` (A01), `scale` (A37), `time`, `evidence` (test of binding).
 
 ## 6. Connections
-- is_a System role (frozen parent, upper level).
+- is_a System role (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0048 Capacity: the bottleneck's own capacity is what limits the path.
 - contributes to (BCSOR:025) BCSO:0025 Functional performance: oxygen delivery cannot exceed what the binding step allows.
 - has boundary condition (BCSOR:066) BCSO:0011 System context: at rest in health no step binds; in haemorrhage, cardiac output becomes binding; after crystalloid dilution, haemoglobin can.
@@ -75,7 +75,7 @@ For a serial path with stage capacities C_i, end-to-end capacity C_path = min_i 
 A role assignment `{bearer_ref, path_ref, conditions, time, evidence}` computed by RT05 (semantic validator) from capacities along a declared path; RT08 (planner) uses it to rank interventions; the assignment is versioned in RT06 (event-sourced state store) so that a moved bottleneck is a new assertion. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Bottleneck; P018 MechanismMatched would use it informally as the target of a mechanism-matched intervention, but its source basis does not list this class.
+Not warranted: no release predicate names Bottleneck; P018 MechanismMatched would use it informally as the target of a mechanism-matched intervention, but its source basis does not list this class.
 
 ## 19. Executable check
 `bottleneck(path, conditions)` refuses an assignment with no declared path, no conditions, or an element whose capacity is not the minimum along the path; it refuses carrying the assignment forward after conditions change without re-evaluation.
@@ -99,7 +99,7 @@ If relieving the declared bottleneck does not raise end-to-end performance while
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-The frozen definition has a typographic break ("end-to- end") that is quoted verbatim. For product-form physiology (DO2 = Q × CaO2) there is no strict single bottleneck, and the elasticity criterion is authoring judgment. No frozen relation expresses "is the bottleneck of" a path; constrained by plus contributes to are used.
+RC-3.0 C084 corrected the typographic break in the definition ("end-to- end" to "end-to-end") and changed no other wording, so field 1 no longer quotes a broken hyphenation. For product-form physiology (DO2 = Q × CaO2) there is no strict single bottleneck, and the elasticity criterion is authoring judgment. No release relation expresses "is the bottleneck of" a path; constrained by plus contributes to are used.
 Source check 2026-12-18: S3 (Hiippala 1995) gives 142 percent (95% CI 117 to 169) blood loss for fibrinogen at 1.0 g/L; L_fib corrected from 140-150 to about 142.
 
 ## 25. Status and claim maturity

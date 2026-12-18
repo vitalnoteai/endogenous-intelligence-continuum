@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0563, label Hill coefficient, module M20 Pharmacodynamics & Modulation, release parent Information content entity.
 Release definition (RC-3.0 draft, Tier 3): "A slope parameter describing the steepness of a concentration-response curve; values above 1 indicate switch-like behaviour from cooperativity or amplification."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 An information content entity: a fitted parameter, dimensionless, belonging to a curve and the dataset behind it rather than to a molecule. The parent fits. The definition's "indicate" is the right verb, since the coefficient is an indicator and not a mechanism. [authoring judgment]
@@ -116,7 +116,7 @@ If a binding curve for a single-site target, measured at equilibrium without dep
 - S6: Prinz H, 2010, Hill coefficients, dose-response curves and allosteric mechanisms, Journal of Chemical Biology 3(1):37 to 44; cited for artefactual steepening; graded moderate as a single source.
 - S7: Lagarde WH, Benjamin R, Heerens AT et al. and the wider non-monotonic dose-response literature summarised in Vandenberg LN et al., 2012, Hormones and endocrine-disrupting chemicals: low-dose effects and nonmonotonic dose responses, Endocrine Reviews 33(3):378 to 455; cited only for the existence of non-monotonic curves that the Hill model cannot fit; graded moderate.
 - S8: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S9: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007 and P016.
+- S9: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007 and P016.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says values above 1 "indicate switch-like behaviour from cooperativity or amplification", which omits the commonest real cause, namely assay artefact, and omits values below 1 entirely although receptor heterogeneity routinely produces them; the record reads the definition as describing the typical interpretation and not the full value domain. Second finding: the class is named after the biochemical coefficient but is used in this release for functional curves too, where the fitted slope is not a binding cooperativity at all; nothing in the release obliges the readout level to be declared, so A42 and the required attributes do that work. Third: "cooperativity" in this definition is homotropic while Allosteric cooperativity BCSO:0558 is heterotropic, and the BCSOR:102 indicator-of link between them is the only place the release marks that they are different concepts; a reader following the link without reading field 3 may conflate them. Fourth: no relation in this release expresses "is the slope of" or "is a shape parameter of"; BCSOR:101 derived from carries it only loosely, and the same relation is used for quite different derivations elsewhere in the module.

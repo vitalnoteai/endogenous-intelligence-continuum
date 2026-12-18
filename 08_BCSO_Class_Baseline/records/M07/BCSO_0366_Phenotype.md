@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0366, label Phenotype, module M07 Observation & Evidence, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "The set of observable characteristics of an entity resulting from the interaction of its constitution with its environment and history."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A composite quality: a declared set of observable properties of a bearer at a time. Parent Quality fits for the characteristics; a phenotype profile written down is an information artifact about it (A03). [authoring judgment]

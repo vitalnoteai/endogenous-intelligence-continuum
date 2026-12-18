@@ -13,9 +13,9 @@ links:
 # BCSO:0096 Observation record
 
 ## 1. Identity
-ID BCSO:0096, label Observation record, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "An information artifact recording or asserting the result, context, provenance, and interpretation of an observation act."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0096, label Observation record, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An information artifact recording or asserting the result, context, provenance, and interpretation of an observation act."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact. Parent Information content entity fits. It is about an observation act and, through it, about a feature of interest; it is neither of them (A41). [authoring judgment]
@@ -38,7 +38,7 @@ An instance is one recorded result of one observation act with its context: "cap
 - `act_ref` (BCSO:0236), `feature_of_interest` (BCSO:0238), `observable_property` (BCSO:0239), `result` (value, category or text), `effective_time` (when observed), `issued_time` (when recorded), `performer`, `method`, `context`, `interpretation` (optional), `status` (preliminary, final, amended, entered in error), `provenance_ref` (BCSO:0109), `uncertainty_ref` or an explicit none-declared flag.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - follows (BCSOR:044) BCSO:0236 Observation act: the record is produced by and after the act; Observation act has result (BCSOR:075) on its own record.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: origin, method, custody and time.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the result's declared or inherited uncertainty.
@@ -78,7 +78,7 @@ Not warranted: an observation record has structure, not physiological parameters
 An immutable event in RT06 (event-sourced state store). RT04 (type and unit checker) validates the result type; RT05 (semantic validator) refuses records without act, time or provenance and keeps record and state distinct, so a state estimate cites records rather than copying them. Amendments are new events, so RT12 can replay the history. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Observation record. P006 EvidenceSufficient inspects freshness, provenance and integrity of evidence, which for observations is read from these records, so the class is an indirect input. [authoring judgment]
+No release predicate names Observation record. P006 EvidenceSufficient inspects freshness, provenance and integrity of evidence, which for observations is read from these records, so the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `validate_observation_record(r)` refuses a record with no act reference, no effective time, an effective time after the issued time, or no performer or method; it refuses to overwrite a final record in place and requires an amendment event instead.
@@ -101,7 +101,7 @@ If two independent reviewers given the same record set could not reconstruct who
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The definition bundles "interpretation" into the record, which blurs the boundary with Finding BCSO:0098 (whose frozen parent is "Observation", not this class). The frozen relation set has no "derived from" or "result of" relation from record to act; BCSOR:075 points act to record only, so this record uses BCSOR:044 follows as the nearest outgoing link.
+The definition bundles "interpretation" into the record, which blurs the boundary with Finding BCSO:0098 (whose release parent is "Observation", not this class). The release relation set has no "derived from" or "result of" relation from record to act; BCSOR:075 points act to record only, so this record uses BCSOR:044 follows as the nearest outgoing link.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

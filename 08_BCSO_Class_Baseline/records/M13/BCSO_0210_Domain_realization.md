@@ -13,12 +13,12 @@ links:
 # BCSO:0210 Domain realization
 
 ## 1. Identity
-ID BCSO:0210, label Domain realization, module M13 Translation, frozen parent Entity or process.
-Frozen definition: "Target-domain entity, variable, process, relation, or rule asserted to instantiate a BCSO concept."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0210, label Domain realization, module M13 Translation, RC-3.0 parent Entity or process.
+RC-3.0 definition: "Target-domain entity, variable, process, relation, or rule asserted to instantiate a BCSO concept."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-Mixed: the realizer can be a material entity (a generator), a variable (grid frequency), a process (load shedding), a relation or a rule. What unites instances is the asserted instantiation, which is an information claim. The frozen parent "Entity or process" covers the realizer but not variables, relations or rules, which the definition also admits. [authoring judgment]
+Mixed: the realizer can be a material entity (a generator), a variable (grid frequency), a process (load shedding), a relation or a rule. What unites instances is the asserted instantiation, which is an information claim. The release parent "Entity or process" covers the realizer but not variables, relations or rules, which the definition also admits. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one target-domain thing plus the assertion that it instantiates a named BCSO class. "Grid frequency, in Hz, realizes Regulated variable BCSO:0027 in the grid profile" is one; "mean arterial pressure from an arterial line, in mmHg, realizes Regulated variable in the ED haemorrhage profile" is another.
@@ -37,7 +37,7 @@ An instance is one target-domain thing plus the assertion that it instantiates a
 - `realizer` (identifier and kind: entity, variable, process, relation, rule), `bcso_class`, `profile_ref`, `unit` and value domain where the realizer is a variable, `boundary_conditions[]`, `validation_state`, `provenance_ref`, `asserted_at` (A02).
 
 ## 6. Connections
-- is_a Entity or process (frozen parent, upper level).
+- is_a Entity or process (release parent, upper level).
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: the ED haemorrhage profile, or the grid profile.
 - has provenance (BCSOR:031) BCSO:0218 Translation provenance: mapper, evidence, version of the assertion.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: an arterial-line MAP realizes the regulated variable only while the line is calibrated and the waveform is not damped.
@@ -77,7 +77,7 @@ r = ⟨x, C, P, B, v⟩ asserting inst(x, C) within profile P under boundary con
 A `DomainRealization` entry inside a `DomainProfile`, resolved by RT03 (ontology and profile resolver). RT04 (type and unit checker) enforces the declared unit. RT05 (semantic validator) refuses a realization whose realizer lacks an attribute the class requires and keeps the realized variable separate from its measurement records. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Domain realization. Every profile-relative predicate evaluates its terms on realized variables (for example P002 Compensated reads FunctionWithinTarget on the realized regulated variable), so realizations are the concrete inputs those predicates consume [S1, high].
+No release predicate names Domain realization. Every profile-relative predicate evaluates its terms on realized variables (for example P002 Compensated reads FunctionWithinTarget on the realized regulated variable), so realizations are the concrete inputs those predicates consume [S1, high].
 
 ## 19. Executable check
 `check_realization(r)` refuses a realizer with no unit where the class needs one, refuses a realization of Regulated variable with no declared target or controller, and refuses a measurement record offered as the realizer of a state variable (A03).
@@ -95,14 +95,14 @@ If a declared realization behaved, under the profile's own tests, in ways the BC
 - A03 Observation-state separation: the realized variable is not identical to its observations.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv and A_constraints_v2.2.csv (A03, A04, A29).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv and A_constraints_v3.0.csv (A03, A04, A29).
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure (page not verified); verified 2026-12-18.
 - S3: Saugel B, Kouz K, Meidert AS, Schulte-Uentrop L and Romagnoli S, 2020, How to measure blood pressure using an arterial catheter: a systematic 5-step approach, Critical Care 24:172, doi:10.1186/s13054-020-02859-w; verified 2026-12-18.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S5: Kundur P, 1994, Power System Stability and Control, McGraw-Hill, New York, ISBN 978-0-07-035958-1; chapter Control of Active Power and Reactive Power for frequency control; load-shedding chapter and pages not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Entity or process" does not cover variables, relations or rules, which the frozen definition admits as realizers. The frozen relation set has no "instantiates" or "realizes class" relation, so the core link of a realization to its BCSO class lives only in attributes and cannot appear in the graph.
+Release finding (inherited from RC-2.2): the parent "Entity or process" does not cover variables, relations or rules, which the release definition admits as realizers. The release relation set has no "instantiates" or "realizes class" relation, so the core link of a realization to its BCSO class lives only in attributes and cannot appear in the graph.
 S3 corrected 2026-12-18: Saugel et al. 2020 describe the systolic and diastolic errors of under- and overdamping but say nothing about mean arterial pressure; the claim that MAP is less affected was removed.
 
 ## 25. Status and claim maturity

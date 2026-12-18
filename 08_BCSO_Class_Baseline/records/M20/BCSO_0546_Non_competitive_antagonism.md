@@ -15,9 +15,9 @@ links:
 # BCSO:0546 Non-competitive antagonism
 
 ## 1. Identity
-ID BCSO:0546, label Non-competitive antagonism, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0551 Pharmacological antagonism.
-Frozen definition: "Antagonism not overcome by raising agonist concentration, from action at a distinct site or downstream step, depressing maximal response."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0546, label Non-competitive antagonism, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0551 Pharmacological antagonism.
+RC-3.0 definition: "Antagonism not overcome by raising agonist concentration, from action at a distinct site or downstream step, depressing maximal response."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A process, a subkind of Pharmacological antagonism BCSO:0551, individuated by what cannot be done to it: the reduction does not yield to more agonist. The definition bundles a criterion (insurmountability), two routes (distinct site, downstream step) and a signature (depressed maximum); these coincide in the standard case but not always, which field 24 records. [authoring judgment]
@@ -41,7 +41,7 @@ An instance names both agents, the affected effect and the locus: ketamine reduc
 - `antagonist_ref`, `agonist_ref`, `affected_effect` with observable and unit, `locus` (distinct site, pore, downstream step), `E_max_fraction_remaining`, `shift_observed` (boolean), `agonist_range_tested`, `reserve_state` where known, `system_ref`, `reversibility` and `offset_basis` (exposure or resynthesis), `time` of measurement.
 
 ## 6. Connections
-- is_a BCSO:0551 Pharmacological antagonism (frozen parent).
+- is_a BCSO:0551 Pharmacological antagonism (release parent).
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the interaction that initiates the block is at the target, though not at the agonist's site; where the locus is a downstream step, the record must say that the target of the antagonist and the target of the agonist differ.
 - inhibits (BCSOR:111) BCSO:0636 Signal transduction: the reduction is in the conversion of agonist binding into a state change, which is precisely what distinguishes this route from competition for binding.
 - moderated by (BCSOR:027) BCSO:0557 Receptor reserve: with reserve, partial removal of functional targets shifts the curve and spares the maximum, so the same antagonism presents differently in two tissues of the same patient.
@@ -90,7 +90,7 @@ With a fraction q of functional targets or transduction units removed by the ant
 A `NonCompetitiveAntagonism` process record `{antagonist_ref, agonist_ref, affected_effect, locus, q, E_max_fraction_remaining, shift_observed, agonist_range_tested, reserve_state, offset_basis, system_ref}`. RT05 (semantic validator) refuses the classification where the agonist was not tested to its own maximum and no reserve state is declared, holding the case as "kind undetermined" instead; RT07 applies the reduced-tau form rather than the competitive-occupancy form, so that escalation predictions return a ceiling rather than a dose ratio; RT11 (monitor) marks the affected response channel as ceiling-limited, which prevents a saturating channel from being read as stability (A21); RT09 (assurance kernel) treats an insurmountable block of a pathway a plan depends on as a blocking condition rather than a dose question (A18); RT08 charges the removal of functional targets against receptor reserve, so the shift phase appears as reserve consumption. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Insurmountability is decision-relevant to P007 ActionAdmissible: an escalation whose rationale is "more agonist" is not admissible against a non-competitive block, and the record makes that checkable [S8, high]. It bears on P002 Compensated and P003 StrainedCompensation, since a ceiling-limited effector channel cannot express rising control effort and so cannot be used to judge strain. It triggers P017 ReassessmentRequired when a response plateaus below the modelled maximum at adequate exposure.
+No release predicate names this class. Insurmountability is decision-relevant to P007 ActionAdmissible: an escalation whose rationale is "more agonist" is not admissible against a non-competitive block, and the record makes that checkable [S8, high]. It bears on P002 Compensated and P003 StrainedCompensation, since a ceiling-limited effector channel cannot express rising control effort and so cannot be used to judge strain. It triggers P017 ReassessmentRequired when a response plateaus below the modelled maximum at adequate exposure.
 
 ## 19. Executable check
 `noncompetitive(q, tau, K_D, C)` returns the predicted ceiling, the predicted shift and the phase. It refuses to return a Schild-derived affinity for this route, because the relation does not hold; refuses to classify an antagonism as non-competitive when the agonist was not tested over a range reaching its control maximum; refuses to predict any benefit from raising the agonist beyond the point where occupancy is near-saturating; refuses to treat an intact maximum in a high-reserve tissue as evidence of competition; and refuses to assume exposure-limited offset when the locus is declared covalent.
@@ -118,7 +118,7 @@ If raising the agonist concentration restored the full control maximum with a pa
 - S5: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S6: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S7: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P003, P007 and P017.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P003, P007 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition fuses a criterion, a route and a signature. Insurmountability is the criterion; "a distinct site or downstream step" is the route; "depressing maximal response" is the signature. In a tissue with receptor reserve the signature is absent until the reserve is spent, so a strict reading of the definition would exclude early-phase cases that are mechanistically identical, and this record reads the signature as a consequence rather than as a necessary condition. Second finding: the class overlaps Irreversible antagonism BCSO:0542, which is insurmountable for a different reason and can occupy the orthosteric site; the two are separated by mechanism in the release but not by behaviour, and a case can satisfy both. Third: the clinically standard example, ketamine, is more precisely uncompetitive (BCSO:0573, Tier 3), so the cleanest exemplar for a Tier 2 record sits one tier away; the record uses it with the qualification stated. Fourth: there is no relation for "is not surmountable by increasing", so the property that defines the class is carried only as an attribute and in prose. Wanted links: BCSOR:033 BCSO:0537 Competitive antagonism, Tier 2 in scope but the relation that is wanted is a sibling-discrimination relation that does not exist; BCSOR:005 BCSO:0573 Uncompetitive antagonism, Tier 3.

@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0468, label Oscillation phase, module M14 Temporal Semantics, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "The position within one cycle of an oscillation, expressed as an angle or fraction of the period at a given time."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind (a circular, dimensionless quantity). Parent Quantity kind fits for the kind; a particular phase at time t is a quantity value. Phase is circular: 359° and 1° are 2° apart. [authoring judgment]

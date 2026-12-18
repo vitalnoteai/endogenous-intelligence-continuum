@@ -14,9 +14,9 @@ links:
 # BCSO:0265 Causal transport test
 
 ## 1. Identity
-ID BCSO:0265, label Causal transport test, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Planned process.
-Frozen definition: "An empirical or formal test designed to evaluate whether a causal or mechanistic claim transports across a declared source- target boundary."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0265, label Causal transport test, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Planned process.
+RC-3.0 definition: "An empirical or formal test designed to evaluate whether a causal or mechanistic claim transports across a declared source-target boundary."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A planned process: a designed procedure with a protocol, an input claim and assumption, and an output result. Parent Planned process fits.
@@ -37,7 +37,7 @@ Instances: (empirical) comparing the CRASH-2 effect, reweighted to a target popu
 - `claim_ref`, `assumption_ref` (BCSO:0264), `source_profile`, `target_profile`, `test_type` (empirical benchmark, formal identifiability, negative control, sensitivity), `protocol_ref` (BCSO:0244), `estimand`, `decision_criterion` (equivalence margin or overlap requirement), `result`, `date`, `version`.
 
 ## 6. Connections
-- is_a Planned process (frozen parent, upper level).
+- is_a Planned process (RC-3.0 parent, upper level).
 - discriminates among (BCSOR:035) BCSO:0113 Hypothesis: transports versus does not transport.
 - has result (BCSOR:075) BCSO:0100 Evidence item: the test's outcome.
 - constrained by (BCSOR:018) BCSO:0264 Transportability assumption: the test evaluates that assumption.
@@ -78,7 +78,7 @@ Empirical: test H0: |θ_target − θ_transported| ≥ δ against H1: |θ_target
 A `TransportTest` planned-process record with protocol, criterion and result. RT05 refuses a test whose criterion is declared after the result; RT11 opens a validation obligation (BCSO:0211) when a transport assumption is used in a high-consequence profile and closes it only on a passing test result; RT12 replays the test from pinned data and code. A failing result is attached as a counterexample to the transport assumption. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0265. A passing transport test is the kind of target-domain evidence P012 MappingEntitled checks for translated claims, so the test's result is an indirect input to it. [authoring judgment]
+No release predicate names BCSO:0265. A passing transport test is the kind of target-domain evidence P012 MappingEntitled checks for translated claims, so the test's result is an indirect input to it. [authoring judgment]
 
 ## 19. Executable check
 `validate_transport_test(t)` refuses a test without a declared assumption, without a prespecified decision criterion, or with mismatched source and target estimands; refuses to record "transports" from a non-significant difference without an equivalence margin.
@@ -109,7 +109,7 @@ If transport decisions made without tests proved as reliable, against later targ
 - S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: no BCSOR relation means "tests" (from a test to the assumption it evaluates); BCSOR:018 constrained by is used. BCSOR:076 uses procedure targets Measurement procedure BCSO:0244, which is narrower than a test protocol. BCSOR:075 has result is typed for observation acts. The frozen definition contains the typo "source- target", quoted verbatim. Reading PATCH-Trauma as a transport test of CRASH-2 is the author's framing, not the trial's stated aim.
+Release finding: no BCSOR relation means "tests" (from a test to the assumption it evaluates); BCSOR:018 constrained by is used. BCSOR:076 uses procedure targets Measurement procedure BCSO:0244, which is narrower than a test protocol. BCSOR:075 has result is typed for observation acts. RC-3.0 C088 repaired the broken hyphenation "source- target" carried over from RC-2.2 transcription, so field 1 quotes "source-target" and the record no longer reproduces the typo. Reading PATCH-Trauma as a transport test of CRASH-2 is the author's framing, not the trial's stated aim.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

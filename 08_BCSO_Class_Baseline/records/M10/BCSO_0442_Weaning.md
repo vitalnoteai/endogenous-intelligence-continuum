@@ -41,7 +41,7 @@ An instance names the support, the function returned, the step schedule, the tol
 ## 6. Connections
 - is_a Process (release parent, upper level).
 - targets (BCSOR:039) BCSO:0440 Support dependence: the state weaning ends.
-- requires precondition (BCSOR:041) BCSO:0156 Stabilization: readiness criteria include resolution of the cause [S1, high].
+- requires precondition (BCSOR:041) BCSO:0156 Stabilized state: readiness criteria include resolution of the cause [S1, high].
 - uses decision rule (BCSOR:093) BCSO:0409 Titration rule: down-titration of vasopressor to MAP target.
 - constrained by (BCSOR:018) BCSO:0153 Stopping rule: failure criteria end a trial [S1, high].
 - follows (BCSOR:044) BCSO:0403 Function substitution.

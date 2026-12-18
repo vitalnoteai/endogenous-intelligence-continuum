@@ -14,16 +14,16 @@ links:
 # BCSO:0090 Progression
 
 ## 1. Identity
-ID BCSO:0090, label Progression, module M06 Dysfunction & Pathology, frozen parent Process.
-Frozen definition: "Directional worsening or expansion of a dysfunctional process across time, structure, or severity."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0090, label Progression, module M06 Dysfunction & Pathology, RC-3.0 parent Process.
+RC-3.0 definition: "Sustained directional worsening or expansion of a dysfunctional process across time, structure, or severity, which may comprise one or more deterioration transitions but is not itself a single transition."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A process: the worsening of another process or state over time. Parent Process fits. Progression is second-order: it is about the trajectory of a dysfunction. [authoring judgment]
+A process: the worsening of another process or state over time. Parent Process fits, and RC-3.0 puts "sustained" and "not itself a single transition" in the definition, so the class cannot be satisfied by one state change. Progression is second-order: it is about the trajectory of a dysfunction. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the dysfunction, the dimension of worsening (time, structure or severity), the measure, and a direction sustained across observations. Haemorrhage moving from ATLS class II to class III over 30 minutes; spread of organ dysfunction from one organ to several.
-- Deterioration BCSO:0155: a transition to a worse state. Progression is the sustained directional process; a single deterioration can be a step in it.
+- Deterioration BCSO:0155: a transition to a worse state. The RC-3.0 definition states the boundary: progression is the sustained directional process and may comprise one or more deterioration transitions, but is not itself a single transition.
 - Cascade BCSO:0091: propagation to downstream parts. Progression by structural expansion can be a cascade; progression by severity within one part is not.
 - Decompensation BCSO:0074: a specific transition caused by compensation failing; it may mark a step in progression.
 - Trend BCSO:0223: the pattern in a measure series; progression is the underlying process the trend is evidence for (A03).
@@ -37,7 +37,7 @@ An instance names the dysfunction, the dimension of worsening (time, structure o
 - `dysfunction_ref`, `dimension` (time, structure, severity), `measure_ref` with unit or scale, `rate`, `observations[]` with times (A02), `noise_bound`.
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014 in M02).
+- is_a Process (release parent, BCSO:0014 in M02).
 - has trend (BCSOR:072) BCSO:0223 Trend: rising lactate or shock index across serial measurements.
 - changes at rate (BCSOR:073) BCSO:0224 Rate of change: for example lactate rising in mmol/L per hour.
 - has severity (BCSOR:037) BCSO:0126 Severity: movement from ATLS class II to class III.
@@ -78,7 +78,7 @@ Progression of dysfunction D on measure m over [t0, t1]: sign-consistent worseni
 A `Progression` process inferred by RT11 from a time series against a declared noise bound. RT11 treats a falling heart rate with a falling pressure or rising lactate as progression, not recovery; a missing observation leaves the progression status UNKNOWN (A12). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Progression. A progressing dysfunction is a usual reason for P003 StrainedCompensation and precedes P004 Decompensated [S5, high]. [authoring judgment]
+No release predicate names Progression. A progressing dysfunction is a usual reason for P003 StrainedCompensation and precedes P004 Decompensated [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a progression claim from a single observation, refuses one where the change is within declared measurement noise, and refuses to classify falling heart rate as improvement when pressure is falling or lactate rising.
@@ -101,10 +101,10 @@ If, under continued untreated conditions, serial measurements beyond noise show 
 - S2: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8):672 to 679, doi:10.1097/00005373-198208000-00004, PMID 6980992; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003 and P004.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003 and P004.
 
 ## 24. Known gaps and limitations
-The overlap with Deterioration BCSO:0155 (M10) is not resolved in the frozen core; this record separates them as sustained process versus single transition. "Expansion across structure" overlaps with Cascade BCSO:0091. The shock index value of 1.0 is one boundary of the Mutschler grouping (below 0.6, 0.6 to below 1.0, 1.0 to below 1.4, 1.4 and above), not a validated stand-alone threshold.
+RC-3.0 C062 added "sustained" and the clause on deterioration transitions to this definition, so the separation from Deterioration BCSO:0155 (M10) that this record had to argue for is now stated in the release. "Expansion across structure" still overlaps with Cascade BCSO:0091. The shock index value of 1.0 is one boundary of the Mutschler grouping (below 0.6, 0.6 to below 1.0, 1.0 to below 1.4, 1.4 and above), not a validated stand-alone threshold.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

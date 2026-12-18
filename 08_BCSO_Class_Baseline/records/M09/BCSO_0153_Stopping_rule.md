@@ -14,31 +14,31 @@ links:
 # BCSO:0153 Stopping rule
 
 ## 1. Identity
-ID BCSO:0153, label Stopping rule, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Criterion requiring termination, pause, or change of an intervention because of response, harm, futility, or boundary condition."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0153, label Stopping rule, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Criterion requiring termination or pause of an intervention because of response, harm, futility, or boundary condition."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact: a declared criterion over state, response or time, with a required action (terminate, pause, change). Parent Information content entity fits. [authoring judgment]
+An information artifact: a declared criterion over state, response or time, with a required action (terminate or pause). Parent Information content entity fits. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a criterion attached to an intervention: stop the transfusion when an acute transfusion reaction is suspected (harm); stop the massive transfusion protocol when bleeding is controlled (response); stop further fluid boluses when the patient is no longer fluid responsive (futility); stop a trial early when a monitoring boundary is crossed.
-- Escalation criterion BCSO:0154: requires moving to a higher-intensity action. A stopping rule requires ending, pausing or changing the current one; "change" can include escalation, and the record separates them by whether the current intervention ends.
+- Escalation criterion BCSO:0154: requires moving to a higher-intensity action, authority, resource level or diagnostic process. RC-3.0 C080 removed "or change" from this definition, so a stopping rule ends or pauses the current intervention and nothing else; moving up is the escalation criterion's work, and the two no longer have to be separated by authoring judgment.
 - Contraindication BCSO:0145: blocks starting. A stopping rule acts during or after.
-- Decision threshold BCSO:0130: any threshold for acting. A stopping rule is a threshold specifically for ending or changing an ongoing intervention.
+- Decision threshold BCSO:0130: any threshold for acting. A stopping rule is a threshold specifically for ending or pausing an ongoing intervention.
 - Nonresponse BCSO:0150: an assessment that may trigger a stopping rule for futility.
 
 ## 4. Necessary conditions
 - Attached to an intervention that is ongoing or repeated.
 - A criterion evaluable from observables, response or time.
-- A required action: terminate, pause or change.
+- A required action: terminate or pause.
 - A declared basis: response, harm, futility or boundary condition.
 
 ## 5. Required attributes
-- `intervention_ref`, `basis` (response, harm, futility, boundary), `criterion` (expression over observables and time), `required_action` (terminate, pause, change), `evaluation_frequency`, `source` with version, `override_rule`.
+- `intervention_ref`, `basis` (response, harm, futility, boundary), `criterion` (expression over observables and time), `required_action` (terminate, pause), `evaluation_frequency`, `source` with version, `override_rule`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - governed by (BCSOR:059) BCSO:0179 Policy: the hospital transfusion policy and major haemorrhage protocol.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: a fluid-responsiveness rule validated in ventilated adults may not hold in spontaneously breathing children.
 - recorded in (BCSOR:060) BCSO:0184 Decision record: when the rule fired, what was observed, what was done.
@@ -61,7 +61,7 @@ Each rule names its observables: temperature (degrees Celsius), blood pressure (
 Evaluated continuously or at declared intervals while the intervention runs; harm rules act immediately, futility rules after adequate exposure (A20). [authoring judgment]
 
 ## 12. Clinical reasoning use
-Question: what would make us stop, pause or change this, and are we watching for it? The error from ignoring the class is continuing an intervention past benefit or into harm, or stopping too early on a misleading signal. [authoring judgment]
+Question: what would make us stop or pause this, and are we watching for it? The error from ignoring the class is continuing an intervention past benefit or into harm, or stopping too early on a misleading signal. [authoring judgment]
 
 ## 13. Intervention and pharmacological evidence
 Stopping the transfusion is the first step when an acute transfusion reaction is suspected [Evidence: guideline] [S1, high]. Group sequential stopping boundaries preserve the overall type I error in trials with interim analyses [Evidence: mechanistic] [S4, high].
@@ -76,10 +76,10 @@ A rule σ = (a, C, action, basis) where C is a predicate over the observed traje
 Not warranted: thresholds belong to each protocol and intervention, so the neutral class has no general numeric range.
 
 ## 17. Computational realization
-A `StoppingRule` attached to an intervention. RT11 (monitor) evaluates it at the declared frequency and raises a stop, pause or change obligation when it fires; RT09 (assurance kernel) blocks continuation after a harm rule fires unless an authorized override is recorded (A32); RT05 (semantic validator) refuses a response-based rule that rests on heart rate as its only channel. [authoring judgment]
+A `StoppingRule` attached to an intervention. RT11 (monitor) evaluates it at the declared frequency and raises a stop or pause obligation when it fires; RT09 (assurance kernel) blocks continuation after a harm rule fires unless an authorized override is recorded (A32); RT05 (semantic validator) refuses a response-based rule that rests on heart rate as its only channel. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Stopping rule. A futility firing is one route into P017 ReassessmentRequired, and a harm firing makes continuing the intervention fail the Safety term of P007 ActionAdmissible [S5, high].
+No release predicate names Stopping rule. A futility firing is one route into P017 ReassessmentRequired, and a harm firing makes continuing the intervention fail the Safety term of P007 ActionAdmissible [S5, high].
 
 ## 19. Executable check
 `evaluate_stop(rule, trajectory, t)` refuses a rule with no required action or no basis; refuses a futility rule evaluated before adequate exposure; refuses a response rule whose only signal is heart rate; and refuses continuation after a harm rule fires without an authorized override.
@@ -88,7 +88,7 @@ No frozen predicate names Stopping rule. A futility firing is one route into P01
 If interventions with declared stopping rules were stopped no sooner after harm, futility or adequate response than interventions without them, the rules would not be doing their job.
 
 ## 21. Competency questions
-- What would require stopping, pausing or changing this intervention?
+- What would require stopping or pausing this intervention?
 - Has adequate exposure been reached before futility is judged?
 - Is the response signal robust, or could it fall for the wrong reason?
 
@@ -102,10 +102,10 @@ If interventions with declared stopping rules were stopped no sooner after harm,
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: O'Brien PC and Fleming TR, 1979, A multiple testing procedure for clinical trials, Biometrics 35(3):549 to 556.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P017.
 
 ## 24. Known gaps and limitations
-The definition includes "change of an intervention", which overlaps with Escalation criterion BCSO:0154; the record separates them by whether the current intervention ends. Finding for the frozen core: no BCSOR relation links a stopping rule to the intervention it governs from the rule's side, or to Nonresponse BCSO:0150 as its trigger; "triggered by" would help. The hemorrhage case test showed that a heart-rate-only response signal reads phase II decompensation as improvement, so this record forbids heart rate as a sole stopping signal.
+RC-3.0 C080 removed "change of an intervention" from the definition, so the overlap with Escalation criterion BCSO:0154 is settled in the release rather than by this record's test of whether the current intervention ends. Finding for the RC-2.2 core, carried into RC-3.0: no BCSOR relation links a stopping rule to the intervention it governs from the rule's side, or to Nonresponse BCSO:0150 as its trigger; "triggered by" would help. The hemorrhage case test showed that a heart-rate-only response signal reads phase II decompensation as improvement, so this record forbids heart rate as a sole stopping signal.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

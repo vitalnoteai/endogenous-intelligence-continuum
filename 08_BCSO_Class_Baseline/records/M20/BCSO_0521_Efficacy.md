@@ -14,9 +14,9 @@ links:
 # BCSO:0521 Efficacy
 
 ## 1. Identity
-ID BCSO:0521, label Efficacy, module M20 Pharmacodynamics & Modulation, frozen parent Disposition.
-Frozen definition: "The disposition of a ligand to change target behaviour so that a response follows binding; agents at equal occupancy differ in efficacy (IUPHAR)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0521, label Efficacy, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Disposition.
+RC-3.0 definition: "The disposition of a ligand to change target behaviour so that a response follows binding; agents at equal occupancy differ in efficacy (IUPHAR)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A disposition of a ligand-target pair, realized in the target's state change. Like affinity it is relational; unlike affinity it is only observable through a response, so every measured value is partly a property of the measuring system. Parent Disposition fits. [authoring judgment]
@@ -84,7 +84,7 @@ Classical: response E = alpha · f_occ · Emax,system, where alpha is intrinsic 
 An `Efficacy` parameter record `{ligand_ref, target_ref, pathway, tau, alpha, reference_agonist, system_ref, method, source_ref}` attached to the pair, not to the drug. RT04 (type and unit checker) enforces that alpha is dimensionless and bounded and that tau is dimensionless; RT05 (semantic validator) refuses an alpha asserted without a named reference agonist and system (A45), and refuses to transport a system-specific alpha to another system without an explicit transport declaration (A53); RT07 uses tau and KA in the operational model to predict response from exposure; RT11 (monitor) flags a response plateau below the modelled Emax as a candidate efficacy-loss event rather than an exposure problem. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Efficacy is required by P018 MechanismMatched whenever the mechanism asserted is activation or blockade: a target link with no efficacy claim does not distinguish an agonist from a blocker, and so cannot satisfy the predicate's requirement that target and rationale be explicitly linked [S8, high]. It also informs P017 ReassessmentRequired, because a response outside the expected magnitude at adequate exposure is an efficacy question.
+No release predicate names this class. Efficacy is required by P018 MechanismMatched whenever the mechanism asserted is activation or blockade: a target link with no efficacy claim does not distinguish an agonist from a blocker, and so cannot satisfy the predicate's requirement that target and rationale be explicitly linked [S8, high]. It also informs P017 ReassessmentRequired, because a response outside the expected magnitude at adequate exposure is an efficacy question.
 
 ## 19. Executable check
 `efficacy_valid(record)` requires a named pair, a response measure, a system, and either alpha with a reference agonist or tau with the model used. It refuses alpha outside 0 to 1 unless the record declares an inverse-agonist or superagonist case explicitly; refuses to equate a clinical trial efficacy estimate with this class; refuses to compute a predicted response from tau without KA; and refuses to carry alpha across preparations without a declared transport assumption.
@@ -110,7 +110,7 @@ If two ligands produced identical responses at every matched occupancy in the sa
 - S4: Baker JG, 2005, The selectivity of beta-adrenoceptor antagonists at the human beta1, beta2 and beta3 adrenoceptors, British Journal of Pharmacology 144(3):317 to 322; individual constants not independently re-verified for this record.
 - S5: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S6: Furchgott RF, 1966, The use of beta-haloalkylamines in the differentiation of receptors and in the determination of dissociation constants of receptor-agonist complexes, Advances in Drug Research 3:21 to 55; page range not independently verified.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the label "Efficacy" collides with the regulatory and trial sense of the word, which BCSO also needs; the record has to spend a distinction on it, and a later release should consider "pharmacological efficacy" as the label or an explicit homonym split, as was done elsewhere in this expansion. The definition does not mention negative efficacy, although inverse agonism (BCSO:0541, Tier 2) is defined in the same module and requires it; the record reads the definition as permitting a signed value. Intrinsic efficacy BCSO:0565, the system-independent form that makes transport between systems possible, sits at Tier 3 while this class is Tier 1, so the transportable version of the concept is out of scope here. Wanted links: BCSOR:001 BCSO:0565 Intrinsic efficacy, Tier 3; BCSOR:027 BCSO:0557 Receptor reserve, Tier 2; BCSOR:117 BCSO:0543 Maximal effect, Tier 2.

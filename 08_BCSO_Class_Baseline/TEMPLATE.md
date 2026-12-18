@@ -4,7 +4,7 @@ Every one of the 300 BCSO classes gets one record with the same 25 fields, in th
 
 The rule for including a field: it does a job no other field does, and something downstream (the checker, the graph, the runtime, or the case test) breaks or goes blind without it.
 
-A record is a non-normative development artifact. The frozen RC-2.2 definition (semantic SHA-256 `97a7d2e6…b465f1`) controls meaning. A record may explain, exemplify, compute, test and connect a class. It may not redefine it. Disagreements with the frozen core go in field 24 as findings.
+A record is a non-normative development artifact. The canonical RC-3.0 definition in release/RC-3.0/BCSO_classes_v3.0.csv controls meaning; RC-2.2 (semantic SHA-256 `97a7d2e6…b465f1`) is archived in archive/RC-2.2/. A record may explain, exemplify, compute, test and connect a class. It may not redefine it. Disagreements with the release go in field 24 as findings, and a finding can now be fixed in the next release rather than only recorded.
 
 ## Required core and "not warranted"
 
@@ -39,13 +39,13 @@ links:
 ---
 ```
 
-`id`, `label`, `module` and `parent` must match the frozen registry. `constraints` are frozen axioms A01 to A60; `predicates` are frozen UBSRL predicates P001 to P018, and any predicate whose frozen `source_basis` names the class must be listed. Links use only BCSOR:001 to BCSOR:100 and point only at BCSO:0001 to BCSO:0300. `tools/build_graph.py` writes all of them into `graph/bcso_graph.json`.
+`id`, `label`, `module` and `parent` must match the release registry. `constraints` are axioms A01 to A60; `predicates` are UBSRL predicates P001 to P018, and any predicate whose `source_basis` names the class must be listed. Links use BCSOR:001 to BCSOR:126 and point at any class in scope. `tools/build_graph.py` writes all of them into `graph/bcso_graph.json`.
 
 ## The 25 fields
 
 **A. What it is**
-1. **Identity** (core). Frozen ID, label, module, parent, and the frozen definition quoted verbatim.
-2. **Ontological category**. Material entity, process, quality or state, information artifact, relation, role, or declaration, and whether the frozen parent fits.
+1. **Identity** (core). ID, label, module, parent, and the release definition quoted verbatim.
+2. **Ontological category**. Material entity, process, quality or state, information artifact, relation, role, or declaration, and whether the release parent fits.
 3. **Scope and distinctions** (core). What counts as an instance; the nearest confusable classes by ID, and the test that separates each.
 4. **Necessary conditions**. Each testable: remove it and the class no longer applies.
 5. **Required attributes**. Fields an instance must declare, including scale (A53) and time index (A02) where relevant.
@@ -61,7 +61,7 @@ links:
 11. **Temporal behaviour**. Time scale, latency, persistence, trajectory.
 12. **Clinical reasoning use**. The question it answers and the error from ignoring it.
 13. **Intervention and pharmacological evidence**. Each claim tagged `[Evidence: guideline|RCT|observational|mechanistic|expert consensus]` as well as cited.
-14. **Non-biological realization**. Instance outside biology with frozen mapping kind and TM ceiling (default heuristic, TM0).
+14. **Non-biological realization**. Instance outside biology with a mapping kind from the release and TM ceiling (default heuristic, TM0).
 
 **D. What it becomes in a built system, and how to test it**
 15. **Mathematical representation** (core). Formal object and variables.
@@ -73,16 +73,16 @@ links:
 21. **Competency questions**. Two or three questions the class must help answer; these become the per-class tests in the case run.
 
 **E. Basis and status**
-22. **Axiom bindings**. Each frozen constraint in the front matter with the reason it applies.
+22. **Axiom bindings**. Each constraint in the front matter with the reason it applies.
 23. **Source register**. Numbered sources cited by the fields above.
-24. **Known gaps and limitations**. Unresolved issues, including tension with the frozen registry.
-25. **Status and claim maturity** (core). Draft, reviewed, verified or frozen, with date, and CM level.
+24. **Known gaps and limitations**. Unresolved issues, including tension with the release registry.
+25. **Status and claim maturity** (core). Draft, reviewed, verified or released, with date, and CM level.
 
 ## What the checker enforces (`tools/check_module.py`)
 
 1. All 25 headings exist, in order, titled exactly, non-empty.
 2. Core fields are never "not warranted"; every "not warranted" has a reason of eight or more words.
-3. Field 1 quotes the frozen definition verbatim; id, label, module and parent match the registry.
+3. Field 1 quotes the release definition verbatim; id, label, module and parent match the registry.
 4. Relations are among the 100, targets are real classes, there are no self or duplicate links, and field 6 names every target.
 5. Constraints and predicates are real; every predicate naming the class is bound; field 22 explains each constraint and field 18 gives the role of each predicate.
 6. Citations resolve to the register, carry a grade, and every register entry is used; filled fields 7 to 14 and 16 cite or mark authoring judgment.

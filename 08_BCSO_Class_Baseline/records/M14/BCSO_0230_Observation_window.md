@@ -13,9 +13,9 @@ links:
 # BCSO:0230 Observation window
 
 ## 1. Identity
-ID BCSO:0230, label Observation window, module M14 Temporal Semantics, frozen parent Temporal specification.
-Frozen definition: "Interval over which observations are collected or aggregated for an inference."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0230, label Observation window, module M14 Temporal Semantics, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Interval over which observations are collected or aggregated for an inference."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal specification attached to an inference: a declared interval and its aggregation. Parent Temporal specification fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the inference it serves, the start and end (fixed or sliding),
 - `inference_ref`, `start`, `end` or `length` with `anchor`, `sliding` (boolean), `variables[]`, `aggregation_rule`, `min_observations`, `missing_data_rule`.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - part of (BCSOR:001) BCSO:0101 Evidence set: an evidence set without a window cannot be checked for staleness.
 - precedes (BCSOR:044) BCSO:0231 Decision horizon: observe, then decide over the next interval.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: mean, worst value, last value, or count above threshold.
@@ -78,7 +78,7 @@ W = [t_end − L, t_end] for a sliding window of length L; the inferred quantity
 An `ObservationWindow` {inference_ref, anchor, length, sliding, aggregation_rule, min_observations, missing_data_rule}. RT05 applies it before every windowed inference; RT03 records it in the evidence set; an insufficient window yields UNKNOWN (A12), and the aggregation rule is recorded so its loss is visible (A54). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Observation window in its frozen source basis; P006 checks freshness and scope of evidence, which a window helps define, but the frozen core does not bind it here.
+Not warranted: no UBSRL predicate names Observation window in its release source basis; P006 checks freshness and scope of evidence, which a window helps define, but the RC-2.2 core, carried into RC-3.0 does not bind it here.
 
 ## 19. Executable check
 `validate_window(w)` requires an inference, an interval with anchor, an aggregation rule and a minimum observation count. It refuses an inference when fewer than the minimum observations fall in the window, refuses to apply a criterion with a window shorter than the criterion defines, and refuses mixing windows without declaring each.
@@ -100,7 +100,7 @@ If AKI staging using arbitrary windows matched staging under the defined KDIGO w
 - S1: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1), 1 to 138.
 
 ## 24. Known gaps and limitations
-A54 is written for cross-scale aggregation; applying it to temporal aggregation is a reasonable extension but not explicit in the frozen text. The BCSOR:044 link to Decision horizon expresses typical order for prospective decisions; retrospective reviews may overlap the two.
+A54 is written for cross-scale aggregation; applying it to temporal aggregation is a reasonable extension but not explicit in the text inherited from RC-2.2. The BCSOR:044 link to Decision horizon expresses typical order for prospective decisions; retrospective reviews may overlap the two.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

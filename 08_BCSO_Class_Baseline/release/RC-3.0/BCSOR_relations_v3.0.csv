@@ -1,12 +1,12 @@
 id,label,family,domain_range,semantics
-BCSOR:001,has part / part of,Mereological,Entity -> Entity,Relates a whole to a constituent or constituent to whole under a stated boundary.
-BCSOR:002,has process / process of,Participation,Entity or process -> Entity or process,Relates a system to a process that occurs in or through it.
+BCSOR:001,has part / part of,Mereological,Entity or information content entity -> Entity or information content entity,Relates a whole to a constituent or constituent to whole under a stated boundary. The first label of the pair holds from subject to object and the second from object to subject.
+BCSOR:002,has process / process of,Participation,Entity or process -> Entity or process,Relates a system to a process that occurs in or through it. The first label of the pair holds from subject to object and the second from object to subject.
 BCSOR:003,participates in,Participation,Entity or process -> Entity or process,Relates an entity to a process in which it bears a role.
-BCSOR:004,has function / function of,Realizable,Entity or function -> Function or process,Relates an entity/system to a realizable function.
+BCSOR:004,has function / function of,Realizable,Entity or function -> Function or process,Relates an entity/system to a realizable function. The first label of the pair holds from subject to object and the second from object to subject.
 BCSOR:005,realized in,Realizable,Entity or function -> Function or process,Relates a function/disposition to the process that realizes it.
 BCSOR:006,has state,State,Entity or state -> System state or state variable,Relates a system/entity to its time- indexed state.
 BCSOR:007,has state variable,State,Entity or state -> System state or state variable,Relates a state/model to a variable used to characterize it.
-BCSOR:008,has target,Regulation,"System entity or process -> Regulatory entity, target, or process","Relates regulated variable/process to target value, range, or trajectory."
+BCSOR:008,has target,Regulation,"System entity, state, or process -> Regulatory entity, target, or process","Relates regulated variable/process to target value, range, or trajectory."
 BCSOR:009,regulated by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates a variable/function to its regulatory process/controller.
 BCSOR:010,sensed by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates a variable/phenomenon to a sensor/observation process.
 BCSOR:011,estimated by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates latent state to an estimator/model.
@@ -15,7 +15,7 @@ BCSOR:013,acts through,Regulation,"System entity or process -> Regulatory entity
 BCSOR:014,feeds back to,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates response information to a controller/decision process.
 BCSOR:015,consumes,Resource,Process or system -> Resource or reserve,Relates a process to resource consumed.
 BCSOR:016,draws on reserve,Resource,Process or system -> Resource or reserve,Relates a process/compensation to reserve mobilized.
-BCSOR:017,replenishes,Resource,Process or system -> Resource or reserve,Relates a process to resource/reserve restored.
+BCSOR:017,replenishes,Resource,"Process or system -> Resource, reserve, or recovery debt",Relates a process to resource/reserve restored.
 BCSOR:018,constrained by,Constraint,"Entity, process, or model -> Constraint","Relates entity/action/model to capacity, policy, boundary, or other constraint."
 BCSOR:019,perturbed by,Dynamics,"System, state, or process -> Perturbation or response",Relates system/state to perturbation.
 BCSOR:020,responds to,Dynamics,"System, state, or process -> Perturbation or response",Relates system/process to perturbation/intervention.
@@ -30,7 +30,7 @@ BCSOR:028,manifests as,Clinical reasoning,"State, mechanism, or condition -> Man
 BCSOR:029,evidence for,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence item/set to proposition or hypothesis it supports.
 BCSOR:030,evidence against,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence item/set to proposition or hypothesis it weakens.
 BCSOR:031,has provenance,Provenance,Information content entity -> Provenance record,Relates information/assertion to provenance record.
-BCSOR:032,has uncertainty,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates estimate/assertion/decision to uncertainty representation.
+BCSOR:032,has uncertainty,Epistemic,"Information content entity -> Proposition, evidence, uncertainty, or confidence",Relates estimate/assertion/decision to uncertainty representation.
 BCSOR:033,conflicts with,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence/assertions that are materially inconsistent.
 BCSOR:034,updates belief in,Inference,"Evidence or assessment -> Hypothesis, diagnosis, or belief state",Relates new evidence to hypothesis belief revision.
 BCSOR:035,discriminates among,Inference,"Evidence or assessment -> Hypothesis, diagnosis, or belief state",Relates test/evidence to competing hypotheses.
@@ -42,7 +42,7 @@ BCSOR:040,justified by,Intervention,"Intervention or decision -> Target, rationa
 BCSOR:041,requires precondition,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates action to state/condition that must hold before action.
 BCSOR:042,contraindicated by,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates action to condition that blocks or raises action threshold.
 BCSOR:043,interacts with,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates interventions/processes whose effects are mutually modified.
-BCSOR:044,precedes / follows,Temporal,"Entity, state, or process -> Temporal specification or entity",Ordered temporal/sequence relation.
+BCSOR:044,precedes / follows,Temporal,"Entity, state, or process -> Temporal specification or entity",Ordered temporal/sequence relation. The first label of the pair holds from subject to object and the second from object to subject.
 BCSOR:045,requires prior completion of,Sequence,Process or intervention -> Process or intervention,Dependency requiring another action/process to reach a completion criterion.
 BCSOR:046,expected to produce,Response,Intervention or response -> Response or outcome,Relates intervention to expected response.
 BCSOR:047,produced observed response,Response,Intervention or response -> Response or outcome,Relates an intervention to a temporally associated observed response; causal attribution requires separate causal evidence or a declared causal model.
@@ -53,9 +53,9 @@ BCSOR:051,recurs after,Recovery,"State, event, or intervention -> Recovery crite
 BCSOR:052,reduces recurrence risk,Recovery,"State, event, or intervention -> Recovery criterion, recurrence, or risk","Relates preventive intervention to recurrence-risk change, requiring evidence scope."
 BCSOR:053,authorized by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/decision to role/authority.
 BCSOR:054,performed by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/process to agent.
-BCSOR:055,reviewed by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates assertion/action/decision to reviewer.
-BCSOR:056,overridden by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates recommendation/default to authorized override.
-BCSOR:057,escalates to,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates issue/state to higher authority/capability process.
+BCSOR:055,reviewed by,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates assertion/action/decision to reviewer.
+BCSOR:056,overridden by,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates recommendation/default to authorized override.
+BCSOR:057,escalates to,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates issue/state to higher authority/capability process.
 BCSOR:058,handed off to,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates responsibility/state packet to receiving agent/system.
 BCSOR:059,governed by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/system to policy/requirement.
 BCSOR:060,recorded in,Documentation,"Entity, event, or assertion -> Documentation or audit record",Relates event/assertion to documentation/audit record.
@@ -73,32 +73,32 @@ BCSOR:071,has latency,Temporal,"Entity, state, or process -> Temporal specificat
 BCSOR:072,has trend,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates variable/measure series to temporal pattern.
 BCSOR:073,changes at rate,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates variable to rate-of-change measure.
 BCSOR:074,observes,Measurement,Observation act -> Feature of interest or observable property,Links an observation act to the feature or property it observes.
-BCSOR:075,has result,Measurement,Observation act -> Observation record or measurement record,Links an observation or measurement act to its resulting information artifact.
-BCSOR:076,uses procedure,Measurement,Observation act -> Measurement procedure,Links an observation act to its declared procedure.
-BCSOR:077,has quantity kind,Measurement,Measurement record or state variable -> Quantity kind,Declares the dimensional or semantic quantity kind of a measurable variable or result.
+BCSOR:075,has result,Measurement,"Observation act, planned process, intervention, or process -> Observation record, measurement record, or other information content entity or outcome",Links an observation or measurement act to its resulting information artifact.
+BCSOR:076,uses procedure,Measurement,Observation act -> Measurement procedure or plan specification,Links an observation act to its declared procedure.
+BCSOR:077,has quantity kind,Measurement,"Measurement record, state variable, or observable property -> Quantity kind",Declares the dimensional or semantic quantity kind of a measurable variable or result.
 BCSOR:078,has quantity value,Measurement,Measurement record -> Quantity value,Links a measurement record to a value representation.
-BCSOR:079,has unit,Measurement,Quantity value or state variable -> Unit of measure,Associates a value or variable with a unit.
+BCSOR:079,has unit,Measurement,"Quantity value, state variable, quantity kind, or measurement record -> Unit of measure",Associates a value or variable with a unit.
 BCSOR:080,has scale,Measurement,Measurement record or variable -> Measurement scale,Associates a value or variable with an interpretation scale.
 BCSOR:081,has measurement uncertainty,Measurement,Measurement record -> Measurement uncertainty,Associates a measurement result with procedure-linked uncertainty.
 BCSOR:082,has reference interval,Measurement,Measurement record or observable property -> Reference interval,Links a measurement interpretation to its declared reference region.
 BCSOR:083,has calibration state,Measurement,Sensor or measurement procedure -> Calibration state,Declares calibration validity associated with a measurement- producing entity or procedure.
-BCSOR:084,has causal role,Causal,Causal variable -> Information content entity,"Declares a variable role such as exposure, outcome, confounder, mediator, collider, or effect modifier in a causal model."
+BCSOR:084,has causal role,Causal,"Causal variable -> Causal role, causal variable, or causal model","Declares a variable role such as exposure, outcome, confounder, mediator, collider, or effect modifier in a causal model."
 BCSOR:085,has estimand,Causal,Causal effect estimate -> Causal effect,Links an estimate to the causal effect it estimates.
 BCSOR:086,depends on assumption,Causal,Causal claim or effect estimate -> Identification assumption or transportability assumption,Links a causal result to an assumption required for identification or transport.
-BCSOR:087,transported to,Causal,Causal claim or model -> Domain profile,Declares the target profile to which a causal or mechanistic claim is proposed to transport.
+BCSOR:087,transported to,Causal,"Causal claim, model, or causal effect estimate -> Domain profile",Declares the target profile to which a causal or mechanistic claim is proposed to transport.
 BCSOR:088,has objective,Decision,"Decision process, policy, or system -> Objective",Links a decision system or policy to a declared objective.
 BCSOR:089,has utility,Decision,Outcome or decision option -> Utility,Links an option or outcome to a declared utility representation.
 BCSOR:090,has loss,Decision,Outcome or decision option -> Loss,Links an option or outcome to a declared loss representation.
-BCSOR:091,has preference,Decision,"Agent, role, or policy -> Preference",Links stakeholder or policy authority to an explicit preference ordering.
-BCSOR:092,has risk tolerance,Decision,"Agent, role, or policy -> Risk tolerance",Links a decision authority to a declared risk tolerance.
-BCSOR:093,uses decision rule,Decision,Decision process -> Decision rule,Links a decision process to its rule.
+BCSOR:091,has preference,Decision,"Agent, role, or policy, including decision policy -> Preference",Links stakeholder or policy authority to an explicit preference ordering.
+BCSOR:092,has risk tolerance,Decision,"Agent, role, or policy, including decision policy -> Risk tolerance",Links a decision authority to a declared risk tolerance.
+BCSOR:093,uses decision rule,Decision,Decision process or functional entity -> Decision rule,Links a decision process to its rule.
 BCSOR:094,valid at scale,Multiscale,"Assertion, model, or mapping -> Scale",Declares the scale at which an assertion is intended to hold.
-BCSOR:095,aggregated by,Multiscale,Lower-scale variables or entities -> Aggregation rule,Links lower-scale elements to a rule used for higher-scale representation.
+BCSOR:095,aggregated by,Multiscale,"Lower-scale variables, entities, or scale items -> Aggregation rule",Links lower-scale elements to a rule used for higher-scale representation.
 BCSOR:096,decomposed by,Multiscale,Higher-scale construct -> Decomposition rule,Links a higher-scale construct to a decomposition rule.
 BCSOR:097,coupled to,Multiscale,"Subsystem, component, or scale -> Subsystem, component, or scale",Declares a dependency that affects dynamics across components or scales.
 BCSOR:098,has hazard,Safety,"System, intervention, or process -> Hazard",Links a system or action to a recognized hazard.
-BCSOR:099,mitigated by,Safety,Hazard or threat -> Defense mechanism or intervention,Links a hazard or threat to a mitigating mechanism or action.
-BCSOR:100,supported by safety case,Safety,System or high-consequence intervention -> Safety case,Links a governed deployment or action to its evidence-backed safety argument.
+BCSOR:099,mitigated by,Safety,"Hazard, threat, or propagating process -> Defense mechanism or intervention",Links a hazard or threat to a mitigating mechanism or action.
+BCSOR:100,supported by safety case,Safety,"System, high-consequence intervention, or translation mapping -> Safety case",Links a governed deployment or action to its evidence-backed safety argument.
 BCSOR:101,derived from / derivation of,Provenance,Information content entity -> Information content entity or observation act,"Relates an information artifact to the inputs it was computed, interpreted or operationalized from."
 BCSOR:102,indicator of / indicated by,Epistemic,"Indicator, state variable, measurement record, or finding -> System state, state variable, or intervention target",Relates a measured or derived quantity to the state or target it stands in for.
 BCSOR:103,is about / subject of,Epistemic,"Information content entity -> Entity, process, state, mechanism, variable, or agent","Relates an information artifact to what it describes, proposes or applies to."

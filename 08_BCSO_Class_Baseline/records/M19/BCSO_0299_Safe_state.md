@@ -14,9 +14,9 @@ links:
 # BCSO:0299 Safe state
 
 ## 1. Identity
-ID BCSO:0299, label Safe state, module M19 Safety, Security & Adversarial Systems, frozen parent System state.
-Frozen definition: "A state satisfying declared safety invariants and bounded-risk criteria for the relevant operating context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0299, label Safe state, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent System state.
+RC-3.0 definition: "A state satisfying declared safety invariants and bounded-risk criteria for the relevant operating context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed system state, picked out by satisfying declared rules and risk bounds in a declared context. Parent System state fits. [authoring judgment]
@@ -24,7 +24,7 @@ A time-indexed system state, picked out by satisfying declared rules and risk bo
 ## 3. Scope and distinctions
 An instance names the system, the time, the operating context, the invariants and risk criteria, and the evidence that each holds. An infusion pump that stops delivery and alarms on detecting an occlusion is in its designed safe state. A trauma patient after damage-control surgery with surgical bleeding controlled, core temperature restored and lactate falling is in a safe state for transfer to intensive care, though not recovered.
 - Recovered state BCSO:0235: meets recovery criteria over a persistence horizon; a safe state can be far from recovered (a packed abdomen).
-- Stabilization BCSO:0156: a state in which deterioration has stopped; a stable state can still violate an invariant (stably hypotensive), and a safe state can be deliberately non-stable for a short time.
+- Stabilized state BCSO:0156: a state in which deterioration has stopped; a stable state can still violate an invariant (stably hypotensive), and a safe state can be deliberately non-stable for a short time.
 - Hazardous state BCSO:0289: materially raised risk; a state can be neither safe nor clearly hazardous.
 - Target state BCSO:0018: the desired state; the safe state is the acceptable one, often a fallback when the target cannot be reached.
 - Viability envelope BCSO:0020: the region of continued existence; safe states are usually a smaller region inside it, bounded by invariants and risk tolerance.
@@ -38,7 +38,7 @@ An instance names the system, the time, the operating context, the invariants an
 - `system_ref`, `time` (A02), `context_ref` (A01), `invariants[]` each with status TRUE, FALSE or UNKNOWN (A12), `risk_criteria[]` with values, `margin` to each invariant, `evidence[]`, `fallback` (designed safe state) or `achieved`.
 
 ## 6. Connections
-- is_a System state (frozen parent, M02).
+- is_a System state (release parent, M02).
 - constrained by (BCSOR:018) BCSO:0181 Safety invariant: no active uncontrolled bleeding source, compatible blood only, pump stops on occlusion.
 - constrained by (BCSOR:018) BCSO:0272 Risk tolerance: the residual risk accepted for transfer or continued operation.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: safe for ICU care, not for a long road transfer.
@@ -82,7 +82,7 @@ A derived `SafeState` assertion over RT06 (event-sourced state store), computed 
 
 ## 18. Predicate roles
 - P001 Viable: a safe state satisfies HardInvariantsSatisfied and normally lies within the viability envelope, so it implies most of P001; P001 can hold without a safe state [S6, high].
-- P007 ActionAdmissible: the Safety(a, Z_t) conjunct asks whether the action keeps or returns the system to a safe state [S6, high]. No frozen predicate names this class. [authoring judgment]
+- P007 ActionAdmissible: the Safety(a, Z_t) conjunct asks whether the action keeps or returns the system to a safe state [S6, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `safe_state(z, context)` refuses to evaluate without a declared context and invariant list, returns UNKNOWN rather than TRUE when any invariant is unknown, and refuses to carry a TRUE result across a context change without re-evaluation.
@@ -108,10 +108,10 @@ If systems or patients certified to be in the safe state for a context had harm 
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: Rotondo MF et al., 1993, Damage control: an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
 - S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P007.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P007.
 
 ## 24. Known gaps and limitations
-No frozen predicate "Safe" exists, although P007 uses Safety(a, Z_t) as a conjunct; the record supplies its state reading. Finding: the frozen core does not state that the safe set lies inside the viability envelope; the record assumes it. Clinical safe-state thresholds are guideline values graded moderate and context-specific.
+No release predicate "Safe" exists, although P007 uses Safety(a, Z_t) as a conjunct; the record supplies its state reading. Finding: the RC-2.2 core, carried into RC-3.0 does not state that the safe set lies inside the viability envelope; the record assumes it. Clinical safe-state thresholds are guideline values graded moderate and context-specific.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

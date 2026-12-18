@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0349, label Feedback-autonomous signalling, module M06 Dysfunction & Pathology, release parent BCSO:0078 Dysfunction, tier 2.
 Release definition (RC-3.0 draft): "Dysfunctional state in which an emitter secretes independently of the feedback that normally regulates it."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A dysfunctional state of an emitter in a signalling axis: its output has lost dependence on the feedback signal. Parent Dysfunction fits. [authoring judgment]

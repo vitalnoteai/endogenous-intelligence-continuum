@@ -100,7 +100,7 @@ If, in haemorrhagic shock from a surgically accessible source, outcomes with esc
 - A57 Hazard primacy: the hazards of the breach and of irreversible loss are declared before a high-consequence procedure.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0425.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0425.
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock and abdominal trauma chapters; edition and page to confirm.
 - S3: Rotondo MF, Schwab CW, McGonigal MD et al., 1993, "Damage control": an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
 

@@ -15,9 +15,9 @@ links:
 # BCSO:0527 Off-target effect
 
 ## 1. Identity
-ID BCSO:0527, label Off-target effect, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0233 Outcome realization.
-Frozen definition: "An effect resulting from the interaction of an agent with a target other than its intended one."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0527, label Off-target effect, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0233 Outcome realization.
+RC-3.0 definition: "An effect resulting from the interaction of an agent with a target other than its intended one."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A realized outcome, classified by its causal route rather than by its valence: an off-target effect may be harmful, neutral or useful. Parent Outcome realization BCSO:0233 fits, and keeps this class distinct from the assessment of it (A46). [authoring judgment]
@@ -39,7 +39,7 @@ An instance names the agent, the unintended target, and the effect: beta-2 block
 - `agent_ref`, `intended_target_ref`, `off_target_ref`, `effect_description` with observable and unit, `concentration_at_onset`, `selectivity_ref`, `valence` (harmful, neutral, beneficial), `reversibility`, `time` of onset and resolution (A02), `attribution_confidence`.
 
 ## 6. Connections
-- is_a BCSO:0233 Outcome realization (frozen parent).
+- is_a BCSO:0233 Outcome realization (release parent).
 - mediated by (BCSOR:026) BCSO:0519 Binding: the second target must be engaged for the effect to arise.
 - constrained by (BCSOR:018) BCSO:0531 Selectivity: the affinity or potency ratio, with the concentration reached, determines whether the second target is engaged at all.
 - manifests as (BCSOR:028) BCSO:0149 Adverse effect: when harmful, it presents through the clinical adverse-effect vocabulary.
@@ -85,7 +85,7 @@ With intended target T1 (affinity K1) and unintended target T2 (affinity K2), th
 An `OffTargetEffect` record `{agent_ref, intended_target_ref, off_target_ref, effect_ref, observable, concentration_at_onset, attribution_confidence, valence, reversibility, t_onset, t_resolution}`, written as a realized outcome rather than as a property of the agent. RT05 (semantic validator) refuses an off-target record with no intended target declared and refuses to classify an effect as off-target with no second target named, holding it as "unexplained effect" instead; RT11 (monitor) carries the off-target observables in the harm channel alongside benefit (A21), and raises the engagement-threshold concentration as a dosing boundary; RT09 (assurance kernel) treats a crossed off-target threshold as a safety input; RT07 reopens the mechanism set when an effect has no declared route (P017). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. An off-target effect is an adverse-response input to P017 ReassessmentRequired, whose triggers include adverse and paradoxical response, and it bears on P007 ActionAdmissible through the safety term when a planned escalation would cross the off-target engagement concentration [S8, high]. Its attribution, being an assessment, must be kept separate from the realization itself (A46).
+No release predicate names this class. An off-target effect is an adverse-response input to P017 ReassessmentRequired, whose triggers include adverse and paradoxical response, and it bears on P007 ActionAdmissible through the safety term when a planned escalation would cross the off-target engagement concentration [S8, high]. Its attribution, being an assessment, must be kept separate from the realization itself (A46).
 
 ## 19. Executable check
 `classify_effect(agent, effect, targets)` returns on-target, off-target or unexplained with a confidence. It refuses to return off-target without a named second target and a plausibility argument from concentration and affinity; refuses to classify an immune or idiosyncratic reaction as off-target; refuses to treat an effect arising at the intended target as off-target merely because it is unwanted; and refuses to drop an unexplained effect, which must be retained as an open mechanism question.
@@ -112,7 +112,7 @@ If a more selective agent with the same action at the intended target, at matche
 - S5: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S6: Salpeter S, Ormiston T and Salpeter E, 2005, Cardioselective beta-blockers for reversible airway disease, Cochrane Database of Systematic Reviews, issue 4, CD002992; effect sizes not re-extracted for this record.
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition is silent on valence, which is correct, but the module places this class under Outcome realization while its sibling On-target effect BCSO:0549 sits at Tier 2; a Tier 1 record therefore cannot link to the class it is defined against, and the distinction has to be carried in prose. Second finding: the definition's "interaction with a target other than its intended one" excludes immune-mediated and idiosyncratic reactions, which many clinicians would call off-target; the profile must say so explicitly or the class will be over-applied. Third: there is no relation in this release for "arises at", so BCSOR:026 mediated by carries the causal route, which is weaker than the claim being made. Wanted links: BCSOR:033 BCSO:0549 On-target effect, Tier 2; BCSOR:117 BCSO:0554 Polypharmacology, Tier 2.

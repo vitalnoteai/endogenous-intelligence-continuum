@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0853, label Flux, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0224 Rate of change, tier 1.
 Release definition (RC-3.0 draft): "The rate of transfer of a quantity across a surface or between compartments per unit time."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a transfer process: a rate. Parent Rate of change BCSO:0224 fits loosely: a flux is a rate of transfer, which equals a rate of change of the stock on either side only when nothing else enters or leaves (field 24). [authoring judgment]

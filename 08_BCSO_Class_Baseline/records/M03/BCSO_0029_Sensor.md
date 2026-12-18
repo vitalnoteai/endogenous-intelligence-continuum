@@ -14,9 +14,9 @@ links:
 # BCSO:0029 Sensor
 
 ## 1. Identity
-ID BCSO:0029, label Sensor, module M03 Regulation & Control, frozen parent Functional entity.
-Frozen definition: "An entity or process that acquires information about system or environmental state for regulation or decision-making."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0029, label Sensor, module M03 Regulation & Control, RC-3.0 parent Functional entity.
+RC-3.0 definition: "An entity or process that acquires information about system or environmental state for regulation or decision-making."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A functional entity defined by what it does (acquire state information), whether a receptor, a monitor or a clinician's examination. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ A functional entity defined by what it does (acquire state information), whether
 - `observed_property`, `range`, `threshold`, `saturation`, `adaptation`, `calibration_state`, `latency`.
 
 ## 6. Connections
-- is_a Functional entity (frozen parent, upper level).
+- is_a Functional entity (release parent, upper level).
 - feeds back to (BCSOR:014) BCSO:0031 Controller: baroreceptor afferents reach the nucleus tractus solitarius.
 - has calibration state (BCSOR:083) BCSO:0248 Calibration state: a zeroed and levelled arterial transducer.
 - observes (BCSOR:074) BCSO:0239 Observable property: arterial wall stretch as a proxy for pressure.
@@ -75,7 +75,7 @@ An observation map z = h(x) + v, with noise v, range limits and a nonlinear (oft
 A `Sensor` record with observation model h, noise, range and calibration state. RT04 rejects readings outside the sensor's range as invalid rather than extreme; RT05 keeps sensor output as evidence, never as state (A03, A41); calibration state travels with every reading (A44). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Sensor as a source; sensor outputs reach P006 EvidenceSufficient as evidence items with provenance.
+Not warranted: no release predicate names Sensor as a source; sensor outputs reach P006 EvidenceSufficient as evidence items with provenance.
 
 ## 19. Executable check
 `read_sensor(sensor, value)` refuses a value outside the sensor's range, a reading with no calibration state, or a sensor with no observed property.
@@ -98,7 +98,7 @@ If the declared sensor's output does not change when the observed property chang
 - S4: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
-The frozen definition includes processes as sensors, so a clinician's examination is a sensor; the record allows this but the calibration attribute is awkward for human observation.
+The release definition includes processes as sensors, so a clinician's examination is a sensor; the record allows this but the calibration attribute is awkward for human observation.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

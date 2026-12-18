@@ -16,12 +16,12 @@ links:
 # BCSO:0097 Measurement record
 
 ## 1. Identity
-ID BCSO:0097, label Measurement record, module M07 Observation & Evidence, frozen parent Observation record.
-Frozen definition: "An observation record that reports a quantity value or category obtained by a declared measurement procedure, unit or scale, context, and uncertainty where applicable."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0097, label Measurement record, module M07 Observation & Evidence, RC-3.0 parent Observation record.
+RC-3.0 definition: "An observation record that reports a quantity value or category obtained by a declared measurement procedure, unit or scale, context, and uncertainty where applicable."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact, a subclass of Observation record BCSO:0096. The frozen parent fits and is itself a BCSO class. [authoring judgment]
+An information artifact, a subclass of Observation record BCSO:0096. The release parent fits and is itself a BCSO class. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance reports a value with procedure and unit or scale: "arterial lactate 4.1 mmol/L, blood gas analyser, arterial sample, 14:12". An ordinal score with a declared scale (GCS 14) also counts.
@@ -40,7 +40,7 @@ An instance reports a value with procedure and unit or scale: "arterial lactate 
 - Parent attributes plus `quantity_kind` (BCSO:0240), `value` (BCSO:0241), `unit` (UCUM code) or `unitless: true`, `scale` (BCSO:0243), `procedure` (BCSO:0244), `specimen` or site where relevant, `device_ref` with calibration state (BCSO:0248), `measurement_uncertainty` (BCSO:0245) where applicable, `reference_interval` (BCSO:0247) with its population and method (A45), `detection_limit` (BCSO:0246) where applicable.
 
 ## 6. Connections
-- is_a Observation record BCSO:0096 (frozen parent).
+- is_a Observation record BCSO:0096 (release parent).
 - follows (BCSOR:044) BCSO:0237 Measurement act: the record reports the act that produced it.
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: amount-of-substance concentration for lactate, pressure for blood pressure.
 - has quantity value (BCSOR:078) BCSO:0241 Quantity value: 4.1, with its unit.
@@ -85,7 +85,7 @@ A record m = (q, v, u, σ, P, t, κ, R) with quantity kind q, value v, unit u, s
 A typed event in RT06 (event-sourced state store). RT04 (type and unit checker) enforces quantity kind and unit and refuses arithmetic across incompatible kinds or units (A43). RT05 (semantic validator) refuses a record with no procedure and attaches the reference interval only when its population and method match the context (A45). Derived values such as shock index are new records that cite their inputs. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Measurement record. Predicates that test state against targets (P001 Viable, P002 Compensated) read their variables from measurement records through state estimation, so this class is an indirect input. [authoring judgment]
+No release predicate names Measurement record. Predicates that test state against targets (P001 Viable, P002 Compensated) read their variables from measurement records through state estimation, so this class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `validate_measurement(m)` refuses a numeric value with no unit and no unitless flag, refuses a comparison between incompatible quantity kinds or units without a declared conversion, refuses a record with no procedure, and refuses a reference interval whose declared population or method does not match.
@@ -115,7 +115,7 @@ If two records with identical declared quantity kind, unit, procedure, time and 
 - S8: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18):1726 to 1734.
 
 ## 24. Known gaps and limitations
-There is no frozen relation from a measurement record to its unit: BCSOR:079 has unit takes a quantity value or state variable as domain, so the unit rides on the quantity value. There is no frozen relation from record to procedure (BCSOR:076 starts at the act) or to detection limit. Derived indicators such as shock index have no frozen "derived from" relation to their input records.
+There is no release relation from a measurement record to its unit: BCSOR:079 has unit takes a quantity value or state variable as domain, so the unit rides on the quantity value. There is no release relation from record to procedure (BCSOR:076 starts at the act) or to detection limit. Derived indicators such as shock index have no frozen "derived from" relation to their input records.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

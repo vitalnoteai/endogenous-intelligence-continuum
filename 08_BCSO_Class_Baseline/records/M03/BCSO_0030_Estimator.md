@@ -13,9 +13,9 @@ links:
 # BCSO:0030 Estimator
 
 ## 1. Identity
-ID BCSO:0030, label Estimator, module M03 Regulation & Control, frozen parent Functional entity.
-Frozen definition: "An entity or process that infers latent or unobserved state from available observations and models."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0030, label Estimator, module M03 Regulation & Control, RC-3.0 parent Functional entity.
+RC-3.0 definition: "An entity or process that infers latent or unobserved state from available observations and models."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A functional entity that combines observations with a model to infer what cannot be seen. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ A functional entity that combines observations with a model to infer what cannot
 - `target_variable`, `inputs[]`, `model_ref`, `output`, `uncertainty`, `validity_domain` (A39).
 
 ## 6. Connections
-- is_a Functional entity (frozen parent, upper level).
+- is_a Functional entity (release parent, upper level).
 - feeds back to (BCSOR:014) BCSO:0031 Controller: an estimate of blood loss drives transfusion decisions.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: blood loss estimates are wide.
 - mediated by (BCSOR:026) BCSO:0029 Sensor: estimation depends on sensed vital signs.
@@ -73,7 +73,7 @@ x̂ = E[x | z_1..k, model], with posterior uncertainty; in linear-Gaussian cases
 An RT07 inference adapter with declared model and version. Its outputs are evidence, never authority [S6, high]. RT05 refuses an estimate with no uncertainty, and flags inputs outside the estimator's validity domain (A39). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Estimator; estimates enter predicates through X_t and P006 EvidenceSufficient.
+Not warranted: no release predicate names Estimator; estimates enter predicates through X_t and P006 EvidenceSufficient.
 
 ## 19. Executable check
 `estimate(estimator, inputs)` refuses missing required inputs, inputs outside the validity domain, or an output with no uncertainty.
@@ -96,7 +96,7 @@ If the estimator's outputs are no better than a constant guess at predicting the
 - S3: Mutschler M et al., 2013, A critical reappraisal of the ATLS classification of hypovolaemic shock: does it really reflect clinical reality?, Resuscitation 84(3).
 - S4: Abur A and Exposito AG, 2004, Power System State Estimation: Theory and Implementation, Marcel Dekker.
 - S5: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press, state estimation.
-- S6: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv, RT07.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv, RT07.
 
 ## 24. Known gaps and limitations
 Calling central neural integration an "estimator" is an interpretation, marked as authoring judgment.

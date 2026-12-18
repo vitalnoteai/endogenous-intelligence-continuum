@@ -13,9 +13,9 @@ links:
 # BCSO:0014 Process
 
 ## 1. Identity
-ID BCSO:0014, label Process, module M02 Function & State, frozen parent Occurrent.
-Frozen definition: "A temporally extended occurrence involving one or more entities and capable of changing state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0014, label Process, module M02 Function & State, RC-3.0 parent Occurrent.
+RC-3.0 definition: "A temporally extended occurrence involving one or more entities and capable of changing state."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An occurrent: something that happens over time rather than persists. Parent Occurrent fits. [authoring judgment]
@@ -35,7 +35,7 @@ An occurrent: something that happens over time rather than persists. Parent Occu
 - `participants[]`, `interval` (start, end or ongoing), `affected_variables[]`.
 
 ## 6. Connections
-- is_a Occurrent (frozen parent, upper level).
+- is_a Occurrent (release parent, upper level).
 - starts at (BCSOR:069) BCSO:0220 Onset: bleeding starts at the time of injury.
 - persists for (BCSOR:070) BCSO:0222 Duration: ongoing bleeding lasts until haemostasis.
 - causes (BCSOR:024) BCSO:0023 Transition: blood loss moves the circulation from a normal to a hypovolaemic state.
@@ -74,7 +74,7 @@ Not warranted: Process has no class-level parameters; rates and durations belong
 An event-sourced `Process` with start and end events in RT06; open processes stay open until an end event is recorded, so the runtime never assumes a process stopped. RT11 monitors open processes. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a generic process as input; specific processes feed predicates through the state changes they cause.
+Not warranted: no release predicate takes a generic process as input; specific processes feed predicates through the state changes they cause.
 
 ## 19. Executable check
 `declare_process(participants, interval)` refuses a process with no participant or with no start time.
@@ -94,7 +94,7 @@ If a declared process produces no change in any state variable over its interval
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 1 (functional organization of the human body); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen core has no distinct Event class among the 300; instantaneous occurrences must be modelled as very short processes or via upper-level Event.
+The RC-2.2 core, carried into RC-3.0 has no distinct Event class among the 300; instantaneous occurrences must be modelled as very short processes or via upper-level Event.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

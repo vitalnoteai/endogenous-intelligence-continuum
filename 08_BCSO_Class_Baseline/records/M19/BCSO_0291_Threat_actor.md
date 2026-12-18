@@ -2,41 +2,43 @@
 id: BCSO:0291
 label: Threat actor
 module: M19
-parent: Agent
+parent: BCSO:0173
 constraints: A39, A58
 predicates: none
 links:
   - BCSOR:088 BCSO:0266 | has objective: a threat actor pursues declared or inferred objectives against the focal system
   - BCSOR:003 BCSO:0294 | participates in: the actor is the agent whose strategic adaptation follows the defender's moves
   - BCSOR:018 BCSO:0292 | constrained by: what the actor can do is bounded by the system's attack surface
+  - BCSOR:110 BCSO:0172 | role of: the agent that bears the threat actor role toward the focal system
 ---
 # BCSO:0291 Threat actor
 
 ## 1. Identity
-ID BCSO:0291, label Threat actor, module M19 Safety, Security & Adversarial Systems, frozen parent Agent.
-Frozen definition: "An agent capable of intentionally or strategically producing adversarial effects against a focal system."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0291, label Threat actor, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Role (BCSO:0173).
+RC-3.0 definition: "An agent capable of intentionally or strategically producing adversarial effects against a focal system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A material entity (person, group, organization or software agent) in a role relative to a focal system. Parent Agent fits. Being a threat actor is relative: the same organization is a threat actor to one system and a partner to another, so the class reads best as Agent plus an adversarial role (field 24). [authoring judgment]
+A role: a context-dependent position borne by an agent (person, group, organization or software agent) relative to a focal system, not a kind of agent. Parent Role BCSO:0173 fits, and it is what makes the status relative: the same organization bears the threat actor role toward one system and a partner role toward another, with no change in the organization itself. The bearer is attached by bears role / role of (BCSOR:110), so the agent is not duplicated per system. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the agent, the focal system, and the adversarial effects the agent can produce, with the capability and intent or strategy that make it adversarial. A criminal ransomware group, a malicious insider, an automated bot farm and a learning agent that games its reward are instances.
-- Agent BCSO:0172: the parent; most agents in a clinical system are not threat actors.
+- Agent BCSO:0172: the bearer, not the parent. An agent is a threat actor only while it bears this role toward a declared focal system; most agents in a clinical system bear no such role.
 - Threat BCSO:0290: a model that may name this actor; the actor is the entity.
 - Hazard BCSO:0288 and Stressor BCSO:0062: no intent or strategy is needed. A pathogen is not a threat actor under this definition: it adapts by selection, not by strategy aimed at a focal system. A haemorrhage is never one.
 - Strategic adaptation BCSO:0294: what the actor does over time; the actor is who does it. A gaming clinician or a hospital manager responding to a target can show strategic adaptation without being adversarial in intent, and so is not a threat actor unless the effects are adversarial.
 
 ## 4. Necessary conditions
-- An agent (BCSO:0172).
-- A focal system against which the effects are adversarial.
+- A bearer that is an agent (BCSO:0172), attached by BCSOR:110.
+- A focal system against which the effects are adversarial. The role is held relative to that system only; it does not transfer to other systems the bearer touches.
 - Capability to produce those effects intentionally or strategically. An agent with intent but no capability is a concern; an agent with capability but no adversarial direction is not a threat actor.
 
 ## 5. Required attributes
-- `agent_ref`, `focal_system_ref`, `objectives[]`, `capabilities[]` (techniques, resources, access), `intent` or `strategy` evidence, `adaptivity` (whether the actor responds to defenses, A58), `attribution_confidence`, `provenance`, `time`.
+- `bearer_ref` (the agent, via BCSOR:110), `focal_system_ref`, `objectives[]`, `capabilities[]` (techniques, resources, access), `intent` or `strategy` evidence, `adaptivity` (whether the actor responds to defenses, A58), `attribution_confidence`, `provenance`, `time`.
 
 ## 6. Connections
-- is_a Agent (frozen parent, M11).
+- is_a Role BCSO:0173 (RC-3.0 parent, M11): a context-dependent position realized through participation in processes.
+- role of (BCSOR:110) BCSO:0172 Agent: the person, group, organization or software agent that bears the role toward the declared focal system.
 - has objective (BCSOR:088) BCSO:0266 Objective: financial extortion, disruption, data theft, or a gamed reward.
 - participates in (BCSOR:003) BCSO:0294 Strategic adaptation: the actor changes technique after a defense is deployed.
 - constrained by (BCSOR:018) BCSO:0292 Attack surface: an actor with no reachable pathway cannot exert influence.
@@ -76,10 +78,10 @@ Not warranted: actor capabilities and objectives are qualitative and case-specif
 A `ThreatActor` profile with capabilities, objectives, adaptivity flag and attribution confidence. RT05 (semantic validator) refuses to model an actor flagged adaptive with a stationary disturbance model (A58). RT07 adapters that simulate attacks must take the defender's policy as an input. RT09 (assurance kernel) treats detector outputs as gameable when an adaptive actor is in scope and requires an independent check for high-consequence decisions. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a threat actor as input or output; its effects enter predicates through Threat BCSO:0290 and evidence integrity.
+Not warranted: no release predicate takes a threat actor as input or output; its effects enter predicates through Threat BCSO:0290 and evidence integrity.
 
 ## 19. Executable check
-`actor_valid(a)` refuses an actor with no focal system, no capability, or an adaptive actor bound to a fixed-rate attack model; it refuses attribution with no confidence value.
+`actor_valid(a)` refuses an actor with no focal system, no bearer attached by BCSOR:110, no capability, or an adaptive actor bound to a fixed-rate attack model; it refuses attribution with no confidence value; and it refuses a role instance asserted of a bearer with no focal system named, since the status does not hold absolutely.
 
 ## 20. Falsifier
 If an agent classified as a threat actor showed no change in behaviour across changes in the defender's policy, and produced no adversarial effects across its observed window, the classification as a strategic adversary would be wrong for that system.
@@ -101,7 +103,7 @@ If an agent classified as a threat actor showed no change in behaviour across ch
 - S6: Tambe M, 2011, Security and Game Theory: Algorithms, Deployed Systems, Lessons Learned, Cambridge University Press (page to confirm).
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: "threat actor" is a role an agent plays toward a focal system, but the parent is Agent, so the same organization would need two classifications for two systems; Role BCSO:0173 would capture the relativity. Finding: "intentionally or strategically" admits reward-gaming software agents without intent; profiles must say whether these count. Attribution of WannaCry rests on government statements and is graded moderate.
+RC-3.0 C030 reparented Threat actor to Role BCSO:0173, with the bearer attached by bears role (BCSOR:110), so the finding that one organization would need a classification per focal system is fixed in the release. The definition still opens "An agent capable of ...", which reads as a kind of agent rather than as a role an agent bears; the genus and the parent are not in step, and the release leaves that to the record. Finding: "intentionally or strategically" admits reward-gaming software agents without intent; profiles must say whether these count. Attribution of WannaCry rests on government statements and is graded moderate.
 Source check 2026-12-18: S3 identified as the FCO press release of 19 December 2017; the US attribution was removed from field 8 because no cited source covers it.
 
 ## 25. Status and claim maturity

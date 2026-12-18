@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0876, label Markov process, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0869 Stochastic process, tier 3.
 Release definition (RC-3.0 draft): "A stochastic process whose future state distribution depends only on the present state, not on the path by which it was reached."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a model (a kind of stochastic process model) in which the conditional distribution of the future given the past depends only on the present state. Parent Stochastic process BCSO:0869 fits. Whether a real system "is" Markov depends on the state definition; the record treats the property as a modelling assumption. [authoring judgment]

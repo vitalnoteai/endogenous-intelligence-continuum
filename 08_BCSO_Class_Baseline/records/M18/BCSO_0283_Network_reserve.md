@@ -14,9 +14,9 @@ links:
 # BCSO:0283 Network reserve
 
 ## 1. Identity
-ID BCSO:0283, label Network reserve, module M18 Multiscale, Network & Regime Dynamics, frozen parent Reserve capacity.
-Frozen definition: "Reserve whose accessibility depends on topology, routing, dependencies, and distribution across a network rather than a single scalar pool."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0283, label Network reserve, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Reserve capacity.
+RC-3.0 definition: "Reserve whose accessibility depends on topology, routing, dependencies, and distribution across a network rather than a single scalar pool."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional quality, like its parent: capability beyond demand, here with accessibility fixed by network structure. Parent Reserve capacity fits; this is the subclass where a single scalar misrepresents what can be used. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names a demand point, the reserve pools, the routes between them wit
 - `demand_point`, `pools[]` with location and magnitude, `routes[]` with capacity, latency and dependencies, `horizon`, `deliverable_reserve` (computed), `bottleneck_ref`, `scale` (A53), `time`, plus the parent's `function_ref`, `demand_class`, `replenishment`.
 
 ## 6. Connections
-- is_a Reserve capacity BCSO:0050 (frozen parent).
+- is_a Reserve capacity BCSO:0050 (release parent).
 - constrained by (BCSOR:018) BCSO:0009 Topology: a patient in a rural hospital has the same national blood stock behind it but fewer routes to it.
 - constrained by (BCSOR:018) BCSO:0058 Bottleneck: one porter or one pneumatic tube line limits the units per hour that reach the resuscitation bay.
 - has latency (BCSOR:071) BCSO:0227 Latency: emergency-release group O units in minutes, group-specific units after typing, crossmatched units later.
@@ -79,7 +79,7 @@ On a directed graph G = (V, E) with pools s ∈ S holding magnitude mₛ, route 
 A `NetworkReserve` object `{demand_point, pools, routes, horizon, deliverable_reserve, bottleneck_ref, scale}` that computes deliverable reserve as a time-bounded maximum flow. RT05 (semantic validator) evaluates P005 ReserveAdequate with the topology and mobilization-time terms from this object and refuses a scalar sum of pools as a P005 input in a networked profile (A55). RT11 (monitor) raises an obligation when a route fails or its latency grows beyond the horizon. RT08 (planner) uses the min-cut to show which route to reinforce. [authoring judgment]
 
 ## 18. Predicate roles
-- P005 ReserveAdequate(Z_t, H, Profile): input; it tests the topology/accessibility and mobilization-time terms that this class supplies, and names BCSO:0283 in its frozen source [S8, high].
+- P005 ReserveAdequate(Z_t, H, Profile): input; it tests the topology/accessibility and mobilization-time terms that this class supplies, and names BCSO:0283 in its release source [S8, high].
 - P009 Recovered reads P005, so network reserve is an indirect input there [S8, high].
 
 ## 19. Executable check
@@ -106,10 +106,10 @@ If the time and quantity of products actually reaching bleeding patients were pr
 - S5: Buldyrev SV et al., 2010, Catastrophic cascade of failures in interdependent networks, Nature 464:1025 to 1028.
 - S6: Ford LR and Fulkerson DR, 1956, Maximal flow through a network, Canadian Journal of Mathematics 8:399 to 404.
 - S7: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005 and P009.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P005 and P009.
 
 ## 24. Known gaps and limitations
-The physiological instance (distributed venous reserve) is a weak fit because the body's routing is fixed; the strongest instances are in the care system. The frozen core has no relation for "delivered through route"; constrained by Topology and Bottleneck is the nearest fit. Time-bounded maximum flow is a simplification that ignores queueing and stochastic delays.
+The physiological instance (distributed venous reserve) is a weak fit because the body's routing is fixed; the strongest instances are in the care system. The RC-2.2 core, carried into RC-3.0 has no relation for "delivered through route"; constrained by Topology and Bottleneck is the nearest fit. Time-bounded maximum flow is a simplification that ignores queueing and stochastic delays.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

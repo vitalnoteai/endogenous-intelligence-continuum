@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0493, label Intervention option set, module M17 Decision, Objective & Value Semantics, release parent Information content entity, tier 2.
 Release definition (RC-3.0 draft): "A maintained set of candidate interventions, including no action, each annotated with expected benefit, harm, burden and feasibility for a decision."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a maintained collection of annotated candidates for one decision, analogous to the Differential set BCSO:0115 for hypotheses. Parent fits. [authoring judgment]

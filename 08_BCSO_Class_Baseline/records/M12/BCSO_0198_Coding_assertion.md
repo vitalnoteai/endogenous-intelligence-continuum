@@ -16,9 +16,9 @@ links:
 # BCSO:0198 Coding assertion
 
 ## 1. Identity
-ID BCSO:0198, label Coding assertion, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Assignment of a standardized code to represent a documented diagnosis, service, procedure, condition, or other codable concept."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0198, label Coding assertion, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Assignment of a standardized code to represent a documented diagnosis, service, procedure, condition, or other codable concept."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An assertion relating a documented concept to a code in a code system, with a coder, a rule set and a time. Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a documented concept, a code from a named code system and vers
 - `code`, `code_system`, `code_system_version`, `source_doc_refs[]`, `source_text_span`, `concept_type` (diagnosis, procedure, service), `sequence` (principal, secondary), `present_on_admission` where applicable, `coder`, `guideline_ref`, `mapping_type`, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0188 Clinical condition: documented haemorrhagic shock to R57.1; traumatic shock may instead map to T79.4XXA depending on documentation and guideline.
 - has mapping type (BCSOR:065) BCSO:0206 Mapping type: exact, broader ("unspecified" codes), or combination.
 - governed by (BCSOR:059) BCSO:0179 Policy: ICD-10-CM Official Guidelines for Coding and Reporting.
@@ -82,7 +82,7 @@ Not warranted: coding has no physical parameters, and code-set versions are iden
 A coding assertion in RT06 (event-sourced state store) linked to a text span of the source document; RT03 (ontology and profile resolver) resolves code-system version; RT05 (semantic validator) checks setting-specific rules; computer-assisted coding through RT07 adapters proposes codes but cannot finalize them without human review (A33 applies through the coding policy). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Coding assertion; it is a translation-like assignment but P012 and P015 apply to mappings and compilers, not instance codes.
+Not warranted: no release predicate names Coding assertion; it is a translation-like assignment but P012 and P015 apply to mappings and compilers, not instance codes.
 
 ## 19. Executable check
 `code_valid(ca)` refuses a code with no linked source documentation, refuses a code not valid in the code-system version for the date of service, and refuses an outpatient diagnosis code for a condition documented only as "probable" or "suspected".
@@ -107,7 +107,7 @@ If requiring a linked source span for every code did not reduce unsupported code
 - S4: O'Malley KJ et al., 2005, Measuring diagnoses: ICD code accuracy, Health Services Research 40(5 Pt 2):1620 to 1639.
 
 ## 24. Known gaps and limitations
-The choice between R57.1 and T79.4XXA for traumatic haemorrhagic shock depends on documentation and guideline notes and must be confirmed by a certified coder. No frozen relation expresses "supported by text span"; has provenance is used. The frozen relation BCSOR:061 supports code points into this class from evidence, but there is no inverse for the assertion to name its support.
+The choice between R57.1 and T79.4XXA for traumatic haemorrhagic shock depends on documentation and guideline notes and must be confirmed by a certified coder. No release relation expresses "supported by text span"; has provenance is used. The release relation BCSOR:061 supports code points into this class from evidence, but there is no inverse for the assertion to name its support.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

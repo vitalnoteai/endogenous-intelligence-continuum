@@ -110,7 +110,7 @@ If predictive values computed from local prevalence did not track observed propo
 - S1: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Lippincott Williams and Wilkins; measures of occurrence, prevalence, incidence and duration (page to confirm).
 - S2: Altman DG and Bland JM, 1994, Diagnostic tests 2: predictive values, BMJ 309(6947):102.
 - S3: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P018.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P018.
 
 ## 24. Known gaps and limitations
 The parent Quantity value makes a prevalence a value, so "prevalence of hypertension in adults" as a measure definition (without a value) has no class; a Tier 2 "Epidemiological measure" or "Incidence" class would help. Wanted link: BCSOR:101 BCSO:0787 Incidence, Tier 2 (derived from: steady-state prevalence follows from incidence and duration). Predictive value BCSO:0377 is being written concurrently; the derivation link from this side is honest whether or not it links back.

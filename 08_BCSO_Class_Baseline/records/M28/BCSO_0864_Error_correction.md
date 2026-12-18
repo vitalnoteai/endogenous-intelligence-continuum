@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0864, label Error correction, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A process that detects and repairs errors in stored or transmitted information using redundancy or proofreading."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process. Parent Process fits. It requires a reference against which an error is defined (a template strand, a code book, an order) and redundancy that lets the reference be recovered. [authoring judgment]

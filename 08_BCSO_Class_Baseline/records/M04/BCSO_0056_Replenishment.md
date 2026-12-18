@@ -15,9 +15,9 @@ links:
 # BCSO:0056 Replenishment
 
 ## 1. Identity
-ID BCSO:0056, label Replenishment, module M04 Resource, Capacity & Reserve, frozen parent Process.
-Frozen definition: "Restoration or addition of a depleted resource or reserve."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0056, label Replenishment, module M04 Resource, Capacity & Reserve, RC-3.0 parent Process.
+RC-3.0 definition: "Restoration or addition of a depleted resource or reserve."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, endogenous (erythropoiesis, transcapillary refill, hepatic synthesis) or external (transfusion). Parent Process fits. [authoring judgment]
@@ -36,7 +36,7 @@ A process, endogenous (erythropoiesis, transcapillary refill, hepatic synthesis)
 - `target_pool_ref` or `reserve_ref`, `route` (endogenous or external), `rate` with unit, `latency`, `interval` (A02), `inputs_consumed[]`, `capacity_ref`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - replenishes (BCSOR:017) BCSO:0047 Resource pool: transfusion refills the circulating red cell pool.
 - replenishes (BCSOR:017) BCSO:0050 Reserve capacity: restoring volume restores cardiac output reserve.
 - has latency (BCSOR:071) BCSO:0227 Latency: transfusion acts in minutes, transcapillary refill over hours, erythropoiesis over days.
@@ -79,7 +79,7 @@ An inflow s(t) ≥ 0 to stock R with delay τ and ceiling s_max: dR/dt = s(t −
 A `Flow` record with direction inflow, latency and ceiling, appended to RT06 (event-sourced state store). RT08 (planner) uses latency to decide whether endogenous replenishment can meet the horizon or external replenishment is needed; RT05 (semantic validator) refuses replenishment with no target pool. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Replenishment; it is read only through the replenishment constraint inside P005, which is bound on BCSO:0050 and BCSO:0051.
+Not warranted: no release predicate names Replenishment; it is read only through the replenishment constraint inside P005, which is bound on BCSO:0050 and BCSO:0051.
 
 ## 19. Executable check
 `replenish(pool, route, rate, latency)` refuses a replenishment with no target pool, no latency, a rate above the declared capacity, or a route that adds a different resource from the one depleted.
@@ -103,7 +103,7 @@ If the declared replenishment route is active and the target pool does not rise 
 - S5: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5).
 
 ## 24. Known gaps and limitations
-TRICC excluded actively bleeding patients, so its threshold does not transfer to haemorrhage without a transport argument. The overlap between compensation and replenishment (transcapillary refill) has no frozen relation.
+TRICC excluded actively bleeding patients, so its threshold does not transfer to haemorrhage without a transport argument. The overlap between compensation and replenishment (transcapillary refill) has no release relation.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

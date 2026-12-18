@@ -110,7 +110,7 @@ If stratified reporting of outcomes by subpopulation never revealed differences 
 - S1: Whitehead M, 1992, The concepts and principles of equity and health, International Journal of Health Services 22(3):429 to 445.
 - S2: Braveman P, 2006, Health disparities and health equity: concepts and measurement, Annual Review of Public Health 27:167 to 194.
 - S3: Obermeyer Z, Powers B, Vogeli C and Mullainathan S, 2019, Dissecting racial bias in an algorithm used to manage the health of populations, Science 366(6464):447 to 453.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0234 Outcome assessment is an evaluative assertion against outcome criteria, while the definition says "stated without a normative judgment" and includes exposure and access, which are not outcomes; a parent such as an information content entity "comparative measure" or Effect measure BCSO:0481 would fit better. BCSOR:029 evidence for targets propositions; Equity BCSO:0451 is a quality, so the link is a stretch; wished relation "input to assessment of". Braveman's definition of health disparity carries a normative element (systematic disadvantage of socially disadvantaged groups), unlike this class; the class follows the release definition. The Obermeyer percentages are from the paper's abstract as I recall it; confirm.

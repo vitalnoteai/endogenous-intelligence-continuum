@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0878, label Resonance, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0280 Emergent property, tier 3.
 Release definition (RC-3.0 draft): "Frequency-selective amplification of a system's response when driven near its natural frequency."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A property of a driven system: how its steady-state response amplitude depends on the frequency of the input. Parent Emergent property BCSO:0280 fits in the sense that resonance arises from the interaction of storage and restoring elements (mass and spring, compliance and inertance, capacitance and inductance) rather than from any one of them; it is nonetheless a standard, reducible linear-system property, so "emergent" is a loose fit (field 24). [authoring judgment]

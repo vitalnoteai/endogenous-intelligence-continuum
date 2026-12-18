@@ -13,9 +13,9 @@ links:
 # BCSO:0042 Control effort
 
 ## 1. Identity
-ID BCSO:0042, label Control effort, module M03 Regulation & Control, frozen parent Quality.
-Frozen definition: "Magnitude, cost, or intensity of regulatory action required to maintain or move toward a target state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0042, label Control effort, module M03 Regulation & Control, RC-3.0 parent Quality.
+RC-3.0 definition: "Magnitude, cost, or intensity of regulatory action required to maintain or move toward a target state."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the regulation at a time: how hard the loops are working. Parent Quality fits. [authoring judgment]
@@ -34,7 +34,7 @@ A quality of the regulation at a time: how hard the loops are working. Parent Qu
 - `loop_ref`, `measure`, `value`, `baseline`, `maximum` (saturation), `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - depletes (BCSOR:023) BCSO:0050 Reserve capacity: sustained tachycardia and vasoconstriction use up reserve.
 - increases burden on (BCSOR:022) BCSO:0069 Adaptive burden: effort adds to burden.
 - constrained by (BCSOR:018) BCSO:0072 Saturation: effort cannot exceed maximal outflow.
@@ -94,13 +94,13 @@ If patients with higher measured effort at equal output do not have smaller marg
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia; circulatory shock (chapter/page not verified); verified 2026-12-18.
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S3: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11, 1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003.
 - S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 - S7: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: P003 uses ControlEffortAboveBaseline but its RC-2.2 source basis omits BCSO:0042; the RC-3.0 draft adds it (RC-2.3 change). No validated universal effort scale exists across loops.
+Finding for the RC-2.2 core, carried into RC-3.0: P003 uses ControlEffortAboveBaseline but its RC-2.2 source basis omits BCSO:0042; the RC-3.0 draft adds it (RC-2.3 change). No validated universal effort scale exists across loops.
 Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity

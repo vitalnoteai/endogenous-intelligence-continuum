@@ -13,9 +13,9 @@ links:
 # BCSO:0015 System process
 
 ## 1. Identity
-ID BCSO:0015, label System process, module M02 Function & State, frozen parent Process.
-Frozen definition: "A process whose participants or effects are defined relative to a focal system."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0015, label System process, module M02 Function & State, RC-3.0 parent Process.
+RC-3.0 definition: "A process whose participants or effects are defined relative to a focal system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An occurrent scoped to a declared system. Parent Process fits. [authoring judgment]
@@ -33,7 +33,7 @@ An occurrent scoped to a declared system. Parent Process fits. [authoring judgme
 - `system_ref`, `participants[]`, `interval`, `affected_state_variables[]`.
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - process of (BCSOR:002) BCSO:0001 System: circulation is a process of the cardiovascular system.
 - consumes (BCSOR:015) BCSO:0046 Resource: cardiac work consumes myocardial oxygen.
 - causes (BCSOR:024) BCSO:0016 System state: venoconstriction changes the distribution of blood volume.
@@ -72,7 +72,7 @@ A term in the system's state equations, dx/dt = Σ_k g_k(x, u), where each g_k i
 A `Process` record with a mandatory `system_ref`. RT05 rejects a system process whose system is undeclared; each process term is a named contributor to state updates in RT06, so the runtime can attribute a state change to processes. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a system process directly; processes change Z_t, which predicates read.
+Not warranted: no release predicate takes a system process directly; processes change Z_t, which predicates read.
 
 ## 19. Executable check
 `declare_system_process(system, participants, effects)` refuses a process with no system reference or whose participants are all outside that system's boundary.

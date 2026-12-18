@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0339, label Target down-regulation, module M05 Stress, Adaptation & Compensation, release parent BCSO:0064 Adaptation, tier 2.
 Release definition (RC-3.0 draft): "A reduction in the number or availability of targets after sustained stimulation, a mechanism of desensitization or tolerance."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process, consistent with the parent Adaptation BCSO:0064: the reduction itself, occurring over hours to days. The resulting reduced target density is a quality of the system at a time, and the distinction matters because recovery is a separate process with its own rate, not the reverse of this one. [authoring judgment]

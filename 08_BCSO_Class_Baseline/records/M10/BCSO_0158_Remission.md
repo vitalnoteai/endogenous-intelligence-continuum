@@ -15,22 +15,22 @@ links:
 # BCSO:0158 Remission
 
 ## 1. Identity
-ID BCSO:0158, label Remission, module M10 Response, Recovery & Prevention, frozen parent System state.
-Frozen definition: "Reduction or disappearance of defined manifestations of a condition without necessarily asserting elimination of the underlying mechanism."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0158, label Remission, module M10 Response, Recovery & Prevention, RC-3.0 parent System state.
+RC-3.0 definition: "A state in which defined manifestations of a condition are reduced or absent, without asserting that the underlying mechanism is eliminated."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A system state defined by the absence or reduction of manifestations, explicitly agnostic about mechanism. Parent System state fits, although the definition is phrased as "reduction or disappearance", which is a change (field 24). [authoring judgment]
+A system state defined by the absence or reduction of manifestations, explicitly agnostic about mechanism. Parent System state fits: the RC-3.0 definition names the state in which the manifestations are reduced or absent, not the change into it. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a state in which defined manifestations of a named condition are reduced or absent by a declared criterion. Complete remission in acute myeloid leukaemia: marrow blasts below 5 percent, no circulating blasts, neutrophils at least 1.0 × 10^9/L and platelets at least 100 × 10^9/L, while measurable residual disease may still be present [S1, high].
 - Recovered state BCSO:0235: requires function restored, reserve adequate, burden acceptable and persistence. Remission says only that manifestations are reduced. Test: are reserve, burden and residual deficit assessed?
-- Stabilization BCSO:0156: deterioration ceased; manifestations may still be present.
+- Stabilized state BCSO:0156: deterioration ceased; manifestations may still be present.
 - Partial response BCSO:0151: an assessment of response to an intervention; remission is a state of the condition, with or without treatment.
 
 ## 4. Necessary conditions
 - A named condition with defined manifestations.
-- A criterion for "reduced" or "disappeared".
+- A criterion for "reduced" or "absent".
 - The criterion met at a time or over an interval (A02).
 - No claim that the mechanism is eliminated. If elimination is claimed, the class is cure or recovery, not remission.
 
@@ -38,7 +38,7 @@ An instance is a state in which defined manifestations of a named condition are 
 - `condition_ref`, `manifestations[]`, `criterion_ref` (complete or partial), `onset` (A02), `minimum_duration`, `mechanism_status` (eliminated, persists, unknown), `residual_markers[]`.
 
 ## 6. Connections
-- is_a System state BCSO:0016 (frozen parent, M02).
+- is_a System state BCSO:0016 (release parent, M02).
 - meets recovery criterion (BCSOR:050) BCSO:0165 Recovery criterion: remission criteria are used here as the declared criterion (field 24).
 - persists for (BCSOR:070) BCSO:0222 Duration.
 - moderated by (BCSOR:027) BCSO:0086 Maintaining factor: persistent measurable residual disease shortens remission.
@@ -81,7 +81,7 @@ Rem([t_r, t]) = ∀ m ∈ M_def: severity_m(τ) ≤ θ_m for τ ∈ [t_r, t], wi
 A `Remission` state with a `mechanism_status` field that defaults to UNKNOWN. RT05 (semantic validator) refuses to infer recovered or cured from remission; RT11 (monitor) schedules surveillance for relapse at profile-defined intervals; RT06 (event-sourced state store) records start and end [S3, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Remission in its source basis. It is the "prior_state" argument of P011 Recurrence, whose definition refers to a period meeting declared recovery or remission criteria [S4, high].
+No release predicate names Remission in its source basis. It is the "prior_state" argument of P011 Recurrence, whose definition refers to a period meeting declared recovery or remission criteria [S4, high].
 
 ## 19. Executable check
 `remission(condition, manifestations, criterion, time)` refuses a record with no named condition or criterion, and refuses a `mechanism_status` of "eliminated" without separate evidence; it never returns Recovered.
@@ -103,11 +103,11 @@ If patients in remission by the declared criteria relapsed as often and as early
 ## 23. Source register
 - S1: Döhner H et al., 2022, Diagnosis and management of AML in adults: 2022 recommendations from an international expert panel on behalf of the ELN, Blood 140(12):1345 to 1377.
 - S2: Rodeghiero F et al., 2009, Standardization of terminology, definitions and outcome criteria in immune thrombocytopenic purpura of adults and children: report from an international working group, Blood 113(11):2386 to 2393.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P011.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P011.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: there is no "remission criterion" class, so this record uses BCSOR:050 to BCSO:0165 Recovery criterion, which over-reads remission as recovery; a remission criterion class or a "meets remission criterion" relation would be cleaner. The definition describes a change ("reduction or disappearance") but the parent is a state. The cardiovascular exemplar does not fit; oncology and immune thrombocytopenia are used instead.
+Release finding (inherited from RC-2.2): there is no "remission criterion" class, so this record uses BCSOR:050 to BCSO:0165 Recovery criterion, which over-reads remission as recovery; a remission criterion class or a "meets remission criterion" relation would be cleaner. RC-3.0 C047 reworded the definition to name the state rather than a "reduction or disappearance", so the class and its parent System state now name the same kind of thing, and the record no longer has to read a change as a state. The cardiovascular exemplar does not fit; oncology and immune thrombocytopenia are used instead.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

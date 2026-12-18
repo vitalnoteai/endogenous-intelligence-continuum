@@ -15,9 +15,9 @@ links:
 # BCSO:0535 Biased agonist
 
 ## 1. Identity
-ID BCSO:0535, label Biased agonist, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0517 Agonist.
-Frozen definition: "An agonist that preferentially activates a subset of a receptor's signalling pathways relative to a reference agonist (functional selectivity)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0535, label Biased agonist, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0517 Agonist.
+RC-3.0 definition: "An agonist that preferentially activates a subset of a receptor's signalling pathways relative to a reference agonist (functional selectivity)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role, inherited from Agonist BCSO:0517, and doubly relational: it is held against a target, a pair of pathways and a reference agonist. No measurement on one pathway and no measurement of one ligand alone can establish it, which distinguishes it from every other agonist subclass in the module. [authoring judgment]
@@ -41,7 +41,7 @@ An instance is a named agonist at a named receptor showing a pathway preference 
 - `entity_ref`, `target_ref`, `pathway_a`, `pathway_b`, `reference_ligand`, `tau_over_KA` per pathway for both ligands, `delta_delta_log(tau/K_A)` with uncertainty, `bias_factor`, `system_ref` and `assay_refs`, `kinetic_context` (since bias estimates vary with assay time window), `concentration_range_tested`.
 
 ## 6. Connections
-- is_a BCSO:0517 Agonist (frozen parent).
+- is_a BCSO:0517 Agonist (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: occupancy is ordinary and orthosteric; bias is in what follows, not in how it binds.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: one target, several outputs, which is the fact the class exists to record.
 - modulates (BCSOR:121) BCSO:0636 Signal transduction: the ligand changes the distribution of transduction across pathways rather than merely its amount.

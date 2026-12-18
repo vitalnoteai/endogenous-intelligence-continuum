@@ -16,9 +16,9 @@ links:
 # BCSO:0117 Causal model
 
 ## 1. Identity
-ID BCSO:0117, label Causal model, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A representation that makes explicit causal assumptions, variables, relations, interventions, and relevant boundary conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0117, label Causal model, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A representation that makes explicit causal assumptions, variables, relations, interventions, and relevant boundary conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a representation (a graph, a set of structural equations, a compartment model) of causal structure. It is not the mechanism it represents. Parent Information content entity fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance is an explicit, inspectable representation with named variables, dir
 - `variables[]` with units and causal roles relative to a stated question (A48), `edges[]` or structural equations, `assumptions[]`, `interventions[]`, `boundary_conditions[]`, `scale` (A53), `version`, `known_inadequacies[]` (A39), `transport_targets[]` with transport assumptions (A50).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has state variable (BCSOR:007) BCSO:0251 Causal variable: the model's variables.
 - has part (BCSOR:001) BCSO:0114 Mechanism hypothesis: hypotheses stated in the model.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption: exchangeability, positivity, consistency or their structural analogues.
@@ -83,7 +83,7 @@ Not warranted: a causal model's parameters are specific to each model instance; 
 A versioned `CausalModel` object (graph plus structural equations or conditional distributions, assumption list, intervention set, boundary conditions) held by RT03 (ontology and profile resolver). RT05 (semantic validator) refuses causal claims that do not cite a model; RT03 also resolves its transport assumptions when it is applied in another profile. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0117 in its source basis; P018 uses mechanism hypotheses, which a causal model contains.
+Not warranted: no release UBSRL predicate names BCSO:0117 in its source basis; P018 uses mechanism hypotheses, which a causal model contains.
 
 ## 19. Executable check
 `validate_causal_model(M)` requires variables with units, directed relations, an assumption list, at least one evaluable intervention and boundary conditions. It refuses a model with no declared assumptions (A14), refuses causal roles asserted without a stated causal question (A48), and refuses application in another domain profile without declared transport assumptions (A50).
@@ -112,7 +112,7 @@ If a declared causal model's predicted response to an intervention inside its bo
 - S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, ISBN 978-0-521-89560-6 (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen relation set has "has state variable" (BCSOR:007) for model variables but no relation for "represents" between a causal model and the Mechanism BCSO:0116 it describes. Causal model is placed in M08 while its variables and estimands live in M16; the boundary is a profile convention.
+The release relation set has "has state variable" (BCSOR:007) for model variables but no relation for "represents" between a causal model and the Mechanism BCSO:0116 it describes. Causal model is placed in M08 while its variables and estimands live in M16; the boundary is a profile convention.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

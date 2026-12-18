@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0334, label Hormesis, module M05 Stress, Adaptation & Compensation, release parent BCSO:0547 Non-monotonic dose-response, tier 2.
 Release definition (RC-3.0 draft): "A biphasic dose-response in which low doses of an agent stimulate and high doses inhibit a function, with modest low-dose stimulation (Calabrese)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a dose-response relationship of a particular shape, inheriting from Non-monotonic dose-response BCSO:0547. Hormesis is a property of a curve for one agent, one endpoint and one system, not a property of the agent; "X is hormetic" without an endpoint is not a claim that can be checked. [authoring judgment]

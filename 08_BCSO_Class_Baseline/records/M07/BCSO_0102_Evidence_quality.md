@@ -14,9 +14,9 @@ links:
 # BCSO:0102 Evidence quality
 
 ## 1. Identity
-ID BCSO:0102, label Evidence quality, module M07 Observation & Evidence, frozen parent Quality.
-Frozen definition: "Assessment of reliability, relevance, validity, precision, freshness, independence, or bias of evidence for a stated use."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0102, label Evidence quality, module M07 Observation & Evidence, RC-3.0 parent Quality.
+RC-3.0 definition: "Assessment of reliability, relevance, validity, precision, freshness, independence, or bias of evidence for a stated use."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 The definition says "assessment", which is an information artifact, while the parent is Quality. The record treats evidence quality as a use-relative quality of an evidence item or set, and the graded judgement as its recorded value. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is a graded quality of named evidence for a named use: "SpO2 96 perc
 - `evidence_ref`, `use_ref`, `dimensions` (reliability, relevance, validity, precision, freshness, independence, bias; each graded or marked not assessed), `overall_grade`, `method` (for example GRADE), `assessor`, `time` (A02).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - contributes to (BCSOR:025) BCSO:0103 Evidence sufficiency: higher quality items reduce how much evidence a decision needs.
 - moderated by (BCSOR:027) BCSO:0108 Bias: systematic overestimation of SpO2 in darker skin lowers quality for detecting hypoxaemia.
 - moderated by (BCSOR:027) BCSO:0107 Noise: motion artefact lowers precision.
@@ -80,7 +80,7 @@ A vector q = (q_rel, q_relev, q_valid, q_prec, q_fresh, q_indep, q_bias) on decl
 A `QualityAssessment` attached to an evidence item or set in RT06 (event-sourced state store), keyed by use. RT05 (semantic validator) refuses a quality grade with no use and feeds per-dimension grades into P006 evaluation. RT03 (ontology and profile resolver) supplies the profile's grading rules. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Evidence quality. P006 EvidenceSufficient tests freshness, provenance, integrity and independence, which are dimensions of this class, so it is an indirect input to P006. [authoring judgment]
+No release predicate names Evidence quality. P006 EvidenceSufficient tests freshness, provenance, integrity and independence, which are dimensions of this class, so it is an indirect input to P006. [authoring judgment]
 
 ## 19. Executable check
 `grade_quality(e, use, profile)` refuses to grade without a use, refuses to report an overall grade when a dimension the profile marks as required is unassessed (it returns UNKNOWN), and refuses to carry a grade across uses.
@@ -104,7 +104,7 @@ If evidence graded high quality for a use was no more often correct, against a r
 - S4: Bland JM and Altman DG, 1986, Statistical methods for assessing agreement between two methods of clinical measurement, Lancet 327(8476):307 to 310.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition says "assessment of" (an information artifact) while the parent is Quality; the two readings differ in type. "Freshness" and "bias" appear both as dimensions here and as separate classes (BCSO:0110, BCSO:0108), and there is no frozen "has quality" or "dimension of" relation to tie them, so this record uses moderated by. The frozen relation set has no relation from a quality to the evidence it qualifies.
+Release finding (inherited from RC-2.2): the definition says "assessment of" (an information artifact) while the parent is Quality; the two readings differ in type. "Freshness" and "bias" appear both as dimensions here and as separate classes (BCSO:0110, BCSO:0108), and there is no frozen "has quality" or "dimension of" relation to tie them, so this record uses moderated by. The release relation set has no relation from a quality to the evidence it qualifies.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

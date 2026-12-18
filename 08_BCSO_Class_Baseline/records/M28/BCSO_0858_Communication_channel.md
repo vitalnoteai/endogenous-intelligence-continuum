@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0858, label Communication channel, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0007 Connection, tier 2.
 Release definition (RC-3.0 draft): "A medium or pathway through which a signal passes from source to receiver, characterised by a conditional distribution of outputs given inputs."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A relational entity (a connection) characterised by a conditional probability distribution p(y|x). Parent Connection BCSO:0007 fits for the physical pathway; the information-theoretic channel is the conditional distribution, an abstraction of it (field 24). [authoring judgment]

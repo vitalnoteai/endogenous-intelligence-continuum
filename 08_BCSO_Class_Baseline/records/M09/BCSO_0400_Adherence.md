@@ -106,7 +106,7 @@ If measured adherence (by a validated method, in a given phase) did not predict 
 - S2: Vrijens B, De Geest S, Hughes DA et al., 2012, A new taxonomy for describing and defining adherence to medications, British Journal of Clinical Pharmacology 73(5):691 to 705.
 - S3: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapter on adrenergic antagonists; edition and page to confirm.
 - S4: Calhoun DA, Jones D, Textor S et al., 2008, Resistant hypertension: diagnosis, evaluation, and treatment. A scientific statement from the American Heart Association Professional Education Committee, Hypertension 51(6):1403 to 1419 (also Circulation 117(25):e510 to e526).
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P017.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
 Release finding: no relation expresses "measured against a reference specification"; BCSOR:008 has target is used for the regimen, and the same gap affects Intervention fidelity BCSO:0405. A relation such as "assessed against / reference for assessment of" would help. The definition says "agreed", so a regimen imposed without agreement (involuntary treatment) falls outside the class; a profile must say whether that is intended. The why_needed cites WHO 2003 and the ABC taxonomy, which this record uses; the ABC taxonomy calls the third phase "discontinuation" and treats persistence as a duration, which the definition's "persistence" approximates. Wanted link: Behavioral intervention BCSO:0412 (Tier 2) is the natural class for adherence-raising interventions (wanted link, from BCSO:0412: BCSOR:039 targets BCSO:0400).

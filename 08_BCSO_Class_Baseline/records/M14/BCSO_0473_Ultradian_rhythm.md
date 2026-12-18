@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0473, label Ultradian rhythm, module M14 Temporal Semantics, release parent BCSO:0465 Endogenous rhythm, tier 3.
 Release definition (RC-3.0 draft): "Endogenous rhythm with a period shorter than 24 hours, such as hourly hormone pulses or sleep-stage cycles."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: periodic variation of a state variable with a period shorter than a day, generated internally. Parent Endogenous rhythm BCSO:0465 fits; the differentia is the period, which makes this class a band rather than a mechanism (field 24). [authoring judgment]

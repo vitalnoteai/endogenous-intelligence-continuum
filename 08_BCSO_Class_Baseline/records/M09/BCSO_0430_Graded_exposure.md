@@ -109,7 +109,7 @@ If, in a protocol run with adequate progression and adherence, a matched challen
 - A30 Counterexample obligation: the record states what would show the progression to be doing nothing.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0430.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0430.
 - S2: Garber CE, Blissmer B, Deschenes MR, Franklin BA, Lamonte MJ, Lee IM, Nieman DC and Swain DP, 2011, American College of Sports Medicine position stand: quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness in apparently healthy adults, Medicine and Science in Sports and Exercise 43(7):1334 to 1359; page for the progression principle to confirm.
 - S3: Craske MG, Kircanski K, Zelikowsky M, Mystkowski J, Chowdhury N and Baker A, 2008, Optimizing inhibitory learning during exposure therapy, Behaviour Research and Therapy 46(1):5 to 27.
 - S4: PALISADE Group of Clinical Investigators (Vickery BP, Vereda A, Casale TB et al.), 2018, AR101 oral immunotherapy for peanut allergy, New England Journal of Medicine 379(21):1991 to 2001.

@@ -13,9 +13,9 @@ links:
 # BCSO:0025 Functional performance
 
 ## 1. Identity
-ID BCSO:0025, label Functional performance, module M02 Function & State, frozen parent Quality.
-Frozen definition: "Degree to which a system realizes a specified function under stated conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0025, label Functional performance, module M02 Function & State, RC-3.0 parent Quality.
+RC-3.0 definition: "Degree to which a system realizes a specified function under stated conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the system at a time: how much of a function is being realized. Parent Quality fits. [authoring judgment]
@@ -35,7 +35,7 @@ A quality of the system at a time: how much of a function is being realized. Par
 - `function_ref`, `measure`, `value`, `unit`, `conditions`, `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: cardiac output is a volume flow rate.
 - moderated by (BCSOR:027) BCSO:0042 Control effort: the same output may need maximal sympathetic drive after haemorrhage.
 - maps to (BCSOR:064) BCSO:0026 Functional loss: performance below the reference is functional loss.
@@ -75,7 +75,7 @@ A scalar or vector y = h(x, u) giving degree of function realization under state
 A `Performance` measurement linked to a function and conditions. RT05 requires the conditions field so that rest and stress performance are never compared directly; RT05 also refuses a health claim based on performance alone when reserve, burden or effort is relevant (A08). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Functional performance as a source, but P002 Compensated reads FunctionWithinTarget, which is evaluated on this class.
+Not warranted: no release predicate names Functional performance as a source, but P002 Compensated reads FunctionWithinTarget, which is evaluated on this class.
 
 ## 19. Executable check
 `performance(function, measure, conditions)` refuses a value without stated conditions or without a link to a function.
@@ -94,7 +94,7 @@ If the chosen performance measure stays normal in patients known to be losing th
 ## 23. Source register
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 20 (cardiac output and venous return); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Convertino VA, Koons NJ and Suresh MR, 2021, Physiology of human hemorrhage and compensation, Comprehensive Physiology 11:1531 to 1574, doi:10.1002/cphy.c200016; verified 2026-12-18.
-- S3: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv, A07 and A08.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv, A07 and A08.
 - S4: Critchley LA and Critchley JA, 1999, A meta-analysis of studies using bias and precision statistics to compare cardiac output measurement techniques, Journal of Clinical Monitoring and Computing 15(2).
 - S5: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11).
 

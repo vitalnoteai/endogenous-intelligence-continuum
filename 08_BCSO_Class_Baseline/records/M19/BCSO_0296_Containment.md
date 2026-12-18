@@ -15,9 +15,9 @@ links:
 # BCSO:0296 Containment
 
 ## 1. Identity
-ID BCSO:0296, label Containment, module M19 Safety, Security & Adversarial Systems, frozen parent Intervention.
-Frozen definition: "An intervention that limits propagation, exposure, authority, or consequence while preserving defined safe function where possible."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0296, label Containment, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Intervention.
+RC-3.0 definition: "An intervention that limits propagation, exposure, authority, or consequence while preserving defined safe function where possible."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A deliberate process (an intervention) aimed at the spread or reach of a harm, not at its cause. Parent Intervention fits; Corrective intervention BCSO:0135 also lists "contain" in its definition (field 24). [authoring judgment]
@@ -39,7 +39,7 @@ An instance names what is limited (propagation, exposure, authority or consequen
 - `target_ref` (cascade, exposure, authority or consequence), `boundary`, `safe_function_ref`, `authority_ref` (A25), `onset`, `max_duration`, `expected_response`, `monitoring` for benefit and harm (A16, A21), `reversibility` (A36), `exit_criteria`.
 
 ## 6. Connections
-- is_a Intervention (frozen parent, M09).
+- is_a Intervention (release parent, M09).
 - targets (BCSOR:039) BCSO:0091 Cascade: the spreading loss, from exsanguination and the lethal triad to ransomware moving across a network.
 - constrained by (BCSOR:018) BCSO:0299 Safe state: preserve limb viability where possible, keep the blood-bank system available, keep downtime procedures running.
 - has hazard (BCSOR:098) BCSO:0288 Hazard: a tourniquet risks ischaemia and nerve injury; network isolation risks loss of clinical systems.
@@ -82,7 +82,7 @@ Given a spread process on graph G with infected set I(t), containment removes or
 A `Containment` action with boundary, target, safe function, authority, maximum duration and exit criteria. RT09 (assurance kernel) authorizes it (A25) and prefers containment over optimization actions when an uncontained critical failure is present (A32). RT11 (monitor) watches both the contained harm and the containment's own harms, and raises an obligation when maximum duration approaches. RT05 (semantic validator) refuses to mark an incident resolved because containment succeeded. [authoring judgment]
 
 ## 18. Predicate roles
-- P001 Viable: successful containment makes the NOT UncontainedCriticalFailure conjunct true; containment does not satisfy the other conjuncts on its own [S5, high]. No frozen predicate names this class. [authoring judgment]
+- P001 Viable: successful containment makes the NOT UncontainedCriticalFailure conjunct true; containment does not satisfy the other conjuncts on its own [S5, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `containment_valid(c)` refuses a containment with no boundary, no authority, no maximum duration or no exit criteria; refuses to treat containment as correction (an incident stays open); and refuses an action whose boundary violates a declared safe function without an explicit authorized exception.
@@ -107,11 +107,11 @@ If the harm spread across the declared boundary at the same rate with and withou
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S3: Rotondo MF et al., 1993, Damage control: an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
 - S4: Kragh JF Jr, Walters TJ, Baer DG, Fox CJ, Wade CE, Salinas J and Holcomb JB, 2009, Survival with emergency tourniquet use to stop bleeding in major limb trauma, Annals of Surgery 249(1):1 to 7, doi:10.1097/SLA.0b013e31818842ba; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001.
 - S6: Kragh JF Jr, Walters TJ, Baer DG, Fox CJ, Wade CE, Salinas J and Holcomb JB, 2008, Practical use of emergency tourniquets to stop bleeding in major limb trauma, Journal of Trauma 64(2 Suppl):S38 to S49, doi:10.1097/TA.0b013e31816086b1; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: Corrective intervention BCSO:0135 includes "contain" in its definition, while Containment is a sibling under Intervention, not a child of Corrective intervention; the boundary between the two is not stated in the frozen core. Source check 2026-12-18: the two-hour tourniquet limit was not supported by S4 (which reports survival, not tourniquet time) or S2 (which sets no time limit); the parameter is re-cited to S6, which found no association between tourniquet time and morbidity at a 2-hour threshold. NIST SP 800-61 has a 2025 revision that reorganizes incident response around CSF 2.0; Revision 2 is cited for its explicit containment phase.
+Finding for the RC-2.2 core, carried into RC-3.0: Corrective intervention BCSO:0135 includes "contain" in its definition, while Containment is a sibling under Intervention, not a child of Corrective intervention; the boundary between the two is not stated in the RC-2.2 core, carried into RC-3.0. Source check 2026-12-18: the two-hour tourniquet limit was not supported by S4 (which reports survival, not tourniquet time) or S2 (which sets no time limit); the parameter is re-cited to S6, which found no association between tourniquet time and morbidity at a 2-hour threshold. NIST SP 800-61 has a 2025 revision that reorganizes incident response around CSF 2.0; Revision 2 is cited for its explicit containment phase.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

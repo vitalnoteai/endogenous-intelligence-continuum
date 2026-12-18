@@ -105,7 +105,7 @@ If ICF-coded impairments predicted activity limitation one-to-one, with no resid
 ## 23. Source register
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; definitions of components and the generic qualifier scale (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P002, P009.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002, P009.
 
 ## 24. Known gaps and limitations
 The parent Functional loss fits impairment of function but not structural impairment (absence of a limb) unless "functional loss" is read broadly; the ICF treats structure and function as separate chapters. The ICF qualifier percentages are a guide, and the WHO notes that calibrated assessment instruments are needed to apply them. Wanted link: BCSOR:001 BCSO:0785 Disability, Tier 2 (part of: disability comprises impairments, activity limitations and participation restrictions). Wished link: from Rehabilitation BCSO:0159, which cannot be added from this side.

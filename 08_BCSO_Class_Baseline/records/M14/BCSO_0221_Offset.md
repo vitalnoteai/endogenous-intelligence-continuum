@@ -13,9 +13,9 @@ links:
 # BCSO:0221 Offset
 
 ## 1. Identity
-ID BCSO:0221, label Offset, module M14 Temporal Semantics, frozen parent Temporal boundary.
-Frozen definition: "Time or interval at which a state, process, manifestation, or condition ends under stated criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0221, label Offset, module M14 Temporal Semantics, RC-3.0 parent Temporal boundary.
+RC-3.0 definition: "Time or interval at which a state, process, manifestation, or condition ends under stated criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal boundary at the end of something, fixed by a stated criterion. Parent Temporal boundary fits. As with Onset, the criterion is part of the meaning: the offset of bleeding by surgical haemostasis differs from the offset by "no further transfusion needed". [authoring judgment]
@@ -37,7 +37,7 @@ An instance names what ends, the criterion for "has ended", and a time or interv
 - `of_ref`, `criterion`, `confirmation_period`, `time` or `interval`, `censored` (boolean), `clock_source`, `basis`.
 
 ## 6. Connections
-- is_a Temporal boundary (frozen parent, upper level).
+- is_a Temporal boundary (release parent, upper level).
 - follows (BCSOR:044) BCSO:0220 Onset: an offset without a matching onset under a compatible criterion is malformed.
 - precedes (BCSOR:044) BCSO:0162 Recurrence: a recurrence is defined only after a prior offset and a recovery or remission period.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: haemostasis is often inferred from stabilising haemoglobin, not seen.
@@ -76,7 +76,7 @@ Not warranted: confirmation periods for an offset depend on the condition and th
 An `Offset` boundary {of_ref, criterion, confirmation_period, interval, censored}. RT05 uses it to close episodes and compute durations; it is never sufficient input to the recovery evaluator, which needs P009's criteria over a horizon. RT11 keeps obligations open while the offset is censored. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Offset in its frozen source basis; P009 and P011 use horizons and criteria that an offset may start but cannot satisfy.
+Not warranted: no UBSRL predicate names Offset in its release source basis; P009 and P011 use horizons and criteria that an offset may start but cannot satisfy.
 
 ## 19. Executable check
 `validate_offset(o)` requires a criterion, a matching earlier onset, and a time, interval or censored flag. It refuses an offset earlier than its onset, refuses a missing offset recorded as "ended" rather than censored, and refuses to emit a recovered status from an offset alone (A22).
@@ -100,7 +100,7 @@ If offsets of hypotension recorded under the stated criterion predicted haemosta
 - S2: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 
 ## 24. Known gaps and limitations
-Frozen-core finding: as for Onset, the parent Temporal boundary has no record in the 300-class registry. There is no relation from an offset to the criterion it meets other than BCSOR:050 meets recovery criterion, which would wrongly suggest recovery; a neutral "meets end criterion" relation would help.
+Release finding (inherited from RC-2.2): as for Onset, the parent Temporal boundary has no record in the 300-class registry. There is no relation from an offset to the criterion it meets other than BCSOR:050 meets recovery criterion, which would wrongly suggest recovery; a neutral "meets end criterion" relation would help.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

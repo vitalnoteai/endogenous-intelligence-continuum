@@ -2,7 +2,7 @@
 id: BCSO:0084
 label: Predisposing factor
 module: M06
-parent: Entity or quality
+parent: BCSO:0173
 constraints: A15, A45, A48
 predicates: none
 links:
@@ -13,12 +13,12 @@ links:
 # BCSO:0084 Predisposing factor
 
 ## 1. Identity
-ID BCSO:0084, label Predisposing factor, module M06 Dysfunction & Pathology, frozen parent Entity or quality.
-Frozen definition: "A factor that changes susceptibility or probability of dysfunction without necessarily being sufficient to cause it."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0084, label Predisposing factor, module M06 Dysfunction & Pathology, RC-3.0 parent Role BCSO:0173.
+RC-3.0 definition: "A factor that changes susceptibility or probability of dysfunction without necessarily being sufficient to cause it."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A quality or entity in the role of changing susceptibility, relative to a named dysfunction and population. The parent Entity or quality fits loosely; the class behaves like a causal role. [authoring judgment]
+A role (a specifically dependent continuant), as the RC-3.0 parent Role BCSO:0173 declares: the status is held relative to a named dysfunction and population, and the same item is predisposing for one dysfunction and irrelevant to another. The bearer, such as the anticoagulant therapy or the patient's age, is attached to the role by bears role (BCSOR:110). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the factor, the dysfunction whose susceptibility or probability it changes, the direction, and the population. Anticoagulant therapy increases the severity and probability of haemorrhage after injury; beta blockade blunts the heart rate response to blood loss; older age lowers physiological reserve.
@@ -36,7 +36,7 @@ An instance names the factor, the dysfunction whose susceptibility or probabilit
 - `factor_ref`, `dysfunction_ref`, `direction` (raises or lowers), `effect_measure` with uncertainty, `population_ref`, `causal_model_ref` where causal language is used.
 
 ## 6. Connections
-- is_a Entity or quality (frozen parent, upper level).
+- is_a Role BCSO:0173 (RC-3.0 parent, M11); the bearer of the role is attached to it by bears role (BCSOR:110) rather than by is_a. No link is written for that here because the bearer is whatever item the case names, not a fixed BCSO class.
 - contributes to (BCSOR:025) BCSO:0078 Dysfunction: anticoagulation contributes to the severity of post-traumatic bleeding without causing it.
 - maps to (BCSOR:064) BCSO:0257 Effect modifier: mapping kind structural; the factor changes the effect of the etiologic exposure.
 - contributes to (BCSOR:025) BCSO:0129 Risk: the factor raises the probability of the dysfunction.
@@ -76,7 +76,7 @@ Not warranted: effect measures are specific to each factor, dysfunction and popu
 A `PredisposingFactor` role binding with direction, effect measure and population. RT07 uses it to adjust priors and the expected manifestation pattern; RT05 flags a vital-sign rule as unreliable when a blunting factor is declared, so the rule returns UNKNOWN instead of normal (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes susceptibility modifiers as input; they act through profile parameters.
+Not warranted: no release predicate takes susceptibility modifiers as input; they act through profile parameters.
 
 ## 19. Executable check
 A validator refuses a predisposing factor with no population, refuses a predisposing factor declared as sufficient cause, and refuses a heart-rate-based reassurance rule when a declared factor blunts heart rate response.
@@ -99,7 +99,7 @@ If, in the declared population, the probability or severity of the dysfunction i
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: predisposing factors act both on the dysfunction (more bleeding) and on manifestation and compensation (blunted heart rate); no relation reads "changes susceptibility to", so contributes to and moderated by carry it. The parent Entity or quality differs from the parent of Etiologic factor (Entity or process) without stated reason.
+Predisposing factors act both on the dysfunction (more bleeding) and on manifestation and compensation (blunted heart rate); no relation reads "changes susceptibility to", so contributes to and moderated by still carry it. RC-3.0 C030 reparented this class and Etiologic factor BCSO:0083 to Role BCSO:0173, so the two no longer carry different disjunctive parents for no stated reason. One gap the change leaves: several predisposing factors are qualities (age), while the domain of bears role (BCSOR:110) is "entity, process, or variable", so attaching a quality bearer to the role is not covered by the relation as written. [authoring judgment]
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -12,9 +12,9 @@ links:
 # BCSO:0243 Measurement scale
 
 ## 1. Identity
-ID BCSO:0243, label Measurement scale, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A nominal, ordinal, interval, ratio, score, or other declared scale governing interpretation of a measurement result."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0243, label Measurement scale, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A nominal, ordinal, interval, ratio, score, or other declared scale governing interpretation of a measurement result."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a specification of values and the operations allowed on them. Parent fits. [authoring judgment]
@@ -35,7 +35,7 @@ An instance is a scale type plus, where needed, its value set: the ratio scale o
 - `scale_type`, `value_domain`, `permitted_operations[]`, `item_scales[]` and `aggregation_rule_ref` for composites, `external_ref` (LOINC answer list or instrument reference).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: on an ordinal scale, means and differences are not meaningful; a two-point GCS change at 13 is not the same as at 5.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: GCS sums eye (1 to 4), verbal (1 to 5) and motor (1 to 6).
 - Incoming: Utilization BCSO:0054, Quantity kind BCSO:0240 and Quantity value BCSO:0241 have a scale.
@@ -75,7 +75,7 @@ Following Stevens, a scale is defined by its admissible transformations: nominal
 A `Scale` descriptor attached to each observable by RT03 (ontology and profile resolver). RT04 (type and unit checker) refuses operations not permitted by the scale type, such as means of ordinal values. RT05 (semantic validator) requires composite scores to carry their item values. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a scale as an argument; scales constrain the values predicates read.
+Not warranted: no release UBSRL predicate takes a scale as an argument; scales constrain the values predicates read.
 
 ## 19. Executable check
 `permitted(op, scale)` refuses mean or difference on an ordinal scale, refuses ratios on an interval scale, and refuses a composite score with no item values when the profile requires components.
@@ -99,7 +99,7 @@ If treating a validated clinical score as interval (averaging, differencing) nev
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, classes of haemorrhage; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition lists "score" beside nominal, ordinal, interval and ratio, as if it were a fifth type; a score is a composite whose type must still be declared. BCSOR:095 is declared for lower-scale elements and aggregation rules; using it for item-to-score aggregation is a stretch of the multiscale family. Original GCS has the verbal item untestable in intubated patients, which a scale descriptor must allow.
+The release definition lists "score" beside nominal, ordinal, interval and ratio, as if it were a fifth type; a score is a composite whose type must still be declared. BCSOR:095 is declared for lower-scale elements and aggregation rules; using it for item-to-score aggregation is a stretch of the multiscale family. Original GCS has the verbal item untestable in intubated patients, which a scale descriptor must allow.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

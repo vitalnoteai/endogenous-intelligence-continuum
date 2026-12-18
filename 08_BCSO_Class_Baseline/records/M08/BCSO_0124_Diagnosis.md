@@ -18,9 +18,9 @@ links:
 # BCSO:0124 Diagnosis
 
 ## 1. Identity
-ID BCSO:0124, label Diagnosis, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A justified classification or mechanism- level conclusion about a system condition at a specified time and context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0124, label Diagnosis, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A justified classification or mechanism-level conclusion about a system condition at a specified time and context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a conclusion, not the condition. It is about a dysfunction or clinical condition but is not identical to it (A03). Parent Information content entity fits. [authoring judgment]
@@ -42,7 +42,7 @@ An instance is an accepted conclusion with its justification, time and context: 
 - `subject_ref`, `content` (classification code or mechanism description), `level` (classification | mechanism), `evidence_set_ref`, `confidence` on a declared scale, `status` (working | confirmed | refuted | superseded), `time_of_validity`, `context`, `asserted_by`, `asserted_at`, `differential_ref` (alternatives still held), `severity_ref`, `stage_ref` where relevant.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - diagnoses (BCSOR:036) BCSO:0078 Dysfunction.
 - justified by (BCSOR:040) BCSO:0101 Evidence set.
 - has uncertainty (BCSOR:032) BCSO:0125 Diagnostic confidence.
@@ -115,7 +115,7 @@ If diagnoses recorded with explicit evidence links, confidence and time were rev
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource.
 
 ## 24. Known gaps and limitations
-The frozen definition contains a stray space ("mechanism- level"), quoted verbatim here. BCSOR:037 has severity and BCSOR:038 has prognosis are defined from a "state, mechanism, or condition"; a diagnosis is an information entity about the condition, so these links are an approximation and might better sit on Clinical condition BCSO:0188. P006 is bound by role, not because its source basis names this class.
+RC-3.0 C085 repaired the broken hyphenation ("mechanism- level"), so the definition quoted here reads "mechanism-level"; no other wording changed. BCSOR:037 has severity and BCSOR:038 has prognosis are defined from a "state, mechanism, or condition"; a diagnosis is an information entity about the condition, so these links are an approximation and might better sit on Clinical condition BCSO:0188. P006 is bound by role, not because its source basis names this class.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

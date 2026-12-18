@@ -13,9 +13,9 @@ links:
 # BCSO:0020 Viability envelope
 
 ## 1. Identity
-ID BCSO:0020, label Viability envelope, module M02 Function & State, frozen parent Information content entity.
-Frozen definition: "The region of state space within which the system can continue required function without violating declared viability constraints."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0020, label Viability envelope, module M02 Function & State, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The region of state space within which the system can continue required function without violating declared viability constraints."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared region of state space with viability constraints at its edges. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An information artifact: a declared region of state space with viability constra
 - `constraints[]` (for example MAP above a floor, oxygen delivery above a critical threshold), `required_function`, `context_ref`, `uncertainty` on edge location.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has state variable (BCSOR:007) BCSO:0060 Safety margin: distance from the current state to the edge. System state BCSO:0016 links to the envelope with constrained by, from the state's side.
 - causes (BCSOR:024) BCSO:0074 Decompensation: crossing the edge is decompensation.
 - moderated by (BCSOR:027) BCSO:0050 Reserve capacity: less reserve brings the edge closer.
@@ -75,7 +75,7 @@ A viability kernel: the set K ⊆ X of states from which at least one admissible
 An `Envelope` constraint set evaluated against X_t. It is the WithinViabilityEnvelope term of predicate P001 Viable [S7, high]. RT05 computes membership and margin; RT11 raises an obligation when the margin shrinks past a profile threshold; RT09 refuses actions whose expected response leaves the envelope. [authoring judgment]
 
 ## 18. Predicate roles
-- P001 Viable(Z_t, Profile): input. P001 is defined as WithinViabilityEnvelope(X_t, Profile) AND other terms, and names BCSO:0020 in its frozen source [S7, high].
+- P001 Viable(Z_t, Profile): input. P001 is defined as WithinViabilityEnvelope(X_t, Profile) AND other terms, and names BCSO:0020 in its release source [S7, high].
 - P004 Decompensated and P009 Recovered depend on P001, so the envelope is an indirect input to both [S7, high].
 
 ## 19. Executable check
@@ -100,7 +100,7 @@ If patients whose state is inside the declared envelope lose the required functi
 - S4: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S5: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5).
 - S6: Aubin JP, 1991, Viability Theory, Birkhauser.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001.
 
 ## 24. Known gaps and limitations
 The envelope edge is rarely known for an individual patient; population thresholds (field 16) are averages with wide spread.

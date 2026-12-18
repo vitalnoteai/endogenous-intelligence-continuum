@@ -2,7 +2,7 @@
 id: BCSO:0188
 label: Clinical condition
 module: M12
-parent: Pathological state or health state
+parent: BCSO:0016
 constraints: A01, A02, A09, A27
 predicates: none
 links:
@@ -15,12 +15,12 @@ links:
 # BCSO:0188 Clinical condition
 
 ## 1. Identity
-ID BCSO:0188, label Clinical condition, module M12 Healthcare Lifecycle, frozen parent Pathological state or health state.
-Frozen definition: "A clinically meaningful patient state or condition represented within a declared healthcare context for assessment, diagnosis, treatment, monitoring, or prognosis."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0188, label Clinical condition, module M12 Healthcare Lifecycle, RC-3.0 parent System state (BCSO:0016).
+RC-3.0 definition: "A clinically meaningful patient state or condition represented within a declared healthcare context for assessment, diagnosis, treatment, monitoring, or prognosis."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A patient state, as represented within a healthcare context. The frozen parent is a disjunction ("Pathological state or health state"), not a single registry class; it fits because the class covers both disease states and non-disease states such as pregnancy or post-operative status. [authoring judgment]
+A patient state, as represented within a healthcare context. The RC-3.0 parent System state BCSO:0016, a time-indexed configuration of relevant variables for a declared analysis, covers both the disease states and the non-disease states such as pregnancy or post-operative status that this class includes. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance needs a patient, a state that matters clinically, and a declared healthcare context in which it is represented. "Haemorrhagic shock, ATLS class III, from splenic injury" in an ED context is one; "pregnancy, 32 weeks" is also one though not pathological.
@@ -38,7 +38,7 @@ An instance needs a patient, a state that matters clinically, and a declared hea
 - `patient_ref`, `code` (with terminology and version), `clinical_status`, `verification_status` (confirmed, provisional, differential, refuted), `severity`, `onset`, `abatement`, `context` (A01), `time` (A02), `evidence_refs[]`.
 
 ## 6. Connections
-- is_a Pathological state or health state (frozen parent, outside the registry).
+- is_a System state (release parent, BCSO:0016): a clinical condition is a patient state held for a declared healthcare analysis.
 - manifests as (BCSOR:028) BCSO:0189 Sign: tachycardia, hypotension, narrowed pulse pressure, delayed capillary refill.
 - manifests as (BCSOR:028) BCSO:0190 Symptom: thirst, light-headedness, anxiety.
 - has severity (BCSOR:037) BCSO:0126 Severity: ATLS haemorrhage class I to IV.
@@ -84,7 +84,7 @@ Cond = ⟨patient, c, ctx, status, v, sev, [t_on, t_off)⟩ with c a code in a t
 A condition assertion in RT06 (event-sourced state store) with code, verification status and time; RT03 (ontology and profile resolver) resolves the terminology version; RT05 (semantic validator) refuses to treat a provisional or differential status as confirmed for downstream actions that require confirmation. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Clinical condition; it is the subject that predicates such as P002 and P004 describe but not a predicate argument in the frozen signatures.
+Not warranted: no release predicate names Clinical condition; it is the subject that predicates such as P002 and P004 describe but not a predicate argument in the frozen signatures.
 
 ## 19. Executable check
 `condition_valid(c)` refuses a condition with no context, no verification status, or a code without terminology and version; it refuses to promote a provisional condition to confirmed without a linked evidence change.
@@ -111,7 +111,7 @@ If representing conditions with explicit verification status and context produce
 - S6: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2), Lancet 376(9734):23 to 32; and 2011, timing analysis, Lancet 377(9771):1096 to 1101.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Pathological state or health state" is a disjunction and not a registry class, so is_a does not resolve inside BCSO; the nearest registry class, Pathological state BCSO:0080, covers only half of it, hence the maps to link. No frozen relation expresses verification status. ATLS class boundaries are approximate and the 10th edition table should be checked against the edition used.
+RC-3.0 C027 replaced the disjunctive parent with System state BCSO:0016, which resolves inside the registry and covers pathological and non-pathological states alike, so is_a can now be followed and the maps to link to Pathological state BCSO:0080 states the pathological case rather than standing in for a missing parent. No release relation expresses verification status. ATLS class boundaries are approximate and the 10th edition table should be checked against the edition used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

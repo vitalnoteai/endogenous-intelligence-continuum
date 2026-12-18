@@ -109,7 +109,7 @@ If patients with trained self-management had no better or worse control and outc
 - S3: DAFNE Study Group, 2002, Training in flexible, intensive insulin management to enable dietary freedom in people with type 1 diabetes: dose adjustment for normal eating (DAFNE) randomised controlled trial, BMJ 325(7367):746.
 - S4: Barlow J, Wright C, Sheasby J, Turner A and Hainsworth J, 2002, Self-management approaches for people with chronic conditions: a review, Patient Education and Counseling 48(2):177 to 187.
 - S5: Keeling D, Baglin T, Tait C et al., 2011, Guidelines on oral anticoagulation with warfarin, fourth edition, British Journal of Haematology 154(3):311 to 324.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P017.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P017.
 
 ## 24. Known gaps and limitations
 Release finding: the parent Intervention treats self-management as something done to a system; the definition describes a process done by the system on itself, with monitoring as a large part. A parent "Control process" or a dual typing would be closer. No relation expresses delegated authority (authorized by BCSOR:053 points at the authorizing agent, not at the delegation scope); wished relation: "delegated by / delegates to". Time in therapeutic range in field 16 is cited to the warfarin guideline, which uses it as a control measure; the exact formula (Rosendaal method) is not reproduced here.

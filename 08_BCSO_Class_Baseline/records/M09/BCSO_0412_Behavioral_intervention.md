@@ -101,7 +101,7 @@ If interventions matched to a COM-B diagnosis changed behaviour no more than int
 - A20 Nonresponse reassessment: nonresponse after adequate delivery reopens the behavioural diagnosis.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0412.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0412.
 - S2: Michie S, van Stralen MM and West R, 2011, The behaviour change wheel: a new method for characterising and designing behaviour change interventions, Implementation Science 6:42.
 - S3: Michie S, Richardson M, Johnston M et al., 2013, The behavior change technique taxonomy (v1) of 93 hierarchically clustered techniques: building an international consensus for the reporting of behavior change interventions, Annals of Behavioral Medicine 46(1):81 to 95.
 - S4: Nieuwlaat R, Wilczynski N, Navarro T et al., 2014, Interventions for enhancing medication adherence, Cochrane Database of Systematic Reviews (11):CD000011.

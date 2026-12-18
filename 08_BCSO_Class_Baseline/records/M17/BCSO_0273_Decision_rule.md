@@ -17,9 +17,9 @@ links:
 # BCSO:0273 Decision rule
 
 ## 1. Identity
-ID BCSO:0273, label Decision rule, module M17 Decision, Objective & Value Semantics, frozen parent Information content entity.
-Frozen definition: "A rule mapping declared evidence, state, objectives, and constraints to a choice or action recommendation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0273, label Decision rule, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A rule mapping declared evidence, state, objectives, and constraints to a recommended choice or action for a single decision, without itself permitting or forbidding that action."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a specification of a mapping from inputs to a recommended choice. It is not the process that applies it and not the action that follows. Parent Information content entity fits. [authoring judgment]
@@ -36,12 +36,13 @@ An instance declares its inputs (evidence, state, objectives, constraints), its 
 - Declared inputs.
 - A declared output space of choices or recommendations.
 - A mapping from inputs to outputs that a second party could apply and get the same answer (A34).
+- A single decision. The mapping yields a recommendation for one decision and does not itself permit or forbid the action; permitting and forbidding belong to Policy BCSO:0179, and strategies over a series of decisions to Decision policy BCSO:0274.
 
 ## 5. Required attributes
 - `inputs[]` with types and units, `output_space`, `mapping` (logic, table, score and threshold, or model), `objective_ref`, `constraints_ref[]`, `loss_or_threshold_basis`, `evidence_ref`, `validity_conditions` (population, setting), `version`, `authorized_by`, `missing_input_behaviour` (A12).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has objective (BCSOR:088) BCSO:0266 Objective: get blood to patients who need massive transfusion without delay.
 - has part (BCSOR:001) BCSO:0130 Decision threshold: an ABC score of 2 or more.
 - justified by (BCSOR:040) BCSO:0101 Evidence set: the derivation and validation cohorts of the score.
@@ -88,10 +89,10 @@ A function δ: E × S × O × C → A (or to a distribution over A), from eviden
 A versioned `DecisionRule` artifact: typed inputs, mapping, threshold, validity conditions, missing-input behaviour and authority. RT05 evaluates it against the current state and evidence; RT09 checks preconditions and contraindications before any recommendation is shown as executable (A17, A18); RT12 records the rule version and inputs with each output so the decision can be replayed (A35). A missing input returns UNKNOWN with the missing field named, never a default "normal". [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names decision rule in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names decision rule in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
-`apply_rule(rule, inputs, context)` confirms every input is present with compatible units and the context lies within the rule's validity conditions. It refuses to return a recommendation when an input is missing (returns UNKNOWN), refuses to apply the rule outside its declared population without a flag, and refuses to mark an action executable when a mandatory precondition fails or a hard contraindication is active.
+`apply_rule(rule, inputs, context)` confirms every input is present with compatible units and the context lies within the rule's validity conditions. It refuses to return a recommendation when an input is missing (returns UNKNOWN), refuses to apply the rule outside its declared population without a flag, refuses a rule whose output purports to permit or forbid an action rather than recommend one, and refuses to mark an action executable when a mandatory precondition fails or a hard contraindication is active.
 
 ## 20. Falsifier
 If a rule applied in a new validation cohort within its declared boundary conditions performed no better than chance, or worse than clinician judgement at the same threshold, the rule as declared would be refuted for that setting.
@@ -118,7 +119,7 @@ If a rule applied in a new validation cohort within its declared boundary condit
 - S7: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer, New York, doi:10.1007/978-1-4757-4286-2, chapter 4 Bayesian Analysis (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:093 uses decision rule is defined from a decision process, and the M03 Controller record uses it from a functional entity; the relation domain may need widening. There is no relation from a rule to the loss it minimizes, so the loss basis is an attribute. Heart-rate inputs in widely used haemorrhage rules carry the known phase II weakness; a profile should pair them with a non-heart-rate channel (for example lactate or base deficit) and should never read a falling heart rate as improvement.
+Release finding (inherited from RC-2.2): BCSOR:093 uses decision rule is defined from a decision process, and the M03 Controller record uses it from a functional entity; the relation domain may need widening. There is no relation from a rule to the loss it minimizes, so the loss basis is an attribute. Heart-rate inputs in widely used haemorrhage rules carry the known phase II weakness; a profile should pair them with a non-heart-rate channel (for example lactate or base deficit) and should never read a falling heart rate as improvement.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -13,16 +13,16 @@ links:
 # BCSO:0131 Information gain
 
 ## 1. Identity
-ID BCSO:0131, label Information gain, module M08 Diagnostic Reasoning, frozen parent Quality.
-Frozen definition: "Expected or realized reduction in decision-relevant uncertainty produced by evidence or testing."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0131, label Information gain, module M08 Diagnostic Reasoning, RC-3.0 parent Quality.
+RC-3.0 definition: "Expected or realized reduction in uncertainty over a decision-relevant partition produced by evidence or testing, independent of any improvement in decision quality."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A quality of a test or evidence item relative to a belief state and decision: how much decision-relevant uncertainty it removes, expected beforehand or realized afterwards. Parent Quality fits, with the bearer being a test or evidence item in context. [authoring judgment]
+A quality of a test or evidence item relative to a belief state: how much uncertainty over a decision-relevant partition of the hypotheses it removes, expected beforehand or realized afterwards. It says nothing about whether the decision is improved. Parent Quality fits, with the bearer being a test or evidence item in context. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a gain value for a named test or result, relative to a named differential, prior and decision: "expected information gain of FAST in this hypotensive patient: about 0.43 bits on the bleeding-versus-not question".
-- Value of information BCSO:0275: the expected improvement in decision utility from information. Information gain measures uncertainty reduction; a test can reduce uncertainty a lot and change no decision (high gain, zero value). The frozen definition's "decision-relevant" narrows the gap but does not close it.
+- Value of information BCSO:0275: the expected improvement in decision utility from information. Information gain measures uncertainty reduction only; a test can reduce uncertainty a lot and change no decision, which is high gain and zero value. Test: does the quantity count how much the belief state sharpened, or how much better off the decision is? The partition is called decision-relevant because it is the one whose cells lead to different actions, not because the measure credits any improvement in the action taken.
 - Posterior belief BCSO:0123: the belief after evidence. Realized gain is the difference in uncertainty between prior and posterior.
 - Diagnostic test BCSO:0119: the bearer of expected gain.
 - Likelihood BCSO:0121: an input to computing expected gain.
@@ -30,13 +30,14 @@ An instance is a gain value for a named test or result, relative to a named diff
 ## 4. Necessary conditions
 - A belief state over a defined set of hypotheses.
 - A test or evidence item.
-- A declared uncertainty measure restricted to decision-relevant distinctions. Remove the measure and "gain" is undefined.
+- A declared uncertainty measure, taken over a declared partition of the hypotheses whose cells lead to different actions. Remove the measure or the partition and "gain" is undefined.
+- No utility or benefit term. A quantity that weighs outcomes by their value is a Value of information BCSO:0275, not a gain.
 
 ## 5. Required attributes
 - `bearer_ref` (test or evidence item), `kind` (expected | realized), `prior_ref`, `differential_ref`, `likelihood_refs[]`, `measure` (entropy | expected misclassification | other declared), `decision_partition` (which distinctions matter for the decision), `value`, `unit`, `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0115 Differential set.
 - constrained by (BCSOR:018) BCSO:0121 Likelihood.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: bits (log base 2) or nats (natural log).
@@ -77,16 +78,16 @@ Entropy H(D) = −Σ_h p(h) log p(h) over the differential [S4, high]. Expected 
 A function `expected_gain(test, belief, likelihoods, partition)` evaluated by RT05 (semantic validator) when ranking candidate tests, with RT09 (assurance kernel) weighing test hazards and delays separately. Realized gain is recorded by RT12 after each result so test yield can be audited. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0131 in its source basis, and no predicate takes information gain as an argument.
+Not warranted: no release UBSRL predicate names BCSO:0131 in its source basis, and no predicate takes information gain as an argument.
 
 ## 19. Executable check
-`validate_gain(g)` requires a bearer, a prior, likelihoods, a measure, a decision partition and a unit. It refuses a gain value with no declared measure or unit, refuses expected gain computed from likelihoods whose population does not match the patient's profile, and refuses a missing prior silently replaced by a uniform one (A12).
+`validate_gain(g)` requires a bearer, a prior, likelihoods, a measure, a decision partition and a unit. It refuses a gain value with no declared measure, partition or unit, refuses a value computed with a utility or cost term in it (that quantity is a Value of information BCSO:0275), refuses expected gain computed from likelihoods whose population does not match the patient's profile, and refuses a missing prior silently replaced by a uniform one (A12).
 
 ## 20. Falsifier
-If tests ranked highest by expected decision-relevant information gain did not, on average, change posterior beliefs or decisions more than lower-ranked tests in recorded cases, the gain computation would not be tracking what it claims.
+If tests ranked highest by expected information gain over the declared partition did not, on average, move posterior beliefs over that partition more than lower-ranked tests in recorded cases, the gain computation would not be tracking what it claims. Failing to change decisions would not falsify it, since gain is defined independently of any improvement in decision quality.
 
 ## 21. Competency questions
-- Which available test is expected to reduce the decision-relevant uncertainty most?
+- Which available test is expected to reduce uncertainty over the decision-relevant partition most?
 - How much uncertainty did the last result actually remove?
 - Is a high-gain test also decision-relevant, safe and timely?
 
@@ -103,7 +104,7 @@ If tests ranked highest by expected decision-relevant information gain did not, 
 - S5: Lindley DV, 1956, On a measure of the information provided by an experiment, Annals of Mathematical Statistics 27(4):986 to 1005.
 
 ## 24. Known gaps and limitations
-The frozen definition requires "decision-relevant" uncertainty, which overlaps with Value of information BCSO:0275 in M17; this record keeps information gain as an uncertainty measure on a decision partition and leaves utility to BCSO:0275, but the frozen core does not state the boundary. No BCSOR relation expresses "gain of test T", so the bearer is an attribute.
+RC-3.0 C074 moved "decision-relevant" from the uncertainty to the partition and added that gain is independent of any improvement in decision quality, so the boundary against Value of information BCSO:0275 is now stated in the release rather than held only by this record. What the release does not say is who fixes the partition, or what to do when two decisions in play imply different partitions and so different gain values for the same test. No BCSOR relation expresses "gain of test T", so the bearer is an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

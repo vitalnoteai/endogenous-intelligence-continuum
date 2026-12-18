@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0365, label Multiplicity, module M07 Observation & Evidence, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "A quality of an analysis in which multiple comparisons, endpoints, looks or subgroups inflate the probability of false-positive conclusions."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of an analysis plan or analysis as performed. Parent Quality fits. It is countable (number and dependence of tests) and has a consequence (inflated family-wise error) that can be computed. [authoring judgment]

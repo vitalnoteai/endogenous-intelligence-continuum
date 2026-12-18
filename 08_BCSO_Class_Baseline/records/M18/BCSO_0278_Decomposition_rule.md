@@ -14,9 +14,9 @@ links:
 # BCSO:0278 Decomposition rule
 
 ## 1. Identity
-ID BCSO:0278, label Decomposition rule, module M18 Multiscale, Network & Regime Dynamics, frozen parent Information content entity.
-Frozen definition: "A rule specifying how a higher-scale construct is allocated or interpreted across lower-scale entities, variables, or processes."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0278, label Decomposition rule, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A rule specifying how a higher-scale construct is allocated or interpreted across lower-scale entities, variables, or processes."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared map from one higher-scale construct to a set of lower-scale allocations or interpretations. Parent Information content entity fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the whole, the parts, the allocation operator (fixed fractions
 - `whole` with scale and unit, `parts[]` with scale and unit, `operator`, `allocation_fractions` or model reference, `state_conditions` (in which operating state the fractions hold), `non_identifiability`, `consistency_check` against the aggregation rule, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - valid at scale (BCSOR:094) BCSO:0276 Scale: organ-system cardiac output to organ-scale flows.
 - constrained by (BCSOR:018) BCSO:0277 Aggregation rule: the regional flows allocated must sum back to measured cardiac output.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: one cardiac output is compatible with many distributions of regional flow.
@@ -80,7 +80,7 @@ A decomposition rule is a map h: Y → X₁ × … × Xₙ, here Q ↦ (f₁(z) 
 A `DecompositionRule` object `{whole, parts, operator, fractions_or_model, state_conditions, non_identifiability, consistency_check, version}`. RT05 (semantic validator) refuses a lower-scale value derived from a higher-scale value without a cited rule (A37) and refuses a rule whose parts do not recombine to the whole within tolerance. RT04 (type and unit checker) checks units. RT05 also refuses to apply a rule outside its declared state conditions and returns UNKNOWN instead. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Decomposition rule in its frozen source; it builds organ-scale inputs that predicates may later read.
+Not warranted: no UBSRL predicate names Decomposition rule in its release source; it builds organ-scale inputs that predicates may later read.
 
 ## 19. Executable check
 `apply_decomposition(rule, whole, state)` refuses when fractions do not sum to one, when the current state lies outside the rule's state conditions, or when the result is returned without its non-identifiability statement; in those cases it returns UNKNOWN rather than a confident allocation (A12).
@@ -103,7 +103,7 @@ If regional flows measured directly during haemorrhage matched resting-fraction 
 - S2: American College of Surgeons, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, shock chapter; chapter/page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition allows "allocated or interpreted", which covers both quantitative allocation and qualitative interpretation; the second is hard to check deterministically (A34). The frozen core has no relation from a rule to the operating state in which it holds; moderated by is used as the nearest fit. Resting flow fractions vary across textbooks and individuals.
+The release definition allows "allocated or interpreted", which covers both quantitative allocation and qualitative interpretation; the second is hard to check deterministically (A34). The RC-2.2 core, carried into RC-3.0 has no relation from a rule to the operating state in which it holds; moderated by is used as the nearest fit. Resting flow fractions vary across textbooks and individuals.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

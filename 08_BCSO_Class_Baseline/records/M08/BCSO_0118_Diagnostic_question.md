@@ -14,9 +14,9 @@ links:
 # BCSO:0118 Diagnostic question
 
 ## 1. Identity
-ID BCSO:0118, label Diagnostic question, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A question formulated to distinguish states or mechanisms in a way that can change a decision."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0118, label Diagnostic question, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A question formulated to distinguish states or mechanisms in a way that can change a decision."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: an interrogative directed at a system, paired with the decision it bears on. Parent Information content entity fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the hypotheses it separates and the decision its answer could 
 - `subject_ref`, `hypotheses_distinguished[]`, `decision_ref`, `answer_space` (possible answers), `action_by_answer` mapping, `deadline` or decision horizon, `asked_by`, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0115 Differential set: the hypotheses it can distinguish.
 - constrained by (BCSOR:018) BCSO:0130 Decision threshold: a question matters only if its answer can carry belief across a threshold.
 - constrained by (BCSOR:018) BCSO:0231 Decision horizon: an answer after the decision is made has no value.
@@ -77,7 +77,7 @@ Not warranted: a diagnostic question has no characteristic numeric parameters; n
 A `DiagnosticQuestion` object linking hypotheses, an answer space, a decision and a deadline. RT05 (semantic validator) checks decision relevance before a test order is admitted; RT11 (monitor) prompts new questions when the differential changes. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0118 in its source basis, and none takes a question as an argument.
+Not warranted: no release UBSRL predicate names BCSO:0118 in its source basis, and none takes a question as an argument.
 
 ## 19. Executable check
 `validate_question(q)` requires at least two distinguished hypotheses in the current differential and an action map with at least two different actions. It refuses a question whose every answer maps to the same action, and refuses one whose hypotheses are not in the maintained differential.
@@ -100,7 +100,7 @@ If tests ordered against an explicit decision-relevant question changed manageme
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-There is no BCSOR relation for "answered by" between a question and a test, or "bears on" between a question and a decision; BCSOR:044 precedes and BCSOR:018 constrained by are the nearest. The frozen definition requires that the question "can change a decision", which this record reads as a necessary condition; profiles may want to allow severity or prognostic questions that inform but do not switch a decision.
+There is no BCSOR relation for "answered by" between a question and a test, or "bears on" between a question and a decision; BCSOR:044 precedes and BCSOR:018 constrained by are the nearest. The release definition requires that the question "can change a decision", which this record reads as a necessary condition; profiles may want to allow severity or prognostic questions that inform but do not switch a decision.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

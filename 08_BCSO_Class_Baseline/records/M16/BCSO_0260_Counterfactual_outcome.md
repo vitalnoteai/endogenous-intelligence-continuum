@@ -14,9 +14,9 @@ links:
 # BCSO:0260 Counterfactual outcome
 
 ## 1. Identity
-ID BCSO:0260, label Counterfactual outcome, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "A modeled outcome under a specified alternative exposure or intervention, defined within a declared causal framework."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0260, label Counterfactual outcome, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A modeled outcome under a specified alternative exposure or intervention, defined within a declared causal framework."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: the potential value Y^a of an outcome variable for a unit or population under exposure level a. For each unit, at most one potential outcome is ever observed; the others are counterfactual [S1, high]. Parent Information content entity fits.
@@ -38,7 +38,7 @@ An instance is "death within 24 hours for this patient had they received 1:1:1 t
 - `outcome_ref` (BCSO:0253), `exposure_level`, `unit_or_population`, `horizon`, `framework` (potential outcomes, SCM, g-formula), `value` or distribution, `uncertainty`, `observed: true|false` (true only for the factual arm under consistency).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0259 Counterfactual state: the outcome component of the modelled state.
 - has state variable (BCSOR:007) BCSO:0253 Outcome variable: the variable whose value it is.
 - constrained by (BCSOR:018) BCSO:0117 Causal model: the framework that defines it.
@@ -79,7 +79,7 @@ Not warranted: counterfactual outcome values belong to specific studies and unit
 A `CounterfactualOutcome` object `{outcome_ref, exposure_level, unit_or_population, horizon, framework, value, uncertainty, observed}`. RT05 refuses to set `observed = true` except for the exposure actually received with the consistency assumption declared; refuses individual-level counterfactual values presented without an individual-level model. RT07 combines counterfactual outcomes into effects. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0260 or takes counterfactual outcomes as arguments; they enter decision logic only through causal effects and estimates. [authoring judgment]
+No release predicate names BCSO:0260 or takes counterfactual outcomes as arguments; they enter decision logic only through causal effects and estimates. [authoring judgment]
 
 ## 19. Executable check
 `validate_cf_outcome(y)` refuses a counterfactual outcome with no exposure level, no horizon or no framework; refuses an individual counterfactual value derived only from a population average; returns UNKNOWN for an unobserved arm rather than imputing the factual value (A12).
@@ -104,7 +104,7 @@ If, for units in which both arms can be observed sequentially without carry-over
 - S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 7 (starts p. 201). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-BCSOR:007 has state variable is used to tie a counterfactual outcome to its variable; a "value of" relation would be more exact. The frozen core has no class for the consistency or no-interference assumptions specifically; they fall under Identification assumption BCSO:0263.
+BCSOR:007 has state variable is used to tie a counterfactual outcome to its variable; a "value of" relation would be more exact. The RC-2.2 core, carried into RC-3.0 has no class for the consistency or no-interference assumptions specifically; they fall under Identification assumption BCSO:0263.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

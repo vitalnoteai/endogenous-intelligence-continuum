@@ -102,7 +102,7 @@ If, for trimethoprim-sulfamethoxazole against a susceptible organism, the combin
 - A39 Model-error allowance: an apparent excess may be reference inadequacy.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0427.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0427.
 - S2: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on antimicrobial principles and sulfonamides/trimethoprim; edition and page to confirm.
 - S3: Baddour LM, Wilson WR, Bayer AS et al., 2015, Infective endocarditis in adults: diagnosis, antimicrobial therapy, and management of complications: a scientific statement for healthcare professionals from the American Heart Association, Circulation 132(15):1435 to 1486.
 - S4: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.

@@ -98,7 +98,7 @@ If agents classed as narrow-index (digoxin, lithium) showed toxicity no more oft
 - A53 Scale binding: it is a population-scale statement, not a per-patient limit.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0428.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0428.
 - S2: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapter on pharmacodynamics (quantal dose-response, therapeutic index) and on digoxin; edition and page to confirm.
 - S3: US Code of Federal Regulations, Title 21, Part 320, section 320.33(c), criteria for narrow therapeutic ratio (current edition and exact wording to confirm).
 - S4: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.

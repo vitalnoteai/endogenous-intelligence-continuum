@@ -2,7 +2,7 @@
 id: BCSO:0238
 label: Feature of interest
 module: M15
-parent: Entity
+parent: BCSO:0173
 constraints: A03, A41, A53
 predicates: none
 links:
@@ -13,12 +13,12 @@ links:
 # BCSO:0238 Feature of interest
 
 ## 1. Identity
-ID BCSO:0238, label Feature of interest, module M15 Measurement, Quantity & Data Semantics, frozen parent Entity.
-Frozen definition: "The entity, process, state, population, or system feature whose property is the target of an observation act."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0238, label Feature of interest, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Role (BCSO:0173).
+RC-3.0 definition: "The entity, process, state, population, or system feature whose property is the target of an observation act."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-like category: anything (material entity, process, state, population) counts as a feature of interest by being the target of an observation act. The frozen parent Entity is broad enough to accept all of these, but the class behaves like a role rather than a natural kind. [authoring judgment]
+A role: anything (material entity, process, state, population) counts as a feature of interest by being the target of an observation act, and the RC-3.0 parent Role (BCSO:0173) says so, with the bearer attached by bears role (BCSOR:110) rather than made a subkind of Entity. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the thing whose property is observed: the patient's arterial circulation when blood pressure is taken, the arterial blood specimen when lactate is analysed, the cohort of trauma patients when a registry reports a median shock index.
@@ -36,7 +36,7 @@ An instance is the thing whose property is observed: the patient's arterial circ
 - `feature_id`, `feature_type` (entity, process, state, population, specimen), `scale` (A53), `ultimate_feature_ref` for a specimen or sample, `context_ref` (A01).
 
 ## 6. Connections
-- is_a Entity (frozen parent, upper level).
+- is_a BCSO:0173 Role (RC-3.0 parent); the observed entity, process, state or population bears the role through bears role (BCSOR:110).
 - participates in (BCSOR:003) BCSO:0236 Observation act: the circulation is the thing observed in a cuff measurement.
 - sensed by (BCSOR:010) BCSO:0029 Sensor: arterial baroreceptors sense the same circulation internally, and the monitor's pressure transducer senses it externally.
 - has state variable (BCSOR:007) BCSO:0017 State variable: mean arterial pressure, blood volume and lactate characterize the circulation's state.
@@ -76,7 +76,7 @@ Not warranted: a feature of interest is an identified target, not a quantity, so
 A `FeatureOfInterest` node with identifier, type, scale and optional ultimate feature, stored in RT06 (event-sourced state store). RT05 (semantic validator) refuses a measurement record that names no feature, and refuses a population-level value attached to an individual feature without an aggregation or decomposition rule (A37). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a feature of interest directly; predicates take system states that features of interest help identify.
+Not warranted: no release UBSRL predicate takes a feature of interest directly; predicates take system states that features of interest help identify.
 
 ## 19. Executable check
 `validate_feature(f)` refuses a specimen with no ultimate feature, refuses a feature with no scale where the profile requires one, and refuses two observations to be merged into one series when their features of interest differ.
@@ -101,7 +101,7 @@ If separating the specimen from the ultimate feature never changed an interpreta
 - S5: Burtis CA and Bruns DE (eds), 2015, Tietz Fundamentals of Clinical Chemistry and Molecular Diagnostics, 7th edition, Elsevier Saunders (ISBN 978-1-4557-4165-6), specimen collection and handling, lactate; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen parent Entity is wide: the definition admits processes, states and populations, which in a stricter upper ontology are not entities in the continuant sense. The class is a role, so one entity can be a feature of interest in one act and not in another. The relation set has no "has observable property" link from a feature to its property, so that link is reached only through the observation act (BCSOR:074).
+RC-3.0 C030 replaced the parent Entity, which was too wide for a definition admitting processes, states and populations, with Role (BCSO:0173) and attaches the bearer by bears role (BCSOR:110), so what this record had to state as role-like behaviour, one entity bearing the role in one act and not in another, is now the class's position in the table. The relation set has no "has observable property" link from a feature to its property, so that link is reached only through the observation act (BCSOR:074).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

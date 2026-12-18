@@ -15,9 +15,9 @@ links:
 # BCSO:0077 Resilience
 
 ## 1. Identity
-ID BCSO:0077, label Resilience, module M05 Stress, Adaptation & Compensation, frozen parent System quality.
-Frozen definition: "Ability to absorb disturbance and restore required function and viable state within a defined recovery horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0077, label Resilience, module M05 Stress, Adaptation & Compensation, RC-3.0 parent System quality.
+RC-3.0 definition: "Ability to absorb disturbance and restore required function and viable state within a defined recovery horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional system quality: shown only when a disturbance happens. Parent System quality fits. [authoring judgment]
@@ -38,7 +38,7 @@ A dispositional system quality: shown only when a disturbance happens. Parent Sy
 - `disturbance_class`, `function_ref`, `recovery_criteria[]`, `recovery_horizon`, `absorption_measure`, `restoration_time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent, upper level).
+- is_a System quality (release parent, upper level).
 - perturbed by (BCSOR:019) BCSO:0061 Perturbation: a stated haemorrhage size and rate.
 - has boundary condition (BCSOR:066) BCSO:0167 Recovery horizon: restoration later than the horizon is not resilience.
 - meets recovery criterion (BCSOR:050) BCSO:0165 Recovery criterion: lactate normalized, urine output restored, no vasopressor, haemoglobin stable.
@@ -80,7 +80,7 @@ For disturbance class D and horizon H: Resilient iff ∀ d ∈ D, x(t0) ∈ K �
 A profile-level assessment over a disturbance class and horizon, computed from recovery trajectories and recovery criteria. RT05 evaluates it after an episode; RT11 holds the recovery obligation until criteria are met within the horizon. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names resilience; it is assessed through P009 Recovered evaluated over the recovery horizon.
+Not warranted: no release predicate names resilience; it is assessed through P009 Recovered evaluated over the recovery horizon.
 
 ## 19. Executable check
 `resilience(system, disturbance_class, horizon)` requires a disturbance class, recovery criteria and horizon. It refuses a resilience claim with no recovery horizon (A22), and refuses one based only on output returning to range.
@@ -105,7 +105,7 @@ If systems rated more resilient did not restore function faster or more complete
 - S4: Holling CS, 1973, Resilience and stability of ecological systems, Annual Review of Ecology and Systematics 4.
 
 ## 24. Known gaps and limitations
-Resilience is only observable after a disturbance, so prospective assessment relies on proxies. No frozen predicate is defined for it; it overlaps with P009 Recovered over a disturbance class.
+Resilience is only observable after a disturbance, so prospective assessment relies on proxies. No release predicate is defined for it; it overlaps with P009 Recovered over a disturbance class.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

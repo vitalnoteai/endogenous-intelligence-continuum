@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0462, label Baseline state, module M14 Temporal Semantics, release parent BCSO:0016 System state, tier 1.
 Release definition (RC-3.0 draft): "The individual system state measured before an intervention, used as the reference for judging response or harm."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A system state, time-indexed to the interval before an intervention, picked out by its role as a reference. Parent System state BCSO:0016 fits for the state; the phrase "measured before" mixes in the observation of it, which by A03 is a separate object (field 24). [authoring judgment]

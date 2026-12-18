@@ -111,7 +111,7 @@ If principals who gave consent recorded as valid under this model commonly could
 - S2: Mental Capacity Act 2005 (England and Wales), sections 1 to 6 (principles, capacity, best interests) and 24 to 26 (advance decisions).
 - S3: Montgomery v Lanarkshire Health Board [2015] UKSC 11.
 - S4: Regulation (EU) 2016/679 (General Data Protection Regulation), Article 4(11) definition of consent and Article 7 conditions for consent, including 7(3) withdrawal.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P016.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P016.
 - S6: HL7 International, FHIR Release 4, Consent resource, hl7.org/fhir/R4/consent.html.
 
 ## 24. Known gaps and limitations

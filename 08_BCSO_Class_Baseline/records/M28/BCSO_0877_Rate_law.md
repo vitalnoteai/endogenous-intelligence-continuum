@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0877, label Rate law, module M28 Physical, Chemical & Information Foundations, release parent Information content entity, tier 3.
 Release definition (RC-3.0 draft): "A relation giving the rate of a process as a function of state variables such as concentrations, with rate constants, e.g. mass action or saturable forms."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a mathematical relation (a model component) stating how fast a process runs given the state. Parent Information content entity fits. The rate itself is a quantity of the process; the law is the representation. [authoring judgment]

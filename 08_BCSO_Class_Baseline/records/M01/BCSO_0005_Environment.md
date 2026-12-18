@@ -13,9 +13,9 @@ links:
 # BCSO:0005 Environment
 
 ## 1. Identity
-ID BCSO:0005, label Environment, module M01 Structure & Boundary, frozen parent Entity aggregate.
-Frozen definition: "Entities and processes outside the focal boundary that can influence or be influenced by the focal system."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0005, label Environment, module M01 Structure & Boundary, RC-3.0 parent Entity aggregate.
+RC-3.0 definition: "Entities and processes outside the focal boundary that can influence or be influenced by the focal system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An aggregate of entities and processes, defined relatively: the same thing is environment for one system and member of another. Parent Entity aggregate fits. [authoring judgment]
@@ -34,7 +34,7 @@ Only what can influence or be influenced counts; the rest of the universe is not
 - `boundary_ref`, `members[]`, `couplings[]` (which crossings link it to the system).
 
 ## 6. Connections
-- is_a Entity aggregate (frozen parent, upper level).
+- is_a Entity aggregate (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0004 System boundary: environment exists only relative to the boundary.
 - causes (BCSOR:024) BCSO:0061 Perturbation: trauma, heat or a treating team are external sources of perturbation.
 - coupled to (BCSOR:097) BCSO:0001 System: exchange crosses the boundary in both directions.
@@ -73,7 +73,7 @@ The complement U \ M of the member set within the declared universe, entering th
 An `Environment` set derived from universe minus members, with exogenous input channels. RT05 marks environmental inputs as disturbances rather than state; RT11 (monitor) watches declared environmental inputs such as ongoing loss. Adversarial environmental actors are modelled separately (A58). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes an environment as an argument; environmental effects enter predicates through perturbations and state changes.
+Not warranted: no release predicate takes an environment as an argument; environmental effects enter predicates through perturbations and state changes.
 
 ## 19. Executable check
 `environment(universe, members)` returns U minus M. It refuses if the universe is undeclared or if any environment member has no coupling to the system.
@@ -95,7 +95,7 @@ If an entity named as environment never changes any system input or output acros
 - S3: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
-Which outside entities count as environment is a judgment the frozen core leaves open; "can influence" has no threshold.
+Which outside entities count as environment is a judgment the RC-2.2 core, carried into RC-3.0 leaves open; "can influence" has no threshold.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

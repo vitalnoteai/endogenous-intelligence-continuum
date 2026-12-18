@@ -14,17 +14,17 @@ links:
 # BCSO:0081 Pathological process
 
 ## 1. Identity
-ID BCSO:0081, label Pathological process, module M06 Dysfunction & Pathology, frozen parent Process.
-Frozen definition: "A process that produces, maintains, or propagates dysfunction or damage."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0081, label Pathological process, module M06 Dysfunction & Pathology, RC-3.0 parent Process.
+RC-3.0 definition: "An occurring process that produces, maintains, or propagates dysfunction or damage."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A process (an occurrent). Parent Process fits. It is defined by its effect, dysfunction or damage, not by its kind. [authoring judgment]
+A process (an occurrent). Parent Process fits, and RC-3.0 puts the occurrence in the definition itself: the class is the process actually unfolding, not the pattern that explains it. It is defined by its effect, dysfunction or damage, not by its kind. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a process that is unfolding, with a named effect it produces, maintains or propagates. Ongoing bleeding from a liver laceration; fibrinolysis consuming clot in trauma; ischaemia-reperfusion injury.
 - Pathological state BCSO:0080: what holds at a time; the process is what happens over time.
-- Failure mechanism BCSO:0082: the causal structure or process that explains a failure mode. A pathological process is an occurring instance; the mechanism is the explanation of how it works.
+- Failure mechanism BCSO:0082: the causal structure or pattern that explains how a failure mode or dysfunctional state is generated, which may be a standing arrangement and need not be a process at all. A pathological process is the occurrence; the mechanism is the explanation of how it works.
 - Progression BCSO:0090: worsening of a dysfunctional process over time; a stable ongoing process is pathological without progressing.
 - Cascade BCSO:0091: a pathological process that propagates through successive parts.
 - Compensation BCSO:0065: also a process during dysfunction, but it preserves function; compensation that itself causes damage is Maladaptation BCSO:0075.
@@ -38,7 +38,7 @@ An instance is a process that is unfolding, with a named effect it produces, mai
 - `process_type`, `effect_ref` (dysfunction or damage), `mechanism_ref`, `start_time`, `rate` with unit where measurable, `scale`, `evidence_refs`.
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014 in M02).
+- is_a Process (release parent, BCSO:0014 in M02).
 - contributes to (BCSOR:025) BCSO:0080 Pathological state: bleeding contributes to haemorrhagic shock together with other causes.
 - mediated by (BCSOR:026) BCSO:0116 Mechanism: the named causal mechanism, such as vessel disruption or hyperfibrinolysis.
 - depletes (BCSOR:023) BCSO:0050 Reserve capacity: each minute of bleeding draws down volume and oxygen-carrying reserve.
@@ -79,7 +79,7 @@ Not warranted: rates are specific to each process type and are declared in the p
 A `PathologicalProcess` object with start time, rate channel and effect reference. RT11 (monitor) integrates its rate to update the deficit; RT07 links it to the mechanism hypothesis it instantiates; RT05 refuses a causal effect link with no declared model (A14). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Pathological process. An active process keeps DeficitPersists true in P002 Compensated and blocks P009 Recovered [S6, high]. [authoring judgment]
+No release predicate names Pathological process. An active process keeps DeficitPersists true in P002 Compensated and blocks P009 Recovered [S6, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a pathological process with no effect reference, refuses one with no start time, and refuses a "causes" link from the process to its effect without a declared causal model.
@@ -102,10 +102,10 @@ If stopping the declared process (for example confirmed haemostasis) leaves the 
 - S3: Kashuk JL, Moore EE et al., 1982, Major abdominal vascular trauma: a unified approach, Journal of Trauma 22(8):672 to 679, doi:10.1097/00005373-198208000-00004, PMID 6980992; verified 2026-12-18.
 - S4: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S5: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P009.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002 and P009.
 
 ## 24. Known gaps and limitations
-The definition includes "damage", which no BCSO class defines; damage and dysfunction are not the same (a scar is damage with little dysfunction). The boundary with Failure mechanism BCSO:0082 (also "a causal process") rests on occurrence versus explanation and is not stated in the frozen core.
+RC-3.0 C082 reworded this definition to "an occurring process" and Failure mechanism BCSO:0082 to the explanatory structure, so the occurrence-versus-explanation boundary is now stated in the release rather than left to this record. RC-3.0 also carries a Damage class (BCSO:0342, a Quality), so "damage" in the definition now resolves to a class; damage and dysfunction remain distinct, and under C059 damage need not impair function at all.
 Source check 2026-12-18: S2 (Brohi 2003) shows acute traumatic coagulopathy tied to injury severity on arrival, not to hypoperfusion; the field 8 claim was rewritten to the abstract's findings and the hypoperfusion mechanism marked authoring judgment.
 
 ## 25. Status and claim maturity

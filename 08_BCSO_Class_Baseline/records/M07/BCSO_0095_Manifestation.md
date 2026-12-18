@@ -14,9 +14,9 @@ links:
 # BCSO:0095 Manifestation
 
 ## 1. Identity
-ID BCSO:0095, label Manifestation, module M07 Observation & Evidence, frozen parent Dependent continuant or process.
-Frozen definition: "An observable or measurable consequence through which an underlying state, mechanism, or dysfunction is expressed."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0095, label Manifestation, module M07 Observation & Evidence, RC-3.0 parent Dependent continuant or process.
+RC-3.0 definition: "An observable or measurable consequence through which an underlying state, mechanism, or dysfunction is expressed."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dependent continuant (a pale, cool skin; a raised lactate concentration) or a process (tachycardia, falling urine flow) that inheres in the system and expresses something underneath it. The disjunctive parent fits because both kinds occur; it is not an information artifact, so the record of it is a separate class. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a real feature of the patient or system that could be observed, t
 - `bearer` (system or component), `expresses[]` (one or more state, mechanism or dysfunction references, A09), `observable_property` (BCSO:0239), `onset` and `time` or interval (A02), `scale` (whole body, organ, cell; A53).
 
 ## 6. Connections
-- is_a Dependent continuant or process (frozen parent, upper level).
+- is_a Dependent continuant or process (release parent, upper level).
 - sensed by (BCSOR:010) BCSO:0029 Sensor: baroreceptors, a pulse oximeter, or the examining clinician's hand on cool skin.
 - recorded in (BCSOR:060) BCSO:0096 Observation record: the manifestation becomes an artifact only when recorded.
 - moderated by (BCSOR:027) BCSO:0065 Compensation: baroreflex vasoconstriction keeps systolic pressure normal in class II haemorrhage, so hypotension is absent although the deficit is present.
@@ -82,7 +82,7 @@ A manifestation is an observable function y(t) = h(x(t), θ, c(t)) of latent sta
 A `Manifestation` node in RT06 (event-sourced state store), keyed to its bearer and to the states it expresses, separate from the observation records that describe it. RT05 (semantic validator) refuses to merge a manifestation with the state it expresses (A03) and keeps the expresses[] list open to several mechanisms (A09). RT11 (monitor) tracks its trend; a manifestation that normalises while reserve, burden or deficit terms remain unresolved feeds P010 ApparentRecovery rather than P009 Recovered. [authoring judgment]
 
 ## 18. Predicate roles
-- P010 ApparentRecovery(Z_t, Profile): its first conjunct, "the visible manifestation or headline function has normalized", takes this class as input; the predicate then requires Recovered(...) to be FALSE or UNKNOWN [S6, high]. The frozen source basis of P010 does not name BCSO:0095, so this binding is by role.
+- P010 ApparentRecovery(Z_t, Profile): its first conjunct, "the visible manifestation or headline function has normalized", takes this class as input; the predicate then requires Recovered(...) to be FALSE or UNKNOWN [S6, high]. The release source basis of P010 does not name BCSO:0095, so this binding is by role.
 
 ## 19. Executable check
 `validate_manifestation(m)` refuses an instance with no expresses[] reference, refuses one whose bearer is an information artifact rather than the system, and refuses to let a normal value of one manifestation set any underlying state to normal; such a state stays UNKNOWN unless other evidence decides it (A12).
@@ -105,10 +105,10 @@ If the proposed underlying state were shown to be absent while the manifestation
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock and capillary fluid exchange (chapter/page not verified); verified 2026-12-18.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Dependent continuant or process" is a disjunction with no BCSO class of its own, so the parent cannot be checked as a type. There is no frozen inverse of BCSOR:028 manifests as, so the link from a manifestation back to its source must be written on the source's record; a profile walking from evidence to mechanism has to traverse it backwards. P010 uses manifestations but its source basis names only Recovery process and Recovered state.
+Release finding (inherited from RC-2.2): the parent "Dependent continuant or process" is a disjunction with no BCSO class of its own, so the parent cannot be checked as a type. There is no frozen inverse of BCSOR:028 manifests as, so the link from a manifestation back to its source must be written on the source's record; a profile walking from evidence to mechanism has to traverse it backwards. P010 uses manifestations but its source basis names only Recovery process and Recovered state.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

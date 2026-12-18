@@ -14,9 +14,9 @@ links:
 # BCSO:0012 System architecture
 
 ## 1. Identity
-ID BCSO:0012, label System architecture, module M01 Structure & Boundary, frozen parent Information content entity.
-Frozen definition: "A representation of system elements, relations, constraints, functions, interfaces, and organizing principles."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0012, label System architecture, module M01 Structure & Boundary, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A representation of system elements, relations, constraints, functions, interfaces, and organizing principles."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact describing a system's organization. Parent Information content entity fits. [authoring judgment]
@@ -33,7 +33,7 @@ An information artifact describing a system's organization. Parent Information c
 - `system_ref`, `elements[]`, `relations[]`, `constraints[]`, `function_allocation{function: element}`, `interfaces[]`, `principles[]`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0009 Topology: series pumps with parallel organ beds.
 - has part (BCSOR:001) BCSO:0006 Interface: valves, capillary walls, autonomic synapses.
 - constrained by (BCSOR:018) BCSO:0180 Requirement: brain perfusion must be maintained.
@@ -73,7 +73,7 @@ A graph with typed nodes and edges plus a map from functions to elements and a s
 A versioned `Architecture` document linking declarations, topology, interfaces and function allocation. RT03 resolves every element it names; RT05 rejects unallocated functions; RT13 exports invariants from it for model checking; RT12 replays decisions against the architecture version in force (A35). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes an architecture as an argument; it shapes predicates indirectly by defining which state variables and functions exist.
+Not warranted: no release predicate takes an architecture as an argument; it shapes predicates indirectly by defining which state variables and functions exist.
 
 ## 19. Executable check
 `validate_architecture(A)` checks that every referenced element and connection exists and every function is allocated. It refuses an unallocated function, a dangling reference, or a missing version.

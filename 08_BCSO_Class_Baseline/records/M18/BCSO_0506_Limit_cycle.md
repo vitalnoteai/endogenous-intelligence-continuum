@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0506, label Limit cycle, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0500 Attractor, tier 2.
 Release definition (RC-3.0 draft): "An isolated closed trajectory to which neighbouring trajectories converge, producing self-sustained oscillation of fixed period and amplitude."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a closed orbit in the state space of a model, inheriting the model-object reading recorded for Attractor BCSO:0500. The rhythm it describes is a process in the world; the limit cycle is the formal object that explains why that rhythm has a preferred period and amplitude and recovers them after a disturbance. [authoring judgment]

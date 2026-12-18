@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0874, label Computational complexity, module M28 Physical, Chemical & Information Foundations, release parent System quality, tier 3.
 Release definition (RC-3.0 draft): "The growth of time, memory or energy required by an algorithm or problem as a function of input size."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of an algorithm (how its resource use grows) or of a problem (the growth for the best possible algorithm). Parent System quality fits loosely: the bearer is usually an information artefact (an algorithm, a problem specification) rather than a system, and for a physical system computing (a brain, a device) it is a quality of the computation it performs. The record keeps algorithm complexity and problem complexity as two declared readings. [authoring judgment]

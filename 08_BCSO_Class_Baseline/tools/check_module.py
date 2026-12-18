@@ -33,7 +33,7 @@ def check_record(record, classes, relations, constraints, predicates):
     row = classes[cid]
     for key in ("label", "module", "parent"):
         if fields.get(key) != row[key]:
-            problems.append(f"front matter {key} {fields.get(key)!r} != frozen {row[key]!r}")
+            problems.append(f"front matter {key} {fields.get(key)!r} != release {row[key]!r}")
     sections = record["sections"]
     if record["order"] != list(range(1, len(SECTIONS) + 1)):
         problems.append(f"section order {record['order']} != 1..{len(SECTIONS)}")
@@ -59,7 +59,7 @@ def check_record(record, classes, relations, constraints, predicates):
 
     # identity
     if 1 in sections and " ".join(row["definition"].split()) not in " ".join(sections[1][1].split()):
-        problems.append("section 1 does not quote the frozen definition verbatim")
+        problems.append("section 1 does not quote the release definition verbatim")
 
     # sources: every citation resolves, every register entry is cited, filled fact sections are grounded
     register = {m.group(1): m.group(2) for m in REGISTER_ENTRY.finditer(filled.get(SOURCES, ""))}
@@ -101,17 +101,17 @@ def check_record(record, classes, relations, constraints, predicates):
     bound_c, bound_p = split_ids(fields.get("constraints")), split_ids(fields.get("predicates"))
     for aid in bound_c:
         if aid not in constraints:
-            problems.append(f"constraint {aid} is not a frozen A-axiom")
+            problems.append(f"constraint {aid} is not an A-axiom in this release")
         elif aid not in filled.get(AXIOMS, ""):
             problems.append(f"section {AXIOMS} does not explain constraint {aid}")
     for pid in bound_p:
         if pid not in predicates:
-            problems.append(f"predicate {pid} is not a frozen UBSRL predicate")
+            problems.append(f"predicate {pid} is not a UBSRL predicate in this release")
         elif pid not in filled.get(PREDICATES, ""):
             problems.append(f"section {PREDICATES} does not give the role of predicate {pid}")
     for pid, prow in predicates.items():
         if cid in prow["source_basis"] and pid not in bound_p:
-            problems.append(f"predicate {pid} {prow['name']} names this class in its frozen source but is not bound")
+            problems.append(f"predicate {pid} {prow['name']} names this class in its source basis but is not bound")
 
     # links
     seen = set()

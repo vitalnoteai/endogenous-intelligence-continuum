@@ -14,9 +14,9 @@ links:
 # BCSO:0032 Effector
 
 ## 1. Identity
-ID BCSO:0032, label Effector, module M03 Regulation & Control, frozen parent Functional entity.
-Frozen definition: "An entity or process through which a selected control action changes system dynamics."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0032, label Effector, module M03 Regulation & Control, RC-3.0 parent Functional entity.
+RC-3.0 definition: "An entity or process through which a selected control action changes system dynamics."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A functional entity defined by carrying action into the system. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ A functional entity defined by carrying action into the system. Parent fits. [au
 - `controller_ref`, `target_variable`, `range`, `saturation`, `latency`, `resource_use`.
 
 ## 6. Connections
-- is_a Functional entity (frozen parent, upper level).
+- is_a Functional entity (release parent, upper level).
 - realized in (BCSOR:005) BCSO:0033 Control action: arteriolar smooth muscle realizes vasoconstriction.
 - draws on reserve (BCSOR:016) BCSO:0050 Reserve capacity: heart rate rise uses chronotropic reserve.
 - constrained by (BCSOR:018) BCSO:0072 Saturation: maximal heart rate and maximal vasoconstriction.
@@ -75,7 +75,7 @@ An actuator map from control signal u to a change in dynamics, often first-order
 An `Effector` node with gain, latency, saturation and resource cost. RT08 uses effector limits when planning; RT05 links each effector's saturation to Reserve capacity, so P003 StrainedCompensation can see when effectors approach limits. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Effector as a source; effector saturation reaches P003 through Saturation BCSO:0072 and Reserve capacity BCSO:0050.
+Not warranted: no release predicate names Effector as a source; effector saturation reaches P003 through Saturation BCSO:0072 and Reserve capacity BCSO:0050.
 
 ## 19. Executable check
 `declare_effector(controller, target, limits)` refuses an effector with no controller, no target variable or no saturation limits.

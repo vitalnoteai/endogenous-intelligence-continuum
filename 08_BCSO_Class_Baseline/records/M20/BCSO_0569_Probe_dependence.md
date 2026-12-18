@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0569, label Probe dependence, module M20 Pharmacodynamics & Modulation, release parent Quality.
 Release definition (RC-3.0 draft, Tier 3): "The dependence of an allosteric modulator's effect on which orthosteric ligand occupies the target."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of a modulator-target pair: the sensitivity of its cooperativity to the identity of the orthosteric ligand. It is second-order, a quality of how another quantity varies, which makes it unusual in the module and is the reason the record keeps its bearer explicit. The parent Quality fits. [authoring judgment]
@@ -111,7 +111,7 @@ If a modulator's cooperativity factors were found to be identical, within confid
 - S2: Kenakin T, 2005, New concepts in drug discovery: collateral efficacy and permissive antagonism, Nature Reviews Drug Discovery 4(11):919 to 927; cited for reported probe-dependent and sign-reversing modulator effects; pages not independently verified, graded moderate.
 - S3: Kenakin T, 2011, Functional selectivity and biased receptor signaling, Journal of Pharmacology and Experimental Therapeutics 336(2):296 to 302; cited for the need to hold the pathway fixed when attributing probe dependence; pages not independently verified.
 - S4: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162; cited for the transducer ratio and the operational form the allosteric model extends.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P012 and P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P012 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition restricts the class to allosteric modulators, but the same phenomenon occurs wherever an agent's effect depends on which other ligand is present, including an uncompetitive antagonist whose block depends on the activating agonist and a functional antagonist whose convergence depends on the opposing signal; the record keeps the definition's scope and notes that a wider class would be defensible. Second finding: probe dependence is a quality of how another quality varies, and the release has no construct for a second-order quality, so the bearer is stated in the BCSOR:117 link and in the required attributes rather than in the definition. Third: the class is the pharmacological case of Transportability assumption BCSO:0264 in M16, but no relation in this release connects an instance of a limit to the epistemic class that formalises it; BCSOR:114 realizes class runs between domains rather than within the ontology, so the connection is prose in field 3. Fourth: a null result is unrepresentable as stated, since "no probe dependence" always means "none among the probes tested"; the executable check enforces that reading because the definition does not.

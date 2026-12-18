@@ -16,9 +16,9 @@ links:
 # BCSO:0193 Care plan
 
 ## 1. Identity
-ID BCSO:0193, label Care plan, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Coordinated specification of goals, interventions, responsibilities, monitoring, contingencies, and review over a care interval."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0193, label Care plan, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Coordinated specification of goals, interventions, responsibilities, monitoring, contingencies, and review over a care interval."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A plan specification, an information content entity. Parent fits. It specifies; it does not occur. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs goals, interventions, assigned responsibilities, monitoring, c
 - `patient_ref`, `episode_ref`, `period`, `goals[]`, `activities[]` with `responsible_role`, `dependencies[]`, `monitoring[]`, `contingencies[]`, `review_at`, `author`, `status`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0192 Care goal: haemorrhage control; target pressure until then.
 - has part (BCSOR:001) BCSO:0143 Intervention sequence: haemorrhage control before definitive repair; blood products before crystalloid.
 - has part (BCSOR:001) BCSO:0154 Escalation criterion: persistent transfusion need beyond a declared volume triggers interventional radiology or return to theatre.
@@ -83,7 +83,7 @@ Plan = ⟨G, A, R, D, M, C, review⟩ where G is goals, A activities, R: A → r
 A versioned plan graph in RT06 (event-sourced state store); RT08 (planner) proposes and revises it; RT05 (semantic validator) checks goal links, roles and acyclic dependencies (A19); RT11 (monitor) turns monitoring criteria and contingencies into obligations and escalation events that must be resolved (P008). [authoring judgment]
 
 ## 18. Predicate roles
-- P008 ObligationsResolved(O_t, Profile): the plan's monitoring, review and contingency items generate obligations O_t; P008 is evaluated over them. P008's frozen source basis names Validation obligation BCSO:0211, not this class; the binding is by role, not by source [authoring judgment].
+- P008 ObligationsResolved(O_t, Profile): the plan's monitoring, review and contingency items generate obligations O_t; P008 is evaluated over them. P008's release source basis names Validation obligation BCSO:0211, not this class; the binding is by role, not by source [authoring judgment].
 
 ## 19. Executable check
 `plan_valid(p)` refuses a plan with an intervention linked to no goal, an activity with no responsible role, a cyclic dependency, or no review point.
@@ -108,7 +108,7 @@ If plans with explicit contingencies and dependencies produced no faster escalat
 - S4: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 
 ## 24. Known gaps and limitations
-The frozen definition lists six components but does not say which are necessary; this record requires goals, roles, monitoring and review. No predicate names this class although plan contingencies are a main source of obligations for P008. The massive transfusion definition varies (alternatives use units per hour), so it is graded moderate.
+The release definition lists six components but does not say which are necessary; this record requires goals, roles, monitoring and review. No predicate names this class although plan contingencies are a main source of obligations for P008. The massive transfusion definition varies (alternatives use units per hour), so it is graded moderate.
 S3 corrected 2026-12-18: massive transfusion definition changed from "10 or more red cell units in 24 h" to the ATLS 10th edition definition, more than 10 units in 24 h or more than 4 units in 1 h.
 
 ## 25. Status and claim maturity

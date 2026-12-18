@@ -108,7 +108,7 @@ If conditions detected preclinically and treated early had the same cause-specif
 - S2: Ashton HA et al. (Multicentre Aneurysm Screening Study Group), 2002, The Multicentre Aneurysm Screening Study (MASS) into the effect of abdominal aortic aneurysm screening on mortality in men: a randomised controlled trial, Lancet 360(9345):1531 to 1539.
 - S3: Welch HG and Black WC, 2010, Overdiagnosis in cancer, Journal of the National Cancer Institute 102(9):605 to 613.
 - S4: Raffle AE and Gray JAM, 2007, Screening: Evidence and Practice, Oxford University Press (page to confirm).
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
 Release finding: clinical cardiology uses "secondary prevention" for prevention of recurrence after a first event (statins, antiplatelets after myocardial infarction). Under this release that is Recurrence-prevention BCSO:0164 or Tertiary prevention BCSO:0803, so a mapping from clinical documents must not translate "secondary prevention" by label (homonym). Wanted link: BCSOR:039 BCSO:0806 Detectable preclinical phase, Tier 3 (the window the intervention exploits); Latent failure BCSO:0087 is the nearest in-scope target. The definition says "intervenes early" but not "with better outcome than later intervention"; the record makes that a necessary condition, since without it the class is screening alone.

@@ -14,9 +14,9 @@ links:
 # BCSO:0141 Dose or intensity
 
 ## 1. Identity
-ID BCSO:0141, label Dose or intensity, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Specified magnitude, rate, frequency, strength, or resource level of an intervention."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0141, label Dose or intensity, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Specified magnitude, rate, frequency, strength, or resource level of an intervention."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: the specification of how much of an intervention, not the delivered amount itself. Parent Information content entity fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance specifies quantity for one intervention: tranexamic acid 1 g over 10
 - `intervention_ref`, `dimension` (magnitude, rate, frequency, strength, resource level), `value`, `quantity_kind`, `unit`, `basis` (fixed, per kg, per m², titrated to target), `titration_rule` if titrated, `route`, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: mass for tranexamic acid, mass rate per body mass for noradrenaline.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: g, mL, micrograms/kg/min.
 - constrained by (BCSOR:018) BCSO:0152 Therapeutic window: resuscitation intensity limited to a systolic pressure of about 80 to 90 mmHg in uncontrolled bleeding.
@@ -80,7 +80,7 @@ A dose is a quantity value q = (v, k, u) with value v, quantity kind k and unit 
 A typed `Dose` value attached to each intervention. RT04 (type and unit checker) refuses doses without quantity kind and unit and refuses unit-incompatible comparisons with windows or limits (A43); RT09 (assurance kernel) refuses a dose outside its therapeutic window without an authorized exception; RT11 (monitor) records delivered dose for adequacy-of-exposure checks. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Dose or intensity. It enters P007 ActionAdmissible through the Safety and Resources terms, and adequacy of exposure is a precondition for reading nonresponse in P017 ReassessmentRequired [S6, high].
+No release predicate names Dose or intensity. It enters P007 ActionAdmissible through the Safety and Resources terms, and adequacy of exposure is a precondition for reading nonresponse in P017 ReassessmentRequired [S6, high].
 
 ## 19. Executable check
 `validate_dose(d)` refuses a dose with no unit or quantity kind, refuses a comparison with a window in incompatible units, and refuses a titrated dose with no titration rule or target.
@@ -104,7 +104,7 @@ If the declared dose dimension (for example mass per kg) did not predict exposur
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S4: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 - S5: Hébert PC et al., 1999, A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care, New England Journal of Medicine 340(6):409 to 417.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P017.
 
 ## 24. Known gaps and limitations
 The definition merges five dimensions (magnitude, rate, frequency, strength, resource level) in one class; a profile must declare which one an instance specifies, because they have different units. A target-driven intensity (resuscitate to a systolic pressure) is a titration rule rather than a magnitude and fits awkwardly. No relation separates the specified dose from the delivered dose.

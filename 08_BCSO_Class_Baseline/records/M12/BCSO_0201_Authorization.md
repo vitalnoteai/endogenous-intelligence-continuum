@@ -16,9 +16,9 @@ links:
 # BCSO:0201 Authorization
 
 ## 1. Identity
-ID BCSO:0201, label Authorization, module M12 Healthcare Lifecycle, frozen parent Decision record.
-Frozen definition: "Decision granting or denying permission for a healthcare service under policy and evidence requirements."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0201, label Authorization, module M12 Healthcare Lifecycle, RC-3.0 parent Decision record.
+RC-3.0 definition: "Decision granting or denying permission for a healthcare service under policy and evidence requirements."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A decision record: an information artifact recording a decision, its basis and its scope. Parent Decision record (BCSO:0184) fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a requested service, a deciding authority, a decision (approve
 - `request_ref`, `service_codes[]`, `patient_ref`, `requester`, `decider`, `decision` (approved, partial, denied, pended), `reason_codes[]`, `rule_refs[]` with versions, `evidence_refs[]`, `valid_from`, `valid_to`, `units_approved`, `decided_at`, `urgency` (standard, expedited), `reference_number`.
 
 ## 6. Connections
-- is_a Decision record (frozen parent, BCSO:0184).
+- is_a Decision record (release parent, BCSO:0184).
 - evaluated under (BCSOR:063) BCSO:0200 Coverage rule.
 - justified by (BCSOR:040) BCSO:0197 Medical necessity assertion.
 - authorized by (BCSOR:053) BCSO:0174 Authority: the payer's utilization management function.
@@ -82,7 +82,7 @@ Auth = ⟨request q, decision δ ∈ {approve, partial, deny, pend}, basis B = (
 A decision record in RT06 (event-sourced state store) with basis, rule versions and validity; RT09 (assurance kernel) checks decider authority and never lets a pending authorization block emergency care; RT05 (semantic validator) checks that the record cites its rule and evidence; RT11 (monitor) tracks expiry and decision deadlines. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Authorization; it can feed the Authority conjunct of P007 for payment-gated non-emergency services, but P007 concerns clinical action admissibility, not payment.
+Not warranted: no release predicate names Authorization; it can feed the Authority conjunct of P007 for payment-gated non-emergency services, but P007 concerns clinical action admissibility, not payment.
 
 ## 19. Executable check
 `authorization_valid(a, service, t)` refuses a decision with no cited rule version or decider, refuses a denial with no reason code, refuses use outside the validity window or approved units, and refuses any configuration in which a missing authorization blocks emergency screening or stabilization.
@@ -108,7 +108,7 @@ If authorization records that carry rule versions, evidence links and reasons sh
 - S5: US Department of Health and Human Services Office of Inspector General, 2022, Some Medicare Advantage organization denials of prior authorization requests raise concerns about beneficiary access to medically necessary care, OEI-09-18-00260.
 
 ## 24. Known gaps and limitations
-The frozen definition does not include "pended" or "partial" decisions, which are common; this record includes them as decision values. The frozen parent Decision record serves both clinical and payer decisions, and nothing in the registry separates payment permission from clinical permission; a profile must. CMS-0057-F applies to specified payer types and dates that must be confirmed.
+The release definition does not include "pended" or "partial" decisions, which are common; this record includes them as decision values. The release parent Decision record serves both clinical and payer decisions, and nothing in the registry separates payment permission from clinical permission; a profile must. CMS-0057-F applies to specified payer types and dates that must be confirmed.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

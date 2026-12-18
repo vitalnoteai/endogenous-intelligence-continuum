@@ -15,9 +15,9 @@ links:
 # BCSO:0197 Medical necessity assertion
 
 ## 1. Identity
-ID BCSO:0197, label Medical necessity assertion, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Claim that a service or intervention is reasonable and necessary under the applicable clinical and coverage context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0197, label Medical necessity assertion, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Claim that a service or intervention is reasonable and necessary under the applicable clinical and coverage context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A proposition with a context: it asserts that a service meets a standard of reasonableness and necessity defined jointly by clinical evidence and a coverage rule. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance needs a service, a patient context, an applicable coverage context, 
 - `service_ref`, `patient_ref`, `coverage_context` (payer, plan, rule refs, version), `asserted_by`, `evidence_refs[]`, `criteria_met[]`, `criteria_unmet_or_unknown[]`, `time`, `uncertainty`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - justified by (BCSOR:040) BCSO:0196 Clinical documentation: the ED and operative notes.
 - evaluated under (BCSOR:063) BCSO:0200 Coverage rule: the payer's inpatient admission and transfusion criteria.
 - supports claim (BCSOR:062) BCSO:0199 Claim.
@@ -80,7 +80,7 @@ Not warranted: necessity criteria are qualitative and payer-specific, with no ge
 An assertion object in RT06 (event-sourced state store) linked to evidence and a pinned rule version resolved by RT03 (ontology and profile resolver); RT05 (semantic validator) evaluates each criterion in three-valued logic and evaluates P006 for the evidence set; RT09 (assurance kernel) prevents the assertion from being generated from text that the documentation does not contain. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): the assertion is the Use; its evidence set E must meet freshness, scope, provenance and uncertainty policy before the assertion can be marked supported. The frozen source basis names Evidence set BCSO:0101, not this class; the binding is by role [authoring judgment].
+- P006 EvidenceSufficient(E, Use, Profile): the assertion is the Use; its evidence set E must meet freshness, scope, provenance and uncertainty policy before the assertion can be marked supported. The release source basis names Evidence set BCSO:0101, not this class; the binding is by role [authoring judgment].
 
 ## 19. Executable check
 `necessity_supported(a)` refuses an assertion with no coverage context or rule version, refuses to mark a criterion met without a linked documentation element, and refuses to collapse UNKNOWN criteria to met or unmet.
@@ -104,7 +104,7 @@ If three-valued criterion evaluation with linked evidence did not change denial 
 - S4: US Department of Health and Human Services Office of Inspector General, 2022, Some Medicare Advantage organization denials of prior authorization requests raise concerns about beneficiary access to medically necessary care, OEI-09-18-00260.
 
 ## 24. Known gaps and limitations
-The frozen definition binds clinical and coverage context in one assertion; in practice clinicians and payers use different standards, and a profile must say which rule set governs. No frozen relation expresses "meets criterion" for administrative rules; evaluated under is used. The OIG report is US-specific.
+The release definition binds clinical and coverage context in one assertion; in practice clinicians and payers use different standards, and a profile must say which rule set governs. No release relation expresses "meets criterion" for administrative rules; evaluated under is used. The OIG report is US-specific.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

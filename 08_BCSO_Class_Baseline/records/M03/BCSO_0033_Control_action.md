@@ -14,9 +14,9 @@ links:
 # BCSO:0033 Control action
 
 ## 1. Identity
-ID BCSO:0033, label Control action, module M03 Regulation & Control, frozen parent Process.
-Frozen definition: "An action generated or selected to influence a regulated variable or system trajectory."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0033, label Control action, module M03 Regulation & Control, RC-3.0 parent Process.
+RC-3.0 definition: "An action generated or selected to influence a regulated variable or system trajectory."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, selected rather than spontaneous. Parent Process fits. [authoring judgment]
@@ -34,7 +34,7 @@ A process, selected rather than spontaneous. Parent Process fits. [authoring jud
 - `controller_ref`, `effector_ref`, `target_variable`, `magnitude`, `time`, `expected_response`.
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - targets (BCSOR:039) BCSO:0027 Regulated variable: vasoconstriction targets arterial pressure.
 - expected to produce (BCSOR:046) BCSO:0147 Expected response: a rise in total peripheral resistance holding MAP.
 - acts through (BCSOR:013) BCSO:0032 Effector: arteriolar smooth muscle.
@@ -74,7 +74,7 @@ A control input u(t) entering dx/dt = f(x, u). [S6, high]
 An `Action` event with target, effector, expected response and monitoring criterion (A16). RT08 proposes actions, RT09 authorizes or blocks, RT10 executes or recommends, RT11 watches for the expected response and raises a reassessment obligation on nonresponse (P017). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Control action as a source; P007 ActionAdmissible and P018 MechanismMatched take interventions (M09) as their action arguments, which clinical control actions instantiate.
+Not warranted: no release predicate names Control action as a source; P007 ActionAdmissible and P018 MechanismMatched take interventions (M09) as their action arguments, which clinical control actions instantiate.
 
 ## 19. Executable check
 `declare_action(controller, effector, target, expected_response, monitor)` refuses an action without a target, an expected response or a monitoring criterion (A16).
@@ -99,7 +99,7 @@ If the regulated variable's course is the same with and without the action, the 
 - S6: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
-The frozen registry has both Control action (M03) and Intervention (M09) without a declared relation between them; the record treats clinical interventions as control actions of the care system.
+The release registry has both Control action (M03) and Intervention (M09) without a declared relation between them; the record treats clinical interventions as control actions of the care system.
 Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity

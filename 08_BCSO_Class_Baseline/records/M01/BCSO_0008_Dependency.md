@@ -14,9 +14,9 @@ links:
 # BCSO:0008 Dependency
 
 ## 1. Identity
-ID BCSO:0008, label Dependency, module M01 Structure & Boundary, frozen parent Relational entity.
-Frozen definition: "A relation in which realization of one function, state, or process requires another entity, resource, condition, or process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0008, label Dependency, module M01 Structure & Boundary, RC-3.0 parent Relational entity.
+RC-3.0 definition: "A relation in which realization of one function, state, or process requires another entity, resource, condition, or process."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A directed relational entity: one side requires the other. Parent Relational entity fits. [authoring judgment]
@@ -35,7 +35,7 @@ A directed relational entity: one side requires the other. Parent Relational ent
 - `dependent`, `required`, `requirement_type`, `redundancy` (number of alternative suppliers), `scale`.
 
 ## 6. Connections
-- is_a Relational entity (frozen parent, upper level).
+- is_a Relational entity (release parent, upper level).
 - consumes (BCSOR:015) BCSO:0046 Resource: tissue function depends on oxygen supply.
 - contributes to (BCSOR:025) BCSO:0091 Cascade: chained dependencies carry failure from one organ to the next.
 - moderated by (BCSOR:027) BCSO:0281 Redundancy: dual blood supply weakens the dependency of liver tissue on one vessel.
@@ -76,7 +76,7 @@ A directed graph of necessity; its transitive closure gives failure propagation 
 A directed `Dependency` edge `{dependent, required, type, redundancy}` in the runtime graph. RT08 (planner) traverses dependencies to find what an intervention must restore first; RT09 can block an action that removes a requirement of a protected function. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a dependency directly; P005 ReserveAdequate and P001 Viable are affected through the resources and functions the dependency links.
+Not warranted: no release predicate takes a dependency directly; P005 ReserveAdequate and P001 Viable are affected through the resources and functions the dependency links.
 
 ## 19. Executable check
 `dependency_closure(graph)` computes transitive closure and flags cycles and nodes with redundancy 0. It refuses a dependency missing its dependent, its requirement or its type.
@@ -98,7 +98,7 @@ Remove the required entity. If the dependent continues unchanged across the hori
 - S3: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
 
 ## 24. Known gaps and limitations
-Strength of dependence (partial versus total) is not in the frozen definition.
+Strength of dependence (partial versus total) is not in the release definition.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

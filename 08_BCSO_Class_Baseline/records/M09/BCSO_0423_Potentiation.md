@@ -96,7 +96,7 @@ If clavulanic acid did not lower the amoxicillin concentration needed to inhibit
 - A39 Model-error allowance: "inert alone" is a model assumption that may fail on other endpoints.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0423.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0423.
 - S2: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on penicillins and beta-lactamase inhibitors, renal drug excretion, and adrenocorticosteroids; edition and page to confirm.
 - S3: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S4: Venkatesh B, Finfer S, Cohen J et al., 2018, Adjunctive glucocorticoid therapy in patients with septic shock, New England Journal of Medicine 378(9):797 to 808.

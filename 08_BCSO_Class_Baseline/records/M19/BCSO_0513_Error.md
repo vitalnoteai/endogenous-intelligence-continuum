@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0513, label Error, module M19 Safety, Security & Adversarial Systems, release parent BCSO:0014 Process, tier 1.
 Release definition (RC-3.0 draft): "An action or omission that fails to achieve its intended outcome because of faulty execution (slip, lapse) or an inadequate plan (mistake)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process (an action, or the omission of a planned action) by an agent, classified by its relation to an intention and a plan. Parent Process BCSO:0014 fits actions; an omission is the non-occurrence of a process, which Process covers only if omissions are reified (field 24). [authoring judgment]

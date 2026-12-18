@@ -14,9 +14,9 @@ links:
 # BCSO:0031 Controller
 
 ## 1. Identity
-ID BCSO:0031, label Controller, module M03 Regulation & Control, frozen parent Functional entity.
-Frozen definition: "An entity or process that selects regulatory action based on targets, estimated state, constraints, and control policy."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0031, label Controller, module M03 Regulation & Control, RC-3.0 parent Functional entity.
+RC-3.0 definition: "An entity or process that selects regulatory action based on targets, estimated state, constraints, and control policy."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A functional entity defined by selecting action. Parent fits. [authoring judgment]
@@ -36,7 +36,7 @@ A functional entity defined by selecting action. Parent fits. [authoring judgmen
 - `inputs` (reference, estimate), `policy_ref`, `output_range` (saturation limits), `effectors[]`, `authority` where the controller is an agent (A25).
 
 ## 6. Connections
-- is_a Functional entity (frozen parent, upper level).
+- is_a Functional entity (release parent, upper level).
 - acts through (BCSOR:013) BCSO:0032 Effector: medullary output acts through sympathetic and vagal efferents.
 - uses decision rule (BCSOR:093) BCSO:0273 Decision rule: increase sympathetic outflow when baroreceptor firing falls.
 - constrained by (BCSOR:018) BCSO:0048 Capacity: sympathetic outflow saturates.
@@ -77,7 +77,7 @@ A map u = C(r, x̂, constraints) with saturation u_min ≤ u ≤ u_max; for the 
 A `Controller` node in the runtime loop graph with policy, inputs, saturation limits and authority. RT08 (planner) is the runtime's own controller for candidate actions; RT09 gates any action it selects (A25, A32); RT05 refuses to infer success from controller output (A05). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Controller; its outputs affect P003 through ControlEffortAboveBaseline and P007 ActionAdmissible through the actions it proposes.
+Not warranted: no release predicate names Controller; its outputs affect P003 through ControlEffortAboveBaseline and P007 ActionAdmissible through the actions it proposes.
 
 ## 19. Executable check
 `declare_controller(inputs, policy, limits, effectors)` refuses a controller with no policy, no effectors or no saturation limits, and refuses an agent-controller without declared authority.

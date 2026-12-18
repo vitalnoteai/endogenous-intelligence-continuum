@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0502, label Critical slowing down, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0095 Manifestation, tier 2.
 Release definition (RC-3.0 draft): "Increased recovery time, variance and autocorrelation of fluctuations as a system approaches a bifurcation or tipping point."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A manifestation, as the release parent states: an observable pattern in the fluctuations of a system, produced by an underlying change in the dynamics (the dominant eigenvalue approaching zero). It is not the loss of stability itself, and it is not the statistic used to detect it; keeping the manifestation, the mechanism and the estimator apart is what makes the false-positive problem in field 9 statable. [authoring judgment]

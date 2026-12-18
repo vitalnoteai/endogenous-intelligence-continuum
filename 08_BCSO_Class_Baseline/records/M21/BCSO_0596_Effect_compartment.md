@@ -19,7 +19,7 @@ Definition: "Hypothetical compartment of negligible volume linked to the referen
 Development record. RC-3.0 draft definition controls.
 
 ## 2. Ontological category
-A model element (information content entity): a hypothetical compartment with no mass of its own. The frozen parent Compartment (BCSO:0301), a subtype of Subsystem, is a bounded material region; the fit is poor, since the definition itself says "hypothetical". [authoring judgment]
+A model element (information content entity): a hypothetical compartment with no mass of its own. The release parent Compartment (BCSO:0301), a subtype of Subsystem, is a bounded material region; the fit is poor, since the definition itself says "hypothetical". [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the effect compartment of one PK/PD model for one agent and effect: the effect site for d-tubocurarine neuromuscular block, with its ke0.

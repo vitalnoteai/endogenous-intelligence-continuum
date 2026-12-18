@@ -28,7 +28,7 @@ An instance terminates a specific defense response at a specific site: neutrophi
 - Repair BCSO:0747: rebuilds structure. Resolution clears the response. A site can be resolved and unrepaired, or repairing under unresolved inflammation, which is how fibrosis arises [S2, high].
 - Recovery process BCSO:0157: restores function. Resolution removes the response that was impairing it.
 - Containment BCSO:0296: holds the threat. Resolution is what follows successful containment.
-- Stabilization BCSO:0156: arrest of deterioration, which may occur with the response still fully active.
+- Stabilized state BCSO:0156: arrest of deterioration, which may occur with the response still fully active.
 - Remission BCSO:0158: a clinical state of absent disease activity; resolution is the mechanism at the site.
 - Passive decay of a signal is not resolution: the test is whether blocking the pro-resolving programme prolongs the response.
 

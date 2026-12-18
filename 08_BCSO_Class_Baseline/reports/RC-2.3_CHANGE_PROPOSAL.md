@@ -1,3 +1,9 @@
+> Applied. RC-2.2 was released from frozen status on 2026-12-18 and these changes were carried into the
+> canonical RC-3.0 release: 88 applied, 34 already satisfied by classes or relations the release adds, and
+> 12 deferred with the reason on the record. See release/RC-3.0/CHANGES_FROM_RC2.2.csv for what each one did,
+> release/RC-3.0/source/rc23_applied.csv for how it was applied, and release/RC-3.0/change_accounting.json
+> for the item-by-item accounting. This file is kept as the original analysis.
+
 # BCSO-UBSRL RC-2.3 change proposal (draft)
 
 Status: proposal only. RC-2.2 (`frozen_core/`) is frozen and is not edited. Machine-readable companion: `reports/rc23_changes.csv` (one row per change, same IDs).

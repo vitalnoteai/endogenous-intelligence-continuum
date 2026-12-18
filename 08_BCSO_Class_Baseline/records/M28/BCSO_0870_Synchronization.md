@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0870, label Synchronization, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0279 Coupling, tier 2.
 Release definition (RC-3.0 draft): "Adjustment of the rhythms of coupled or driven oscillators into a stable phase or frequency relation, including entrainment by an external periodic signal."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 The definition reads as a process ("adjustment"), while the parent Coupling BCSO:0279 is a relational entity. The record treats synchronization as the coupling relation in its locked state together with the process of reaching it; profiles must declare which is meant (field 24). [authoring judgment]

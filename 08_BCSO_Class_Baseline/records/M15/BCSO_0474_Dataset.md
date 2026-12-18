@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0474, label Dataset, module M15 Measurement, Quantity & Data Semantics, release parent Information content entity (upper level), tier 1.
 Release definition (RC-3.0 draft): "An information content entity comprising a structured collection of records with declared schema, provenance, population and role (development, validation, test)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a collection of records with metadata. Parent Information content entity fits. The role (development, validation, test) is not intrinsic; the same dataset can be development data for one model and test data for another, so role is held relative to an analysis (field 24). [authoring judgment]

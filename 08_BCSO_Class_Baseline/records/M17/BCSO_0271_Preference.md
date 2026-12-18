@@ -15,9 +15,9 @@ links:
 # BCSO:0271 Preference
 
 ## 1. Identity
-ID BCSO:0271, label Preference, module M17 Decision, Objective & Value Semantics, frozen parent Information content entity.
-Frozen definition: "A stakeholder- or policy-linked ordering or choice among outcomes, interventions, or trade-offs."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0271, label Preference, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A stakeholder- or policy-linked ordering or choice among outcomes, interventions, or trade-offs."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a recorded ordering or choice attributed to a stakeholder or policy. The mental state of preferring is not modelled; what the system holds is the declared or elicited ordering. Parent Information content entity fits. [authoring judgment]
@@ -26,7 +26,7 @@ An information content entity: a recorded ordering or choice attributed to a sta
 An instance names its holder (patient, proxy, clinician, institution or policy), the options ordered, the ordering or choice, and how it was obtained. A Jehovah's Witness patient's documented refusal of allogeneic blood components is one.
 - Utility BCSO:0267: a numerical or ordered representation of preference. A preference can exist without a utility (an ordering with no numbers, or one that violates the representation axioms).
 - Objective BCSO:0266: what a decision process is declared to pursue. A preference informs which objectives are adopted and in which order, but it is held by a stakeholder, not by the process.
-- Risk tolerance BCSO:0272: an attitude toward uncertainty and consequence; a specific kind of preference about gambles that the frozen core gives its own class.
+- Risk tolerance BCSO:0272: an attitude toward uncertainty and consequence; a specific kind of preference about gambles that the RC-2.2 core, carried into RC-3.0 gives its own class.
 - Policy BCSO:0179: a governance artifact. A policy may hold a preference (BCSOR:091 runs from agent, role or policy), but the policy is the holder, not the preference.
 
 ## 4. Necessary conditions
@@ -38,7 +38,7 @@ An instance names its holder (patient, proxy, clinician, institution or policy),
 - `holder_ref` (agent, role or policy), `option_set_ref`, `ordering` or `choice`, `strength` where elicited, `elicitation_method` or source (stated, documented, proxy, inferred), `capacity_status` of the holder at the time where relevant, `scope` (which decisions it applies to), `time`, `review_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0267 Utility: a time trade-off turns a ranking of disability states into utilities.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: patient and family disagree; a declared rule (patient's own stated wish first, then a legally recognized proxy) combines them, not an average.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: stated by the patient on admission, witnessed, or inferred by a proxy.
@@ -80,7 +80,7 @@ Not warranted: a preference is an ordering specific to a holder and decision, so
 A `Preference` record linked to a holder and an option set, with provenance and scope. RT09 treats a valid refusal of a specific intervention as a hard block on that intervention for that patient, not as a weight; RT05 uses graded preferences in option ranking; RT12 records which preferences were consulted. The runtime refuses to aggregate preferences of different holders without a declared rule and authority (A52), and reports unknown preferences as UNKNOWN (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names preference in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names preference in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
 `validate_preference(p)` confirms a holder, option set, ordering or choice, provenance and date. It refuses a preference with no holder, refuses to apply a preference outside its declared scope without review, and refuses to merge preferences from several holders without a declared aggregation rule.
@@ -106,7 +106,7 @@ If recording holder, provenance and scope of preferences did not change how ofte
 - S5: Mas-Colell A, Whinston MD and Green JR, Microeconomic Theory, 1995, Oxford University Press, New York, chapter 1 (page not verified; existence and date confirmed through a 1996 review, Estudios económicos, doi:10.52292/j.estudecon.1996.463; chapter content not web-checked); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:091 has preference runs from holder to preference, but there is no inverse "held by", so a preference record cannot name its holder by a link and carries it as an attribute. A refusal of treatment acts as a hard constraint, yet Preference is not a Requirement or Contraindication in the frozen hierarchy; profiles must say when a preference becomes a block. Capacity and legal validity of a refusal are jurisdiction-specific and not modelled here.
+Release finding (inherited from RC-2.2): BCSOR:091 has preference runs from holder to preference, but there is no inverse "held by", so a preference record cannot name its holder by a link and carries it as an attribute. A refusal of treatment acts as a hard constraint, yet Preference is not a Requirement or Contraindication in the frozen hierarchy; profiles must say when a preference becomes a block. Capacity and legal validity of a refusal are jurisdiction-specific and not modelled here.
 Source check 2026-12-18: field 15 cited S5 chapter 1 for utility representation on countable sets; that chapter, as recalled and not yet web-checked, states the result for finite sets, so the S5 claim was narrowed to finite sets and the countable extension marked authoring judgment.
 
 ## 25. Status and claim maturity

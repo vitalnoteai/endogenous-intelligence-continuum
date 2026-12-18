@@ -13,9 +13,9 @@ links:
 # BCSO:0227 Latency
 
 ## 1. Identity
-ID BCSO:0227, label Latency, module M14 Temporal Semantics, frozen parent Temporal specification.
-Frozen definition: "Delay between an initiating event/action and a defined manifestation or response."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0227, label Latency, module M14 Temporal Semantics, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Delay between an initiating event/action and a defined manifestation or response."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal specification: an interval with a defined start event and a defined end manifestation. Parent Temporal specification fits. It may be expected (specified in advance) or observed. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the initiating event or action, the response and its onset cri
 - `initiator_ref`, `response_ref`, `response_onset_criterion`, `value` or `range`, `unit`, `expected` or `observed`, `basis`.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - ends at (BCSOR:069) BCSO:0220 Onset: the onset of the response, under its stated criterion.
 - part of (BCSOR:001) BCSO:0147 Expected response: an expected response needs a time window to be judged (P017).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: seconds, minutes, hours.
@@ -76,7 +76,7 @@ Observed: L = t_response_onset − t_initiator. Model: pure delay y(t) = u(t −
 A `Latency` value {initiator_ref, response_ref, criterion, value or range, unit, expected or observed}. RT05 uses expected latency to open and close the response window for P017; RT07 holds the differential open until the window closes; RT11 schedules reassessment obligations at window end. [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): a response "outside the expected temporal window" reopens the differential; this class supplies that window's opening delay. P017's frozen source basis does not name Latency; bound by the author.
+- P017 ReassessmentRequired(response, window, Profile): a response "outside the expected temporal window" reopens the differential; this class supplies that window's opening delay. P017's release source basis does not name Latency; bound by the author.
 
 ## 19. Executable check
 `validate_latency(l)` requires an initiator, a response with onset criterion, and a unit. It refuses a negative latency (response before initiator) as an attribution to that initiator, and refuses to declare nonresponse before the expected latency window has closed.
@@ -100,7 +100,7 @@ If nonresponse declared before the expected latency predicted true nonresponse a
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771), 1096 to 1101.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:071 has latency is used by six other records with this class as target, but there is no relation for the window of expected response, so P017's "expected temporal window" is represented here by authorial binding. The tranexamic acid window is a time-from-onset limit rather than a latency in the strict sense; it is cited in fields 9 and 13 only, not as a latency parameter.
+Release finding (inherited from RC-2.2): BCSOR:071 has latency is used by six other records with this class as target, but there is no relation for the window of expected response, so P017's "expected temporal window" is represented here by authorial binding. The tranexamic acid window is a time-from-onset limit rather than a latency in the strict sense; it is cited in fields 9 and 13 only, not as a latency parameter.
 Source check 2026-12-18: the reassessment rule in field 12 is not a Guyton and Hall (S2) statement; the S2 citation there was dropped.
 
 ## 25. Status and claim maturity

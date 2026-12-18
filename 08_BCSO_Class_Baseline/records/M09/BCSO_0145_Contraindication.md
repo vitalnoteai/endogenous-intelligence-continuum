@@ -15,9 +15,9 @@ links:
 # BCSO:0145 Contraindication
 
 ## 1. Identity
-ID BCSO:0145, label Contraindication, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Condition under which an intervention is prohibited, discouraged, or requires exceptional justification because expected harm or invalidity exceeds tolerance."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0145, label Contraindication, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Condition under which an intervention is prohibited, discouraged, or requires exceptional justification because expected harm or invalidity exceeds tolerance."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared rule linking a condition to an intervention, with a strength (hard or relative). Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance links a condition to an intervention with a strength: permissive hyp
 - `intervention_ref`, `condition` (expression over state), `strength` (hard, relative), `hazard_ref`, `rationale`, `exception_rule_ref`, `source` with version, `evaluation` (TRUE, FALSE, UNKNOWN) with time.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has hazard (BCSOR:098) BCSO:0288 Hazard: secondary brain injury from low cerebral perfusion under permissive hypotension.
 - constrained by (BCSOR:018) BCSO:0272 Risk tolerance: the profile's tolerance decides when expected harm counts as excessive.
 - overridden by (BCSOR:056) BCSO:0176 Override: an authorized clinician can proceed with justification recorded.
@@ -81,7 +81,7 @@ A rule κ = (a, C, s, h) with condition C over state, strength s ∈ {hard, rela
 A `Contraindication` rule attached to an intervention type and evaluated per patient. RT09 (assurance kernel) evaluates the NOT HardContraindication conjunct of P007 and refuses action under an active hard contraindication unless an authorized override exists; relative contraindications require a recorded justification. RT06 (event-sourced state store) records evaluation and any override with actor and time (A26). [authoring judgment]
 
 ## 18. Predicate roles
-- P007 ActionAdmissible(a, Z_t): this class supplies the NOT HardContraindication(a, Z_t) conjunct [S4, high]. P007's frozen source names BCSO:0133, BCSO:0174 and BCSO:0181, not this class; it is bound here because the conjunct reads it.
+- P007 ActionAdmissible(a, Z_t): this class supplies the NOT HardContraindication(a, Z_t) conjunct [S4, high]. P007's release source names BCSO:0133, BCSO:0174 and BCSO:0181, not this class; it is bound here because the conjunct reads it.
 - P016 SafeAbstentionRequired applies when the contraindicating condition is UNKNOWN and no safe exception exists [S4, high].
 
 ## 19. Executable check
@@ -104,10 +104,10 @@ If patients given an intervention despite a declared contraindication had no mor
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P016.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P016.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: P007 does not name this class in its source basis, though its HardContraindication term depends on it. The definition covers "prohibited, discouraged, or requires exceptional justification", three strengths; only "hard" is named by A18 and P007, so a profile must map the three strengths to hard and relative. BCSOR:092 has risk tolerance is typed from agents or policies, so BCSOR:018 constrained by is used instead to reach risk tolerance.
+Finding for the RC-2.2 core, carried into RC-3.0: P007 does not name this class in its source basis, though its HardContraindication term depends on it. The definition covers "prohibited, discouraged, or requires exceptional justification", three strengths; only "hard" is named by A18 and P007, so a profile must map the three strengths to hard and relative. BCSOR:092 has risk tolerance is typed from agents or policies, so BCSOR:018 constrained by is used instead to reach risk tolerance.
 Source check 2026-12-18: ATLS (S2) states only that beta-blockers and calcium channel blockers alter the haemodynamic response to haemorrhage; the claim that suppressing tachycardia precipitates collapse is now authoring judgment.
 
 ## 25. Status and claim maturity

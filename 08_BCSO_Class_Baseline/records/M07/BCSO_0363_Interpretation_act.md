@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0363, label Interpretation act, module M07 Observation & Evidence, release parent Process (upper level), tier 2.
 Release definition (RC-3.0 draft): "A process that converts an observation record into one or more findings by applying a declared knowledge base, reference and reader to the recorded data."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process with an information artifact as input and findings as output. Parent Process fits. It is distinct from acquisition: the same ECG can be read many times by different readers. [authoring judgment]

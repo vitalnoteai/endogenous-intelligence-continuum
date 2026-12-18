@@ -14,9 +14,9 @@ links:
 # BCSO:0258 Selection mechanism
 
 ## 1. Identity
-ID BCSO:0258, label Selection mechanism, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Mechanism.
-Frozen definition: "A mechanism governing inclusion, observation, censoring, missingness, or analysis selection that can alter inference."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0258, label Selection mechanism, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Mechanism.
+RC-3.0 definition: "A mechanism governing inclusion, observation, censoring, missingness, or analysis selection that can alter inference."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process or relational structure: the causal process by which units, measurements or time points enter (or leave) the analysed data. Parent Mechanism fits: it is a causally organized set of entities and activities producing a phenomenon (the selected dataset) [S1, high].
@@ -38,7 +38,7 @@ An instance is any process that decides which units or values are in the analysi
 - `process_description`, `selection_indicator` (S), `depends_on[]` (variables affecting S), `stage` (inclusion, observation, censoring, analysis), `missingness_class` (MCAR, MAR, MNAR, unknown), `handling` (weighting, imputation, sensitivity analysis, none), provenance (A13).
 
 ## 6. Connections
-- is_a Mechanism BCSO:0116 (frozen parent).
+- is_a Mechanism BCSO:0116 (release parent).
 - part of (BCSOR:001) BCSO:0112 Data-generating process: selection is part of how the data came to be.
 - contributes to (BCSOR:025) BCSO:0108 Bias: selection bias.
 - contributes to (BCSOR:025) BCSO:0105 Missingness: censoring and selective measurement produce absent values.
@@ -79,7 +79,7 @@ Not warranted: selection fractions and dependence strengths are specific to each
 A `SelectionMechanism` node in the causal model with an explicit S indicator. RT05 refuses to label an estimate generalizable to a target population when an outcome-dependent selection is declared without weighting or sensitivity analysis; RT06 and the provenance store keep the inclusion flow so selection is reconstructable (A13). Missing values produced by selection are stored as UNKNOWN with the mechanism attached, never imputed as normal (A12). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0258. P006 EvidenceSufficient can require, by profile, that the selection mechanism of causal evidence be declared and handled; the mechanism is not an argument of the predicate. [authoring judgment]
+No release predicate names BCSO:0258. P006 EvidenceSufficient can require, by profile, that the selection mechanism of causal evidence be declared and handled; the mechanism is not an argument of the predicate. [authoring judgment]
 
 ## 19. Executable check
 `check_selection(estimate)` refuses to mark an estimate as applying to the target population when the declared selection depends on the outcome or its causes and no weighting or sensitivity analysis is attached; refuses complete-case analysis labelled MCAR without supporting checks; returns UNKNOWN when the selection mechanism is undeclared.
@@ -107,7 +107,7 @@ If estimates from survivor-selected haemorrhage registries matched randomized or
 - S6: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 21, Sample Ratio Mismatch and Other Trust-Related Guardrail Metrics (starts p. 219). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition merges sampling-by-design, censoring, missingness and analysis restriction into one class; profiles may need subclasses. Selection mechanism is in M16 while Missingness BCSO:0105 and Data-generating process BCSO:0112 are in M07, so their records should cross-reference this one. Relation wished: "selects on" from a selection mechanism to a variable.
+Release finding (inherited from RC-2.2): the definition merges sampling-by-design, censoring, missingness and analysis restriction into one class; profiles may need subclasses. Selection mechanism is in M16 while Missingness BCSO:0105 and Data-generating process BCSO:0112 are in M07, so their records should cross-reference this one. Relation wished: "selects on" from a selection mechanism to a variable.
 Source check 2026-12-18: the statement that early deaths were "mostly from exsanguination" is not in the Snyder 2009 abstract (S2) and was removed; it is replaced by the abstract's timing figures.
 
 ## 25. Status and claim maturity

@@ -24,7 +24,7 @@ A system state, time-indexed, conditional on an ongoing intervention. Parent BCS
 ## 3. Scope and distinctions
 An instance names the condition, the regulated variable and target range, the intervention holding it, and the interval. Treated hypertension at target on antihypertensives; type 2 diabetes with HbA1c below 7 percent on glucose-lowering drugs [S1, high]; septic shock with MAP held at 65 mmHg only while noradrenaline runs [S2, high].
 - Remission BCSO:0158: the variable stays in range after the intervention stops. Type 2 diabetes remission requires HbA1c below 6.5 percent at least 3 months after stopping glucose-lowering drugs [S3, high]; the same HbA1c on drugs is a controlled state. Test: is the intervention still running?
-- Stabilization BCSO:0156: an acute halt in deterioration; it may or may not depend on ongoing intervention.
+- Stabilized state BCSO:0156: an acute halt in deterioration; it may or may not depend on ongoing intervention.
 - Support dependence BCSO:0440: withdrawal causes decompensation (loss of viability or function); in a controlled state withdrawal returns the variable out of range, which may be harmless in the short term (blood pressure) or dangerous (MAP in shock). A state can be both.
 - Recovered state BCSO:0235: requires persistence without the intervention (A22, A47).
 

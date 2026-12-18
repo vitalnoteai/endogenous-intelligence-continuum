@@ -14,30 +14,30 @@ links:
 # BCSO:0281 Redundancy
 
 ## 1. Identity
-ID BCSO:0281, label Redundancy, module M18 Multiscale, Network & Regime Dynamics, frozen parent System quality.
-Frozen definition: "Availability of multiple sufficiently substitutable components or pathways capable of supporting the same required function."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0281, label Redundancy, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent System quality.
+RC-3.0 definition: "Availability of multiple sufficiently substitutable components or pathways of the same kind and mechanism capable of supporting the same required function, under a substitutability test declared by the domain profile."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional quality of a system relative to a required function: how many sufficiently substitutable supports it has. Parent System quality fits. [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance names a required function, the set of substitutable components or pathways, the criterion for "sufficiently substitutable", and the number that can fail before the function is lost. Paired kidneys, the dual blood supply of the liver, and two large-bore intravenous lines in a trauma patient are instances.
-- Degeneracy BCSO:0282: structurally different supports with overlapping function. Redundancy is usually like-for-like. Test: are the supports of the same kind and mechanism? If yes, redundancy; if different mechanisms reach the same function, degeneracy.
+An instance names a required function, the set of substitutable components or pathways of the same kind and mechanism, the substitutability test the domain profile declares, and the number that can fail before the function is lost. Paired kidneys, the dual blood supply of the liver, and two large-bore intravenous lines in a trauma patient are instances.
+- Degeneracy BCSO:0282: structurally different supports with overlapping function. Redundancy requires supports of the same kind and mechanism. Test: are the supports of the same kind and mechanism? If yes, redundancy; if different mechanisms reach the same function, degeneracy.
 - Reserve capacity BCSO:0050: spare capability beyond demand, which may sit in a single component; redundancy needs more than one support.
 - Slack BCSO:0059: unused margin; redundant components can be fully loaded.
 - Robustness BCSO:0044: the outcome redundancy contributes to.
 
 ## 4. Necessary conditions
 - A named required function.
-- Two or more supports for it. One support, however large, is not redundancy.
+- Two or more supports for it, of the same kind and mechanism. One support, however large, is not redundancy, and supports that reach the function by different mechanisms are degeneracy BCSO:0282.
 - Each support, alone or in a declared subset, sufficient to keep the function within its target. If every support is needed, the system is not redundant.
 
 ## 5. Required attributes
-- `function_ref`, `supports[]`, `substitutability_criterion`, `k_of_n` (how many of n are needed), `common_cause_groups[]`, `scale` (A53), `access_route` and `switchover_time` (A55), `time`.
+- `function_ref`, `supports[]`, `substitutability_criterion` (the test declared by the domain profile), `k_of_n` (how many of n are needed), `common_cause_groups[]`, `scale` (A53), `access_route` and `switchover_time` (A55), `time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent).
+- is_a System quality (release parent).
 - contributes to (BCSOR:025) BCSO:0044 Robustness: one kidney sustains excretory function after loss of the other.
 - moderated by (BCSOR:027) BCSO:0092 Common-cause failure: hypotension underperfuses both kidneys at once, so paired kidneys give no protection against shock-induced acute kidney injury.
 - contributes to (BCSOR:025) BCSO:0283 Network reserve: two venous access routes give two delivery paths for blood products.
@@ -79,10 +79,10 @@ For n independent supports each available with probability p and k needed, the p
 A `Redundancy` record `{function_ref, supports, k_of_n, substitutability_criterion, common_cause_groups, switchover_time, scale}`. RT05 (semantic validator) refuses to count supports that share a common-cause group as independent. RT11 (monitor) raises an obligation when the number of functioning supports falls to k, even though the function is still met. RT09 (assurance kernel) can block an action that would disable the last spare. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Redundancy in its frozen source; it feeds robustness and reserve reasoning that predicates read indirectly.
+Not warranted: no UBSRL predicate names Redundancy in its release source; it feeds robustness and reserve reasoning that predicates read indirectly.
 
 ## 19. Executable check
-`redundancy(function)` refuses to report n > k when supports share an undeclared common cause, refuses a substitute that has not been shown sufficient for the function, and refuses a redundancy count with no named function.
+`redundancy(function)` refuses to report n > k when supports share an undeclared common cause, refuses a substitute that has not been shown sufficient for the function under the profile's declared substitutability test, refuses a support whose kind or mechanism differs from the others (that is degeneracy BCSO:0282), and refuses a redundancy count with no named function.
 
 ## 20. Falsifier
 If, after loss of one declared support, the function left its target in most cases at the stated demand, the supports were not sufficiently substitutable and the redundancy claim is wrong.
@@ -104,7 +104,7 @@ If, after loss of one declared support, the function left its target in most cas
 - S4: International Electrotechnical Commission, IEC 61508-6:2010 (edition 2.0), Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3, annex on common-cause failure; annex and page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-"Sufficiently substitutable" has no threshold in the frozen definition, so the redundancy count depends on a profile criterion. The boundary with Degeneracy BCSO:0282 is a matter of degree of structural similarity. The frozen core has no relation for "defeated by" a common cause; moderated by is used.
+RC-3.0 C071 requires substitutes of the same kind and mechanism and names the domain profile as the place where the substitutability test is declared, so the boundary with Degeneracy BCSO:0282 no longer rests on degree of structural similarity alone. The release still sets no threshold for "sufficiently substitutable", so the redundancy count depends on the profile test. The RC-2.2 core, carried into RC-3.0 has no relation for "defeated by" a common cause; moderated by is used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

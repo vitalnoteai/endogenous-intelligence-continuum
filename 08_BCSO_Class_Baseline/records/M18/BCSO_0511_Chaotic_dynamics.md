@@ -110,7 +110,7 @@ If a series classified here as chaotic were indistinguishable from phase-randomi
 - A12 Uncertainty explicitness: exponent and dimension estimates carry intervals, and an untestable determinism claim is UNKNOWN rather than TRUE.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0511.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0511.
 - S2: Strogatz SH, 2015, Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering, 2nd edition, Westview Press; chapters on the logistic map, the Lorenz equations and Lyapunov exponents; page to confirm.
 - S3: Goldberger AL, Amaral LAN, Hausdorff JM, Ivanov PC, Peng CK and Stanley HE, 2002, Fractal dynamics in physiology: alterations with disease and aging, Proceedings of the National Academy of Sciences 99(suppl 1):2466 to 2472.
 - S4: Glass L, 2001, Synchronization and rhythmic processes in physiology, Nature 410(6825):277 to 284.

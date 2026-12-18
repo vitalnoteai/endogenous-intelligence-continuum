@@ -14,9 +14,9 @@ links:
 # BCSO:0103 Evidence sufficiency
 
 ## 1. Identity
-ID BCSO:0103, label Evidence sufficiency, module M07 Observation & Evidence, frozen parent Quality.
-Frozen definition: "Degree to which an evidence set meets declared requirements for a decision, inference, or action."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0103, label Evidence sufficiency, module M07 Observation & Evidence, RC-3.0 parent Quality.
+RC-3.0 definition: "Degree to which an evidence set meets declared requirements for a decision, inference, or action."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of an evidence set relative to a declared requirement. Parent fits. It is a degree, which P006 reduces to TRUE, FALSE or UNKNOWN for a given use. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is the degree to which one set meets one requirement: "the massive t
 - `set_ref`, `use_ref`, `requirements[]` with policy source, `per_requirement_status` (met, unmet, unknown), `degree` (profile scale), `consequence_class` (A36), `time` (A02).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0180 Requirement: the declared evidence requirements for the use.
 - constrained by (BCSOR:018) BCSO:0130 Decision threshold: a lower threshold (high harm from waiting, low harm from acting) needs less evidence.
 - moderated by (BCSOR:027) BCSO:0105 Missingness: a required but missing item leaves the requirement unknown.
@@ -80,7 +80,7 @@ Suff(E, U, Π) ∈ {TRUE, FALSE, UNKNOWN}: TRUE if every requirement r ∈ Π(U)
 RT05 (semantic validator) computes sufficiency per requirement from the evidence set and the policy resolved by RT03 (ontology and profile resolver), returning three-valued P006. RT09 (assurance kernel) uses it to gate consequence-bearing actions; FALSE or UNKNOWN without a safe exception produces P016 abstention or escalation. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): this class is the quality that P006 evaluates; P006 is its three-valued output for a use [S4, high]. The frozen source basis of P006 names BCSO:0101 (the set), not this class, so the binding is by role.
+- P006 EvidenceSufficient(E, Use, Profile): this class is the quality that P006 evaluates; P006 is its three-valued output for a use [S4, high]. The release source basis of P006 names BCSO:0101 (the set), not this class, so the binding is by role.
 - P016 SafeAbstentionRequired(Z_t, action, Profile): "required evidence ... insufficient" is one trigger; an insufficient or UNKNOWN sufficiency is its input [S4, high].
 
 ## 19. Executable check
@@ -102,10 +102,10 @@ If, under the declared requirements, actions taken on sets judged sufficient had
 - S1: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
 - S2: Pauker SG and Kassirer JP, 1980, The threshold approach to clinical decision making, New England Journal of Medicine 302(20):1109 to 1117.
 - S3: American College of Surgeons Trauma Quality Improvement Program, 2014 (released October 2014), ACS TQIP Massive Transfusion in Trauma Guidelines, American College of Surgeons, Chicago; Triggers for Initiating Massive Transfusion, p. 4; verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P016.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P006 names Evidence set BCSO:0101 in its source basis but not this class, although P006 is the operational form of evidence sufficiency. The definition says "degree", but P006 is three-valued; profiles must map the degree to TRUE, FALSE and UNKNOWN. There is no frozen relation from sufficiency to the specific action it gates; BCSOR:041 requires precondition runs from the action.
+Release finding (inherited from RC-2.2): P006 names Evidence set BCSO:0101 in its source basis but not this class, although P006 is the operational form of evidence sufficiency. The definition says "degree", but P006 is three-valued; profiles must map the degree to TRUE, FALSE and UNKNOWN. There is no release relation from sufficiency to the specific action it gates; BCSOR:041 requires precondition runs from the action.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

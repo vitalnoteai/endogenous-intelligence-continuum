@@ -2,22 +2,23 @@
 id: BCSO:0257
 label: Effect modifier
 module: M16
-parent: Causal variable
+parent: BCSO:0173
 constraints: A48, A49, A50
 predicates: none
 links:
   - BCSOR:084 BCSO:0117 | the effect-modifier role is declared relative to a causal model, an estimand and an effect measure scale
   - BCSOR:094 BCSO:0276 | effect modification is asserted at a declared scale (individual, subgroup or population), since heterogeneity at one level need not appear at another
+  - BCSOR:110 BCSO:0251 | role of: the effect-modifier role is borne by a causal variable, which stays the bearer type
 ---
 # BCSO:0257 Effect modifier
 
 ## 1. Identity
-ID BCSO:0257, label Effect modifier, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Causal variable.
-Frozen definition: "A variable across whose values the magnitude or direction of a causal effect differs under a declared estimand."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0257, label Effect modifier, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent BCSO:0173 Role.
+RC-3.0 definition: "A variable across whose values the magnitude or direction of a causal effect differs under a declared estimand."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-bearing information entity. Effect modification is a property of a variable relative to an effect, an estimand and an effect measure: a variable can modify the risk difference and not the risk ratio [S1, high]. Parent Causal variable fits when read as a role (A48).
+A role. Effect modification is held relative to an effect, an estimand and an effect measure: a variable can modify the risk difference and not the risk ratio [S1, high]. RC-3.0 parents it to Role BCSO:0173, asserted relative to a causal model and estimand (A48), with Causal variable BCSO:0251 as the bearer type.
 
 ## 3. Scope and distinctions
 An instance is a variable whose levels define subgroups with different causal effects. In CRASH-2, time from injury to tranexamic acid was associated with different effects on death due to bleeding: lower risk when given within 1 hour or 1 to 3 hours, higher risk after 3 hours [S2, moderate].
@@ -36,7 +37,8 @@ An instance is a variable whose levels define subgroups with different causal ef
 - `variable_ref`, `effect_ref` (BCSO:0261), `effect_measure`, `levels[]` or continuous form, `stratum_effects[]` with uncertainty, `prespecified: true|false`, `scale` (A53).
 
 ## 6. Connections
-- is_a Causal variable BCSO:0251 (frozen parent).
+- is_a Role BCSO:0173 (RC-3.0 parent): the effect-modifier role is asserted relative to a declared causal model, not held as a type of the variable.
+- role of (BCSOR:110) BCSO:0251 Causal variable: the variable that bears the role in that model.
 - has causal role (BCSOR:084) BCSO:0117 Causal model: role relative to model, estimand and effect measure.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: subgroup-level heterogeneity is not individual-level heterogeneity.
 - Incoming: Causal effect BCSO:0261 is moderated by it; Transportability assumption BCSO:0264 conditions on it.
@@ -77,7 +79,7 @@ V modifies the effect of A on Y on the difference scale if E[Y^{a} − Y^{a′} 
 An `EffectModifierRole` assertion `{variable_ref, effect_ref, effect_measure, stratum_effects[], prespecified}`. RT05 refuses to apply an effect estimate to a unit whose modifier value lies outside the strata in which the estimate holds, and tags post hoc modifiers as hypothesis-generating. RT08 uses modifiers to choose the stratum-specific effect for decision support rather than the average. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0257. Effect modifiers are the usual content of transport conditions, so they bear indirectly on P012 MappingEntitled when a causal claim is carried to a new profile; they are not a predicate argument. [authoring judgment]
+No release predicate names BCSO:0257. Effect modifiers are the usual content of transport conditions, so they bear indirectly on P012 MappingEntitled when a causal claim is carried to a new profile; they are not a predicate argument. [authoring judgment]
 
 ## 19. Executable check
 `apply_effect(estimate, unit)` refuses to return a stratum effect when the unit's modifier value is missing (returns UNKNOWN, A12 in spirit) or outside the studied range, and refuses to apply modification declared on the ratio scale as if it held on the difference scale.
@@ -105,7 +107,7 @@ If a preregistered replication found no difference in tranexamic acid effect acr
 - S7: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 3, Twyman's Law and Experimentation Trustworthiness, section Segment Differences (p. 52). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:084 has causal role has range "Information content entity", but the role classes themselves are Causal variables, not information content entities; links here target Causal model BCSO:0117 as the place the role is declared. The CRASH-2 subgroup values are from an exploratory analysis and graded moderate. Relation wished: "modifies" from a variable to an effect (the inverse of BCSOR:027).
+RC-3.0 C031 reparented this class to Role (BCSO:0173), asserted relative to a causal model and estimand, so modifier status is no longer stated as an intrinsic type; RC-3.0 C110 widened the range of BCSOR:084 has causal role to "Causal role, causal variable, or causal model", so the link below still targets Causal model BCSO:0117 as the place the role is declared, but now by choice rather than for want of an admissible range. The CRASH-2 subgroup values are from an exploratory analysis and graded moderate. Relation wished: "modifies" from a variable to an effect (the inverse of BCSOR:027).
 Source check 2026-12-18: S7 (Kohavi et al.) has no chapter on heterogeneous treatment effects; it is re-pointed to the Segment Differences section of chapter 3, and the claim it supports is softened from "standard practice" to a recommended check.
 
 ## 25. Status and claim maturity

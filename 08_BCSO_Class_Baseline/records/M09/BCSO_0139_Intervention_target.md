@@ -2,7 +2,7 @@
 id: BCSO:0139
 label: Intervention target
 module: M09
-parent: Entity, process, or relation
+parent: BCSO:0173
 constraints: A03, A16, A53
 predicates: P018
 links:
@@ -14,12 +14,12 @@ links:
 # BCSO:0139 Intervention target
 
 ## 1. Identity
-ID BCSO:0139, label Intervention target, module M09 Intervention & Treatment Logic, frozen parent "Entity, process, or relation".
-Frozen definition: "The component, process, mechanism, variable, behavior, or constraint that an intervention is designed to modify."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0139, label Intervention target, module M09 Intervention & Treatment Logic, RC-3.0 parent Role (BCSO:0173).
+RC-3.0 definition: "The component, process, mechanism, variable, behavior, or constraint that an intervention is designed to modify."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role rather than a kind: whatever an intervention is designed to modify bears it. The frozen parent is a disjunction (entity, process or relation), which fits a role but is not a single upper class. [authoring judgment]
+A role rather than a kind: whatever an intervention is designed to modify bears it. The RC-3.0 parent Role (BCSO:0173) states that directly, and the bearer, which may be an entity, a process or a relation, is attached by bears role (BCSOR:110). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the specific thing an intervention is designed to change: the bleeding splenic artery (component), fibrinolysis (process), hypofibrinogenaemia (variable), circulating red cell mass (resource), a patient's refusal pattern (behaviour), a hospital transfer delay (constraint).
@@ -36,7 +36,7 @@ An instance is the specific thing an intervention is designed to change: the ble
 - `target_kind` (component, process, mechanism, variable, behavior, constraint), `entity_or_process_ref`, `state_variables[]`, `desired_change` or target range, `monitoring_observable` with the proxy relation stated, `scale` (A53), `time` (A02).
 
 ## 6. Connections
-- No single frozen upper parent; the role can fall on an entity, process or relation.
+- is_a BCSO:0173 Role (RC-3.0 parent); the bearer holds the role through bears role (BCSOR:110) and can be an entity, a process or a relation.
 - has state variable (BCSOR:007) BCSO:0017 State variable: plasma fibrinogen concentration characterizes the coagulation target.
 - has target (BCSOR:008) BCSO:0019 Target range: fibrinogen above 1.5 to 2 g/L.
 - sensed by (BCSOR:010) BCSO:0236 Observation act: laboratory or viscoelastic testing reads the change.
@@ -77,7 +77,7 @@ A target τ = (ref, kind, variables X_τ ⊆ X, desired region R_τ, scale s, ob
 A `Target` node referenced by every intervention, with kind, scale and observation map. RT03 (ontology and profile resolver) resolves the bearer; RT05 (semantic validator) refuses a target expressed only as an indicator with no underlying variable or mechanism; RT09 (assurance kernel) uses the target in evaluating P018 MechanismMatched. [authoring judgment]
 
 ## 18. Predicate roles
-- P018 MechanismMatched(intervention, hypothesis, Profile): the intervention target is the term that must link to a maintained mechanism or policy relation; "proxy improvement alone is insufficient" is a rule about the target [S3, high]. The frozen source of P018 names BCSO:0133 and BCSO:0114, not this class; it is bound here because the predicate reads it.
+- P018 MechanismMatched(intervention, hypothesis, Profile): the intervention target is the term that must link to a maintained mechanism or policy relation; "proxy improvement alone is insufficient" is a rule about the target [S3, high]. The release source of P018 names BCSO:0133 and BCSO:0114, not this class; it is bound here because the predicate reads it.
 
 ## 19. Executable check
 `validate_target(t)` refuses a target with no kind or bearer, refuses one defined only as an indicator without the underlying variable, and refuses a target without a declared scale when the intervention acts across scales.
@@ -97,10 +97,10 @@ If interventions declared to target X changed outcomes only through a variable o
 ## 23. Source register
 - S1: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent "Entity, process, or relation" is a disjunction, not a class in the registry, so no is_a link can be built; the class is better modelled as a role. P018's source basis names BCSO:0133 and BCSO:0114 but not this class, although its "proxy improvement" clause is about targets. No relation links a target to the indicator used as its proxy; a "proxy for" relation would help.
+RC-3.0 C030 replaced the disjunctive parent "Entity, process, or relation", which was not a class in the registry, with Role (BCSO:0173) and attaches the bearer by bears role (BCSOR:110), so the is_a link this record could not build is now available. P018's source basis names BCSO:0133 and BCSO:0114 but not this class, although its "proxy improvement" clause is about targets. No relation links a target to the indicator used as its proxy; a "proxy for" relation would help.
 Source check 2026-12-18: Rang and Dale's Pharmacology register entry corrected to the current 10th edition (2023), whose first author is Ritter JM, not Rang HP.
 
 ## 25. Status and claim maturity

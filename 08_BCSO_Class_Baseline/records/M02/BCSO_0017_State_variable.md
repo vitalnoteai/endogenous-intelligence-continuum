@@ -14,12 +14,12 @@ links:
 # BCSO:0017 State variable
 
 ## 1. Identity
-ID BCSO:0017, label State variable, module M02 Function & State, frozen parent Quality or information-bearing entity.
-Frozen definition: "A measurable, estimable, categorical, logical, or latent quantity used to characterize one aspect of system state for a declared analysis."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0017, label State variable, module M02 Function & State, RC-3.0 parent Quality or information-bearing entity.
+RC-3.0 definition: "A measurable, estimable, categorical, logical, or latent quantity used to characterize one aspect of system state for a declared analysis."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A quality of the system (the actual blood volume) or an information-bearing entity standing for it (the estimate). The frozen parent deliberately covers both, which matters because the two can disagree (A03). [authoring judgment]
+A quality of the system (the actual blood volume) or an information-bearing entity standing for it (the estimate). The release parent deliberately covers both, which matters because the two can disagree (A03). [authoring judgment]
 
 ## 3. Scope and distinctions
 - System state BCSO:0016: the whole configuration; a variable is one dimension.
@@ -36,7 +36,7 @@ A quality of the system (the actual blood volume) or an information-bearing enti
 - `name`, `type`, `quantity_kind`, `unit` or declared unitless (A42), `observability` (observed, estimated, latent), `reference_interval` with its population (A45).
 
 ## 6. Connections
-- is_a Quality or information-bearing entity (frozen parent, upper level).
+- is_a Quality or information-bearing entity (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: arterial pressure is a pressure.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmHg.
 - sensed by (BCSOR:010) BCSO:0029 Sensor: arterial pressure is sensed by carotid and aortic baroreceptors and by an arterial catheter.
@@ -78,7 +78,7 @@ One coordinate x_i of the state vector, with a type, a domain (real interval, ca
 A typed `Variable` `{name, type, quantity_kind, unit, observability, reference_interval}`. RT04 enforces quantity kind and unit compatibility (A43); RT05 keeps observed values and the latent quantity separate (A03); missing values stay marked missing (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names State variable as a source; all Z_t predicates read variables, but through the System state BCSO:0016 they compose.
+Not warranted: no release predicate names State variable as a source; all Z_t predicates read variables, but through the System state BCSO:0016 they compose.
 
 ## 19. Executable check
 `declare_variable(...)` requires type, quantity kind, unit (or declared unitless) and observability. It refuses arithmetic between variables of incompatible quantity kinds and refuses a latent variable presented as directly measured.
@@ -103,7 +103,7 @@ If a variable never changes across states that the analysis distinguishes, it is
 - S4: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11).
 
 ## 24. Known gaps and limitations
-The frozen parent joins a quality and its information-bearing proxy in one class; the runtime has to keep them apart even though the registry does not.
+The release parent joins a quality and its information-bearing proxy in one class; the runtime has to keep them apart even though the registry does not.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

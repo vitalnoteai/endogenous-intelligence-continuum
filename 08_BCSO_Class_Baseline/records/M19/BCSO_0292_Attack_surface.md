@@ -13,9 +13,9 @@ links:
 # BCSO:0292 Attack surface
 
 ## 1. Identity
-ID BCSO:0292, label Attack surface, module M19 Safety, Security & Adversarial Systems, frozen parent Information content entity.
-Frozen definition: "The set of interfaces, capabilities, dependencies, inputs, or privileges through which adversarial influence may be exerted."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0292, label Attack surface, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The set of interfaces, capabilities, dependencies, inputs, or privileges through which adversarial influence may be exerted."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared set, relative to a system boundary and an adversary model, of the routes by which influence can enter. Parent Information content entity fits; the interfaces are material, the set is a model of them. [authoring judgment]
@@ -37,14 +37,14 @@ An instance names a focal system and context (A01), the adversary model it assum
 - `system_ref`, `boundary_ref`, `adversary_model_ref`, `members[]` each with kind (interface, capability, dependency, input, privilege), `reachability`, `privilege_level`, `known_vulnerabilities[]`, `exposure_status` with uncertainty (A12), `inventory_time`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0006 Interface: the networked infusion pump's wireless interface and the EHR's integration engine are members of the surface.
 - contributes to (BCSOR:025) BCSO:0129 Risk: more reachable, more privileged and more vulnerable entry points raise risk.
 - constrained by (BCSOR:018) BCSO:0183 Permission gate: least-privilege access, multifactor authentication and network segmentation limit what each entry point exposes.
 - Incoming: Threat BCSO:0290 and Adversarial perturbation BCSO:0293 are mediated by it; Threat actor BCSO:0291 is constrained by it.
 
 ## 7. Domain profile bindings
-Information security profile: the NIST glossary entry for attack surface (the set of points on the boundary of a system, a system element or an environment where an attacker can try to enter, cause an effect on, or extract data from) is a close match [S1, moderate]. The frozen definition adds capabilities and privileges and the inputs of learned models, which the NIST wording covers only implicitly.
+Information security profile: the NIST glossary entry for attack surface (the set of points on the boundary of a system, a system element or an environment where an attacker can try to enter, cause an effect on, or extract data from) is a close match [S1, moderate]. The release definition adds capabilities and privileges and the inputs of learned models, which the NIST wording covers only implicitly.
 
 ## 8. Physiological exemplar
 No physiological instance fits: the class assumes an adversary acting through declared routes. The clinical-practice instance: in 2015 the US FDA advised hospitals to stop using a networked infusion pump system after an independent researcher showed it could be accessed remotely through the hospital network, so that dosage could be changed without authorization; the pump's network interface was on the attack surface of every ward that used it [S2, moderate].
@@ -77,7 +77,7 @@ Not warranted: attack-surface metrics depend on the system and adversary model a
 A versioned `AttackSurface` inventory linked to the system boundary in RT03 (ontology and profile resolver). RT05 (semantic validator) refuses an inventory without an adversary model or time stamp and flags stale inventories. RT09 (assurance kernel) checks that each privileged member sits behind a permission gate (A25), and treats an unknown member status as exposed, not closed (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes an attack surface as input or output; it informs predicates only through threats and evidence integrity.
+Not warranted: no release predicate takes an attack surface as input or output; it informs predicates only through threats and evidence integrity.
 
 ## 19. Executable check
 `attack_surface_valid(as)` refuses an inventory with no boundary, no adversary model or no time stamp; refuses a privileged member with no permission gate; and refuses to mark a member closed when its reachability is UNKNOWN.
@@ -103,7 +103,7 @@ If a penetration test or incident shows adversarial influence entering through a
 - S4: Manadhata PK and Wing JM, 2011, An attack surface metric, IEEE Transactions on Software Engineering 37(3):371 to 386.
 
 ## 24. Known gaps and limitations
-Finding: there is no relation for set membership or "enumerates" from an information artifact to the entities it lists; the record uses BCSOR:001 has part, which is mereological and strictly fits wholes and parts of the same kind. Finding: the frozen definition depends on vulnerabilities, but BCSO has no Vulnerability class (see Threat BCSO:0290).
+Finding: there is no relation for set membership or "enumerates" from an information artifact to the entities it lists; the record uses BCSOR:001 has part, which is mereological and strictly fits wholes and parts of the same kind. Finding: the release definition depends on vulnerabilities, but BCSO has no Vulnerability class (see Threat BCSO:0290).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

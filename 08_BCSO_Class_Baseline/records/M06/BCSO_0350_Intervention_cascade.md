@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0350, label Intervention cascade, module M06 Dysfunction & Pathology, release parent BCSO:0091 Cascade, tier 2.
 Release definition (RC-3.0 draft): "Sequence in which an intervention or its findings trigger further interventions whose cumulative harms can exceed benefit."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: a chain of interventions in which each is triggered by the previous one or its findings. Parent Cascade BCSO:0091 fits, with interventions as the propagating units. [authoring judgment]

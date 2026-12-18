@@ -13,9 +13,9 @@ links:
 # BCSO:0263 Identification assumption
 
 ## 1. Identity
-ID BCSO:0263, label Identification assumption, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "An assumption required to identify a causal estimand from observed or experimental data."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0263, label Identification assumption, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An assumption required to identify a causal estimand from observed or experimental data."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a proposition about the data-generating process that, if true, makes a causal estimand a known function of the observed-data distribution. Most identification assumptions are not fully testable from the data they license [S1, high]. Parent Information content entity fits.
@@ -36,7 +36,7 @@ Instances: exchangeability (no unmeasured confounding), conditional on declared 
 - `estimand_ref`, `type` (exchangeability, positivity, consistency, no interference, IV relevance or exclusion, front-door, MAR, other), `statement`, `conditioning_set`, `basis` (design, subject-matter knowledge, data check), `testability` (testable, partly testable, untestable), `sensitivity_analysis_ref`, `status` (assumed, supported, doubted, violated).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0117 Causal model: identification assumptions are among the model's explicit assumptions.
 - has counterexample (BCSOR:067) BCSO:0212 Counterexample: for example an empty covariate stratum refuting positivity.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: the conditions under which the identification holds.
@@ -76,7 +76,7 @@ Under conditional exchangeability Y^a ⊥ A | L, positivity P(A = a | L = l) > 0
 An `IdentificationAssumption` record attached to the estimand and estimate. RT05 refuses to label an estimate causal unless every assumption required by the declared identification strategy is listed; runs available checks (overlap diagnostics for positivity) and sets status to doubted when they fail; requires a sensitivity-analysis link for untestable assumptions in high-consequence use. RT07 propagates a violated status to every estimate that depends on the assumption. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0263. P006 EvidenceSufficient can, by profile policy, require that causal evidence for a proposed use declare its identification assumptions and their status; the assumption is not a predicate argument. [authoring judgment]
+No release predicate names BCSO:0263. P006 EvidenceSufficient can, by profile policy, require that causal evidence for a proposed use declare its identification assumptions and their status; the assumption is not a predicate argument. [authoring judgment]
 
 ## 19. Executable check
 `check_identification(estimate)` refuses an estimate whose identification strategy lacks a required assumption (for example back-door adjustment without exchangeability and positivity), refuses positivity marked "supported" when overlap diagnostics fail, and returns UNKNOWN rather than "satisfied" for untestable assumptions without sensitivity analysis (A12).
@@ -106,7 +106,7 @@ If a declared identification assumption were violated (shown by a negative contr
 - S8: Kohavi R, Tang D and Xu Y, 2020, Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing, Cambridge University Press, chapter 22, Leakage and Interference between Variants (starts p. 226). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The positivity flag thresholds are authoring judgment; practice varies. The frozen core has no "tests" relation from a check or sensitivity analysis to an assumption; BCSOR:067 has counterexample covers only refutation. BCSOR:001 part of is used for assumption-in-model, matching the Causal model definition's "makes explicit causal assumptions".
+The positivity flag thresholds are authoring judgment; practice varies. The RC-2.2 core, carried into RC-3.0 has no "tests" relation from a check or sensitivity analysis to an assumption; BCSOR:067 has counterexample covers only refutation. BCSOR:001 part of is used for assumption-in-model, matching the Causal model definition's "makes explicit causal assumptions".
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

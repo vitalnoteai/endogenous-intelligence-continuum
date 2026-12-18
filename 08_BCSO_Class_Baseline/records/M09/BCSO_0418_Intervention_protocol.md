@@ -107,7 +107,7 @@ If instantiations of a protocol in cases meeting its case definition produced no
 - A35 Version provenance: the protocol version used in a case is identifiable.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0418.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0418.
 - S2: Levy MM, Evans LE and Rhodes A, 2018, The Surviving Sepsis Campaign Bundle: 2018 update, Critical Care Medicine 46(6):997 to 1000.
 - S3: Holcomb JB, Tilley BC, Baraniuk S et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 - S4: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.

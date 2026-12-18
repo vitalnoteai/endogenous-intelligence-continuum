@@ -14,9 +14,9 @@ links:
 # BCSO:0072 Saturation
 
 ## 1. Identity
-ID BCSO:0072, label Saturation, module M05 Stress, Adaptation & Compensation, frozen parent System state.
-Frozen definition: "Condition in which additional input or control demand cannot produce proportional additional response because a limit has been reached."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0072, label Saturation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent System state.
+RC-3.0 definition: "Condition in which additional input or control demand cannot produce proportional additional response because a limit has been reached."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed system state of a loop or effector: at or near a limit, with gain falling toward zero. Parent System state fits. [authoring judgment]
@@ -35,7 +35,7 @@ A time-indexed system state of a loop or effector: at or near a limit, with gain
 - `loop_or_effector_ref`, `limit` with unit, `current_value`, `incremental_gain`, `time`.
 
 ## 6. Connections
-- is_a System state (frozen parent, in M02 as BCSO:0016).
+- is_a System state (release parent, in M02 as BCSO:0016).
 - constrained by (BCSOR:018) BCSO:0048 Capacity: maximal heart rate, maximal vasoconstriction, plateau of the Frank-Starling curve.
 - has state variable (BCSOR:007) BCSO:0042 Control effort: effort is at or near its ceiling.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: further loss drops pressure with little further change in heart rate or tone.
@@ -76,7 +76,7 @@ u = sat(v) = min(max(v, u_min), u_max); saturated iff |∂u/∂v| < ε or u = u_
 A flag per effector from current output and limit. It supplies the AdverseSustainabilityTrend and effort-at-ceiling evidence for P003 StrainedCompensation [S7, high]. RT05 marks the loop as open-loop when saturated. A saturation flag on heart rate does not clear when heart rate falls: a fall with falling pressure is handed to the decompensation evaluator, not read as recovered headroom. [authoring judgment]
 
 ## 18. Predicate roles
-- P003 StrainedCompensation(Z_t, Profile): this class is evidence for the strain terms (effort at its ceiling, adverse sustainability trend); P003 names BCSO:0072 in its frozen source [S7, high].
+- P003 StrainedCompensation(Z_t, Profile): this class is evidence for the strain terms (effort at its ceiling, adverse sustainability trend); P003 names BCSO:0072 in its release source [S7, high].
 - P004 Decompensated lists "saturated" among the ways compensation becomes insufficient, so saturation is an input there too [S7, high].
 
 ## 19. Executable check
@@ -101,7 +101,7 @@ If, at heart rates near the declared maximum, further blood loss still produced 
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 - S6: Tanaka H, Monahan KD and Seals DR, 2001, Age-predicted maximal heart rate revisited, Journal of the American College of Cardiology 37(1).
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P004.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003, P004.
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S2 (Schadt and Ludbrook 1991) attributes the steep pressure fall near 30 percent loss to an active sympathoinhibitory switch, not to saturation; field 8 corrected.

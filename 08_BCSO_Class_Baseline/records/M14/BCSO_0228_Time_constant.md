@@ -2,7 +2,7 @@
 id: BCSO:0228
 label: Time constant
 module: M14
-parent: Temporal quality
+parent: Quality
 constraints: A31, A39, A56
 predicates: none
 links:
@@ -13,12 +13,12 @@ links:
 # BCSO:0228 Time constant
 
 ## 1. Identity
-ID BCSO:0228, label Time constant, module M14 Temporal Semantics, frozen parent Temporal quality.
-Frozen definition: "Characteristic timescale describing rate of response or decay in a specified dynamic model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0228, label Time constant, module M14 Temporal Semantics, RC-3.0 parent Quality.
+RC-3.0 definition: "Characteristic timescale describing rate of response or decay in a specified dynamic model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A temporal quality defined inside a model: a parameter with unit of time. Parent Temporal quality fits, with the caveat that it exists only relative to the "specified dynamic model". [authoring judgment]
+A temporal quality defined inside a model: a parameter with unit of time. Parent Quality fits, and is the parent the sibling temporal qualities Rate of change BCSO:0224 and Persistence BCSO:0226 already use, with the caveat that this quality exists only relative to the "specified dynamic model". [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the model, the variable, τ with unit, and the regime in which it holds. The arterial Windkessel diastolic decay τ = R·C, and a drug's elimination constant with half-life t½ = τ·ln 2, are instances.
@@ -36,7 +36,7 @@ An instance names the model, the variable, τ with unit, and the regime in which
 - `model_ref`, `variable_ref`, `value`, `unit`, `fit_method`, `fit_uncertainty`, `validity_regime`, `direction` (rise or decay, if they differ).
 
 ## 6. Connections
-- is_a Temporal quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level), as for the sibling temporal qualities Rate of change BCSO:0224 and Persistence BCSO:0226.
 - estimated by (BCSOR:011) BCSO:0030 Estimator: exponential fit to a decay curve.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: linear, single-compartment behaviour; fails with saturable elimination.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: a beat-to-beat τ and an hours-long refill τ describe different levels.
@@ -77,7 +77,7 @@ First-order model τ·dx/dt + x = K·u. Step response x(t) = K·u·(1 − e^(−
 A `TimeConstant` parameter {model_ref, variable_ref, value, unit, fit_uncertainty, validity_regime}. RT06 stores it with its model version; RT05 uses it to set reassessment times and to project responses; outside the declared validity regime RT05 marks projections as model-inadequate (A39). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Time constant in its frozen source basis or takes a model parameter as a direct argument.
+Not warranted: no UBSRL predicate names Time constant in its release source basis or takes a model parameter as a direct argument.
 
 ## 19. Executable check
 `validate_time_constant(tc)` requires a model reference, a unit of time, a fit method and a validity regime. It refuses a time constant with no model (the definition requires one), refuses use of the value outside its declared regime, and refuses a first-order τ for a drug flagged with saturable elimination.
@@ -100,7 +100,7 @@ If diastolic pressure decays in a given profile were systematically non-exponent
 - S2: Rowland M and Tozer TN, 2010, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins, ISBN 978-0-7817-5009-7; elimination and half-life (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent Temporal quality is not a class in the 300-class registry, and it differs from the parent Quality used for Rate of change and Persistence; the reason for the split is not stated. The Windkessel τ value is graded low pending a confirmed population source.
+RC-3.0 C036 reparented this class from "Temporal quality", which was not a class in the registry, to Quality, the parent its sibling temporal qualities Rate of change and Persistence already used, so the unexplained split is gone. The Windkessel τ value is graded low pending a confirmed population source.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

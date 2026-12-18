@@ -13,16 +13,17 @@ links:
 # BCSO:0211 Validation obligation
 
 ## 1. Identity
-ID BCSO:0211, label Validation obligation, module M13 Translation, frozen RC-2.2 parent Requirement; RC-3.0 parent BCSO:0446 Obligation (RC-2.3 change C051).
-Frozen definition: "Test, evidence, or proof condition that must be satisfied before a mapping or derived action receives a specified confidence or permission level."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0211, label Validation obligation, module M13 Translation, archived RC-2.2 parent Requirement; RC-3.0 parent BCSO:0446 Obligation (RC-2.3 change C051).
+RC-3.0 definition: "Test, evidence, or proof condition that must be satisfied before a mapping or derived action receives a specified confidence or permission level."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact of the requirement kind: a condition with a gate attached (no confidence or permission level until satisfied). Under RC-3.0 it sits under Obligation BCSO:0446, itself under Requirement: a validation obligation is owed by someone and must be discharged before a gate opens, which is what Obligation adds. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names a condition (a test, a body of evidence, or a proof), the mapping or action it gates, and the confidence or permission level it unlocks. "A deterioration-alert model transported from another hospital must show acceptable discrimination and calibration on local emergency department data, with at least about 100 outcome events, before it may trigger alerts" is one.
-- Requirement BCSO:0180: the general class. A validation obligation gates a confidence or permission level for a mapping or derived action.
+- Obligation BCSO:0446: the RC-3.0 parent, a triggered duty on an agent or role with a deadline or condition for completion, cancellation or supersession. A validation obligation is the kind of obligation whose duty gates a confidence or permission level for a mapping or derived action.
+- Requirement BCSO:0180: the grandparent, a stated requirement with no duty-holder or deadline of its own.
 - Precondition BCSO:0144: a state that must hold before an intervention is executed now. A validation obligation must be met before an action type or mapping is permitted at all.
 - Safety invariant BCSO:0181: must hold at all times. A validation obligation is discharged once and then holds until conditions change.
 - Counterexample BCSO:0212: evidence of failure. Recording and reviewing counterexamples can itself be an obligation.
@@ -77,8 +78,8 @@ o = ⟨cond, g, ℓ, status, d⟩. Gate: level(g) ≥ ℓ ⇒ status(o) = satisf
 An `Obligation` object held in RT06 (event-sourced state store) and tracked by RT11 (monitor), which raises an escalation event at the deadline. RT05 (semantic validator) refuses to raise a mapping's confidence or TM level while a gating obligation is open. RT09 (assurance kernel) reads obligation status in P012 when deciding whether use is entitled. RT12 retains the evidence that discharged each obligation for replay. [authoring judgment]
 
 ## 18. Predicate roles
-- P008 ObligationsResolved(O_t, Profile): this class supplies the members of O_t; P008 is TRUE only when every critical obligation is completed, cancelled by authorized policy, or superseded with preserved provenance, and deadline violations create escalation events. P008 names BCSO:0211 in its frozen source [S2, high].
-- P012 MappingEntitled(mapping, use, Profile): the mapping's validation vector is the set of obligations and their status; P012 names BCSO:0211 in its frozen source [S2, high].
+- P008 ObligationsResolved(O_t, Profile): this class supplies the members of O_t; P008 is TRUE only when every critical obligation is completed, cancelled by authorized policy, or superseded with preserved provenance, and deadline violations create escalation events. P008 names BCSO:0211 in its release source [S2, high].
+- P012 MappingEntitled(mapping, use, Profile): the mapping's validation vector is the set of obligations and their status; P012 names BCSO:0211 in its release source [S2, high].
 - P009 Recovered includes ObligationsResolved as a conjunct, so open obligations also block a recovery verdict [S2, high].
 
 ## 19. Executable check
@@ -98,13 +99,13 @@ If mappings whose validation obligations were satisfied failed in the target dom
 - A60 Executable validation: obligations are stated as machine-testable conditions.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A29, A59, A60).
-- S2: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008, P009, P012.
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A29, A59, A60).
+- S2: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P008, P009, P012.
 - S3: Collins GS, Reitsma JB, Altman DG and Moons KGM, 2015, Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): the TRIPOD statement, Annals of Internal Medicine 162(1):55 to 63.
 - S4: Collins GS, Ogundimu EO and Altman DG, 2016, Sample size considerations for the external validation of a multivariable prognostic model: a resampling study, Statistics in Medicine 35(2):214 to 226.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P008 cites this class as its source, but P008 covers all critical triggered obligations (clinical as well as translation), so either the source basis is too narrow or a general obligation class is missing from the frozen set. The frozen relations have no "gates" or "unlocks" relation. The 100-event figure applies to prediction-model validation and is not a general rule for other kinds of mapping.
+RC-2.3 C051 added the general class Obligation BCSO:0446, made it this class's parent, and added it to P008's source basis beside this class, so the predicate's coverage of all critical triggered obligations now rests on the general class rather than on this narrower one. The release relations have no "gates" or "unlocks" relation. The 100-event figure applies to prediction-model validation and is not a general rule for other kinds of mapping.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

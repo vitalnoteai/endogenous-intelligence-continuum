@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0346, label Compartment invasion, module M06 Dysfunction & Pathology, release parent BCSO:0081 Pathological process, tier 2.
 Release definition (RC-3.0 draft): "Process in which a component breaches its assigned compartment boundary and establishes itself in other parts of the system, including distant ones."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process with two phases: breach of the boundary (local invasion) and establishment elsewhere (colonization, metastasis). Parent Pathological process fits. The definition does not say "pathological" and would also cover physiological migration (field 24). [authoring judgment]

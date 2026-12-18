@@ -14,9 +14,9 @@ links:
 # BCSO:0277 Aggregation rule
 
 ## 1. Identity
-ID BCSO:0277, label Aggregation rule, module M18 Multiscale, Network & Regime Dynamics, frozen parent Information content entity.
-Frozen definition: "A rule specifying how lower-scale variables, entities, or states are combined to form a higher-scale representation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0277, label Aggregation rule, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A rule specifying how lower-scale variables, entities, or states are combined to form a higher-scale representation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared function from a set of lower-scale inputs to a higher-scale output. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names its inputs, its output, the operator that combines them (sum, 
 - `inputs[]` with scale and unit, `output` with scale and unit, `operator`, `weights` where used, `assumptions[]`, `information_loss` (what is discarded), `uncertainty_propagation`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - valid at scale (BCSOR:094) BCSO:0276 Scale: regional flows at organ scale to cardiac output at organ-system scale.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: a normal mixed venous saturation hides which beds are hypoxic.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: flow-weighted averaging of venous saturation assumes the beds are not shunting.
@@ -80,7 +80,7 @@ An aggregation rule is a map g: X₁ × … × Xₙ → Y with Y at a higher sca
 An `AggregationRule` object `{inputs, output, operator, weights, assumptions, information_loss, uncertainty_propagation, version}`. RT05 (semantic validator) refuses any higher-scale value whose derivation from lower-scale values names no rule (A37) and refuses an output with no uncertainty representation when the inputs carry one (A54, A12). RT04 (type and unit checker) checks unit compatibility of inputs and output. RT06 (event-sourced state store) records the rule version with each derived value. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Aggregation rule in its frozen source; it is applied before predicates are evaluated, when their inputs are built from lower-scale data.
+Not warranted: no UBSRL predicate names Aggregation rule in its release source; it is applied before predicates are evaluated, when their inputs are built from lower-scale data.
 
 ## 19. Executable check
 `apply_aggregation(rule, inputs)` refuses inputs whose scale or unit differ from the rule's declaration, refuses to run when an input is UNKNOWN unless the rule declares how missing inputs are handled, and refuses to emit an output without the declared information loss and propagated uncertainty.
@@ -106,7 +106,7 @@ If higher-scale outputs computed by a declared rule repeatedly disagree with dir
 - S5: Robinson WS, 1950, Ecological correlations and the behavior of individuals, American Sociological Review 15(3):351 to 357.
 
 ## 24. Known gaps and limitations
-The frozen core has aggregated by (BCSOR:095) into this class but no relation from the rule to its output construct; maps to is used for the link to Emergent property, which is loose. The definition does not require the rule to declare its information loss; A54 adds that obligation from outside the definition. The ATLS class boundaries are teaching categories whose correspondence to measured volume loss is imperfect.
+The RC-2.2 core, carried into RC-3.0 has aggregated by (BCSOR:095) into this class but no relation from the rule to its output construct; maps to is used for the link to Emergent property, which is loose. The definition does not require the rule to declare its information loss; A54 adds that obligation from outside the definition. The ATLS class boundaries are teaching categories whose correspondence to measured volume loss is imperfect.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

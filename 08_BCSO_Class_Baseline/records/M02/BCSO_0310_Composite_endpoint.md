@@ -41,7 +41,7 @@ An instance names the components, each with its own definition and method of asc
 - `components[]` with definition, ascertainment method and adjudication process, `combination_rule`, `window`, `analysis_model`, `component_level_reporting` flag, `weights` where a weighted form is used, `prespecification_ref`, `scale` of the resulting variable (A53).
 
 ## 6. Connections
-- is_a BCSO:0024 Outcome specification (frozen parent, M02).
+- is_a BCSO:0024 Outcome specification (release parent, M02).
 - has member (BCSOR:118) BCSO:0024 Outcome specification: its members are themselves outcome specifications, which is why the class is a listing over its own parent class and why each component keeps its own definition and ascertainment.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: the combination rule is a declared aggregation, and A54 requires it to preserve the known loss.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the composite estimate carries not only sampling uncertainty but the unresolved question of whether the components moved together.
@@ -106,7 +106,7 @@ If, across trials reporting both, component-level effects were consistently homo
 - A54 Aggregation transparency: the combination rule is declared and the loss it causes, which component contributed, is preserved.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0310.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0310.
 - S2: Montori VM, Permanyer-Miralda G, Ferreira-González I, Busse JW, Pacheco-Huergo V, Bryant D, Alonso J, Akl EA, Domingo-Salvany A, Mills E, Wu P, Schünemann HJ, Jaeschke R and Guyatt GH, 2005, Validity of composite end points in clinical trials, BMJ 330(7491):594 to 596.
 - S3: Cordoba G, Schwartz L, Woloshin S, Bae H and Gøtzsche PC, 2010, Definition, reporting, and interpretation of composite outcomes in clinical trials: systematic review, BMJ 341:c3920.
 - S4: Pocock SJ, Ariti CA, Collier TJ and Wang D, 2012, The win ratio: a new approach to the analysis of composite endpoints in clinical trials based on clinical priorities, European Heart Journal 33(2):176 to 182.

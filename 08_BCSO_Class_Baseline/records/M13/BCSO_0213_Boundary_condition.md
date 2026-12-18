@@ -4,7 +4,7 @@ label: Boundary condition
 module: M13
 parent: Information content entity
 constraints: A31, A39, A56
-predicates: none
+predicates: P012
 links:
   - BCSOR:067 BCSO:0212 | has counterexample: the case showing failure just outside the condition, which often located it
   - BCSOR:094 BCSO:0276 | valid at scale: a boundary condition is stated at a scale and may differ at another
@@ -13,9 +13,9 @@ links:
 # BCSO:0213 Boundary condition
 
 ## 1. Identity
-ID BCSO:0213, label Boundary condition, module M13 Translation, frozen parent Information content entity.
-Frozen definition: "Condition limiting where a model, mechanism, mapping, or inference is expected to remain valid."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0213, label Boundary condition, module M13 Translation, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Condition limiting where a model, mechanism, mapping, or inference is expected to remain valid."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared condition on a claim. It is not the physical boundary of a system (that is System boundary BCSO:0004) nor a boundary condition in the differential-equation sense, though it can include one. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names one condition and the claim it limits. "Poiseuille's relation 
 - `claim_ref`, `condition` (expression over named variables, with units), `scale` (A53), `basis` (source or experiment), `known_failure_beyond` (counterexample refs), `declared_at` (A02).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has counterexample (BCSOR:067) BCSO:0212 Counterexample: the phase II heart-rate fall near 30 percent loss locates the limit of "heart rate tracks effort".
 - valid at scale (BCSOR:094) BCSO:0276 Scale: Poiseuille's limits are stated for a vessel segment; at the capillary scale blood's particulate nature dominates.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the textbook, trial or experiment establishing the condition.
@@ -79,7 +79,7 @@ A predicate b: X → {TRUE, FALSE, UNKNOWN} over the claim's input space X. A cl
 A `BoundaryCondition` predicate attached to a model, mapping or rule, evaluated by RT05 (semantic validator) on each use; outside the region the claim returns NOT ASSERTED rather than FALSE, and UNKNOWN when a variable is missing. RT11 (monitor) watches for a case drifting toward a declared boundary and raises an event before it is crossed. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Boundary condition in its source basis. P012 MappingEntitled lists boundary conditions among its inputs, so this class is a direct input to P012 [S1, high].
+- P012 MappingEntitled(mapping, use, Profile): boundary conditions are one of the inputs P012 reads, and RC-3.0 names this class in its source basis [S6, high]. What the class contributes is the region over which the mapping may be used at all: P012 is FALSE for a use whose case lies outside a declared condition, and UNKNOWN, not TRUE, when a condition cannot be evaluated or when the mapping declares none and does not state that none are known [S6, high].
 
 ## 19. Executable check
 `within_bounds(x, B)` refuses to evaluate a claim when any condition is FALSE, returns UNKNOWN when a condition cannot be evaluated (A12), and refuses a claim that declares no boundary conditions and no statement that none are known.
@@ -98,13 +98,14 @@ If a claim held equally well inside and outside a declared boundary condition, a
 - A56 Regime awareness: local dynamics are not assumed across a regime boundary such as the phase II switch.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A12, A31, A39, A56) and UBSRL_predicates_v2.2.csv (P012).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A12, A31, A39, A56) and UBSRL_predicates_v3.0.csv (P012).
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance, with chapters 18 and 19 for reflex versus renal time scales (page not verified); verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock, confounding factors in elderly, beta-blocked and paced patients (page not verified); verified 2026-12-18.
+- S6: BCSO-UBSRL RC-3.0 release, UBSRL_predicates_v3.0.csv, definitions and source bases of the predicates named above.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: "Boundary condition" collides with the mathematical term (values fixed on a domain boundary for a differential equation); the frozen definition means a validity limit. The frozen relations have no "explained by" link from a counterexample to the condition that accounts for it, so that relation is held only in attributes.
+Release finding: "Boundary condition" collides with the mathematical term (values fixed on a domain boundary for a differential equation); the RC-3.0 definition means a validity limit. The release relations have no "explained by" link from a counterexample to the condition that accounts for it, so that relation is held only in attributes.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

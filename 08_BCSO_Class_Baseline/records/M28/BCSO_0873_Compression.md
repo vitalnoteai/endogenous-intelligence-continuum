@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0873, label Compression, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0014 Process, tier 3.
 Release definition (RC-3.0 draft): "A transformation that represents information with fewer symbols by exploiting statistical redundancy, losslessly or with bounded distortion."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process that takes a representation and yields a shorter one from which the original can be recovered exactly (lossless) or within a declared distortion (lossy). Parent Process fits; the code, model and output are information artifacts that the process uses and produces. [authoring judgment]

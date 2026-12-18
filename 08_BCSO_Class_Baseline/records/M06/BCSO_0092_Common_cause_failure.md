@@ -13,12 +13,12 @@ links:
 # BCSO:0092 Common-cause failure
 
 ## 1. Identity
-ID BCSO:0092, label Common-cause failure, module M06 Dysfunction & Pathology, frozen parent Failure mode.
-Frozen definition: "Multiple failures produced by a shared upstream cause or dependency."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0092, label Common-cause failure, module M06 Dysfunction & Pathology, RC-3.0 parent Failure mode.
+RC-3.0 definition: "A failure mode in which multiple failures are produced by a shared upstream cause or dependency."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A failure pattern: several failures that share one cause. The parent Failure mode (an information entity) fits for a catalogued common-cause mode in a safety analysis; an occurring common-cause failure is a set of failure events. [authoring judgment]
+An information content entity, by inheritance from Failure mode BCSO:0079: the manner of failing in which several failures are produced by one shared cause or dependency. RC-3.0 states this in the definition, so the class is the catalogued common-cause mode of a safety analysis, and the set of failure events that occurs in a given plant or patient is an occurrence that the mode describes. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names at least two failures, the shared upstream cause or dependency, and evidence that the failures are not independent. In engineering: both redundant pumps lost to one flooded room, or two identical controllers to one software defect. In physiology: when sympathetic outflow is withdrawn (phase II of haemorrhage) or blocked (high spinal injury, anaesthetic induction), the chronotropic, inotropic and vasoconstrictor channels of compensation fail together because they share that outflow.
@@ -36,7 +36,7 @@ An instance names at least two failures, the shared upstream cause or dependency
 - `failures[]`, `shared_cause_ref`, `dependency_ref`, `coupling_type` (shared resource, shared environment, shared design, shared signal), `beta` or other dependence estimate with uncertainty, `time`.
 
 ## 6. Connections
-- is_a Failure mode (frozen parent, BCSO:0079 in this module).
+- is_a Failure mode (release parent, BCSO:0079 in this module).
 - mediated by (BCSOR:026) BCSO:0008 Dependency: the shared power supply, shared sympathetic outflow, or shared blood supply.
 - moderated by (BCSOR:027) BCSO:0282 Degeneracy: channels that differ in structure (neural and hormonal compensation) are less exposed than identical copies.
 - has severity (BCSOR:037) BCSO:0126 Severity: the number of redundant channels lost together.
@@ -79,7 +79,7 @@ For two channels A and B, independence gives P(A ∧ B) = P(A)P(B); common-cause
 A `CommonCauseFailure` group: a set of failure assertions linked to one shared-cause node through declared dependencies. RT07 tests co-occurring failures against shared upstream nodes in the topology before treating them as independent. RT05 and RT11 evaluate compensation across at least two effector channels and flag simultaneous withdrawal of channels that share an upstream dependency as possible common-cause failure of compensation, not as relief (see Compensation BCSO:0065). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: the RC-3.0 predicate table removes BCSO:0092 from the P002 source basis (RC-2.3 change, transcription error), and no other predicate reads common-cause failure as an input term. The caution that channels sharing one upstream dependency are not independent evidence of compensation now lives in field 12.
+Not warranted: the canonical predicate table (release/RC-3.0/UBSRL_predicates_v3.0.csv) no longer names BCSO:0092 in the P002 source basis, and no other predicate reads common-cause failure as an input term. The caution that channels sharing one upstream dependency are not independent evidence of compensation now lives in field 12.
 
 ## 19. Executable check
 A validator refuses to treat two compensatory or redundant channels as independent when they share a declared upstream dependency, refuses a common-cause claim with no named shared cause, and refuses to read simultaneous withdrawal of shared-dependency channels as recovery when the regulated function is falling.
@@ -102,10 +102,10 @@ If failures labelled common-cause occur no more often together than independence
 - S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure (page not verified); verified 2026-12-18.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S5: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; spine and spinal cord trauma chapter (chapter/page not verified); verified 2026-12-18.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002.
 
 ## 24. Known gaps and limitations
-Frozen-core finding, checked against UBSRL_predicates_v2.2.csv: P002 Compensated has source_basis "BCSO:0065; BCSO:0092" [S6, high]. BCSO:0092 is Common-cause failure, which is not a natural basis for a compensation predicate; it is probably a transcription error (an intended ID such as BCSO:0066 Compensatory mechanism or BCSO:0067 Compensatory capacity is a guess, not confirmed). RC-3.0 removes BCSO:0092 from the P002 source basis (release_rc3/UBSRL_predicates_rc3.csv), so P002 is no longer bound; RC-2.2 itself is unchanged. The parent Failure mode (an information entity) does not fit an occurring set of failures; see BCSO:0079 field 24. No relation reads "defeats" (common-cause failure defeats redundancy); moderated by Degeneracy is used instead. The IEC 61508-6 beta ranges in field 16 (0.5 to 5 percent for logic subsystems, 1 to 10 percent for sensors and final elements) were checked on 2026-12-18 but could not be confirmed: no accessible copy of Table D.4 was found (the table, "Calculation of β or βD", is confirmed to exist in Annex D), so the rows are graded low and marked not verified until checked against a licensed copy of IEC 61508-6:2010.
+The RC-2.2 finding recorded here, that P002 Compensated carried source_basis "BCSO:0065; BCSO:0092" [S6, high] and that Common-cause failure is no natural basis for a compensation predicate, is resolved: RC-3.0 removed BCSO:0092 from the P002 source basis and the owner then chose BCSO:0066 Compensatory mechanism as the intended second input (change C001), so the guess this record would not confirm is now settled and P002 is no longer bound here. RC-2.2 itself is unchanged. One gap remains in the release rather than in this record: change C019, which adds Domain profile BCSO:0209 to the P002 source basis, rewrites it from "BCSO:0065; BCSO:0066" to "BCSO:0065; BCSO:0209", so the canonical table no longer carries the BCSO:0066 that C001 added. Left for the release owner. RC-3.0 C032 reworded this definition as "a failure mode in which" multiple failures are produced, so the parent no longer has to carry an occurring set of failures. No relation reads "defeats" (common-cause failure defeats redundancy); moderated by Degeneracy is used instead. The IEC 61508-6 beta ranges in field 16 (0.5 to 5 percent for logic subsystems, 1 to 10 percent for sensors and final elements) were checked on 2026-12-18 but could not be confirmed: no accessible copy of Table D.4 was found (the table, "Calculation of β or βD", is confirmed to exist in Annex D), so the rows are graded low and marked not verified until checked against a licensed copy of IEC 61508-6:2010.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

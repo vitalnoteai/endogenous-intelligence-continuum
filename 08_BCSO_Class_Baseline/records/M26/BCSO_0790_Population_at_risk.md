@@ -102,7 +102,7 @@ If incidence computed over the population at risk predicted new cases in later p
 ## 23. Source register
 - S1: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Lippincott Williams and Wilkins; measures of occurrence, population at risk and person-time (page to confirm).
 - S2: HL7 International, FHIR Release 4, Group resource, hl7.org/fhir/R4/group.html.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
 No relation links a population to the membership criterion that defines it (here susceptibility, BCSO:0779); the link to Boundary condition BCSO:0213 stands in. Wished relation: "defined by membership criterion" (population to disposition or attribute). BCSOR:098 has hazard is stretched from a system to a population. The definition says "susceptible to an outcome"; susceptibility (BCSO:0779) is defined relative to a hazard and a dysfunction, so the outcome must be read as the dysfunction.

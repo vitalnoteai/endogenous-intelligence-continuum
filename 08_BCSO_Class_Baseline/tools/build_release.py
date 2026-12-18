@@ -93,34 +93,7 @@ def build():
         fields, rows = read_rows(ARCHIVE / fname)
         tables[name] = {"fields": list(fields), "rows": rows, "key": key}
 
-    # --- corrections to inherited rows ---------------------------------------
-    deferred = []
-    for ch in applied_changes():
-        status = (ch.get("status") or "").strip()
-        if status != "applied":
-            deferred.append(ch)
-            continue
-        table = TARGET_TABLE.get(ch["target_kind"])
-        if table is None:
-            raise SystemExit("unknown target_kind in rc23_applied.csv: " + ch["target_kind"])
-        spec = tables[table]
-        hit = next((r for r in spec["rows"] if r[spec["key"]] == ch["target_id"]), None)
-        if hit is None:
-            raise SystemExit("%s: no %s row with id %s" % (ch["change_id"], table, ch["target_id"]))
-        field = ch["field"]
-        if field not in spec["fields"]:
-            raise SystemExit("%s: %s has no column %s" % (ch["change_id"], table, field))
-        before = hit[field]
-        if before == ch["new_value"]:
-            raise SystemExit("%s: %s %s %s already holds that value"
-                             % (ch["change_id"], table, ch["target_id"], field))
-        hit[field] = ch["new_value"]
-        changelog.append({
-            "change_id": ch["change_id"], "target_kind": ch["target_kind"],
-            "target_id": ch["target_id"], "field": field,
-            "rc22_value": before, "rc30_value": ch["new_value"],
-            "rationale": ch.get("rationale", ""),
-        })
+    deferred = [ch for ch in applied_changes() if (ch.get('status') or '').strip() != 'applied']
 
     # --- added classes --------------------------------------------------------
     add_fields, add_rows = read_rows(SOURCE / "class_additions.csv")
@@ -190,6 +163,45 @@ def build():
                         })
         pred_spec["rows"] = [{k: r.get(k, "") for k in pred_spec["fields"]} for r in prows]
 
+    # --- corrections to inherited and added rows -------------------------------
+    written = {}
+    for ch in applied_changes():
+        status = (ch.get("status") or "").strip()
+        if status != "applied":
+            # "already": the change is realized elsewhere in this release (an added
+            # class, an added relation, or the corrected predicate table).
+            # "deferred": not made, with the reason on the record.
+            deferred.append(ch)
+            continue
+        table = TARGET_TABLE.get(ch["target_kind"])
+        if table is None:
+            raise SystemExit("unknown target_kind in rc23_applied.csv: " + ch["target_kind"])
+        spec = tables[table]
+        hit = next((r for r in spec["rows"] if r[spec["key"]] == ch["target_id"]), None)
+        if hit is None:
+            raise SystemExit("%s: no %s row with id %s" % (ch["change_id"], table, ch["target_id"]))
+        field = ch["field"]
+        if field not in spec["fields"]:
+            raise SystemExit("%s: %s has no column %s" % (ch["change_id"], table, field))
+        before = hit[field]
+        if before == ch["new_value"]:
+            raise SystemExit("%s: %s %s %s already holds that value"
+                             % (ch["change_id"], table, ch["target_id"], field))
+        if (table, ch["target_id"], field) in written:
+            raise SystemExit(
+                "%s writes %s %s %s, which %s already wrote. Two applied changes on one cell make the "
+                "second silently revert the first: merge them into a single row."
+                % (ch["change_id"], table, ch["target_id"], field,
+                   written[(table, ch["target_id"], field)]))
+        written[(table, ch["target_id"], field)] = ch["change_id"]
+        hit[field] = ch["new_value"]
+        changelog.append({
+            "change_id": ch["change_id"], "target_kind": ch["target_kind"],
+            "target_id": ch["target_id"], "field": field,
+            "rc22_value": before, "rc30_value": ch["new_value"],
+            "rationale": ch.get("rationale", ""),
+        })
+
     # --- write ----------------------------------------------------------------
     for name, spec in tables.items():
         out["%s_v3.0.csv" % name] = write_rows(None, spec["fields"], spec["rows"])
@@ -209,16 +221,19 @@ def build():
     # --- accounting against the proposal ---------------------------------------
     if PROPOSAL.exists():
         _, proposal = read_rows(PROPOSAL)
-        applied_ids = {c["change_id"] for c in applied_changes() if c.get("status") == "applied"}
-        deferred_ids = {c["change_id"] for c in deferred}
-        unaccounted = [r["change_id"] for r in proposal
-                       if r["change_id"] not in applied_ids | deferred_ids]
+        by_status = {}
+        for c in applied_changes():
+            by_status.setdefault(c.get("status", "?"), set()).add(c["change_id"])
+        seen_ids = set().union(*by_status.values()) if by_status else set()
+        unaccounted = [r["change_id"] for r in proposal if r["change_id"] not in seen_ids]
         acct = {
             "proposal_items": len(proposal),
-            "applied": sorted(applied_ids),
-            "deferred": sorted(deferred_ids),
-            "unaccounted": unaccounted,
+            "accounted": len(seen_ids),
+            "unaccounted_count": len(unaccounted),
         }
+        for status, ids in sorted(by_status.items()):
+            acct[status] = sorted(ids)
+        acct["unaccounted"] = unaccounted
         out["change_accounting.json"] = json.dumps(acct, indent=1) + "\n"
 
     return out

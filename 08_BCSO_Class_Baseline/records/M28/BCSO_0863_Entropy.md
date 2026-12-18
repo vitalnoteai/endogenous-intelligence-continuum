@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0863, label Entropy, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "A measure of the number of microstates compatible with a macrostate (thermodynamic) or the expected surprisal of a probability distribution (Shannon); related via Gibbs entropy."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind with two readings that share one formula. Thermodynamic entropy is a state function of a physical system (J/K). Shannon entropy is a functional of a probability distribution over any set of outcomes (bits). Parent Quantity kind fits both; the record requires every instance to declare which reading it uses (field 5). [authoring judgment]

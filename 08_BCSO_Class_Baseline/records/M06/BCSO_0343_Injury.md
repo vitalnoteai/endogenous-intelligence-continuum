@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0343, label Injury, module M06 Dysfunction & Pathology, release parent BCSO:0081 Pathological process, tier 1.
 Release definition (RC-3.0 draft): "Pathological process in which a stressor exceeds a component's tolerance and produces damage."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process with three participants: a stressor, a component with a tolerance, and the damage that results. Parent Pathological process BCSO:0081 fits. "Injury" in clinical speech often names the resulting lesion ("a liver injury"); that lesion is Damage BCSO:0342 here. [authoring judgment]

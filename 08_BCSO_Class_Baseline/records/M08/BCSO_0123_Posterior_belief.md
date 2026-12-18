@@ -15,9 +15,9 @@ links:
 # BCSO:0123 Posterior belief
 
 ## 1. Identity
-ID BCSO:0123, label Posterior belief, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "Belief state after declared evidence has been incorporated using a stated inference procedure."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0123, label Posterior belief, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Belief state after declared evidence has been incorporated using a stated inference procedure."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a belief state relative to a declared evidence item and inference procedure. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a belief distribution over the differential after a named update:
 - `subject_ref`, `differential_ref`, `distribution` (including residual), `prior_ref`, `evidence_refs[]`, `likelihood_refs[]`, `procedure` with version, `dependence_assumptions`, `time`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - follows (BCSOR:044) BCSO:0122 Prior belief.
 - constrained by (BCSOR:018) BCSO:0115 Differential set.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: prior, evidence, likelihoods, procedure.
@@ -81,7 +81,7 @@ P(h | e, E_{<t}, M) = P(e | h, E_{<t}, M) · P(h | E_{<t}, M) / Σ_{h'} P(e | h'
 A `BeliefState` object with role `posterior`, linking prior, evidence, likelihoods and procedure version. RT07 inference adapters produce it; RT05 (semantic validator) compares it with decision thresholds; RT12 can replay it from pinned inputs (A35). A posterior may be proposed by an automated engine but does not silently replace the authoritative belief when governance requires review (A33). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0123 in its source basis; P006 and P017 act on evidence and responses, not on the posterior directly.
+Not warranted: no release UBSRL predicate names BCSO:0123 in its source basis; P006 and P017 act on evidence and responses, not on the posterior directly.
 
 ## 19. Executable check
 `validate_posterior(q)` requires a prior reference, evidence references, a named procedure and a distribution summing to one. It refuses a posterior with no stated procedure, refuses one that incorporates the same evidence item twice, and refuses an update using evidence items declared dependent as if independent.
@@ -108,7 +108,7 @@ If posteriors produced by the declared procedure were not better calibrated agai
 - S5: Brier GW, 1950, Verification of forecasts expressed in terms of probability, Monthly Weather Review 78(1):1 to 3.
 
 ## 24. Known gaps and limitations
-The relation BCSOR:014 "feeds back to" is the nearest available link from a belief state to the revision process that uses it; a relation such as "input to" would be cleaner. As with Prior belief BCSO:0122, prior and posterior are roles of one belief state, which the frozen core splits into two classes.
+The relation BCSOR:014 "feeds back to" is the nearest available link from a belief state to the revision process that uses it; a relation such as "input to" would be cleaner. As with Prior belief BCSO:0122, prior and posterior are roles of one belief state, which the RC-2.2 core, carried into RC-3.0 splits into two classes.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

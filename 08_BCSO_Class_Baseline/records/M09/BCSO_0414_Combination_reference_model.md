@@ -103,7 +103,7 @@ If a sham combination (an agent with a dilution of itself) showed a systematic d
 - A39 Model-error allowance: departures can be model inadequacy rather than interaction.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0414.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0414.
 - S2: Loewe S and Muischnek H, 1926, Über Kombinationswirkungen. I. Mitteilung: Hilfsmittel der Fragestellung, Naunyn-Schmiedebergs Archiv für experimentelle Pathologie und Pharmakologie 114:313 to 326; title wording to confirm.
 - S3: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.
 - S4: Bliss CI, 1939, The toxicity of poisons applied jointly, Annals of Applied Biology 26(3):585 to 615.

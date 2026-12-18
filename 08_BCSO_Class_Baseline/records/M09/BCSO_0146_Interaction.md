@@ -14,17 +14,17 @@ links:
 # BCSO:0146 Interaction
 
 ## 1. Identity
-ID BCSO:0146, label Interaction, module M09 Intervention & Treatment Logic, frozen parent Relational entity.
-Frozen definition: "Relation in which one intervention, process, resource, or state changes the effect, safety, or feasibility of another."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0146, label Interaction, module M09 Intervention & Treatment Logic, RC-3.0 parent Relational entity.
+RC-3.0 definition: "Relation in which one intervention, process, resource, or state changes the effect, safety, or feasibility of another, instantiated as a class only when the tie carries attributes such as gain, delay, or grade, each instance reifying exactly one interacts with edge."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A relation reified as an object, so it can carry a mechanism, direction, size and evidence. Parent Relational entity fits. The same content as the BCSOR:043 interacts with relation, made into a class. [authoring judgment]
+A relation reified as an object, so it can carry a mechanism, direction, size and evidence. Parent Relational entity fits. RC-3.0 makes the BCSOR:043 interacts with relation the default statement of the tie and this class its reification, one instance per edge, used when the tie must carry attributes. [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance relates two things where one changes the other's effect, safety or feasibility: citrate in transfused blood binding calcium, so massive transfusion causes hypocalcaemia that impairs coagulation and contractility; beta-blockade blunting the tachycardic response to blood loss, which changes what heart rate means; large crystalloid volumes diluting coagulation factors and reducing the effect of haemostatic therapy.
+An instance relates two things where one changes the other's effect, safety or feasibility: citrate in transfused blood binding calcium, so massive transfusion causes hypocalcaemia that impairs coagulation and contractility; beta-blockade blunting the tachycardic response to blood loss, which changes what heart rate means; large crystalloid volumes diluting coagulation factors and reducing the effect of haemostatic therapy. Since RC-3.0 C070 the tie itself is stated as the BCSOR:043 interacts with relation; an instance of this class is created only when the tie has to carry attributes such as gain, delay, grade, mechanism or evidence, and each instance reifies exactly one such edge.
 - Contraindication BCSO:0145: a rule that blocks an intervention. An interaction may justify a contraindication but is itself the relation.
-- Coupling BCSO:0279: a dependency between subsystems that affects dynamics. An interaction concerns the effect of one intervention, process, resource or state on another intervention's effect.
+- Coupling BCSO:0279: a dependency between subsystems that affects dynamics, reified on the same rule from the coupled to relation. An interaction concerns the effect of one intervention, process, resource or state on another intervention's effect.
 - Effect modifier BCSO:0257: the causal-model role of the modifying variable; an interaction is the relation.
 - Dependency BCSO:0008: a structural need. An interaction changes effect size or safety.
 
@@ -32,12 +32,13 @@ An instance relates two things where one changes the other's effect, safety or f
 - Two relata, at least one an intervention, process, resource or state.
 - A change in effect, safety or feasibility of one attributable to the other.
 - A declared direction (who modifies whom) and kind (effect, safety, feasibility).
+- Exactly one BCSOR:043 interacts with edge that the instance reifies, and at least one attribute that the edge alone could not carry; without such an attribute the tie stays a relation and no instance is warranted.
 
 ## 5. Required attributes
-- `modifier_ref`, `affected_ref`, `kind` (effect, safety, feasibility), `direction` (potentiates, attenuates, reverses), `mechanism_ref`, `magnitude` with uncertainty, `evidence_refs`, `causal_model_ref` (A48), `clinical_action` (monitor, adjust dose, avoid).
+- `modifier_ref`, `affected_ref`, `kind` (effect, safety, feasibility), `direction` (potentiates, attenuates, reverses), `mechanism_ref`, `magnitude` with uncertainty, `evidence_refs`, `causal_model_ref` (A48), `clinical_action` (monitor, adjust dose, avoid), `reified_edge_ref` (the single interacts with edge this instance stands for).
 
 ## 6. Connections
-- is_a Relational entity (frozen parent, upper level).
+- is_a Relational entity (release parent, upper level).
 - moderated by (BCSOR:027) BCSO:0257 Effect modifier: beta-blockade modifies the relation between blood loss and heart rate.
 - mediated by (BCSOR:026) BCSO:0116 Mechanism: citrate chelation of ionised calcium.
 - has hazard (BCSOR:098) BCSO:0288 Hazard: hypocalcaemia worsening coagulopathy and cardiac function during massive transfusion.
@@ -77,10 +78,10 @@ Not warranted: magnitudes are specific to each interacting pair and context, so 
 An `Interaction` object linking two relata with kind, direction, mechanism and magnitude. RT08 (planner) checks proposed interventions against active interventions and states; RT09 (assurance kernel) treats an interaction whose expected harm exceeds tolerance as a contraindication; RT05 (semantic validator) adjusts the interpretation of affected observables (heart rate under beta-blockade) and refuses to read a blunted signal as normal. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes Interaction as an argument; its effect reaches P007 only through contraindications and safety terms.
+Not warranted: no release predicate takes Interaction as an argument; its effect reaches P007 only through contraindications and safety terms.
 
 ## 19. Executable check
-`validate_interaction(i)` refuses an interaction with no direction or kind, refuses one with no stated scale when a magnitude is given, and refuses a state assessment that reads an observable known to be modified by an active interaction as if unmodified.
+`validate_interaction(i)` refuses an interaction with no direction or kind, refuses one with no stated scale when a magnitude is given, refuses an instance that reifies no interacts with edge or more than one, refuses an instance that carries no attribute beyond the edge itself, and refuses a state assessment that reads an observable known to be modified by an active interaction as if unmodified.
 
 ## 20. Falsifier
 If the effect of the affected intervention, or the value of the affected observable, was the same with and without the declared modifier across comparable patients, the interaction does not exist on the declared scale.
@@ -101,7 +102,7 @@ If the effect of the affected intervention, or the value of the affected observa
 - S4: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Philadelphia: Lippincott Williams and Wilkins, chapter on concepts of interaction; chapter/page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the class duplicates the BCSOR:043 interacts with relation without a stated link between them; a record cannot assert that an instance of this class reifies a BCSOR:043 edge. The definition includes states and resources as modifiers, which makes it overlap with Effect modifier BCSO:0257 and Coupling BCSO:0279.
+RC-3.0 C070 settled the duplication between this class and the BCSOR:043 interacts with relation: the relation is the default, an instance reifies exactly one edge, and the class is used only for ties that carry attributes. What remains is expressive: the reified edge is held as an attribute, because no BCSOR relation links an instance to the edge it reifies. The definition includes states and resources as modifiers, which makes it overlap with Effect modifier BCSO:0257 and Coupling BCSO:0279.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

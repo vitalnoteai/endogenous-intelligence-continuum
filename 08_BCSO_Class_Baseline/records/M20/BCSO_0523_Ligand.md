@@ -15,9 +15,9 @@ links:
 # BCSO:0523 Ligand
 
 ## 1. Identity
-ID BCSO:0523, label Ligand, module M20 Pharmacodynamics & Modulation, frozen parent Role.
-Frozen definition: "An entity that binds to a defined site on a target to form a complex; binding alone implies no functional consequence (IUPHAR)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0523, label Ligand, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Role.
+RC-3.0 definition: "An entity that binds to a defined site on a target to form a complex; binding alone implies no functional consequence (IUPHAR)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role, borne by a material entity (a small molecule, peptide, ion, protein or antibody) in relation to a named site. The same molecule is a ligand at one target and not at another, so the role is contextual. Parent Role fits. [authoring judgment]
@@ -85,7 +85,7 @@ The role is the predicate Binds(e, s) holding for entity e and site s, with a qu
 A `LigandRole` edge `{entity_ref, target_ref, site_ref, origin, affinity_ref, reversible, evidence_ref}` rather than a property of the molecule record, so the same substance can bear the role at several targets with different affinities. RT03 (ontology and profile resolver) resolves substance and target identifiers; RT05 (semantic validator) refuses a ligand role asserted with no site and refuses to infer any effect from a ligand edge alone, which is the computational form of the definition's last clause; RT07 combines ligand edges with exposure to compute competitive occupancy across all ligands present. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Ligand edges are inputs to P018 MechanismMatched, which requires an intervention's target and rationale to link to a maintained mechanism: the ligand edge is the first half of that link, and P018 is not satisfied by a ligand edge alone [S6, high].
+No release predicate names this class. Ligand edges are inputs to P018 MechanismMatched, which requires an intervention's target and rationale to link to a maintained mechanism: the ligand edge is the first half of that link, and P018 is not satisfied by a ligand edge alone [S6, high].
 
 ## 19. Executable check
 `ligand_role_valid(edge)` requires entity, target, site, origin and an affinity reference or an explicit "affinity unknown" flag. It refuses an edge with no site, refuses to upgrade a ligand edge to an agonist or antagonist edge without an efficacy value, and refuses to compute occupancy from concentration alone when KD is absent, returning UNKNOWN rather than zero (A12-style discipline is inherited from the validator).
@@ -109,7 +109,7 @@ If a labelled version of the entity showed no saturable, displaceable binding at
 - S3: Norepinephrine bitartrate injection, US prescribing information, DailyMed, National Library of Medicine; dosage and administration and clinical pharmacology sections (label version and revision date to confirm); not verified online in this pass.
 - S4: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics chapter (edition and page to confirm); not verified online in this pass.
 - S5: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P018.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
 Release finding: Ligand is parented to Role while its own subclasses Agonist, Antagonist and Partial agonist are defined by efficacy, which is a disposition of the pair rather than a role of the entity; the hierarchy therefore mixes role and disposition criteria. It is workable but a later release should say explicitly that the subroles are role-plus-efficacy conjunctions. The definition says "an entity", which leaves open whether a physical stimulus (stretch, voltage, light) that activates a sensor is a ligand; this record says no and treats those under Signalling messenger BCSO:0637. Wanted link: BCSOR:120 BCSO:0536 Binding site, Tier 2, which is the proper target of the binds relation rather than the whole target.

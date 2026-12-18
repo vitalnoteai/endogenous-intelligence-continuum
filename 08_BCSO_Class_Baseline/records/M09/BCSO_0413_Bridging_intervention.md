@@ -100,7 +100,7 @@ If patients on a declared bridge reached the destination no more often than comp
 - A23 Recovery burden test: recovery is not inferred while output is held by the bridge.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0413.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0413.
 - S2: Rotondo MF, Schwab CW, McGonigal MD et al., 1993, "Damage control": an approach for improved survival in exsanguinating penetrating abdominal injury, Journal of Trauma 35(3):375 to 382.
 - S3: Evans L, Rhodes A, Alhazzani W et al., 2021, Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S4: Jansen JO, Hudson J, Cochran C et al., 2023, Emergency department resuscitative endovascular balloon occlusion of the aorta in trauma patients with exsanguinating hemorrhage: the UK-REBOA randomized clinical trial, JAMA 330(19):1862 to 1871; title wording to confirm.

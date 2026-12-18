@@ -16,9 +16,9 @@ links:
 # BCSO:0524 Mechanism of action
 
 ## 1. Identity
-ID BCSO:0524, label Mechanism of action, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0116 Mechanism.
-Frozen definition: "The specific target-level interaction through which an agent produces its effect, naming the target and the type of action on it."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0524, label Mechanism of action, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0116 Mechanism.
+RC-3.0 definition: "The specific target-level interaction through which an agent produces its effect, naming the target and the type of action on it."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A mechanism, in the frozen sense of a causally organized set of entities and activities through which a phenomenon is produced, restricted to the target level and to an agent's effect. Parent Mechanism BCSO:0116 fits. An asserted mechanism of action is also an information content entity when it appears in a label or a record, and the record keeps the assertion and the mechanism apart (A10). [authoring judgment]
@@ -41,7 +41,7 @@ An instance names a target and an action type: "alpha-1 adrenoceptor agonism", "
 - `agent_ref`, `target_ref` (BCSO:0529), `action_type`, `pathway_ref` (BCSO:0636 or named downstream steps), `effect_claimed`, `evidence_refs[]` with grade, `epistemic_status` (established, probable, hypothesis), `concentration_range_of_validity`, `other_mechanisms[]` for the same agent.
 
 ## 6. Connections
-- is_a BCSO:0116 Mechanism (frozen parent).
+- is_a BCSO:0116 Mechanism (release parent).
 - has part (BCSOR:001) BCSO:0529 Pharmacological target: the entity acted on.
 - has part (BCSOR:001) BCSO:0519 Binding: for ligand-based mechanisms, the association is the first activity in the chain.
 - mediated by (BCSOR:026) BCSO:0636 Signal transduction: the step that carries the target-level interaction into a cell or system state change.
@@ -88,7 +88,7 @@ A mechanism of action is a directed causal chain M = (T, a, S, f) with target T,
 A `MechanismOfAction` record `{agent_ref, target_ref, action_type, pathway_steps[], effect_claimed, evidence_refs[], epistemic_status, validity_range, latency}`, linked to the intervention's rationale rather than stored in free text. RT03 (ontology and profile resolver) resolves the target and action type against the profile's controlled vocabulary; RT05 (semantic validator) refuses a mechanism with no target or no action type and refuses to label an untested chain "established"; RT07 (reasoning engine) maintains it as one of the competing mechanism hypotheses rather than collapsing it to a fact (A10, A11-adjacent); RT08 (planner) requires it before proposing a mechanism-targeted action; RT09 (assurance kernel) evaluates P018 MechanismMatched against it. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class, but it is the object P018 MechanismMatched tests: the frozen text requires the intervention target and rationale to be linked to a maintained mechanism or policy relation whose evidence and decision threshold satisfy the profile, and states that proxy improvement alone is insufficient [S6, high]. P017 ReassessmentRequired uses the mechanism's declared latency to decide whether a response fell outside its expected temporal window.
+No release predicate names this class, but it is the object P018 MechanismMatched tests: the text inherited from RC-2.2 requires the intervention target and rationale to be linked to a maintained mechanism or policy relation whose evidence and decision threshold satisfy the profile, and states that proxy improvement alone is insufficient [S6, high]. P017 ReassessmentRequired uses the mechanism's declared latency to decide whether a response fell outside its expected temporal window.
 
 ## 19. Executable check
 `mechanism_valid(record)` requires a resolvable target, an action type from the controlled list, at least one declared downstream step, an effect claim and an epistemic status. It refuses a mechanism whose target is a syndrome or a physiological variable rather than a molecular entity; refuses an action type of "modulates" with no direction or parameter named, since the Modulation class requires gain, sensitivity, threshold, plasticity or set point to be specified; refuses "established" status with no evidence reference; and refuses to let P018 pass on a mechanism whose only support is an improved proxy.
@@ -113,7 +113,7 @@ If the effect survived removal of the named target or complete blockade of the n
 - S3: Norepinephrine bitartrate injection, US prescribing information, DailyMed, National Library of Medicine; clinical pharmacology section (label version and revision date to confirm).
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter, blunted heart-rate response under beta-blockade (chapter and page not verified).
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics chapter (edition and page to confirm).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018, and A_constraints_v2.2.csv, A16.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017 and P018, and A_constraints_v3.0.csv, A16.
 - S7: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S8: De Backer D et al., 2010, Comparison of dopamine and norepinephrine in the treatment of shock, New England Journal of Medicine 362(9):779 to 789.
 - S9: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.

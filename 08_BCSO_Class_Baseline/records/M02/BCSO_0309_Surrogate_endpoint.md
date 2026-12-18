@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0309, label Surrogate endpoint, module M02 Function & State, release parent BCSO:0024 Outcome specification, tier 2.
 Release definition (RC-3.0 draft): "An outcome specification used in place of a target outcome because it is expected, on validated grounds, to predict effect on that outcome (BEST)."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a specification of what will be measured and counted as the endpoint, consistent with the parent Outcome specification BCSO:0024. The surrogate relation is a property of a specification pair plus an evidence base, not of a biological quantity: blood pressure is a state variable, and "blood pressure at 12 weeks" used in place of stroke is a surrogate endpoint. [authoring judgment]

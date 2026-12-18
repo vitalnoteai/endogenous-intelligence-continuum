@@ -13,9 +13,9 @@ links:
 # BCSO:0245 Measurement uncertainty
 
 ## 1. Identity
-ID BCSO:0245, label Measurement uncertainty, module M15 Measurement, Quantity & Data Semantics, frozen parent Uncertainty.
-Frozen definition: "A quantified or qualified representation of uncertainty attributable to a measurement result and its procedure."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0245, label Measurement uncertainty, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Uncertainty.
+RC-3.0 definition: "A quantified or qualified representation of uncertainty attributable to a measurement result and its procedure."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity representing doubt about a value; a narrower kind of Uncertainty BCSO:0104 confined to the measurement result and its procedure. Parent fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is "standard uncertainty 0.1 mmol/L" for a lactate result, "expanded
 - `result_or_procedure_ref`, `type` (standard, expanded, qualitative), `value` and `unit` (same kind as the result), `coverage_factor` k or coverage probability, `components[]` (Type A, Type B), `evaluation_method`.
 
 ## 6. Connections
-- is_a Uncertainty (frozen parent, BCSO:0104).
+- is_a Uncertainty (release parent, BCSO:0104).
 - has part (BCSOR:001) BCSO:0107 Noise: repeatability of the analyser, beat-to-beat variation in a pressure reading.
 - has part (BCSOR:001) BCSO:0108 Bias: uncertainty of the correction for a known bias, such as a cuff-versus-arterial offset.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: the GUM law of propagation of uncertainty (root sum of squares for independent components).
@@ -77,7 +77,7 @@ For y = f(x₁, …, x_N), the combined standard uncertainty is u_c²(y) = Σ_i 
 An `Uncertainty` object attached to each quantity value or inherited from the procedure. RT04 (type and unit checker) requires the same kind and unit as the value. RT05 (semantic validator) refuses trend or threshold decisions that ignore uncertainty when the profile demands it, and propagates uncertainty through derived measures such as shock index. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): measurement uncertainty is one input to the profile's uncertainty policy; evidence whose uncertainty exceeds the policy for the proposed use is not sufficient. Bound here as an input, not because the frozen source basis names this class [S4, high].
+- P006 EvidenceSufficient(E, Use, Profile): measurement uncertainty is one input to the profile's uncertainty policy; evidence whose uncertainty exceeds the policy for the proposed use is not sufficient. Bound here as an input, not because the release source basis names this class [S4, high].
 
 ## 19. Executable check
 `decide_change(v1, v2)` returns "within uncertainty" when |v2 − v1| < k·√(u1² + u2²) and refuses to label the change a trend. The check refuses an uncertainty whose unit differs from its value's, and refuses a missing uncertainty to be read as zero.
@@ -99,10 +99,10 @@ If decisions that ignored measurement uncertainty made no more false-trend or th
 - S1: JCGM 100:2008, Evaluation of measurement data, Guide to the expression of uncertainty in measurement (GUM 1995 with minor corrections), section 4 evaluating standard uncertainty (Type A and Type B); subsection numbers not verified. Verified 2026-12-18.
 - S2: ISO 15189:2022, Medical laboratories, requirements for quality and competence, 4th edition, clause 7.3.4 evaluation of measurement uncertainty. Verified 2026-12-18.
 - S3: Ashburn JC, Harrison T, Ham JJ and Strote J, 2012, Emergency physician estimation of blood loss, Western Journal of Emergency Medicine 13(4):376 to 379, doi:10.5811/westjem.2011.9.6669, PMID 22942938 (page range not independently verified). Verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
-Measurement uncertainty in GUM sense rarely accompanies bedside vital signs; profiles will need procedure-level defaults. The record binds P006 although its frozen source basis names only BCSO:0101 Evidence set; this is an addition, not a requirement. BCSOR:001 (mereological) is used for components of an uncertainty budget, which are information parts, not material parts. The blood-loss estimation source should be checked for its exact findings before reliance.
+Measurement uncertainty in GUM sense rarely accompanies bedside vital signs; profiles will need procedure-level defaults. The record binds P006 although its release source basis names only BCSO:0101 Evidence set; this is an addition, not a requirement. BCSOR:001 (mereological) is used for components of an uncertainty budget, which are information parts, not material parts. The blood-loss estimation source should be checked for its exact findings before reliance.
 Source check 2026-12-18: S3 (Ashburn 2012) checked against its abstract (mean error 116 percent, 8 percent of estimates within 20 percent); the ISO 15189 claim was corrected to the wording of clause 7.3.4, and the quality-control estimation claim was downgraded to authoring judgment.
 
 ## 25. Status and claim maturity

@@ -14,9 +14,9 @@ links:
 # BCSO:0050 Reserve capacity
 
 ## 1. Identity
-ID BCSO:0050, label Reserve capacity, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Accessible capability beyond current demand that can be mobilized within the relevant time horizon without violating stated constraints."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0050, label Reserve capacity, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Accessible capability beyond current demand that can be mobilized within the relevant time horizon without violating stated constraints."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional quality: capability that exists now and is realized only when mobilized. Parent Quality fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a named reserve against a demand class and horizon: cardiac outpu
 - `function_ref`, `demand_class`, `horizon`, `magnitude` with unit, `mobilization_time`, `constraints[]`, `replenishment` (for P005), `scale` (A53), `access_route` (A55), `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0049 Available capacity: reserve cannot exceed what is accessible.
 - moderated by (BCSOR:027) BCSO:0052 Demand: fever, pain and shivering raise oxygen demand and shrink reserve at equal capacity.
 - realized in (BCSOR:005) BCSO:0068 Reserve mobilization: venoconstriction and tachycardia realize the reserve.
@@ -83,8 +83,8 @@ R(t; D, H) = max{0, C_avail(t; H) − D(t)} for demand class D and horizon H, su
 A `Reserve` record `{function_ref, demand_class, horizon, magnitude, mobilization_time, replenishment, access_route, scale}` computed from capacity, available capacity and demand. RT05 (semantic validator) evaluates P005 and the ReserveBelowFloor term of P003; RT11 (monitor) watches the trend; RT09 (assurance kernel) refuses actions whose expected demand exceeds reserve. [authoring judgment]
 
 ## 18. Predicate roles
-- P003 StrainedCompensation(Z_t, Profile): input; its ReserveBelowFloor(Z_t) term reads this class, and P003 names BCSO:0050 in its frozen source [S7, high].
-- P005 ReserveAdequate(Z_t, H, Profile): input; it tests reserve magnitude, accessibility, mobilization time, replenishment and horizon, and names BCSO:0050 in its frozen source [S7, high].
+- P003 StrainedCompensation(Z_t, Profile): input; its ReserveBelowFloor(Z_t) term reads this class, and P003 names BCSO:0050 in its release source [S7, high].
+- P005 ReserveAdequate(Z_t, H, Profile): input; it tests reserve magnitude, accessibility, mobilization time, replenishment and horizon, and names BCSO:0050 in its release source [S7, high].
 - P009 Recovered reads P005, so reserve is an indirect input there [S7, high].
 
 ## 19. Executable check
@@ -111,10 +111,10 @@ If patients with lower estimated reserve at equal output do not decompensate aft
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P005 and P009.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003, P005 and P009.
 
 ## 24. Known gaps and limitations
-No validated whole-body reserve measure exists in routine care; compensatory reserve measurement is a research tool. The frozen core has draws on reserve (BCSOR:016) and depletes (BCSOR:023) but no relation from reserve to the demand class it is defined against; moderated by is used as the nearest fit.
+No validated whole-body reserve measure exists in routine care; compensatory reserve measurement is a research tool. The RC-2.2 core, carried into RC-3.0 has draws on reserve (BCSOR:016) and depletes (BCSOR:023) but no relation from reserve to the demand class it is defined against; moderated by is used as the nearest fit.
 Source check 2026-12-18: S2 (Ronco 1993) gives a critical extraction ratio of 0.59 to 0.61, so the O2ER_crit value was corrected from 0.6-0.7 to about 0.6; S3 (Convertino 2021) abstract gives no numeric reserve scale, so the 1-to-0 normalization is now authoring judgment.
 
 ## 25. Status and claim maturity

@@ -109,7 +109,7 @@ If outcomes in a setting were unchanged whether or not a named role held the dut
 - A51 Decision objective explicitness: a recommendation names the objective and the benefits and harms it was weighed against, which is how diligence becomes reviewable.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0454.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0454.
 - S2: Supreme Court of the United Kingdom, 2015, Montgomery v Lanarkshire Health Board, UKSC 11, on the standard of disclosure owed to a patient; paragraph to confirm.
 - S3: Rodwin MA, 1995, Strains in the fiduciary metaphor: divided physician loyalties and obligations in a changing health care system, American Journal of Law and Medicine 21(2 to 3):241 to 257; page to confirm.
 - S4: Beauchamp TL and Childress JF, 2019, Principles of Biomedical Ethics, 8th edition, Oxford University Press; chapters on beneficence and professional obligations, page to confirm.

@@ -13,9 +13,9 @@ links:
 # BCSO:0026 Functional loss
 
 ## 1. Identity
-ID BCSO:0026, label Functional loss, module M02 Function & State, frozen parent Quality.
-Frozen definition: "Reduction or absence of ability to realize a specified function relative to a reference or required state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0026, label Functional loss, module M02 Function & State, RC-3.0 parent Quality.
+RC-3.0 definition: "Reduction or absence of ability to realize a specified function relative to a reference or required state."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality: the size of the shortfall in ability, relative to a reference. Parent Quality fits. [authoring judgment]
@@ -34,7 +34,7 @@ A quality: the size of the shortfall in ability, relative to a reference. Parent
 - `function_ref`, `reference` (with population or baseline, A45), `magnitude`, `masked` (whether compensation currently hides it, A07).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: reduced renal function shows as oliguria.
 - has severity (BCSOR:037) BCSO:0126 Severity: KDIGO acute kidney injury stages.
 - maps to (BCSOR:064) BCSO:0078 Dysfunction: functional loss quantifies a dysfunction.
@@ -74,7 +74,7 @@ Derating of a transformer due to overheating; identity/reuse. [authoring judgmen
 A derived `Loss` value computed from a performance measurement and a reference with stated population. RT04 refuses subtraction across incompatible conditions; RT05 records a `masked` flag when compensation predicates are true, so loss is not reported as absent. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Functional loss as a source; P002 Compensated's DeficitPersists term reads it indirectly.
+Not warranted: no release predicate names Functional loss as a source; P002 Compensated's DeficitPersists term reads it indirectly.
 
 ## 19. Executable check
 `loss(performance, reference)` refuses a reference without a stated population or baseline and refuses to report zero loss when compensation is active and the deficit is unmeasured.
@@ -95,7 +95,7 @@ If the loss measure does not differ between patients with and without the dysfun
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition does not say whether loss is measured at rest or under demand, which changes its magnitude.
+The release definition does not say whether loss is measured at rest or under demand, which changes its magnitude.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

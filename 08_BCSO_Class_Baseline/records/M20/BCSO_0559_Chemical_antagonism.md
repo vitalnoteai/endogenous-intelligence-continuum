@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0559, label Chemical antagonism, module M20 Pharmacodynamics & Modulation, release parent BCSO:0551 Pharmacological antagonism.
 Release definition (RC-3.0 draft, Tier 3): "Antagonism by direct combination of the antagonist with the active agent, neutralising it before it reaches its target."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A relation realised in a chemical or binding process between two agents, not between an agent and a target. It inherits from Pharmacological antagonism BCSO:0551 but is the one subclass in which the target plays no part, which is a tension the parent carries (see field 24). [authoring judgment]
@@ -113,7 +113,7 @@ If an agent's effect were removed by a neutralising agent that demonstrably neve
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma, fifth edition, Critical Care 23:98; cited for reversal taking its place alongside source control and transfusion; section not independently re-checked in this pass.
 - S5: Rowland M and Tozer TN, 2011, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins; distribution and compartment chapters (edition and page to confirm); not opened in this session.
 - S6: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162; cited for the concentration-response form that this class leaves unchanged.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P017 and P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0551 Pharmacological antagonism is the wrong genus in one respect, since every other subclass of it involves a target and this one does not; the definition's own "before it reaches its target" concedes the point. An "Agent-agent antagonism" sibling, or a parent at the level of Interaction BCSO:0146, would fit better, and the record carries the tension rather than resolving it. Second finding: the definition says "before it reaches its target", which excludes neutralisation of an agent already distributed, although antibody-fragment reversal agents work partly by drawing agent back from tissue; the record reads the clause as the typical case rather than a necessary condition and says so in field 9. Third: there is no relation in this release for "consumes capacity of" or "is stoichiometrically limited by", so the capacity-limited character of the class is prose and an attribute only; BCSOR:023 depletes was considered but its range is reserve rather than agent amount. Fourth: BCSOR:124 transformed into is used for the complex, which stretches "biotransformation" to a non-enzymatic chemical combination; a relation "complexed with" would be cleaner. No numeric agent-specific reversal dose is given in field 16 by design, because those belong to the product labels and not to a class record.

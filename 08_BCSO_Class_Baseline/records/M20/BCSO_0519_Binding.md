@@ -14,9 +14,9 @@ links:
 # BCSO:0519 Binding
 
 ## 1. Identity
-ID BCSO:0519, label Binding, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0014 Process.
-Frozen definition: "Reversible or irreversible association of two entities at a defined site, governed by affinity and producing a complex whose fraction is occupancy."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0519, label Binding, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0014 Process.
+RC-3.0 definition: "Reversible or irreversible association of two entities at a defined site, governed by affinity and producing a complex whose fraction is occupancy."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A process: a temporally extended occurrence with two participants and a product (the complex). Parent Process BCSO:0014 fits. The state it leaves behind, occupancy, is a quality and is a separate class. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is the association of a named ligand with a named site on a named ta
 - `ligand_ref`, `target_ref`, `site_ref`, `affinity_ref` or `k_on`/`k_off`, `occupancy` with its time index, `reversibility`, `system_ref` (which preparation or patient), `competitors[]` naming other ligands at the same site.
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - constrained by (BCSOR:018) BCSO:0516 Affinity: KD fixes the concentration at which half the sites are occupied.
 - precedes (BCSOR:044) BCSO:0636 Signal transduction: in receptor systems the association step comes before the conversion of recognition into an internal state change.
 - participates in (BCSOR:003) BCSO:0638 Signalling process: binding is the recognition step of emitter-messenger-receiver signalling.
@@ -85,7 +85,7 @@ L + R ⇌ LR with rate d[LR]/dt = k_on[L][R] - k_off[LR]. At equilibrium, occupa
 A `Binding` process instance `{ligand_ref, target_ref, site_ref, system_ref, t_start, t_end, occupancy_series, competitors[]}`, computed by the occupancy block from exposure and affinity rather than observed. RT04 (type and unit checker) enforces that concentration and KD share units before the ratio is formed (A43); RT05 (semantic validator) refuses an occupancy value with no time index (A02) and refuses to treat computed occupancy as an observation (A03); RT06 (event-sourced state store) keeps the occupancy series alongside the exposure series so the two can be replayed together; RT11 (monitor) compares predicted occupancy with observed response and raises the attribution question when they diverge. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Binding supplies the target-engagement term that P018 MechanismMatched relies on when the maintained mechanism is a molecular one, and a computed, never-observed occupancy must be labelled as such so that P006 EvidenceSufficient does not treat a model output as measurement [S8, high].
+No release predicate names this class. Binding supplies the target-engagement term that P018 MechanismMatched relies on when the maintained mechanism is a molecular one, and a computed, never-observed occupancy must be labelled as such so that P006 EvidenceSufficient does not treat a model output as measurement [S8, high].
 
 ## 19. Executable check
 `occupancy(concentration, K_D, competitors)` returns a fraction with its provenance (measured or computed). It refuses to return a value when KD or the concentration is missing, returning UNKNOWN; refuses to combine a concentration in ng/mL with a KD in nmol/L without a declared molar-mass conversion; refuses to report occupancy above 1; and refuses to label a computed occupancy as target engagement evidence without a declared model and its uncertainty.
@@ -111,7 +111,7 @@ If a labelled competitor showed no displaceable binding at the named site under 
 - S4: Baker JG, 2005, The selectivity of beta-adrenoceptor antagonists at the human beta1, beta2 and beta3 adrenoceptors, British Journal of Pharmacology 144(3):317 to 322; individual constants not independently re-verified for this record.
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics chapter (edition and page to confirm); not verified online in this pass.
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P018.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition builds occupancy into Binding ("a complex whose fraction is occupancy") while Occupancy is a separate class, BCSO:0548, placed in Tier 2; a Tier 1 record therefore has to describe occupancy without being able to link to it. Either Occupancy should be Tier 1 or the Binding definition should stop at "complex". The front matter link list in this record should also point at Binding site BCSO:0536 rather than the whole target, but that class is Tier 2. Wanted links: BCSOR:117 BCSO:0548 Occupancy, Tier 2; BCSOR:018 BCSO:0536 Binding site, Tier 2.

@@ -13,9 +13,9 @@ links:
 # BCSO:0079 Failure mode
 
 ## 1. Identity
-ID BCSO:0079, label Failure mode, module M06 Dysfunction & Pathology, frozen parent Information content entity.
-Frozen definition: "A defined manner in which a component, process, interface, or system can fail to satisfy a requirement or function."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0079, label Failure mode, module M06 Dysfunction & Pathology, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A defined manner in which a component, process, interface, or system can fail to satisfy a requirement or function."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a description of a way something can fail, held in an FMEA, a hazard log or a clinical differential. Parent Information content entity fits, and it means the class is a type of failing, not an occurrence of failure. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the item (component, process, interface or system), the requir
 - `item_ref`, `requirement_ref` or `function_ref`, `manner` (loss, degradation, wrong value, timing, spurious), `effects[]`, `severity`, `detection_method`, `mechanisms[]`, `version` and provenance.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - governed by (BCSOR:059) BCSO:0180 Requirement: a mode is defined only against a requirement, for example "deliver oxygen at least equal to demand".
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: the effects by which the mode is recognized.
 - has severity (BCSOR:037) BCSO:0126 Severity: FMEA severity ranking, or clinical severity of the effect.
@@ -76,7 +76,7 @@ A tuple FM = (item, requirement, manner, effects, severity, detectability). Fail
 A `FailureMode` catalogue entry, versioned, loaded by RT05 as part of the domain profile; RT07 (differential and inference engine) uses the catalogue to keep competing modes representable until excluded (A11). Each entry declares at least one observable effect so it can be discriminated. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Failure mode. Entries feed UncontainedCriticalFailure in P001 Viable when a mode with critical severity is active [S4, high]. [authoring judgment]
+No release predicate names Failure mode. Entries feed UncontainedCriticalFailure in P001 Viable when a mode with critical severity is active [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a failure-mode entry with no requirement or function reference, refuses one with no observable effect or detection method, and refuses an entry whose manner duplicates another for the same item and requirement.
@@ -98,10 +98,10 @@ If a system fails a declared requirement in a way that no catalogued mode for th
 - S1: IEC 60812:2018, Failure modes and effects analysis (FMEA and FMECA), edition 3.0, International Electrotechnical Commission, 2018 (clause not verified); verified 2026-12-18.
 - S2: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
 - S3: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent Information content entity makes Failure mode a description, but its subclasses Latent failure BCSO:0087, Acute failure BCSO:0088, Chronic failure BCSO:0089 and Common-cause failure BCSO:0092 are defined as failure conditions or states ("failure condition present", "persistent failure state"), which are not information entities. The hierarchy mixes type-of-failure descriptions with failure occurrences. The governed by (BCSOR:059) link stretches a governance relation to mean "defined against a requirement"; a relation "fails to satisfy" would be cleaner. The 1 to 10 rating scale is common FMEA practice and varies by organization.
+RC-3.0 C032 rewrote the four subclasses Latent failure BCSO:0087, Acute failure BCSO:0088, Chronic failure BCSO:0089 and Common-cause failure BCSO:0092 as modes rather than as conditions or states, so the hierarchy no longer mixes descriptions of a way of failing with occurrences of failure. The occurrence is now held separately from the mode. The governed by (BCSOR:059) link stretches a governance relation to mean "defined against a requirement"; a relation "fails to satisfy" would be cleaner. The 1 to 10 rating scale is common FMEA practice and varies by organization.
 Source check 2026-12-18: the 1 to 10 severity, occurrence and detection scale could not be traced to a clause of IEC 60812:2018, so its field 16 basis was changed from [S1, moderate] to authoring judgment.
 
 ## 25. Status and claim maturity

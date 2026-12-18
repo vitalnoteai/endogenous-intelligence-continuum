@@ -110,7 +110,7 @@ If activity limitation scores added no information beyond impairment measures in
 - S2: Mahoney FI and Barthel DW, 1965, Functional evaluation: the Barthel Index, Maryland State Medical Journal 14:61 to 65.
 - S3: Üstün TB et al. (eds), 2010, Measuring Health and Disability: Manual for WHO Disability Assessment Schedule (WHODAS 2.0), Geneva: WHO.
 - S4: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P009, P010.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P009, P010.
 
 ## 24. Known gaps and limitations
 The ICF uses one list (d codes) for both activities and participation and leaves users to separate them; this release splits them into two classes, so a profile must say which d codes it reads as activity. No relation says "targeted by" from this side; the wanted link is from Rehabilitation BCSO:0159 (targets this class), which this record cannot add. Wanted links: BCSOR:001 BCSO:0785 Disability, Tier 2 (part of); BCSOR:027 BCSO:0783 Contextual factor, Tier 2 (moderated by; the link to Environment BCSO:0005 stands in for it). The parent is Quality-derived; capacity and performance are two qualities, which the class does not split.

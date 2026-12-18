@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0564, label Intrinsic activity, module M20 Pharmacodynamics & Modulation, release parent Information content entity.
 Release definition (RC-3.0 draft, Tier 3): "The maximal effect of a ligand expressed as a fraction of the maximal effect of a full agonist in the same system (Ariens alpha, 0 to 1); system-dependent."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 An information content entity: a ratio computed from two measured maxima, carrying the system in which both were measured. It is not a disposition, which is why Efficacy BCSO:0521 and Intrinsic efficacy BCSO:0565 are separate classes with different parents. The parent fits. [authoring judgment]
@@ -116,7 +116,7 @@ If a ligand's intrinsic activity measured against one reference agonist in one p
 - S4: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S5: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S6: Kenakin T, 2011, Functional selectivity and biased receptor signaling, Journal of Pharmacology and Experimental Therapeutics 336(2):296 to 302; cited for pathway-dependent values; pages not independently verified.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P017 and P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition bounds the value to 0 to 1, which excludes super-agonism (alpha above 1) and inverse agonism (negative values); both are real and both are representable in the same operational model, so the record treats the range as a convention and requires an explicit declaration for out-of-range values. Second finding: the definition attributes the term to Ariens but does not say that the denominator must be a full agonist in the same preparation on the same occasion; without that, two values under one symbol are not comparable, and A45 carries the obligation here. Third: the class is an information content entity while Efficacy BCSO:0521 is a disposition and Intrinsic efficacy BCSO:0565 inherits from it; the three-way relationship is correct but there is no relation in this release for "is the operational measure of", so BCSOR:102 indicator of carries it. Fourth: pathway dependence is absent from the definition although Biased agonist BCSO:0535 requires it, so a profile that stores one alpha per ligand-target pair will be wrong for biased ligands.

@@ -7,16 +7,16 @@ constraints: A04, A05, A07
 predicates: none
 links:
   - BCSOR:008 BCSO:0018 | has target: homeostasis holds critical variables in a target region
-  - BCSOR:008 BCSO:0020 | has target: the frozen definition names viable bounds as what is maintained
+  - BCSOR:008 BCSO:0020 | has target: the release definition names viable bounds as what is maintained
   - BCSOR:015 BCSO:0050 | consumes: holding a variable under load uses reserve
   - BCSOR:064 BCSO:0065 | maps to: homeostatic regulation under sustained deficit becomes compensation
 ---
 # BCSO:0039 Homeostatic regulation
 
 ## 1. Identity
-ID BCSO:0039, label Homeostatic regulation, module M03 Regulation & Control, frozen parent Regulatory process.
-Frozen definition: "Regulation that maintains critical variables or functions within viable bounds despite disturbance."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0039, label Homeostatic regulation, module M03 Regulation & Control, RC-3.0 parent Regulatory process.
+RC-3.0 definition: "Regulation that maintains critical variables or functions within viable bounds despite disturbance."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A regulatory process. Parent "Regulatory process" is upper level. [authoring judgment]
@@ -35,7 +35,7 @@ A regulatory process. Parent "Regulatory process" is upper level. [authoring jud
 - `regulated_variables[]`, `bounds`, `mechanisms[]`, `disturbance_class`, `cost` (control effort and reserve).
 
 ## 6. Connections
-- is_a Regulatory process (frozen parent, upper level).
+- is_a Regulatory process (release parent, upper level).
 - has target (BCSOR:008) BCSO:0018 Target state: arterial pressure, oxygen delivery, pH held in range.
 - has target (BCSOR:008) BCSO:0020 Viability envelope: the outer bound it must hold, beyond the narrower target state.
 - consumes (BCSOR:015) BCSO:0050 Reserve capacity: holding pressure during blood loss consumes chronotropic and vasoconstrictor reserve.
@@ -75,7 +75,7 @@ A set of regulators keeping x(t) ∈ T ⊆ K (target inside viability kernel) fo
 A composite of loops in the runtime model, each with variable, target, mechanism and cost. RT05 evaluates whether variables are in range and, separately, the effort and reserve it costs; it refuses to report "healthy" from in-range variables alone (A08). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Homeostatic regulation; when a deficit persists, its activity is what P002 Compensated's CompensationActive term detects through the M05 classes.
+Not warranted: no release predicate names Homeostatic regulation; when a deficit persists, its activity is what P002 Compensated's CompensationActive term detects through the M05 classes.
 
 ## 19. Executable check
 `homeostasis_status(loops)` returns, per variable, in-range status plus effort and reserve. It refuses to output a health verdict if effort or reserve data are missing and material (A08, A12).
@@ -99,7 +99,7 @@ If a variable declared homeostatically regulated drifts freely under disturbance
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; classes of haemorrhage (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition says "viable bounds" while A04 speaks of targets; the record links both Target state and Viability envelope with has target, leaving their priority to the context (A38).
+The release definition says "viable bounds" while A04 speaks of targets; the record links both Target state and Viability envelope with has target, leaving their priority to the context (A38).
 Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity

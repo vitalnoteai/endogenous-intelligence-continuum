@@ -15,12 +15,12 @@ links:
 # BCSO:0002 Subsystem
 
 ## 1. Identity
-ID BCSO:0002, label Subsystem, module M01 Structure & Boundary, frozen parent System (BCSO:0001).
-Frozen definition: "A system that is a proper part of another system under the active boundary definition."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0002, label Subsystem, module M01 Structure & Boundary, RC-3.0 parent System (BCSO:0001).
+RC-3.0 definition: "A system that is a proper part of another system under the active boundary definition."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-Same kind as its parent: a declaration over a physical whole, nested inside a larger declaration. The frozen parent System fits exactly. [authoring judgment]
+Same kind as its parent: a declaration over a physical whole, nested inside a larger declaration. The release parent System fits exactly. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance must satisfy every System condition by itself (its own members, interactions and purpose) and also sit wholly inside a declared enclosing system.
@@ -39,7 +39,7 @@ An instance must satisfy every System condition by itself (its own members, inte
 - `level`: hierarchy level relative to the parent (A53).
 
 ## 6. Connections
-- is_a BCSO:0001 System (frozen parent).
+- is_a BCSO:0001 System (release parent).
 - part of (BCSOR:001) BCSO:0001 System: the arterial baroreflex arc is part of the cardiovascular system.
 - constrained by (BCSOR:018) BCSO:0004 System boundary: it exists only under the parent's active boundary.
 - valid at scale (BCSOR:094) BCSO:0010 Hierarchy level: declared one level below its parent.
@@ -81,7 +81,7 @@ A nested partition: members M_sub ⊂ M_parent, with interactions between siblin
 A `SystemDeclaration` with a non-null `parent_ref`, forming a tree of declarations. RT03 resolves the parent chain; RT05 rejects a subsystem whose parent boundary version is not active; RT06 versions the tree so a subsystem cannot silently outlive a withdrawn parent. Control loops are owned at the subsystem level, so the baroreflex loop's sensor, controller and effector are members of the baroreflex subsystem. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Subsystem. Predicates such as P002 Compensated can be evaluated on a subsystem's own Z_t scope, which lets a model say the baroreflex is compensating while the renal subsystem is not [S3, high]. [authoring judgment]
+No release predicate names Subsystem. Predicates such as P002 Compensated can be evaluated on a subsystem's own Z_t scope, which lets a model say the baroreflex is compensating while the renal subsystem is not [S3, high]. [authoring judgment]
 
 ## 19. Executable check
 `declare_subsystem(parent, members, ...)` verifies members ⊂ parent members and that the parent boundary is active. It refuses a member set equal to the parent's, any member outside the parent, or a parent whose boundary has been withdrawn.
@@ -101,10 +101,10 @@ If coupling between the proposed subsystem and a sibling is as strong and as fas
 ## 23. Source register
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 18 (nervous regulation of the circulation); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S2: Simon HA, 1962, The architecture of complexity, Proceedings of the American Philosophical Society 106(6).
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv.
 
 ## 24. Known gaps and limitations
-Shares the coupling-threshold problem of BCSO:0001 and BCSO:0010. The frozen registry has no "part of" relation distinct from BCSOR:001 "has part / part of", so the inverse is expressed with the same ID; the graph cannot tell direction from the ID alone and relies on the subject.
+Shares the coupling-threshold problem of BCSO:0001 and BCSO:0010. The release registry has no "part of" relation distinct from BCSOR:001 "has part / part of", so the inverse is expressed with the same ID; the graph cannot tell direction from the ID alone and relies on the subject.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

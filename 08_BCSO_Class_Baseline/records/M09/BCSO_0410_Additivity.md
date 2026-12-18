@@ -99,7 +99,7 @@ If a sham combination (a drug combined with a dilution of itself) were systemati
 - A39 Model-error allowance: departures from the reference may reflect reference inadequacy (wrong null), not interaction.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0410.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0410.
 - S2: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.
 - S3: Greco WR, Bravo G and Parsons JC, 1995, The search for synergy: a critical review from a response surface perspective, Pharmacological Reviews 47(2):331 to 385.
 - S4: Bliss CI, 1939, The toxicity of poisons applied jointly, Annals of Applied Biology 26(3):585 to 615.

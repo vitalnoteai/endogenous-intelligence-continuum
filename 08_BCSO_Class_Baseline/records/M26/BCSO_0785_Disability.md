@@ -111,7 +111,7 @@ If disability measured by WHODAS or ICF profiles were fully predicted by impairm
 - S2: United Nations, 2006, Convention on the Rights of Persons with Disabilities, preamble (e), Articles 1, 2 and 5.
 - S3: Üstün TB et al. (eds), 2010, Measuring Health and Disability: Manual for WHO Disability Assessment Schedule (WHODAS 2.0), Geneva: WHO.
 - S4: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P009, P010.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P009, P010.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0026 Functional loss is a quality of the bearer; the definition makes disability an outcome of an interaction between condition and context. A relational parent (or "Outcome realization" BCSO:0233) would fit the definition's "outcome of" better. No relation links disability to the health condition it arises from; wished relation "arises from" (outcome to condition); BCSOR:025 contributes to would have to run from the condition record (Clinical condition BCSO:0188), which this record cannot add. The has part links follow the Tier 1 wanted links in Impairment, Activity limitation and Participation restriction (those records may add the inverse part of).

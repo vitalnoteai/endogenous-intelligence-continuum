@@ -15,12 +15,12 @@ links:
 # BCSO:0534 Allosteric site
 
 ## 1. Identity
-ID BCSO:0534, label Allosteric site, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0536 Binding site.
-Frozen definition: "A binding site topographically distinct from the orthosteric site, through which a ligand changes orthosteric ligand affinity or efficacy."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0534, label Allosteric site, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0536 Binding site.
+RC-3.0 definition: "A binding site topographically distinct from the orthosteric site, through which a ligand changes orthosteric ligand affinity or efficacy."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-A material entity: a region of a target, individuated structurally and functionally at once. The frozen parent Binding site BCSO:0536 fits. The definition is partly relational, because "topographically distinct from the orthosteric site" requires the orthosteric site to be identified first, so an instance cannot be asserted for a target whose orthosteric site is unknown. [authoring judgment]
+A material entity: a region of a target, individuated structurally and functionally at once. The release parent Binding site BCSO:0536 fits. The definition is partly relational, because "topographically distinct from the orthosteric site" requires the orthosteric site to be identified first, so an instance cannot be asserted for a target whose orthosteric site is unknown. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a named region of a named target: the benzodiazepine site at the alpha-gamma subunit interface of the GABA-A receptor, the cinacalcet site in the transmembrane domain of the calcium-sensing receptor, the maraviroc pocket within the CCR5 transmembrane bundle [S1, moderate] [S2, moderate].
@@ -39,7 +39,7 @@ An instance is a named region of a named target: the benzodiazepine site at the 
 - `target_ref`, `site_id`, `structural_locus` (domain, subunit interface, residues where known), `orthosteric_site_ref`, `coupling_evidence` (structural, mutational, kinetic), `known_ligands`, `alpha` and `beta` observed for each ligand-probe pair, `species` and `subtype`, `method` and `time` of determination (A02).
 
 ## 6. Connections
-- is_a BCSO:0536 Binding site (frozen parent).
+- is_a BCSO:0536 Binding site (release parent).
 - part of (BCSOR:001) BCSO:0529 Pharmacological target: the site is a proper part of the target, which is why occupancy at one site can change the other.
 - bound by (BCSOR:120) BCSO:0533 Allosteric modulator: the ligand class defined by acting here.
 - coupled to (BCSOR:097) BCSO:0550 Orthosteric site: conformational coupling is the mechanism of the definition's "through which", and the coupling is reciprocal, so the orthosteric ligand changes modulator affinity by the same factor.

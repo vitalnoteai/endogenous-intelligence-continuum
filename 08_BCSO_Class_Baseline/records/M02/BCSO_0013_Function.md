@@ -14,9 +14,9 @@ links:
 # BCSO:0013 Function
 
 ## 1. Identity
-ID BCSO:0013, label Function, module M02 Function & State, frozen parent Disposition.
-Frozen definition: "A realizable capacity of an entity or system that contributes to an intended, selected, or clinically relevant role."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0013, label Function, module M02 Function & State, RC-3.0 parent Disposition.
+RC-3.0 definition: "A realizable capacity of an entity or system that contributes to an intended, selected, or clinically relevant role."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A disposition: a capacity that exists even when not being exercised, and is realized in processes. Parent Disposition fits. [authoring judgment]
@@ -35,7 +35,7 @@ A disposition: a capacity that exists even when not being exercised, and is real
 - `bearer_ref`, `role` (what it contributes to), `realizing_processes[]`, `performance_measure`.
 
 ## 6. Connections
-- is_a Disposition (frozen parent, upper level).
+- is_a Disposition (release parent, upper level).
 - realized in (BCSOR:005) BCSO:0015 System process: pumping is realized in each cardiac cycle.
 - has state variable (BCSOR:007) BCSO:0025 Functional performance: stroke volume and cardiac output measure how well pumping is realized.
 - constrained by (BCSOR:018) BCSO:0020 Viability envelope: pumping must keep perfusion inside viable bounds.
@@ -75,7 +75,7 @@ A mapping f: (inputs, state) → contribution to a role, with an admissible oper
 A `Function` record `{id, bearer, role, realizing_processes, performance_measure}` referenced by state variables and objectives. RT05 requires a performance measure before a function can appear in a viability or recovery predicate; RT08 plans interventions against named functions. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Function as a source, though P002 Compensated reads "FunctionWithinTarget" over Z_t, which depends on the performance measure this class names.
+Not warranted: no release predicate names Function as a source, though P002 Compensated reads "FunctionWithinTarget" over Z_t, which depends on the performance measure this class names.
 
 ## 19. Executable check
 `declare_function(bearer, role, processes, measure)` refuses a function with no bearer, no realizing process, or no performance measure.
@@ -95,7 +95,7 @@ If the declared function's performance measure never changes when its realizing 
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 41 (transport of oxygen and carbon dioxide); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-"Clinically relevant role" in the frozen definition lets observers assign functions freely; the record relies on the role field to keep this checkable.
+"Clinically relevant role" in the release definition lets observers assign functions freely; the record relies on the role field to keep this checkable.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0866, label Mutual information, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "A measure of statistical dependence between two variables, equal to the expected reduction in entropy of one given knowledge of the other."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind of the information reading: a functional of a joint probability distribution. Parent Quantity kind fits. It has no thermodynamic counterpart except through the physical cost of acquiring or erasing correlations (Entropy BCSO:0863, field 3). [authoring judgment]

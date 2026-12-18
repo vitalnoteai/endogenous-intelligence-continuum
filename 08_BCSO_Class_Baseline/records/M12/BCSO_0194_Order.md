@@ -16,9 +16,9 @@ links:
 # BCSO:0194 Order
 
 ## 1. Identity
-ID BCSO:0194, label Order, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Authorized request or directive for a healthcare activity, test, treatment, service, or supply."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0194, label Order, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Authorized request or directive for a healthcare activity, test, treatment, service, or supply."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A directive information artifact with deontic force: it requests an activity under authority. Parent Information content entity fits; the order is not the activity it requests. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a requested activity, an authorizing agent with the right to o
 - `patient_ref`, `encounter_ref`, `requested_item` (code), `dose` or `quantity` where relevant, `priority` (routine, urgent, stat), `requester`, `authority_ref`, `reason_refs[]`, `preconditions[]`, `status` (draft, active, on-hold, completed, revoked), `authored_on`, `performer_type`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - authorized by (BCSOR:053) BCSO:0174 Authority: a prescriber with ordering privileges.
 - justified by (BCSOR:040) BCSO:0140 Intervention rationale: "ongoing haemorrhage, shock index 1.45".
 - requires precondition (BCSOR:041) BCSO:0144 Precondition: crossmatch before non-emergency group-specific red cells; consent where feasible.
@@ -83,7 +83,7 @@ Ord = ⟨patient, item, params, requester, auth, t, status⟩; executable(Ord, t
 An order object created only through RT09 (assurance kernel) authority checks, stored in RT06 (event-sourced state store) with status history; RT05 (semantic validator) checks preconditions and contraindications before status becomes active; execution and its observed response are separate events. P007 is evaluated before the order becomes executable. [authoring judgment]
 
 ## 18. Predicate roles
-- P007 ActionAdmissible(a, Z_t): an active order is the request whose action a must pass Safety, Authority, Preconditions, Resources and NOT HardContraindication before execution; UNKNOWN does not authorize execution unless a safe exception (such as emergency release) is declared. The frozen source basis names Intervention BCSO:0133, Authority and Safety invariant, not this class; the binding is by role [authoring judgment].
+- P007 ActionAdmissible(a, Z_t): an active order is the request whose action a must pass Safety, Authority, Preconditions, Resources and NOT HardContraindication before execution; UNKNOWN does not authorize execution unless a safe exception (such as emergency release) is declared. The release source basis names Intervention BCSO:0133, Authority and Safety invariant, not this class; the binding is by role [authoring judgment].
 
 ## 19. Executable check
 `order_executable(o, z)` refuses an order from a requester without authority for that item, refuses execution when a mandatory precondition is unsatisfied (A17) or a hard contraindication is active without an authorized exception (A18), and refuses to record the order as administered.
@@ -108,7 +108,7 @@ If gating orders on authority, preconditions and contraindications produced no f
 - S4: Radley DC et al., 2013, Reduction in medication errors in hospitals due to adoption of computerized provider order entry systems, Journal of the American Medical Informatics Association 20(3):470 to 476.
 
 ## 24. Known gaps and limitations
-The frozen definition requires authorization but does not distinguish verbal orders awaiting signature, which are executed before formal authorization in emergencies; a profile must declare that safe exception. No frozen relation expresses "requests" from order to intervention; justified by and governed by are used.
+The release definition requires authorization but does not distinguish verbal orders awaiting signature, which are executed before formal authorization in emergencies; a profile must declare that safe exception. No release relation expresses "requests" from order to intervention; justified by and governed by are used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0487, label Cost, module M17 Decision, Objective & Value Semantics, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "Value of resources consumed by an activity or intervention, expressed in a common unit, including the opportunity cost of foregone alternatives."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of an activity: the value of what it uses up, relative to a declared perspective, price basis and horizon. Parent Quality fits if the perspective is part of the bearer's context. A cost is perspective-relative, which a plain quality is not (field 24). [authoring judgment]

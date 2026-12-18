@@ -99,7 +99,7 @@ If, under co-administration with a beta-1 blocker at unchanged noradrenaline exp
 - A39 Model-error allowance: combination effects outside the reference model are model inadequacy, not noise.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0407.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0407.
 - S2: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on adrenergic agonists and antagonists; edition and page to confirm.
 - S3: Morelli A, Ertmer C, Westphal M et al., 2013, Effect of heart rate control with esmolol on hemodynamic and clinical outcomes in patients with septic shock: a randomized clinical trial, JAMA 310(16):1683 to 1691.
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (beta-blockers and the tachycardic response); edition and page to confirm.

@@ -15,9 +15,9 @@ links:
 # BCSO:0147 Expected response
 
 ## 1. Identity
-ID BCSO:0147, label Expected response, module M10 Response, Recovery & Prevention, frozen parent Information content entity.
-Frozen definition: "Predicted measurable change that should follow an intervention if the hypothesized mechanism and implementation are sufficiently correct."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0147, label Expected response, module M10 Response, Recovery & Prevention, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Predicted measurable change that should follow an intervention if the hypothesized mechanism and implementation are sufficiently correct."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a conditional prediction written before the response is observed. It exists whether or not the change happens, which is the point of writing it down. Parent Information content entity fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance names an intervention, a measurable variable, a direction and size o
 - `intervention_ref`, `mechanism_hypothesis_ref`, `variable_ref` with unit, `direction`, `magnitude` with uncertainty, `onset_window` and `assessment_window` (A02), `implementation_assumptions[]` (dose, route, adherence), `harm_watch[]` (expected adverse changes, A21), `authored_at`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - mediated by (BCSOR:026) BCSO:0116 Mechanism: a blood transfusion is expected to raise pressure through restored preload and stroke volume.
 - has state variable (BCSOR:007) BCSO:0017 State variable: MAP, heart rate, stroke volume or lactate.
 - has latency (BCSOR:071) BCSO:0227 Latency: a pressure rise within minutes, lactate clearance over hours.
@@ -108,11 +108,11 @@ If, across a set of interventions, observed changes fall inside the predicted ra
 - S2: Monnet X, Marik PE and Teboul JL, 2016, Prediction of fluid responsiveness: an update, Annals of Intensive Care 6:111.
 - S3: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: P017 depends on an expected temporal window, but its source basis names only BCSO:0150 and BCSO:0114, not this class. The relation BCSOR:046 runs from intervention to expected response; there is no relation from an expected response to the observed response it is compared with, so the comparison is carried by BCSO:0166 and BCSOR:049. The 10 to 15 percent fluid threshold depends on monitor precision and is not a universal rule.
+Release finding (inherited from RC-2.2): P017 depends on an expected temporal window, but its source basis names only BCSO:0150 and BCSO:0114, not this class. The relation BCSOR:046 runs from intervention to expected response; there is no relation from an expected response to the observed response it is compared with, so the comparison is carried by BCSO:0166 and BCSOR:049. The 10 to 15 percent fluid threshold depends on monitor precision and is not a universal rule.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.
