@@ -1,0 +1,30 @@
+{
+  "protocol": "EIC external replication kit v1.0",
+  "frozen_against_commit": "70ef560a3152edd27a5d1c669128622708579f26",
+  "instructions": "Open this file only after the SHA-256 of your tier2.json is registered. Keys below are the keys tier2.json must contain.",
+  "quantities": {
+    "hidden_correct": {"expected": 19, "tolerance": 0, "description": "Hidden-edge trials correctly identified (of 20)"},
+    "hidden_trials": {"expected": 20, "tolerance": 0, "description": "Hidden-edge trials"},
+    "false_promotions": {"expected": 0, "tolerance": 0, "description": "Promotions in complete-graph controls (of 20)"},
+    "control_trials": {"expected": 20, "tolerance": 0, "description": "Complete-graph control trials"},
+    "identification_wilson_low_pct": {"expected": 76.39, "tolerance": 0.01, "description": "Identification Wilson 95% lower bound, percent"},
+    "identification_wilson_high_pct": {"expected": 99.11, "tolerance": 0.01, "description": "Identification Wilson 95% upper bound, percent"},
+    "false_promotion_wilson_low_pct": {"expected": 0.0, "tolerance": 0.01, "description": "False-promotion Wilson 95% lower bound, percent"},
+    "false_promotion_wilson_high_pct": {"expected": 16.11, "tolerance": 0.01, "description": "False-promotion Wilson 95% upper bound, percent"},
+    "success_error_before": {"expected": 0.00570174, "tolerance": 1e-8, "description": "Mean prediction_loss_before over correctly identified trials"},
+    "success_error_after": {"expected": 0.00214097, "tolerance": 1e-8, "description": "Mean prediction_loss_after over correctly identified trials"},
+    "success_error_reduction_pct": {"expected": 62.45, "tolerance": 0.01, "description": "Relative error reduction, percent"},
+    "integrated_mean_deficit": {"expected": 0.009537, "tolerance": 1e-6, "description": "Mean integrated_deficit of the integrated policy over 3 seeds"},
+    "reduction_vs_reactive_pct": {"expected": 96.98, "tolerance": 0.01, "description": "Integrated deficit reduction vs reactive, percent"},
+    "reduction_vs_current_only_pct": {"expected": 99.00, "tolerance": 0.01, "description": "Integrated deficit reduction vs current_only, percent"},
+    "reduction_vs_recursive_global_pct": {"expected": 63.42, "tolerance": 0.01, "description": "Integrated deficit reduction vs recursive_global, percent"},
+    "csv_json_disagreements": {"expected": 0, "tolerance": 0, "description": "trial_values.csv rows that disagree with the JSON trials (of 40)"}
+  },
+  "rule_audit": {
+    "receipts_with_candidate": {"expected": 22, "tolerance": 0},
+    "receipts_consistent": {"expected": 22, "tolerance": 0},
+    "no_candidate_trials": {"expected": 18, "tolerance": 0},
+    "violations": {"expected": 0, "tolerance": 0},
+    "rule": "promoted == (train_target_error_reduction > 0.006 and heldout_target_reduction > 0.006 and heldout_global_reduction > 0.0003 and heldout_global_error_after < heldout_global_error_before); correct == (promoted and ground_truth_pair == [source, target])"
+  }
+}
