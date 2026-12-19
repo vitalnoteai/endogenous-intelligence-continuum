@@ -106,7 +106,7 @@ If devices of one material showed the same rate of host-attributable failure acr
 - A57 Hazard primacy: material hazards, containment and removal plans are identified before implantation rather than after failure.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0431.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0431.
 - S2: International Organization for Standardization, ISO 10993-1, Biological evaluation of medical devices, Part 1: evaluation and testing within a risk management process; current edition and clause to confirm.
 - S3: Anderson JM, Rodriguez A and Chang DT, 2008, Foreign body reaction to biomaterials, Seminars in Immunology 20(2):86 to 100, doi:10.1016/j.smim.2007.11.004.
 - S4: Montgomery RA, Tatapudi VS, Leffell MS and Zachary AA, 2018, HLA in transplantation, Nature Reviews Nephrology 14(9):558 to 570; page for the matching discussion to confirm.

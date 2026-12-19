@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- BCSO-UBSRL RC-3.0 is now the canonical ontology release. RC-2.2 was released from frozen
+  status by the owner on 2026-12-18 and is archived byte for byte in
+  `08_BCSO_Class_Baseline/archive/RC-2.2/`, with its hash test, so the checksums published with
+  the manuscript still verify. The canonical tables (880 classes, 126 relations, the corrected
+  predicate table, the axioms) are built by `tools/build_release.py` into
+  `08_BCSO_Class_Baseline/release/RC-3.0/`, with a change log, a per-item accounting of the
+  124-item RC-2.3 proposal and a SHA-256 manifest.
+- The RC-2.3 change proposal is applied: 88 changes made, 34 already satisfied by classes or
+  relations the release adds, 12 deferred with the reason on the record. 97 records were
+  rewritten where a changed definition, parent or predicate binding contradicted them.
+- `tools/verify_sources.py` resolves a citation against the journal volume and first page it
+  claims, in PubMed and then Crossref. Over the 122 Tier 1 records it placed 423 of 800
+  register entries exactly; `reports/SOURCE_AUDIT_TIER1.md` reports the rest.
 - Add `08_BCSO_Class_Baseline/`: a 25-field record for each of the 300 classes in frozen BCSO-UBSRL RC-2.2. It includes a typed graph built only from the 100 BCSOR relations, a module checker with reject tests, and a baroreflex haemorrhage case test whose strict mode reads all 300 records. RC-2.2 is copied byte for byte and is not edited.
 - Add a source-verification pass over the BCSO records (`reports/SOURCE_VERIFICATION_2026-12-18.md`). Corrected values and narrowed claims are logged in each record's field 24, and 23 entries remain flagged. Add a draft RC-2.3 change proposal of 124 evidence-backed changes (`reports/RC-2.3_CHANGE_PROPOSAL.md`). It is a proposal only, and RC-2.2 stays frozen.
 - Add the BCSO-UBSRL RC-3.0 draft release layer (`08_BCSO_Class_Baseline/release_rc3/`): 580 added classes (BCSO:0301-0880) in nine new modules plus the existing nineteen, 26 added relations (BCSOR:101-126, including the modulation chain and `counteracts`), the RC-2.3 predicate corrections, and a tiered scope gate. Every added class has a full 25-field record, so all 880 classes in scope are written and all 28 modules pass the checker. RC-2.2 stays frozen byte for byte and `tests/test_frozen_core.py` fails if it changes.

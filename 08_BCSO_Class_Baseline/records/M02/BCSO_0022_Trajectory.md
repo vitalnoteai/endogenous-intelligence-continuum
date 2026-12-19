@@ -14,9 +14,9 @@ links:
 # BCSO:0022 Trajectory
 
 ## 1. Identity
-ID BCSO:0022, label Trajectory, module M02 Function & State, frozen parent Information content entity.
-Frozen definition: "An ordered sequence or continuous path of system states through time."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0022, label Trajectory, module M02 Function & State, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An ordered sequence or continuous path of system states through time."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: the record or model of states over time. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An information artifact: the record or model of states over time. Parent fits. [
 - `system_ref`, `states[]` with times, `sampling`, `gaps[]` (A12).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has trend (BCSOR:072) BCSO:0223 Trend: heart rate rising over 30 minutes.
 - changes at rate (BCSOR:073) BCSO:0224 Rate of change: shock index rising by 0.1 per 10 minutes.
 - has part (BCSOR:001) BCSO:0023 Transition: compensated to decompensated is one segment.
@@ -74,7 +74,7 @@ A function x: [t0, t1] → X, or a time-ordered sequence (x(t_1), …, x(t_k)) w
 An append-only time series in RT06 built from state events, with gaps marked. RT11 monitors trajectories against expected-response windows; RT05 refuses to compute a trend across an unmarked gap. [authoring judgment]
 
 ## 18. Predicate roles
-P004 Decompensated(Z_t-1, Z_t, Profile) and P009 Recovered(Z_[t:t+H], Profile) take more than one state, so they read trajectory segments as input [S2, high]. No predicate names Trajectory as a source in the frozen registry. [authoring judgment]
+P004 Decompensated(Z_t-1, Z_t, Profile) and P009 Recovered(Z_[t:t+H], Profile) take more than one state, so they read trajectory segments as input [S2, high]. No predicate names Trajectory as a source in the release registry. [authoring judgment]
 
 ## 19. Executable check
 `trend(trajectory)` refuses fewer than two timed states, states from different systems, or a gap longer than the declared maximum sampling interval.
@@ -93,10 +93,10 @@ If patients with different recorded trajectories but the same current state have
 
 ## 23. Source register
 - S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
-- S2: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
+- S2: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv.
 
 ## 24. Known gaps and limitations
-The frozen core does not set a minimum sampling density for a trajectory to be valid.
+The RC-2.2 core, carried into RC-3.0 does not set a minimum sampling density for a trajectory to be valid.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0470, label Phase-dependent responsiveness, module M14 Temporal Semantics, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "Dependence of response magnitude or direction to an identical input on the oscillatory phase at which it arrives."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality (dispositional in character) of a system with an oscillation. Parent Quality fits; it could equally be a Disposition, since it is realized only when an input arrives (field 24). [authoring judgment]

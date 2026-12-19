@@ -16,9 +16,9 @@ links:
 # BCSO:0143 Intervention sequence
 
 ## 1. Identity
-ID BCSO:0143, label Intervention sequence, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Ordered or conditional arrangement of interventions based on dependencies, state, response, or risk."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0143, label Intervention sequence, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Ordered or conditional arrangement of interventions based on dependencies, state, response, or risk."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a plan structure (a directed graph of steps with conditions), not the executed actions. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance arranges interventions by dependency, state, response or risk: the A
 - `steps[]` (intervention refs), `edges[]` each typed as dependency (requires prior completion), state condition, response condition or risk condition, `branch_rules[]`, `escalation_points[]`, `version`, `governing_policy_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0133 Intervention: the bolus, the transfusion, the operation.
 - has part (BCSOR:001) BCSO:0154 Escalation criterion: "transient or no response to the bolus: activate massive transfusion and surgical control".
 - requires precondition (BCSOR:041) BCSO:0144 Precondition: airway secured before induction for surgery.
@@ -80,7 +80,7 @@ Not warranted: a sequence is a structure of steps and conditions, and its numeri
 A versioned `Sequence` graph in RT06 (event-sourced state store). RT08 (planner) instantiates it for a patient; RT09 (assurance kernel) refuses to mark a step executable until its dependencies are complete and state conditions hold (A17, A19); RT11 (monitor) evaluates branch conditions as state changes; RT12 can replay the path taken. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Intervention sequence. Each step is evaluated by P007 ActionAdmissible, whose Preconditions term includes completion of prior steps [S3, high].
+No release predicate names Intervention sequence. Each step is evaluated by P007 ActionAdmissible, whose Preconditions term includes completion of prior steps [S3, high].
 
 ## 19. Executable check
 `validate_sequence(g)` refuses a sequence with cycles in its dependency edges, refuses an edge with no dependency, state, response or risk type (narrative order only, A19), and refuses to mark a step executable while a required prior step is incomplete.
@@ -100,7 +100,7 @@ If teams following a typed dependency-and-condition sequence made no fewer order
 ## 23. Source register
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 1 Initial Assessment and Management (pp. 2 to 21) and chapter 3 Shock (pp. 42 to 61); specific page not verified; verified 2026-12-18.
 - S2: Hodgetts TJ, Mahoney PF, Russell MQ and Byers M, 2006, ABC to <C>ABC: redefining the military trauma paradigm, Emergency Medicine Journal 23(10):745 to 746, doi:10.1136/emj.2006.039610 (commentary); verified 2026-12-18.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007.
 
 ## 24. Known gaps and limitations
 BCSOR:045 requires prior completion of is typed between processes or interventions, so the dependency edges inside a sequence (a plan) cannot be expressed from the sequence record; they belong on the interventions. BCSOR:001 has part is used for a plan containing intervention specifications, a mereology the relation's Entity domain fits loosely. No relation expresses "branches on".

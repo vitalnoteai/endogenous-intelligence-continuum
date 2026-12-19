@@ -6,36 +6,37 @@ parent: Information content entity
 constraints: A37, A53, A54
 predicates: none
 links:
-  - BCSOR:064 BCSO:0276 | maps to: a hierarchy level corresponds to a scale
+  - BCSOR:064 BCSO:0276 | maps to: a hierarchy level is the organizational dimension of a scale
   - BCSOR:095 BCSO:0277 | aggregated by: moving up a level needs an aggregation rule
   - BCSOR:096 BCSO:0278 | decomposed by: moving down a level needs a decomposition rule
 ---
 # BCSO:0010 Hierarchy level
 
 ## 1. Identity
-ID BCSO:0010, label Hierarchy level, module M01 Structure & Boundary, frozen parent Information content entity.
-Frozen definition: "A declared level of organization used to distinguish nested system scales."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0010, label Hierarchy level, module M01 Structure & Boundary, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared level of organization, defined by part-whole nesting, that is the organizational dimension of scale."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared stratum in a nested organization. Parent Information content entity fits. [authoring judgment]
 
 ## 3. Scope and distinctions
-- Scale BCSO:0276: a measurement or resolution range; a hierarchy level is a stratum of organization. They often coincide but need not.
+- Scale BCSO:0276: the declared granularity at which a claim or model is evaluated, across spatial, temporal, organizational, functional and abstraction dimensions. A hierarchy level is not a separate thing beside a scale: it is the organizational dimension of one, and RC-3.0 states this from both sides. The distinction that remains is dimensional, not categorical: a spatial or temporal range is a scale and not a hierarchy level, and two strata can share a spatial range while differing in part-whole nesting.
 - Subsystem BCSO:0002: one part at a level; the level is the stratum containing many parts.
 - Topology BCSO:0009: who connects to whom, not which stratum.
 
 ## 4. Necessary conditions
-- An ordering of levels (one is nested in another).
+- Part-whole nesting: the members of a lower level are parts of a member of the level above, and the ordering of levels is that nesting.
 - Members assigned to exactly one level for the analysis.
-- Interactions within a level are stronger or faster than across levels, or the levels are not useful.
+- A declaration: the nesting is stated for the analysis, not inferred from the subject matter.
+Near-decomposability (interactions within a level stronger or faster than across levels) is what makes a set of levels useful and separable, but RC-3.0 defines the level by nesting, so weak cross-level coupling is not a necessary condition.
 
 ## 5. Required attributes
 - `name`, `rank`, `members[]`, `aggregation_rule_up`, `decomposition_rule_down`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
-- maps to (BCSOR:064) BCSO:0276 Scale: organ level corresponds to centimetre and second-to-minute scales.
+- is_a Information content entity (release parent, upper level).
+- maps to (BCSOR:064) BCSO:0276 Scale: the organ level is the organizational dimension of a scale whose spatial and temporal dimensions are centimetres and seconds to minutes; the relation is the declaration RC-3.0 requires of a scale's organizational dimension, not a loose correspondence.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: summing organ flows gives cardiac output.
 - decomposed by (BCSOR:096) BCSO:0278 Decomposition rule: splitting cardiac output into regional flows needs a rule.
 
@@ -43,7 +44,7 @@ An information artifact: a declared stratum in a nested organization. Parent Inf
 Not warranted: levels are declared per analysis; anatomical granularity terms exist in external ontologies but are bound in domain profiles, not in the neutral class.
 
 ## 8. Physiological exemplar
-Molecule, organelle, cell, tissue, organ, organ system, whole body: the standard physiological hierarchy [S1, high]. In haemorrhage, whole-body (blood volume), organ-system (circulation), organ (kidney perfusion) and cell (lactate production from anaerobic metabolism) are all in play.
+Molecule, organelle, cell, tissue, organ, organ system, whole body: the standard physiological hierarchy, and each step is part-whole nesting, cells being parts of a tissue and tissues parts of an organ [S1, high]. In haemorrhage, whole-body (blood volume), organ-system (circulation), organ (kidney perfusion) and cell (lactate production from anaerobic metabolism) are all in play.
 
 ## 9. Failure and pathophysiology
 Level confusion is a reasoning failure: a normal whole-body blood pressure does not guarantee organ- or tissue-level perfusion, so lactate can rise while pressure is held [S2, high].
@@ -73,13 +74,13 @@ A nearly completely decomposable system: an interaction matrix that is block-dia
 An ordered `Level` enumeration attached to every declaration, state variable and claim. RT04 rejects comparisons across levels unless an aggregation or decomposition rule is cited (A37, A54); RT05 tags each predicate evaluation with its level. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a level as an argument, but every predicate result carries a level tag through its Z_t scope.
+Not warranted: no release predicate takes a level as an argument, but every predicate result carries a level tag through its Z_t scope.
 
 ## 19. Executable check
-`assign_levels(members)` gives each member exactly one level and computes the cross-level coupling ratio. It refuses a member assigned to two levels or a comparison across levels without an aggregation rule.
+`assign_levels(members)` gives each member exactly one level, checks that each member of a level is a part of a member of the level above, and computes the cross-level coupling ratio. It refuses a member assigned to two levels, a level whose members are not parts of the level above, and a comparison across levels without an aggregation rule. A coupling ratio near 1 is reported as a separability warning, not a refusal.
 
 ## 20. Falsifier
-If cross-level coupling is as strong and fast as within-level coupling, the proposed levels are not levels.
+If the members assigned to a lower level are not parts of a member of the level above, the proposed strata are not hierarchy levels but some other partition. Cross-level coupling as strong and fast as within-level coupling does not refute the nesting; it shows the levels are not separable, which is a different claim and the one ε_lvl in field 16 tests.
 
 ## 21. Competency questions
 - At which level is this claim intended to hold?
@@ -97,7 +98,7 @@ If cross-level coupling is as strong and fast as within-level coupling, the prop
 - S4: Simon HA and Ando A, 1961, Aggregation of variables in dynamic systems, Econometrica 29(2).
 
 ## 24. Known gaps and limitations
-Whether levels are defined by spatial scale, time scale or specification is not fixed by the frozen core.
+RC-3.0 C078 fixed what had been open here: a hierarchy level is defined by part-whole nesting and is the organizational dimension of scale, and the matching change to Scale BCSO:0276 states the same relation from the other side, so levels are no longer left to be read off spatial or temporal scale. The release relations still have no "nested in" relation between two levels, so the ordering is held in the `rank` attribute rather than as a link.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

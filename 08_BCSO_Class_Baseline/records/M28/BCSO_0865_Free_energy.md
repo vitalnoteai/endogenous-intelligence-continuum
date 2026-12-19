@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0865, label Free energy, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "A thermodynamic potential measuring the work obtainable from a system at fixed conditions, whose decrease determines the direction of spontaneous processes."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind (energy), whose values are state functions of a system at fixed conditions. Parent Quantity kind fits for the kind; a particular ΔG of a particular reaction is a quantity value. [authoring judgment]

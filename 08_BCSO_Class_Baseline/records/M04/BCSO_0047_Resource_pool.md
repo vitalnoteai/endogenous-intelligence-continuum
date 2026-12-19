@@ -13,9 +13,9 @@ links:
 # BCSO:0047 Resource pool
 
 ## 1. Identity
-ID BCSO:0047, label Resource pool, module M04 Resource, Capacity & Reserve, frozen parent Entity aggregate.
-Frozen definition: "A bounded collection of a resource available to a system or process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0047, label Resource pool, module M04 Resource, Capacity & Reserve, RC-3.0 parent Entity aggregate.
+RC-3.0 definition: "A bounded collection of a resource available to a system or process."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A material aggregate when the resource is material (circulating red cells, hepatic glycogen); a bookkeeping aggregate when it is not (a blood bank's issue authority). Parent Entity aggregate fits the material cases. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is a bounded store of one resource that a declared system or process
 - `resource_ref`, `boundary_ref`, `size` with unit and time index (A02), `accessible_to[]`, `mobilization_route` and `mobilization_time` (A55), `floor` below which the pool is critical.
 
 ## 6. Connections
-- is_a Entity aggregate (frozen parent, upper level).
+- is_a Entity aggregate (release parent, upper level).
 - has part (BCSOR:001) BCSO:0046 Resource: the oxygen bound to haemoglobin is part of the body oxygen store.
 - constrained by (BCSOR:018) BCSO:0004 System boundary: blood outside the vessels (in the thigh, the pleura, the retroperitoneum) has left the circulating pool though it is still in the body.
 - has state variable (BCSOR:007) BCSO:0017 State variable: circulating blood volume in mL at time t.
@@ -79,7 +79,7 @@ A stock in a stock-and-flow model: V(t) with dV/dt = inflow(t) − outflow(t), b
 A `Pool` record `{resource_ref, boundary_ref, size(t), floor, access_map}` held in RT06 (event-sourced state store). RT05 (semantic validator) refuses a pool without a boundary or single resource; RT11 (monitor) raises an event when size crosses the floor, which feeds CriticalResourcesAboveFloor in P001. As a control-loop element it is the integrator between consumption and replenishment. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Resource pool in its source basis. Pool sizes are read by P001 Viable through CriticalResourcesAboveFloor and by P005 ReserveAdequate through its replenishment and accessibility constraints [S5, high]. No predicate outputs a pool. [authoring judgment]
+No release predicate names Resource pool in its source basis. Pool sizes are read by P001 Viable through CriticalResourcesAboveFloor and by P005 ReserveAdequate through its replenishment and accessibility constraints [S5, high]. No predicate outputs a pool. [authoring judgment]
 
 ## 19. Executable check
 `declare_pool(resource, boundary, size, unit, time)` refuses a pool with more than one resource, no boundary, a size without unit or time, or a size above its declared maximum.
@@ -100,10 +100,10 @@ If draining the declared pool below its floor leaves every process that is said 
 - S2: Lumb AB and Thomas CR, 2021, Nunn and Lumb's Applied Respiratory Physiology, 9th edition, Elsevier, ISBN 978-0-7020-7908-5, oxygen stores section (chapter/page not verified); verified 2026-12-18.
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
 - S4: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P005.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P005.
 
 ## 24. Known gaps and limitations
-Pools that are not physical (time budgets, staff hours, authority) fit the definition but not the parent Entity aggregate. The access map is added here; the frozen definition says "available" without saying within what time.
+Pools that are not physical (time budgets, staff hours, authority) fit the definition but not the parent Entity aggregate. The access map is added here; the release definition says "available" without saying within what time.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

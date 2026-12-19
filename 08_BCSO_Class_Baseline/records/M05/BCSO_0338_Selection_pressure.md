@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0338, label Selection pressure, module M05 Stress, Adaptation & Compensation, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A process in which an intervention differentially affects variants in a population, enriching those less susceptible."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process, consistent with the parent Process BCSO:0014, occurring in a population over generations rather than in an individual. The shift in composition it produces is a population state; the heritable reduced susceptibility of the enriched variants is Intervention resistance BCSO:0329. Keeping the three apart is what lets a record say whether resistance was selected, acquired or imported. [authoring judgment]

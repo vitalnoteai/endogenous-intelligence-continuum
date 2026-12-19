@@ -15,9 +15,9 @@ links:
 # BCSO:0199 Claim
 
 ## 1. Identity
-ID BCSO:0199, label Claim, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Request for payment or adjudication containing coded and supporting information about covered healthcare services."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0199, label Claim, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Request for payment or adjudication containing coded and supporting information about covered healthcare services."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A request artifact addressed to a payer, composed of a header and service lines. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance needs a submitter, a payer, a patient and member, and service lines 
 - `claim_id`, `type` (institutional, professional, pharmacy), `billing_provider`, `payer`, `patient_ref`, `coverage_ref`, `diagnoses[]` with sequence, `lines[]` (code, modifiers, date, units, charge, diagnosis pointers), `authorization_ref`, `submitted_at`, `frequency` (original, replacement, void), `supporting_docs[]`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - evaluated under (BCSOR:063) BCSO:0200 Coverage rule: benefit, policy and documentation rules.
 - participates in (BCSOR:003) BCSO:0202 Adjudication.
 - has provenance (BCSOR:031) BCSO:0204 Clinical-to-administrative trace.
@@ -80,7 +80,7 @@ Claim = ⟨header H, lines L = {l_j}⟩ with l_j = ⟨code, mods, date, units, c
 A claim object in RT06 (event-sourced state store), assembled from coding assertions with provenance links; RT05 (semantic validator) applies front-end edits (required fields, code validity, diagnosis pointers) and refuses lines with no trace to documentation; version chains for replacement and void are kept for RT12 replay. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Claim; claims are inputs to adjudication, which the frozen predicate set does not model.
+Not warranted: no release predicate names Claim; claims are inputs to adjudication, which the release predicate set does not model.
 
 ## 19. Executable check
 `claim_valid(c)` refuses a claim with a line whose code has no trace to documentation, refuses a line with no diagnosis pointer, refuses submission after the timely filing limit unless an exception is declared, and refuses an in-place edit of a submitted claim (a replacement claim is required).
@@ -104,7 +104,7 @@ If claims assembled with line-level provenance to documentation showed no lower 
 - S4: Healthcare Financial Management Association, 2023, MAP Keys: Indicators of Revenue Cycle Excellence, 2023 edition (including Clean Claim Rate CL-1, Days in Final Billed Not Submitted to Payer PB-2, Remittance Denial Rate AR-5 and Net Days in Accounts Receivable FM-1; page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition says "covered healthcare services", but claims are also submitted for services the provider expects to be denied (for example to obtain a denial for secondary payers); this record treats coverage as asserted, not established. Non-US systems (for example DRG-based case submissions) use different structures.
+The release definition says "covered healthcare services", but claims are also submitted for services the provider expects to be denied (for example to obtain a denial for secondary payers); this record treats coverage as asserted, not established. Non-US systems (for example DRG-based case submissions) use different structures.
 S4 corrected 2026-12-18: field 10 metrics aligned with the HFMA MAP Keys 2023 edition; reason tracking marked as authoring judgment.
 
 ## 25. Status and claim maturity

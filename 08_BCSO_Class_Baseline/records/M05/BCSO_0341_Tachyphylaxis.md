@@ -114,7 +114,7 @@ If repeated identical ephedrine boluses produced undiminished pressor responses 
 - A45 Reference contextuality: the matched-input comparison needs a declared baseline, method and population.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0341.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0341.
 - S2: Brunton LL and Knollmann BC (editors), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapter on adrenergic agonists, section on indirectly acting sympathomimetics and tachyphylaxis; edition and page to confirm.
 - S3: Münzel T, Daiber A and Mülsch A, 2005, Explaining the phenomenon of nitrate tolerance, Circulation Research 97(7):618 to 628, doi:10.1161/01.RES.0000184694.03262.6d.
 - S4: Lefkowitz RJ, 1998, G protein-coupled receptors III: new roles for receptor kinases and beta-arrestins in receptor signaling and desensitization, Journal of Biological Chemistry 273(30):18677 to 18680, doi:10.1074/jbc.273.30.18677.

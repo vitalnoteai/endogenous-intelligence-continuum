@@ -15,9 +15,9 @@ links:
 # BCSO:0152 Therapeutic window
 
 ## 1. Identity
-ID BCSO:0152, label Therapeutic window, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Range of intervention intensity or exposure within which expected benefit is acceptable relative to harm or instability."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0152, label Therapeutic window, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Range of intervention intensity or exposure within which expected benefit is acceptable relative to harm or instability."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared range with a lower bound (below which benefit is inadequate) and an upper bound (above which harm or instability is unacceptable). Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a range of intensity or exposure for one intervention in a declar
 - `intervention_ref`, `quantity` (dose, rate, concentration, achieved variable), `lower_bound` with basis, `upper_bound` with basis, `unit`, `population_profile_ref`, `boundary_conditions[]`, `uncertainty`, `source` with version.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: pressure for the resuscitation target.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmHg.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: adult trauma with haemorrhage and no brain injury.
@@ -82,7 +82,7 @@ W = [q_min, q_max] on quantity q with unit u, where q_min = inf{q : E[benefit | 
 A `Window` attached to an intervention and a profile. RT04 (type and unit checker) refuses comparisons in incompatible units (A43); RT09 (assurance kernel) refuses a dose or target outside the window without authorized justification and refuses to apply a window to a patient outside its profile; RT11 (monitor) watches the achieved quantity and both bounds concurrently (A21). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes the therapeutic window as an argument; it enters P007 ActionAdmissible only through the Safety term.
+Not warranted: no release predicate takes the therapeutic window as an argument; it enters P007 ActionAdmissible only through the Safety term.
 
 ## 19. Executable check
 `check_window(w, dose_or_value, patient)` refuses a window with no unit or no declared population, refuses to apply a window when the patient matches a declared boundary condition (for example severe brain injury), and refuses a value outside the window without a recorded justification.

@@ -14,15 +14,15 @@ links:
 # BCSO:0279 Coupling
 
 ## 1. Identity
-ID BCSO:0279, label Coupling, module M18 Multiscale, Network & Regime Dynamics, frozen parent Relational entity.
-Frozen definition: "A dependency through which the state or dynamics of one component, subsystem, or scale influences another."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0279, label Coupling, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Relational entity.
+RC-3.0 definition: "A dependency through which the state or dynamics of one component, subsystem, or scale influences another, instantiated as a class only when the tie carries attributes such as gain, delay, or grade, each instance reifying exactly one coupled to edge."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relation with a direction and a strength: it holds between two relata and is characterized by how a change in one alters the state or dynamics of the other. Parent Relational entity fits. [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance names a source, a target, the coupled variables, a direction (one-way or two-way), a strength or gain, and a delay. Venous return coupled to cardiac output through the Frank-Starling mechanism is one; respiration coupled to arterial pulse pressure through intrathoracic pressure is another.
+An instance names a source, a target, the coupled variables, a direction (one-way or two-way), a strength or gain, and a delay. RC-3.0 makes the relation coupled to (BCSOR:097) the default way to state a tie, and a Coupling instance is created only when the tie must carry attributes such as gain, delay or grade, each instance reifying exactly one coupled to edge. Test: does the tie need attributes of its own? If not, state it with the relation. Venous return coupled to cardiac output through the Frank-Starling mechanism is one; respiration coupled to arterial pulse pressure through intrathoracic pressure is another.
 - Dependency BCSO:0008: any requirement of one thing on another. Coupling is the subset where a state or dynamics of one changes the other. Test: can the dependency be written as a term in the target's dynamics?
 - Connection BCSO:0007: a structural link that may carry no influence at the time of interest; a coupling is the influence.
 - Interface BCSO:0006: where the coupling acts, not the coupling.
@@ -33,12 +33,14 @@ An instance names a source, a target, the coupled variables, a direction (one-wa
 - Two distinct relata (components, subsystems or scales). A thing cannot be coupled to itself in this sense.
 - A named influence on state or dynamics. Remove it and only a structural connection remains.
 - A direction. Without it nothing says which side responds.
+- At least one attribute the relation cannot carry (gain, delay, grade). A bare tie is stated with coupled to (BCSOR:097) and not instantiated here.
+- Exactly one coupled to edge per instance. Two edges are two couplings.
 
 ## 5. Required attributes
 - `source`, `target`, `variables`, `direction` (one-way, bidirectional), `strength` or gain with unit, `delay`, `scale` of each relatum (A53), `sign`, `evidence_basis` (A14), `time`.
 
 ## 6. Connections
-- is_a Relational entity (frozen parent, upper level).
+- is_a Relational entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0008 Dependency: the heart depends on venous return; coupling states how much stroke volume changes per change in preload.
 - mediated by (BCSOR:026) BCSO:0006 Interface: the intrathoracic pressure acting on the great veins and heart mediates cardiorespiratory coupling.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: heart-vessel coupling at organ-system scale; cross-scale coupling when cellular hypoxia (lactate, acidosis) depresses myocardial contractility.
@@ -80,10 +82,10 @@ For subsystems with states x and y, dx/dt = f(x) + κ_xy · c(y(t − δ)), wher
 A `Coupling` edge `{source, target, variables, direction, gain, delay, sign, scale, evidence_basis}` in the system graph. RT05 (semantic validator) refuses a causal coupling with no model or evidence basis (A14) and refuses a cross-scale coupling without declared scales (A53). RT08 (planner) reads coupled edges to predict collateral effects of an action. RT05 also flags evidence items whose signals share a coupled driver so they are not counted as independent. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Coupling in its frozen source; couplings shape the dynamics that predicates evaluate but are not themselves predicate arguments.
+Not warranted: no UBSRL predicate names Coupling in its release source; couplings shape the dynamics that predicates evaluate but are not themselves predicate arguments.
 
 ## 19. Executable check
-`validate_coupling(c)` refuses a coupling with identical source and target, with no direction, with a gain but no unit, or with a causal reading but no evidence basis; it refuses cross-scale couplings whose scales are undeclared.
+`validate_coupling(c)` refuses a coupling with identical source and target, with no direction, with a gain but no unit, or with a causal reading but no evidence basis; it refuses cross-scale couplings whose scales are undeclared; and it refuses an instance that carries no attribute beyond the edge itself (state that with coupled to, BCSOR:097) or that reifies more than one edge.
 
 ## 20. Falsifier
 If perturbing the declared source (for example, a controlled change in venous return) produced no change in the declared target beyond noise across the stated operating range, the declared coupling does not exist there.
@@ -106,7 +108,7 @@ If perturbing the declared source (for example, a controlled change in venous re
 - S5: Buldyrev SV et al., 2010, Catastrophic cascade of failures in interdependent networks, Nature 464:1025 to 1028.
 
 ## 24. Known gaps and limitations
-The frozen class Coupling and the frozen relation coupled to (BCSOR:097) overlap: the relation instantiates a coupling between two classes, and the class reifies it so it can carry gain and delay. The frozen core does not say when to use which. Pulse pressure variation thresholds come from septic, ventilated cohorts and may not transport to spontaneously breathing trauma patients (A50).
+RC-3.0 C070 settled which to use: coupled to (BCSOR:097) is the default, and a Coupling instance is created only when the tie carries attributes such as gain, delay or grade, each instance reifying exactly one edge. Pulse pressure variation thresholds come from septic, ventilated cohorts and may not transport to spontaneously breathing trauma patients (A50).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

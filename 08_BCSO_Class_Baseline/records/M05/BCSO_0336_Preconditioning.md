@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0336, label Preconditioning, module M05 Stress, Adaptation & Compensation, release parent BCSO:0064 Adaptation, tier 2.
 Release definition (RC-3.0 draft): "A process in which prior exposure to a sub-damaging stressor increases resistance to a later, stronger stressor."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process, consistent with the parent Adaptation BCSO:0064: the conditioning exposure and the adaptive response it provokes, occurring over a definite interval before the index insult. The resulting raised resistance is a disposition and is held as Robustness BCSO:0044; the protocol that delivers the stimulus is an intervention and belongs in M09. [authoring judgment]

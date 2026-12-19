@@ -105,7 +105,7 @@ If people with an established condition who received tertiary prevention had the
 ## 23. Source register
 - S1: Leavell HR and Clark EG, 1965, Preventive Medicine for the Doctor in His Community: An Epidemiologic Approach, 3rd edition, McGraw-Hill (levels of prevention; page to confirm).
 - S2: Anderson L, Oldridge N, Thompson DR et al., 2016, Exercise-based cardiac rehabilitation for coronary heart disease: Cochrane systematic review and meta-analysis, Journal of the American College of Cardiology 67(1):1 to 12.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P009, P018.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P009, P018.
 
 ## 24. Known gaps and limitations
 Release finding: the boundary with Corrective intervention BCSO:0135 and Recurrence-prevention BCSO:0164 is not crisp; a statin after infarction is corrective (lowers LDL), recurrence-preventing and tertiary at once. The release should state that prevention level is a role of an intervention relative to a condition, not a disjoint subclass. Clinical usage calls post-infarction measures "secondary prevention" (see Secondary prevention BCSO:0798, field 24). The trauma thromboprophylaxis example is authoring judgment; its timing relative to haemostasis is guideline-dependent and not cited here. Relative risks in field 16 are given to two decimals from memory of the abstract; confidence intervals omitted, grade moderate.

@@ -2,7 +2,7 @@
 id: BCSO:0288
 label: Hazard
 module: M19
-parent: Entity or process
+parent: Disposition
 constraints: A12, A32, A53, A57
 predicates: none
 links:
@@ -14,18 +14,18 @@ links:
 # BCSO:0288 Hazard
 
 ## 1. Identity
-ID BCSO:0288, label Hazard, module M19 Safety, Security & Adversarial Systems, frozen parent Entity or process.
-Frozen definition: "A source, condition, process, or circumstance with the potential to produce harm or violate a safety invariant."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0288, label Hazard, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Disposition.
+RC-3.0 definition: "A source, condition, process, or circumstance with the potential to produce harm or violate a safety invariant."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A disposition-bearing source: an entity, condition or process that bears a potential for harm whether or not the potential is realized. The frozen parent "Entity or process" is a union that fits the four listed kinds (source, condition, process, circumstance), but it leaves the potential itself, which is what makes something a hazard, without a home (field 24). [authoring judgment]
+A disposition: a potential to produce harm or to violate a safety invariant, borne by a source, condition, process or circumstance, and held whether or not it is ever realized. The parent Disposition captures what the old union "Entity or process" could not, that a source which loses the potential stops being a hazard while remaining the same entity. The definition still names the bearer ("a source, condition, process, or circumstance") rather than the potential, so the class is read here as the potential, with the bearer carried in `source_ref` (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names a source (uncontrolled bleeding from a pelvic fracture, an ABO-incompatible red cell unit, a hospital network running an unsupported operating system) and the harm or safety invariant it threatens. Potential is enough; nothing need have happened.
 - Hazardous state BCSO:0289: a state of the focal system in which exposure has occurred or control has failed. The bleeding vessel is the hazard; the patient at 35 percent blood loss is in a hazardous state. Leveson's systems-safety "hazard" is a system state and so maps to BCSO:0289, not here; ISO 14971 "hazard" (potential source of harm) maps here.
 - Threat BCSO:0290: a modeled possibility of exploitation or harm, usually by an actor. A hazard need not involve any actor or intent.
-- Risk BCSO:0129: probability, optionally with severity, of an adverse outcome over a horizon. A hazard is an input to risk, not a probability.
+- Risk BCSO:0129: the probability of an adverse outcome over a stated horizon, or, in its declared probability-weighted form, that probability combined with the consequence. A hazard is an input to risk and is neither a probability nor an expected loss.
 - Stressor BCSO:0062: defined by its effect on regulatory demand; a hazard is defined by its potential for harm. Blood loss is both, under different questions.
 - Harm BCSO:0270: an assessment of realized adverse consequence; the hazard is its potential source.
 - Incident BCSO:0297: the realized or nearly realized event.
@@ -39,15 +39,15 @@ An instance names a source (uncontrolled bleeding from a pelvic fracture, an ABO
 - `source_ref`, `harm_or_invariant_ref`, `context_ref`, `scale` (A53), `exposure_pathway`, `severity_class` of the worst credible harm, `controls[]` already in place, `status` (identified, analysed, controlled, residual), `time` of identification.
 
 ## 6. Connections
-- is_a Entity or process (frozen parent, upper-level union).
+- is_a Disposition (RC-3.0 parent, upper level): the potential for harm, borne by the named source.
 - contributes to (BCSOR:025) BCSO:0289 Hazardous state: uncontrolled haemorrhage contributes to the hazardous state of class III shock; exposure is one route in, failed control another.
-- contributes to (BCSOR:025) BCSO:0129 Risk: risk combines the probability that harm occurs with its severity; the hazard supplies the potential harm.
+- contributes to (BCSOR:025) BCSO:0129 Risk: the hazard supplies the potential harm whose probability the risk states, and whose consequence a declared probability-weighted risk also weighs.
 - mitigated by (BCSOR:099) BCSO:0295 Defense mechanism: haemostasis, a two-person bedside transfusion check, a network firewall.
 - mitigated by (BCSOR:099) BCSO:0296 Containment: a tourniquet or damage-control packing limits the consequence of the bleeding source.
 - Incoming: systems, interventions and processes link here through BCSOR:098 has hazard; Containment BCSO:0296 links here because containment itself carries hazards.
 
 ## 7. Domain profile bindings
-Medical device risk-management profile: ISO 14971 "hazard", potential source of harm, is a clean match for the source reading of this class [S1, high]. The frozen definition adds "violate a safety invariant", which ISO 14971 does not include; a profile using ISO 14971 must say whether invariant violation without harm counts.
+Medical device risk-management profile: ISO 14971 "hazard", potential source of harm, is a clean match for the source reading of this class [S1, high]. The RC-3.0 definition adds "violate a safety invariant", which ISO 14971 does not include; a profile using ISO 14971 must say whether invariant violation without harm counts.
 
 ## 8. Physiological exemplar
 In a patient with a pelvic fracture, bleeding from the pelvic venous plexus and fracture surfaces is the hazard: a process with the potential to exhaust compensation once loss exceeds roughly 30 to 40 percent of blood volume, which is where ATLS class III and IV haemorrhage begin [S2, high]. In the same emergency department, an ABO-incompatible red cell unit is a hazard to the recipient; transfusion of the wrong blood is a recognized serious hazard of transfusion reported every year in UK haemovigilance [S3, moderate].
@@ -71,7 +71,7 @@ The hierarchy of controls ranks hazard elimination above engineering safeguards,
 A software defect that can deliver a tenfold infusion dose; a battery with thermal-runaway potential. Mapping kind: functional; TM0. [authoring judgment]
 
 ## 15. Mathematical representation
-A hazard h is a tuple (source, harm set H_h, context c, scale s, exposure pathway). Its risk contribution in context c is R_h = Σ_k P(harm k | h, c) · S_k, with S_k the severity of harm k [S1, high]. h is a hazard to invariant I if there exists a reachable trajectory x(t) under h with I(x(t)) = FALSE. [authoring judgment]
+A hazard h is a tuple (source, harm set H_h, context c, scale s, exposure pathway). Its contribution to a declared probability-weighted risk in context c is R_h = Σ_k P(harm k | h, c) · S_k, with S_k the severity of harm k [S1, high]; its contribution to a plain probability risk is the P(harm k | h, c) term alone. h is a hazard to invariant I if there exists a reachable trajectory x(t) under h with I(x(t)) = FALSE. [authoring judgment]
 
 ## 16. Parameters and ranges
 Not warranted: a hazard is a qualitative source whose numbers (probability, severity, exposure) belong to Risk and to the named harm.
@@ -80,7 +80,7 @@ Not warranted: a hazard is a qualitative source whose numbers (probability, seve
 A `Hazard` entry in a hazard log, versioned (A35), with source, harm, context, scale and the list of controls that mitigate it. RT03 (ontology and profile resolver) attaches the hazard log of the active profile. RT05 (semantic validator) refuses a hazard with no harm or invariant reference. RT09 (assurance kernel) reads open hazards when gating actions and blocks optimization claims for a high-consequence deployment whose material hazards are not listed (A57). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Hazard. Hazards feed P001 Viable indirectly, through the HardInvariantsSatisfied and NOT UncontainedCriticalFailure terms, and the Safety(a, Z_t) conjunct of P007 ActionAdmissible is evaluated against open hazards [S6, high]. [authoring judgment]
+No release predicate names Hazard. Hazards feed P001 Viable indirectly, through the HardInvariantsSatisfied and NOT UncontainedCriticalFailure terms, and the Safety(a, Z_t) conjunct of P007 ActionAdmissible is evaluated against open hazards [S6, high]. [authoring judgment]
 
 ## 19. Executable check
 `hazard_valid(h, profile)` refuses a hazard with no named harm or invariant, a hazard with no context or scale, and a hazard log for a high-consequence deployment that has an empty mitigation list on a severity-critical entry. Unknown severity is carried as UNKNOWN, not as low (A12).
@@ -105,10 +105,10 @@ If a source listed as a hazard could not, under any credible condition in the de
 - S3: Serious Hazards of Transfusion (SHOT) Steering Group, Annual SHOT Report 2023 (published 2024), Chapter 10 Incorrect Blood Component Transfused (IBCT) and Chapter 3 Headline data: deaths, major morbidity and ABO-incompatible transfusions; page not verified; verified 2026-12-18.
 - S4: Leveson NG, 2011, Engineering a Safer World: Systems Thinking Applied to Safety, MIT Press (page to confirm).
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P007.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P007.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent "Entity or process" is a union and does not capture that a hazard is defined by a potential (a disposition); a source that loses its potential stops being a hazard while remaining the same entity. Finding: the definition merges the ISO 14971 sense (source of harm) with the systems-safety sense ("violate a safety invariant"), which Leveson treats as a state; the record maps the state sense to BCSO:0289. Finding: no relation reads "threatens" or "could violate" from a hazard to a Safety invariant BCSO:0181, so that tie is stated only in prose.
+RC-3.0 C035 reparented Hazard from the union "Entity or process" to Disposition, which fixes the finding that the old parent did not capture the potential. What the change leaves open: the definition still names the bearer ("a source, condition, process, or circumstance") while the parent says the class is a potential, so bearer and disposition are not cleanly separated, and there is no relation from the hazard to its bearer; and Disposition itself is an upper-level node with no definition in this release, since C033 was not applied to the tables. Finding: the definition merges the ISO 14971 sense (source of harm) with the systems-safety sense ("violate a safety invariant"), which Leveson treats as a state; the record maps the state sense to BCSO:0289. Finding: no relation reads "threatens" or "could violate" from a hazard to a Safety invariant BCSO:0181, so that tie is stated only in prose.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

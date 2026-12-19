@@ -98,7 +98,7 @@ If stopping a noradrenaline infusion did not return MAP toward its pre-infusion 
 - A56 Regime awareness: reversing an intervention does not imply the system returns where it was.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0424.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0424.
 - S2: Pfizer, LEVOPHED (norepinephrine bitartrate) injection, US prescribing information, revised 11/2020, section 12.3 (as cited in the M21 records; not opened in this session).
 - S3: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on blood coagulation and anticoagulant, antiplatelet drugs; edition and page to confirm.
 - S4: Pollack CV Jr, Reilly PA, Eikelboom J et al., 2015, Idarucizumab for dabigatran reversal, New England Journal of Medicine 373(6):511 to 520.

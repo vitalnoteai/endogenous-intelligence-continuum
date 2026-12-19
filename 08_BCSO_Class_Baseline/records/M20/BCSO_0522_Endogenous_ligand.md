@@ -15,9 +15,9 @@ links:
 # BCSO:0522 Endogenous ligand
 
 ## 1. Identity
-ID BCSO:0522, label Endogenous ligand, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0523 Ligand.
-Frozen definition: "A ligand produced by the focal system itself that acts on its own targets to coordinate function, such as a hormone, transmitter or autacoid."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0522, label Endogenous ligand, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0523 Ligand.
+RC-3.0 definition: "A ligand produced by the focal system itself that acts on its own targets to coordinate function, such as a hormone, transmitter or autacoid."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role: Ligand plus endogenous origin relative to a declared focal system. The system reference is doing real work, since a molecule endogenous to a patient may be exogenous to a cell preparation and vice versa. Parent Ligand BCSO:0523 fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a molecule the focal system makes and that binds its own targets:
 - `entity_ref`, `source_component` (which cell, tissue or gland produces it), `focal_system_ref`, `targets[]` with affinities, `basal_concentration` and `stimulated_concentration` with units and time index (A02), `release_trigger`, `clearance_route`, `range` (synaptic, paracrine, endocrine).
 
 ## 6. Connections
-- is_a BCSO:0523 Ligand (frozen parent).
+- is_a BCSO:0523 Ligand (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: the receptor the system expresses for this messenger.
 - role of (BCSOR:110) BCSO:0637 Signalling messenger: a messenger bears the endogenous-ligand role when its mode of recognition is binding.
 - participates in (BCSOR:003) BCSO:0638 Signalling process: it is the carried quantity of emitter-messenger-receiver signalling.
@@ -85,7 +85,7 @@ Concentration at the site obeys a balance relation d[E]/dt = R(t) - k_clear[E], 
 An `EndogenousLigand` record `{entity_ref, source_component, focal_system_ref, targets[], concentration_series, release_trigger, clearance_route}`, maintained in the same occupancy block as administered ligands so that competition is computed over all ligands at a site rather than for the drug alone. RT05 (semantic validator) refuses an occupancy computation that omits a declared endogenous ligand at the same site, and refuses a concentration with no time index (A02); RT06 (event-sourced state store) keeps the endogenous series alongside the exposure series; RT11 (monitor) reads a falling response at constant drug exposure and rising endogenous drive as a desensitization or ceiling event rather than as under-dosing; RT07 uses the release term as the control signal of the regulatory loop. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Endogenous ligands carry the CompensationActive term that P002 Compensated requires, and the frozen note on P003 StrainedCompensation that control effort be assessed on profile-named channels applies directly: catecholamine-mediated vasoconstriction and chronotropy are separate channels and must not be collapsed into heart rate alone [S8, high].
+No release predicate names this class. Endogenous ligands carry the CompensationActive term that P002 Compensated requires, and the frozen note on P003 StrainedCompensation that control effort be assessed on profile-named channels applies directly: catecholamine-mediated vasoconstriction and chronotropy are separate channels and must not be collapsed into heart rate alone [S8, high].
 
 ## 19. Executable check
 `endogenous_context(site, t)` returns the endogenous ligands at a site with their concentrations and provenance. It refuses to return zero for a ligand that was never measured, returning UNKNOWN instead; refuses to compute a drug's occupancy at a site while a declared endogenous competitor's concentration is UNKNOWN unless the profile authorises a stated assumption; and refuses to treat a plasma concentration as a synaptic concentration without a declared conversion model.
@@ -112,7 +112,7 @@ If blocking the system's own production of the named ligand (surgical, genetic o
 - S5: Norepinephrine bitartrate injection, US prescribing information, DailyMed, National Library of Medicine; clinical pharmacology section (label version and revision date to confirm).
 - S6: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P003.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002 and P003.
 
 ## 24. Known gaps and limitations
 Release finding: the class name says "endogenous" but the definition fixes it to "the focal system itself", which is the right reading and makes the role context-dependent; profiles must declare the focal system or the role is undecidable, and the definition does not say so. The relation to Signalling messenger BCSO:0637 in M22 is an overlap rather than a hierarchy: a messenger that acts by binding is an endogenous ligand, one that acts physically is not, and neither class is a subclass of the other, which the release leaves implicit. Numeric endogenous concentrations are not asserted here beyond direction and rough magnitude, because assay and sampling variation in shock is wide. Wanted link: BCSOR:117 BCSO:0548 Occupancy, Tier 2.

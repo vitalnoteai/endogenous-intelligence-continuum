@@ -16,9 +16,9 @@ links:
 # BCSO:0537 Competitive antagonism
 
 ## 1. Identity
-ID BCSO:0537, label Competitive antagonism, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0551 Pharmacological antagonism.
-Frozen definition: "Antagonism in which agonist and antagonist bind mutually exclusively, so raising agonist concentration surmounts block, shifting curves rightward in parallel (Schild)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0537, label Competitive antagonism, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0551 Pharmacological antagonism.
+RC-3.0 definition: "Antagonism in which agonist and antagonist bind mutually exclusively, so raising agonist concentration surmounts block, shifting curves rightward in parallel (Schild)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A relation, inherited from Pharmacological antagonism BCSO:0551, whose own parent is Interaction BCSO:0146: an instance holds between a named agonist and a named antagonist at a named site in a named system, and is realized in binding events rather than being an event itself. The parent fits. [authoring judgment]
@@ -42,7 +42,7 @@ An instance is one agonist-antagonist pair at one site: noradrenaline against me
 - `agonist_ref`, `antagonist_ref`, `site_ref`, `target_ref`, `K_B` or pA2, `DR` observed at the stated antagonist concentration, `Schild_slope`, `system_ref`, `response_measure`, `equilibration_time`, and whether the agonist's maximum was actually reached rather than assumed.
 
 ## 6. Connections
-- is_a BCSO:0551 Pharmacological antagonism (frozen parent).
+- is_a BCSO:0551 Pharmacological antagonism (release parent).
 - mediated by (BCSOR:026) BCSO:0519 Binding: the relation is carried by two binding processes that cannot both occur at one site at once.
 - acts at (BCSOR:122) BCSO:0550 Orthosteric site: the contended locus is the site recognised by the endogenous agonist, which is what makes the competition reciprocal.
 - constrained by (BCSOR:018) BCSO:0516 Affinity: the antagonist's K_B, with its concentration, fixes the dose ratio, and this is the one antagonism type whose quantitative behaviour follows from affinity alone.
@@ -124,7 +124,7 @@ If, in the declared system at equilibrium, raising the agonist concentration fai
 - S9: BCSO-UBSRL RC-3.0 draft release, UBSRL_predicates_rc3.csv, P002, P003, P007 and P017.
 
 ## 24. Known gaps and limitations
-Release finding: the definition names mutually exclusive binding as the criterion and surmountability as the consequence, but mutual exclusivity alone does not give surmountability: an irreversible antagonist at the same site binds exclusively and is not surmountable, so Irreversible antagonism BCSO:0542 satisfies the first half of this definition while contradicting the second. The record treats reversibility and equilibrium as necessary conditions, which the definition should state. Second finding: the definition's parenthetical "(Schild)" names a method inside a class definition, which ties the frozen meaning to one analytical treatment and its assumptions; the method belongs in the record, not the definition. Third finding: a competing partial agonist produces mutually exclusive binding with a depressed maximum, so it falls between this class and Non-competitive antagonism BCSO:0546 unless the partial agonist's own response is subtracted first. Wanted links: BCSOR:033 BCSO:0546 Non-competitive antagonism and BCSOR:033 BCSO:0542 Irreversible antagonism, both Tier 2 and in scope, but both better asserted from those records' own side as the contrast they draw; BCSOR:065 BCSO:0548 Occupancy, Tier 2, the quantity the dose ratio is derived from.
+Release finding: the definition names mutually exclusive binding as the criterion and surmountability as the consequence, but mutual exclusivity alone does not give surmountability: an irreversible antagonist at the same site binds exclusively and is not surmountable, so Irreversible antagonism BCSO:0542 satisfies the first half of this definition while contradicting the second. The record treats reversibility and equilibrium as necessary conditions, which the definition should state. Second finding: the definition's parenthetical "(Schild)" names a method inside a class definition, which ties the release meaning to one analytical treatment and its assumptions; the method belongs in the record, not the definition. Third finding: a competing partial agonist produces mutually exclusive binding with a depressed maximum, so it falls between this class and Non-competitive antagonism BCSO:0546 unless the partial agonist's own response is subtracted first. Wanted links: BCSOR:033 BCSO:0546 Non-competitive antagonism and BCSOR:033 BCSO:0542 Irreversible antagonism, both Tier 2 and in scope, but both better asserted from those records' own side as the contrast they draw; BCSOR:065 BCSO:0548 Occupancy, Tier 2, the quantity the dose ratio is derived from.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3.1. CM0: coherent specification only, not independently reviewed or tested.

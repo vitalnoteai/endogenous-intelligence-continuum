@@ -109,7 +109,7 @@ If incidence proportions in closed cohorts did not predict the share of new memb
 
 ## 23. Source register
 - S1: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Lippincott Williams and Wilkins; measures of occurrence, incidence rate and incidence proportion (page to confirm).
-- S2: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P011.
+- S2: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P011.
 
 ## 24. Known gaps and limitations
 Release finding: the definition begins "the occurrence of new cases", an event pattern, while the parent Quantity value makes incidence a value; the same tension as Prevalence BCSO:0778. A Tier 2 or 3 "Epidemiological measure" class would hold the measure definition. The class merges two quantity kinds (proportion and rate) that have different units; profiles must declare which. The derivation of Prevalence closes the wanted link named in the Prevalence record.

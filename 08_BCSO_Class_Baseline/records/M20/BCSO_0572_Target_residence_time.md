@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0572, label Target residence time, module M20 Pharmacodynamics & Modulation, release parent Quality.
 Release definition (RC-3.0 draft, Tier 3): "The mean lifetime of a ligand-target complex, the reciprocal of the dissociation rate constant (1/koff), which can set duration of action independently of affinity."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of a ligand-target complex, with the dimension of time. It belongs to the pair and the conditions, not to the molecule. The parent Quality fits, and the class is the kinetic counterpart of Affinity BCSO:0516, which is thermodynamic. [authoring judgment]
@@ -116,7 +116,7 @@ If, after complete removal of free ligand, target occupancy fell with a time cou
 - S5: Copeland RA, 2016, The drug-target residence time model: a 10-year retrospective, Nature Reviews Drug Discovery 15(2):87 to 95; cited for rebinding, target turnover and measurement limits.
 - S6: Rowland M and Tozer TN, 2011, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins; clearance and critical illness chapters (edition and page to confirm); not opened in this session, graded moderate.
 - S7: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58; cited for the equilibrium assumption this class limits.
-- S8: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P013 and P017.
+- S8: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P013 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition gives residence time as 1/koff, the mean complex lifetime measured in dilute conditions, but the quantity that governs duration in tissue includes rebinding, and the two can differ substantially; the record keeps the definition and records the gap in field 9, since no "functional residence time" class exists in this release. Second finding: the definition says residence time "can set duration of action independently of affinity", which is true and incomplete: duration follows the slower of complex dissociation and exposure decay, so the class cannot be used without a pharmacokinetic partner; the BCSOR:027 link to Elimination half-life BCSO:0578 carries this, and it is the only link in this record that crosses into M21. Third: the class invalidates the equilibrium treatments that Competitive antagonism BCSO:0537 and Half-maximal inhibitory concentration BCSO:0562 rest on, but no relation in this release expresses "limits the validity of", so that dependency is stated in field 3 and enforced only in the executable check. Fourth: target turnover can dominate complex lifetime, which makes the practical duration a property of the target's biology rather than of the complex; no relation connects this class to a turnover class, and none exists in M20.

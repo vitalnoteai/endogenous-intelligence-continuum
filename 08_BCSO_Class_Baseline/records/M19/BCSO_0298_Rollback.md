@@ -16,9 +16,9 @@ links:
 # BCSO:0298 Rollback
 
 ## 1. Identity
-ID BCSO:0298, label Rollback, module M19 Safety, Security & Adversarial Systems, frozen parent Corrective intervention.
-Frozen definition: "A controlled reversal to a prior validated configuration, model, state, or version after harmful or invalid change."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0298, label Rollback, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Corrective intervention.
+RC-3.0 definition: "A controlled reversal to a prior validated configuration, model, state, or version after harmful or invalid change."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A deliberate process acting on an artifact's version: configuration, model, software state or rule set. Parent Corrective intervention fits for artifacts: rollback reverses the harmful change. It does not reverse consequences already realized in patients or the world (field 24). [authoring judgment]
@@ -40,7 +40,7 @@ An instance names the artifact, the harmful or invalid change, the prior validat
 - `artifact_ref`, `from_version`, `to_version`, `validation_ref` of the target version, `trigger` (incident or invalidity finding), `authority_ref` (A25), `time`, `data_loss` or reconciliation plan, `dependencies` that must also revert, `verification` after reversal, `safety_case_ref`.
 
 ## 6. Connections
-- is_a Corrective intervention (frozen parent, M09).
+- is_a Corrective intervention (release parent, M09).
 - follows (BCSOR:044) BCSO:0296 Containment: stop the harmful change spreading, then revert.
 - justified by (BCSOR:040) BCSO:0297 Incident: the false-alert flood or wrong dose limit is the rationale.
 - requires precondition (BCSOR:041) BCSO:0182 Audit trail: the prior version and its validation evidence must be resolvable (P014).
@@ -83,7 +83,7 @@ A `Rollback` action on a versioned artifact. RT09 (assurance kernel) gates it on
 
 ## 18. Predicate roles
 - P014 VersionClosed: a rollback is executable only when every version material to the target configuration is resolvable and reconstructable [S4, high].
-- P013 ReplayValid: replay of the pinned prior version reproduces its validated outputs within tolerance, which confirms the target is what was validated [S4, high]. No frozen predicate names this class. [authoring judgment]
+- P013 ReplayValid: replay of the pinned prior version reproduces its validated outputs within tolerance, which confirms the target is what was validated [S4, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `rollback_valid(r)` refuses a rollback whose target version is not validated, not resolvable, not covered by a current safety case, or not authorized; refuses one that would delete the record of the harmful version; and refuses to mark realized harms as reversed.
@@ -107,10 +107,10 @@ If, after rollback, the system's behaviour did not match the prior validated ver
 - S1: NHS England (formerly NHS Digital), DCB0129 Clinical Risk Management: its Application in the Manufacture of Health IT Systems, and DCB0160 Clinical Risk Management: its Application in the Deployment and Use of Health IT Systems (version and clause to confirm).
 - S2: Humble J and Farley D, 2010, Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation, Addison-Wesley (page to confirm).
 - S3: Sculley D et al., 2015, Hidden technical debt in machine learning systems, Advances in Neural Information Processing Systems 28.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P013 and P014.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P013 and P014.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the definition includes "state" among the things rolled back; for artifacts this is coherent, but for physical or biological systems a prior state cannot be restored by reversal, so the record restricts instances to versioned artifacts. Finding: P013 and P014 name only BCSO:0182 Audit trail in their source basis, though rollback depends on both. The alert-rule example is illustrative, not a documented case.
+Finding for the RC-2.2 core, carried into RC-3.0: the definition includes "state" among the things rolled back; for artifacts this is coherent, but for physical or biological systems a prior state cannot be restored by reversal, so the record restricts instances to versioned artifacts. Finding: P013 and P014 name only BCSO:0182 Audit trail in their source basis, though rollback depends on both. The alert-rule example is illustrative, not a documented case.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

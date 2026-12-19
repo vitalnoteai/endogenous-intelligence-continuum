@@ -2,7 +2,7 @@
 id: BCSO:0294
 label: Strategic adaptation
 module: M19
-parent: Adaptation
+parent: BCSO:0014
 constraints: A03, A05, A39, A58
 predicates: P017
 links:
@@ -14,16 +14,16 @@ links:
 # BCSO:0294 Strategic adaptation
 
 ## 1. Identity
-ID BCSO:0294, label Strategic adaptation, module M19 Safety, Security & Adversarial Systems, frozen parent Adaptation.
-Frozen definition: "Behavioral or policy change by an agent in response to a model, rule, intervention, incentive, or detection mechanism."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0294, label Strategic adaptation, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Process (BCSO:0014).
+RC-3.0 definition: "Behavioral or policy change by an agent in response to a model, rule, intervention, incentive, or detection mechanism."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A process: a change in an agent's behaviour or policy, conditioned on what the agent knows or infers about the system's model, rules or detectors. The frozen parent Adaptation fits poorly: Adaptation BCSO:0064 is defined as change that improves fit and modifies future system response, normally of the focal system; strategic adaptation is change by another agent, and it often degrades the focal system (field 24). [authoring judgment]
+A process: a temporally extended change in an agent's behaviour or policy, conditioned on what the agent knows or infers about the system's model, rules or detectors. Parent Process BCSO:0014 fits and carries no claim about fit, which is what the class needs: the change is made by another agent and often degrades the focal system. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the agent, the model, rule, intervention, incentive or detector it responds to, and the change in behaviour or policy. Hospitals changing how they record emergency department waits after a four-hour target was attached to sanctions, and an attacker changing malware signatures after a detector update, are instances.
-- Adaptation BCSO:0064: the parent; physiological adaptation (for example plasma volume expansion with training) involves no response to a model or rule.
+- Adaptation BCSO:0064: a sibling under Process, not the parent. Adaptation requires improved fit of the focal system, and physiological adaptation (for example plasma volume expansion with training) involves no response to a model or rule. A strategic adaptation that happens to improve the focal system's fit as well may be both, but it is not an adaptation in virtue of being strategic.
 - Maladaptation BCSO:0075: an adaptation that worsens fit for the adapting system; strategic adaptation usually improves the agent's fit and worsens the system's (the M05 record notes the senses are unrelated).
 - Threat actor BCSO:0291: the agent; not every strategically adapting agent is adversarial in intent.
 - Adversarial perturbation BCSO:0293: one constructed input; strategic adaptation is the change in policy that generates successive perturbations.
@@ -39,7 +39,7 @@ An instance names the agent, the model, rule, intervention, incentive or detecto
 - `agent_ref`, `stimulus_ref` (model, rule, intervention, incentive, detector), `behaviour_before`, `behaviour_after`, `onset`, `adversarial` flag, `affected_indicators[]`, `evidence` of dependence, `time`.
 
 ## 6. Connections
-- is_a Adaptation (frozen parent, M05).
+- is_a Process BCSO:0014 (RC-3.0 parent, M01): a temporally extended occurrence capable of changing state, with no claim that fit improves.
 - responds to (BCSOR:020) BCSO:0295 Defense mechanism: attackers shift technique after detection rules change.
 - responds to (BCSOR:020) BCSO:0179 Policy: organizations change practice and recording in response to a performance target.
 - contributes to (BCSOR:025) BCSO:0293 Adversarial perturbation: each adaptation yields new constructed inputs.
@@ -81,7 +81,7 @@ Agent best response: given the system's rule or model g, the agent chooses x' = 
 A `StrategicAdaptation` record attached to an agent and the rule, model or detector it responds to. RT11 (monitor) watches rewarded indicators against unrewarded audit measures and raises a reassessment obligation when they diverge (P017). RT05 (semantic validator) refuses to treat a model deployed among adaptive agents as validated on pre-deployment data alone (A39, A58). [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired: divergence between a rewarded indicator and an independent measure, or a detector's falling yield after deployment, is material new evidence that reopens the maintained assessment [S7, high]. No frozen predicate names this class. [authoring judgment]
+- P017 ReassessmentRequired: divergence between a rewarded indicator and an independent measure, or a detector's falling yield after deployment, is material new evidence that reopens the maintained assessment [S7, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `strategic_adaptation(agent, stimulus, series)` refuses to assert adaptation without a stimulus and a before-after behaviour series, refuses to attribute a change to the stimulus when no comparison (threshold discontinuity, audit measure or control group) exists, and refuses to classify population selection (for example antimicrobial resistance) as strategic.
@@ -107,10 +107,10 @@ If removing or changing the rule, incentive or detector left the agent's behavio
 - S4: Hardt M, Megiddo N, Papadimitriou C and Wootters M, 2016, Strategic classification, Proceedings of the 2016 ACM Conference on Innovations in Theoretical Computer Science.
 - S5: Perdomo JC, Zrnic T, Mendler-Dünner C and Hardt M, 2020, Performative prediction, Proceedings of the 37th International Conference on Machine Learning.
 - S6: Amodei D et al., 2016, Concrete problems in AI safety, arXiv:1606.06565.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent Adaptation BCSO:0064 is "change that improves fit ... and modifies future system response"; strategic adaptation is by another agent and need not improve the focal system's fit, so inheritance of Adaptation's semantics is partial. A parent such as Process or a dedicated "Agent behaviour change" would fit better. Source check 2026-12-18: S2 re-identified as the Department of Health's The Quarter, Q4 2009/10, which states the 98 to 95 percent change; the 98 percent figure is re-cited to S2 because Bevan and Hood (S1) do not state it.
+RC-3.0 C023 reparented Strategic adaptation from Adaptation BCSO:0064 to Process BCSO:0014, which fixes the finding that it inherited a requirement of improved fit it does not meet. The cost of the move is that the class now sits directly under Process with no intermediate "agent behaviour change" node, so what it shares with Adaptation (a change in an agent's or system's future response, driven by what it registers) is no longer expressed in the hierarchy. Source check 2026-12-18: S2 re-identified as the Department of Health's The Quarter, Q4 2009/10, which states the 98 to 95 percent change; the 98 percent figure is re-cited to S2 because Bevan and Hood (S1) do not state it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

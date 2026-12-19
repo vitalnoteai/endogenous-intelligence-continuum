@@ -107,7 +107,7 @@ If accommodations that removed a recorded barrier did not change performance or 
 - S2: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; environmental factors (page to confirm).
 - S3: International Organization for Standardization, ISO 9999, Assistive products, classification and terminology (current edition to confirm).
 - S4: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P018.
 
 ## 24. Known gaps and limitations
 The definition requires an impairment; the CRPD and practice also accommodate activity limitations without an identified impairment (chronic fatigue, pain), which the class excludes. The undue burden constraint is on the provider, not the agent; BCSOR:018 to Cost BCSO:0487 (Tier 2) carries it loosely. Distinction from Rehabilitation BCSO:0159 is clean, but no relation links the two; wished relation "complements". BCSOR:126 counteracts does not fit: an accommodation does not oppose a mechanism.

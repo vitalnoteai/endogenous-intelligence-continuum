@@ -14,9 +14,9 @@ links:
 # BCSO:0144 Precondition
 
 ## 1. Identity
-ID BCSO:0144, label Precondition, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Condition that must hold before an action, transition, or intervention is valid or permitted."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0144, label Precondition, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Condition that must hold before an action, transition, or intervention is valid or permitted."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared condition, evaluated against state to TRUE, FALSE or UNKNOWN. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is a condition that must hold before an action: time since injury wi
 - `action_ref`, `condition` (expression over state variables), `mandatory` (true or false), `evaluation` (TRUE, FALSE, UNKNOWN) with time, `evidence_refs`, `exception_rule_ref` if any, `source` (protocol, licence, policy).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: time of injury may be unknown in an unwitnessed fall.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: who documented the time of injury, from what source.
 - governed by (BCSOR:059) BCSO:0179 Policy: the major haemorrhage protocol and transfusion policy.
@@ -78,7 +78,7 @@ A predicate π_a(x(t)) → {TRUE, FALSE, UNKNOWN} over state; the action a is ex
 A `Precondition` expression attached to an action. RT09 (assurance kernel) evaluates all mandatory preconditions as the Preconditions term of P007 ActionAdmissible at the time of action and refuses to treat UNKNOWN as TRUE; RT06 (event-sourced state store) records each evaluation with time and evidence; RT11 (monitor) re-evaluates time-sensitive preconditions before administration. [authoring judgment]
 
 ## 18. Predicate roles
-- P007 ActionAdmissible(a, Z_t): this class supplies the Preconditions(a, Z_t) conjunct; UNKNOWN does not authorize consequence-bearing action unless an explicit safe exception exists [S4, high]. P007's frozen source names BCSO:0133, BCSO:0174 and BCSO:0181, not this class; it is bound here because the conjunct reads it.
+- P007 ActionAdmissible(a, Z_t): this class supplies the Preconditions(a, Z_t) conjunct; UNKNOWN does not authorize consequence-bearing action unless an explicit safe exception exists [S4, high]. P007's release source names BCSO:0133, BCSO:0174 and BCSO:0181, not this class; it is bound here because the conjunct reads it.
 
 ## 19. Executable check
 `evaluate_precondition(p, state, t)` returns TRUE, FALSE or UNKNOWN; the admissibility check refuses execution when any mandatory precondition is FALSE or UNKNOWN without an exception rule (A12, A17), and refuses an evaluation older than the precondition's validity period.
@@ -98,10 +98,10 @@ If actions blocked by an unmet precondition had outcomes no worse when carried o
 - S1: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S2: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago: American College of Surgeons, chapter 3 Shock (pp. 42 to 61), section on blood replacement; specific page not verified; verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: P007's source basis does not name this class, although its Preconditions conjunct is this class's whole job. The definition covers transitions as well as actions; preconditions on state transitions (not actions) are not otherwise modelled in this module. The line between a precondition and a contraindication depends on how a source phrases the rule.
+Finding for the RC-2.2 core, carried into RC-3.0: P007's source basis does not name this class, although its Preconditions conjunct is this class's whole job. The definition covers transitions as well as actions; preconditions on state transitions (not actions) are not otherwise modelled in this module. The line between a precondition and a contraindication depends on how a source phrases the rule.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

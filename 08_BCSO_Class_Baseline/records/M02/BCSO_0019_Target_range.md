@@ -12,9 +12,9 @@ links:
 # BCSO:0019 Target range
 
 ## 1. Identity
-ID BCSO:0019, label Target range, module M02 Function & State, frozen parent Information content entity.
-Frozen definition: "An interval, region, or set of admissible values associated with a regulated or required variable."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0019, label Target range, module M02 Function & State, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An interval, region, or set of admissible values associated with a regulated or required variable."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a set of admissible values for one variable. Parent fits. [authoring judgment]
@@ -32,7 +32,7 @@ An information artifact: a set of admissible values for one variable. Parent fit
 - `variable_ref`, `lower`, `upper` (or set), `unit`, `basis` (source or authority), `context_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmHg.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the guideline or clinician that set the range.
 
@@ -70,7 +70,7 @@ An interval [a, b] or set A in the variable's value domain, in the variable's un
 A `Range` `{variable, lower, upper, unit, basis, context}` evaluated by RT04 with unit conversion; RT05 refuses comparison when the range and the measurement units are incompatible (A43) or when the range's context does not match the current context (A45). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Target range; ranges are used inside target and viability checks.
+Not warranted: no release predicate names Target range; ranges are used inside target and viability checks.
 
 ## 19. Executable check
 `in_range(value, range)` converts units then compares. It refuses incompatible units, a lower bound above the upper bound, or a range with no basis.
@@ -91,7 +91,7 @@ If outcomes are no different whether the variable is held inside or outside the 
 - S1: Hebert PC et al., 1999, A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care (TRICC), New England Journal of Medicine 340(6).
 
 ## 24. Known gaps and limitations
-The frozen core does not distinguish hard limits from preferred ranges; a range record has to state which it is in free text.
+The RC-2.2 core, carried into RC-3.0 does not distinguish hard limits from preferred ranges; a range record has to state which it is in free text.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -17,9 +17,9 @@ links:
 # BCSO:0202 Adjudication
 
 ## 1. Identity
-ID BCSO:0202, label Adjudication, module M12 Healthcare Lifecycle, frozen parent Process.
-Frozen definition: "Evaluation of a claim against coverage, coding, contractual, and other rules to determine payment responsibility."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0202, label Adjudication, module M12 Healthcare Lifecycle, RC-3.0 parent Process.
+RC-3.0 definition: "Evaluation of a claim against coverage, coding, contractual, and other rules to determine payment responsibility."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A decision process with a claim as input and a payment outcome as output. Parent Process fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance needs a claim, a rule set (coverage, coding edits, contract pricing,
 - `claim_ref`, `payer`, `rule_set_versions` (coverage, edits, fee schedule, contract), `line_results[]` (allowed, paid, patient responsibility, adjustment group and reason codes), `stage_trace[]`, `manual_review_flags`, `started_at`, `completed_at`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - evaluated under (BCSOR:063) BCSO:0200 Coverage rule.
 - uses decision rule (BCSOR:093) BCSO:0273 Decision rule: code edits (for example procedure-to-procedure edits), pricing formulas.
 - constrained by (BCSOR:018) BCSO:0201 Authorization: lines requiring authorization are denied or pended without it.
@@ -84,7 +84,7 @@ Adj: (claim, R_v) → {line_result_j}; each line passes an ordered pipeline f_k 
 A deterministic rule pipeline whose rule versions are resolved by RT03 (ontology and profile resolver); each stage writes its input, rule and output to RT06 (event-sourced state store) so that RT12 can replay the decision; RT05 (semantic validator) maps UNKNOWN inputs to pend or request-for-information, not denial; RT09 (assurance kernel) requires human review before automated adverse determinations where policy demands it. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Adjudication; its replay would use P013 and P014 over its trace, but those take the trace and decision context, not this process, as arguments.
+Not warranted: no release predicate names Adjudication; its replay would use P013 and P014 over its trace, but those take the trace and decision context, not this process, as arguments.
 
 ## 19. Executable check
 `adjudication_valid(run)` refuses a run with no pinned rule versions, refuses a denial whose stage trace does not name the rule and reason code, and refuses to deny a line for missing information without first pending it or requesting the information where the profile requires that.
@@ -110,7 +110,7 @@ If replaying adjudication runs from their recorded stage traces and pinned rule 
 - S5: Social Security Act sections 1816(c)(2) and 1842(c)(2) (42 U.S.C. 1395h(c)(2) and 1395u(c)(2)): contractors must pay at least 95 percent of clean claims within 30 calendar days of receipt (claims received from 1 October 1993 on), with interest on late clean claims under 1816(c)(2)(C); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition lists coverage, coding and contractual rules but no notion of pend or request for information, although these are standard outcomes; the record treats them as required alternatives to denial. No frozen relation expresses "produces" for a process and its output; precedes is used. The OIG report concerns prior authorization and payment denials in Medicare Advantage and may not generalize.
+The release definition lists coverage, coding and contractual rules but no notion of pend or request for information, although these are standard outcomes; the record treats them as required alternatives to denial. No release relation expresses "produces" for a process and its output; precedes is used. The OIG report concerns prior authorization and payment denials in Medicare Advantage and may not generalize.
 S5 corrected 2026-12-18: the statute requires payment of at least 95 percent of clean claims within 30 calendar days, with interest on late clean claims, not all clean claims.
 
 ## 25. Status and claim maturity

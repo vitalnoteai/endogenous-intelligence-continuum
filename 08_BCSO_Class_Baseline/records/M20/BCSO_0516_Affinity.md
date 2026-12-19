@@ -14,9 +14,9 @@ links:
 # BCSO:0516 Affinity
 
 ## 1. Identity
-ID BCSO:0516, label Affinity, module M20 Pharmacodynamics & Modulation, frozen parent Disposition.
-Frozen definition: "The disposition of a ligand-target pair measuring strength of binding, quantified by the equilibrium dissociation constant KD or association constant KA (IUPHAR)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0516, label Affinity, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Disposition.
+RC-3.0 definition: "The disposition of a ligand-target pair measuring strength of binding, quantified by the equilibrium dissociation constant KD or association constant KA (IUPHAR)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A disposition, and specifically a relational one: it belongs to a ligand-target pair under stated conditions (temperature, ionic strength, membrane or soluble preparation), not to the ligand alone. Parent Disposition fits, with the caveat that BCSO's other dispositions are borne by one entity. [authoring judgment]
@@ -84,7 +84,7 @@ For reversible bimolecular binding L + R ⇌ LR, KD = [L][R]/[LR] = koff/kon and
 An `Affinity` record `{ligand_ref, target_ref, site, K_D, unit, method, conditions, species, source_ref, confidence}`, stored once per pair and reused. RT03 (ontology and profile resolver) resolves the ligand and target identifiers; RT04 (type and unit checker) enforces concentration units and refuses a bare number or a pKD compared with a KD (A43); RT05 (semantic validator) rejects an affinity asserted without assay conditions (A45) and marks a functionally estimated KD as such; RT07 uses it with exposure to compute predicted occupancy for the modulation chain. Affinity is an input parameter to the occupancy block, never an output of the runtime's own fitting unless a provenance record says so. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen UBSRL predicate names this class. It feeds P018 MechanismMatched indirectly: a mechanism hypothesis that names a target is only credible if the agent binds that target at achievable concentrations, which is an affinity-and-exposure claim [S6, high]. It also feeds P006 EvidenceSufficient when the evidence in question is an affinity value of uncertain provenance.
+No release UBSRL predicate names this class. It feeds P018 MechanismMatched indirectly: a mechanism hypothesis that names a target is only credible if the agent binds that target at achievable concentrations, which is an affinity-and-exposure claim [S6, high]. It also feeds P006 EvidenceSufficient when the evidence in question is an affinity value of uncertain provenance.
 
 ## 19. Executable check
 `affinity_valid(record)` checks that ligand, target, site, value, unit, method and conditions are present and that the value is positive and in concentration units. It refuses a record whose unit is missing or whose pKD is stored in the KD field, refuses to compare two affinities measured by different methods without flagging the comparison, and refuses to convert an IC50 to a Ki without the labelled-ligand concentration and its KD.
@@ -109,10 +109,10 @@ If, for a series of ligands at one target measured in one system with no recepto
 - S3: Norepinephrine bitartrate injection, US prescribing information, DailyMed, National Library of Medicine; dosage and administration and clinical pharmacology sections (label version and revision date to confirm).
 - S4: IUPHAR/BPS Guide to PHARMACOLOGY, adrenoceptor family pages, guidetopharmacology.org; individual subtype constants not independently verified for this record.
 - S5: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P018.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P018.
 
 ## 24. Known gaps and limitations
-Release finding: the frozen parent Disposition is borne by a single entity in the rest of BCSO, while affinity is a property of a pair; either the parent needs a relational-disposition sibling or the record must carry the pair explicitly, as this one does. The definition names KD and KA but not the kinetic constants kon and koff, which govern behaviour for short exposures and for slowly dissociating ligands; a later release should either widen the definition or add a kinetics class. No numeric affinity for noradrenaline is asserted here because the published subtype values vary too widely by assay to quote a single figure at the confidence this register demands. Wanted link: BCSOR:117 BCSO:0548 Occupancy, Tier 2, and BCSOR:018 BCSO:0536 Binding site, Tier 2.
+Release finding: the release parent Disposition is borne by a single entity in the rest of BCSO, while affinity is a property of a pair; either the parent needs a relational-disposition sibling or the record must carry the pair explicitly, as this one does. The definition names KD and KA but not the kinetic constants kon and koff, which govern behaviour for short exposures and for slowly dissociating ligands; a later release should either widen the definition or add a kinetics class. No numeric affinity for noradrenaline is asserted here because the published subtype values vary too widely by assay to quote a single figure at the confidence this register demands. Wanted link: BCSOR:117 BCSO:0548 Occupancy, Tier 2, and BCSOR:018 BCSO:0536 Binding site, Tier 2.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

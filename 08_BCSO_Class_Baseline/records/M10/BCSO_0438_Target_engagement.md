@@ -100,11 +100,11 @@ If target engagement measures did not separate interventions that later failed f
 - A44 Procedure dependence: occupancy and marker results depend on the procedure used.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0438.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0438.
 - S2: Kapur S, Zipursky R, Jones C, Remington G and Houle S, 2000, Relationship between dopamine D2 occupancy, clinical response, and side effects: a double-blind PET study of first-episode schizophrenia, American Journal of Psychiatry 157(4):514 to 520.
 - S3: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapters on pharmacodynamics and adrenergic agonists and antagonists; edition and page to confirm.
 - S4: Morgan P, Van Der Graaf PH, Arrowsmith J et al., 2012, Can the flow of medicines be improved? Fundamental pharmacokinetic and pharmacological principles toward improving Phase II survival, Drug Discovery Today 17(9-10):419 to 424.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P018.
 
 ## 24. Known gaps and limitations
 Release finding: the why_needed draft [S1, high] (separates target-miss from mechanism failure) is right. The definition's "reached and acted on" joins exposure at the site and binding; Occupancy BCSO:0548 (Tier 2) is the natural target for the measure (wanted link: BCSOR:101 derived from or BCSOR:102 indicated by BCSO:0548, Tier 2). Engagement thresholds often define an Exposure target BCSO:0581, but no relation says "defines"; BCSOR:101 derived from runs from the exposure target to this evidence and belongs in that record. Kapur's study design is described here as double-blind as in its title; the evidence tag RCT refers to that design and should be checked.

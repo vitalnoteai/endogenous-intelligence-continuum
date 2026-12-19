@@ -13,9 +13,9 @@ links:
 # BCSO:0108 Bias
 
 ## 1. Identity
-ID BCSO:0108, label Bias, module M07 Observation & Evidence, frozen parent Quality.
-Frozen definition: "Systematic deviation in observation, sampling, model, or inference that can distort estimates or decisions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0108, label Bias, module M07 Observation & Evidence, RC-3.0 parent Quality.
+RC-3.0 definition: "Systematic deviation in observation, sampling, model, or inference that can distort estimates or decisions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of an observation channel, sample, model or inference procedure. Parent fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names where the deviation sits, its direction and, where known, its 
 - `locus` (observation, sampling, model, inference), `target_estimate`, `direction`, `magnitude` with unit or `unknown`, `mechanism` (calibration, selection, confounding, information, algorithmic), `population` or regime where it applies (A45), `causal_question` where relevant (A48), `correction` (applied, not applied, not possible).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - moderated by (BCSOR:027) BCSO:0248 Calibration state: a transducer zeroed at the wrong height reads systematically high or low.
 - mediated by (BCSOR:026) BCSO:0258 Selection mechanism: trauma registries that include only patients who reached hospital alive under-represent the most severe haemorrhage.
 - mediated by (BCSOR:026) BCSO:0254 Confounder: sicker patients receive more transfusion and die more often, so a naive association overstates harm from transfusion.
@@ -79,7 +79,7 @@ Bias(θ̂) = E[θ̂] − θ. For measurement, y = x + b + v with constant or sta
 A `Bias` annotation on sensor channels, models and estimates, held in RT06 (event-sourced state store). RT05 (semantic validator) applies a declared correction where one is validated, otherwise widens uncertainty; it refuses causal readings of associational estimates without a causal model (A15, A48). RT03 (ontology and profile resolver) supplies population-specific bias where known. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Bias. P006 EvidenceSufficient includes bias within its quality and uncertainty policy, and P018 MechanismMatched rejects proxy improvement whose apparent effect may be biased; the class is an indirect input. [authoring judgment]
+No release predicate names Bias. P006 EvidenceSufficient includes bias within its quality and uncertainty policy, and P018 MechanismMatched rejects proxy improvement whose apparent effect may be biased; the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `check_bias(estimate, profile)` refuses to report a causal effect from an observational association with no declared causal model, refuses to apply a bias correction outside the population that validated it, and refuses to treat repeat agreement among readings from one device as evidence of absence of bias.
@@ -105,7 +105,7 @@ If a declared measurement bias disappeared on comparison with a reference method
 - S6: Stergiou GS et al., 2018, A universal standard for the validation of blood pressure measuring devices: AAMI/ESH/ISO collaboration statement, Hypertension 71(3):368 to 374.
 
 ## 24. Known gaps and limitations
-The survivor-bias example in trauma transfusion research is supported in general by S4 but a trauma-specific source should be added. The hydrostatic figure follows from 1 cmH2O ≈ 0.74 mmHg and should be checked against S3. The frozen relation set has no relation from bias to the estimate it distorts; that bearer is an attribute.
+The survivor-bias example in trauma transfusion research is supported in general by S4 but a trauma-specific source should be added. The hydrostatic figure follows from 1 cmH2O ≈ 0.74 mmHg and should be checked against S3. The release relation set has no relation from bias to the estimate it distorts; that bearer is an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

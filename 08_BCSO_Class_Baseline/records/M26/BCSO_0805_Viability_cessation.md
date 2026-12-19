@@ -106,7 +106,7 @@ If systems recorded as having undergone viability cessation by the stated criter
 - S1: Greer DM et al., 2020, Determination of brain death/death by neurologic criteria: the World Brain Death Project, JAMA 324(11):1078 to 1097.
 - S2: Academy of Medical Royal Colleges, 2008, A Code of Practice for the Diagnosis and Confirmation of Death, London.
 - S3: Kauvar DS, Lefering R and Wade CE, 2006, Impact of hemorrhage on trauma outcome: an overview of epidemiology, clinical presentations, and therapeutic considerations, Journal of Trauma 60(6 Suppl):S3 to S11.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P001, P004.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P001, P004.
 
 ## 24. Known gaps and limitations
 Release finding: "irreversibly" is not absolute; it depends on available interventions (ECMO, hypothermia protocols) and on decisions not to attempt them. The definition should say "irreversibly under a declared intervention set". The class sits in M26 (population) though it is an individual-level transition; M24 or M06 would be a closer home. The field 7 SNOMED CT code is recalled and unchecked; it must be confirmed against a current release before use. Causes Regime shift (BCSOR:024) is used because no relation says "enters absorbing state"; wished relation: "ends lifecycle of". No predicate names cessation explicitly; P001 negation does not separate death from a recoverable loss of viability.

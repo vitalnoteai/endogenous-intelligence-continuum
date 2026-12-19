@@ -1,12 +1,12 @@
 """Shared parsing for BCSO class records (standard library only).
 
-The frozen RC-2.2 registry in frozen_core/ is never edited. The RC-3.0 draft release in
-release_rc3/ is layered on top of it: added classes (BCSO:0301 onward), added relations
-(BCSOR:101 onward), a corrected predicate table and a small set of class overrides.
-BCSO_MAX_TIER (0 to 3) limits which added classes are in scope, so a wave can be checked
-before later tiers are written. Its default is "in_scope_through_tier" in release_rc3/scope.json,
-which is raised only when every record of that tier passes. BCSO_RELEASE=2.2 reads the frozen
-core only.
+RC-3.0 is the canonical release. Its tables live in release/RC-3.0/ and are built by
+tools/build_release.py from archive/RC-2.2/ plus release/RC-3.0/source/; RC-2.2 is the
+superseded release, kept byte for byte in archive/RC-2.2/ so the published checksums still
+verify. BCSO_MAX_TIER (0 to 3) limits which of the classes RC-3.0 adds are in scope, so a
+wave can be checked before later tiers are written; its default is "in_scope_through_tier"
+in release/RC-3.0/source/scope.json. BCSO_RELEASE=2.2 reads the archived release instead,
+which is how a claim made against RC-2.2 can still be re-checked.
 """
 import csv
 import json
@@ -15,10 +15,12 @@ import re
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
-FROZEN = BASE / "frozen_core"
-RC3 = BASE / "release_rc3"
-RELEASE = os.environ.get("BCSO_RELEASE", "3.0-draft")
-_SCOPE = RC3 / "scope.json"
+ARCHIVE = BASE / "archive" / "RC-2.2"
+FROZEN = ARCHIVE          # kept as an alias: the archived release
+CANON = BASE / "release" / "RC-3.0"
+RC3 = CANON               # kept as an alias
+RELEASE = os.environ.get("BCSO_RELEASE", "3.0")
+_SCOPE = CANON / "source" / "scope.json"
 _DEFAULT_TIER = json.loads(_SCOPE.read_text(encoding="utf-8"))["in_scope_through_tier"] if _SCOPE.exists() else 0
 MAX_TIER = int(os.environ.get("BCSO_MAX_TIER", _DEFAULT_TIER))
 RECORDS = BASE / "records"
@@ -69,32 +71,35 @@ def _rows(path):
 
 
 def rc3_active():
-    return RELEASE != "2.2" and RC3.exists()
+    return RELEASE != "2.2" and (CANON / "BCSO_classes_v3.0.csv").exists()
 
 
 def load_classes(max_tier=None):
-    classes = {row["id"]: row for row in _rows(FROZEN / "BCSO_classes_v2.2.csv")}
+    """The canonical class table, cut to the tiers currently in scope."""
     if not rc3_active():
-        return classes
+        return {row["id"]: row for row in _rows(ARCHIVE / "BCSO_classes_v2.2.csv")}
     limit = MAX_TIER if max_tier is None else max_tier
-    for row in _rows(RC3 / "BCSO_classes_rc3_additions.csv"):
-        if int(row["tier"]) <= limit:
+    classes = {}
+    for row in _rows(CANON / "BCSO_classes_v3.0.csv"):
+        if int(row.get("tier") or 0) <= limit:
             classes[row["id"]] = row
-    # an override that points at an added class applies only once that class is in scope
-    for row in _rows(RC3 / "class_overrides.csv"):
-        if re.fullmatch(r"BCSO:\d{4}", row["value"]) and row["value"] not in classes:
-            continue
-        classes[row["id"]] = dict(classes[row["id"]], **{row["field"]: row["value"]})
+    # a parent that points at an out-of-scope class falls back to the archived parent
+    if limit < 3:
+        archived = {row["id"]: row for row in _rows(ARCHIVE / "BCSO_classes_v2.2.csv")}
+        for cid, row in classes.items():
+            parent = row.get("parent", "")
+            if re.fullmatch(r"BCSO:\d{4}", parent) and parent not in classes and cid in archived:
+                row["parent"] = archived[cid]["parent"]
     return classes
 
 
 def load_constraints():
-    with open(FROZEN / "A_constraints_v2.2.csv", newline="", encoding="utf-8") as handle:
-        return {row["id"]: row for row in csv.DictReader(handle)}
+    path = (CANON / "A_constraints_v3.0.csv") if rc3_active() else (ARCHIVE / "A_constraints_v2.2.csv")
+    return {row["id"]: row for row in _rows(path)}
 
 
 def load_predicates():
-    path = RC3 / "UBSRL_predicates_rc3.csv" if rc3_active() else FROZEN / "UBSRL_predicates_v2.2.csv"
+    path = (CANON / "UBSRL_predicates_v3.0.csv") if rc3_active() else (ARCHIVE / "UBSRL_predicates_v2.2.csv")
     return {row["id"]: row for row in _rows(path)}
 
 
@@ -106,10 +111,8 @@ def split_ids(value):
 
 
 def load_relations():
-    relations = {row["id"]: row for row in _rows(FROZEN / "BCSOR_relations_v2.2.csv")}
-    if rc3_active():
-        relations.update({row["id"]: row for row in _rows(RC3 / "BCSOR_relations_rc3_additions.csv")})
-    return relations
+    path = (CANON / "BCSOR_relations_v3.0.csv") if rc3_active() else (ARCHIVE / "BCSOR_relations_v2.2.csv")
+    return {row["id"]: row for row in _rows(path)}
 
 
 def record_path(class_row):

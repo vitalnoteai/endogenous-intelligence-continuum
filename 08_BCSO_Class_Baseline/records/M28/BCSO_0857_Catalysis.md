@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0857, label Catalysis, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A process in which an entity increases the rate of a transformation by lowering its activation barrier without being consumed by the transformation."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process in which a catalyst participates; it modifies another process (a reaction or transformation). Parent Process fits. The catalyst itself is a material entity bearing a catalytic function; the record keeps the process and the bearer apart. [authoring judgment]

@@ -2,7 +2,7 @@
 id: BCSO:0148
 label: Observed response
 module: M10
-parent: Observation
+parent: BCSO:0096
 constraints: A03, A12, A15, A21
 predicates: P017
 links:
@@ -10,17 +10,16 @@ links:
   - BCSOR:034 BCSO:0114 | updates belief in: the observed change raises or lowers belief in the mechanism hypothesis behind the intervention
   - BCSOR:086 BCSO:0263 | depends on assumption: attributing the change to the intervention depends on identification assumptions about confounding
   - BCSOR:032 BCSO:0104 | has uncertainty: the observed change carries measurement and attribution uncertainty
-  - BCSOR:060 BCSO:0096 | recorded in: the observed response is written to an observation record with time and procedure
 ---
 # BCSO:0148 Observed response
 
 ## 1. Identity
-ID BCSO:0148, label Observed response, module M10 Response, Recovery & Prevention, frozen parent Observation.
-Frozen definition: "Measured or otherwise observed change following intervention, interpreted with timing, confounding, and uncertainty."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0148, label Observed response, module M10 Response, Recovery & Prevention, RC-3.0 parent Observation record (BCSO:0096).
+RC-3.0 definition: "Measured or otherwise observed change following intervention, interpreted with timing, confounding, and uncertainty."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An observation, interpreted: a measured change between a pre-intervention and post-intervention value, together with its timing relative to the intervention and the alternative explanations considered. Parent Observation fits, with the caveat that the definition adds interpretation, which is partly an assessment (field 24). [authoring judgment]
+An information artifact: the recorded, interpreted change between a pre-intervention and a post-intervention value, together with its timing relative to the intervention and the alternative explanations considered. Parent Observation record fits, because the class is the recorded and interpreted result rather than the act that produced it, with the caveat that the definition folds interpretation into the record, which is partly an assessment (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a change actually seen after a named intervention: MAP rising from 68 to 82 mmHg in the ten minutes after two units of red cells, recorded with the arterial line, while vasopressor dose was unchanged.
@@ -38,12 +37,11 @@ An instance is a change actually seen after a named intervention: MAP rising fro
 - `intervention_ref`, `variable_ref`, `baseline` and `post` values with unit and time (A02, A42), `delta`, `latency` from intervention, `procedure_ref`, `measurement_uncertainty`, `co_interventions[]`, `alternative_explanations[]`, `attribution_status` (temporal association, plausible, causal under model).
 
 ## 6. Connections
-- is_a Observation (frozen parent, upper level).
+- is_a Observation record BCSO:0096: an observed response is an observation record whose content is a change relative to a named intervention, with its timing, confounders and uncertainty.
 - meets response criterion (BCSOR:049) BCSO:0166 Response criterion: a sustained pressure rise meets the ATLS "rapid responder" pattern; a fall back within minutes does not.
 - updates belief in (BCSOR:034) BCSO:0114 Mechanism hypothesis: a transient response raises belief in ongoing haemorrhage.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption: no simultaneous change in vasopressor, anaesthetic depth or position.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: cuff error, beat-to-beat variability.
-- recorded in (BCSOR:060) BCSO:0096 Observation record.
 - Incoming: Intervention BCSO:0133 produced observed response (BCSOR:047).
 
 ## 7. Domain profile bindings
@@ -105,11 +103,11 @@ If observed responses recorded with this structure predicted later outcomes no b
 - S2: Hernán MA and Robins JM, 2020, Causal Inference: What If, Boca Raton: Chapman and Hall/CRC, chapter 7 Confounding; page not verified; verified 2026-12-18.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: Cecconi M, Rhodes A, Poloniecki J, Della Rocca G and Grounds RM, 2009, Bench-to-bedside review: the importance of the precision of the reference technique in method comparison studies, with specific reference to the measurement of cardiac output, Critical Care 13(1):201.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition folds interpretation (timing, confounding, uncertainty) into an Observation, which blurs A41's act/result separation and A46's realization/assessment separation; a profile should keep the raw change and its interpretation as separate fields. There is no relation linking an observed response back to the expected response it tests. The least-significant-change formula assumes known, stable method precision.
+RC-3.0 C025 reparented this class from the unresolvable upper-level "Observation" to Observation record (BCSO:0096), so A41's act/result separation is now settled in the release: the class is the result, not the act. The definition still folds interpretation (timing, confounding, uncertainty) into the record, so A46's realization/assessment separation remains a profile duty: keep the raw change and its interpretation as separate fields. The separate "recorded in" link to BCSO:0096 was dropped as redundant with the new parent. There is no relation linking an observed response back to the expected response it tests. The least-significant-change formula assumes known, stable method precision.
 Source check 2026-12-18: S2 (Hernán and Robins) removed from the measurement-units claim in field 10, which it does not support.
 
 ## 25. Status and claim maturity

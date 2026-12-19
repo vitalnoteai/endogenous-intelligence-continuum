@@ -13,9 +13,9 @@ links:
 # BCSO:0280 Emergent property
 
 ## 1. Identity
-ID BCSO:0280, label Emergent property, module M18 Multiscale, Network & Regime Dynamics, frozen parent System quality.
-Frozen definition: "A property of a system-level organization not reducible to a single component and dependent on interactions among constituents."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0280, label Emergent property, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent System quality.
+RC-3.0 definition: "A property of a system-level organization not reducible to a single component and dependent on interactions among constituents."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a system as organized, not of any of its parts. Parent System quality fits. The definition is compatible with weak emergence (derivable from parts plus interactions, but only by modelling the interactions) and does not commit to strong emergence (field 24). [authoring judgment]
@@ -36,7 +36,7 @@ An instance names a system, a property, the constituents and the interactions it
 - `system_ref`, `property`, `constituents[]`, `interactions[]` (coupling refs), `scale` (A53), `representation` (aggregation rule with interaction terms), `time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent).
+- is_a System quality (release parent).
 - mediated by (BCSOR:026) BCSO:0279 Coupling: pressure arises through heart-vessel coupling and baroreflex feedback.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: blood pressure is an organ-system-scale property; individual myocytes and arteriolar smooth muscle cells do not have it.
 - constrained by (BCSOR:018) BCSO:0009 Topology: series and parallel arrangement of vascular beds fixes how regional resistances combine into total resistance.
@@ -77,7 +77,7 @@ Let a system of n components have states xᵢ and interactions with strengths κ
 An `EmergentProperty` record attached to a system node, with references to the couplings it depends on and an aggregation rule that includes interaction terms. RT05 (semantic validator) refuses to represent an emergent property by a linear sum of component values (A54) and refuses to project it onto a single component (A37). RT08 (planner) uses the coupling references to warn that an action on one interaction may abolish the property. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Emergent property in its frozen source; emergent variables enter predicates such as P001 through the state they evaluate, not as a separate role.
+Not warranted: no UBSRL predicate names Emergent property in its release source; emergent variables enter predicates such as P001 through the state they evaluate, not as a separate role.
 
 ## 19. Executable check
 `validate_emergent(p)` refuses a property with fewer than two constituents, with no interactions listed, or whose representation is a sum or mean of component values with no interaction term; such a property is reclassified as aggregate.
@@ -103,7 +103,7 @@ If cutting the declared interactions (for example, pharmacological baroreflex bl
 - S5: Bedau MA, 1997, Weak emergence, Philosophical Perspectives 11:375 to 399.
 
 ## 24. Known gaps and limitations
-"Not reducible to a single component" is weaker than "not reducible to components plus interactions"; the frozen definition supports weak emergence only, and a profile wanting strong emergence would be redefining the class. The test that separates emergent from aggregate requires an intervention on interactions, which is often not available clinically. The frozen core has no relation for "emerges from"; mediated by is the nearest fit.
+"Not reducible to a single component" is weaker than "not reducible to components plus interactions"; the release definition supports weak emergence only, and a profile wanting strong emergence would be redefining the class. The test that separates emergent from aggregate requires an intervention on interactions, which is often not available clinically. The RC-2.2 core, carried into RC-3.0 has no relation for "emerges from"; mediated by is the nearest fit.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

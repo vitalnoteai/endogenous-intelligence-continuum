@@ -1,6 +1,6 @@
 """Collect field 24 (Known gaps and limitations) and stretched link notes from all records.
 
-Standard library only. Read-only over records/ and frozen_core/.
+Standard library only. Read-only over records/ and the release tables.
 
 Usage:
     python3 tools/collect_field24.py                 # writes reports/field24_review.md and .csv

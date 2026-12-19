@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0871, label Activation barrier, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0867 Potential landscape, tier 3.
 Release definition (RC-3.0 draft): "The minimum increase in potential, free energy or cost that must be overcome for a transition between two stable states."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity read off a landscape: the height of the lowest saddle on any path between two minima, measured from the starting minimum. It is not itself a scalar function over state space, so the release parent Potential landscape BCSO:0867 fits only loosely: a barrier is a feature of (derived from) a landscape, not a kind of landscape. The record treats it as an information content entity derived from a landscape, carrying a quantity and unit (field 24). [authoring judgment]

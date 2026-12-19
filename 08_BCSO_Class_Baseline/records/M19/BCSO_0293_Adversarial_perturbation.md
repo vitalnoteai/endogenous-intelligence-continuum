@@ -13,9 +13,9 @@ links:
 # BCSO:0293 Adversarial perturbation
 
 ## 1. Identity
-ID BCSO:0293, label Adversarial perturbation, module M19 Safety, Security & Adversarial Systems, frozen parent Perturbation.
-Frozen definition: "A perturbation intentionally or strategically constructed to alter, evade, exploit, degrade, or redirect system behavior."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0293, label Adversarial perturbation, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Perturbation.
+RC-3.0 definition: "A perturbation intentionally or strategically constructed to alter, evade, exploit, degrade, or redirect system behavior."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: a change in input, structure, parameter or state, as for any perturbation, whose form is chosen by an agent with knowledge of the system. Parent Perturbation fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the perturbation, the actor or optimization that constructed i
 - `target_system_ref`, `actor_ref` or `generator` (algorithm), `entry_route_ref`, `intended_effect`, `knowledge_model` (white-box, black-box), `magnitude` with norm and budget, `observed_effect`, `time`.
 
 ## 6. Connections
-- is_a Perturbation (frozen parent, M05).
+- is_a Perturbation (release parent, M05).
 - performed by (BCSOR:054) BCSO:0291 Threat actor: a person, group or automated agent constructs it.
 - mediated by (BCSOR:026) BCSO:0292 Attack surface: the classifier's image input, a clinician's inbox, an unpatched network service.
 - contributes to (BCSOR:025) BCSO:0297 Incident: a misclassification acted on, or an encrypted EHR, is an incident.
@@ -78,7 +78,7 @@ Given model f, input x with label y and loss L, an adversarial perturbation is Î
 An `AdversarialPerturbation` event, linked to the input or change, the actor or generator and the route. RT05 (semantic validator) refuses to treat model outputs as validated in a profile that declares adversarial inputs unless robustness under that profile's threat model has been tested (A29). RT09 (assurance kernel) treats suspected tampering of inputs as an integrity failure, which triggers abstention or escalation (P016). Adversarial and random input models are held separately (A58). [authoring judgment]
 
 ## 18. Predicate roles
-- P016 SafeAbstentionRequired: a suspected or undetectable adversarial perturbation makes the integrity of the input UNKNOWN, so a consequence-bearing action must abstain or escalate unless a safe exception exists [S5, high]. No frozen predicate names this class. [authoring judgment]
+- P016 SafeAbstentionRequired: a suspected or undetectable adversarial perturbation makes the integrity of the input UNKNOWN, so a consequence-bearing action must abstain or escalate unless a safe exception exists [S5, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `adversarial_perturbation_valid(p)` refuses a record with no target, no construction (no actor or generator) or no entry route; it refuses to classify a non-constructed distribution shift as adversarial, and refuses a robustness claim with no declared budget or threat model.
@@ -101,7 +101,7 @@ If the declared perturbation, applied to the target system, produced no change i
 - S2: Szegedy C et al., 2014, Intriguing properties of neural networks, International Conference on Learning Representations.
 - S3: Goodfellow IJ, Shlens J and Szegedy C, 2015, Explaining and harnessing adversarial examples, International Conference on Learning Representations.
 - S4: Madry A, Makelov A, Schmidt L, Tsipras D and Vladu A, 2018, Towards deep learning models resistant to adversarial attacks, International Conference on Learning Representations.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P016.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P016.
 
 ## 24. Known gaps and limitations
 The Îµ = 8/255 value is a benchmark convention for one dataset, not a clinical threshold. Finding: there is no relation from a perturbation to the threat it realizes ("realizes" or "instance of threat"), so the tie to Threat BCSO:0290 is prose only. "Strategically constructed" includes optimization by automated agents without intent; profiles should say whether such cases count.

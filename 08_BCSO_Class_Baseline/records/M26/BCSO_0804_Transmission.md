@@ -106,7 +106,7 @@ If interrupting the stated route (for example airborne isolation for an agent re
 - S1: Siegel JD, Rhinehart E, Jackson M, Chiarello L and the Healthcare Infection Control Practices Advisory Committee, 2007, Guideline for Isolation Precautions: Preventing Transmission of Infectious Agents in Healthcare Settings, Centers for Disease Control and Prevention.
 - S2: Anderson RM and May RM, 1991, Infectious Diseases of Humans: Dynamics and Control, Oxford University Press (page to confirm).
 - S3: Pastor-Satorras R and Vespignani A, 2001, Epidemic spreading in scale-free networks, Physical Review Letters 86(14):3200 to 3203.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says "a condition or causal agent propagates", which covers both an agent moving (a virus) and a condition arising in the recipient (infection); these are distinct, and the second requires susceptibility. No relation names source and recipient roles; wished relations: "transmitted from / transmitted to" or roles "source" and "recipient". Mitigated by (BCSOR:099) is declared for hazards or threats; it is applied to a process here. Process of Population (BCSOR:002) is a stretch, since a population is an aggregate, not a participant. Wanted link: BCSOR:105 BCSO:0808 Outbreak, Tier 3 (transmission above baseline produces an outbreak).

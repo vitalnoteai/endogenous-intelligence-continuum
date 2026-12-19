@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0862, label Driving force, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0017 State variable, tier 2.
 Release definition (RC-3.0 draft): "A difference or gradient of a potential (pressure, concentration, chemical or electrical potential, temperature) that produces a flux."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A state variable: a difference between the values of a potential at two places (or its spatial gradient). Parent State variable BCSO:0017 fits. "Force" is used in the generalized thermodynamic sense (a conjugate of a flux), not as a mechanical force in newtons. [authoring judgment]

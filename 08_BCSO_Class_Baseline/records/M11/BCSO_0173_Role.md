@@ -15,12 +15,12 @@ links:
 # BCSO:0173 Role
 
 ## 1. Identity
-ID BCSO:0173, label Role, module M11 Governance & Workflow, frozen parent Specifically dependent continuant.
-Frozen definition: "A context-dependent function, responsibility, or participation that can be borne or realized by an agent within a declared process, organization, or governance context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0173, label Role, module M11 Governance & Workflow, RC-3.0 parent Specifically dependent continuant.
+RC-3.0 definition: "A context-dependent responsibility or position that can be borne by an agent or entity within a declared process, organization or governance context, and is realized through participation in processes."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A realizable dependent entity: it exists only while borne by an agent and is realized in processes. In Basic Formal Ontology a role is a realizable entity that inheres in its bearer because of external circumstances and can be lost without the bearer changing physically, unlike a function, which follows from the bearer's own make-up [S1, high]. The frozen parent Specifically dependent continuant fits. The frozen definition's "function" and "participation" do not fit BFO usage (field 24). [authoring judgment]
+A realizable dependent entity: it exists only while borne by an agent and is realized in processes. In Basic Formal Ontology a role is a realizable entity that inheres in its bearer because of external circumstances and can be lost without the bearer changing physically, unlike a function, which follows from the bearer's own make-up [S1, high]. The release parent Specifically dependent continuant fits. RC-3.0 dropped "function" from the definition and reads participation as what realizes the role, which is BFO usage (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one role borne by one agent in one context: Dr A as trauma team leader for the resuscitation that started at 02:14; the blood bank as issuer of emergency-release group O red cells; the on-call surgeon as escalation recipient.
@@ -30,7 +30,7 @@ An instance is one role borne by one agent in one context: Dr A as trauma team l
 - Policy BCSO:0179: the rule that defines the role. Test: the policy exists with no one assigned; the role instance needs a bearer.
 
 ## 4. Necessary conditions
-- A bearer agent. Without one there is a vacancy, not a role instance.
+- A bearer: an agent or other entity. Without one there is a vacancy, not a role instance.
 - A declared context (process, organization or governance setting). Without it the role is not assignable, and A01 fails.
 - A validity interval. A role without a start, or with an end already passed, is not currently borne.
 
@@ -40,7 +40,7 @@ An instance is one role borne by one agent in one context: Dr A as trauma team l
 - `responsibilities[]`: obligations the role carries.
 
 ## 6. Connections
-- is_a Specifically dependent continuant (frozen parent, upper level).
+- is_a Specifically dependent continuant (release parent, upper level).
 - function of (BCSOR:004) BCSO:0172 Agent: the role inheres in the agent that bears it.
 - realized in (BCSOR:005) BCSO:0014 Process: the team leader role is realized in directing the primary survey and calling for blood.
 - authorized by (BCSOR:053) BCSO:0174 Authority: the team leader role carries the authority to activate the massive transfusion protocol.
@@ -82,7 +82,7 @@ Not warranted: role semantics carry no universal numeric parameter; limits such 
 A `RoleAssignment` record `{role_type, bearer_ref, context_ref, assigned_by, valid_from, valid_to, authority_refs[]}` held in RT06 (event-sourced state store), so assignments are appended and closed, never overwritten. RT09 (assurance kernel) resolves an agent's active roles at decision time to evaluate the authority term of P007; RT11 (monitor) raises an obligation when a mandatory role in an active context has no bearer. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Role in its source basis. P007 ActionAdmissible reads Authority(a, G_t), which is resolved through the role assignments active at time t, so Role is an indirect input [S4, high].
+No release predicate names Role in its source basis. P007 ActionAdmissible reads Authority(a, G_t), which is resolved through the role assignments active at time t, so Role is an indirect input [S4, high].
 
 ## 19. Executable check
 `assign_role(record)` refuses an assignment with no bearer, no context or no start time; refuses a second concurrent bearer for a role type that the profile declares single-occupancy (such as team leader); and refuses an action attributed to a role whose assignment had ended.
@@ -104,10 +104,10 @@ If attaching authority to persons instead of roles produced no more authority-af
 - S1: Arp R, Smith B and Spear AD, 2015, Building Ontologies with Basic Formal Ontology, MIT Press (Cambridge, MA), treatment of roles as realizable entities, chapter/page not verified; and ISO/IEC 21838-2:2021, Information technology, Top-level ontologies (TLO), Part 2: Basic Formal Ontology (BFO), edition 1; verified 2026-12-18.
 - S2: Sandhu RS, Coyne EJ, Feinstein HL and Youman CE, 1996, Role-based access control models, IEEE Computer 29(2):38 to 47.
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), optional chapter ATLS and Trauma Team Resource Management; page not verified; verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the definition lists "function, responsibility, or participation". In BFO a function is intrinsic and a role extrinsic, and participation is a relation between a continuant and a process rather than a dependent continuant, so two of the three alternatives do not sit under the frozen parent. This record treats Role as extrinsic responsibility and reads "participation" as the realization of the role. There is no "bears role" relation; BCSOR:004 function of is used for the bearer link.
+RC-3.0 C039 removed "function" and "participation" as alternatives, so the definition now reads Role as an extrinsic responsibility or position realized through participation, which is what this record already assumed and which sits under the parent Specifically dependent continuant. There is no "bears role" relation; BCSOR:004 function of is used for the bearer link.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0372, label Real-world evidence, module M07 Observation & Evidence, release parent BCSO:0100 Evidence item (RC-3.0 draft, Tier 3).
 Definition: "An evidence item derived from data generated during routine operation rather than from a designed study."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity (evidence item) characterized by the origin of its data. Parent fits. [authoring judgment]

@@ -16,9 +16,9 @@ links:
 # BCSO:0542 Irreversible antagonism
 
 ## 1. Identity
-ID BCSO:0542, label Irreversible antagonism, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0551 Pharmacological antagonism.
-Frozen definition: "Antagonism in which the antagonist dissociates negligibly over the relevant time, often covalently, removing functional targets until resynthesis."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0542, label Irreversible antagonism, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0551 Pharmacological antagonism.
+RC-3.0 definition: "Antagonism in which the antagonist dissociates negligibly over the relevant time, often covalently, removing functional targets until resynthesis."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A relation, inherited from Pharmacological antagonism BCSO:0551 and so from Interaction BCSO:0146, holding between an agonist and an antagonist at a target over a declared time frame. The definition is explicitly time-relative ("over the relevant time"), so the same pair can be irreversible on the timescale of a resuscitation and reversible over a week; the time frame is part of the instance. [authoring judgment]
@@ -41,7 +41,7 @@ An instance is a pair and a time frame: phenoxybenzamine against catecholamines 
 - `agonist_ref`, `antagonist_ref`, `target_ref`, `site_ref`, `time_frame`, `k_inact` and `K_I` where measured, `fraction_targets_lost`, `reserve_state` of the system, `recovery_route` (target resynthesis, cell turnover) and its rate, `response_measure`, `system_ref`, monitoring plan for the persistence window (A21).
 
 ## 6. Connections
-- is_a BCSO:0551 Pharmacological antagonism (frozen parent).
+- is_a BCSO:0551 Pharmacological antagonism (release parent).
 - mediated by (BCSOR:026) BCSO:0519 Binding: the relation is carried by a binding event that does not reverse, often a covalent one, so the kinetics are those of inactivation rather than of equilibrium.
 - inhibits (BCSOR:111) BCSO:0636 Signal transduction: the impeded process, impeded by subtraction of transducing units rather than by competition for them.
 - depletes (BCSOR:023) BCSO:0557 Receptor reserve: the first phase of the effect consumes spare receptors, which is why the curve shifts rightward before the maximum falls, and this is the diagnostic two-phase signature of the class.

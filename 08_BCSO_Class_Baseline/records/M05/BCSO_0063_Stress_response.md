@@ -14,9 +14,9 @@ links:
 # BCSO:0063 Stress response
 
 ## 1. Identity
-ID BCSO:0063, label Stress response, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "Coordinated system response triggered by a stressor or perceived threat to function or viability."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0063, label Stress response, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Process.
+RC-3.0 definition: "Coordinated system response triggered by a stressor or perceived threat to function or viability."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, multi-effector and coordinated. Parent Process fits. [authoring judgment]
@@ -35,7 +35,7 @@ A process, multi-effector and coordinated. Parent Process fits. [authoring judgm
 - `trigger_ref`, `onset_time`, `components[]` (sympathetic, adrenomedullary, HPA, RAAS, vasopressin), `intensity` per component, `duration`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - responds to (BCSOR:020) BCSO:0062 Stressor: haemorrhage triggers it.
 - regulated by (BCSOR:009) BCSO:0031 Controller: the medullary cardiovascular centres and hypothalamus coordinate the response.
 - acts through (BCSOR:013) BCSO:0032 Effector: sinus node and myocardium, arterioles, veins, adrenal medulla, kidney.
@@ -75,7 +75,7 @@ A vector of effector outputs u(t) = (u_1, ..., u_k) switched or scaled by a comm
 A `StressResponse` process aggregating component signals, each with intensity and onset. RT05 reads it as evidence that compensation is active and as an input to control effort; it never reads it as evidence of success (A05). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names stress response; its components feed control effort and compensation terms used by P002 and P003.
+Not warranted: no release predicate names stress response; its components feed control effort and compensation terms used by P002 and P003.
 
 ## 19. Executable check
 `stress_response(r)` requires a trigger and at least two component signals with time stamps. It refuses a single-loop signal labelled as a coordinated stress response.

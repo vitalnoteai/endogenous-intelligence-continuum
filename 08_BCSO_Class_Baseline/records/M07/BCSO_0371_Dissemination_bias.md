@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0371, label Dissemination bias, module M07 Observation & Evidence, release parent BCSO:0108 Bias (RC-3.0 draft, Tier 3).
 Definition: "A bias in which publication, reporting or availability of results depends on their direction, size or significance."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality (systematic deviation) of an evidence base, arising from a selection process acting on results. Parent Bias fits. [authoring judgment]

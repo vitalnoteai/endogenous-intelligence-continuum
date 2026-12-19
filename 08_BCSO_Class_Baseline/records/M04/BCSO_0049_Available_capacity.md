@@ -13,9 +13,9 @@ links:
 # BCSO:0049 Available capacity
 
 ## 1. Identity
-ID BCSO:0049, label Available capacity, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Portion of capacity currently accessible after existing commitments, constraints, and losses are considered."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0049, label Available capacity, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Portion of capacity currently accessible after existing commitments, constraints, and losses are considered."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed quality: the part of a capacity that can actually be used now. Parent Quality fits. [authoring judgment]
@@ -34,7 +34,7 @@ A time-indexed quality: the part of a capacity that can actually be used now. Pa
 - `capacity_ref`, `commitments[]`, `constraints[]`, `losses[]`, `value` with unit, `time`, `access_route` (A55).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0048 Capacity: available maximal cardiac output cannot exceed maximal cardiac output.
 - constrained by (BCSOR:018) BCSO:0008 Dependency: cardiac output depends on venous return, so lost preload makes ventricular capacity inaccessible.
 - moderated by (BCSOR:027) BCSO:0078 Dysfunction: myocardial ischaemia or arrhythmia removes part of capacity.
@@ -75,7 +75,7 @@ C_avail(t) = C − Σ commitments(t) − Σ losses(t), clipped by constraints g_
 A derived quantity computed by RT05 (semantic validator) from capacity, commitments and losses in RT06 (event-sourced state store); RT08 (planner) uses available rather than nominal capacity when evaluating whether an action can be supported. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Available capacity. P005 ReserveAdequate requires accessible reserve, which is computed from available capacity, so this class is an indirect input to P005 [S4, high]. [authoring judgment]
+No release predicate names Available capacity. P005 ReserveAdequate requires accessible reserve, which is computed from available capacity, so this class is an indirect input to P005 [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 `available(capacity, commitments, losses, t)` refuses a result above capacity, a result with no time index, and a computation with no losses or commitments declared (an explicit empty list is required).
@@ -95,10 +95,10 @@ If a patient is observed reaching an output above the computed available capacit
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, cardiac output and venous return chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Monnet X, Marik PE and Teboul JL, 2016, Prediction of fluid responsiveness: an update, Annals of Intensive Care 6:111.
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, shock chapter (page not verified); verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P005.
 
 ## 24. Known gaps and limitations
-The boundary between "constraint" and "loss" is not defined in the frozen core; a profile must decide whether beta blockade is a constraint or a loss. The class has no frozen relation to Demand.
+The boundary between "constraint" and "loss" is not defined in the RC-2.2 core, carried into RC-3.0; a profile must decide whether beta blockade is a constraint or a loss. The class has no release relation to Demand.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

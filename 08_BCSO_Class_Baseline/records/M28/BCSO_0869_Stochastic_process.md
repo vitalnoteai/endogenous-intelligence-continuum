@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0869, label Stochastic process, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0303 Dynamical model, tier 2.
 Release definition (RC-3.0 draft): "A collection of random variables indexed by time or space describing the probabilistic evolution of a system."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a mathematical model. Parent Dynamical model BCSO:0303 fits when the process is used to model a system's evolution; the word "process" here is the mathematical term, not an occurrent (field 24). [authoring judgment]

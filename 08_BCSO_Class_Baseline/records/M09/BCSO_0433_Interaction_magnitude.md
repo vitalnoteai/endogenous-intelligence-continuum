@@ -110,7 +110,7 @@ If, for a victim whose clearance is known to pass almost entirely through one pa
 - A49 Estimand declaration: the exposure contrast, metric, population and horizon are part of the quantity, not commentary on it.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0433.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0433.
 - S2: US Food and Drug Administration, 2020, Clinical Drug Interaction Studies: Cytochrome P450 Enzyme- and Transporter-Mediated Drug Interactions, guidance for industry; section and page to confirm.
 - S3: European Medicines Agency, 2012, Guideline on the investigation of drug interactions, CPMP/EWP/560/95/Rev. 1; section and page to confirm.
 - S4: Smith BS, Yogaratnam D, Levasseur-Franklin KE, Forni A and Fong J, 2012, Introduction to drug pharmacokinetics in the critically ill patient, Chest 141(5):1327 to 1336.

@@ -105,7 +105,7 @@ If systems recorded as susceptible to a hazard developed the dysfunction on expo
 - S1: Cappellini MD and Fiorelli G, 2008, Glucose-6-phosphate dehydrogenase deficiency, Lancet 371(9606):64 to 74.
 - S2: US Food and Drug Administration, Elitek (rasburicase) prescribing information, boxed warning on haemolysis in G6PD deficiency (DailyMed; current revision to confirm).
 - S3: Fine P, Eames K and Heymann DL, 2011, "Herd immunity": a rough guide, Clinical Infectious Diseases 52(7):911 to 916.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P016.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P016.
 
 ## 24. Known gaps and limitations
 The link to Hazard uses has hazard (BCSOR:098), which the release declares for systems, interventions or processes; it is stretched here to a disposition. A relation "susceptible to" (disposition to hazard) would be cleaner. Wanted links: BCSOR:027 BCSO:0796 Reproduction number, Tier 2 (the population threshold depends on it). Tier 2 classes that will link in: Acquired protection BCSO:0781 (subclass), Population at risk BCSO:0790 (members defined by susceptibility), Primary prevention BCSO:0793 (targets susceptibility; wanted link from that side: BCSOR:039 BCSO:0779). Unknown susceptibility is a frequent real case; the class has no attribute for "not tested" beyond UNKNOWN.

@@ -17,12 +17,12 @@ links:
 # BCSO:0262 Causal effect estimate
 
 ## 1. Identity
-ID BCSO:0262, label Causal effect estimate, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "An estimate of a causal effect together with estimand, estimator, uncertainty, data source, and identification assumptions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0262, label Causal effect estimate, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An estimate of a causal effect together with estimand, estimator, uncertainty, data source, and identification assumptions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information content entity: a data-derived quantity with its full specification. The frozen definition makes the estimand, estimator, uncertainty, data source and assumptions part of the estimate, so a bare number is not an instance. Parent Information content entity fits.
+An information content entity: a data-derived quantity with its full specification. The release definition makes the estimand, estimator, uncertainty, data source and assumptions part of the estimate, so a bare number is not an instance. Parent Information content entity fits.
 
 ## 3. Scope and distinctions
 An instance is CRASH-2's estimate of the effect of tranexamic acid on all-cause death: relative risk 0.91 (95 percent CI 0.85 to 0.97), intention-to-treat, 20,211 randomized adults, with randomization as the identification basis [S1, high].
@@ -41,7 +41,7 @@ An instance is CRASH-2's estimate of the effect of tranexamic acid on all-cause 
 - `estimand_ref` (BCSO:0261), `estimator` (for example intention-to-treat risk ratio, IPW, g-formula, TMLE), `value`, `uncertainty` (interval, level, method), `data_source` with population and dates, `identification_assumptions[]`, `transport_assumptions[]` (if used elsewhere), `sensitivity_analyses[]`, `provenance` and `version` (A13, A35).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has estimand (BCSOR:085) BCSO:0261 Causal effect.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption: randomization, or exchangeability given measured confounders.
 - depends on assumption (BCSOR:086) BCSO:0264 Transportability assumption: when applied outside the trial population.
@@ -86,7 +86,7 @@ An estimate is a tuple (θ, θ̂, ψ, U, D, H): estimand θ, estimate θ̂ = ψ(
 A `CausalEffectEstimate` record with all required attributes. RT05 refuses one missing estimand, estimator, uncertainty, data source or identification assumptions; RT06 versions it; RT12 replays the analysis from pinned data and code; RT09 blocks its use for a high-consequence action in a target profile unless transport assumptions are declared and a transport test result exists. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0262. In practice an estimate is a main input to P006 EvidenceSufficient(E, Use, Profile), which checks scope, provenance and uncertainty for a proposed use; the estimate is an element of E, not a named source of the predicate. [authoring judgment]
+No release predicate names BCSO:0262. In practice an estimate is a main input to P006 EvidenceSufficient(E, Use, Profile), which checks scope, provenance and uncertainty for a proposed use; the estimate is an element of E, not a named source of the predicate. [authoring judgment]
 
 ## 19. Executable check
 `validate_estimate(est)` refuses an estimate lacking any of estimand, estimator, uncertainty, data source or identification assumptions; refuses a point estimate with no interval; refuses use in a target profile whose population differs from the estimand's unless a transportability assumption is attached.
@@ -118,7 +118,7 @@ If estimates reported without estimands, intervals or assumptions led to decisio
 - S8: Rosenbaum PR and Rubin DB, 1983, The central role of the propensity score in observational studies for causal effects, Biometrika 70(1), 41 to 55.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: no UBSRL predicate names this class, although causal estimates are the main evidential input for intervention decisions; P006 and P018 take them only implicitly. BCSOR:087 transported to has domain "Causal claim or model", and an estimate is used here as the claim. PROPPR figures are given qualitatively.
+Release finding (inherited from RC-2.2): no UBSRL predicate names this class, although causal estimates are the main evidential input for intervention decisions; P006 and P018 take them only implicitly. BCSOR:087 transported to has domain "Causal claim or model", and an estimate is used here as the claim. PROPPR figures are given qualitatively.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

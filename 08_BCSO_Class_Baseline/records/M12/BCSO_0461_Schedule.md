@@ -110,7 +110,7 @@ If, in a service with variable service times and non-trivial non-attendance, a u
 - A38 Goal plurality: waiting, utilization and overtime conflict, so the profile declares the priorities rather than assuming a single score.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0461.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0461.
 - S2: Cayirli T and Veral E, 2003, Outpatient scheduling in health care: a review of literature, Production and Operations Management 12(4):519 to 549.
 - S3: Gupta D and Denton B, 2008, Appointment scheduling in health care: challenges and opportunities, IIE Transactions 40(9):800 to 819.
 

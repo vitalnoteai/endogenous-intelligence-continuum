@@ -16,9 +16,9 @@ links:
 # BCSO:0130 Decision threshold
 
 ## 1. Identity
-ID BCSO:0130, label Decision threshold, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A value or criterion at which the preferred decision changes under stated utilities, risks, or policies."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0130, label Decision threshold, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A value or criterion at which the preferred decision changes under stated utilities, risks, or policies."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a cut point or criterion within a decision rule. It is a property of the decision problem, not of the patient. Parent Information content entity fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance is a value or criterion on a declared quantity, with the decisions o
 - `quantity` with unit or scale, `value` or criterion, `direction` (above | below | at), `options` (action on each side), `basis` (utility analysis | policy | guideline), `utilities_ref` or `policy_ref`, `authority_ref`, `population`, `version`, `margin` or hysteresis where needed.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0273 Decision rule.
 - justified by (BCSOR:040) BCSO:0267 Utility.
 - constrained by (BCSOR:018) BCSO:0272 Risk tolerance.
@@ -87,7 +87,7 @@ For treat versus no-treat, the treatment threshold is p_t = H / (H + B), where B
 A `DecisionThreshold` object inside a decision rule, with quantity, unit, value, options, basis, authority and version. RT05 (semantic validator) compares measured quantities with it only on compatible units (A43) and applies persistence rules; RT09 (assurance kernel) uses it in admissibility checks and in P018 MechanismMatched; RT06 records which threshold version was used. [authoring judgment]
 
 ## 18. Predicate roles
-- P018 MechanismMatched(intervention, hypothesis, Profile): requires that the mechanism hypothesis's evidence and action threshold satisfy the profile. The decision threshold is that action threshold. P018's frozen source names BCSO:0133 and BCSO:0114, not this class; the binding records the input role.
+- P018 MechanismMatched(intervention, hypothesis, Profile): requires that the mechanism hypothesis's evidence and action threshold satisfy the profile. The decision threshold is that action threshold. P018's release source names BCSO:0133 and BCSO:0114, not this class; the binding records the input role.
 
 ## 19. Executable check
 `validate_threshold(θ)` requires a quantity with unit, a value or criterion, options on each side, a basis and an authority. It refuses comparison with a measurement in an incompatible unit without a validated conversion (A43), refuses a threshold with no stated basis (A51), and refuses use outside its declared population (for example, a stable-ICU haemoglobin trigger applied to active haemorrhage).
@@ -115,7 +115,7 @@ If decisions made with the declared threshold produced no better expected outcom
 - S6: Hébert PC et al., 1999, A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care, New England Journal of Medicine 340(6):409 to 417.
 
 ## 24. Known gaps and limitations
-P018 refers to an "action threshold" that is not a frozen class; this record identifies it with Decision threshold BCSO:0130 by authoring judgment. The frozen relation set has no "applies to" relation between a threshold and the measured quantity, so the quantity is an attribute; BCSOR:079 has unit captures only its unit.
+P018 refers to an "action threshold" that is not a frozen class; this record identifies it with Decision threshold BCSO:0130 by authoring judgment. The release relation set has no "applies to" relation between a threshold and the measured quantity, so the quantity is an attribute; BCSOR:079 has unit captures only its unit.
 Source check 2026-12-18: S2 (Nunez 2009) page range corrected from 346 to 350 to 346 to 352 and DOI added; the cited ABC score content matched the abstract.
 
 ## 25. Status and claim maturity

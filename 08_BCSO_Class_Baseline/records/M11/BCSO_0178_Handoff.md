@@ -16,9 +16,9 @@ links:
 # BCSO:0178 Handoff
 
 ## 1. Identity
-ID BCSO:0178, label Handoff, module M11 Governance & Workflow, frozen parent Process.
-Frozen definition: "Transfer of responsibility together with sufficient state, evidence, uncertainty, obligations, and provenance for the receiving agent to continue safely."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0178, label Handoff, module M11 Governance & Workflow, RC-3.0 parent Process.
+RC-3.0 definition: "Transfer of responsibility for a declared scope from one agent to another, with the state, evidence, uncertainty, obligations and provenance transferred. Sufficiency of what is transferred is judged against A24, not by membership of this class."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process with two agent participants (sender, receiver) and an information artifact (the handoff packet) passed between them; responsibility ends for one and begins for the other. Parent Process fits. [authoring judgment]
@@ -28,18 +28,18 @@ An instance has a sender, a receiver, a transfer of responsibility at a time, an
 - Escalation BCSO:0177: upward, and need not transfer responsibility. A handoff may be lateral (shift change) and always transfers responsibility.
 - Referral BCSO:0195 (M12): a request for another clinician's input; the referrer may keep responsibility.
 - Audit trail BCSO:0182: the record of what happened; the handoff packet is a forward-looking briefing for the receiver.
-- Role BCSO:0173 reassignment without a packet: a change of bearer only. The frozen definition requires a sufficient packet (field 24).
+- Role BCSO:0173 reassignment without a packet: a change of bearer only. The definition requires that state, evidence, uncertainty, obligations and provenance be transferred; whether what was transferred suffices for the receiver is judged against A24 and does not decide membership (field 24).
 
 ## 4. Necessary conditions
 - Transfer of responsibility from one agent to another at a stated time.
-- A packet containing state, evidence, unresolved uncertainty, active actions and obligations, escalation criteria, and provenance (A24) [S1, high].
+- A packet containing state, evidence, unresolved uncertainty, active actions and obligations, escalation criteria, and provenance (A24) [S1, high]. A packet that is missing required items is a handoff that fails A24, not something outside the class.
 - Receiver acknowledgement, ideally with read-back. Without it responsibility has been dropped, not transferred [S2, moderate].
 
 ## 5. Required attributes
 - `sender_ref`, `receiver_ref`, `transfer_time` (A02), `packet` with `state_summary`, `evidence_refs[]`, `uncertainties[]`, `active_actions[]`, `obligations[]` with deadlines, `escalation_criteria[]`, `provenance_ref`; `acknowledged_at`, `readback` (boolean).
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - handed off to (BCSOR:058) BCSO:0172 Agent: the receiving surgeon or theatre team.
 - has state (BCSOR:006) BCSO:0016 System state: vital signs, estimated blood loss, products given, lactate at transfer.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: "source of bleeding not yet identified; pelvic fracture not excluded".
@@ -82,10 +82,10 @@ Not warranted: handoff completeness thresholds and durations are protocol-specif
 A `Handoff` event with an attached `HandoffPacket` assembled by RT10 from the state store RT06: current state, open evidence, uncertainties, active actions and the open obligations RT11 is tracking. RT05 (semantic validator) checks the packet against the profile's required items (A24); RT11 transfers each open obligation to the receiver only on acknowledgement and keeps it with the sender otherwise. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Handoff in its source basis. P008 ObligationsResolved must still hold across the handoff, so open obligations are carried in the packet rather than closed by it; P006 EvidenceSufficient for a later decision depends on the evidence the packet passed on [S5, high].
+No release predicate names Handoff in its source basis. P008 ObligationsResolved must still hold across the handoff, so open obligations are carried in the packet rather than closed by it; P006 EvidenceSufficient for a later decision depends on the evidence the packet passed on [S5, high].
 
 ## 19. Executable check
-`handoff(packet, receiver)` refuses a packet missing any profile-required item (state, unresolved uncertainty, active actions, obligations, escalation criteria, provenance), refuses to transfer responsibility without receiver acknowledgement, and refuses a state summary timestamped earlier than a profile-defined staleness limit before the transfer time.
+`handoff(packet, receiver)` returns an A24 sufficiency verdict over the profile-required items (state, unresolved uncertainty, active actions, obligations, escalation criteria, provenance) and refuses to report a packet missing any of them as sufficient, refuses to transfer responsibility without receiver acknowledgement, and refuses a state summary timestamped earlier than a profile-defined staleness limit before the transfer time.
 
 ## 20. Falsifier
 If handoffs whose packets meet this record's sufficiency conditions showed no fewer receiver errors or omissions than incomplete handoffs in the same setting, the sufficiency list would not be identifying what the receiver needs.
@@ -106,10 +106,10 @@ If handoffs whose packets meet this record's sufficiency conditions showed no fe
 - S2: Starmer AJ et al., 2014, Changes in medical errors after implementation of a handoff program, New England Journal of Medicine 371(19):1803 to 1812.
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), Transfer to Definitive Care chapter; page not verified; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006, P008.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006, P008.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: sufficiency ("sufficient ... to continue safely") is part of the definition, so an insufficient handoff is not a Handoff, while A24 states sufficiency as SHOULD; a runtime needs to classify a deficient transfer as a handoff that failed A24, not as something outside the class. No relation expresses "carries" or "transfers"; BCSOR:006 has state and BCSOR:032 has uncertainty are used for packet contents, which reads them on the process rather than on the packet.
+RC-3.0 C042 moved sufficiency out of the definition and into A24, so a deficient transfer is now a Handoff that fails A24 and a runtime can flag it, which is what this finding asked for. No relation expresses "carries" or "transfers"; BCSOR:006 has state and BCSOR:032 has uncertainty are used for packet contents, which reads them on the process rather than on the packet.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

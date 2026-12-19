@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0337, label Rebound effect, module M05 Stress, Adaptation & Compensation, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A transient overshoot of a regulated variable beyond baseline after abrupt withdrawal of an agent to which the system has adapted."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: a time-bounded excursion of a regulated variable, consistent with the parent Process BCSO:0014. The disposition that makes it possible is Physical dependence BCSO:0335; this class is its realization, which is why the two records point at each other from opposite directions. [authoring judgment]

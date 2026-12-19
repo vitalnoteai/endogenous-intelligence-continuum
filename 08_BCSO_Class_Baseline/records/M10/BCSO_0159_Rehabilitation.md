@@ -2,7 +2,7 @@
 id: BCSO:0159
 label: Rehabilitation
 module: M10
-parent: Process
+parent: BCSO:0133
 constraints: A16, A22, A38
 predicates: none
 links:
@@ -15,12 +15,12 @@ links:
 # BCSO:0159 Rehabilitation
 
 ## 1. Identity
-ID BCSO:0159, label Rehabilitation, module M10 Response, Recovery & Prevention, frozen parent Process.
-Frozen definition: "Structured process intended to restore function, capacity, adaptation, or participation after dysfunction or injury."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0159, label Rehabilitation, module M10 Response, Recovery & Prevention, RC-3.0 parent Intervention (BCSO:0133).
+RC-3.0 definition: "Structured process intended to restore function, capacity, adaptation, or participation after dysfunction or injury."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A planned process with goals, delivered by agents. Parent Process fits; in BCSO terms it behaves like an intervention (it has targets, rationale and a dose), but the frozen parent is Process, not Intervention BCSO:0133 (field 24). [authoring judgment]
+A planned process with goals, delivered by agents. Parent Intervention BCSO:0133 fits: it is a deliberate action intended to change function, capacity, adaptation or participation, and it has the targets, rationale and dose that an intervention carries. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a structured programme after dysfunction or injury, aimed at function, capacity, adaptation or participation: after haemorrhagic shock with a prolonged ICU stay, a programme of early mobilization, progressive strength training and occupational therapy toward walking independently and returning to work.
@@ -38,7 +38,7 @@ An instance is a structured programme after dysfunction or injury, aimed at func
 - `condition_ref`, `goals[]` (each with measure and target), `components[]` (exercise, task training, education, equipment), `dose` (frequency, intensity, duration), `team[]`, `start` (A02), `review_points`, `participation_targets`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Intervention BCSO:0133 (M09): a deliberate action intended to change state, function or trajectory, so the intervention constraints A16 to A19 are inherited rather than restated here.
 - part of (BCSOR:001) BCSO:0157 Recovery process.
 - targets (BCSOR:039) BCSO:0025 Functional performance: walking distance, activities of daily living.
 - has target (BCSOR:008) BCSO:0192 Care goal: "walk 100 m unaided by discharge".
@@ -79,7 +79,7 @@ A goal-directed process: for goals g_i with measures y_i and targets y_i*, progr
 A `RehabilitationPlan` with goals, dose and review points. RT08 (planner) builds it from care goals; RT11 (monitor) tracks goal progress at review points and opens a reassessment obligation when progress stalls; RT05 (semantic validator) refuses a plan with goals that have no measure [S4, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Rehabilitation in its source basis. Its goal measures feed P009 Recovered through RecoveryCriteriaMet and ResidualDeficitAcceptable when the profile includes functional criteria [S5, high]. [authoring judgment]
+No release predicate names Rehabilitation in its source basis. Its goal measures feed P009 Recovered through RecoveryCriteriaMet and ResidualDeficitAcceptable when the profile includes functional criteria [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 `rehabilitation_plan(goals, dose, schedule)` refuses a plan with no preceding dysfunction or injury, a goal without a measure and target, or no review point.
@@ -93,7 +93,7 @@ If people receiving structured rehabilitation under a declared plan regained fun
 - Has progress plateaued, leaving a residual deficit?
 
 ## 22. Axiom bindings
-- A16 Intervention rationale: the programme references targets, rationale, expected response and monitoring.
+- A16 Intervention rationale: inherited with the parent Intervention; the programme references targets, rationale, expected response and monitoring.
 - A22 Recovery persistence: functional goals are judged over a declared horizon.
 - A38 Goal plurality: function, participation and patient preference can conflict, and priorities are declared.
 
@@ -101,11 +101,11 @@ If people receiving structured rehabilitation under a declared plan regained fun
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva.
 - S2: Needham DM et al., 2012, Improving long-term outcomes after discharge from intensive care unit: report from a stakeholders' conference, Critical Care Medicine 40(2):502 to 509.
 - S3: Schweickert WD et al., 2009, Early physical and occupational therapy in mechanically ventilated, critically ill patients: a randomised controlled trial, Lancet 373(9678):1874 to 1882.
-- S4: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: Rehabilitation has goals, dose and agents, like an Intervention BCSO:0133, but its frozen parent is Process, so it does not inherit intervention constraints (A16 to A19) automatically; this record binds A16 by hand. The trial figures come from one population and should not be generalized to all trauma survivors.
+RC-3.0 C024 reparented Rehabilitation from Process to Intervention (BCSO:0133), so the intervention constraints A16 to A19 are inherited and the record no longer has to bind A16 by hand; A17 to A19 (preconditions, contraindication precedence, sequence semantics) now apply to rehabilitation plans and are left to the parent rather than restated here. The trial figures come from one population and should not be generalized to all trauma survivors.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

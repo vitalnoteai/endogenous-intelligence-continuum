@@ -14,16 +14,16 @@ links:
 # BCSO:0067 Compensatory capacity
 
 ## 1. Identity
-ID BCSO:0067, label Compensatory capacity, module M05 Stress, Adaptation & Compensation, frozen parent Quality.
-Frozen definition: "Maximum sustainable magnitude or duration of compensatory response available under stated conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0067, label Compensatory capacity, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Quality.
+RC-3.0 definition: "Maximum sustainable magnitude or duration of compensatory response available under stated conditions, bounded by the accessible reserve capacity it draws on."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of the system under stated conditions: the ceiling of compensation, in magnitude or in duration. Parent Quality fits. [authoring judgment]
 
 ## 3. Scope and distinctions
 - Capacity BCSO:0048: maximum function or work in general; compensatory capacity is the part available for compensation.
-- Reserve capacity BCSO:0050: capability beyond current demand. Compensatory capacity is the maximum; remaining compensatory capacity (capacity minus current compensation) is the reserve available to compensation.
+- Reserve capacity BCSO:0050: capability beyond current demand. Compensatory capacity is the maximum, and the RC-3.0 definition bounds it by the accessible part of that reserve: a ceiling declared above the accessible reserve is not a compensatory capacity. Remaining compensatory capacity (capacity minus current compensation) is the reserve still available to compensation.
 - Control effort BCSO:0042: how much is being used now.
 - Resilience BCSO:0077: includes restoring function after the disturbance; compensatory capacity concerns holding it during.
 
@@ -31,14 +31,15 @@ A quality of the system under stated conditions: the ceiling of compensation, in
 - A declared compensation (function and deficit).
 - A maximum, in magnitude or duration, under stated conditions.
 - "Sustainable": a peak that cannot be held over the stated horizon does not count.
+- A value no greater than the accessible reserve capacity it draws on (BCSO:0050). Reserve that cannot be reached in time, or that is committed elsewhere, does not raise this ceiling.
 
 ## 5. Required attributes
 - `compensation_ref`, `measure` (deficit tolerated, effort ceiling, duration), `value` with unit, `conditions` (posture, drugs, age, temperature), `horizon`, `scale` (A53), `uncertainty`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (RC-3.0 parent, upper level).
 - constrained by (BCSOR:018) BCSO:0048 Capacity: maximal heart rate and maximal vasoconstriction set the ceiling.
-- constrained by (BCSOR:018) BCSO:0050 Reserve capacity: venous reservoir and chronotropic reserve limit what can be mobilized.
+- constrained by (BCSOR:018) BCSO:0050 Reserve capacity: venous reservoir and chronotropic reserve limit what can be mobilized; since RC-3.0 this bound is part of the definition, not only a record-level link.
 - moderated by (BCSOR:027) BCSO:0084 Predisposing factor: age, beta blockade, autonomic neuropathy, pregnancy.
 - estimated by (BCSOR:011) BCSO:0030 Estimator: remaining capacity cannot be read off one vital sign and is estimated, for example from arterial waveform features.
 - Incoming: Compensation BCSO:0065 is constrained by it.
@@ -79,10 +80,10 @@ C_comp = max over admissible u(·) of the deficit D such that y(t) ∈ Y_target 
 A per-patient estimate with uncertainty, computed from profile priors adjusted for moderators (age, drugs) and updated from observations. RT04 stores it with its conditions and horizon; RT05 uses remaining capacity in the ReserveAdequate and StrainedCompensation evaluations. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names compensatory capacity; remaining capacity informs the reserve terms of P003 and P005 through BCSO:0050.
+Not warranted: no release predicate names compensatory capacity; remaining capacity informs the reserve terms of P003 and P005 through BCSO:0050.
 
 ## 19. Executable check
-`comp_capacity(c)` requires a measure, value, unit, conditions and horizon. It refuses a capacity with no stated conditions or horizon (A06), and refuses to transfer a population value to an individual without an uncertainty interval.
+`comp_capacity(c)` requires a measure, value, unit, conditions and horizon. It refuses a capacity with no stated conditions or horizon (A06), refuses a value above the accessible reserve capacity declared for the same conditions and horizon, and refuses to transfer a population value to an individual without an uncertainty interval.
 
 ## 20. Falsifier
 If individuals with a higher estimated compensatory capacity did not tolerate more central hypovolaemia before collapse, the estimate is not tracking this quality.
@@ -104,7 +105,7 @@ If individuals with a higher estimated compensatory capacity did not tolerate mo
 - S5: Landry DW and Oliver JA, 2001, The pathogenesis of vasodilatory shock, New England Journal of Medicine 345(8):588 to 595, doi:10.1056/NEJMra002709; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-"Magnitude or duration" bundles two different ceilings; a profile must say which. The relation to Reserve capacity BCSO:0050 is close; the frozen relation set has no "bounded by reserve of" relation distinct from constrained by.
+"Magnitude or duration" bundles two different ceilings; a profile must say which. RC-3.0 C066 states the relation to Reserve capacity BCSO:0050 in the definition itself, so the overlap is no longer left to the record; the relation set still has no "bounded by reserve of" relation distinct from constrained by, so the link carries the bound as BCSOR:018. How the shared reserve is apportioned between compensation and recovery reserve BCSO:0051 remains a profile declaration.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

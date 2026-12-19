@@ -14,9 +14,9 @@ links:
 # BCSO:0006 Interface
 
 ## 1. Identity
-ID BCSO:0006, label Interface, module M01 Structure & Boundary, frozen parent Relational entity.
-Frozen definition: "A defined locus through which matter, energy, information, authority, or work crosses between components or systems."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0006, label Interface, module M01 Structure & Boundary, RC-3.0 parent Relational entity.
+RC-3.0 definition: "A defined locus through which matter, energy, information, authority, or work crosses between components or systems."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relational entity: a site that exists only between two sides and is defined by what crosses it. Parent Relational entity fits. [authoring judgment]
@@ -25,7 +25,7 @@ A relational entity: a site that exists only between two sides and is defined by
 - Connection BCSO:0007: the persistent link between two entities; an interface is the site where the link meets one side.
 - System boundary BCSO:0004: the whole criterion; an interface is one crossing site on it.
 - Component BCSO:0003: a constituent, not a crossing site.
-Note the frozen definition includes authority and work, so a clinical handoff is an interface too.
+Note the release definition includes authority and work, so a clinical handoff is an interface too.
 
 ## 4. Necessary conditions
 - Between two declared sides (components or systems).
@@ -36,7 +36,7 @@ Note the frozen definition includes authority and work, so a clinical handoff is
 - `sides` (two references), `crossing_kind`, `direction`, `quantity_kind` and `unit` (A42), `capacity` where known.
 
 ## 6. Connections
-- is_a Relational entity (frozen parent, upper level).
+- is_a Relational entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0004 System boundary: the capillary wall is a crossing site on the intravascular boundary.
 - participates in (BCSOR:003) BCSO:0007 Connection: the aortic valve is an endpoint of the ventricle-aorta connection.
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: volume flow crosses the capillary wall.
@@ -78,7 +78,7 @@ A typed port carrying a pair of variables, such as effort and flow in a bond gra
 A typed `Port` `{id, side_a, side_b, crossing_kind, direction, quantity_kind, unit, capacity}`. RT04 (type and unit checker) rejects connecting ports whose quantity kinds or units disagree (A43); RT05 requires every crossing in a boundary to name a port; handoff ports feed RT10 and are checked against A24. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes an interface as an argument; flows through interfaces reach predicates as state variable changes.
+Not warranted: no release predicate takes an interface as an argument; flows through interfaces reach predicates as state variable changes.
 
 ## 19. Executable check
 `declare_interface(sides, crossing_kind, quantity_kind, unit)` requires both sides, a crossing kind, a quantity kind and a unit. It refuses a record missing any of these, or a connection between ports of incompatible quantity kinds.
@@ -101,7 +101,7 @@ Block the proposed interface in a model. If the crossing continues unchanged, th
 - S4: Karnopp DC, Margolis DL and Rosenberg RC, 2012, System Dynamics: Modeling, Simulation, and Control of Mechatronic Systems, 5th edition, Wiley.
 
 ## 24. Known gaps and limitations
-The revised Starling principle shows that sustained absorption at venous ends is smaller than the classical model implies [S2, moderate], so refill estimates built on classical Starling numbers may overstate it. The line between Interface and Connection is not fixed by the frozen registry.
+The revised Starling principle shows that sustained absorption at venous ends is smaller than the classical model implies [S2, moderate], so refill estimates built on classical Starling numbers may overstate it. The line between Interface and Connection is not fixed by the release registry.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

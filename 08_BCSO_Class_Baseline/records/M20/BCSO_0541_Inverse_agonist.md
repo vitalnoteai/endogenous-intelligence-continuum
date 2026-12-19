@@ -16,16 +16,16 @@ links:
 # BCSO:0541 Inverse agonist
 
 ## 1. Identity
-ID BCSO:0541, label Inverse agonist, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0523 Ligand.
-Frozen definition: "A ligand that preferentially stabilises inactive target states and so reduces constitutive activity below basal (negative efficacy)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0541, label Inverse agonist, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0523 Ligand.
+RC-3.0 definition: "A ligand that preferentially stabilises inactive target states and so reduces constitutive activity below basal (negative efficacy)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role, inherited from Ligand BCSO:0523, held with respect to a named target in a named system: the same ligand is an inverse agonist where the target has constitutive activity and is indistinguishable from a neutral antagonist where it has none, so the role is system-relative in a way that Agonist is not. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a named ligand reducing a named target's basal activity in a named system: several beta-blockers at beta-adrenoceptors, many antihistamines at the H1 receptor, naloxone at mu receptors in systems with demonstrable basal activity [S1, moderate] [S2, moderate].
-- Antagonist BCSO:0518: the frozen definition of that class, "reduces the action of another ligand", is satisfied by inverse agonists, so this class is both a kind of antagonist in use and a separate ligand class by parentage; what distinguishes it is action in the absence of any other ligand.
+- Antagonist BCSO:0518: the release definition of that class, "reduces the action of another ligand", is satisfied by inverse agonists, so this class is both a kind of antagonist in use and a separate ligand class by parentage; what distinguishes it is action in the absence of any other ligand.
 - Neutral antagonist (BCSO:0568, Tier 3): equal affinity for active and inactive states, so it blocks agonists without touching the baseline. The pair is distinguishable only in a system with constitutive activity, which is the single experiment that matters for this class [S1, moderate].
 - Constitutive activity BCSO:0538: the precondition. Without it there is no baseline to lower and the role cannot be demonstrated.
 - Agonist BCSO:0517 and Partial agonist BCSO:0528: positive and submaximal positive efficacy; this class is the negative end of one continuum running from full agonist through partial agonist and neutral antagonist to inverse agonist [S3, high].
@@ -42,7 +42,7 @@ An instance is a named ligand reducing a named target's basal activity in a name
 - `entity_ref`, `target_ref`, `site_ref`, `system_ref`, `basal_output` and its no-receptor control, `maximal_suppression` as a fraction of basal, `tau` (negative) or intrinsic activity (negative), `K_B`, `state_selectivity` (ratio of affinities for inactive and active states where known), `agonist_depletion_method`, `time` of determination (A02).
 
 ## 6. Connections
-- is_a BCSO:0523 Ligand (frozen parent).
+- is_a BCSO:0523 Ligand (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: occupancy is orthosteric and ordinary; what differs is which conformational state the bound receptor is held in.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the receptor is the locus of initiation, and the effect begins with no other ligand required.
 - inhibits (BCSOR:111) BCSO:0538 Constitutive activity: the defining action, and also the operational test of the role.

@@ -13,9 +13,9 @@ links:
 # BCSO:0250 Measurement validity
 
 ## 1. Identity
-ID BCSO:0250, label Measurement validity, module M15 Measurement, Quantity & Data Semantics, frozen parent Quality.
-Frozen definition: "Degree to which a measurement procedure and result support the intended interpretation for a declared use and context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0250, label Measurement validity, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Quality.
+RC-3.0 definition: "Degree to which a measurement procedure and result support the intended interpretation for a declared use and context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a measurement procedure-and-result pair relative to a use; graded, not binary. Parent Quality fits, though it is a relational quality: it does not exist without a declared use. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is "arterial lactate is valid as a marker of global hypoperfusion in
 - `procedure_ref`, `intended_interpretation`, `use`, `population_and_context`, `validity_evidence[]` (type, source, strength), `known_threats[]` (bias, confounding, ceiling, invalid ranges), `grade`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: lactate as a perfusion marker is confounded by liver failure, adrenaline infusion and metformin; pulse oximetry by carbon monoxide and by skin pigmentation.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: shock index validated for transfusion prediction in adult trauma registries, not in children or pregnancy.
 - contributes to (BCSOR:025) BCSO:0103 Evidence sufficiency: an invalid measurement cannot make evidence sufficient, whatever its precision.
@@ -77,7 +77,7 @@ Validity V(π, I, U, C) is an ordinal grade assigned to procedure π for interpr
 A `ValidityAssertion` linking procedure, interpretation, use and context, resolved by RT03 (ontology and profile resolver). RT05 (semantic validator) refuses to use a measurement for an interpretation lacking a validity assertion in the profile, and refuses heart rate alone as a CompensationActive or control-effort input. RT09 (assurance kernel) treats evidence from measurements with unknown validity as insufficient for consequence-bearing action. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): validity for the proposed use is a precondition of sufficiency; an invalid or unknown-validity measurement cannot meet the scope policy. Bound as an input; the frozen source basis names BCSO:0101 [S6, high].
+- P006 EvidenceSufficient(E, Use, Profile): validity for the proposed use is a precondition of sufficiency; an invalid or unknown-validity measurement cannot meet the scope policy. Bound as an input; the release source basis names BCSO:0101 [S6, high].
 
 ## 19. Executable check
 `valid_for(procedure, interpretation, use, context)` returns a grade or UNKNOWN. It refuses to return valid when no validity evidence matches the context, refuses heart rate alone as an effort measure in haemorrhage beyond the phase II boundary, and refuses to treat UNKNOWN validity as valid.
@@ -101,10 +101,10 @@ If heart rate tracked control effort monotonically through severe haemorrhage, w
 - S3: Sjoding MW, Dickson RP, Iwashyna TJ, Gay SE and Valley TS, 2020, Racial bias in pulse oximetry measurement, New England Journal of Medicine 383(25):2477 to 2478.
 - S4: Messick S, 1995, Validity of psychological assessment, American Psychologist 50(9):741 to 749.
 - S5: Mokkink LB et al., 2010, The COSMIN study reached international consensus on taxonomy, terminology, and definitions of measurement properties for health-related patient-reported outcomes, Journal of Clinical Epidemiology 63(7):737 to 745.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
-The frozen parent Quality hides that validity is relational (procedure, interpretation, use, context). P006 is bound as an input though its frozen source basis does not name this class. The relation set has no "valid for use" relation; BCSOR:068 covers profiles but not specific interpretations. The occult hypoxaemia ratio comes from one cohort and should not be generalized without further sources.
+The release parent Quality hides that validity is relational (procedure, interpretation, use, context). P006 is bound as an input though its release source basis does not name this class. The relation set has no "valid for use" relation; BCSOR:068 covers profiles but not specific interpretations. The occult hypoxaemia ratio comes from one cohort and should not be generalized without further sources.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

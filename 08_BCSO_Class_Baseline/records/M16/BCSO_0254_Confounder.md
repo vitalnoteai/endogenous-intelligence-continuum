@@ -2,7 +2,7 @@
 id: BCSO:0254
 label: Confounder
 module: M16
-parent: Causal variable
+parent: BCSO:0173
 constraints: A12, A14, A15, A48
 predicates: none
 links:
@@ -10,16 +10,17 @@ links:
   - BCSOR:024 BCSO:0252 | under the declared model the confounder influences which exposure level a unit receives
   - BCSOR:024 BCSO:0253 | under the declared model the confounder also influences the outcome by a path not through the exposure
   - BCSOR:025 BCSO:0108 | left unadjusted, a confounder contributes systematic bias to the crude exposure-outcome association
+  - BCSOR:110 BCSO:0251 | role of: the confounder role is borne by a causal variable, which stays the bearer type
 ---
 # BCSO:0254 Confounder
 
 ## 1. Identity
-ID BCSO:0254, label Confounder, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Causal variable.
-Frozen definition: "A variable that causally influences both an exposure and an outcome in a way that can bias an unadjusted causal estimate."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0254, label Confounder, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent BCSO:0173 Role.
+RC-3.0 definition: "A variable that causally influences both an exposure and an outcome in a way that can bias an unadjusted causal estimate."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-bearing information entity: a causal variable in the confounder role for one exposure-outcome pair under one model. Parent Causal variable fits when read as a role (A48). [authoring judgment]
+A role: what a causal variable counts as for one exposure-outcome pair under one model. RC-3.0 parents it to Role BCSO:0173, asserted relative to a causal model (A48), with Causal variable BCSO:0251 as the bearer type. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a common cause of exposure and outcome. In observational trauma data, injury severity and depth of shock drive both the decision to transfuse aggressively and the risk of death: confounding by indication [S1, high].
@@ -38,7 +39,8 @@ An instance is a common cause of exposure and outcome. In observational trauma d
 - `variable_ref`, `question_ref` (exposure, outcome), `paths_to_exposure[]`, `paths_to_outcome[]`, `measured`, `adjustment_status` (adjusted, unadjusted, proxy-adjusted), `time_index` preceding exposure.
 
 ## 6. Connections
-- is_a Causal variable BCSO:0251 (frozen parent).
+- is_a Role BCSO:0173 (RC-3.0 parent): the confounder role is asserted relative to a declared causal model, not held as a type of the variable.
+- role of (BCSOR:110) BCSO:0251 Causal variable: the variable that bears the role in that model.
 - has causal role (BCSOR:084) BCSO:0117 Causal model: the role is relative to model and question.
 - causes (BCSOR:024) BCSO:0252 Exposure variable: shock severity drives transfusion intensity.
 - causes (BCSOR:024) BCSO:0253 Outcome variable: shock severity drives death.
@@ -78,7 +80,7 @@ Not warranted: confounder has no class-level numeric parameter; confounding stre
 A `ConfounderRole` assertion `{variable_ref, question_ref, paths[], measured, adjustment_status}`. RT05 computes, from the declared DAG, whether the declared adjustment set blocks all back-door paths and refuses to label an estimate as unconfounded when an unmeasured confounder is declared and no sensitivity analysis is attached. RT07 (reasoning engine) uses the declared confounders to flag registry estimates as conditional on no unmeasured confounding. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0254. Unadjusted confounding bears indirectly on P006 EvidenceSufficient, whose profile policy can require that causal evidence for a proposed use declare its confounder adjustment; the confounder is not a predicate argument. [authoring judgment]
+No release predicate names BCSO:0254. Unadjusted confounding bears indirectly on P006 EvidenceSufficient, whose profile policy can require that causal evidence for a proposed use declare its confounder adjustment; the confounder is not a predicate argument. [authoring judgment]
 
 ## 19. Executable check
 `check_adjustment(dag, A, Y, L)` returns blocked, open or UNKNOWN. It refuses an adjustment set that contains a descendant of the exposure (a mediator or collider), refuses to mark a confounder "adjusted" when only a weak proxy is present without stating residual confounding, and returns UNKNOWN when the DAG is incomplete (A12).
@@ -107,7 +109,7 @@ If randomized and properly adjusted observational estimates for haemorrhage inte
 - S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, section 3.3, Controlling Confounding Bias (p. 78), and 3.3.1, The Back-Door Criterion (p. 79). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition says "causally influences both", which excludes variables that are only proxies for a common cause yet are standardly adjusted as confounders; profiles must say how proxies are tagged. Role subclassing is in tension with A48. Relation wished: "adjusted for in" linking a variable to an estimate.
+Release finding: the definition says "causally influences both", which excludes variables that are only proxies for a common cause yet are standardly adjusted as confounders; profiles must say how proxies are tagged. RC-3.0 C031 reparented this class to Role (BCSO:0173), asserted relative to a causal model, so confounder status is no longer stated as an intrinsic type and the tension with A48 is settled in the release. Relation wished: "adjusted for in" linking a variable to an estimate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

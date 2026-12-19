@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0302, label Interface selectivity, module M01 Structure & Boundary, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "A quality of an interface determining which entities or signals may cross and at what relative rate."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality inhering in an interface, relative to a declared set of crossing entities (solutes, cells, agents, messages). Parent Quality fits. It is a relational profile, not a single number: one interface has different permeabilities for different entities. [authoring judgment]

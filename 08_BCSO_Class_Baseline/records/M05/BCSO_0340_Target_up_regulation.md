@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0340, label Target up-regulation, module M05 Stress, Adaptation & Compensation, release parent BCSO:0064 Adaptation, tier 2.
 Release definition (RC-3.0 draft): "An increase in the number or availability of targets after sustained blockade or deprivation, producing supersensitivity."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process, consistent with the parent Adaptation BCSO:0064. The increased target density is a quality of the system, and the heightened responsiveness it produces is a disposition that this record keeps separate from the process, because the clinical risk lives in the gap between the fast removal of the blocker and the slow reversal of the density change. [authoring judgment]

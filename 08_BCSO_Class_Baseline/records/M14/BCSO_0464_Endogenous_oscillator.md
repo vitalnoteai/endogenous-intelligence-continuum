@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0464, label Endogenous oscillator, module M14 Temporal Semantics, release parent Functional entity (upper level), tier 2.
 Release definition (RC-3.0 draft): "Functional entity that generates a self-sustained periodic signal without periodic input, serving as pacemaker for downstream processes."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A material or functional entity (a tissue, circuit or device) bearing the function of generating a rhythm. Parent Functional entity fits. The rhythm it produces is a process (BCSO:0465); the dynamics are typically a limit cycle (BCSO:0506). [authoring judgment]

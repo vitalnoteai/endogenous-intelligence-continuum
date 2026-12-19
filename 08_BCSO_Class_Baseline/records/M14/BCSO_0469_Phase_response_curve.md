@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0469, label Phase response curve, module M14 Temporal Semantics, release parent Information content entity (upper level), tier 2.
 Release definition (RC-3.0 draft): "A representation of the phase shift produced in an oscillator as a function of the timing of a perturbation within its cycle."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a function from stimulus phase to phase shift for a declared oscillator and stimulus. Parent fits. [authoring judgment]

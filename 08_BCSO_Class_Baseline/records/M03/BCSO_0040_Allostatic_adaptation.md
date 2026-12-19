@@ -13,9 +13,9 @@ links:
 # BCSO:0040 Allostatic adaptation
 
 ## 1. Identity
-ID BCSO:0040, label Allostatic adaptation, module M03 Regulation & Control, frozen parent Adaptive process.
-Frozen definition: "State- or context-dependent adjustment of regulatory targets, priorities, or control strategy to meet anticipated or sustained demand."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0040, label Allostatic adaptation, module M03 Regulation & Control, RC-3.0 parent Adaptive process.
+RC-3.0 definition: "State- or context-dependent adjustment of regulatory targets, priorities, or control strategy to meet anticipated or sustained demand."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An adaptive process acting on targets, priorities or strategy. Parent "Adaptive process" is upper level. [authoring judgment]
@@ -33,7 +33,7 @@ An adaptive process acting on targets, priorities or strategy. Parent "Adaptive 
 - `adjusted` (targets, priorities or strategy), `driver`, `direction`, `duration`, `cost`.
 
 ## 6. Connections
-- is_a Adaptive process (frozen parent, upper level).
+- is_a Adaptive process (release parent, upper level).
 - targets (BCSOR:039) BCSO:0028 Reference signal: baroreflex set point raised in exercise.
 - increases burden on (BCSOR:022) BCSO:0070 Allostatic load: sustained stress hormones carry long-term cost.
 - responds to (BCSOR:020) BCSO:0052 Demand: anticipated or sustained demand.
@@ -72,7 +72,7 @@ A context-dependent target and priority vector r(c), w(c) in a weighted control 
 A governed change to target and priority sets in the context (versioned in RT06). RT05 requires that conflicting objectives have declared priorities (A38) and records the cost of each reprioritization so P003 StrainedCompensation can see accumulated burden. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Allostatic adaptation; its costs feed P003 through Adaptive burden BCSO:0069 and Allostatic load BCSO:0070.
+Not warranted: no release predicate names Allostatic adaptation; its costs feed P003 through Adaptive burden BCSO:0069 and Allostatic load BCSO:0070.
 
 ## 19. Executable check
 `reprioritize(context, new_weights, driver)` refuses a change with no driver or that leaves two conflicting objectives without priority.
@@ -96,7 +96,7 @@ If regional perfusion stays proportionate across a demand that is supposed to tr
 - S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Whether acute flow redistribution in haemorrhage counts as "allostasis" or as homeostatic regulation with fixed priorities is a conceptual choice; the record adopts the frozen definition's "priorities" wording to include it.
+Whether acute flow redistribution in haemorrhage counts as "allostasis" or as homeostatic regulation with fixed priorities is a conceptual choice; the record adopts the release definition's "priorities" wording to include it.
 Source check 2026-12-18: Convertino et al. 2021 corrected from issue 11(1) to 11(2), pages 1531 to 1574, DOI added.
 
 ## 25. Status and claim maturity

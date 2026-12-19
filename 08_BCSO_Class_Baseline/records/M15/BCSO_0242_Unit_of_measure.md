@@ -12,9 +12,9 @@ links:
 # BCSO:0242 Unit of measure
 
 ## 1. Identity
-ID BCSO:0242, label Unit of measure, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A standardized unit used to express a quantity value, preferably reused from an external unit vocabulary."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0242, label Unit of measure, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A standardized unit used to express a quantity value, preferably reused from an external unit vocabulary."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a reference quantity by convention. Parent fits. [authoring judgment]
@@ -35,7 +35,7 @@ An instance is mmHg, kPa, mmol/L, g/dL, g/L, /min, mL/kg/h, s.
 - `ucum_code`, `display`, `quantity_kind_ref`, `conversion_to_coherent` (factor and offset).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: mm[Hg] belongs to pressure.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: the emergency profile admits mmHg for arterial pressure and both g/dL and g/L for haemoglobin, with declared conversions.
 - Incoming: Capacity BCSO:0048, State variable BCSO:0017, Target range BCSO:0019 and Quantity value BCSO:0241 have units; Quantity kind BCSO:0240 admits units.
@@ -75,7 +75,7 @@ A unit u has kind k(u) and an affine map to the coherent unit of k: x_coherent =
 A `Unit` lookup in a UCUM library behind RT04 (type and unit checker), which parses codes, checks kinds and performs conversions. RT03 (ontology and profile resolver) supplies the profile's admissible units. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a unit as an argument; units are enforced by RT04 beneath the predicate layer.
+Not warranted: no release UBSRL predicate takes a unit as an argument; units are enforced by RT04 beneath the predicate layer.
 
 ## 19. Executable check
 `parse_unit(code)` refuses a code that does not parse in UCUM, refuses a unit whose kind differs from the property's kind, and refuses conversion between units of different kinds.

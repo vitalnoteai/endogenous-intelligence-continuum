@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0488, label Economic evaluation, module M17 Decision, Objective & Value Semantics, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A comparative analysis of alternative interventions in terms of both their costs and their consequences."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process (an analysis) that produces an information artifact, such as an incremental cost-effectiveness ratio and its uncertainty. Parent Process fits the activity. The record uses information relations (derived from, is about) because the definition reads as the analysis artifact (field 24). [authoring judgment]

@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0356, label Toxic injury, module M06 Dysfunction & Pathology, release parent BCSO:0343 Injury, tier 2.
 Release definition (RC-3.0 draft): "Injury caused by an agent whose interaction with components exceeds the system's detoxification or clearance capacity at the received dose."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: injury whose stressor is an agent's interaction with components once handling capacity is exceeded. Parent Injury BCSO:0343 fits. [authoring judgment]

@@ -14,9 +14,9 @@ links:
 # BCSO:0064 Adaptation
 
 ## 1. Identity
-ID BCSO:0064, label Adaptation, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "Change that improves fit to persistent or anticipated conditions and modifies future system response."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0064, label Adaptation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Process.
+RC-3.0 definition: "Change that improves fit to persistent or anticipated conditions and modifies future system response."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process that changes structure or parameters, not only state. Parent Process fits. [authoring judgment]
@@ -25,7 +25,7 @@ A process that changes structure or parameters, not only state. Parent Process f
 - Compensation BCSO:0065: preserves function now despite a deficit, by working harder with the same structure. Adaptation changes the structure or parameters so that future responses differ. Baroreflex tachycardia in haemorrhage is compensation; a larger plasma volume after weeks of training is adaptation.
 - Adaptive control BCSO:0038: a controller that retunes its own parameters; one mechanism of adaptation within regulation.
 - Allostatic adaptation BCSO:0040: shifts in set points under predicted demand.
-- Maladaptation BCSO:0075: adaptation that has become harmful under current conditions.
+- Maladaptation BCSO:0075: a subclass of this class under RC-3.0 C020, an adaptation that has become harmful under current conditions. The distinction is the net effect under current conditions, not the kind of process.
 - Replenishment BCSO:0056: restoring a depleted resource to its former level (red cell regeneration after haemorrhage) is replenishment, not adaptation, unless the system ends with a changed response.
 
 ## 4. Necessary conditions
@@ -37,12 +37,12 @@ A process that changes structure or parameters, not only state. Parent Process f
 - `conditions_ref`, `changed_parameters[]`, `onset`, `time_constant`, `fit_criterion`, `reversibility`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - responds to (BCSOR:020) BCSO:0061 Perturbation: chronic anaemia or repeated training load.
 - increases burden on (BCSOR:022) BCSO:0069 Adaptive burden: higher resting cardiac output in chronic anaemia is a sustained cost.
 - persists for (BCSOR:070) BCSO:0222 Duration: training-induced plasma volume expansion lasts weeks after training stops, then regresses.
 - moderated by (BCSOR:027) BCSO:0045 Adaptability: age and disease limit how far adaptation can go.
-- Incoming: Adaptive control BCSO:0038 responds to it; Maladaptation BCSO:0075 follows it.
+- Incoming: Adaptive control BCSO:0038 responds to it; Maladaptation BCSO:0075 is a subclass of it (RC-3.0 C020), reached when the same adaptive change becomes harmful.
 
 ## 7. Domain profile bindings
 Not warranted: adaptation is a general process class; specific adaptations carry their own codes if any exist.
@@ -78,7 +78,7 @@ Not warranted: adaptation time constants differ by mechanism by orders of magnit
 A versioned change to profile parameters (baseline, set point, gain) with a time stamp and evidence. RT05 must use the adapted baseline when one is declared; RT03 keeps the prior parameter version for replay. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names adaptation; it changes the baselines and profiles that predicates are evaluated against.
+Not warranted: no release predicate names adaptation; it changes the baselines and profiles that predicates are evaluated against.
 
 ## 19. Executable check
 `adaptation(a)` requires a changed parameter, persisting conditions and a fit criterion. It refuses a transient change that reverses within the stimulus window, which is compensation or response, not adaptation.

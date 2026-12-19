@@ -14,9 +14,9 @@ links:
 # BCSO:0239 Observable property
 
 ## 1. Identity
-ID BCSO:0239, label Observable property, module M15 Measurement, Quantity & Data Semantics, frozen parent Quality or disposition.
-Frozen definition: "A property of a feature of interest that can be observed, measured, estimated, or categorized under a declared procedure."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0239, label Observable property, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Quality or disposition.
+RC-3.0 definition: "A property of a feature of interest that can be observed, measured, estimated, or categorized under a declared procedure."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality or disposition inhering in a feature of interest (systolic pressure of the circulation, lactate concentration of the blood). Parent Quality or disposition fits. The property exists whether or not it is observed; "observable" says only that a procedure exists. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is a property type bound to a feature: arterial systolic pressure, h
 - `property_type`, `feature_of_interest_ref`, `quantity_kind_ref` or `categorical_value_set`, `admissible_procedures[]`, `reference_interval_ref` where interpretation needs one (A45).
 
 ## 6. Connections
-- is_a Quality or disposition (frozen parent, upper level).
+- is_a Quality or disposition (release parent, upper level).
 - sensed by (BCSOR:010) BCSO:0029 Sensor: arterial pressure is sensed by baroreceptors inside the body and by a pressure transducer outside it.
 - estimated by (BCSOR:011) BCSO:0030 Estimator: blood volume loss is a property usually estimated, not measured, at the bedside.
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: pressure for systolic pressure, substance concentration for lactate.
@@ -79,7 +79,7 @@ A function x_p: F × T → V_k, from feature and time to the value space of quan
 A `ObservableProperty` entry in the profile's vocabulary, resolved by RT03 (ontology and profile resolver) to its quantity kind, value set, admissible procedures and reference interval. RT04 (type and unit checker) uses the quantity kind to accept or refuse a value's unit. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes an observable property as an argument; properties enter predicates through state variables and measurement records.
+Not warranted: no release UBSRL predicate takes an observable property as an argument; properties enter predicates through state variables and measurement records.
 
 ## 19. Executable check
 `validate_property(p)` refuses a property with no feature of interest, refuses a property with no admissible procedure (it should be modelled as a latent state variable), and refuses a value whose quantity kind differs from the property's.

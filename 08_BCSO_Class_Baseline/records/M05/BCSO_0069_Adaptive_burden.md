@@ -14,9 +14,9 @@ links:
 # BCSO:0069 Adaptive burden
 
 ## 1. Identity
-ID BCSO:0069, label Adaptive burden, module M05 Stress, Adaptation & Compensation, frozen parent Quality.
-Frozen definition: "Accumulated cost imposed by sustained or repeated adaptation or compensation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0069, label Adaptive burden, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Quality.
+RC-3.0 definition: "Accumulated cost imposed by sustained or repeated adaptation or compensation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality that accumulates: a stock of cost, integrated over time. Parent Quality fits. [authoring judgment]
@@ -37,7 +37,7 @@ A quality that accumulates: a stock of cost, integrated over time. Parent Qualit
 - `response_ref`, `cost_measures[]` with units, `interval`, `aggregation_rule` (A54), `ceiling` from profile, `time`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - manifests as (BCSOR:028) BCSO:0191 Biomarker: lactate and base deficit rise as vasoconstricted tissue runs an oxygen deficit.
 - contributes to (BCSOR:025) BCSO:0074 Decompensation: the longer and harder compensation runs, the closer failure comes.
 - contributes to (BCSOR:025) BCSO:0171 Recovery debt: oxygen debt and organ injury to be repaid after bleeding stops.
@@ -80,7 +80,7 @@ B(t) = ∫_{t0}^{t} c(u(τ), x(τ)) dτ, with c a cost rate of the response; for
 An accumulator per response, fed by cost markers through a declared aggregation rule. It supplies BurdenAboveCeiling to P003 StrainedCompensation [S5, high]. RT05 compares it with the profile ceiling; RT11 keeps an obligation open while burden is above the ceiling, even after pressure is normal (A23). [authoring judgment]
 
 ## 18. Predicate roles
-- P003 StrainedCompensation(Z_t, Profile): this class supplies the BurdenAboveCeiling disjunct; P003 names BCSO:0069 in its frozen source [S5, high].
+- P003 StrainedCompensation(Z_t, Profile): this class supplies the BurdenAboveCeiling disjunct; P003 names BCSO:0069 in its release source [S5, high].
 - P009 Recovered requires BurdenAcceptable, so burden is also an input there, though P009 does not name this class [S5, high].
 
 ## 19. Executable check
@@ -103,7 +103,7 @@ If patients with higher accumulated lactate and base deficit at equal blood pres
 - S2: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
 - S3: Crowell JW and Smith EE, 1964, Oxygen deficit and irreversible hemorrhagic shock, American Journal of Physiology 206(2):313 to 316, doi:10.1152/ajplegacy.1964.206.2.313; verified 2026-12-18.
 - S4: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P009.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003, P009.
 
 ## 24. Known gaps and limitations
 Lactate rises for reasons other than tissue hypoxia (adrenergic stimulation of glycolysis, reduced clearance), so it is a noisy burden marker. No validated, general burden ceiling exists.

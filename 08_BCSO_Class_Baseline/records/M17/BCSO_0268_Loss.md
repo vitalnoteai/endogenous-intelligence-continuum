@@ -15,9 +15,9 @@ links:
 # BCSO:0268 Loss
 
 ## 1. Identity
-ID BCSO:0268, label Loss, module M17 Decision, Objective & Value Semantics, frozen parent Information content entity.
-Frozen definition: "A declared numerical or ordered representation of undesirable consequence or decision error for a stated context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0268, label Loss, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared numerical or ordered representation of undesirable consequence or decision error for a stated context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a representation that assigns cost to consequences or errors. It is not the harm that happens and not a measured quantity. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance assigns numbers or ranks to undesirable consequences or decision err
 - `consequence_set_ref` or `error_set_ref`, `values`, `scale`, `unit` or declared dimensionless status (A43), `source`, `context_ref`, `uncertainty`, `aggregation_rule_ref`, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: ranks (missed need worse than overactivation) or interval values.
 - aggregated by (BCSOR:095) BCSO:0277 Aggregation rule: expected loss R(a) = Σ_θ p(θ) L(a, θ), or a worst-case rule.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the cost of a death from delayed blood against a wasted unit of plasma is a value judgement with wide spread.
@@ -80,7 +80,7 @@ A function L: A × Θ → ℝ≥0 (action, state of the world) or L: Ω → ℝ�
 A `Loss` object: consequence or error set, value table or function, scale, unit, source and provenance, uncertainty. RT05 uses it to compute expected loss for candidate actions and to derive thresholds; the runtime refuses to sum losses in incompatible units and refuses to treat an ordinal loss as numeric. RT12 stores the version used for each decision so the threshold can be reconstructed. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names loss in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names loss in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
 `validate_loss(l)` confirms a consequence or error set, scale, direction, unit and source. It refuses arithmetic across losses with incompatible units (A43), refuses expected-loss computation on an ordinal loss, and refuses a loss with no declared source.
@@ -105,7 +105,7 @@ If decisions derived from an explicitly declared loss were no better aligned wit
 - S4: Berger JO, Statistical Decision Theory and Bayesian Analysis, 2nd edition, 1985, Springer, New York, doi:10.1007/978-1-4757-4286-2, chapter 4 Bayesian Analysis (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:090 has loss lets an outcome or option point to a loss, but there is no relation from a decision rule to the loss it minimizes; Decision rule BCSO:0273 carries this as an attribute. The class definition covers both consequence loss and decision-error loss; profiles must state which, because the same table can be read either way. The word "loss" collides with physiological loss classes (BCSO:0026, BCSO:0057).
+Release finding (inherited from RC-2.2): BCSOR:090 has loss lets an outcome or option point to a loss, but there is no relation from a decision rule to the loss it minimizes; Decision rule BCSO:0273 carries this as an attribute. The class definition covers both consequence loss and decision-error loss; profiles must state which, because the same table can be read either way. The word "loss" collides with physiological loss classes (BCSO:0026, BCSO:0057).
 Source check 2026-12-18: field 15 called E_{θ∼p}[L(a, θ)] the Bayes risk; in Berger (S4) that quantity is the Bayesian expected loss, and Bayes risk is the prior-averaged risk of a decision rule, so the terms were corrected.
 
 ## 25. Status and claim maturity

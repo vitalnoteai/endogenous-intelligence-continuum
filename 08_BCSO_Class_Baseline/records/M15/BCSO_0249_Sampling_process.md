@@ -13,9 +13,9 @@ links:
 # BCSO:0249 Sampling process
 
 ## 1. Identity
-ID BCSO:0249, label Sampling process, module M15 Measurement, Quantity & Data Semantics, frozen parent Process.
-Frozen definition: "A process that selects observations, entities, cases, time points, or signals from a larger target population or stream."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0249, label Sampling process, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Process.
+RC-3.0 definition: "A process that selects observations, entities, cases, time points, or signals from a larger target population or stream."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process. Parent fits. It selects what will be observed or retained; it does not observe a property itself. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is drawing an arterial blood specimen, setting a cuff to cycle every
 - `target_population_or_stream`, `selection_rule`, `sampling_interval` or `rate`, `window_ref`, `performer_ref`, `specimen_type` where relevant, `known_selection_dependencies` (for example, sampled because the patient looked unwell).
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014).
+- is_a Process (release parent, BCSO:0014).
 - contributes to (BCSOR:025) BCSO:0108 Bias: clinician-triggered sampling, survivor-only registries and sparse cuff cycles all bias what the data show.
 - starts at (BCSOR:069) BCSO:0230 Observation window: sampling occurs within a declared window (first hour of resuscitation, every 5 minutes for 2 hours).
 - performed by (BCSOR:054) BCSO:0172 Agent: the nurse drawing blood, the monitor scheduling cuff cycles, the registry's data abstractor.
@@ -77,7 +77,7 @@ A sampling design assigns inclusion probabilities π_i to units i of a populatio
 A `SamplingProcess` descriptor attached to each series in RT06 (event-sourced state store), recording schedule and selection rule. RT05 (semantic validator) refuses population-level conclusions from a sample without a declared design or aggregation rule (A37), and refuses to fill gaps between samples with normal values. RT11 (monitor) can raise an obligation when the sampling interval is too long for the risk state. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a sampling process as an argument; its effects reach predicates through missingness and evidence quality.
+Not warranted: no release UBSRL predicate takes a sampling process as an argument; its effects reach predicates through missingness and evidence quality.
 
 ## 19. Executable check
 `validate_sampling(series)` refuses a series with no declared selection rule or schedule, refuses an "absence of event" conclusion when the sampling interval is longer than the event duration the profile cares about, and refuses interpolation that inserts normal values across gaps.
@@ -105,7 +105,7 @@ If series with declared sampling designs led to no different conclusions than se
 - S7: Cochran WG, 1977, Sampling Techniques, 3rd edition, New York, John Wiley and Sons (ISBN 0-471-16240-X); chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition joins two senses: physical sampling (a specimen) and statistical or signal sampling (cases, time points). Profiles may need to type them. The causal consequences of sampling belong to Selection mechanism BCSO:0258, but no relation joins a process to the mechanism it realizes; "realized in" (BCSOR:005) is for functions. Field 8's claim about cuff intervals missing events is authoring judgment, not a cited finding.
+The release definition joins two senses: physical sampling (a specimen) and statistical or signal sampling (cases, time points). Profiles may need to type them. The causal consequences of sampling belong to Selection mechanism BCSO:0258, but no relation joins a process to the mechanism it realizes; "realized in" (BCSOR:005) is for functions. Field 8's claim about cuff intervals missing events is authoring judgment, not a cited finding.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

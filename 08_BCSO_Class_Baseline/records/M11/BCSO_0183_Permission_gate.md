@@ -2,9 +2,9 @@
 id: BCSO:0183
 label: Permission gate
 module: M11
-parent: Control relation
+parent: BCSO:0116
 constraints: A12, A17, A18, A25, A33
-predicates: none
+predicates: P007, P016
 links:
   - BCSOR:018 BCSO:0174 | constrained by: the gate opens only when the required authority is present
   - BCSOR:018 BCSO:0181 | constrained by: the gate stays closed when the action would violate a safety invariant
@@ -17,12 +17,12 @@ links:
 # BCSO:0183 Permission gate
 
 ## 1. Identity
-ID BCSO:0183, label Permission gate, module M11 Governance & Workflow, frozen parent Control relation.
-Frozen definition: "A control that prevents an action or authoritative state mutation unless required authority and conditions are satisfied."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0183, label Permission gate, module M11 Governance & Workflow, RC-3.0 parent Mechanism (BCSO:0116).
+RC-3.0 definition: "A control that prevents an action or authoritative state mutation unless required authority and conditions are satisfied."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-In practice a control mechanism: a function realized by a component (software check, physical interlock, procedural sign-off) that stands between a proposed action and its execution. The frozen parent Control relation reads it as a relation between controller and controlled action; this fits the gate's logical role but not the fact that it is implemented as a mechanism (field 24). [authoring judgment]
+A control mechanism: a causally organized check realized by a component (software check, physical interlock, procedural sign-off) that stands between a proposed action and its execution. The RC-3.0 parent Mechanism BCSO:0116 fits that reading, as it does for Defense mechanism BCSO:0295. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one gate on one class of action: the blood bank system refusing to issue crossmatched units until a valid group and screen sample is registered, unless emergency release is invoked by an authorized role; a pharmacy verification gate on high-risk medication orders; a write gate that keeps decision-support output as draft until signed.
@@ -42,7 +42,7 @@ An instance is one gate on one class of action: the blood bank system refusing t
 - `gate_id`, `action_class`, `required_authority`, `preconditions[]`, `invariants[]`, `contraindication_checks[]`, `required_reviews[]`, `exception_rules[]` with authority, `policy_ref` with version, `default` (closed).
 
 ## 6. Connections
-- is_a Control relation (frozen parent, upper level, not one of the 300).
+- is_a Mechanism (release parent, BCSO:0116): the entities and activities through which an action is admitted or blocked.
 - constrained by (BCSOR:018) BCSO:0174 Authority: only the emergency-release role can open the uncrossmatched-issue gate.
 - constrained by (BCSOR:018) BCSO:0181 Safety invariant: no issue of red cells ABO-incompatible with the recorded recipient group.
 - requires precondition (BCSOR:041) BCSO:0144 Precondition: a valid, correctly labelled sample registered for crossmatched issue.
@@ -85,7 +85,8 @@ Not warranted: the time a gate may add and the acceptable exception rate depend 
 The admission step of RT09 (assurance kernel), which evaluates P007 ActionAdmissible and P016 SafeAbstentionRequired before RT10 executes anything [S5, high]. The gate is default-closed, records every decision through RT06, and exposes its exception rules as explicit, authority-bearing paths. RT13 exports gate logic for model checking. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Permission gate in its source basis. It is the runtime site where P007 ActionAdmissible is evaluated, and where P016 SafeAbstentionRequired converts UNKNOWN terms into abstention or escalation [S5, high].
+- P007 ActionAdmissible(a, Z_t): the gate is the mechanism in which the predicate's authority, precondition and hard-contraindication terms are evaluated before execution, and its default-closed outcome is where a FALSE or UNKNOWN term stops the action; P007 names BCSO:0183 in its source basis [S6, high].
+- P016 SafeAbstentionRequired(Z_t, action, Profile): the gate is where an UNKNOWN or insufficient authority, evidence, integrity, monitoring or mapping term is converted into abstention or escalation, since it opens only on an explicit safe exception; P016 names BCSO:0183 in its source basis [S6, high].
 
 ## 19. Executable check
 `gate(a, Z_t, G_t)` refuses (returns closed) when authority is FALSE or UNKNOWN, when any mandatory precondition is not TRUE, when the resulting state would violate an invariant, when a hard contraindication is active, or when a required review is incomplete, unless a named exception rule with valid authority applies. It also refuses to be configured fail-open.
@@ -110,10 +111,11 @@ If fault injection showed that actions blocked by the gate were executed anyway 
 - S2: Robinson S et al., 2018, The administration of blood components: a British Society for Haematology guideline, Transfusion Medicine 28(1):3 to 21.
 - S3: OASIS, 2013, eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, 22 January 2013, section 3.1 Data-flow model (policy enforcement point and policy decision point); verified 2026-12-18.
 - S4: Schneider FB, 2000, Enforceable security policies, ACM Transactions on Information and System Security 3(1):30 to 50.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P016, including runtime_crossref.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P016, including runtime_crossref.
+- S6: BCSO-UBSRL RC-3.0 release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007 and P016 definitions and source_basis.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent Control relation is not a BCSO class and reads the gate as a relation, while the definition calls it "a control" that prevents action, which is a mechanism or function realized by a component. Neither P007 nor P016 names this class in its source basis although the gate is where both are evaluated. No BCSOR relation reads "gates" or "checks" from a gate to the action class it controls, so the gated action class is held as an attribute.
+RC-3.0 C029 moved the parent to Mechanism BCSO:0116, so the gate is no longer read as a relation, and RC-3.0 added this class to the source basis of P007 and P016, so field 18 states both roles rather than noting their absence. No BCSOR relation reads "gates" or "checks" from a gate to the action class it controls, so the gated action class is held as an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

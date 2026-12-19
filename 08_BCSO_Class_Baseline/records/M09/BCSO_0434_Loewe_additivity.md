@@ -106,7 +106,7 @@ If a sham combination, an agent combined with a dilution of itself under well-me
 - A43 Unit compatibility: dose fractions are formed only from doses of compatible quantity kind and unit.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0434.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0434.
 - S2: Loewe S and Muischnek H, 1926, Über Kombinationswirkungen. I. Mitteilung: Hilfsmittel der Fragestellung, Naunyn-Schmiedebergs Archiv für experimentelle Pathologie und Pharmakologie 114:313 to 326; title wording to confirm.
 - S3: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.
 - S4: Tallarida RJ, 2001, Drug synergism: its detection and applications, Journal of Pharmacology and Experimental Therapeutics 298(3):865 to 872.

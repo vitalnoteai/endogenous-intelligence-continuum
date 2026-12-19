@@ -13,9 +13,9 @@ links:
 # BCSO:0036 Positive feedback
 
 ## 1. Identity
-ID BCSO:0036, label Positive feedback, module M03 Regulation & Control, frozen parent Feedback (BCSO:0034).
-Frozen definition: "Feedback whose action tends to amplify a deviation or process under the modeled conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0036, label Positive feedback, module M03 Regulation & Control, RC-3.0 parent Feedback (BCSO:0034).
+RC-3.0 definition: "Feedback whose action tends to amplify a deviation or process under the modeled conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A feedback flow with amplifying sign. Parent fits. [authoring judgment]
@@ -33,7 +33,7 @@ A feedback flow with amplifying sign. Parent fits. [authoring judgment]
 - As Feedback, plus `loop_gain`, `operating_range`, `limiting_mechanism` (what stops it).
 
 ## 6. Connections
-- is_a BCSO:0034 Feedback (frozen parent).
+- is_a BCSO:0034 Feedback (release parent).
 - contributes to (BCSOR:025) BCSO:0091 Cascade: the lethal triad feeds itself.
 - maps to (BCSOR:064) BCSO:0285 Tipping point: beyond some loss, amplification overwhelms correction.
 - contributes to (BCSOR:025) BCSO:0074 Decompensation: falling coronary perfusion weakens the heart, which lowers pressure further.
@@ -72,7 +72,7 @@ A loop with gain L where the closed-loop pole moves into the right half-plane (d
 A loop object with sign +1. RT05 flags any active positive loop whose limiting mechanism is not in place; RT11 raises an escalation obligation when the rate of deterioration is accelerating. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Positive feedback; it drives transitions that P004 Decompensated detects.
+Not warranted: no release predicate names Positive feedback; it drives transitions that P004 Decompensated detects.
 
 ## 19. Executable check
 `loop_sign(perturbation, response)` classifies as positive only when the response increases deviation within the declared range. It refuses a positive loop record with no declared limiting mechanism.

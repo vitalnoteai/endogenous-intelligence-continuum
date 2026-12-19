@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0348, label Degeneration, module M06 Dysfunction & Pathology, release parent BCSO:0090 Progression, tier 2.
 Release definition (RC-3.0 draft): "Progressive loss of component structure and function from cumulative damage outpacing maintenance and repair, without a dominant external agent."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: directional worsening over time, so parent Progression BCSO:0090 fits. Its distinguishing cause is an imbalance between damage accrual and repair rather than an identifiable agent. [authoring judgment]

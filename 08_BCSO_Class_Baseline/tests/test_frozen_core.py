@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Fail if any vendored RC-2.2 file differs from the frozen release bytes.
+"""Fail if any archived RC-2.2 file differs from the released bytes.
 
-The hashes below were taken from frozen_core/ when it was vendored (they match the release's
-own manifest-sha256.txt, see frozen_core/PROVENANCE.md). RC-3.0 changes live in release_rc3/.
+The hashes below were taken from the RC-2.2 files when they were vendored (they match the
+release's own manifest-sha256.txt, see archive/RC-2.2/PROVENANCE.md). RC-2.2 was superseded by
+RC-3.0 on 2026-12-18 and is kept here unchanged, so a claim made against it stays checkable.
 """
 import hashlib
 import sys
 from pathlib import Path
 
-FROZEN = Path(__file__).resolve().parents[1] / "frozen_core"
+FROZEN = Path(__file__).resolve().parents[1] / "archive" / "RC-2.2"
 EXPECTED = {
     "A_constraints_v2.2.csv": "53fae4a81066479bcd17fe6589e1eb57a513d254b48e4be22a183a29c0a618ba",
     "BCSOR_relations_v2.2.csv": "f6b0f39505861517635bd05dcaa1879927827e24d35f2e2f46cdf69b856784ee",

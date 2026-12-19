@@ -13,9 +13,9 @@ links:
 # BCSO:0041 Control error
 
 ## 1. Identity
-ID BCSO:0041, label Control error, module M03 Regulation & Control, frozen parent Information content entity.
-Frozen definition: "The defined difference or discrepancy between a reference condition and an observed or estimated system condition."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0041, label Control error, module M03 Regulation & Control, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The defined difference or discrepancy between a reference condition and an observed or estimated system condition."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a computed difference. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An information artifact: a computed difference. Parent fits. [authoring judgment
 - `reference_ref`, `measured_or_estimated_ref`, `difference_function`, `unit`, `uncertainty`, `time`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0028 Reference signal: error is defined relative to the reference.
 - feeds back to (BCSOR:014) BCSO:0031 Controller: error drives sympathetic output.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: cuff pressure error at low pressures adds to it.
@@ -73,7 +73,7 @@ e(t) = r(t) − ŷ(t), with var(e) ≥ var(ŷ) under independent reference. [S4,
 A derived signal computed per loop from X_t and the reference; RT04 checks unit compatibility; RT05 marks error as UNKNOWN rather than zero when its input is missing (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Control error; the predicates read target satisfaction directly from Target state and Functional performance.
+Not warranted: no release predicate names Control error; the predicates read target satisfaction directly from Target state and Functional performance.
 
 ## 19. Executable check
 `control_error(reference, measurement)` refuses incompatible units or a missing measurement (returns UNKNOWN, not zero).

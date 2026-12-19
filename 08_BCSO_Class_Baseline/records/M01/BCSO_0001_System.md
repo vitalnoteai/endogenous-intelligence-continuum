@@ -19,12 +19,12 @@ links:
 # BCSO:0001 System
 
 ## 1. Identity
-ID BCSO:0001, label System, module M01 Structure & Boundary, frozen parent Entity.
-Frozen definition: "A bounded set of interacting entities and processes treated as a whole for a stated purpose and analysis context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0001, label System, module M01 Structure & Boundary, RC-3.0 parent Entity.
+RC-3.0 definition: "A bounded set of interacting entities and processes treated as a whole for a stated purpose and analysis context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A declaration over a physical whole. The interacting entities exist whether or not anyone analyses them; which of them form "the system" is fixed by a purpose and a boundary. The open-system tradition already treats a system as a whole defined against an environment [S1, moderate]. The frozen parent Entity fits the physical whole but not the declaration (field 24). [authoring judgment]
+A declaration over a physical whole. The interacting entities exist whether or not anyone analyses them; which of them form "the system" is fixed by a purpose and a boundary. The open-system tradition already treats a system as a whole defined against an environment [S1, moderate]. The release parent Entity fits the physical whole but not the declaration (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is any collection of interacting entities and processes that someone has chosen to treat as one thing, with a stated boundary and purpose. The same anatomy can be several systems: heart, vessels and blood are the cardiovascular system for a perfusion question; the heart alone is the system for a valve question.
@@ -48,7 +48,7 @@ An instance is any collection of interacting entities and processes that someone
 - Every state asserted for it carries a time index (A02).
 
 ## 6. Connections
-- is_a Entity (frozen parent, upper level, not one of the 300).
+- is_a Entity (release parent, upper level, not one of the 300).
 - has part (BCSOR:001) BCSO:0002 Subsystem: the baroreflex arc is part of the cardiovascular system.
 - has part (BCSOR:001) BCSO:0003 Component: the heart is a component of the cardiovascular system.
 - constrained by (BCSOR:018) BCSO:0004 System boundary: membership is fixed by the boundary.
@@ -96,7 +96,7 @@ A tuple S = (M, I, B, P, T, L): members M, interactions I ⊆ M × M, a boundary
 A `SystemDeclaration` record: `{id, members[], interactions[], boundary_ref, context_ref, purpose, interval, scale, version}`. It is the root scope of the runtime state Z_t: the Sigma-to-Z crosswalk assigns the boundary/context component Σ.B to the profile and context rather than to a Z slot, so every runtime value is interpreted inside a declared system [S6, high]. RT03 (ontology and profile resolver) resolves its member classes; RT06 (event-sourced state store) versions it, so changing the boundary creates a new system version instead of silently mutating the old one; RT05 (semantic validator) rejects state, evidence or predicates that reference no declared system; RT09 (assurance kernel) blocks any action whose target system is undeclared [S7, high]. As a control-loop element it is not a loop itself; it is the container that tells the loop which variables are internal state and which are disturbances. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names System in its source basis. Every one of the 18 predicates is evaluated over the state of a declared system, so System is the implicit scope argument of all of them (for example P001 Viable(Z_t, Profile) and P002 Compensated(Z_t, Profile) read Z_t, which only exists inside a declared system), and no predicate outputs a System [S8, high]. [authoring judgment]
+No release predicate names System in its source basis. Every one of the 18 predicates is evaluated over the state of a declared system, so System is the implicit scope argument of all of them (for example P001 Viable(Z_t, Profile) and P002 Compensated(Z_t, Profile) read Z_t, which only exists inside a declared system), and no predicate outputs a System [S8, high]. [authoring judgment]
 
 ## 19. Executable check
 `declare_system(members, interactions, boundary, purpose, interval, scale)` returns the internal and crossing interaction sets. It refuses an empty or single-member set, a boundary that leaves any named entity unassigned, a blank purpose, a missing interval, or a member list with no interaction among members.
@@ -121,12 +121,12 @@ Move one interaction from inside the declared boundary to outside it. If every o
 - S3: Simon HA and Ando A, 1961, Aggregation of variables in dynamic systems, Econometrica 29(2).
 - S4: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), Unit IV The Circulation, chapters 14 to 24; chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
 - S5: Bird RB, Stewart WE and Lightfoot EN, 2002, Transport Phenomena, 2nd edition, John Wiley & Sons (New York), macroscopic balances; chapter/page not verified; verified 2026-12-18.
-- S6: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
-- S7: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv.
 
 ## 24. Known gaps and limitations
-The frozen parent Entity covers the physical whole but not the purpose-relative declaration; a later release could split the class or define it through BCSO:0004 and BCSO:0011. There is no universal threshold for "interacting enough" to be one system; the ε cut-off in field 16 is authoring judgment, and the same problem recurs in BCSO:0002 and BCSO:0010, so it should be settled once and referenced from all three.
+The release parent Entity covers the physical whole but not the purpose-relative declaration; a later release could split the class or define it through BCSO:0004 and BCSO:0011. There is no universal threshold for "interacting enough" to be one system; the ε cut-off in field 16 is authoring judgment, and the same problem recurs in BCSO:0002 and BCSO:0010, so it should be settled once and referenced from all three.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -13,12 +13,12 @@ links:
 # BCSO:0018 Target state
 
 ## 1. Identity
-ID BCSO:0018, label Target state, module M02 Function & State, frozen parent System state specification.
-Frozen definition: "A desired or required region of state space defined for a function, safety criterion, or policy objective."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0018, label Target state, module M02 Function & State, RC-3.0 parent System state specification.
+RC-3.0 definition: "A desired or required region of state space defined for a function, safety criterion, or policy objective."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact specifying a region of state space. The frozen parent "System state specification" is an upper-level label, not one of the 300. [authoring judgment]
+An information artifact specifying a region of state space. The release parent "System state specification" is an upper-level label, not one of the 300. [authoring judgment]
 
 ## 3. Scope and distinctions
 - System state BCSO:0016: actual; the target is desired.
@@ -34,7 +34,7 @@ An information artifact specifying a region of state space. The frozen parent "S
 - `region` (ranges per variable or a constraint set), `for` (function, safety criterion or objective), `set_by`, `context_ref`, `priority` when targets conflict (A38).
 
 ## 6. Connections
-- is_a System state specification (frozen parent, upper level).
+- is_a System state specification (release parent, upper level).
 - has part (BCSOR:001) BCSO:0019 Target range: systolic pressure 80 to 90 mmHg is one bound of a pre-haemostasis target.
 - governed by (BCSOR:059) BCSO:0179 Policy: damage control resuscitation protocol sets the target.
 - constrained by (BCSOR:018) BCSO:0020 Viability envelope: the target lies inside viable bounds.
@@ -74,7 +74,7 @@ A set T ⊆ X of admissible states, usually a box or polytope defined by constra
 A `TargetRegion` attached to a context and a function. RT05 checks regulated variables reference a target (A04); RT09 refuses an action whose expected response leaves the viability envelope even if it reaches a target; conflicting targets require a declared priority (A38). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Target state as a source, though P002 Compensated reads "FunctionWithinTarget", which is evaluated against this class.
+Not warranted: no release predicate names Target state as a source, though P002 Compensated reads "FunctionWithinTarget", which is evaluated against this class.
 
 ## 19. Executable check
 `declare_target(region, for, context)` refuses a target with no purpose, a target region partly outside the viability envelope, or two active targets on one variable with no priority rule.
@@ -94,7 +94,7 @@ If holding the declared target produces outcomes no better than outside it, acro
 - S1: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23(98).
 
 ## 24. Known gaps and limitations
-The frozen parent is not one of the 300 classes, so the graph carries it as an upper-level node.
+The release parent is not one of the 300 classes, so the graph carries it as an upper-level node.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

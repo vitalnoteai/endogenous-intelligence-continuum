@@ -16,12 +16,12 @@ links:
 # BCSO:0544 Mode of action
 
 ## 1. Identity
-ID BCSO:0544, label Mode of action, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0116 Mechanism.
-Frozen definition: "The functional or system-level change produced by an agent, described without necessarily specifying its target-level mechanism."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0544, label Mode of action, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0116 Mechanism.
+RC-3.0 definition: "The functional or system-level change produced by an agent, described without necessarily specifying its target-level mechanism."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-A mechanism in the frozen sense, stated at the level of functions rather than of molecular entities: a causally organised account of how a functional change is produced, with the target-level steps left open. The frozen parent Mechanism BCSO:0116 fits, with the reservation that the definition's permission to omit the target-level account makes some instances closer to a described regularity than to a mechanism. [authoring judgment]
+A mechanism in the frozen sense, stated at the level of functions rather than of molecular entities: a causally organised account of how a functional change is produced, with the target-level steps left open. The release parent Mechanism BCSO:0116 fits, with the reservation that the definition's permission to omit the target-level account makes some instances closer to a described regularity than to a mechanism. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a functional-level account for a named agent: "raises vascular tone and so mean arterial pressure", "reduces fibrinolysis and so blood loss", "lowers core temperature and reduces pain", "reduces gastric acidity". Paracetamol is the standard case of an agent in long clinical use whose mode of action is well described while its target-level mechanism remains contested [S1, high] [S2, moderate].
@@ -41,7 +41,7 @@ An instance is a functional-level account for a named agent: "raises vascular to
 - `agent_ref`, `function_ref` or `system_variable_ref`, `direction` and magnitude of change, `evidence_basis` and its type, `level` (functional, organ, system), `known_mechanism_of_action_ref` where one exists, `uncertainty` about the target-level account, `conditions` and `population`, `time` of assertion (A02).
 
 ## 6. Connections
-- is_a BCSO:0116 Mechanism (frozen parent).
+- is_a BCSO:0116 Mechanism (release parent).
 - modulates (BCSOR:121) BCSO:0013 Function: the object of a mode of action is a function, which is what makes the class functional-level rather than molecular.
 - justified by (BCSOR:040) BCSO:0140 Intervention rationale: a mode of action is the pharmacological content of a rationale when no target-level account is available, and A16 requires the rationale to say which of the two it rests on.
 - manifests as (BCSOR:028) BCSO:0148 Observed response: the functional change shows itself in measurement, and the mode is what licenses an expectation about which measurement will move.
@@ -120,7 +120,7 @@ If, in a controlled comparison in the declared population, the agent produced no
 - S9: BCSO-UBSRL RC-3.0 draft release, UBSRL_predicates_rc3.csv, P006, P016 and P018.
 
 ## 24. Known gaps and limitations
-Release finding: Mode of action and Mechanism of action BCSO:0524 share the frozen parent BCSO:0116 Mechanism and are therefore siblings, although the relation between them is one of levels: a mechanism of action decomposes a mode, and every mechanism of action implies one. The record carries this with BCSOR:096 decomposed by, but a sibling pair understates it, and a later release should consider making Mechanism of action a subclass of Mode of action or declaring an explicit level axis. Second finding: the definition's "without necessarily specifying" makes the class satisfiable by a record that does specify the target, so every mechanism of action also satisfies this definition and the two classes are not disjoint; the record treats the class as the level at which the account is pitched, and the definition should say "described at the functional level, whether or not a target-level mechanism is known". Third finding: because on- and off-target effects are defined against an intended target, an agent known only at the mode level cannot have its effects partitioned, so three classes in this module silently depend on a mechanism of action being available; nothing in the release records that dependency. Wanted link: BCSOR:065 BCSO:0549 On-target effect, Tier 2, to record the dependency just named, better asserted from that record's side.
+Release finding: Mode of action and Mechanism of action BCSO:0524 share the release parent BCSO:0116 Mechanism and are therefore siblings, although the relation between them is one of levels: a mechanism of action decomposes a mode, and every mechanism of action implies one. The record carries this with BCSOR:096 decomposed by, but a sibling pair understates it, and a later release should consider making Mechanism of action a subclass of Mode of action or declaring an explicit level axis. Second finding: the definition's "without necessarily specifying" makes the class satisfiable by a record that does specify the target, so every mechanism of action also satisfies this definition and the two classes are not disjoint; the record treats the class as the level at which the account is pitched, and the definition should say "described at the functional level, whether or not a target-level mechanism is known". Third finding: because on- and off-target effects are defined against an intended target, an agent known only at the mode level cannot have its effects partitioned, so three classes in this module silently depend on a mechanism of action being available; nothing in the release records that dependency. Wanted link: BCSOR:065 BCSO:0549 On-target effect, Tier 2, to record the dependency just named, better asserted from that record's side.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3.1. CM0: coherent specification only, not independently reviewed or tested.

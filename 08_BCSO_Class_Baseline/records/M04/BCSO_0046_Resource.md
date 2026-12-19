@@ -2,7 +2,7 @@
 id: BCSO:0046
 label: Resource
 module: M04
-parent: Entity
+parent: BCSO:0173
 constraints: A02, A34
 predicates: none
 links:
@@ -14,15 +14,15 @@ links:
 # BCSO:0046 Resource
 
 ## 1. Identity
-ID BCSO:0046, label Resource, module M04 Resource, Capacity & Reserve, frozen parent Entity.
-Frozen definition: "Matter, energy, information, time, attention, capacity, authority, or other consumable/enabling quantity required for system processes."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0046, label Resource, module M04 Resource, Capacity & Reserve, RC-3.0 parent Role BCSO:0173.
+RC-3.0 definition: "Matter, energy, information, time, attention, capacity, authority, or other consumable/enabling quantity required for system processes."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-Mixed. Oxygen, glucose and blood are material entities; time, attention and authority are not material at all, and "capacity" in the list is a quality (BCSO:0048). What unites them is a role: a quantity a process requires. The frozen parent Entity fits the material cases and not the others (field 24). [authoring judgment]
+A role: the status a quantity holds relative to a declared process, not a kind of thing. Oxygen, glucose and blood are material entities; time, attention and authority are not material at all, and "capacity" in the list is a quality (BCSO:0048); what unites them is that each counts as a resource only for some process. The RC-3.0 parent Role BCSO:0173 carries that reading, and the bearer is attached by bears role (BCSOR:110). [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance is a named quantity that some declared process requires, either by using it up (oxygen, ATP, fibrinogen) or by needing it present (circulating volume as the medium of transport, authority to give blood).
+An instance is the status a named quantity holds for some declared process that requires it, either by using it up (oxygen, ATP, fibrinogen) or by needing it present (circulating volume as the medium of transport, authority to give blood). The status is context-relative: the same unit of blood is a resource for the transfusion it is issued for and not for every process that could use blood.
 - Resource pool BCSO:0047: the bounded store of a resource; oxygen is the resource, the body oxygen store is the pool. Test: does it have a boundary and a size?
 - Capacity BCSO:0048: the maximum rate at which work can be done; cardiac output maximum is a capacity, not a resource. Test: is it a quantity that is held, or a ceiling on a rate?
 - Reserve capacity BCSO:0050: accessible capability beyond current demand; a resource may be abundant while reserve is small because it is inaccessible.
@@ -30,18 +30,19 @@ An instance is a named quantity that some declared process requires, either by u
 
 ## 4. Necessary conditions
 - At least one declared process requires it. A substance no process needs is not a resource in that context.
+- A bearer that holds the role: the entity, process or variable the status is of, attached by bears role (BCSOR:110).
 - It is quantifiable, at least ordinally. Without a quantity, deficit and utilization cannot be computed.
 
 ## 5. Required attributes
-- `kind` (matter, energy, information, time, attention, capacity, authority), `quantity_kind` and `unit` (A34), `consumable` (true if use depletes it) or `enabling` (true if presence suffices), `required_by[]` (process references), `amount` with time index (A02).
+- `bearer_ref` (the bearer of the role, BCSOR:110), `kind` (matter, energy, information, time, attention, capacity, authority), `quantity_kind` and `unit` (A34), `consumable` (true if use depletes it) or `enabling` (true if presence suffices), `required_by[]` (process references), `amount` with time index (A02).
 
 ## 6. Connections
-- is_a Entity (frozen parent, upper level, not one of the 300).
+- is_a Role BCSO:0173 (RC-3.0 parent, M11): being a resource is a context-dependent status borne by a quantity, not a kind of thing.
 - part of (BCSOR:001) BCSO:0047 Resource pool: oxygen bound to haemoglobin is part of the body oxygen store.
 - participates in (BCSOR:003) BCSO:0055 Consumption: oxygen is used by mitochondrial respiration.
 - participates in (BCSOR:003) BCSO:0056 Replenishment: red cells are restored by erythropoiesis or transfusion.
 - has state variable (BCSOR:007) BCSO:0017 State variable: circulating blood volume in mL, haemoglobin in g/dL.
-- Incoming: Function BCSO:0013, System process BCSO:0015, Effector BCSO:0032, Adaptability BCSO:0045 and Dependency BCSO:0008 consume resources (BCSOR:015).
+- Incoming: Function BCSO:0013, System process BCSO:0015, Effector BCSO:0032, Adaptability BCSO:0045 and Dependency BCSO:0008 consume resources (BCSOR:015); the quantity that holds the status is attached by bears role (BCSOR:110).
 
 ## 7. Domain profile bindings
 Not warranted: Resource is a domain-neutral role class; specific resources such as oxygen, haemoglobin or fibrinogen carry codes in domain profiles, not this class.
@@ -80,10 +81,10 @@ A typed quantity r with amount R(t) ≥ 0 in a declared unit, and a set of proce
 A `Resource` type record `{id, kind, quantity_kind, unit, consumable, required_by[], floor}` resolved by RT03 (ontology and profile resolver); amounts are time-indexed values in RT06 (event-sourced state store); RT04 (type and unit checker) refuses arithmetic across incompatible resource units. The `floor` field feeds the CriticalResourcesAboveFloor term of P001 and the Resources(a, Z_t) term of P007. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Resource in its source basis. Resources are read indirectly: P001 Viable uses CriticalResourcesAboveFloor(Z_t, Profile), and P007 ActionAdmissible uses Resources(a, Z_t), both over resource amounts [S4, high]. No predicate outputs a Resource. [authoring judgment]
+No release predicate names Resource in its source basis. Resources are read indirectly: P001 Viable uses CriticalResourcesAboveFloor(Z_t, Profile), and P007 ActionAdmissible uses Resources(a, Z_t), both over resource amounts [S4, high]. No predicate outputs a Resource. [authoring judgment]
 
 ## 19. Executable check
-`declare_resource(kind, unit, required_by)` refuses a resource with no requiring process, an amount without a unit or time index, or a negative amount for a consumable.
+`declare_resource(kind, unit, required_by)` refuses a resource with no requiring process, a declaration with no bearer, an amount without a unit or time index, or a negative amount for a consumable.
 
 ## 20. Falsifier
 If a quantity declared as a resource for a process can be driven to zero with no change in that process's rate or outcome over the declared horizon, it was not required and the declaration is wrong.
@@ -100,10 +101,10 @@ If a quantity declared as a resource for a process can be driven to zero with no
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8, oxygen transport and circulation chapters (chapter/page not verified); verified 2026-12-18.
 - S2: Hess JR et al., 2008, The coagulopathy of trauma: a review of mechanisms, Journal of Trauma 65(4):748-754, doi:10.1097/TA.0b013e3181877a9c; verified 2026-12-18.
 - S3: Lumb AB and Thomas CR, 2021, Nunn and Lumb's Applied Respiratory Physiology, 9th edition, Elsevier, ISBN 978-0-7020-7908-5, oxygen stores section (chapter/page not verified); verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P007.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P007.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the definition lists capacity and authority, which are a quality (BCSO:0048) and a governance object (BCSO:0174), under a parent Entity; Resource is better read as a role borne by quantities than as a kind. The consumable/enabling distinction is not in the frozen definition's structure and is added here as an attribute.
+RC-3.0 C030 reparented Resource from Entity to Role BCSO:0173, so the reading this record argued for, a status borne by a quantity rather than a kind of thing, is now in the release, with the bearer attached by bears role (BCSOR:110). Two parts of the finding stand: the definition still lists capacity and authority, which are a quality (BCSO:0048) and a governance object (BCSO:0174); and Role BCSO:0173 is itself defined as a "responsibility or position" borne by an agent or entity, which fits authority better than it fits oxygen or time. The consumable/enabling distinction is not in the definition's structure and is added here as an attribute. [authoring judgment]
 Source check 2026-12-18: S2 (Hess 2008) abstract does not state a fibrinogen reference interval, so the Fib row basis is now authoring judgment.
 
 ## 25. Status and claim maturity

@@ -15,9 +15,9 @@ links:
 # BCSO:0525 Modulation
 
 ## 1. Identity
-ID BCSO:0525, label Modulation, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0014 Process.
-Frozen definition: "A process in which an agent or endogenous modulatory signal alters the gain, sensitivity, threshold, plasticity or set point of an ongoing function without itself constituting or driving that function."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0525, label Modulation, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0014 Process.
+RC-3.0 definition: "A process in which an agent or endogenous modulatory signal alters the gain, sensitivity, threshold, plasticity or set point of an ongoing function without itself constituting or driving that function."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A process, individuated by what it changes: a parameter of another process rather than that process's state. Parent Process BCSO:0014 fits. The class is second-order, which is unusual in BCSO: its instances are about other processes, and the record has to keep the modulated function identifiable. [authoring judgment]
@@ -40,7 +40,7 @@ An instance names a modulated function, a modulated parameter, and the agent or 
 - `modulator_ref`, `modulated_function_ref`, `parameter` (gain, sensitivity, threshold, plasticity, set point), `direction` and `magnitude` with units, `mechanism_ref` (BCSO:0524), `ceiling` where saturable, `onset` and `offset`, `scale` at which the claim holds (A53), `time` (A02).
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - modulates (BCSOR:121) BCSO:0312 Gain: the commonest modulated parameter, and the one M22's Gain modulation specialises.
 - modulates (BCSOR:121) BCSO:0013 Function: the general object of modulation is a function being realized.
 - modulates (BCSOR:121) BCSO:0039 Homeostatic regulation: modulation changes a loop's gain, threshold or set point while the loop continues to do its own work.
@@ -87,7 +87,7 @@ Let the modulated function be y = f(x; theta) with parameter vector theta = (g, 
 A `Modulation` process record `{modulator_ref, modulated_function_ref, parameter, direction, magnitude, ceiling, mechanism_ref, t_start, t_end}`, applied as a parameter transform on the modulated function's model rather than as an additive input. RT05 (semantic validator) refuses a modulation assertion that names no parameter of a declared function, and refuses to apply it as a drive term; RT07 applies the transform to the function's parameters so that downstream predictions change shape rather than level; RT11 (monitor) marks the response channels whose gain has been modulated as degraded evidence, which is the mechanism by which a profile stops scoring compensation on a blunted channel; RT09 (assurance kernel) requires the ceiling to be declared before an escalation plan relies on further modulation. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Modulation of an effector channel changes the inputs to P002 Compensated and P003 StrainedCompensation, whose frozen text requires control effort to be assessed on profile-named channels rather than a single proxy; a modulated channel is the canonical case where a single proxy misleads [S8, high]. Modulation of a monitoring channel also bears on P006 EvidenceSufficient, because the channel's informativeness has changed.
+No release predicate names this class. Modulation of an effector channel changes the inputs to P002 Compensated and P003 StrainedCompensation, whose text inherited from RC-2.2 requires control effort to be assessed on profile-named channels rather than a single proxy; a modulated channel is the canonical case where a single proxy misleads [S8, high]. Modulation of a monitoring channel also bears on P006 EvidenceSufficient, because the channel's informativeness has changed.
 
 ## 19. Executable check
 `apply_modulation(function_model, modulation)` returns the modulated parameter set. It refuses a modulation whose parameter is not among the modulated function's declared parameters; refuses to apply a modulation as an additive drive; refuses an unbounded magnitude for a saturable mechanism, requiring a ceiling; and refuses to leave a modulated monitoring channel at full evidential weight when the modulation reduces its gain.
@@ -115,7 +115,7 @@ If removing the modulator left the modulated function's stimulus-response relati
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics chapter (edition and page to confirm).
 - S6: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S7: Christopoulos A and Kenakin T, 2002, G protein-coupled receptor allosterism and complexing, Pharmacological Reviews 54(2):323 to 374; cooperativity formalism, page range not independently verified.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P003 and P006.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P003 and P006.
 
 ## 24. Known gaps and limitations
 Release finding: the definition's list of modulable parameters (gain, sensitivity, threshold, plasticity, set point) is closed in wording but open in intent; latency, variability and the shape of a nonlinearity are also modulated, and a profile that enforces the list literally will reject honest instances. "Sensitivity" and "gain" are also not clearly distinguished in the definition, although M03 gives Gain BCSO:0312 its own class. A second finding: the phrase "without itself constituting or driving that function" is the class's whole discriminating power but is not operationalised; this record offers the test that removing the agent must leave the function running, and a later release should adopt or replace it. The release provides no relation for "changes the parameter of", so BCSOR:121 modulates is used for the function, the parameter and the loop alike, and the parameter has to be carried as an attribute.

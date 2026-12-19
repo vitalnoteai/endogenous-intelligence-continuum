@@ -16,9 +16,9 @@ links:
 # BCSO:0136 Supportive intervention
 
 ## 1. Identity
-ID BCSO:0136, label Supportive intervention, module M09 Intervention & Treatment Logic, frozen parent Intervention (BCSO:0133).
-Frozen definition: "An intervention intended to preserve function or viability while an underlying mechanism is unresolved or recovery proceeds."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0136, label Supportive intervention, module M09 Intervention & Treatment Logic, RC-3.0 parent Intervention (BCSO:0133).
+RC-3.0 definition: "An intervention intended to preserve function or viability while an underlying mechanism is unresolved or recovery proceeds."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, an intervention classified by intent: preservation of function or viability without acting on the mechanism. Parent Intervention fits. It is the external counterpart of internal compensation. [authoring judgment]
@@ -39,7 +39,7 @@ An instance preserves function or viability while the mechanism continues or rec
 - `supported_function_ref`, `unresolved_mechanism_ref` or `recovery_process_ref`, `bridge_to` (the corrective action or recovery endpoint), `burden` and `hazards`, `stop_condition`, plus the Intervention attributes.
 
 ## 6. Connections
-- is_a BCSO:0133 Intervention (frozen parent).
+- is_a BCSO:0133 Intervention (release parent).
 - targets (BCSOR:039) BCSO:0025 Functional performance: oxygen delivery and perfusion pressure.
 - compensates for (BCSOR:021) BCSO:0057 Resource deficit: red cells and plasma replace the volume and factors lost.
 - constrained by (BCSOR:018) BCSO:0020 Viability envelope: support aims to keep oxygen delivery above the critical edge.
@@ -82,7 +82,7 @@ A supportive input u_s with ∂y/∂u_s ≠ 0 and ∂δ/∂u_s = 0, holding y(t)
 A `SupportiveIntervention` linked to the function it holds and the mechanism still open. RT11 (monitor) keeps the mechanism obligation open while support is active and watches the support requirement trend; rising requirement at stable output raises an escalation obligation. RT05 (semantic validator) refuses to evaluate recovery while output depends on support unless the profile defines that as the endpoint (A23). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Supportive intervention. Supported output under an unresolved deficit is the external analogue of P002 Compensated, and P009 Recovered and P010 ApparentRecovery must treat support-dependent output as not recovered [S5, high]. [authoring judgment]
+No release predicate names Supportive intervention. Supported output under an unresolved deficit is the external analogue of P002 Compensated, and P009 Recovered and P010 ApparentRecovery must treat support-dependent output as not recovered [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 `validate_supportive(a)` refuses an instance with no unresolved mechanism or recovery process to bridge; refuses closing the mechanism obligation because the supported function is in range; and flags rising support at constant output for escalation.
@@ -105,10 +105,10 @@ If withdrawing a declared supportive intervention while the mechanism persisted 
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 - S3: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S4: Bickell WH et al., 1994, Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries, New England Journal of Medicine 331(17):1105 to 1109.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P009, P010.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P009, P010.
 
 ## 24. Known gaps and limitations
-No frozen predicate represents supported-but-not-corrected state; P002 Compensated covers internal compensation, and the frozen core does not say whether external support counts as CompensationActive. A profile must decide. The overlap with Corrective intervention BCSO:0135 ("compensate for") is recorded there. "Precedes" is only an approximation: support and correction usually overlap, and the frozen core lacks a "bridges to" relation.
+No release predicate represents supported-but-not-corrected state; P002 Compensated covers internal compensation, and the RC-2.2 core, carried into RC-3.0 does not say whether external support counts as CompensationActive. A profile must decide. The overlap with Corrective intervention BCSO:0135 ("compensate for") is recorded there. "Precedes" is only an approximation: support and correction usually overlap, and the RC-2.2 core, carried into RC-3.0 lacks a "bridges to" relation.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

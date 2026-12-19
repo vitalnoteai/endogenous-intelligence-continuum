@@ -16,9 +16,9 @@ links:
 # BCSO:0065 Compensation
 
 ## 1. Identity
-ID BCSO:0065, label Compensation, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "A response that preserves or restores an observable function despite unresolved underlying deficit or dysfunction."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0065, label Compensation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Process.
+RC-3.0 definition: "A response that preserves or restores an observable function despite unresolved underlying deficit or dysfunction."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, defined by its relation to two things at once: a preserved observable function and a persisting deficit. Parent Process fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance needs a named observable function held in range, a named deficit sti
 - `function_ref` and its target, `deficit_ref`, `mechanisms[]`, `effort` per mechanism with baseline and maximum, `onset_time`, `time` (A02).
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - compensates for (BCSOR:021) BCSO:0057 Resource deficit: the blood volume deficit.
 - compensates for (BCSOR:021) BCSO:0078 Dysfunction: in cardiogenic states, a failing pump.
 - mediated by (BCSOR:026) BCSO:0066 Compensatory mechanism: baroreflex, RAAS, vasopressin, transcapillary refill.
@@ -86,7 +86,7 @@ Compensated(t) = [y(t) ∈ Y_target] ∧ [deficit(t) > 0] ∧ [∃ i : u_i(t) �
 A `Compensation` assertion attached to a function and a deficit, computed per time step. It produces the CompensationActive term of P002 Compensated [S6, high]. RT05 evaluates CompensationActive from at least two effector channels (for example heart rate and a vasoconstriction marker such as pulse pressure, skin perfusion or SVR), never heart rate alone. A fall in effort counts as relief only if the function stays in range and the deficit is reduced; a fall in effort with a falling function is passed to the P004 evaluator as possible decompensation. RT11 keeps the deficit obligation open while compensation is asserted (A07). [authoring judgment]
 
 ## 18. Predicate roles
-- P002 Compensated(Z_t, Profile): this class supplies CompensationActive, one of three conjuncts with FunctionWithinTarget and DeficitPersists; P002 names BCSO:0065 in its frozen source [S6, high].
+- P002 Compensated(Z_t, Profile): this class supplies CompensationActive, one of three conjuncts with FunctionWithinTarget and DeficitPersists; P002 names BCSO:0065 in its release source [S6, high].
 - P003 StrainedCompensation takes P002 as a conjunct, and P004 Decompensated is a transition out of it, so compensation is an indirect input to both [S6, high].
 
 ## 19. Executable check
@@ -111,10 +111,10 @@ If removing the declared compensatory response (for example by ganglionic blocka
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: Barcroft H, Edholm OG, McMichael J and Sharpey-Schafer EP, 1944, Posthaemorrhagic fainting: study by cardiac output and forearm flow, Lancet 243(6294):489 to 491, doi:10.1016/S0140-6736(00)74173-0; verified 2026-12-18.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P003, P004.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P003, P004.
 
 ## 24. Known gaps and limitations
-Finding from the case test: the gate run used heart rate above baseline as the CompensationActive and effort proxy, and at the phase II point (t = 35 min) the proxy fell to 11 percent, flipping P003 to FALSE while the patient decompensated. This record requires multi-channel effort; a profile must name the channels and thresholds. Finding for the frozen core: P002's source basis lists BCSO:0092 Common-cause failure alongside this class, which looks unrelated to compensation and may be a transcription error. "Preserves or restores" lets the class include partial restoration, which profiles must bound.
+Finding from the case test: the gate run used heart rate above baseline as the CompensationActive and effort proxy, and at the phase II point (t = 35 min) the proxy fell to 11 percent, flipping P003 to FALSE while the patient decompensated. This record requires multi-channel effort; a profile must name the channels and thresholds. Finding for the RC-2.2 core, carried into RC-3.0: P002's source basis lists BCSO:0092 Common-cause failure alongside this class, which looks unrelated to compensation and may be a transcription error. "Preserves or restores" lets the class include partial restoration, which profiles must bound.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

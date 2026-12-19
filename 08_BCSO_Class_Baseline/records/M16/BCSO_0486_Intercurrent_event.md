@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0486, label Intercurrent event, module M16 Causal, Counterfactual & Transport Semantics, release parent Event (upper level), RC-3.0 Tier 3.
 Definition: "An event occurring after intervention initiation that affects either the interpretation or the existence of outcome measurements (ICH E9(R1))."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An event in a unit's history, typed by its relation to an estimand. Parent Event fits; whether an occurrence is intercurrent depends on the outcome under study. [authoring judgment]

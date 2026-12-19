@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0490, label Futility assessment, module M17 Decision, Objective & Value Semantics, release parent BCSO:0234 Outcome assessment, tier 2.
 Release definition (RC-3.0 draft): "An assessment that an intervention cannot achieve the declared goal with acceptable probability, benefit or burden."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a judgment about an intervention's prospects relative to a goal. Parent Outcome assessment fits only loosely, because futility is usually prospective rather than an assessment of a realized outcome (field 24). [authoring judgment]

@@ -89,7 +89,7 @@ CL = sum_i CL_i over declared pathways, with fm_i = CL_i/CL and sum_i fm_i = 1 w
 A `PartialClearance{agent, pathway, granularity, value, unit, fm, basis}` list whose sum is checked against the declared total clearance. RT04 (type and unit checker) refuses mixing units or adding a partial clearance to a CL/F (A43); RT05 (semantic validator) refuses a partial-clearance set whose values exceed the total or whose fm values sum above 1, and refuses pathways declared at mixed granularity in one sum (A53); RT07 (reasoning engine) recomputes total clearance, half-life and the predicted AUC ratio when one pathway is impaired. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. It supplies the fm that makes any exposure-side explanation quantitative, so that P017 ReassessmentRequired can distinguish an interaction that matters from one that is merely present. [authoring judgment]
+No release predicate names this class. It supplies the fm that makes any exposure-side explanation quantitative, so that P017 ReassessmentRequired can distinguish an interaction that matters from one that is merely present. [authoring judgment]
 
 ## 19. Executable check
 `partial_clearances(agent)` returns the set with fm values. It refuses a set that sums above the declared total clearance, refuses fm values summing above 1, refuses a partial clearance with no declared pathway granularity, refuses mixing organ-level and enzyme-level pathways in one additive set, and refuses a renal partial clearance larger than fu times GFR for an agent declared to be filtered only.

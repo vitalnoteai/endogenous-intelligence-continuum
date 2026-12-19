@@ -44,7 +44,7 @@ Instances are motif classes: negative autoregulation, in which a component repre
 - `pattern` as a signed, directed subgraph, `size`, `network_ref` with node and edge semantics, `null_model` (degree-preserving randomisation or other), `count_observed`, `count_null` with its distribution, `z_score` or p-value, `claimed_function`, `parameter_assumptions` for that function, `scale` (A37).
 
 ## 6. Connections
-- is_a BCSO:0009 Topology (frozen parent, M01).
+- is_a BCSO:0009 Topology (release parent, M01).
 - part of (BCSOR:001) BCSO:0009 Topology: a motif is a recurring subgraph of the topology, which is also why the statistical null is needed; a part of a structure is not interesting merely for existing.
 - has function (BCSOR:004) BCSO:0013 Function: each class has a characteristic behaviour, such as sign-sensitive delay or accelerated response, which is the reason the pattern is named rather than merely counted.
 - maps to (BCSOR:064) BCSO:0035 Negative feedback: negative autoregulation is a one-component negative feedback loop, so the motif vocabulary and the control vocabulary describe the same object.
@@ -110,7 +110,7 @@ If motif counts in a network did not differ from those in degree-preserving rand
 - A40 Falsifiability: the functional claims are stated so that a synthetic circuit experiment could show them to be false, as the cited work did.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0512.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0512.
 - S2: Milo R, Shen-Orr S, Itzkovitz S, Kashtan N, Chklovskii D and Alon U, 2002, Network motifs: simple building blocks of complex networks, Science 298(5594):824 to 827.
 - S3: Shen-Orr SS, Milo R, Mangan S and Alon U, 2002, Network motifs in the transcriptional regulation network of Escherichia coli, Nature Genetics 31(1):64 to 68.
 - S4: Alon U, 2007, Network motifs: theory and experimental approaches, Nature Reviews Genetics 8(6):450 to 461.

@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0507, label Modularity, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0280 Emergent property, tier 2.
 Release definition (RC-3.0 draft): "The degree to which a network is partitioned into densely connected modules with sparse connections between them."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a network, and through the parent an emergent property: it is defined over the whole edge set and has no meaning for a single node or edge. It is also partition-relative, since a modularity value is always a value for a particular division of the network into modules, which makes the declared partition part of the claim rather than an implementation detail. [authoring judgment]

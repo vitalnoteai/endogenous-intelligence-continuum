@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0352, label Multimorbidity, module M06 Dysfunction & Pathology, release parent BCSO:0080 Pathological state, tier 2.
 Release definition (RC-3.0 draft): "Co-occurrence of two or more pathological states in one system whose interactions alter manifestation, progression and intervention response; comorbidity is the index-condition-relative view."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A composite state of one system: the joint presence of two or more pathological states plus their interactions. Parent Pathological state fits, though the class is a state of states (field 24). [authoring judgment]

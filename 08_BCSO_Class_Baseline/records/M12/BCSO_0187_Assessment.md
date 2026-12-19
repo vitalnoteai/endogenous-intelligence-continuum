@@ -16,9 +16,9 @@ links:
 # BCSO:0187 Assessment
 
 ## 1. Identity
-ID BCSO:0187, label Assessment, module M12 Healthcare Lifecycle, frozen parent Process.
-Frozen definition: "Structured acquisition and interpretation of information to characterize health state, function, risk, needs, or response."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0187, label Assessment, module M12 Healthcare Lifecycle, RC-3.0 parent Process.
+RC-3.0 definition: "Structured acquisition and interpretation of information to characterize health state, function, risk, needs, or response."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process with two phases, acquisition and interpretation, producing information artifacts. Parent Process fits; it is narrower than Observation act BCSO:0236 because it includes interpretation. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a declared structure (protocol, checklist or tool), acquisitio
 - `patient_ref`, `encounter_ref`, `method_ref` (tool, protocol, version), `performer`, `inputs[]`, `findings[]`, `interpretation`, `uncertainty`, `time`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - part of (BCSOR:001) BCSO:0186 Encounter: the primary survey within the ED visit.
 - observes (BCSOR:074) BCSO:0238 Feature of interest: the patient's circulation, the abdomen on FAST.
 - has result (BCSOR:075) BCSO:0098 Finding: "pulse 128, cool peripheries, free fluid in Morison's pouch".
@@ -82,7 +82,7 @@ Assess: (I, M) → (F, C, U), where I is acquired information, M the declared me
 An assessment record created by RT05 (semantic validator) from observation events, with method version resolved by RT03 (ontology and profile resolver); findings go to RT06 (event-sourced state store) as evidence, never as state (A03); RT07 inference adapters may compute posteriors, and RT11 (monitor) schedules reassessment after interventions. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Assessment; its findings feed P006 and P017 as evidence, but the class itself is not an argument.
+Not warranted: no release predicate names Assessment; its findings feed P006 and P017 as evidence, but the class itself is not an argument.
 
 ## 19. Executable check
 `assessment_valid(a)` refuses an assessment with no method reference, refuses an interpretation with no linked findings, and refuses to record an unassessed element as normal; missing elements are carried as UNKNOWN (A12).
@@ -107,7 +107,7 @@ If repeated structured assessments after each intervention detected no more dete
 - S4: Teasdale G and Jennett B, 1974, Assessment of coma and impaired consciousness: a practical scale, Lancet 2(7872):81 to 84.
 
 ## 24. Known gaps and limitations
-The frozen definition joins acquisition and interpretation in one process; systems that separate nursing data capture from physician interpretation will split one assessment across actors, and a profile must decide which counts. Overlap with Diagnostic test BCSO:0119 and Observation act BCSO:0236 is resolved only by the interpretation criterion.
+The release definition joins acquisition and interpretation in one process; systems that separate nursing data capture from physician interpretation will split one assessment across actors, and a profile must decide which counts. Overlap with Diagnostic test BCSO:0119 and Observation act BCSO:0236 is resolved only by the interpretation criterion.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -15,9 +15,9 @@ links:
 # BCSO:0269 Benefit
 
 ## 1. Identity
-ID BCSO:0269, label Benefit, module M17 Decision, Objective & Value Semantics, frozen parent Outcome assessment.
-Frozen definition: "An assessment of favorable consequence relative to a comparator, baseline, or objective under a declared value model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0269, label Benefit, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Outcome assessment.
+RC-3.0 definition: "An assessment of favorable consequence relative to a comparator, baseline, or objective under a declared value model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: an assessment, judging a consequence favorable against a reference under a value model. It is not the outcome itself. Parent Outcome assessment fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance names the consequence, the comparator (another option, a baseline, o
 - `consequence_ref`, `comparator_ref` (option, baseline or objective), `value_model_ref`, `magnitude` with unit and contrast type (absolute or relative), `uncertainty`, `population_or_system`, `horizon` (BCSO:0232), `evidence_ref`, `time`.
 
 ## 6. Connections
-- is_a Outcome assessment (frozen parent, M02).
+- is_a Outcome assessment (release parent, M02).
 - has utility (BCSOR:089) BCSO:0267 Utility: deaths averted, or quality-adjusted life years gained.
 - has estimand (BCSOR:085) BCSO:0261 Causal effect: the risk difference in 28-day death from bleeding, tranexamic acid against placebo, in bleeding trauma patients.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the confidence interval and the doubt about applying a trial population to this patient.
@@ -83,7 +83,7 @@ B = g(Y^a, Y^c; V), where Y^a and Y^c are outcome distributions under the option
 A `Benefit` assessment object linked to an option, a comparator, a value model and evidence. RT05 reads it beside the matching harm assessment when evaluating options; the runtime refuses to rank on benefit alone when a harm assessment is required and missing (A21), and treats an unknown benefit as UNKNOWN, not zero (A12). RT12 records the benefit estimate and its version for each decision. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names benefit in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names benefit in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
 `validate_benefit(b)` confirms consequence, comparator, value model, magnitude with unit, uncertainty and horizon. It refuses a benefit with no comparator, refuses a causal estimand claim without a declared population and horizon (A49), and refuses a recommendation that cites benefit without a concurrent harm assessment.
@@ -110,7 +110,7 @@ If assessments that declared comparator, value model and horizon gave decisions 
 - S5: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: there is no relation from an assessment to the outcome realization it assesses ("assesses"), so the link from a benefit to the realized outcome is carried as an attribute. BCSOR:085 has estimand is defined for causal effect estimates; using it from a benefit is valid only when the comparator is counterfactual, and benefits against an objective have no estimand. The frozen parent Outcome assessment fits benefits of realized outcomes better than expected (prospective) benefits used in decisions; profiles should state which.
+Release finding (inherited from RC-2.2): there is no relation from an assessment to the outcome realization it assesses ("assesses"), so the link from a benefit to the realized outcome is carried as an attribute. BCSOR:085 has estimand is defined for causal effect estimates; using it from a benefit is valid only when the comparator is counterfactual, and benefits against an objective have no estimand. The release parent Outcome assessment fits benefits of realized outcomes better than expected (prospective) benefits used in decisions; profiles should state which.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

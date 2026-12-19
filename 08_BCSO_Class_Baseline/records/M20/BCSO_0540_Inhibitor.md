@@ -16,9 +16,9 @@ links:
 # BCSO:0540 Inhibitor
 
 ## 1. Identity
-ID BCSO:0540, label Inhibitor, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0526 Modulator.
-Frozen definition: "An agent that reduces the catalytic, transport or conduction activity of a non-receptor target."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0540, label Inhibitor, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0526 Modulator.
+RC-3.0 definition: "An agent that reduces the catalytic, transport or conduction activity of a non-receptor target."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by an entity, inherited from Modulator BCSO:0526, held with respect to a named non-receptor target and a named activity measure. The parent fits; as with Activator BCSO:0532, the definition individuates partly by what the target is not. [authoring judgment]
@@ -42,7 +42,7 @@ An instance is a named agent reducing a named activity of a named enzyme, channe
 - `entity_ref`, `target_ref`, `site_ref`, `activity_measure`, `direction` (decrease), `K_i` or `IC50` with the substrate concentration it was measured at, `kinetic_kind` (competitive, non-competitive, uncompetitive, mixed, irreversible), `reversibility`, `E_max` of inhibition (whether activity can be driven to zero), `system_ref`, monitoring plan (A21).
 
 ## 6. Connections
-- is_a BCSO:0526 Modulator (frozen parent).
+- is_a BCSO:0526 Modulator (release parent).
 - binds (BCSOR:120) BCSO:0536 Binding site: inhibition starts from occupancy, at the catalytic site for a competitive inhibitor and elsewhere for the others, which is why the site must be recorded and not just the target.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the enzyme, channel or transporter is the locus of initiation.
 - inhibits (BCSOR:111) BCSO:0013 Function: the function the target carries out is impeded, and the degree depends on substrate or ion gradient as well as on the inhibitor.

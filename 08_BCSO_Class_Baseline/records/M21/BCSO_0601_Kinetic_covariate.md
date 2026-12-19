@@ -87,7 +87,7 @@ A covariate enters a parameter model as a function of the individual's value: po
 A `Covariate{name, value, unit, time, source}` attached to a patient record, plus a `CovariateModel{parameter_ref, form, theta, population_ref}` attached to a kinetic model. RT04 (type and unit checker) refuses a covariate whose unit does not match the model's declared unit (A43); RT05 (semantic validator) refuses a covariate value outside the range the model was fitted over and flags a stale fast covariate (A12, A45); RT07 (reasoning engine) computes the individual parameter and the resulting regimen. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Covariate-adjusted parameters feed the exposure prediction that P017 ReassessmentRequired and P018 MechanismMatched rely on when deciding whether nonresponse reflects too little exposure rather than a wrong mechanism. [authoring judgment]
+No release predicate names this class. Covariate-adjusted parameters feed the exposure prediction that P017 ReassessmentRequired and P018 MechanismMatched rely on when deciding whether nonresponse reflects too little exposure rather than a wrong mechanism. [authoring judgment]
 
 ## 19. Executable check
 `apply_covariate(parameter, covariate, model)` returns an individual parameter value. It refuses a covariate not declared in the model, refuses a unit mismatch, refuses a value outside the declared covariate range, refuses a time-varying covariate with no time index, and refuses to apply a covariate relation to a population it was not estimated in unless a transport assumption is declared.

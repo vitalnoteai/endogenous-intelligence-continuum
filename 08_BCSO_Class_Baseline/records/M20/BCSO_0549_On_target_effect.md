@@ -15,12 +15,12 @@ links:
 # BCSO:0549 On-target effect
 
 ## 1. Identity
-ID BCSO:0549, label On-target effect, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0233 Outcome realization.
-Frozen definition: "An effect resulting from the interaction of an agent with its intended target, whether therapeutic or adverse (mechanism-based)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0549, label On-target effect, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0233 Outcome realization.
+RC-3.0 definition: "An effect resulting from the interaction of an agent with its intended target, whether therapeutic or adverse (mechanism-based)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-A realized outcome classified by causal route and not by valence, the mirror image of Off-target effect BCSO:0527. The frozen parent Outcome realization BCSO:0233 fits and keeps the realized effect distinct from any assessment of it (A46). [authoring judgment]
+A realized outcome classified by causal route and not by valence, the mirror image of Off-target effect BCSO:0527. The release parent Outcome realization BCSO:0233 fits and keeps the realized effect distinct from any assessment of it (A46). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the agent, the intended target and the effect: noradrenaline causing splanchnic and renal vasoconstriction through the same alpha-1 adrenoceptors through which it raises systemic vascular resistance; metoprolol causing bradycardia and reduced contractility through the cardiac beta-1 receptor it was given to block; an anticoagulant causing bleeding through the coagulation factor it was given to inhibit.
@@ -42,7 +42,7 @@ An instance names the agent, the intended target and the effect: noradrenaline c
 - `agent_ref`, `intended_target_ref`, `effect_description` with observable and unit, `valence` (therapeutic, adverse, neutral), `tissue_ref` where the effect occurs in a tissue other than the intended one, `occupancy_or_exposure_at_onset`, `attribution_confidence`, `mechanism_ref`, `time` of onset and resolution (A02-adjacent), `dose_dependence`.
 
 ## 6. Connections
-- is_a BCSO:0233 Outcome realization (frozen parent).
+- is_a BCSO:0233 Outcome realization (release parent).
 - mediated by (BCSOR:026) BCSO:0519 Binding: the intended target must be engaged for the effect to arise, which is what makes the class mechanism-based.
 - constrained by (BCSOR:018) BCSO:0524 Mechanism of action: the declared target-level interaction is the boundary that separates on-target from off-target; change the declared mechanism and the classification of an effect changes with it.
 - indicator of (BCSOR:102) BCSO:0438 Target engagement: an on-target effect, including an unwanted one, is clinical evidence that the agent reached and acted at its target, which is sometimes the only such evidence available.
@@ -90,7 +90,7 @@ With one target and two tissues i, the effect in each tissue is E_i = E_max,i·f
 An `OnTargetEffect` record `{agent_ref, intended_target_ref, tissue_ref, effect_ref, observable, valence, occupancy_at_onset, attribution_confidence, mechanism_ref, t_onset, t_resolution}`, written as a realized outcome and paired with the agent's declared mechanism rather than with its name. RT05 (semantic validator) refuses an on-target classification with no declared mechanism of action, and refuses to classify an effect as on-target when the causal path offered runs through a second target; RT07 propagates the shared occupancy to both arms, so a dose change updates benefit and mechanism-based harm together and never one alone; RT11 (monitor) places both arms on the same channel group with the same time base, so the trade-off is visible rather than discovered (A21); RT09 (assurance kernel) treats an on-target hazard as a property of the chosen mechanism, so substituting a more selective agent does not clear it; RT06 records the attribution separately from the realization (A46). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. An on-target adverse effect is an input to P017 ReassessmentRequired, since an adverse response demands reassessment whether or not it was expected, and to P007 ActionAdmissible, where the admissibility of an escalation depends on a harm that rises with the same occupancy as the benefit [S8, high]. Because it is evidence of engagement, it also supports P018 MechanismMatched: an unwanted effect predicted by the declared mechanism and then observed is confirmatory of that mechanism, which is the one useful thing about it.
+No release predicate names this class. An on-target adverse effect is an input to P017 ReassessmentRequired, since an adverse response demands reassessment whether or not it was expected, and to P007 ActionAdmissible, where the admissibility of an escalation depends on a harm that rises with the same occupancy as the benefit [S8, high]. Because it is evidence of engagement, it also supports P018 MechanismMatched: an unwanted effect predicted by the declared mechanism and then observed is confirmatory of that mechanism, which is the one useful thing about it.
 
 ## 19. Executable check
 `classify_effect(agent, effect, mechanism, targets)` returns on-target, off-target or unexplained with a confidence and a route. It refuses to return on-target without a declared mechanism of action and intended target; refuses to classify an immune or idiosyncratic reaction as on-target; refuses to recommend a more selective agent as a remedy for an effect classified as on-target; refuses to adjust one arm's predicted magnitude without adjusting the other when both run through the same occupancy; and refuses to drop an unexplained effect, which must remain an open mechanism question.
@@ -117,7 +117,7 @@ If a more selective agent acting at the same intended target, at matched occupan
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics and drug toxicity chapters, mechanism-based toxicity (edition and page to confirm).
 - S6: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305.
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017 and P018.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says "its intended target" but intent is a property of the intervention, not of the agent, and the same molecule is on-target for one indication and off-target for another; the class therefore depends on a declared Mechanism of action BCSO:0524 or Intervention rationale BCSO:0140 being present, and a record without one cannot be classified at all. Second finding: the definition does not mention tissue, yet most on-target adverse effects are the intended mechanism in an unintended place; "on-target, wrong tissue" is the commonest instance and the release has no vocabulary for it, so the record carries `tissue_ref` as an attribute. Third: the counterpart class Off-target effect BCSO:0527 is Tier 1 and records in its own field 24 that it could not link here while this class was out of scope; now that both are in scope the pair should be linked by the lead with a discrimination relation, which does not exist in this release, BCSOR:033 conflicts with being an epistemic relation about propositions rather than a sibling-contrast relation. Fourth: there is no relation for "arises at", so BCSOR:026 mediated by Binding carries the route claim, which is weaker than what is meant; the same gap is recorded in BCSO:0527. Wanted links: a sibling-contrast relation to BCSO:0527 Off-target effect, Tier 1; BCSOR:117 BCSO:0552 Pharmacological specificity, Tier 2, which is in scope but whose direction (quality of an agent, not of an effect) does not fit this class as bearer.

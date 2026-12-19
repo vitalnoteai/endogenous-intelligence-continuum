@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0852, label Balance relation, module M28 Physical, Chemical & Information Foundations, release parent Information content entity (upper level), tier 1.
 Release definition (RC-3.0 draft): "A relation stating that accumulation of a quantity in a bounded system equals inflow minus outflow plus internal generation minus consumption."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: an equation asserted over a declared bounded system and quantity. Parent Information content entity fits. It is an accounting identity when the quantity is conserved and all terms are listed; it becomes an empirical claim when some terms are estimated (insensible losses). [authoring judgment]

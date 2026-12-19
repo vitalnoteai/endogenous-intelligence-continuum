@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0360, label Anomalous finding, module M07 Observation & Evidence, release parent BCSO:0098 Finding, tier 2.
 Release definition (RC-3.0 draft): "A finding inconsistent with predictions of the currently accepted knowledge claims or models, signalling possible error or new phenomenon."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact (a finding) picked out by its relation to a model's prediction. Parent Finding fits. Anomaly is model-relative: the same finding is anomalous under one model and expected under another. [authoring judgment]

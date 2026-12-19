@@ -110,7 +110,7 @@ If populations invited to a screening programme had cause-specific mortality no 
 - S3: Welch HG and Black WC, 2010, Overdiagnosis in cancer, Journal of the National Cancer Institute 102(9):605 to 613.
 - S4: Raffle AE and Gray JAM, 2007, Screening: Evidence and Practice, Oxford University Press (page to confirm).
 - S5: Independent UK Panel on Breast Cancer Screening, 2012, The benefits and harms of breast cancer screening: an independent review, Lancet 380(9855):1778 to 1786.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
 Release finding: the parent Diagnostic test (a test act selected to discriminate among hypotheses) covers one screening test but not the programme (invitation, pathway, quality assurance) that distinguishes screening; a parent "Planned process" with a has-part test, or a separate "Screening programme" class, would be clearer. The definition says "population without manifestations" though the test is applied to members; the record reads it as members without manifestations. Wanted link: BCSOR:074 BCSO:0806 Detectable preclinical phase, Tier 3 (screening exploits that window; observes is the nearest relation). Has member (BCSOR:118) is used from a programme to its cohort, a stretch since screening is a process, not a collection. The MASS percentage is from memory of the paper's abstract; grade kept moderate.

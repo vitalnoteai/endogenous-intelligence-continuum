@@ -6,7 +6,7 @@ You are writing records for classes added in the RC-3.0 draft release. The rules
 
 ## Read first
 1. TEMPLATE.md: the locked 25-field template and its rules.
-2. AUTHORING_BRIEF.md: the rules used for the first 300. All of them still apply, except that "the 100 BCSOR relations" now means the relations in this release (below), and "frozen class" means the class row in this release.
+2. AUTHORING_BRIEF.md: the rules used for the first 300. All of them still apply, except that "the 100 BCSOR relations" now means the relations in this release (below), and "release class" means the class row in this release.
 3. release_rc3/README.md: what the release layer is.
 4. Three finished examples: records/M01/BCSO_0001_System.md, records/M05/BCSO_0065_Compensation.md, records/M09/ (any Intervention record).
 5. tools/check_module.py: every rule the checker enforces.
@@ -16,8 +16,8 @@ You are writing records for classes added in the RC-3.0 draft release. The rules
   - Front matter id, label, module and parent must equal the row exactly. The parent may be a BCSO id (e.g. BCSO:0523) or an upper-level label (e.g. Quality, Role, Disposition).
   - Field 1 quotes the definition verbatim.
   - why_needed and translation_note are the reasons the class was added and its non-biological counterpart: use them in fields 3, 12 and 14, but check them, they are drafts.
-- Relations: frozen_core/BCSOR_relations_v2.2.csv (BCSOR:001 to 100) plus release_rc3/BCSOR_relations_rc3_additions.csv (BCSOR:101 to 125). The modulation chain relations are 120 binds / bound by, 121 modulates / modulated by, 122 acts at / site of action of, 123 administered by route / route of, 124 transformed into / formed from, 125 has exposure / exposure of. Use them where they fit; do not force them.
-- Predicates: release_rc3/UBSRL_predicates_rc3.csv (not the frozen file). Bind every predicate whose source_basis names your class.
+- Relations: release/RC-3.0/BCSOR_relations_v3.0.csv (BCSOR:001 to 126). The modulation chain relations are 120 binds / bound by, 121 modulates / modulated by, 122 acts at / site of action of, 123 administered by route / route of, 124 transformed into / formed from, 125 has exposure / exposure of. Use them where they fit; do not force them.
+- Predicates: release/RC-3.0/UBSRL_predicates_v3.0.csv. Bind every predicate whose source_basis names your class.
 
 ## Scope while Tier 1 is written
 Run the checker with `BCSO_MAX_TIER=1`. Only RC-2.2 classes (BCSO:0001 to 0300) and Tier 1 added classes are in scope, so links may only target those. If the best target is a Tier 2 or 3 class, link to the nearest in-scope class and name the wanted target in field 24 ("wanted link: BCSOR:xxx BCSO:nnnn, Tier 2").

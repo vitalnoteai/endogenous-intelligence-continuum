@@ -15,9 +15,9 @@ links:
 # BCSO:0076 Tolerance
 
 ## 1. Identity
-ID BCSO:0076, label Tolerance, module M05 Stress, Adaptation & Compensation, frozen parent System quality.
-Frozen definition: "Reduced response to a repeated input or intervention requiring increased intensity for comparable effect, when mechanistically established."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0076, label Tolerance, module M05 Stress, Adaptation & Compensation, RC-3.0 parent System quality.
+RC-3.0 definition: "Reduced response to a repeated input or intervention requiring increased intensity for comparable effect, when mechanistically established."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A system quality: a change in the dose-response relation after repeated exposure. Parent System quality fits. [authoring judgment]
@@ -32,13 +32,13 @@ A system quality: a change in the dose-response relation after repeated exposure
 ## 4. Necessary conditions
 - A repeated input or intervention.
 - A reduced response at the same intensity, or a higher intensity needed for the same effect.
-- An established mechanism (frozen condition).
+- An established mechanism (release condition).
 
 ## 5. Required attributes
 - `input_ref`, `exposure_history`, `dose_response_before`, `dose_response_after`, `mechanism_ref`, `time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent, upper level).
+- is_a System quality (release parent, upper level).
 - responds to (BCSOR:020) BCSO:0133 Intervention: continuous nitrate therapy, prolonged catecholamine infusion.
 - mediated by (BCSOR:026) BCSO:0116 Mechanism: for nitrates, impaired bioactivation and oxidative stress; for catecholamines, receptor desensitization.
 - has trend (BCSOR:072) BCSO:0223 Trend: falling response at fixed dose, or rising dose at fixed response.
@@ -80,10 +80,10 @@ A rightward shift of the dose-response curve: E(d) = E_max d^n / (EC50^n + d^n) 
 A dose-response record per intervention, updated with each exposure; RT05 flags tolerance only when a mechanism reference is present and otherwise opens a reassessment obligation via RT11 (A20). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names tolerance; P017 ReassessmentRequired is what a declining response triggers until tolerance is established.
+Not warranted: no release predicate names tolerance; P017 ReassessmentRequired is what a declining response triggers until tolerance is established.
 
 ## 19. Executable check
-`tolerance(intervention, history)` requires repeated exposures, a dose-response shift and a mechanism reference. It refuses to label a declining response tolerance without a mechanism (frozen condition, A14), and returns a reassessment flag instead.
+`tolerance(intervention, history)` requires repeated exposures, a dose-response shift and a mechanism reference. It refuses to label a declining response tolerance without a mechanism (release condition, A14), and returns a reassessment flag instead.
 
 ## 20. Falsifier
 If the response did not recover after a drug-free interval and the dose-response curve had not shifted, the declining effect was not tolerance.
@@ -104,7 +104,7 @@ If the response did not recover after a drug-free interval and the dose-response
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S2 (Landry and Oliver 2001) supports a pressor effect and noradrenaline potentiation by vasopressin, not restoration of a pressure response as such; field 13 reworded.
-The M03 Sensor record originally linked baroreceptor resetting to this class (now corrected to Trend BCSO:0223); resetting is better described as adaptation (BCSO:0064), since it shifts the operating point rather than requiring higher intensity for the same effect. The frozen parent System quality fits poorly for drug-specific tolerance, which is a property of an input-system pair.
+The M03 Sensor record originally linked baroreceptor resetting to this class (now corrected to Trend BCSO:0223); resetting is better described as adaptation (BCSO:0064), since it shifts the operating point rather than requiring higher intensity for the same effect. The release parent System quality fits poorly for drug-specific tolerance, which is a property of an input-system pair.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

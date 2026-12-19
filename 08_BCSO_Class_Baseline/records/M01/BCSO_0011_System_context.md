@@ -14,9 +14,9 @@ links:
 # BCSO:0011 System context
 
 ## 1. Identity
-ID BCSO:0011, label System context, module M01 Structure & Boundary, frozen parent Information content entity.
-Frozen definition: "The boundary, purpose, environment, time horizon, stakeholder frame, and assumptions under which a system assertion is intended to hold."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0011, label System context, module M01 Structure & Boundary, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The boundary, purpose, environment, time horizon, stakeholder frame, and assumptions under which a system assertion is intended to hold."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared frame bundling boundary, purpose, environment, horizon, stakeholders and assumptions. Parent Information content entity fits. [authoring judgment]
@@ -33,7 +33,7 @@ All six frozen elements present or explicitly inherited: boundary, purpose, envi
 - `boundary_ref`, `purpose`, `environment_ref`, `horizon`, `stakeholders[]`, `assumptions[]`, `version`, `declared_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0004 System boundary: the context includes the boundary.
 - has part (BCSOR:001) BCSO:0231 Decision horizon: "the next hour of resuscitation" is a horizon.
 - has objective (BCSOR:088) BCSO:0266 Objective: maintain tissue oxygen delivery until haemorrhage control.
@@ -74,7 +74,7 @@ A tuple C = (B, P, E, H, K, A) of boundary, purpose, environment, horizon, stake
 A required `Context` object referenced by every declaration, state, evidence item and decision. It is Σ.B in the Sigma-to-Z crosswalk, held as profile and context rather than as state [S4, high]. RT05 refuses any assertion with no resolvable context (A01); RT12 replays decisions against the context version in force at the time; RT10 handoff packets carry it (A24). [authoring judgment]
 
 ## 18. Predicate roles
-Every frozen predicate takes a Profile argument (for example P001 Viable(Z_t, Profile)), and the context supplies the boundary, purpose and horizon that the profile is instantiated against [S5, high]. No predicate outputs a context. [authoring judgment]
+Every release predicate takes a Profile argument (for example P001 Viable(Z_t, Profile)), and the context supplies the boundary, purpose and horizon that the profile is instantiated against [S5, high]. No predicate outputs a context. [authoring judgment]
 
 ## 19. Executable check
 `validate_context(C)` requires all six elements present or inherited. It refuses an assertion with no context, a context with a blank purpose or horizon, or two analyses with different contexts sharing one system identifier.
@@ -95,8 +95,8 @@ If two analyses with different contexts produce identical conclusions in every c
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock; page not verified; verified 2026-12-18.
 - S2: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23(98).
 - S3: ISO/IEC/IEEE 42010:2022, Software, systems and enterprise: Architecture description.
-- S4: BCSO-UBSRL RC-2.2 frozen release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, Sigma_to_Z_crosswalk_v2.2.csv, row Σ.B.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv.
 
 ## 24. Known gaps and limitations
 No formal language for stating purpose is chosen, so purposes are free text and two contexts cannot yet be compared automatically.

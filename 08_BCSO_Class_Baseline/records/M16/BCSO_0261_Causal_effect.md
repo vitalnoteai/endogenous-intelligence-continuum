@@ -15,9 +15,9 @@ links:
 # BCSO:0261 Causal effect
 
 ## 1. Identity
-ID BCSO:0261, label Causal effect, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "A contrast between counterfactual outcomes under specified exposures or interventions for a declared population, unit, time, and estimand."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0261, label Causal effect, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A contrast between counterfactual outcomes under specified exposures or interventions for a declared population, unit, time, and estimand."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: the estimand, the true but generally unknown quantity a study aims at. It is not the estimate (BCSO:0262) and not an association. Parent Information content entity fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance is, for example, the 28-day risk difference in death due to bleeding
 - `exposure_levels[]`, `outcome_ref`, `horizon`, `population_or_unit`, `contrast_measure`, `estimand_type` (ATE, ATT, CATE, intention-to-treat, per-protocol, natural direct, natural indirect), `intercurrent_event_strategy`, `scale` (A53), `model_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0260 Counterfactual outcome: the terms of the contrast.
 - moderated by (BCSOR:027) BCSO:0257 Effect modifier: time to treatment for tranexamic acid.
 - mediated by (BCSOR:026) BCSO:0255 Mediator: reduced fibrinolysis and blood loss.
@@ -82,7 +82,7 @@ Not warranted: the class has no numeric parameter; values belong to particular e
 A `CausalEffect` (estimand) object `{exposure_levels[], outcome_ref, horizon, population, contrast_measure, estimand_type, intercurrent_event_strategy, scale, model_ref}`. RT05 refuses an estimate that does not point to a fully specified estimand, and refuses comparisons of estimates whose estimands differ in population, horizon or contrast. RT08 uses the estimand to check that a decision applies the effect to a matching population and horizon. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0261. P018 MechanismMatched requires that an intervention's rationale be linked to a maintained relation with sufficient evidence; a declared causal effect is the natural content of that relation, so it is an indirect input. [authoring judgment]
+No release predicate names BCSO:0261. P018 MechanismMatched requires that an intervention's rationale be linked to a maintained relation with sufficient evidence; a declared causal effect is the natural content of that relation, so it is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `validate_estimand(e)` refuses an effect with fewer than two exposure levels, no outcome horizon, no population or unit, no contrast measure or no intercurrent-event strategy where the profile requires one; refuses to equate an individual and an average effect.
@@ -109,7 +109,7 @@ If decisions and comparisons across studies proved equally reliable when effects
 - S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 3 (starts p. 65). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-BCSOR:001 has part is used for "contrast of" counterfactual outcomes; a dedicated "contrasts" relation would be more exact. The frozen definition does not mention intercurrent events, which ICH E9(R1) treats as a required estimand attribute; profiles should add it.
+BCSOR:001 has part is used for "contrast of" counterfactual outcomes; a dedicated "contrasts" relation would be more exact. The release definition does not mention intercurrent events, which ICH E9(R1) treats as a required estimand attribute; profiles should add it.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

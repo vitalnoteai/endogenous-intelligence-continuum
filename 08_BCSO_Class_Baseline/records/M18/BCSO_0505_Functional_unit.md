@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0505, label Functional unit, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0003 Component, tier 2.
 Release definition (RC-3.0 draft): "The smallest repeated structural unit that independently performs an organ's characteristic function."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A material entity, consistent with the parent Component BCSO:0003: an anatomical structure, repeated many times within an organ. The class is relative to a function, so the same tissue can have different functional units for different functions, which is a property of the definition and not a defect in it. [authoring judgment]

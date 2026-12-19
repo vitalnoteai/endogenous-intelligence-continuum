@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0509, label Scaling relation, module M18 Multiscale, Network & Regime Dynamics, release parent Information content entity (upper level), tier 2.
 Release definition (RC-3.0 draft): "A power-law or other systematic relation between a system quantity and system size or resource level."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a fitted or asserted relation between quantities, with an exponent, a coefficient, a range of validity and an uncertainty. The regularity in nature that it describes is not the relation; the relation is the model object, the same reading used for Attractor BCSO:0500 and Fixed point BCSO:0504. [authoring judgment]

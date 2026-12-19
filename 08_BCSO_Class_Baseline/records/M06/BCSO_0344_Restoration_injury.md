@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0344, label Restoration injury, module M06 Dysfunction & Pathology, release parent BCSO:0343 Injury, tier 1.
 Release definition (RC-3.0 draft): "Harm caused by the rate or manner of restoring a depleted resource or interrupted flow after prolonged deficit."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: an injury whose stressor is the restoring itself. Parent Injury BCSO:0343 fits if "harm" is read as damage produced by a stress beyond tolerance (the restoring flux exceeds what the adapted, depleted tissue tolerates). The definition says "harm", which is broader than damage (field 24). [authoring judgment]

@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0856, label Capacitance, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0048 Capacity, tier 2.
 Release definition (RC-3.0 draft): "A storage property equal to the change in stored quantity per unit change in driving potential, e.g. electrical capacitance or vascular and pulmonary compliance."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality (a disposition-like storage coefficient) of a compartment or element. Parent Capacity BCSO:0048 fits loosely: capacitance is not a maximum but a slope (stored quantity per unit potential); the maximum storable amount is a separate capacity (field 24). [authoring judgment]

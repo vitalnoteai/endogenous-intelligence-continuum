@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0467, label Oscillation, module M14 Temporal Semantics, release parent BCSO:0014 Process, tier 2.
 Release definition (RC-3.0 draft): "A process in which a state variable varies repetitively about a central value, characterised by period, amplitude and oscillation phase."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process. Parent Process fits. Oscillations may be self-sustained (endogenous rhythm), forced by a periodic input, or damped after a perturbation. [authoring judgment]

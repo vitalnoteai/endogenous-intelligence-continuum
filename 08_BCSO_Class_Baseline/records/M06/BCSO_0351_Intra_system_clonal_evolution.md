@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0351, label Intra-system clonal evolution, module M06 Dysfunction & Pathology, release parent BCSO:0081 Pathological process, tier 2.
 Release definition (RC-3.0 draft): "Process of variation and selection among a component's descendants within one system that yields lineages fitter locally at the system's expense."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: Darwinian evolution operating on a lineage of components inside one system rather than on a population of systems. Parent Pathological process fits when local fitness costs the system. [authoring judgment]

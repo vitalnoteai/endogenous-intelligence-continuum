@@ -109,7 +109,7 @@ If experienced clinicians' fast retrieved diagnoses were systematically less acc
 - A39 Model-error allowance: the premature-closure account is one model of how this mode fails, not an established general cause of diagnostic error.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0399.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0399.
 - S2: Elstein AS, Shulman LS and Sprafka SA, 1978, Medical Problem Solving: An Analysis of Clinical Reasoning, Harvard University Press, Cambridge MA; page to confirm.
 - S3: Norman GR and Brooks LR, 1997, The non-analytical basis of clinical reasoning, Advances in Health Sciences Education 2(2):173 to 184.
 - S4: Mamede S, van Gog T, van den Berge K, Rikers RMJP, van Saase JLCM, van Guldener C and Schmidt HG, 2010, Effect of availability bias and reflective reasoning on diagnostic accuracy among internal medicine residents, JAMA 304(11):1198 to 1203.

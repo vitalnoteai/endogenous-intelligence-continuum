@@ -13,9 +13,9 @@ links:
 # BCSO:0023 Transition
 
 ## 1. Identity
-ID BCSO:0023, label Transition, module M02 Function & State, frozen parent Process.
-Frozen definition: "A process by which a system moves from one state or state region to another."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0023, label Transition, module M02 Function & State, RC-3.0 parent Process.
+RC-3.0 definition: "A process by which a system moves from one state or state region to another."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process with a defined origin region and destination region. Parent Process fits. [authoring judgment]
@@ -33,7 +33,7 @@ A process with a defined origin region and destination region. Parent Process fi
 - `from_region`, `to_region`, `interval`, `driver_processes[]`, `reversible` (true, false or unknown).
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - precedes / follows (BCSOR:044) BCSO:0016 System state: the compensated state precedes the decompensated state.
 - mediated by (BCSOR:026) BCSO:0014 Process: continued bleeding drives the transition.
 - maps to (BCSOR:064) BCSO:0287 Regime shift: the phase I to phase II haemorrhage turn is a candidate regime shift.
@@ -91,7 +91,7 @@ If states classified on either side of the declared transition do not differ in 
 ## 23. Source register
 - S1: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier (Philadelphia), ISBN 978-0-323-59712-8 (publisher date June 2020), chapter 24 (circulatory shock); chapter numbers from the publisher's table of contents, page not verified; verified 2026-12-18.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P004.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P004.
 
 ## 24. Known gaps and limitations
 "Irreversible shock" is a clinical-physiological concept whose mechanism is debated; the record cites it at moderate confidence only.

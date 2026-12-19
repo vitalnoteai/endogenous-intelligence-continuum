@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0570, label Silent allosteric modulator, module M20 Pharmacodynamics & Modulation, release parent BCSO:0533 Allosteric modulator.
 Release definition (RC-3.0 draft, Tier 3): "A ligand that binds an allosteric site without changing orthosteric function but blocks other allosteric modulators (neutral allosteric ligand)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a ligand at an allosteric site, defined by a pair of null values (alpha and beta both approximately 1) together with a positive property, occupancy that excludes other modulators. The parent Allosteric modulator BCSO:0533 fits only in the sense of "ligand at an allosteric site", since the agent modulates nothing orthosteric; the tension is recorded in field 24. [authoring judgment]
@@ -114,7 +114,7 @@ If an agent classified silent were shown to shift an orthosteric concentration-r
 - S4: Kenakin T, 2011, Functional selectivity and biased receptor signaling, Journal of Pharmacology and Experimental Therapeutics 336(2):296 to 302; cited for pathway-dependent classification; pages not independently verified.
 - S5: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58; cited for the competitive analysis applied here at the allosteric site.
 - S6: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006 and P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the parent Allosteric modulator BCSO:0533 is strained, because this agent modulates no orthosteric function; it is a ligand at an allosteric site whose only functional consequence is on other ligands. "Allosteric site ligand" would be a better parent, and the release has no such class. Second finding: the definition's "without changing orthosteric function" is a null with no required resolution, so it is satisfiable by a poorly powered assay; A34 and the required detectable effect size carry that here. Third: the definition does not mention probe dependence, although silence against one probe does not entail silence against another, and Probe dependence BCSO:0569 in the same module says exactly that; the record requires at least two probes, which is stricter than the definition. Fourth: no relation in this release expresses "competes for the same site as", which is the whole mechanism of this class; the two BCSOR:043 interacts with links to BCSO:0555 and BCSO:0545 are the nearest available and lose the site information, which has to be recovered from field 6 and the attributes.

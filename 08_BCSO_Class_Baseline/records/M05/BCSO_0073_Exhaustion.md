@@ -14,9 +14,9 @@ links:
 # BCSO:0073 Exhaustion
 
 ## 1. Identity
-ID BCSO:0073, label Exhaustion, module M05 Stress, Adaptation & Compensation, frozen parent System state.
-Frozen definition: "Condition of critically reduced accessible resource or reserve after sustained consumption or stress."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0073, label Exhaustion, module M05 Stress, Adaptation & Compensation, RC-3.0 parent System state.
+RC-3.0 definition: "Condition of critically reduced accessible resource or reserve after sustained consumption or stress."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed system state: reserve or resource at or below a critical floor, reached by depletion. Parent System state fits. [authoring judgment]
@@ -36,7 +36,7 @@ A time-indexed system state: reserve or resource at or below a critical floor, r
 - `reserve_ref`, `floor` with unit, `current_value`, `consumption_history`, `time` (A02), `reversibility`.
 
 ## 6. Connections
-- is_a System state (frozen parent, in M02 as BCSO:0016).
+- is_a System state (release parent, in M02 as BCSO:0016).
 - has state variable (BCSOR:007) BCSO:0050 Reserve capacity: critically low accessible reserve.
 - follows (BCSOR:044) BCSO:0055 Consumption: hours of high catecholamine and vasopressin output.
 - moderated by (BCSOR:027) BCSO:0056 Replenishment: with ongoing bleeding and no transfusion, replenishment cannot keep up.
@@ -77,7 +77,7 @@ Exhausted(t) iff R_accessible(t) ≤ R_floor, with dR/dt = −consumption(t) + r
 A state flag per reserve from a stock model. It supplies ReserveBelowFloor to P003 StrainedCompensation [S5, high]. RT04 holds the stock; RT05 raises the flag; when effort markers fall while function falls, RT05 returns UNKNOWN between exhaustion and reflex withdrawal until a discriminating observation (duration, volume response) is available (A12). [authoring judgment]
 
 ## 18. Predicate roles
-- P003 StrainedCompensation(Z_t, Profile): this class supplies the ReserveBelowFloor disjunct; P003 names BCSO:0073 in its frozen source [S5, high].
+- P003 StrainedCompensation(Z_t, Profile): this class supplies the ReserveBelowFloor disjunct; P003 names BCSO:0073 in its release source [S5, high].
 - P004 Decompensated lists "exhausted" among the ways compensation fails, so exhaustion is an input there [S5, high].
 
 ## 19. Executable check
@@ -100,11 +100,11 @@ If states labelled exhaustion recovered fully within minutes of a fluid bolus, t
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock, progressive and irreversible shock (chapter/page not verified); verified 2026-12-18.
 - S3: Vincent JL and De Backer D, 2013, Circulatory shock, New England Journal of Medicine 369(18).
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P003, P004.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P003, P004.
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S1 (Landry and Oliver 2001) reports that restoring vasopressin raises pressure by about 25 to 50 mmHg and potentiates noradrenaline, but does not state that it reduces catecholamine requirement; field 13 corrected.
-No bedside measure of accessible reserve exists; exhaustion is inferred. The phase II reflex and true exhaustion produce similar effort signatures, which the frozen predicates do not separate.
+No bedside measure of accessible reserve exists; exhaustion is inferred. The phase II reflex and true exhaustion produce similar effort signatures, which the release predicates do not separate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

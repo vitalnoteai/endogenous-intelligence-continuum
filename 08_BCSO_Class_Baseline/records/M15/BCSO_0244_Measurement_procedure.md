@@ -14,9 +14,9 @@ links:
 # BCSO:0244 Measurement procedure
 
 ## 1. Identity
-ID BCSO:0244, label Measurement procedure, module M15 Measurement, Quantity & Data Semantics, frozen parent Plan specification.
-Frozen definition: "A specified method, protocol, algorithm, instrument configuration, or operational procedure used to produce a measurement."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0244, label Measurement procedure, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Plan specification.
+RC-3.0 definition: "A specified method, protocol, algorithm, instrument configuration, or operational procedure used to produce a measurement."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A plan specification: a directive information entity that prescribes how measurement acts are carried out. Parent fits. It is realized in measurement acts, but it is not itself an act. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is "oscillometric non-invasive blood pressure, upper arm, adult cuff
 - `procedure_id`, `version` (A35), `observable_property_ref`, `method_principle`, `instrument_or_algorithm_ref`, `specimen_or_site`, `operating_conditions`, `measuring_interval`, `uncertainty_profile_ref`, `detection_limits_ref`, `calibration_requirements`, `known_interferences[]`.
 
 ## 6. Connections
-- is_a Plan specification (frozen parent, upper level).
+- is_a Plan specification (release parent, upper level).
 - has calibration state (BCSOR:083) BCSO:0248 Calibration state: the arterial transducer must be zeroed and levelled; the blood gas analyser runs scheduled calibrations.
 - has uncertainty (BCSOR:032) BCSO:0245 Measurement uncertainty: the procedure's uncertainty budget under stated conditions.
 - constrained by (BCSOR:018) BCSO:0246 Detection limit: the analyser's lower and upper reportable limits.
@@ -80,7 +80,7 @@ A procedure π defines an observation map h_π: x → (v, U), with characteristi
 A versioned `MeasurementProcedure` entry resolved by RT03 (ontology and profile resolver). Every measurement record references a procedure version, and RT12 can replay interpretation against the procedure version in force (A35). RT05 (semantic validator) refuses comparison or trending across procedures without a declared agreement or conversion. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a measurement procedure as an argument; procedures shape the evidence that P006 later judges.
+Not warranted: no release UBSRL predicate takes a measurement procedure as an argument; procedures shape the evidence that P006 later judges.
 
 ## 19. Executable check
 `validate_procedure_use(m)` refuses a measurement whose procedure has no version, refuses a result reported outside the procedure's measuring interval as an exact value, and refuses a trend across two procedures with no declared agreement.
@@ -109,7 +109,7 @@ If cuff and arterial-line pressures, or point-of-care and laboratory lactates, a
 - S8: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 
 ## 24. Known gaps and limitations
-The frozen parent Plan specification excludes the realized instrument configuration from being a material thing, though the definition lists "instrument configuration"; the record treats it as the specification of a configuration. The Surviving Sepsis recommendation is for septic shock, not haemorrhage; the record uses it only for the procedural point. The relation set lacks a "has interference" or "agrees with" relation for method comparison.
+The release parent Plan specification excludes the realized instrument configuration from being a material thing, though the definition lists "instrument configuration"; the record treats it as the specification of a configuration. The Surviving Sepsis recommendation is for septic shock, not haemorrhage; the record uses it only for the procedural point. The relation set lacks a "has interference" or "agrees with" relation for method comparison.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

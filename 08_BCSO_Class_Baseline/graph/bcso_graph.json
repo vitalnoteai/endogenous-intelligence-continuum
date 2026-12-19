@@ -1,9 +1,10 @@
 {
-  "description": "BCSO development-layer connection graph generated from records/. Non-normative; frozen RC-2.2 plus the RC-3.0 draft layer in release_rc3/.",
-  "frozen_core": "BCSO-UBSRL-RC-2.2",
-  "release_layer": "RC-3.0-draft",
+  "description": "BCSO development-layer connection graph generated from records/. Non-normative; built over the canonical RC-3.0 release in release/RC-3.0/.",
+  "release": "BCSO-UBSRL-RC-3.0",
+  "supersedes": "BCSO-UBSRL-RC-2.2 (archived in archive/RC-2.2/)",
+  "release_layer": "RC-3.0",
   "node_count": 880,
-  "edge_count": 5275,
+  "edge_count": 5281,
   "nodes": [
     {
       "id": "BCSO:0001",
@@ -1753,9 +1754,9 @@
     },
     {
       "id": "BCSO:0156",
-      "label": "Stabilization",
+      "label": "Stabilized state",
       "module": "M10",
-      "record": "records/M10/BCSO_0156_Stabilization.md"
+      "record": "records/M10/BCSO_0156_Stabilized_state.md"
     },
     {
       "id": "BCSO:0157",
@@ -5289,24 +5290,18 @@
   "upper_level_parents": [
     "UPPER:Adaptive process",
     "UPPER:Control process",
-    "UPPER:Control relation",
     "UPPER:Dependent continuant",
     "UPPER:Dependent continuant or process",
     "UPPER:Disposition",
     "UPPER:Entity",
     "UPPER:Entity aggregate",
     "UPPER:Entity or process",
-    "UPPER:Entity or quality",
-    "UPPER:Entity, process, or relation",
     "UPPER:Event",
     "UPPER:Functional entity",
     "UPPER:Information content entity",
     "UPPER:Information flow",
     "UPPER:Information-bearing entity",
-    "UPPER:Observation",
     "UPPER:Occurrent",
-    "UPPER:Outcome",
-    "UPPER:Pathological state or health state",
     "UPPER:Plan specification",
     "UPPER:Planned process",
     "UPPER:Process aggregate",
@@ -5320,9 +5315,7 @@
     "UPPER:System quality",
     "UPPER:System role",
     "UPPER:System state specification",
-    "UPPER:Target state specification",
     "UPPER:Temporal boundary",
-    "UPPER:Temporal quality",
     "UPPER:Temporal specification"
   ],
   "edges": [
@@ -5664,7 +5657,7 @@
       "relation": "BCSOR:064",
       "relation_label": "maps to",
       "target": "BCSO:0276",
-      "note": "maps to: a hierarchy level corresponds to a scale"
+      "note": "maps to: a hierarchy level is the organizational dimension of a scale"
     },
     {
       "source": "BCSO:0010",
@@ -7037,7 +7030,7 @@
       "relation": "BCSOR:008",
       "relation_label": "has target",
       "target": "BCSO:0020",
-      "note": "has target: the frozen definition names viable bounds as what is maintained"
+      "note": "has target: the release definition names viable bounds as what is maintained"
     },
     {
       "source": "BCSO:0039",
@@ -7650,7 +7643,7 @@
     {
       "source": "BCSO:0046",
       "relation": "is_a",
-      "target": "UPPER:Entity",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -8466,7 +8459,7 @@
     {
       "source": "BCSO:0062",
       "relation": "is_a",
-      "target": "UPPER:Entity or process",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -8936,15 +8929,8 @@
     {
       "source": "BCSO:0075",
       "relation": "is_a",
-      "target": "BCSO:0014",
-      "note": "registry parent"
-    },
-    {
-      "source": "BCSO:0075",
-      "relation": "BCSOR:044",
-      "relation_label": "precedes / follows",
       "target": "BCSO:0064",
-      "note": "follows: maladaptation follows an adaptation that no longer fits"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0075",
@@ -9785,7 +9771,7 @@
     {
       "source": "BCSO:0080",
       "relation": "is_a",
-      "target": "BCSO:0016",
+      "target": "BCSO:0078",
       "note": "registry parent"
     },
     {
@@ -9887,7 +9873,7 @@
     {
       "source": "BCSO:0083",
       "relation": "is_a",
-      "target": "UPPER:Entity or process",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -9914,7 +9900,7 @@
     {
       "source": "BCSO:0084",
       "relation": "is_a",
-      "target": "UPPER:Entity or quality",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -9975,7 +9961,7 @@
     {
       "source": "BCSO:0086",
       "relation": "is_a",
-      "target": "UPPER:Entity or process",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -10193,7 +10179,14 @@
       "relation": "BCSOR:064",
       "relation_label": "maps to",
       "target": "BCSO:0170",
-      "note": "maps to: when it arises from an intervention, secondary dysfunction is recorded as a complication"
+      "note": "maps to: when the harm arises from the primary condition or from its interaction with an intervention, the same realized harm is recorded as a complication"
+    },
+    {
+      "source": "BCSO:0093",
+      "relation": "BCSOR:064",
+      "relation_label": "maps to",
+      "target": "BCSO:0149",
+      "note": "maps to: when an intervention is the declared cause, the same realized harm is recorded as an adverse effect"
     },
     {
       "source": "BCSO:0094",
@@ -10240,7 +10233,7 @@
       "relation": "BCSOR:111",
       "relation_label": "inhibits / inhibited by",
       "target": "BCSO:0048",
-      "note": "inhibits: damage reduces the capacity of the component to realize its function"
+      "note": "inhibits: where it is not functionally silent, damage reduces the capacity of the component to realize its function"
     },
     {
       "source": "BCSO:0342",
@@ -11275,7 +11268,7 @@
     {
       "source": "BCSO:0098",
       "relation": "is_a",
-      "target": "UPPER:Observation",
+      "target": "BCSO:0096",
       "note": "registry parent"
     },
     {
@@ -14336,7 +14329,7 @@
       "relation": "BCSOR:052",
       "relation_label": "reduces recurrence risk",
       "target": "BCSO:0163",
-      "note": "reduces recurrence risk: when the event has happened before, prevention lowers its recurrence risk"
+      "note": "reduces recurrence risk: a recurrence is one future dysfunction prevention can be aimed at, through the subclass that now holds that scope"
     },
     {
       "source": "BCSO:0134",
@@ -14533,7 +14526,7 @@
     {
       "source": "BCSO:0139",
       "relation": "is_a",
-      "target": "UPPER:Entity, process, or relation",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -14642,7 +14635,7 @@
     {
       "source": "BCSO:0142",
       "relation": "is_a",
-      "target": "UPPER:Temporal specification",
+      "target": "BCSO:0222",
       "note": "registry parent"
     },
     {
@@ -16390,7 +16383,7 @@
     {
       "source": "BCSO:0148",
       "relation": "is_a",
-      "target": "UPPER:Observation",
+      "target": "BCSO:0096",
       "note": "registry parent"
     },
     {
@@ -16420,13 +16413,6 @@
       "relation_label": "has uncertainty",
       "target": "BCSO:0104",
       "note": "has uncertainty: the observed change carries measurement and attribution uncertainty"
-    },
-    {
-      "source": "BCSO:0148",
-      "relation": "BCSOR:060",
-      "relation_label": "recorded in",
-      "target": "BCSO:0096",
-      "note": "recorded in: the observed response is written to an observation record with time and procedure"
     },
     {
       "source": "BCSO:0149",
@@ -16610,7 +16596,7 @@
       "relation": "BCSOR:044",
       "relation_label": "precedes / follows",
       "target": "BCSO:0155",
-      "note": "follows: stabilization is declared after prespecified deterioration has ceased"
+      "note": "follows: the stabilized state is declared after prespecified deterioration has ceased"
     },
     {
       "source": "BCSO:0156",
@@ -16631,7 +16617,7 @@
       "relation": "BCSOR:026",
       "relation_label": "mediated by",
       "target": "BCSO:0136",
-      "note": "mediated by: stabilization is often achieved and held by supportive intervention"
+      "note": "mediated by: the stabilized state is often achieved and held by supportive intervention"
     },
     {
       "source": "BCSO:0157",
@@ -16725,7 +16711,7 @@
     {
       "source": "BCSO:0159",
       "relation": "is_a",
-      "target": "BCSO:0014",
+      "target": "BCSO:0133",
       "note": "registry parent"
     },
     {
@@ -17060,7 +17046,7 @@
       "relation": "BCSOR:051",
       "relation_label": "recurs after",
       "target": "BCSO:0158",
-      "note": "recurs after: relapse follows a period of remission or improvement"
+      "note": "recurs after: relapse follows a period meeting declared remission or recovery criteria"
     },
     {
       "source": "BCSO:0168",
@@ -17135,7 +17121,7 @@
       "relation": "BCSOR:044",
       "relation_label": "precedes / follows",
       "target": "BCSO:0133",
-      "note": "follows: a complication can arise after an intervention"
+      "note": "follows: a complication can arise after an intervention that interacted with the primary condition"
     },
     {
       "source": "BCSO:0170",
@@ -17983,7 +17969,7 @@
       "relation": "BCSOR:066",
       "relation_label": "has boundary condition",
       "target": "BCSO:0213",
-      "note": "the explicitly modeled emergency rules are the invariant's declared boundary conditions"
+      "note": "the declared emergency modes are the invariant's boundary conditions"
     },
     {
       "source": "BCSO:0181",
@@ -18050,7 +18036,7 @@
     {
       "source": "BCSO:0183",
       "relation": "is_a",
-      "target": "UPPER:Control relation",
+      "target": "BCSO:0116",
       "note": "registry parent"
     },
     {
@@ -18879,7 +18865,7 @@
     {
       "source": "BCSO:0188",
       "relation": "is_a",
-      "target": "UPPER:Pathological state or health state",
+      "target": "BCSO:0016",
       "note": "registry parent"
     },
     {
@@ -19043,7 +19029,7 @@
     {
       "source": "BCSO:0192",
       "relation": "is_a",
-      "target": "UPPER:Target state specification",
+      "target": "UPPER:System state specification",
       "note": "registry parent"
     },
     {
@@ -19536,15 +19522,8 @@
     {
       "source": "BCSO:0203",
       "relation": "is_a",
-      "target": "UPPER:Outcome",
-      "note": "registry parent"
-    },
-    {
-      "source": "BCSO:0203",
-      "relation": "BCSOR:064",
-      "relation_label": "maps to",
       "target": "BCSO:0233",
-      "note": "maps to: a payment outcome is a realized outcome of the adjudication process"
+      "note": "registry parent"
     },
     {
       "source": "BCSO:0203",
@@ -20318,6 +20297,13 @@
       "note": "has counterexample: cases where the target's intervention response departed from the source mechanism"
     },
     {
+      "source": "BCSO:0217",
+      "relation": "BCSOR:100",
+      "relation_label": "supported by safety case",
+      "target": "BCSO:0300",
+      "note": "supported by safety case: the evidence-backed safety argument a TM4 use of the mapping requires"
+    },
+    {
       "source": "BCSO:0218",
       "relation": "is_a",
       "target": "BCSO:0109",
@@ -20611,7 +20597,7 @@
     {
       "source": "BCSO:0228",
       "relation": "is_a",
-      "target": "UPPER:Temporal quality",
+      "target": "UPPER:Quality",
       "note": "registry parent"
     },
     {
@@ -21250,7 +21236,7 @@
     {
       "source": "BCSO:0238",
       "relation": "is_a",
-      "target": "UPPER:Entity",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21840,7 +21826,7 @@
     {
       "source": "BCSO:0252",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21872,9 +21858,16 @@
       "note": "starts at: the exposure has a declared time zero (onset) from which follow-up and eligibility are aligned"
     },
     {
+      "source": "BCSO:0252",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the exposure role is borne by a causal variable, which stays the bearer type"
+    },
+    {
       "source": "BCSO:0253",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21899,9 +21892,16 @@
       "note": "the outcome variable's definition, measure and timing are fixed in advance by an outcome specification"
     },
     {
+      "source": "BCSO:0253",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the outcome role is borne by a causal variable, which stays the bearer type"
+    },
+    {
       "source": "BCSO:0254",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21933,9 +21933,16 @@
       "note": "left unadjusted, a confounder contributes systematic bias to the crude exposure-outcome association"
     },
     {
+      "source": "BCSO:0254",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the confounder role is borne by a causal variable, which stays the bearer type"
+    },
+    {
       "source": "BCSO:0255",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21960,9 +21967,16 @@
       "note": "part of: a mediator is a step within the mechanism through which the exposure acts"
     },
     {
+      "source": "BCSO:0255",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the mediator role is borne by a causal variable, which stays the bearer type"
+    },
+    {
       "source": "BCSO:0256",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -21987,9 +22001,16 @@
       "note": "a collider bears the selection-variable role when inclusion or observation is conditioned on it"
     },
     {
+      "source": "BCSO:0256",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the collider role is borne by a causal variable, which stays the bearer type"
+    },
+    {
       "source": "BCSO:0257",
       "relation": "is_a",
-      "target": "BCSO:0251",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -22005,6 +22026,13 @@
       "relation_label": "valid at scale",
       "target": "BCSO:0276",
       "note": "effect modification is asserted at a declared scale (individual, subgroup or population), since heterogeneity at one level need not appear at another"
+    },
+    {
+      "source": "BCSO:0257",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0251",
+      "note": "role of: the effect-modifier role is borne by a causal variable, which stays the bearer type"
     },
     {
       "source": "BCSO:0258",
@@ -24605,7 +24633,7 @@
     {
       "source": "BCSO:0288",
       "relation": "is_a",
-      "target": "UPPER:Entity or process",
+      "target": "UPPER:Disposition",
       "note": "registry parent"
     },
     {
@@ -24721,7 +24749,7 @@
     {
       "source": "BCSO:0291",
       "relation": "is_a",
-      "target": "BCSO:0172",
+      "target": "BCSO:0173",
       "note": "registry parent"
     },
     {
@@ -24744,6 +24772,13 @@
       "relation_label": "constrained by",
       "target": "BCSO:0292",
       "note": "constrained by: what the actor can do is bounded by the system's attack surface"
+    },
+    {
+      "source": "BCSO:0291",
+      "relation": "BCSOR:110",
+      "relation_label": "bears role / role of",
+      "target": "BCSO:0172",
+      "note": "role of: the agent that bears the threat actor role toward the focal system"
     },
     {
       "source": "BCSO:0292",
@@ -24802,7 +24837,7 @@
     {
       "source": "BCSO:0294",
       "relation": "is_a",
-      "target": "BCSO:0064",
+      "target": "BCSO:0014",
       "note": "registry parent"
     },
     {

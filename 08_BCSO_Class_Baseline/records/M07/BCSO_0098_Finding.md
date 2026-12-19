@@ -2,7 +2,7 @@
 id: BCSO:0098
 label: Finding
 module: M07
-parent: Observation
+parent: BCSO:0096
 constraints: A03, A10
 predicates: none
 links:
@@ -14,16 +14,16 @@ links:
 # BCSO:0098 Finding
 
 ## 1. Identity
-ID BCSO:0098, label Finding, module M07 Observation & Evidence, frozen parent Observation.
-Frozen definition: "An interpreted observation judged relevant to assessment, diagnosis, monitoring, or decision-making."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0098, label Finding, module M07 Observation & Evidence, RC-3.0 parent Observation record (BCSO:0096).
+RC-3.0 definition: "An interpreted observation judged relevant to assessment, diagnosis, monitoring, or decision-making."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact: an interpretation plus a relevance judgement attached to one or more observations. The frozen parent "Observation" is not a BCSO class; the nearest classes are Observation record BCSO:0096 and Observation act BCSO:0236. Read as an information artifact, the parent is best taken as Observation record. [authoring judgment]
+An information artifact: an interpretation plus a relevance judgement attached to one or more observations. The RC-3.0 parent Observation record (BCSO:0096) is itself an information artifact, so the type is settled: a finding is a record, not the act of observing (BCSO:0236). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance says what an observation means and that it matters for a task: "postural pulse increment of 32 beats/min, consistent with large-volume blood loss". The raw value alone is not a finding.
-- Observation record BCSO:0096: carries the result; a finding adds interpretation and relevance. Test: could the statement be wrong without the recorded value being wrong? If yes, it is a finding.
+- Observation record BCSO:0096: the parent, which carries the result; a finding adds interpretation and relevance. Test: could the statement be wrong without the recorded value being wrong? If yes, it is a finding.
 - Manifestation BCSO:0095: the feature in the patient; the finding is a judgement about it.
 - Indicator BCSO:0099: a variable or pattern used as evidence in general; a finding is a particular interpreted instance.
 - Evidence item BCSO:0100: a finding becomes an evidence item when offered for or against a named proposition.
@@ -39,12 +39,12 @@ An instance says what an observation means and that it matters for a task: "post
 - `observations[]` (record references), `interpretation`, `relevance_to` (task or question, BCSO:0118 where diagnostic), `presence` (present, absent, uncertain; a pertinent negative is a finding), `interpreter`, `time` (A02), `provenance_ref`.
 
 ## 6. Connections
-- is_a Observation (frozen parent, not a BCSO class; see field 24).
+- is_a BCSO:0096 Observation record (RC-3.0 parent): the finding is the interpreted, relevance-judged form of what the record carries.
 - evidence for (BCSOR:029) BCSO:0113 Hypothesis: a postural pulse rise supports the hypothesis of significant hypovolaemia.
 - updates belief in (BCSOR:034) BCSO:0115 Differential set: a positive FAST examination shifts belief toward intra-abdominal haemorrhage and away from other causes of shock.
 - recorded in (BCSOR:060) BCSO:0196 Clinical documentation: findings enter the note and handoff.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: which records were interpreted, by whom, when.
-- Incoming: Sign BCSO:0189 and Symptom BCSO:0190 are subclasses (frozen parents).
+- Incoming: Sign BCSO:0189 and Symptom BCSO:0190 are subclasses (release parents).
 
 ## 7. Domain profile bindings
 In a SNOMED CT profile the top concept 404684003 |Clinical finding (finding)| and its descendants cover clinical findings, for example 3424008 |Tachycardia (finding)| [S1, high].
@@ -81,7 +81,7 @@ A finding is a tuple (O, φ, q, ρ) where O is a set of observation records, φ 
 A `Finding` assertion in RT06 (event-sourced state store) that cites its observation records and interpreter. RT05 (semantic validator) refuses a finding with no cited observation, and keeps the finding separate from the hypothesis it supports (A10). RT08 (planner) reads findings with their likelihood ratios to rank diagnostic actions. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Finding. P017 ReassessmentRequired reopens the differential on "material new evidence", which often arrives as a finding, so the class is an indirect input. [authoring judgment]
+No release predicate names Finding. P017 ReassessmentRequired reopens the differential on "material new evidence", which often arrives as a finding, so the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `validate_finding(f)` refuses a finding with no cited observation record, refuses one with no relevance target, and refuses to record an absent finding by omission: an absent finding must be stated as presence = absent, otherwise it stays UNKNOWN (A12).
@@ -104,7 +104,7 @@ If a finding's interpretation is contradicted by a reference standard at a rate 
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock and abdominal trauma chapters (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Observation" is not a BCSO class and not one of the upper-level labels used elsewhere; it may be meant as Observation record BCSO:0096 (information artifact) or Observation act BCSO:0236 (process), and the two readings give different types. Observed response BCSO:0148 has the same parent. The frozen relation set has no "interprets" or "derived from" relation from a finding to its observation records, so this record uses has provenance as the nearest link. BCSOR:029 and BCSOR:030 take a proposition or hypothesis as target, which fits; but a finding that is relevant to monitoring rather than diagnosis has no clean target.
+RC-3.0 C025 replaced the parent "Observation", which was not a BCSO class and could be read either as the record or as the act, with Observation record (BCSO:0096), and did the same for Observed response BCSO:0148, so the type ambiguity this record worked around is resolved in the release. The relation set has no "interprets" or "derived from" relation from a finding to its observation records, so this record uses has provenance as the nearest link. BCSOR:029 and BCSOR:030 take a proposition or hypothesis as target, which fits; but a finding that is relevant to monitoring rather than diagnosis has no clean target.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

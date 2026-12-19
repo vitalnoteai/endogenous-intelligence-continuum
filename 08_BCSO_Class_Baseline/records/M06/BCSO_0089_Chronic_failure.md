@@ -13,17 +13,17 @@ links:
 # BCSO:0089 Chronic failure
 
 ## 1. Identity
-ID BCSO:0089, label Chronic failure, module M06 Dysfunction & Pathology, frozen parent Failure mode.
-Frozen definition: "Persistent failure state extending across a domain-defined interval, often with adaptation or compensation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0089, label Chronic failure, module M06 Dysfunction & Pathology, RC-3.0 parent Failure mode.
+RC-3.0 definition: "A failure mode in which the failure state persists across a domain-defined interval, often with adaptation or compensation."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A persistent failure state. The definition says "state", while the frozen parent Failure mode is an information entity; the class fits the parent only as a catalogued type. [authoring judgment]
+An information content entity, by inheritance from Failure mode BCSO:0079: the manner of failing distinguished by a failure state that persists across a domain-defined interval. RC-3.0 states this in the definition, so the class is the mode and the persisting failure state in a particular patient or item is an occurrence that the mode describes. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the failure, the domain-defined interval and evidence of persistence across it. Chronic heart failure with reduced ejection fraction; chronic kidney disease (abnormality of kidney structure or function present for more than 3 months).
 - Acute failure BCSO:0088: rapid onset. Chronic is about persistence; acute-on-chronic failure is both.
-- Residual dysfunction BCSO:0094: what remains after the primary process stabilizes. A residual dysfunction becomes chronic once it outlasts the interval.
+- Residual dysfunction BCSO:0094: the dysfunction state persisting after the primary process stabilizes. That state is described by this mode once it outlasts the domain-defined interval; the state stays BCSO:0094 and the mode stays here.
 - Compensation BCSO:0065 and Adaptation BCSO:0064: chronic failure often carries both; neither makes it resolved (A07).
 - Pathological state BCSO:0080: broader; chronic failure is a persistent failure of a requirement or function.
 
@@ -36,7 +36,7 @@ An instance names the failure, the domain-defined interval and evidence of persi
 - `failure_ref`, `interval_definition`, `first_documented`, `persistence_evidence[]`, `compensation_refs[]`, `adaptation_refs[]`, `stage` or severity.
 
 ## 6. Connections
-- is_a Failure mode (frozen parent, BCSO:0079 in this module).
+- is_a Failure mode (release parent, BCSO:0079 in this module).
 - persists for (BCSOR:070) BCSO:0222 Duration: for chronic kidney disease, more than 3 months.
 - depletes (BCSOR:023) BCSO:0050 Reserve capacity: chronic heart failure leaves less cardiac reserve to compensate for blood loss.
 - contributes to (BCSOR:025) BCSO:0074 Decompensation: acute-on-chronic decompensation under a new stressor such as haemorrhage or infection.
@@ -76,7 +76,7 @@ Chronic(f) ≡ ∀ t ∈ [t_0, t_0 + T_dom]: Fail(f, t), where T_dom is the doma
 A persistence qualifier on a failure assertion, computed by RT11 from repeated measurements across the domain interval. RT05 refuses "chronic" with a single measurement; P002 evaluation keeps the deficit open when the chronic failure is compensated (A07). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Chronic failure. A compensated chronic failure satisfies P002 Compensated, and lowered reserve feeds P005 ReserveAdequate [S5, high]. [authoring judgment]
+No release predicate names Chronic failure. A compensated chronic failure satisfies P002 Compensated, and lowered reserve feeds P005 ReserveAdequate [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a chronic label with fewer than two measurements spanning the domain interval, refuses a "stable, therefore healthy" inference while compensation is active, and refuses a chronic label when the domain interval is undeclared.
@@ -99,10 +99,10 @@ If the failure labelled chronic resolves fully within the domain interval withou
 - S2: McDonagh TA et al., 2021, 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 42(36).
 - S3: Hall JE and Hall ME, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, published June 2020, ISBN 978-0-323-59712-8, chapter 22, Cardiac Failure (page not verified); verified 2026-12-18.
 - S4: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter and geriatric trauma chapter (chapter/page not verified); verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002 and P005.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002 and P005.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition says "failure state", the parent Failure mode is an information entity; see BCSO:0079 field 24. "Often with adaptation or compensation" is descriptive, not a condition, so it is not treated as necessary.
+RC-3.0 C032 reworded this definition as "a failure mode in which" the failure state persists, so the class is now a description and the persisting state it describes is kept separate; the same rewording was applied to the sibling modes under Failure mode BCSO:0079. "Often with adaptation or compensation" is still descriptive, not a condition, so it is not treated as necessary.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

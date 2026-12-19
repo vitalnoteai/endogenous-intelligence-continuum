@@ -18,10 +18,10 @@ links:
 ## 1. Identity
 ID BCSO:0308, label Cognitive function, module M02 Function & State, release parent BCSO:0013 Function, tier 2.
 Release definition (RC-3.0 draft): "A function realized by acquiring, transforming, storing, retrieving or using information to guide behaviour, e.g. perceiving, learning, remembering, attending, deciding."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
-A function, that is a realizable disposition of a system to produce a process of a certain kind, consistent with the frozen parent Function BCSO:0013. It is not the process (which is Process BCSO:0014), not the achieved level (Functional performance BCSO:0025), and not the measured score (Indicator BCSO:0099). [authoring judgment]
+A function, that is a realizable disposition of a system to produce a process of a certain kind, consistent with the release parent Function BCSO:0013. It is not the process (which is Process BCSO:0014), not the achieved level (Functional performance BCSO:0025), and not the measured score (Indicator BCSO:0099). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the bearer (a person, or a declared information-processing system), the domain (attention, memory, language, executive control, visuospatial processing, social cognition), the reference against which it is judged, and the processes that realize it. Perceiving, learning, remembering, attending and deciding are instances by definition.

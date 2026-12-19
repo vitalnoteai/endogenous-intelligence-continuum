@@ -13,9 +13,9 @@ links:
 # BCSO:0035 Negative feedback
 
 ## 1. Identity
-ID BCSO:0035, label Negative feedback, module M03 Regulation & Control, frozen parent Feedback (BCSO:0034).
-Frozen definition: "Feedback whose action tends to reduce deviation from a target or constraint region."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0035, label Negative feedback, module M03 Regulation & Control, RC-3.0 parent Feedback (BCSO:0034).
+RC-3.0 definition: "Feedback whose action tends to reduce deviation from a target or constraint region."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A feedback flow with corrective sign. Parent Feedback fits. [authoring judgment]
@@ -33,7 +33,7 @@ A feedback flow with corrective sign. Parent Feedback fits. [authoring judgment]
 - As Feedback, plus `loop_gain` and `operating_range` over which the sign holds.
 
 ## 6. Connections
-- is_a BCSO:0034 Feedback (frozen parent).
+- is_a BCSO:0034 Feedback (release parent).
 - contributes to (BCSOR:025) BCSO:0043 Stability: corrective loops keep pressure bounded.
 - maps to (BCSOR:064) BCSO:0039 Homeostatic regulation: the baroreflex is the mechanism of short-term pressure homeostasis.
 - constrained by (BCSOR:018) BCSO:0072 Saturation: correction stops when effectors are maximal.
@@ -72,7 +72,7 @@ Closed-loop sensitivity S = 1 / (1 + L), with loop gain L > 0 at the frequencies
 A loop object with sign −1 and gain, from which the runtime computes expected residual error. RT05 marks a loop as non-corrective when effector saturation predicates are true, so its output no longer counts as protection. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Negative feedback; P002 Compensated's CompensationActive term is usually realized by negative-feedback loops but reads compensation classes in M05.
+Not warranted: no release predicate names Negative feedback; P002 Compensated's CompensationActive term is usually realized by negative-feedback loops but reads compensation classes in M05.
 
 ## 19. Executable check
 `loop_sign(perturbation, response)` classifies a loop as negative only if the response reduces the deviation. It refuses classification without a declared operating range.

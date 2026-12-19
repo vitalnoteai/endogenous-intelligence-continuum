@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0367, label Predictive indicator, module M07 Observation & Evidence, release parent BCSO:0099 Indicator, tier 2.
 Release definition (RC-3.0 draft): "An indicator whose value predicts differential response to a specific intervention, as distinct from prognosis."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An indicator (a measured or derived quantity with an interpretive role) whose role is fixed by an intervention. Parent Indicator fits. Predictive status is intervention-specific: a marker is predictive for one drug and not another. [authoring judgment]

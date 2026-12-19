@@ -14,9 +14,9 @@ links:
 # BCSO:0165 Recovery criterion
 
 ## 1. Identity
-ID BCSO:0165, label Recovery criterion, module M10 Response, Recovery & Prevention, frozen parent Information content entity.
-Frozen definition: "Defined condition used to determine whether recovery has been achieved for a stated function and horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0165, label Recovery criterion, module M10 Response, Recovery & Prevention, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Defined condition used to determine whether recovery has been achieved for a stated function and horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a rule over states, written in advance. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names a function, a set of conditions on state variables, and a hori
 - `function_ref`, `conditions[]` (variable, comparator, threshold, unit), `horizon_ref`, `burden_condition` (A23), `residual_deficit_limit`, `profile_ref`, `version`, `author`, `source`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0167 Recovery horizon.
 - has state variable (BCSOR:007) BCSO:0017 State variable: lactate, base deficit, MAP, urine output, haemoglobin.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: adult trauma critical care.
@@ -80,7 +80,7 @@ C_rec = (f, Φ, H): function f, a conjunction Φ = ∧_i φ_i(x_i(t)) of conditi
 A versioned `RecoveryCriterion` rule in the domain profile, resolved by RT03 (ontology and profile resolver) and evaluated by RT05 (semantic validator) over the state history held by RT06 (event-sourced state store). RT05 refuses criteria that reference undeclared variables or omit units, and evaluates P009's RecoveryCriteriaMet term from it [S4, high] [S5, high]. [authoring judgment]
 
 ## 18. Predicate roles
-- P009 Recovered(Z_[t:t+H], Profile): this class supplies the RecoveryCriteriaMet conjunct and P009 names BCSO:0165 in its frozen source [S5, high]. The horizon H in P009 comes from the criterion's horizon.
+- P009 Recovered(Z_[t:t+H], Profile): this class supplies the RecoveryCriteriaMet conjunct and P009 names BCSO:0165 in its release source [S5, high]. The horizon H in P009 comes from the criterion's horizon.
 - P010 ApparentRecovery reads P009, so the criterion is an indirect input [S5, high].
 
 ## 19. Executable check
@@ -105,11 +105,11 @@ If patients meeting the criterion are as likely to deteriorate, be readmitted or
 - S1: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S2: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
 - S3: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1):1 to 138.
-- S4: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P010.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P010.
 
 ## 24. Known gaps and limitations
-There is no agreed composite recovery criterion for haemorrhagic shock; the field 3 example is authoring judgment assembled from separately validated thresholds. The frozen core has no remission-criterion class, so remission uses this class. The lactate threshold comes from the sepsis definition and is used only as a flag.
+There is no agreed composite recovery criterion for haemorrhagic shock; the field 3 example is authoring judgment assembled from separately validated thresholds. The RC-2.2 core, carried into RC-3.0 has no remission-criterion class, so remission uses this class. The lactate threshold comes from the sepsis definition and is used only as a flag.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

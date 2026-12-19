@@ -15,12 +15,12 @@ links:
 # BCSO:0174 Authority
 
 ## 1. Identity
-ID BCSO:0174, label Authority, module M11 Governance & Workflow, frozen parent Information content entity.
-Frozen definition: "Permission or mandate for an agent or role to make a decision, perform an action, or mutate authoritative state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0174, label Authority, module M11 Governance & Workflow, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Permission or mandate for an agent or role to make a decision, perform an action, or mutate authoritative state."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A deontic information content entity: a statement that a holder may (permission) or must (mandate) do something within a scope. It is about actions, not itself an action, so the frozen parent Information content entity fits. [authoring judgment]
+A deontic information content entity: a statement that a holder may (permission) or must (mandate) do something within a scope. It is about actions, not itself an action, so the release parent Information content entity fits. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one grant: holder (agent or role), action class, scope, validity, grantor. Examples: the trauma team leader role may activate the massive transfusion protocol; the blood bank medical director may authorize emergency release of uncrossmatched group O red cells; a decision-support service may write draft (non-authoritative) problem-list entries but not signed ones.
@@ -39,7 +39,7 @@ An instance is one grant: holder (agent or role), action class, scope, validity,
 - `holder_ref` (Agent or Role), `action_classes[]`, `scope` (setting, patient set, consequence class), `kind` (permission or mandate), `granted_by`, `policy_ref` with version, `valid_from`, `valid_to`, `revoked_at`, `delegable` (boolean).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - governed by (BCSOR:059) BCSO:0179 Policy: the hospital transfusion policy confers emergency-release authority on named roles.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: credentialing committee approval, date, policy version.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: valid in the emergency department and operating theatres, not on general wards.
@@ -81,7 +81,7 @@ Not warranted: authority has no universal numeric parameters; validity periods a
 An `AuthorityGrant` record in the governance state G_t held by RT06 (event-sourced state store). RT09 (assurance kernel) evaluates Authority(a, G_t) as one conjunct of P007 and triggers P016 when the result is UNKNOWN; RT10 executes only actions RT09 admits [S1, high]. RT12 replays decisions against the grants in force at the time, not the current ones. Higher-consequence or irreversible action classes require a grant whose scope explicitly includes that consequence class (A36). [authoring judgment]
 
 ## 18. Predicate roles
-- P007 ActionAdmissible(a, Z_t): Authority supplies the Authority(a, G_t) conjunct; P007 names BCSO:0174 in its frozen source [S1, high].
+- P007 ActionAdmissible(a, Z_t): Authority supplies the Authority(a, G_t) conjunct; P007 names BCSO:0174 in its release source [S1, high].
 - P016 SafeAbstentionRequired(Z_t, action, Profile): unknown or insufficient authority, with no explicit safe exception, forces abstention or escalation; P016 names BCSO:0174 [S1, high].
 
 ## 19. Executable check
@@ -102,13 +102,13 @@ If a runtime that treats UNKNOWN authority as permission produced no more unauth
 - A36 Reversibility awareness: irreversible action classes require correspondingly stronger grants.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P016, including runtime_crossref.
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P016, including runtime_crossref.
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock, blood replacement section; page not verified; verified 2026-12-18.
 - S3: Sandhu RS, Coyne EJ, Feinstein HL and Youman CE, 1996, Role-based access control models, IEEE Computer 29(2):38 to 47.
 - S4: Hu VC et al., 2014, Guide to Attribute Based Access Control (ABAC) Definition and Considerations, NIST Special Publication 800-162.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the definition does not require scope, validity or grantor, yet P007 evaluates Authority against a time-indexed governance state G_t, so a profile must add them. "Permission or mandate" joins two deontic modes that behave differently (a mandate creates an obligation, which belongs with P008 ObligationsResolved). Delegation of authority has no BCSOR relation and is held as an attribute.
+Finding for the RC-2.2 core, carried into RC-3.0: the definition does not require scope, validity or grantor, yet P007 evaluates Authority against a time-indexed governance state G_t, so a profile must add them. "Permission or mandate" joins two deontic modes that behave differently (a mandate creates an obligation, which belongs with P008 ObligationsResolved). Delegation of authority has no BCSOR relation and is held as an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

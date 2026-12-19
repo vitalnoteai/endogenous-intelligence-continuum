@@ -14,9 +14,9 @@ links:
 # BCSO:0068 Reserve mobilization
 
 ## 1. Identity
-ID BCSO:0068, label Reserve mobilization, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "Recruitment of reserve capacity to meet increased demand, disturbance, or recovery needs."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0068, label Reserve mobilization, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Process.
+RC-3.0 definition: "Recruitment of reserve capacity to meet increased demand, disturbance, or recovery needs."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process that moves capability from reserve into use. Parent Process fits. [authoring judgment]
@@ -36,7 +36,7 @@ A process that moves capability from reserve into use. Parent Process fits. [aut
 - `reserve_ref`, `trigger_ref`, `amount` with unit, `latency`, `route` (A55), `time`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - draws on reserve (BCSOR:016) BCSO:0050 Reserve capacity: venous reservoir, chronotropic and inotropic reserve, interstitial fluid.
 - participates in (BCSOR:003) BCSO:0065 Compensation: in haemorrhage, mobilization is part of holding MAP.
 - has latency (BCSOR:071) BCSO:0227 Latency: venoconstriction in seconds, transcapillary refill over hours.
@@ -78,7 +78,7 @@ Mobilized amount M(t) = ∫ m(τ) dτ with rate m(τ) ≤ m_max and lag τ_mob, 
 A `Mobilization` event against a reserve record, with amount, rate and latency. It feeds the mobilization-time term of P005 ReserveAdequate [S4, high]. RT04 decrements available reserve; RT05 compares mobilization latency with the decision horizon. [authoring judgment]
 
 ## 18. Predicate roles
-- P005 ReserveAdequate(Z_t, H, Profile): this class supplies the mobilization-time and accessibility terms; P005 names BCSO:0068 in its frozen source [S4, high]. A reserve that cannot be mobilized within H does not count as adequate.
+- P005 ReserveAdequate(Z_t, H, Profile): this class supplies the mobilization-time and accessibility terms; P005 names BCSO:0068 in its release source [S4, high]. A reserve that cannot be mobilized within H does not count as adequate.
 
 ## 19. Executable check
 `mobilize(reserve, amount, t)` checks accessibility, route and latency against the horizon. It refuses mobilization from a reserve with no declared latency or route (A55), and refuses to count reserve whose latency exceeds the horizon.
@@ -98,7 +98,7 @@ If blocking a named route (for example splanchnic venoconstriction in an animal 
 - S1: Rothe CF, 1983, Reflex control of veins and vascular capacitance, Physiological Reviews 63(4).
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, ISBN 978-0-323-59712-8; circulatory shock and capillary fluid exchange (chapter/page not verified); verified 2026-12-18.
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P005.
 
 ## 24. Known gaps and limitations
 The size of the mobilizable venous reserve in humans is uncertain and varies with posture and tone; no reliable bedside measure exists.

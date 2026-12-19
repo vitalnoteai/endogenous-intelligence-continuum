@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0472, label Temporal fluctuation, module M14 Temporal Semantics, release parent BCSO:0224 Rate of change, tier 3.
 Release definition (RC-3.0 draft): "A quality of a variable or state that varies repeatedly in level or presence over a stated interval without a consistent trend."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a variable or state over an interval, carried by a series of observations rather than by any one of them. The release parent Rate of change BCSO:0224 is a poor fit: fluctuation is not a rate, and its defining feature is the absence of a consistent first-order direction; a quality parent alongside Trend BCSO:0223 and Persistence BCSO:0226 would be cleaner (field 24). [authoring judgment]

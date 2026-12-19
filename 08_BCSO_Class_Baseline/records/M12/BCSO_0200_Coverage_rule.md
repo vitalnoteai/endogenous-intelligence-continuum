@@ -14,9 +14,9 @@ links:
 # BCSO:0200 Coverage rule
 
 ## 1. Identity
-ID BCSO:0200, label Coverage rule, module M12 Healthcare Lifecycle, frozen parent Policy.
-Frozen definition: "Rule defining coverage conditions, exclusions, evidence, authorization, or documentation requirements for a payer or program."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0200, label Coverage rule, module M12 Healthcare Lifecycle, RC-3.0 parent Policy.
+RC-3.0 definition: "Rule defining coverage conditions, exclusions, evidence, authorization, or documentation requirements for a payer or program."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A normative information artifact issued by a payer or program. Parent Policy (BCSO:0179) fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance needs an issuing payer or program, a service scope, conditions or ex
 - `rule_id`, `issuer`, `program` or `plan`, `jurisdiction`, `service_scope` (codes), `conditions[]`, `exclusions[]`, `documentation_requirements[]`, `authorization_required`, `evidence_basis_refs[]`, `effective_from`, `effective_to`, `version`.
 
 ## 6. Connections
-- is_a Policy (frozen parent, BCSO:0179).
+- is_a Policy (release parent, BCSO:0179).
 - authorized by (BCSOR:053) BCSO:0174 Authority: CMS for national determinations, a Medicare Administrative Contractor for local ones, a health plan for its policies.
 - justified by (BCSOR:040) BCSO:0101 Evidence set: the evidence review behind a determination.
 - requires precondition (BCSOR:041) BCSO:0144 Precondition: covered diagnosis, prior authorization, documented failure of conservative therapy.
@@ -78,7 +78,7 @@ Not warranted: coverage conditions are categorical and plan-specific, with no ge
 A versioned, machine-readable rule set resolved by RT03 (ontology and profile resolver) for a given payer, plan and date; RT05 (semantic validator) evaluates its conditions against claims and assertions; RT09 (assurance kernel) enforces that emergency screening and stabilization are never blocked by a coverage evaluation. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Coverage rule; it is a policy input to adjudication, which the frozen predicate set does not model.
+Not warranted: no release predicate names Coverage rule; it is a policy input to adjudication, which the release predicate set does not model.
 
 ## 19. Executable check
 `rule_applicable(r, claim)` refuses to apply a rule outside its jurisdiction, plan or effective dates, refuses evaluation when a criterion is free text with no computable form (returns UNKNOWN for that criterion), and refuses any rule configuration that would gate emergency screening on authorization.
@@ -101,7 +101,7 @@ If computable, versioned coverage rules evaluated at ordering time did not reduc
 - S3: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd, and 42 CFR 489.24(d)(4), delay in examination or treatment.
 
 ## 24. Known gaps and limitations
-The frozen definition lists evidence and documentation requirements but not effective dates or jurisdiction, which are essential for any evaluation; this record adds them. No frozen relation expresses "excludes". Non-US systems use benefit catalogues and health technology assessment decisions that fit the class but are not illustrated here.
+The release definition lists evidence and documentation requirements but not effective dates or jurisdiction, which are essential for any evaluation; this record adds them. No release relation expresses "excludes". Non-US systems use benefit catalogues and health technology assessment decisions that fit the class but are not illustrated here.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -14,9 +14,9 @@ links:
 # BCSO:0121 Likelihood
 
 ## 1. Identity
-ID BCSO:0121, label Likelihood, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A declared measure of compatibility between evidence and a hypothesis under a specified inferential model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0121, label Likelihood, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared measure of compatibility between evidence and a hypothesis under a specified inferential model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a number or function, P(evidence | hypothesis, model), or a ratio of two such terms. It belongs to the model, not to the patient. Parent Information content entity fits. [authoring judgment]
@@ -37,12 +37,12 @@ An instance is a declared compatibility value with its model: "P(FAST positive |
 - `evidence_type`, `hypothesis_ref`, `alternative_ref` (for ratios), `form` (probability | density | ratio), `value` or function, `model_ref`, `population` and spectrum (A45), `estimation_uncertainty` (for example, confidence interval), `source_ref`, `profile_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: the spectrum in which it holds.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: for example, a confidence interval on sensitivity.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile.
-- Combined with Prior belief BCSO:0122 it yields Posterior belief BCSO:0123; the frozen relation set has no "computed from" relation, so this is stated here and not as a link.
+- Combined with Prior belief BCSO:0122 it yields Posterior belief BCSO:0123; the release relation set has no "computed from" relation, so this is stated here and not as a link.
 
 ## 7. Domain profile bindings
 Not warranted: likelihoods are model parameters with no clinical terminology code; diagnostic accuracy is reported in studies, not coded in records.
@@ -82,7 +82,7 @@ L(h; e) = P(e | h, M). For a binary hypothesis, LR(e) = P(e | h, M) / P(e | ¬h,
 A `Likelihood` parameter object keyed by (evidence type, hypothesis, model, population). RT03 (ontology and profile resolver) stores and versions it; RT05 (semantic validator) refuses to apply it outside its declared population and refuses naive multiplication of likelihood ratios from evidence declared dependent. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0121 in its source basis, and no predicate takes a likelihood as an argument.
+Not warranted: no release UBSRL predicate names BCSO:0121 in its source basis, and no predicate takes a likelihood as an argument.
 
 ## 19. Executable check
 `validate_likelihood(L)` requires evidence type, hypothesis, model, population and source. It refuses a likelihood with no declared model or population (A31, A45), refuses a value outside [0, 1] for a probability form, and refuses combination with another likelihood from the same evidence source unless dependence is modelled.
@@ -110,7 +110,7 @@ If posterior probabilities computed with these likelihoods were systematically m
 - S6: American College of Surgeons Committee on Trauma, 2018, ATLS Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago, shock and abdominal trauma chapters (chapter numbers and pages not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen relation set has no relation for "computed from" or "combined with", so the likelihood's role in producing a posterior is not a graph edge; it reaches the M08 cluster only through attributes. The term "likelihood" also appears in Risk BCSO:0129 ("structured likelihood"), in the everyday sense of probability, which conflicts with the statistical sense used here.
+The release relation set has no relation for "computed from" or "combined with", so the likelihood's role in producing a posterior is not a graph edge; it reaches the M08 cluster only through attributes. The term "likelihood" also appears in Risk BCSO:0129 ("structured likelihood"), in the everyday sense of probability, which conflicts with the statistical sense used here.
 Source check 2026-12-18: S1 (Stengel 2018) values confirmed (sensitivity 0.74, specificity 0.96; derived LR+ 18.5, LR− 0.27), but the review pooled adults and children and its target condition was any thoracoabdominal injury, so the population wording "adult" and the target "intra-abdominal injury" were corrected; no adult-only pooled estimate is reported.
 
 ## 25. Status and claim maturity

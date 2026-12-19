@@ -14,9 +14,9 @@ links:
 # BCSO:0154 Escalation criterion
 
 ## 1. Identity
-ID BCSO:0154, label Escalation criterion, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Criterion requiring transfer to a higher- intensity action, authority, resource level, or diagnostic process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0154, label Escalation criterion, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Criterion requiring transfer to a higher-intensity action, authority, resource level, or diagnostic process."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared criterion over state, response or time, with a required escalation target. Parent Information content entity fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is a criterion that, when met, requires moving up: an ABC score of 2
 - `criterion` (expression), `inputs[]` with missing-data handling, `escalation_target` (action, authority, resource, diagnostic), `target_ref`, `response_time`, `source` with version, `scope` (population, setting).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - escalates to (BCSOR:057) BCSO:0177 Escalation: activation of the massive transfusion protocol and call to the trauma surgeon.
 - governed by (BCSOR:059) BCSO:0179 Policy: the hospital's major haemorrhage and deteriorating-patient policies.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: FAST may not be done yet; heart rate may be blunted.
@@ -82,7 +82,7 @@ A rule ε = (C, target, Δt) with C a predicate over inputs; escalation required
 An `EscalationCriterion` evaluated by RT11 (monitor), which raises an escalation obligation with a deadline; RT10 handoff packets carry the triggering state to the receiver (A24); RT09 (assurance kernel) checks that the receiving authority is declared (A25). RT05 (semantic validator) refuses to score a missing input as normal, and refuses to de-escalate on a falling heart rate alone. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Escalation criterion. P008 ObligationsResolved treats deadline violations as explicit escalation events, and P016 SafeAbstentionRequired requires escalation when evidence or authority is insufficient [S6, high].
+No release predicate names Escalation criterion. P008 ObligationsResolved treats deadline violations as explicit escalation events, and P016 SafeAbstentionRequired requires escalation when evidence or authority is insufficient [S6, high].
 
 ## 19. Executable check
 `evaluate_escalation(rule, inputs, t)` returns TRUE, FALSE or UNKNOWN. It refuses to score a missing input as normal (returns UNKNOWN and an obligation to obtain it), refuses a rule with no escalation target or response time, and refuses to cancel an escalation because heart rate alone has fallen.
@@ -105,10 +105,10 @@ If patients meeting the declared criterion needed the escalated resource or acti
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S5: Royal College of Physicians, December 2017, National Early Warning Score (NEWS) 2: standardising the assessment of acute-illness severity in the NHS, London: Royal College of Physicians, report of a working party; page not verified; verified 2026-12-18.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008 and P016.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P008 and P016.
 
 ## 24. Known gaps and limitations
-The frozen definition contains a typographic artefact ("higher- intensity"), quoted verbatim. It merges four escalation targets (action, authority, resource, diagnostic) whose receivers differ; a profile must declare one. The ABC score was derived in a single-centre setting and its threshold should be graded moderate. The hemorrhage case test showed heart rate falls in phase II decompensation, so heart-rate items can stop scoring as the patient worsens; this record forbids de-escalation on heart rate alone.
+RC-3.0 C086 corrected the typographic artefact "higher- intensity" carried over from RC-2.2 transcription, so the definition quoted here is the repaired text. The definition still merges four escalation targets (action, authority, resource, diagnostic) whose receivers differ; a profile must declare one. The ABC score was derived in a single-centre setting and its threshold should be graded moderate. The hemorrhage case test showed heart rate falls in phase II decompensation, so heart-rate items can stop scoring as the patient worsens; this record forbids de-escalation on heart rate alone.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

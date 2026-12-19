@@ -98,7 +98,7 @@ If well-controlled data showed penicillin plus a bacteriostatic tetracycline kil
 - A39 Model-error allowance: a shortfall may reflect a wrong null.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0426.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0426.
 - S2: Lepper MH and Dowling HF, 1951, Treatment of pneumococcic meningitis with penicillin compared with penicillin plus aureomycin: studies including observations on an apparent antagonism between penicillin and aureomycin, Archives of Internal Medicine 88(4):489 to 494; title wording to confirm.
 - S3: Brunton LL and Knollmann BC (eds), 2023, Goodman & Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill, chapter on general principles of antimicrobial therapy; edition and page to confirm.
 - S4: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.

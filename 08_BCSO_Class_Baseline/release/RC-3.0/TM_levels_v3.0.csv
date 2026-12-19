@@ -1,0 +1,7 @@
+id,name,meaning,permitted_use_ceiling
+TM0,Heuristic analogy,Similarity generates questions or hypotheses only.,No decision authority.
+TM1,Structural,Topology or dependency similarities are validated.,Architecture description and hypothesis generation.
+TM2,Functional,Comparable role or input-output behavior is demonstrated.,Descriptive or low-risk support within tested conditions.
+TM3,Control/dynamic,"Comparable regulation, disturbance response, stability, reserve, or dynamic behavior is demonstrated.",Bounded decision support after target-domain testing and governance.
+TM4,Mechanism-preserving,Causal organization and intervention-response logic are supported in the target domain.,"Candidate for higher-consequence use only with domain evidence, safety case, authority, and monitoring."
+TM5,Replicated operational,Prospective benefit and safety are demonstrated with external replication and a defined validity envelope.,Scaled use only within the validated profile with continued surveillance and version control.

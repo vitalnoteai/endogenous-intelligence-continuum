@@ -108,7 +108,7 @@ If a proposed endotype showed no treatment-by-class interaction in an adequately
 - A59 Maturity-gated use: an endotype supported only by clustering may inform research, not a consequence-bearing treatment choice.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0397.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0397.
 - S2: Anderson GP, 2008, Endotyping asthma: new insights into key pathogenic mechanisms in a complex, heterogeneous disease, The Lancet 372(9643):1107 to 1119.
 - S3: Lötvall J, Akdis CA, Bacharier LB, Bjermer L, Casale TB, Custovic A, Lemanske RF, Wardlaw AJ, Wenzel SE and Greenberger PA, 2011, Asthma endotypes: a new approach to classification of disease entities within the asthma syndrome, Journal of Allergy and Clinical Immunology 127(2):355 to 360.
 - S4: Calfee CS, Delucchi K, Parsons PE, Thompson BT, Ware LB and Matthay MA, 2014, Subphenotypes in acute respiratory distress syndrome: latent class analysis of data from two randomised controlled trials, The Lancet Respiratory Medicine 2(8):611 to 620.

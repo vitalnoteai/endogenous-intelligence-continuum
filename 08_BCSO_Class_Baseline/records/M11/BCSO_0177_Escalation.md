@@ -16,9 +16,9 @@ links:
 # BCSO:0177 Escalation
 
 ## 1. Identity
-ID BCSO:0177, label Escalation, module M11 Governance & Workflow, frozen parent Process.
-Frozen definition: "Transfer of a question, state, decision, or action to a role or process with greater authority, capability, or urgency."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0177, label Escalation, module M11 Governance & Workflow, RC-3.0 parent Process.
+RC-3.0 definition: "Transfer of a question, state, decision, or action to a role or process with greater authority, capability, or urgency."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process that moves an item (question, state, decision, action) upward along an ordering of authority, capability or urgency. Parent Process fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance has a trigger, an item, a source role, a receiving role or process t
 - `item_ref`, `trigger` (criterion reference or judgment), `source_role_ref`, `target_role_ref`, `ordering` (authority, capability, urgency), `initiated_at`, `acknowledged_at`, `response`, `deadline` (A02).
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - requires precondition (BCSOR:041) BCSO:0154 Escalation criterion: NEWS2 aggregate 7 or more, or an ABC score of 2 or more.
 - escalates to (BCSOR:057) BCSO:0173 Role: the trauma surgeon, the rapid response team, the blood bank medical director.
 - performed by (BCSOR:054) BCSO:0172 Agent: the nurse who calls, or the monitoring software that pages.
@@ -85,7 +85,7 @@ Let roles be partially ordered on authority ≤_A, capability ≤_C and urgency 
 An `Escalation` event created by RT11 (monitor) when a criterion fires, or by an agent; RT11 also creates escalation events on deadline violations of critical obligations, as P008 requires. RT09 (assurance kernel) produces escalation when P016 requires abstention for a consequence-bearing action. RT10 routes the event to the target role's current bearer, and RT11 re-escalates on missed acknowledgement. [S6, high] Escalation triggers must use multi-channel criteria, not heart rate alone. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Escalation in its source basis. It is an output of P016 SafeAbstentionRequired (abstain or escalate) and of P008 ObligationsResolved, whose deadline violations create explicit escalation events [S6, high].
+No release predicate names Escalation in its source basis. It is an output of P016 SafeAbstentionRequired (abstain or escalate) and of P008 ObligationsResolved, whose deadline violations create explicit escalation events [S6, high].
 
 ## 19. Executable check
 `escalate(item, target_role)` refuses a target role that does not rank above the source on any declared ordering, refuses a target role with no current bearer (and escalates further instead), refuses to close an escalation without acknowledgement, and refuses to cancel an escalation on a falling heart rate alone when blood pressure, lactate or shock index are worsening.
@@ -110,10 +110,10 @@ If, in audited deterioration events, escalations meeting this record's condition
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, American College of Surgeons (Chicago), chapter 3 Shock, response to initial resuscitation; page not verified; verified 2026-12-18.
 - S4: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352.
 - S5: Hillman K et al. (MERIT study investigators), 2005, Introduction of the medical emergency team (MET) system: a cluster-randomised controlled trial, Lancet 365(9477):2091 to 2097.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008, P016, including runtime_crossref.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P008, P016, including runtime_crossref.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: "urgency" is listed as an ordering on the receiver, but urgency is a property of the item rather than of a role; a transfer to a faster process is better read as greater capability. The definition does not require acknowledgement, which this record adds. BCSOR:057 escalates to is used here toward a Role; Decompensation BCSO:0074 (M05) uses it toward this process, which is outside the relation's stated range (agent, role, policy or authority).
+Finding for the RC-2.2 core, carried into RC-3.0: "urgency" is listed as an ordering on the receiver, but urgency is a property of the item rather than of a role; a transfer to a faster process is better read as greater capability. The definition does not require acknowledgement, which this record adds. BCSOR:057 escalates to is used here toward a Role; Decompensation BCSO:0074 (M05) uses it toward this process, which is outside the relation's stated range (agent, role, policy or authority).
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

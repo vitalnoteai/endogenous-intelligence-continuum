@@ -14,9 +14,9 @@ links:
 # BCSO:0259 Counterfactual state
 
 ## 1. Identity
-ID BCSO:0259, label Counterfactual state, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "A modeled state that would obtain under a specified alternative intervention, exposure, policy, or condition."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0259, label Counterfactual state, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A modeled state that would obtain under a specified alternative intervention, exposure, policy, or condition."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a model-generated description of a state that did not (or has not yet) occurred. It is not a System state BCSO:0016, which is a configuration of the real system. Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a modelled whole-state description under a named alternative: the
 - `model_ref` and version, `alternative` (what is set, to what, when), `reference_world` (actual history conditioned on), `time_index`, `variables{}` with values, `uncertainty`, `assumptions_ref[]`, `validity_domain`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0117 Causal model: the state is only as valid as the model.
 - has state variable (BCSOR:007) BCSO:0251 Causal variable: the variables whose values it gives.
 - responds to (BCSOR:020) BCSO:0133 Intervention: the alternative action whose consequence it describes.
@@ -80,7 +80,7 @@ Not warranted: a counterfactual state takes its parameters from the generating m
 A `CounterfactualState` object `{model_ref, model_version, alternative, reference_world, t_start, t_eval, variables{}, uncertainty, assumptions_ref[], validity_domain}`. RT07 (reasoning engine) or a simulation adapter generates it; RT05 refuses to store it in the authoritative state store as an observed state and refuses one with no alternative, no model version or no uncertainty; RT12 replays it from pinned model and inputs. It never overwrites Z_t (A03, A33 in spirit). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0259. State-level predicates such as P001 Viable could in principle be evaluated on a counterfactual Z_t to compare options, but the frozen predicates are defined on actual state, so any such use must be marked hypothetical. [authoring judgment]
+No release predicate names BCSO:0259. State-level predicates such as P001 Viable could in principle be evaluated on a counterfactual Z_t to compare options, but the release predicates are defined on actual state, so any such use must be marked hypothetical. [authoring judgment]
 
 ## 19. Executable check
 `validate_counterfactual_state(cs)` refuses a state with no declared model and version, no specified alternative, no time index or no uncertainty; refuses a request to write it into the actual state store; and refuses an alternative outside the model's declared validity domain unless flagged out-of-distribution (A39).
@@ -107,7 +107,7 @@ If, when the alternative is actually taken, observed states repeatedly fall outs
 - S4: Wood AJ, Wollenberg BF and Sheblé GB, 2014, Power Generation, Operation, and Control, 3rd edition, Wiley (library imprint year 2014), chapter Power System Security; page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition includes "condition", so counterfactuals over non-manipulable conditions are in scope and their meaning is contested. There is no frozen relation for "computed under" an alternative; BCSOR:020 responds to and BCSOR:018 constrained by are used. No UBSRL predicate distinguishes hypothetical from actual state arguments.
+The release definition includes "condition", so counterfactuals over non-manipulable conditions are in scope and their meaning is contested. There is no release relation for "computed under" an alternative; BCSOR:020 responds to and BCSOR:018 constrained by are used. No UBSRL predicate distinguishes hypothetical from actual state arguments.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

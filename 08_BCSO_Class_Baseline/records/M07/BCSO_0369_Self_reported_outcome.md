@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0369, label Self-reported outcome, module M07 Observation & Evidence, release parent BCSO:0097 Measurement record, tier 2.
 Release definition (RC-3.0 draft): "An outcome assessment whose value is reported directly by the subject about its own state or function, without interpretation by another observer."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a measurement record whose observer is the subject. The release parent Measurement record fits the artifact; the definition calls it an outcome assessment, which is a sibling class (BCSO:0234), so parent and definition pull different ways (field 24). [authoring judgment]

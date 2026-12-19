@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0503, label Excitability, module M18 Multiscale, Network & Regime Dynamics, release parent Disposition (upper level), tier 2.
 Release definition (RC-3.0 draft): "A system quality whereby a perturbation exceeding a threshold triggers a large stereotyped excursion before return to rest, while subthreshold perturbations decay."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A disposition, as the release parent states, although the definition calls it a quality: it is a standing property of a system that is realized only when a sufficient perturbation arrives. The excursion it produces is a process, and the post-excursion window is a state (Refractory state BCSO:0508); the three together are what makes an excitable medium behave as it does. [authoring judgment]

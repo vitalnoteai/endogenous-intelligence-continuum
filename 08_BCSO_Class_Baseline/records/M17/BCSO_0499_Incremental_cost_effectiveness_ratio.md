@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0499, label Incremental cost-effectiveness ratio, module M17 Decision, Objective & Value Semantics, release parent Information content entity (upper level), RC-3.0 Tier 3.
 Definition: "The difference in cost between two alternatives divided by the difference in their outcomes."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a derived quantity with units of currency per unit of outcome. Parent fits. [authoring judgment]

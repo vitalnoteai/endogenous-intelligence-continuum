@@ -14,9 +14,9 @@ links:
 # BCSO:0287 Regime shift
 
 ## 1. Identity
-ID BCSO:0287, label Regime shift, module M18 Multiscale, Network & Regime Dynamics, frozen parent Transition.
-Frozen definition: "A qualitative transition between dynamically distinct operating regimes or attractor regions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0287, label Regime shift, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent Transition.
+RC-3.0 definition: "A qualitative transition between dynamically distinct operating regimes or attractor regions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: a transition with a before-regime, an after-regime and a time of occurrence. Parent Transition fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the regime before, the regime after, the variables in which th
 - `regime_before`, `regime_after`, `distinguishing_dynamics`, `trigger` (driver or perturbation), `tipping_point_ref`, `start_time`, `end_time`, `reversibility` (with hysteresis ref), `scale`, `evidence_basis`.
 
 ## 6. Connections
-- is_a Transition BCSO:0023 (frozen parent).
+- is_a Transition BCSO:0023 (release parent).
 - follows (BCSOR:044) BCSO:0285 Tipping point: phase II follows loss of about 30 percent of blood volume.
 - starts at (BCSOR:069) BCSO:0021 Operating point: from a compensated operating point with high heart rate and held pressure to one with low heart rate and low pressure.
 - moderated by (BCSOR:027) BCSO:0286 Hysteresis: early reinfusion reverses phase II; prolonged shock may not reverse with volume alone.
@@ -78,7 +78,7 @@ A regime is a region of state space attracted to a given attractor A_i under dx/
 A `RegimeShift` event `{regime_before, regime_after, distinguishing_dynamics, trigger, tipping_point_ref, start_time, end_time, reversibility}` written by RT11 (monitor) when change-point detection or a model-based regime classifier fires. RT05 (semantic validator) refuses to apply a model or effort proxy calibrated in one regime after a shift to another without revalidation (A56), and passes the event to the P004 evaluator as possible decompensation. RT06 (event-sourced state store) records the event so later reasoning knows which regime each observation belongs to. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Regime shift in its frozen source; P004 Decompensated is a transition that may coincide with a regime shift, but the shift is not one of its terms.
+Not warranted: no UBSRL predicate names Regime shift in its release source; P004 Decompensated is a transition that may coincide with a regime shift, but the shift is not one of its terms.
 
 ## 19. Executable check
 `validate_regime_shift(e)` refuses an event with the same regime before and after, with no time interval, or with no distinguishing dynamics; it refuses to treat a falling heart rate as reduced control effort when a phase II shift is detected or cannot be excluded.
@@ -107,7 +107,7 @@ If, across the declared tipping point, the relations between variables (for exam
 - S8: Strogatz SH, Nonlinear Dynamics and Chaos, 2nd edition, 2015, chapter on bifurcations (page to confirm).
 
 ## 24. Known gaps and limitations
-The frozen core has no relation linking a regime shift to the two regimes it connects; starts at / ends at with an operating point is the nearest fit and covers only one end per link. The phase II threshold varies with rate of loss, anaesthesia and species. Decompensation BCSO:0074 and this class overlap; the frozen core does not say when decompensation is a regime shift.
+The RC-2.2 core, carried into RC-3.0 has no relation linking a regime shift to the two regimes it connects; starts at / ends at with an operating point is the nearest fit and covers only one end per link. The phase II threshold varies with rate of loss, anaesthesia and species. Decompensation BCSO:0074 and this class overlap; the RC-2.2 core, carried into RC-3.0 does not say when decompensation is a regime shift.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -13,9 +13,9 @@ links:
 # BCSO:0247 Reference interval
 
 ## 1. Identity
-ID BCSO:0247, label Reference interval, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A context-dependent interval or region used to interpret a measurement relative to a declared reference population, state, or operating regime."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0247, label Reference interval, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A context-dependent interval or region used to interpret a measurement relative to a declared reference population, state, or operating regime."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a declared region of values, with its reference population and method. Parent fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is the central 95 percent of a measured quantity in a defined health
 - `observable_property_ref`, `lower`, `upper`, `unit`, `reference_population` (age, sex, state), `procedure_ref`, `coverage`, `derivation` (nonparametric, parametric, transferred, verified), `sample_size`, `source_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: an adult resting interval does not hold in pregnancy, at altitude, in children, or during exercise.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the derivation study, population and method.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: the laboratory's interval is declared for its own method and local population.
@@ -78,7 +78,7 @@ For a reference population R and procedure π, the central (1 − α) reference 
 A `ReferenceInterval` object selected by RT03 (ontology and profile resolver) using the patient's attributes and the result's procedure. RT05 (semantic validator) refuses interpretation flags ("high", "low") when no interval matches the population and method (A45), and refuses use of a reference interval as a decision threshold unless the profile declares it so. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a reference interval as an argument; predicates use targets, viability envelopes and thresholds instead.
+Not warranted: no release UBSRL predicate takes a reference interval as an argument; predicates use targets, viability envelopes and thresholds instead.
 
 ## 19. Executable check
 `flag(value, intervals, patient, procedure)` returns high, low, within, or UNKNOWN. It refuses to flag when no interval matches the patient's population and the result's method, and refuses an interval with no reference population.
@@ -103,7 +103,7 @@ If population-specific and method-specific intervals never changed interpretatio
 - S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition widens the class to "operating regime" and "state", which admits engineering baselines and condition-specific bands; this record keeps the population reading primary. The Sepsis-3 lactate threshold is a decision criterion, used here only as an approximate upper reference value; exact upper limits are laboratory-specific. The relation set has no relation from an interval to the reference population as a class, so the population is an attribute.
+The release definition widens the class to "operating regime" and "state", which admits engineering baselines and condition-specific bands; this record keeps the population reading primary. The Sepsis-3 lactate threshold is a decision criterion, used here only as an approximate upper reference value; exact upper limits are laboratory-specific. The relation set has no relation from an interval to the reference population as a class, so the population is an attribute.
 Source check 2026-12-18: former S4 (Tietz reference information tables) removed because the haemoglobin intervals could not be checked against the cited table; the intervals are now marked authoring judgment and S4 is left unused.
 
 ## 25. Status and claim maturity

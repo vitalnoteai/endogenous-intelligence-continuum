@@ -16,9 +16,9 @@ links:
 # BCSO:0555 Positive allosteric modulator
 
 ## 1. Identity
-ID BCSO:0555, label Positive allosteric modulator, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0533 Allosteric modulator.
-Frozen definition: "An allosteric modulator that increases orthosteric agonist affinity and/or efficacy (PAM)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0555, label Positive allosteric modulator, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0533 Allosteric modulator.
+RC-3.0 definition: "An allosteric modulator that increases orthosteric agonist affinity and/or efficacy (PAM)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a ligand, defined by a positive sign of cooperativity against a named orthosteric probe. Its distinguishing property is conditionality: unlike an agonist, a pure PAM produces nothing on its own, so an instance is only meaningful where the native signal is present. [authoring judgment]
@@ -42,7 +42,7 @@ An instance names the modulator, the target, the allosteric site and the probe: 
 - `modulator_ref`, `target_ref`, `allosteric_site_ref`, `probe_ref`, `alpha`, `beta`, `K_B`, `intrinsic_allosteric_agonism` (boolean, with evidence), `system_ref`, `response_measure`, `subtype_selectivity` where the target has subunit variants, `time` of measurement.
 
 ## 6. Connections
-- is_a BCSO:0533 Allosteric modulator (frozen parent).
+- is_a BCSO:0533 Allosteric modulator (release parent).
 - binds (BCSOR:120) BCSO:0534 Allosteric site: the benzodiazepine site at the GABA-A receptor is the textbook instance of such a locus [S1, high].
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the effect begins as a conformational change in the whole target, which is why the consequence appears at the orthosteric site.
 - modulates (BCSOR:121) BCSO:0516 Affinity: the apparent affinity of the orthosteric agonist rises by a factor bounded by alpha.
@@ -93,7 +93,7 @@ Allosteric ternary complex model with orthosteric ligand A (dissociation constan
 A `PositiveAllostericModulator` role record `{modulator_ref, target_ref, allosteric_site_ref, probe_ref, K_B, alpha, beta, intrinsic_allosteric_agonism, system_ref, response_measure, subtype}` plus a cooperativity term in the occupancy and response blocks. RT04 (type and unit checker) enforces dimensionless positive cooperativity fields; RT05 (semantic validator) refuses a PAM assertion with no probe and no subtype where the target has subunit variants, and refuses to transport alpha across probes (A45); RT07 computes the bounded affinity gain and returns a baseline response when the native agonist concentration is zero, which is the conditionality check; RT11 (monitor) carries the native-signal availability as a precondition channel, so that loss of the amplifiable signal is reported as a mechanism failure rather than as non-response (A21); RT09 (assurance kernel) records the cooperativity ceiling as a bound on the achievable effect, so escalation plans cannot assume unbounded potentiation. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. The conditionality of a PAM is a precondition input to P007 ActionAdmissible: an action whose mechanism requires a native signal is not admissible where that signal is absent, and the absence is checkable [S9, high]. It is also a mechanism-side input to P018 MechanismMatched, where the rationale must name the site, the probe and the sign of cooperativity rather than only the target, and to P017 ReassessmentRequired, because loss of response at unchanged exposure points to loss of the amplifiable target population rather than to a dosing error.
+No release predicate names this class. The conditionality of a PAM is a precondition input to P007 ActionAdmissible: an action whose mechanism requires a native signal is not admissible where that signal is absent, and the absence is checkable [S9, high]. It is also a mechanism-side input to P018 MechanismMatched, where the rationale must name the site, the probe and the sign of cooperativity rather than only the target, and to P017 ReassessmentRequired, because loss of response at unchanged exposure points to loss of the amplifiable target population rather than to a dosing error.
 
 ## 19. Executable check
 `pam_effect(A, K_D, B, K_B, alpha, beta)` returns the apparent affinity, the bounded shift and the modulated ceiling. It refuses to predict any effect above baseline when the orthosteric agonist concentration is zero and no intrinsic allosteric agonism is declared; refuses a PAM record with alpha and beta both equal to 1; refuses to extrapolate potentiation beyond alpha or beta; refuses a PAM claim with no probe and, for a multi-subunit target, no subtype named; and refuses to treat a null result from an agonist-free assay as evidence of inactivity.
@@ -122,7 +122,7 @@ If an agent recorded as a pure positive allosteric modulator produced a response
 - S6: May LT, Leach K, Sexton PM and Christopoulos A, 2007, Allosteric modulation of G protein-coupled receptors, Annual Review of Pharmacology and Toxicology 47:1 to 51.
 - S7: Christopoulos A and Kenakin T, 2002, G protein-coupled receptor allosterism and complexing, Pharmacological Reviews 54(2):323 to 374.
 - S8: Silbergleit R et al., 2012, Intramuscular versus intravenous therapy for prehospital status epilepticus, New England Journal of Medicine 366(7):591 to 600 (RAMPART); dose and outcome details not re-extracted for this record.
-- S9: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017 and P018.
+- S9: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition does not state the property that makes the class worth having, namely conditionality on the presence of the orthosteric agonist. As written, an ago-PAM with intrinsic activity satisfies the definition, so the record carries the pure-PAM condition in fields 4, 15 and 19 rather than inheriting it. Second finding: "affinity and/or efficacy" bundles two mechanisms with different signatures and different parameters; alpha and beta must be recorded separately, and the class that properly bears them, Allosteric cooperativity BCSO:0558, is Tier 3. Third: subtype selectivity, which decides whether a PAM claim transports between receptor variants, has no class in this release; Selectivity BCSO:0531 is about targets rather than subunit composition. Fourth: the running shock exemplar contains no positive allosteric modulator, so the exemplar here is from GABA-A pharmacology, stated as such rather than forced. Wanted links: BCSOR:077 BCSO:0558 Allosteric cooperativity, Tier 3; BCSOR:018 BCSO:0569 Probe dependence, Tier 3; BCSOR:033 BCSO:0570 Silent allosteric modulator, Tier 3.

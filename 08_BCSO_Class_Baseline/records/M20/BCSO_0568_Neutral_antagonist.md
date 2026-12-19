@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0568, label Neutral antagonist, module M20 Pharmacodynamics & Modulation, release parent BCSO:0518 Antagonist.
 Release definition (RC-3.0 draft, Tier 3): "An antagonist that binds without changing basal target activity and so blocks both agonists and inverse agonists."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a ligand at a target, defined by a value of efficacy rather than by a chemical property: zero efficacy, in a system where non-zero would be visible. The parent Antagonist BCSO:0518 fits; this class is the pure case the general word is often assumed to denote. [authoring judgment]
@@ -116,7 +116,7 @@ If a ligand classified neutral were shown, in a system with well-characterised c
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
 - S7: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; opioid pharmacology chapter, on reversal and repeat dosing (edition and page to confirm); not opened in this session.
 - S8: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S9: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P002, P003 and P018.
+- S9: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002, P003 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition states a null ("binds without changing basal target activity") without requiring that the system be capable of showing a change, which makes the class trivially satisfiable in any preparation with no measurable constitutive activity; A45 and the BCSOR:018 link to Constitutive activity BCSO:0538 carry that requirement here, and a release-level revision should put it in the definition. Second finding: the definition is pathway-silent, while a biased ligand can be neutral on one pathway and an inverse agonist on another at the same target. Third: this class and Silent allosteric modulator BCSO:0570 are structurally parallel at different sites, and nothing in the release relates them; a relation "is the allosteric counterpart of" does not exist, so the parallel is prose in field 3 of both records. Fourth: the class is a role defined by a parameter value (tau = 0), but the release has no mechanism for defining class membership by a parameter threshold, so the executable check has to do it; this is the same pattern as Full agonist BCSO:0560 with alpha = 1.

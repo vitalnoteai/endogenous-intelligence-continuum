@@ -14,9 +14,9 @@ links:
 # BCSO:0190 Symptom
 
 ## 1. Identity
-ID BCSO:0190, label Symptom, module M12 Healthcare Lifecycle, frozen parent Finding.
-Frozen definition: "Patient-experienced manifestation communicated directly or through a proxy/reporting process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0190, label Symptom, module M12 Healthcare Lifecycle, RC-3.0 parent Finding.
+RC-3.0 definition: "Patient-experienced manifestation communicated directly or through a proxy/reporting process."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A finding whose source is the patient's experience, carried by a report. Parent Finding fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance needs a patient experience, a communication path (direct or proxy), 
 - `patient_ref`, `symptom_code`, `severity` with `scale_ref`, `onset`, `duration`, `reporter` (patient or proxy, and relation), `instrument_ref` where used, `time`, `language` or interpreter used.
 
 ## 6. Connections
-- is_a Finding (frozen parent, BCSO:0098).
+- is_a Finding (release parent, BCSO:0098).
 - updates belief in (BCSOR:034) BCSO:0124 Diagnosis: left shoulder-tip pain (Kehr's sign as reported pain) raises belief in splenic injury.
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: 0 to 10 numeric rating scale for pain.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: patient, family member or paramedic as source.
@@ -77,7 +77,7 @@ Symptom σ = ⟨patient, c, severity on scale S, reporter r, t, recall window w�
 A reported observation in RT06 (event-sourced state store) with reporter provenance; RT05 (semantic validator) refuses to merge proxy and patient reports without marking the source, and carries "not able to report" as UNKNOWN rather than absent; RT07 inference adapters may weight symptoms by reporter reliability. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Symptom; symptom reports enter P006 as evidence items but the class itself is not a predicate argument.
+Not warranted: no release predicate names Symptom; symptom reports enter P006 as evidence items but the class itself is not a predicate argument.
 
 ## 19. Executable check
 `symptom_valid(s)` refuses a symptom with no reporter, refuses a severity value without its scale, and refuses to record "denies pain" when the patient was unable to report; that case is stored as UNKNOWN.
@@ -102,7 +102,7 @@ If recording reporter provenance and inability-to-report explicitly did not redu
 - S5: Manterola C, Vial M, Moraga J and Astudillo P, 2011, Analgesia in patients with acute abdominal pain, Cochrane Database of Systematic Reviews 2011, issue 1, CD005660, doi:10.1002/14651858.CD005660.pub3; verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition allows a proxy, but does not say whether a proxy-reported symptom keeps full evidential weight; a profile must declare it. A patient's report of confusion versus an examiner's observation of confusion moves the same manifestation across the sign/symptom line. The Cochrane review covers acute abdominal pain broadly, not trauma specifically, so the analgesia claim is graded moderate.
+The release definition allows a proxy, but does not say whether a proxy-reported symptom keeps full evidential weight; a profile must declare it. A patient's report of confusion versus an examiner's observation of confusion moves the same manifestation across the sign/symptom line. The Cochrane review covers acute abdominal pain broadly, not trauma specifically, so the analgesia claim is graded moderate.
 S5 corrected 2026-12-18: the Cochrane review (CD005660.pub3) covers adults with acute abdominal pain, not trauma, and makes no recommendation; the field 13 claim was rewritten to its finding.
 
 ## 25. Status and claim maturity

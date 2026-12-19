@@ -15,9 +15,9 @@ links:
 # BCSO:0149 Adverse effect
 
 ## 1. Identity
-ID BCSO:0149, label Adverse effect, module M10 Response, Recovery & Prevention, frozen parent Outcome realization.
-Frozen definition: "A harmful or undesirable realized state, event, or process caused or plausibly caused by an intervention or exposure under a declared causal-evidence status."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0149, label Adverse effect, module M10 Response, Recovery & Prevention, RC-3.0 parent Outcome realization.
+RC-3.0 definition: "A harmful or undesirable realized state, event, or process caused or plausibly caused by an intervention or exposure under a declared causal-evidence status."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A realized outcome (state, event or process) plus a declared causal-evidence status linking it to an intervention or exposure. Parent Outcome realization fits for the harm itself; the causal status is an attached assertion, not part of the realization (field 24). [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a real harm with a named suspected cause and a stated causality g
 - `realization_ref` (state, event or process), `suspected_cause_ref`, `causality_status` and the method used to grade it, `severity` with scale, `onset` and `latency` from exposure (A02), `dechallenge` and `rechallenge` results where known, `seriousness`, `reported_to`.
 
 ## 6. Connections
-- is_a Outcome realization BCSO:0233 (frozen parent, M02).
+- is_a Outcome realization BCSO:0233 (release parent, M02).
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: hypocalcaemia manifests as hypotension refractory to volume and prolonged QT.
 - has severity (BCSOR:037) BCSO:0126 Severity: graded on a declared scale.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption: no other cause of low calcium is active.
@@ -107,11 +107,11 @@ If harms graded "probable" by this record's method recurred no more often on rec
 - S2: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S3: Naranjo CA et al., 1981, A method for estimating the probability of adverse drug reactions, Clinical Pharmacology and Therapeutics 30(2):239 to 245.
 - S4: Kleinman S et al., 2004, Toward an understanding of transfusion-related acute lung injury: statement of a consensus panel, Transfusion 44(12):1774 to 1789.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P017.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition puts a causal-evidence status inside an Outcome realization, which A46 says should stay separate from assessments; a profile should store the grade as an attached assertion. Adverse effect and Complication BCSO:0170 overlap when the intervention causes a complication; the separating test in field 3 is authoring judgment. The ionised calcium range varies by laboratory and should be taken from the local reference interval.
+Release finding (inherited from RC-2.2): the definition puts a causal-evidence status inside an Outcome realization, which A46 says should stay separate from assessments; a profile should store the grade as an attached assertion. Adverse effect and Complication BCSO:0170 overlap when the intervention causes a complication; the separating test in field 3 is authoring judgment. The ionised calcium range varies by laboratory and should be taken from the local reference interval.
 Source check 2026-12-18: the WHO-UMC document (S1) does not prescribe MedDRA coding; that part of the claim is now authoring judgment.
 
 ## 25. Status and claim maturity

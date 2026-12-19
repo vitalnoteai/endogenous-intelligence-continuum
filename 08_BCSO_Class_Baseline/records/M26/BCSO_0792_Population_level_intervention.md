@@ -111,7 +111,7 @@ If population-level interventions acting on causal determinants consistently pro
 - S4: Honein MA, Paulozzi LJ, Mathews TJ, Erickson JD and Wong LY, 2001, Impact of folic acid fortification of the US food supply on the occurrence of neural tube defects, JAMA 285(23):2981 to 2986.
 - S5: MacKenzie EJ et al., 2006, A national evaluation of the effect of trauma-center care on mortality, New England Journal of Medicine 354(4):366 to 378.
 - S6: Lorenc T, Petticrew M, Welch V and Tugwell P, 2013, What types of interventions generate inequalities? Evidence from systematic reviews, Journal of Epidemiology and Community Health 67(2):190 to 193.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P018.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P018.
 
 ## 24. Known gaps and limitations
 The class is defined by unit of delivery, which cuts across preventive, structural and supportive interventions; several subclasses will be multiply classified. No relation records the risk of widening disparities; BCSOR:048 has adverse effect targets responses, and Outcome disparity BCSO:0788 is an assessment, so the link was not made; wished relation "may widen" or an adverse-effect reading for distributional harms. BCSOR:126 counteracts does not fit, because the target is a determinant, not a maintained mechanism. The 19 percent figure and fortification level are cited from memory of the sources; confirm.

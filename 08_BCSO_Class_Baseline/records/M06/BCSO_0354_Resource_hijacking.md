@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0354, label Resource hijacking, module M06 Dysfunction & Pathology, release parent BCSO:0081 Pathological process, tier 2.
 Release definition (RC-3.0 draft): "Process by which a component or invader induces the system to redirect resource supply to itself at the expense of other functions."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process with an inducing step (the hijacker signals) and an allocation step (the system redirects supply). Parent Pathological process fits. [authoring judgment]

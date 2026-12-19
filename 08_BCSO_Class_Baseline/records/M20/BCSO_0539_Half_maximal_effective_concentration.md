@@ -16,12 +16,12 @@ links:
 # BCSO:0539 Half-maximal effective concentration
 
 ## 1. Identity
-ID BCSO:0539, label Half-maximal effective concentration, module M20 Pharmacodynamics & Modulation, frozen parent Information content entity.
-Frozen definition: "The concentration of an agonist producing 50% of that agent's own maximal effect (EC50)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0539, label Half-maximal effective concentration, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The concentration of an agonist producing 50% of that agent's own maximal effect (EC50)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-An information content entity: a fitted value with a unit, a system of reference and an uncertainty, not a property of the agent in itself. The frozen parent fits. The crucial content of the definition is "that agent's own maximal effect": EC50 is referred to the agent's own ceiling, so a partial agonist's EC50 is not a point on a full agonist's scale. [authoring judgment]
+An information content entity: a fitted value with a unit, a system of reference and an uncertainty, not a property of the agent in itself. The release parent fits. The crucial content of the definition is "that agent's own maximal effect": EC50 is referred to the agent's own ceiling, so a partial agonist's EC50 is not a point on a full agonist's scale. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one fitted value: the EC50 of noradrenaline for a rise in systemic vascular resistance in a named preparation, with its unit, confidence interval and conditions.

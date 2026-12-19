@@ -13,9 +13,9 @@ links:
 # BCSO:0024 Outcome specification
 
 ## 1. Identity
-ID BCSO:0024, label Outcome specification, module M02 Function & State, frozen parent Information content entity.
-Frozen definition: "A prespecified state, event, measure, distribution, or evaluative endpoint designated for assessment after a process, exposure, or intervention."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0024, label Outcome specification, module M02 Function & State, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A prespecified state, event, measure, distribution, or evaluative endpoint designated for assessment after a process, exposure, or intervention."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: an endpoint written down in advance. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ A46 requires the three outcome classes to stay distinct.
 - `measure`, `horizon`, `criterion`, `population_or_system`, `specified_at`, `specified_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0233 Outcome realization: the specification is instantiated by what happens.
 - has part (BCSOR:001) BCSO:0232 Outcome horizon: 24-hour and 30-day horizons.
 - has objective (BCSOR:088) BCSO:0266 Objective: survival.
@@ -73,7 +73,7 @@ A triple (measure m, horizon H, criterion c) where c is a predicate on m evaluat
 An immutable `OutcomeSpec` stored before the intervention event in RT06; RT05 refuses to evaluate an outcome whose specification was written after the intervention; RT11 schedules assessment at the horizon. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Outcome specification as a source; P009 Recovered uses recovery criteria (M10) rather than this class directly.
+Not warranted: no release predicate names Outcome specification as a source; P009 Recovered uses recovery criteria (M10) rather than this class directly.
 
 ## 19. Executable check
 `register_outcome(spec)` refuses a specification without measure, horizon or criterion, or timestamped after the intervention it evaluates.
@@ -94,7 +94,7 @@ If assessments using the specification disagree with independent expert judgment
 - S2: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5).
 
 ## 24. Known gaps and limitations
-The frozen core numbers this class 0024 but its siblings 0233 and 0234 much later, which suggests they were added in a later revision; the record treats them as one triad.
+The RC-2.2 core, carried into RC-3.0 numbers this class 0024 but its siblings 0233 and 0234 much later, which suggests they were added in a later revision; the record treats them as one triad.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

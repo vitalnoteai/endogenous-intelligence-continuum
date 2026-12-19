@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0500, label Attractor, module M18 Multiscale, Network & Regime Dynamics, release parent Information content entity (upper level), tier 1.
 Release definition (RC-3.0 draft): "A set in state space toward which trajectories from a surrounding region converge and in which they remain under the modeled dynamics."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 As defined, an information artifact: a set in the state space of a model ("under the modeled dynamics"). The physical tendency of a system to settle into a regime exists whether or not it is modelled; the class names the model object, and the physical regime is described by system states that sit in it. Same pattern as Tipping point BCSO:0285 (field 24). [authoring judgment]

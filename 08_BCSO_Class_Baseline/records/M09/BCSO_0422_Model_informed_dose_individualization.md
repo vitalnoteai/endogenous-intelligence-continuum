@@ -104,7 +104,7 @@ If regimens chosen by Bayesian individualization reached the exposure target no 
 - A42 Measurement determinacy: levels carry unit, assay and sampling time.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0422.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0422.
 - S2: Rybak MJ, Le J, Lodise TP et al., 2020, Therapeutic monitoring of vancomycin for serious methicillin-resistant Staphylococcus aureus infections: a revised consensus guideline and review, American Journal of Health-System Pharmacy 77(11):835 to 864.
 - S3: Sheiner LB, Beal S, Rosenberg B and Marathe VV, 1979, Forecasting individual pharmacokinetics, Clinical Pharmacology and Therapeutics 26(3):294 to 305.
 - S4: Roberts JA and Lipman J, 2009, Pharmacokinetic issues for antibiotics in the critically ill patient, Critical Care Medicine 37(3):840 to 851.

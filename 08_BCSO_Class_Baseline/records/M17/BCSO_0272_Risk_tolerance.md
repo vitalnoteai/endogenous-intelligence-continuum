@@ -15,15 +15,15 @@ links:
 # BCSO:0272 Risk tolerance
 
 ## 1. Identity
-ID BCSO:0272, label Risk tolerance, module M17 Decision, Objective & Value Semantics, frozen parent Information content entity.
-Frozen definition: "A declared acceptable range or attitude toward uncertainty, probability, and consequence for a decision context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0272, label Risk tolerance, module M17 Decision, Objective & Value Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A declared acceptable range or attitude toward uncertainty, probability, and consequence for a decision context. An instance declares whether it holds an acceptable range (a constraint) or an attitude (utility curvature)."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a declaration of how much uncertainty or probability of adverse consequence is acceptable, or of an attitude (averse, neutral, seeking) toward it. Parent Information content entity fits. [authoring judgment]
 
 ## 3. Scope and distinctions
-An instance names the decision context, the risk measured, the acceptable range or attitude, and the declaring authority. "Accept up to 25 to 35 percent overtriage to keep undertriage of major trauma below 5 percent" is one.
+An instance names the decision context, the risk measured, the declaring authority, and whether it holds an acceptable range (a constraint) or an attitude (utility curvature); RC-3.0 requires that declaration because the two validate differently. "Accept up to 25 to 35 percent overtriage to keep undertriage of major trauma below 5 percent" is one, in the range form.
 - Risk BCSO:0129: the estimated probability and consequence. Tolerance is how much of it is acceptable; the same risk can be tolerable in one context and not in another.
 - Decision threshold BCSO:0130: the operational cut-off. A tolerance maps to a threshold, but a threshold can also come from a loss ratio with no stated tolerance.
 - Safety margin BCSO:0060: a distance to a boundary in state space. Risk tolerance is a declared acceptability, not a distance.
@@ -37,10 +37,10 @@ An instance names the decision context, the risk measured, the acceptable range 
 - A declaring authority. An undeclared tolerance is still applied implicitly by whoever decides, which is what the class exists to expose.
 
 ## 5. Required attributes
-- `context_ref`, `risk_ref`, `metric` (probability, rate, expected loss, tail measure), `acceptable_range` or `attitude`, `unit`, `declared_by` (authority), `policy_ref`, `reversibility_class` (A36), `valid_from`, `review_by`.
+- `context_ref`, `risk_ref`, `metric` (probability, rate, expected loss, tail measure), `form` (range or attitude), `acceptable_range` or `attitude` as the form requires, `unit`, `declared_by` (authority), `policy_ref`, `reversibility_class` (A36), `valid_from`, `review_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - authorized by (BCSOR:053) BCSO:0174 Authority: the trauma system's medical director sets triage tolerances.
 - governed by (BCSOR:059) BCSO:0179 Policy: the regional trauma triage policy.
 - constrained by (BCSOR:018) BCSO:0181 Safety invariant: no tolerance permits issuing ABO-incompatible red cells.
@@ -84,10 +84,10 @@ Either a constraint ρ(X) ≤ τ, where ρ is a declared risk measure (probabili
 A `RiskTolerance` record linked to a context, a risk metric, an authority and a policy. RT09 reads it when it evaluates whether an action's estimated risk is acceptable; a tolerance never overrides a safety invariant (A32), and changing a tolerance is an authority-gated mutation (A25) logged by RT12. A missing tolerance in a context that requires one leads to escalation, not to a default. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names risk tolerance in its source basis or takes it directly as an argument.
+Not warranted: no release UBSRL predicate names risk tolerance in its source basis or takes it directly as an argument.
 
 ## 19. Executable check
-`validate_risk_tolerance(t)` confirms context, risk metric, range or attitude with unit, authority and review date. It refuses a tolerance with no declaring authority, refuses a tolerance that would accept violation of an active safety invariant, and refuses reuse of a tolerance outside its declared context without review.
+`validate_risk_tolerance(t)` confirms context, risk metric, range or attitude with unit, authority and review date. It refuses a tolerance with no declaring authority, refuses an instance that does not declare whether it holds a range or an attitude, refuses a tolerance that would accept violation of an active safety invariant, and refuses reuse of a tolerance outside its declared context without review.
 
 ## 20. Falsifier
 If declaring and auditing a tolerance produced no reduction in unexplained variation of decisions on the same risk compared with leaving tolerance implicit, the explicit class would add nothing for that context.
@@ -111,7 +111,7 @@ If declaring and auditing a tolerance produced no reduction in unexplained varia
 - S5: Pratt JW, 1964, Risk aversion in the small and in the large, Econometrica 32(1/2):122 to 136.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: there is no relation from a tolerance to the Risk BCSO:0129 it applies to; that tie is an attribute. The link to Decision threshold BCSO:0130 uses maps to (BCSOR:064), a translation relation, because no "operationalized as" relation exists. The definition merges two different objects, an acceptable range (a constraint) and an attitude (a utility curvature); profiles must say which they hold, because they validate differently. Triage targets are programme-level and vary between trauma systems.
+Release finding (inherited from RC-2.2): there is no relation from a tolerance to the Risk BCSO:0129 it applies to; that tie is an attribute. The link to Decision threshold BCSO:0130 uses maps to (BCSOR:064), a translation relation, because no "operationalized as" relation exists. RC-3.0 C046 requires each instance to declare whether it holds an acceptable range (a constraint) or an attitude (utility curvature), so the two objects are separated at instance level in the release rather than left to profiles; they still validate differently, a range by checking the risk measure against the bound and an attitude by elicitation against a utility curve. Triage targets are programme-level and vary between trauma systems.
 Source check 2026-12-18: the 2014 ACS COT undertriage target is 5 percent or less (the record said below 5), confirmed only through a secondary citation; the HSE broadly acceptable boundary of 1 in 1,000,000 per year was not readable in the accessible copy of R2P2 and stays unverified at paragraph level.
 
 ## 25. Status and claim maturity

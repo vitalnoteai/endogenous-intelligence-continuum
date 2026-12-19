@@ -109,7 +109,7 @@ If episodes conducted in this mode showed no better selection of discriminating 
 - A40 Falsifiability: predicted findings are derived before the evidence is sought, so the hypotheses can fail.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0398.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0398.
 - S2: Elstein AS, Shulman LS and Sprafka SA, 1978, Medical Problem Solving: An Analysis of Clinical Reasoning, Harvard University Press, Cambridge MA; page to confirm.
 - S3: Kassirer JP, 1989, Diagnostic reasoning, Annals of Internal Medicine 110(11):893 to 900.
 - S4: Norman G, Sherbino J, Dore K, Wood T, Young M, Gaissmaier W, Kreuger S and Monteiro S, 2014, The etiology of diagnostic errors: a controlled trial of system 1 versus system 2 reasoning, Academic Medicine 89(2):277 to 284.

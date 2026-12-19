@@ -2,7 +2,7 @@
 id: BCSO:0142
 label: Intervention duration
 module: M09
-parent: Temporal specification
+parent: BCSO:0222
 constraints: A02, A34
 predicates: none
 links:
@@ -14,16 +14,16 @@ links:
 # BCSO:0142 Intervention duration
 
 ## 1. Identity
-ID BCSO:0142, label Intervention duration, module M09 Intervention & Treatment Logic, frozen parent Temporal specification.
-Frozen definition: "Specified time span for which an intervention is applied or maintained."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0142, label Intervention duration, module M09 Intervention & Treatment Logic, RC-3.0 parent Duration (BCSO:0222).
+RC-3.0 definition: "Specified time span for which an intervention is applied or maintained."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact specifying a time span. The frozen parent Temporal specification is not itself a registered class; Duration BCSO:0222 is the nearest registered class. [authoring judgment]
+An information artifact specifying a time span. The RC-3.0 parent Duration (BCSO:0222) is a registered class and is what an intervention duration is a kind of. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance specifies how long one intervention is applied: tranexamic acid maintenance infusion over 8 hours; thromboprophylaxis until mobile; a passive leg raise held for about one minute.
-- Duration BCSO:0222: any time span. This class is a duration specified for an intervention.
+- Duration BCSO:0222: the parent, any time span. This class is a duration specified for one intervention.
 - Latency BCSO:0227: delay from intervention to effect, not the span of application.
 - Recovery horizon BCSO:0167 and Observation window BCSO:0230: spans for judging outcome or observing, not for applying the action.
 - Stopping rule BCSO:0153: a condition that may end the intervention earlier; the duration is the planned span.
@@ -36,7 +36,7 @@ An instance specifies how long one intervention is applied: tranexamic acid main
 - `intervention_ref`, `start_anchor`, `span` with unit, or `end_condition`, `planned` versus `actual` flag, `time`.
 
 ## 6. Connections
-- Frozen parent Temporal specification (no registered class; nearest is BCSO:0222 Duration).
+- is_a BCSO:0222 Duration (RC-3.0 parent).
 - starts at (BCSOR:069) BCSO:0220 Onset: the start of the maintenance infusion.
 - ends at (BCSOR:069) BCSO:0221 Offset: the end of the infusion at 8 hours.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: minutes, hours, days.
@@ -76,7 +76,7 @@ A span D = t_end − t_start ≥ 0 in a time unit, or an end condition t_end = i
 A `Duration` attached to each intervention, with planned span or end condition. RT04 (type and unit checker) refuses spans without units; RT11 (monitor) raises a review obligation when a planned duration elapses or when an intervention has no end and no review point. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes intervention duration as an argument; it enters only through the monitoring and obligation terms of other predicates.
+Not warranted: no release predicate takes intervention duration as an argument; it enters only through the monitoring and obligation terms of other predicates.
 
 ## 19. Executable check
 `validate_duration(d)` refuses a span with no unit, refuses a negative span, and refuses an intervention with neither a span nor an end condition nor a review point.
@@ -97,7 +97,7 @@ If interventions with declared durations or review points ran past their need no
 - S2: Monnet X et al., 2006, Passive leg raising predicts fluid responsiveness in the critically ill, Critical Care Medicine 34(5):1402 to 1407.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: the parent "Temporal specification" is not a registered class, while Duration BCSO:0222 is, so the natural is_a link to BCSO:0222 cannot be expressed; no BCSOR relation expresses subclass. BCSOR:069 is typed for states and processes, and is used here from a specification.
+RC-3.0 C021 repointed the parent from "Temporal specification", which is not a registered class, to Duration (BCSO:0222), so the is_a link this record wanted now exists in the table; no BCSOR relation expresses subclass, so it is still carried in the front matter rather than as a link. BCSOR:069 is typed for states and processes, and is used here from a specification.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

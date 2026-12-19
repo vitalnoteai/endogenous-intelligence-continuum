@@ -110,7 +110,7 @@ If interventions classified as primary prevention reduced incidence no more than
 - S2: Rose G, 1985, Sick individuals and sick populations, International Journal of Epidemiology 14(1):32 to 38.
 - S3: McNeil JJ et al. (ASPREE Investigator Group), 2018, Effect of aspirin on cardiovascular events and bleeding in the healthy elderly, New England Journal of Medicine 379(16):1509 to 1518.
 - S4: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Lippincott Williams and Wilkins (measures of effect; page to confirm).
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says "reduces the incidence", which is a population outcome; for an individual recipient the effect is a lower probability of onset. A record cannot tell from the definition whether an individual prophylactic drug counts; the record reads it as yes, with incidence as the population measure. No link uses counteracts (BCSOR:126): primary prevention acts before any mechanism is diagnosed, so there is no maintained mechanism to oppose; a relation "lowers hazard of" (intervention to hazard, before exposure) would be cleaner than targets Exposure. Wanted link: BCSOR:044 BCSO:0809 Primordial prevention, Tier 3 (follows, as the more upstream level). The has adverse effect target Harm is an outcome assessment, not the realized adverse effect; the realized event class Adverse effect BCSO:0149 would be the stricter target.

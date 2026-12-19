@@ -15,9 +15,9 @@ links:
 # BCSO:0264 Transportability assumption
 
 ## 1. Identity
-ID BCSO:0264, label Transportability assumption, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Information content entity.
-Frozen definition: "An assumption under which causal or mechanistic evidence from one population, domain, or setting is expected to apply to another."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0264, label Transportability assumption, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "An assumption under which causal or mechanistic evidence from one population, domain, or setting is expected to apply to another."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a proposition linking a source and a target setting. Formally it is usually a conditional-invariance statement, that the causal mechanism for the outcome is the same in both settings given a declared set of variables [S1, high]. Parent Information content entity fits.
@@ -38,7 +38,7 @@ Instances: "conditional on time from injury, injury severity and baseline coagul
 - `source_profile`, `target_profile` (BCSO:0209), `claim_ref` (estimate or mechanism), `invariance_statement`, `conditioning_set` (effect modifiers, BCSO:0257), `selection_diagram_ref` (optional), `positivity_in_target` (target covariate values covered by source), `evidence_basis`, `status` (assumed, tested, refuted), `scale` (A53).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0117 Causal model: the model that spans source and target.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: where carriage holds.
 - has counterexample (BCSOR:067) BCSO:0212 Counterexample: target results that refute it.
@@ -80,7 +80,7 @@ Not warranted: a transport assumption is a qualitative invariance claim; numeric
 A `TransportabilityAssumption` record linking source and target profiles. RT03 resolves both profiles; RT05 refuses a `transported_to` link on any estimate without one, and refuses one whose conditioning set is empty when the profiles differ on declared effect modifiers; RT09 blocks high-consequence use in the target profile until a transport test result is attached (A29). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0264. P012 MappingEntitled checks boundary conditions, evidence and counterexamples for translated mappings; a causal transport across domains would be gated through it by profile policy, making this class an indirect input. [authoring judgment]
+No release predicate names BCSO:0264. P012 MappingEntitled checks boundary conditions, evidence and counterexamples for translated mappings; a causal transport across domains would be gated through it by profile policy, making this class an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `check_transport(estimate, target_profile)` refuses transport with no declared assumption, refuses one whose conditioning set omits a declared effect modifier that differs between profiles, refuses target units whose modifier values lie outside source support, and returns UNKNOWN until a transport test exists for high-consequence use.
@@ -110,7 +110,7 @@ A preregistered target-setting trial whose effect estimate lies outside the tran
 - S7: Wong A et al., 2021, External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients, JAMA Internal Medicine 181(8), 1065 to 1070.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: BCSOR:087 transported to has range Domain profile but no relation links an assumption to its source and target profiles; BCSOR:018 constrained by is used. BCSOR:007 has state variable is a stretch for "conditions on". Mechanistic transport (A50 includes it) across species or domains has weaker formal tools than population transport; profiles must say which kind is claimed.
+Release finding (inherited from RC-2.2): BCSOR:087 transported to has range Domain profile but no relation links an assumption to its source and target profiles; BCSOR:018 constrained by is used. BCSOR:007 has state variable is a stretch for "conditions on". Mechanistic transport (A50 includes it) across species or domains has weaker formal tools than population transport; profiles must say which kind is claimed.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

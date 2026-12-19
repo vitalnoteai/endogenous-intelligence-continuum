@@ -13,9 +13,9 @@ links:
 # BCSO:0007 Connection
 
 ## 1. Identity
-ID BCSO:0007, label Connection, module M01 Structure & Boundary, frozen parent Relational entity.
-Frozen definition: "A persistent relation enabling transfer, influence, coordination, or dependency between system entities."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0007, label Connection, module M01 Structure & Boundary, RC-3.0 parent Relational entity.
+RC-3.0 definition: "A persistent relation enabling transfer, influence, coordination, or dependency between system entities."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relational entity: a persistent link between two system entities. Parent Relational entity fits. [authoring judgment]
@@ -34,7 +34,7 @@ A relational entity: a persistent link between two system entities. Parent Relat
 - `endpoints` (two), `kind`, `direction`, `latency` and `capacity` where known.
 
 ## 6. Connections
-- is_a Relational entity (frozen parent, upper level).
+- is_a Relational entity (release parent, upper level).
 - part of (BCSOR:001) BCSO:0009 Topology: the set of connections makes up the topology.
 - coupled to (BCSOR:097) BCSO:0003 Component: the sympathetic nerve to an arteriole connects the medulla and the vessel.
 - has latency (BCSOR:071) BCSO:0227 Latency: neural connections carry signals in tens to hundreds of milliseconds.
@@ -73,7 +73,7 @@ An edge (u, v) in a directed or undirected graph, optionally weighted by capacit
 An `Edge` `{id, source, target, kind, direction, latency, capacity}` in the runtime graph. RT05 rejects dangling edges; RT08 uses edge latency when ordering interventions; network reserve calculations read connections for routing (A55). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a connection directly; P005 ReserveAdequate reads accessibility, which connections determine, through the reserve classes.
+Not warranted: no release predicate takes a connection directly; P005 ReserveAdequate reads accessibility, which connections determine, through the reserve classes.
 
 ## 19. Executable check
 `declare_edge(source, target)` requires both endpoints to exist. It refuses a dangling edge or a self loop declared as a connection.
@@ -94,7 +94,7 @@ Cut the connection in a model or an experiment. If transfer between the endpoint
 - S3: Newman MEJ, 2010, Networks: An Introduction, Oxford University Press.
 
 ## 24. Known gaps and limitations
-Directionality, delay and capacity are not required by the frozen definition, so two records can describe the same connection with different detail. Persistence has no stated minimum.
+Directionality, delay and capacity are not required by the release definition, so two records can describe the same connection with different detail. Persistence has no stated minimum.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

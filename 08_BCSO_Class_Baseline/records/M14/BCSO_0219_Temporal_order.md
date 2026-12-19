@@ -14,9 +14,9 @@ links:
 # BCSO:0219 Temporal order
 
 ## 1. Identity
-ID BCSO:0219, label Temporal order, module M14 Temporal Semantics, frozen parent Information content entity.
-Frozen definition: "Declared before/after/simultaneous relation among events, states, or processes."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0219, label Temporal order, module M14 Temporal Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Declared before/after/simultaneous relation among events, states, or processes."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a declared relation about occurrents, not the occurrents themselves and not the flow of time. Parent Information content entity fits, because the class is defined as "declared". [authoring judgment]
@@ -38,7 +38,7 @@ An instance names two or more events, states or processes and asserts one of bef
 - `relata[2..n]`, `relation` (from a declared vocabulary such as Allen's 13), `basis` (timestamps, clock source), `resolution` (the smallest time difference the basis can separate), `uncertainty`, `asserted_by`, `asserted_at`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the monitor clock, the transfusion system clock and the nurse's charted time differ; the order must name which it used.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: two events charted at the same minute have an indeterminate order, not a "simultaneous" one.
 - part of (BCSOR:001) BCSO:0143 Intervention sequence: "secure airway before induction of anaesthesia in a hypovolaemic patient" holds an order inside a sequence.
@@ -78,7 +78,7 @@ Not warranted: an order is ordinal; its only numeric inputs are clock resolution
 A `TemporalOrder` assertion {relata, relation, basis, resolution, uncertainty, provenance}. RT03 stores it with its provenance; RT05 uses it to evaluate sequence preconditions and to reject causal readings that rest on order alone; RT12 replays the order from pinned timestamps. When timestamps cannot separate two events, the assertion holds the disjunction rather than defaulting to "simultaneous" (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names this class in its frozen source basis, and none takes an order assertion as a direct argument; P017 uses an expected temporal window, which is metric rather than ordinal.
+Not warranted: no UBSRL predicate names this class in its release source basis, and none takes an order assertion as a direct argument; P017 uses an expected temporal window, which is metric rather than ordinal.
 
 ## 19. Executable check
 `validate_order(o)` confirms both relata exist, the relation is in the declared vocabulary, and the basis names a clock. It refuses "before" or "after" when the time difference is smaller than the declared combined clock error, and refuses any causal link whose only evidence is this order (A15).
@@ -103,7 +103,7 @@ If a time-aligned replay of the device logs showed b starting before a ended, th
 - S3: Allen JF, 1983, Maintaining knowledge about temporal intervals, Communications of the ACM 26(11), 832 to 843.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition offers only before, after and simultaneous; interval relations such as overlaps and during are needed for processes and are not representable without extending the vocabulary. The record allows a declared vocabulary such as Allen's, which the frozen text neither requires nor forbids. Clock-error defaults are left to domain profiles.
+Release finding (inherited from RC-2.2): the definition offers only before, after and simultaneous; interval relations such as overlaps and during are needed for processes and are not representable without extending the vocabulary. The record allows a declared vocabulary such as Allen's, which the text inherited from RC-2.2 neither requires nor forbids. Clock-error defaults are left to domain profiles.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

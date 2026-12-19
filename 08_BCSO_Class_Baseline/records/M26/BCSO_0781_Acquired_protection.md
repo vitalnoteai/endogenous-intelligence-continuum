@@ -114,7 +114,7 @@ If people recorded as protected against a hazard within the declared persistence
 - S2: Liang JL et al., 2018, Prevention of pertussis, tetanus, and diphtheria with vaccines in the United States: recommendations of the Advisory Committee on Immunization Practices (ACIP), MMWR Recommendations and Reports 67(2):1 to 44; tetanus prophylaxis in wound management.
 - S3: Plotkin SA, 2010, Correlates of protection induced by vaccination, Clinical and Vaccine Immunology 17(7):1055 to 1065.
 - S4: Klein NP et al., 2012, Waning protection after fifth dose of acellular pertussis vaccine in children, New England Journal of Medicine 367(11):1012 to 1019.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P016.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P016.
 
 ## 24. Known gaps and limitations
 Release finding: a "reduced susceptibility" as a subclass of Susceptibility works only if susceptibility is a graded disposition; otherwise the subclass reads as a kind of vulnerability. A sibling under Disposition, or a quality "protection level", would avoid the oddity. BCSOR:098 has hazard is declared for systems, interventions and processes and is stretched to a disposition, as in the Susceptibility record. BCSOR:044 follows is temporal only; wished relation "acquired through / induced" (disposition to the process that produced it), which would also serve Preconditioning BCSO:0336. Tetanus is not transmitted person to person, so the link to Population immunity applies only to transmissible hazards; the class does not mark transmissibility. Plotkin's tetanus correlate value depends on assay; confirm the figure against the paper's table.

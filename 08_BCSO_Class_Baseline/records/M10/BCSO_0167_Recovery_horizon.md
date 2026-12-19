@@ -13,16 +13,16 @@ links:
 # BCSO:0167 Recovery horizon
 
 ## 1. Identity
-ID BCSO:0167, label Recovery horizon, module M10 Response, Recovery & Prevention, frozen parent Temporal specification.
-Frozen definition: "Time interval over which recovery or stability must be demonstrated."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0167, label Recovery horizon, module M10 Response, Recovery & Prevention, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Time interval over which recovery or stability must be demonstrated; it is the outcome horizon that applies when the evaluated outcome is a recovery or stability criterion."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact specifying an interval: an anchor and a length. Parent Temporal specification fits. [authoring judgment]
+An information artifact specifying an interval: an anchor and a length. Parent Temporal specification fits; under the RC-3.0 definition the class is not a separate kind of interval but the outcome horizon restricted to recovery and stability criteria, so it carries the same structure as Outcome horizon BCSO:0232 with a narrower use. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance has an anchor event and a length, and is tied to a function and a criterion: "24 hours from haemorrhage control, for haemodynamic and perfusion recovery", or "90 days from injury, for kidney function".
-- Outcome horizon BCSO:0232: the interval over which any outcome is assessed; recovery horizon is specific to demonstrating recovery or stability.
+- Outcome horizon BCSO:0232: the interval over which any outcome is assessed. The RC-3.0 definition makes Recovery horizon that same horizon when the evaluated outcome is a recovery or stability criterion, so the two are not alternatives: anything true of an outcome horizon holds here. Test: is the criterion being judged a recovery or stability criterion? If it is not, the class is Outcome horizon.
 - Decision horizon BCSO:0231: the interval a decision looks ahead; may be shorter.
 - Observation window BCSO:0230: when observations are taken; may be inside the horizon.
 - Duration BCSO:0222: a length without anchor or purpose.
@@ -36,7 +36,7 @@ An instance has an anchor event and a length, and is tied to a function and a cr
 - `anchor_ref`, `length` with unit, `function_ref`, `criterion_ref`, `rationale` (time constants it covers), `profile_ref`.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - starts at (BCSOR:069) BCSO:0220 Onset: anchored at haemostasis or end of resuscitation.
 - constrained by (BCSOR:018) BCSO:0228 Time constant: plasma refill over days and red cell restoration over weeks set minimum horizons.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile.
@@ -78,7 +78,7 @@ H = (t_anchor, L): the interval [t_anchor, t_anchor + L], with the adequacy cond
 A `RecoveryHorizon` value in the profile, resolved by RT03 (ontology and profile resolver). RT05 (semantic validator) refuses a recovery claim whose horizon has not elapsed and refuses a horizon shorter than the slowest declared time constant in the criterion; RT11 (monitor) schedules assessment at the horizon [S3, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Recovery horizon in its source basis. It supplies H in P009 Recovered(Z_[t:t+H], Profile) and P005 ReserveAdequate(Z_t, H, Profile) when H is a recovery horizon [S4, high]. [authoring judgment]
+No release predicate names Recovery horizon in its source basis. It supplies H in P009 Recovered(Z_[t:t+H], Profile) and P005 ReserveAdequate(Z_t, H, Profile) when H is a recovery horizon [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 `recovery_horizon(anchor, length, criterion)` refuses a horizon with no anchor, no unit, or a length shorter than the slowest time constant declared for the criterion's variables.
@@ -99,11 +99,11 @@ If recovery declared at the end of this horizon is followed by relapse or deteri
 ## 23. Source register
 - S1: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: Kidney Disease: Improving Global Outcomes (KDIGO) Acute Kidney Injury Work Group, 2012, KDIGO Clinical Practice Guideline for Acute Kidney Injury, Kidney International Supplements 2(1):1 to 138.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P005 and P009.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P005 and P009.
 
 ## 24. Known gaps and limitations
-The definition covers "recovery or stability", so the same class serves Stabilization BCSO:0156 intervals, which may need shorter horizons. The 3-to-5 time-constant rule is authoring judgment. The KDIGO acute kidney disease interval is cited here to the 2012 guideline (S2); later KDIGO consensus work also uses it, and the exact table and page in the guideline are not verified.
+RC-3.0 C081 stated the relation to Outcome horizon BCSO:0232 in the definition, so the overlap between the two siblings is no longer left to this record; no BCSOR relation in the release expresses that restriction, so it is carried by the definition alone. The definition still covers "recovery or stability", so the same class serves Stabilized state BCSO:0156 intervals, which may need shorter horizons. The 3-to-5 time-constant rule is authoring judgment. The KDIGO acute kidney disease interval is cited here to the 2012 guideline (S2); later KDIGO consensus work also uses it, and the exact table and page in the guideline are not verified.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

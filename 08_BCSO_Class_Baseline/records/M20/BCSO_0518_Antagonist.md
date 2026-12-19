@@ -15,9 +15,9 @@ links:
 # BCSO:0518 Antagonist
 
 ## 1. Identity
-ID BCSO:0518, label Antagonist, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0523 Ligand.
-Frozen definition: "A ligand that reduces the action of another ligand, typically an agonist, at a target (IUPHAR)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0518, label Antagonist, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0523 Ligand.
+RC-3.0 definition: "A ligand that reduces the action of another ligand, typically an agonist, at a target (IUPHAR)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role: Ligand plus the property of reducing another ligand's action at a target. Unlike Agonist, the role is defined relationally against a second ligand, so a profile must name the agonist whose action is reduced. [authoring judgment]
@@ -26,7 +26,7 @@ A role: Ligand plus the property of reducing another ligand's action at a target
 An instance is a named entity reducing a named agonist's action at a named target: metoprolol against catecholamines at beta-1 adrenoceptors, esmolol likewise, naloxone against opioids at mu receptors.
 - Agonist BCSO:0517: produces the response rather than reducing it.
 - Neutral antagonist (BCSO:0568, Tier 3) and Inverse agonist (BCSO:0541, Tier 2): the subdivision by whether basal activity is left alone or suppressed. This class as defined covers both, because both reduce an agonist's action.
-- Pharmacological antagonism (BCSO:0551, Tier 2) and its subkinds (competitive, non-competitive, irreversible, physiological, chemical): the process, with Antagonist as the entity role. Physiological and chemical antagonism do not require binding at the agonist's target, so their agents are antagonists in the process sense but not necessarily ligands at that target; the frozen definition's phrase "at a target" keeps this class to the target-level cases.
+- Pharmacological antagonism (BCSO:0551, Tier 2) and its subkinds (competitive, non-competitive, irreversible, physiological, chemical): the process, with Antagonist as the entity role. Physiological and chemical antagonism do not require binding at the agonist's target, so their agents are antagonists in the process sense but not necessarily ligands at that target; the release definition's phrase "at a target" keeps this class to the target-level cases.
 - Negative allosteric modulator (BCSO:0545, Tier 2): reduces agonist action from a distinct site with a ceiling; an antagonist in effect, a modulator in mechanism.
 - Partial agonist BCSO:0528: reduces a full agonist's response while producing its own; it is classified as an agonist, not here.
 
@@ -39,7 +39,7 @@ An instance is a named entity reducing a named agonist's action at a named targe
 - `entity_ref`, `target_ref`, `site_ref`, `reference_agonist`, `antagonism_kind` (competitive, non-competitive, irreversible, allosteric), `K_B` or pA2, `surmountable` (boolean), `system_ref`, and for therapeutic use the hazard set and monitoring plan (A21).
 
 ## 6. Connections
-- is_a BCSO:0523 Ligand (frozen parent).
+- is_a BCSO:0523 Ligand (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: occupancy without activation is the usual mechanism.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the target is the locus where the reduction is produced.
 - inhibits (BCSOR:111) BCSO:0636 Signal transduction: the agonist-driven receiver state change is impeded.
@@ -86,7 +86,7 @@ For reversible competitive antagonism the dose ratio satisfies the Schild equati
 An `AntagonistRole` edge `{entity_ref, target_ref, site_ref, reference_agonist, K_B, kind, surmountable}` plus a competitive-occupancy term in the dose-response block. RT05 (semantic validator) refuses an antagonist edge with no reference agonist and refuses to compute a dose ratio without K_B; RT11 (monitor) marks the response channels that the antagonist renders uninformative, so that a profile cannot use heart rate as a compensation channel in a beta-blocked patient; RT09 (assurance kernel) treats active blockade as a declared contraindication context for interventions whose rationale depends on the blocked pathway (A18); RT07 recomputes expected agonist dose requirements from the dose ratio. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Active antagonism changes the evaluation of P002 Compensated, because the effector channels available for CompensationActive are reduced, and of P003 StrainedCompensation, whose control-effort assessment must then run on profile-named channels other than heart rate [S8, high]. It is also a HardContraindication-adjacent input to P007 ActionAdmissible when a planned action depends on the blocked pathway.
+No release predicate names this class. Active antagonism changes the evaluation of P002 Compensated, because the effector channels available for CompensationActive are reduced, and of P003 StrainedCompensation, whose control-effort assessment must then run on profile-named channels other than heart rate [S8, high]. It is also a HardContraindication-adjacent input to P007 ActionAdmissible when a planned action depends on the blocked pathway.
 
 ## 19. Executable check
 `antagonism(agonist_conc, K_A, antagonist_conc, K_B, kind)` returns the predicted dose ratio or depressed maximum. It refuses to return a dose ratio for an irreversible or non-competitive antagonist, because the Schild relation does not hold there; refuses to score compensation from heart rate when an active beta-antagonist is recorded; refuses an antagonist assertion with no named reference agonist; and refuses to treat surmountability as a default, requiring the kind to be declared.
@@ -114,10 +114,10 @@ If raising the agonist concentration restored the full response with a parallel 
 - S5: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305.
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
 - S7: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P002, P003 and P007.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P002, P003 and P007.
 
 ## 24. Known gaps and limitations
-Release finding: the frozen definition is written at the target level ("at a target"), but the module's Pharmacological antagonism tree BCSO:0551 includes physiological and chemical antagonism, whose agents reduce another agent's action without binding its target; those agents are antagonists in ordinary usage but not instances of this class as defined. The profile should say so explicitly, or a later release should widen the definition and let the target-level case be a subclass. A second finding: this class subsumes inverse agonists, which reduce basal activity as well as agonist action, so "reduces the action of another ligand" understates what some instances do. Wanted links: BCSOR:005 BCSO:0551 Pharmacological antagonism, Tier 2; BCSOR:065 BCSO:0537 Competitive antagonism, Tier 2.
+Release finding: the release definition is written at the target level ("at a target"), but the module's Pharmacological antagonism tree BCSO:0551 includes physiological and chemical antagonism, whose agents reduce another agent's action without binding its target; those agents are antagonists in ordinary usage but not instances of this class as defined. The profile should say so explicitly, or a later release should widen the definition and let the target-level case be a subclass. A second finding: this class subsumes inverse agonists, which reduce basal activity as well as agonist action, so "reduces the action of another ligand" understates what some instances do. Wanted links: BCSOR:005 BCSO:0551 Pharmacological antagonism, Tier 2; BCSOR:065 BCSO:0537 Competitive antagonism, Tier 2.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

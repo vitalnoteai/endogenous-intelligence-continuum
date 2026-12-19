@@ -13,9 +13,9 @@ links:
 # BCSO:0057 Resource deficit
 
 ## 1. Identity
-ID BCSO:0057, label Resource deficit, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Difference between required and available resource under a stated demand and time horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0057, label Resource deficit, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Difference between required and available resource under a stated demand and time horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relational quality: required minus available, under a stated demand and horizon. Parent Quality fits. [authoring judgment]
@@ -36,7 +36,7 @@ A relational quality: required minus available, under a stated demand and horizo
 - `resource_ref`, `demand_ref`, `available`, `value` with unit, `horizon`, `time`, `uncertainty` (A12).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: lactate above 2 mmol/L and a worsening base deficit.
 - has severity (BCSOR:037) BCSO:0126 Severity: ATLS haemorrhage classes grade blood volume deficit.
 - contributes to (BCSOR:025) BCSO:0026 Functional loss: sustained oxygen deficit contributes to organ dysfunction.
@@ -79,7 +79,7 @@ Generation shortfall against forecast load, triggering load shedding [authoring 
 A derived value computed by RT05 (semantic validator) from demand and available resource, carrying uncertainty; an UNKNOWN deficit stays UNKNOWN and is never coerced to zero (A12). RT11 (monitor) tracks it over time and integrates it into debt. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Resource deficit. P002 Compensated uses DeficitPersists(Z_t), which reads a deficit, and P001 Viable uses CriticalResourcesAboveFloor [S6, high]. [authoring judgment]
+No release predicate names Resource deficit. P002 Compensated uses DeficitPersists(Z_t), which reads a deficit, and P001 Viable uses CriticalResourcesAboveFloor [S6, high]. [authoring judgment]
 
 ## 19. Executable check
 `deficit(demand, available, horizon)` refuses a deficit with no horizon or no demand, refuses an observed lactate substituted as the deficit itself, and refuses a missing input being treated as zero.
@@ -101,10 +101,10 @@ If correcting the declared deficit does not change its manifestations (lactate, 
 - S3: Dunham CM et al., 1991, Oxygen debt and metabolic acidemia as quantitative predictors of mortality and the severity of the ischemic insult in hemorrhagic shock, Critical Care Medicine 19(2):231-243, doi:10.1097/00003246-199102000-00020 (canine model); verified 2026-12-18.
 - S4: Mutschler M et al., 2013, Renaissance of base deficit for the initial assessment of trauma patients: a base deficit-based classification for hypovolemic shock developed on data from 16,305 patients derived from the TraumaRegister DGU, Critical Care 17(2):R42.
 - S5: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P002.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P002.
 
 ## 24. Known gaps and limitations
-P002 DeficitPersists uses "deficit" in the sense of dysfunction, not resource deficit; the frozen core does not say whether they are the same. The ATLS class boundaries are teaching categories, not validated thresholds.
+P002 DeficitPersists uses "deficit" in the sense of dysfunction, not resource deficit; the RC-2.2 core, carried into RC-3.0 does not say whether they are the same. The ATLS class boundaries are teaching categories, not validated thresholds.
 Source check 2026-12-18: S3 (Dunham 1991) is a canine model and its abstract does not address the time lag of lactate and base deficit; that claim is now authoring judgment.
 
 ## 25. Status and claim maturity

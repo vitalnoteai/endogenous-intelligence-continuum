@@ -100,7 +100,7 @@ If performance of the named function did not change when a factor coded as a fac
 ## 23. Source register
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; environmental factors, definitions of barriers and facilitators, qualifiers, e1 products and technology (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P010.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P010.
 
 ## 24. Known gaps and limitations
 As for Barrier BCSO:0782: the ICF restricts facilitators to environmental factors, the release parent admits personal facilitators too. BCSOR:080 has scale is stretched to a qualifier. The class has no attribute for dependency risk beyond the record field; a relation "depends on facilitator" would let the monitor reason about withdrawal. Wished relation: "improves / improved by" between a contextual factor and the function.

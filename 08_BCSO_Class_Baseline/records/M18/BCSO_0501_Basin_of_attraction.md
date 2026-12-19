@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0501, label Basin of attraction, module M18 Multiscale, Network & Regime Dynamics, release parent Information content entity (upper level), tier 1.
 Release definition (RC-3.0 draft): "The region of state space whose trajectories converge to a given attractor."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a region in a model's state space, defined relative to one attractor. Parent Information content entity fits the model object; the physical counterpart (how far a real patient can be pushed and still come back) is what the region is used to describe. [authoring judgment]

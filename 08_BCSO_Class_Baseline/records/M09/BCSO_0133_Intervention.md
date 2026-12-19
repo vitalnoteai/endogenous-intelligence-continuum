@@ -18,9 +18,9 @@ links:
 # BCSO:0133 Intervention
 
 ## 1. Identity
-ID BCSO:0133, label Intervention, module M09 Intervention & Treatment Logic, frozen parent Process.
-Frozen definition: "A deliberate action intended to change system state, mechanism, risk, function, or future trajectory."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0133, label Intervention, module M09 Intervention & Treatment Logic, RC-3.0 parent Process.
+RC-3.0 definition: "A deliberate action intended to change system state, mechanism, risk, function, or future trajectory."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: a deliberate, intended action carried out by an agent, distinguished from other processes by its intent and by the governance it needs. Parent Process fits. The intent is carried by information (target, rationale, expected response) attached to the action, not by the action itself. [authoring judgment]
@@ -41,7 +41,7 @@ An instance is one deliberate action with a declared target and intent: giving 1
 - `id`, `primary_intent` (preventive, corrective, supportive, diagnostic, palliative), `target_ref` (BCSO:0139), `rationale_ref` (BCSO:0140), `dose_or_intensity` (BCSO:0141), `duration` (BCSO:0142), `preconditions[]`, `contraindications_checked[]`, `expected_response_ref` with monitoring criterion (A16), `harm_monitoring[]` (A21), `stopping_rules[]`, `authority_ref`, `performed_by`, `start_time`, `end_time` (A02), `reversibility` (A36).
 
 ## 6. Connections
-- is_a BCSO:0014 Process (frozen parent).
+- is_a BCSO:0014 Process (release parent).
 - targets (BCSOR:039) BCSO:0139 Intervention target: transfusion targets the circulating volume and oxygen-carrying deficit; surgical control targets the bleeding vessel.
 - justified by (BCSOR:040) BCSO:0140 Intervention rationale: the mechanism and evidence that link the action to its target.
 - requires precondition (BCSOR:041) BCSO:0144 Precondition: tranexamic acid requires time from injury within 3 hours.
@@ -88,8 +88,8 @@ An intervention is a tuple a = (target, intent, u(t), t_start, t_end, rationale,
 An `Intervention` event in RT06 (event-sourced state store), linked to target, rationale, expected response and stopping rules. RT08 (planner) proposes interventions; RT09 (assurance kernel) evaluates P007 ActionAdmissible and P018 MechanismMatched before anything consequence-bearing proceeds; RT10 executes or recommends; RT11 (monitor) watches benefit and harm observables concurrently and raises a reassessment obligation on nonresponse (P017). An intervention without a target, rationale, expected response and monitoring criterion is stored as a proposal only. [authoring judgment]
 
 ## 18. Predicate roles
-- P007 ActionAdmissible(a, Z_t): the intervention is the action argument a; the predicate's frozen source names BCSO:0133. Safety, Authority, Preconditions, Resources and NOT HardContraindication are evaluated on it, and UNKNOWN does not authorize action [S7, high].
-- P018 MechanismMatched(intervention, hypothesis, Profile): the intervention is the first argument; its target and rationale must link to a maintained mechanism hypothesis. The predicate's frozen source names BCSO:0133 [S7, high].
+- P007 ActionAdmissible(a, Z_t): the intervention is the action argument a; the predicate's release source names BCSO:0133. Safety, Authority, Preconditions, Resources and NOT HardContraindication are evaluated on it, and UNKNOWN does not authorize action [S7, high].
+- P018 MechanismMatched(intervention, hypothesis, Profile): the intervention is the first argument; its target and rationale must link to a maintained mechanism hypothesis. The predicate's release source names BCSO:0133 [S7, high].
 - P017 ReassessmentRequired takes the intervention's observed response as input [S7, high].
 
 ## 19. Executable check
@@ -120,10 +120,10 @@ If interventions recorded with target, rationale, expected response and stopping
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S6: Bickell WH et al., 1994, Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries, New England Journal of Medicine 331(17):1105 to 1109.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017, P018.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017, P018.
 
 ## 24. Known gaps and limitations
-The frozen definition requires deliberateness but does not say whose: it does not separate an intervention by an external agent from a deliberate action by the system on itself (a patient choosing to lie down). This record treats the agent as outside the regulated loop, which is authoring judgment. The intent-based subclasses overlap; one action can be corrective and supportive, and the frozen core gives no rule for multiple intent, so the record requires a declared primary intent. Finding for the frozen core: P007's source basis names this class, but its Preconditions and HardContraindication terms rest on BCSO:0144 and BCSO:0145, which P007 does not name.
+The release definition requires deliberateness but does not say whose: it does not separate an intervention by an external agent from a deliberate action by the system on itself (a patient choosing to lie down). This record treats the agent as outside the regulated loop, which is authoring judgment. The intent-based subclasses overlap; one action can be corrective and supportive, and the RC-2.2 core, carried into RC-3.0 gives no rule for multiple intent, so the record requires a declared primary intent. Finding for the RC-2.2 core, carried into RC-3.0: P007's source basis names this class, but its Preconditions and HardContraindication terms rest on BCSO:0144 and BCSO:0145, which P007 does not name.
 Source check 2026-12-18: class III haemorrhage corrected from 30 to 40 percent to 31 to 40 percent blood volume loss, per ATLS 10th edition (S1); the latency claim no longer cites ATLS, which does not state it.
 
 ## 25. Status and claim maturity

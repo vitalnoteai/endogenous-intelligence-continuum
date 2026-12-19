@@ -15,9 +15,9 @@ links:
 # BCSO:0241 Quantity value
 
 ## 1. Identity
-ID BCSO:0241, label Quantity value, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A numerical or categorical value associated with a quantity kind, unit or scale, uncertainty, and context."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0241, label Quantity value, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A numerical or categorical value associated with a quantity kind, unit or scale, uncertainty, and context."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a number or category together with what it means. Parent fits. A bare number is not an instance. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is "lactate 4.8 mmol/L, expanded uncertainty 0.2 mmol/L (k = 2), art
 - `value` (number, category, or censored bound), `censoring` (none, below, above), `quantity_kind_ref`, `unit_ref` or `scale_ref`, `uncertainty_ref`, `time`, `provenance_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has quantity kind (BCSOR:077) BCSO:0240 Quantity kind: substance concentration.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mmol/L.
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: ratio for lactate, ordinal for ATLS class and GCS.
@@ -82,7 +82,7 @@ q = (v, c, k, u, U, t), with value v ∈ ℝ or v ∈ C (categorical set), censo
 A typed `QuantityValue` struct as in field 5, stored inside measurement records in RT06 (event-sourced state store). RT04 (type and unit checker) refuses values without kind and unit or scale, and refuses arithmetic on ordinal values. RT05 (semantic validator) refuses coercion of censored or missing values into numbers or normals (A12). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a quantity value directly; predicates read state variables and evidence whose values are of this class.
+Not warranted: no release UBSRL predicate takes a quantity value directly; predicates read state variables and evidence whose values are of this class.
 
 ## 19. Executable check
 `validate_value(q)` refuses a number with no unit and no declared unitless status, refuses a categorical value outside its value set, refuses a censored value stored as an exact number, and refuses a mean of ordinal categories.
@@ -107,7 +107,7 @@ If decisions made from bare numbers (no unit, no uncertainty, no censoring flag)
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, Chicago, ACS; shock chapter, classes of haemorrhage; chapter/page not verified. Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition puts "uncertainty" inside the value; in practice many recorded clinical values carry no uncertainty statement, so the profile must allow an inherited, procedure-level uncertainty. The definition calls a category a "quantity value", which stretches VIM, where nominal properties have no magnitude. The haemoglobin conversion factor in field 16 rests on the monomer molar mass and should be confirmed against a laboratory reference.
+The release definition puts "uncertainty" inside the value; in practice many recorded clinical values carry no uncertainty statement, so the profile must allow an inherited, procedure-level uncertainty. The definition calls a category a "quantity value", which stretches VIM, where nominal properties have no magnitude. The haemoglobin conversion factor in field 16 rests on the monomer molar mass and should be confirmed against a laboratory reference.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

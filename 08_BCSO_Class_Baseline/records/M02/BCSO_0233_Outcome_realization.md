@@ -13,12 +13,12 @@ links:
 # BCSO:0233 Outcome realization
 
 ## 1. Identity
-ID BCSO:0233, label Outcome realization, module M02 Function & State, frozen parent Entity or process.
-Frozen definition: "A realized state, event, quality, or process that instantiates or is evaluated against an outcome specification."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0233, label Outcome realization, module M02 Function & State, RC-3.0 parent Entity or process.
+RC-3.0 definition: "A realized state, event, quality, or process that instantiates or is evaluated against an outcome specification."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-Whatever actually happened: a state, event, quality or process, which is why the frozen parent is the broad "Entity or process". [authoring judgment]
+Whatever actually happened: a state, event, quality or process, which is why the release parent is the broad "Entity or process". [authoring judgment]
 
 ## 3. Scope and distinctions
 - Outcome specification BCSO:0024: what was prespecified.
@@ -33,7 +33,7 @@ Whatever actually happened: a state, event, quality or process, which is why the
 - `spec_ref`, `what` (state, event, quality or process), `when`, `observed_by`, `record_ref`.
 
 ## 6. Connections
-- is_a Entity or process (frozen parent, upper level).
+- is_a Entity or process (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0024 Outcome specification: survival at 30 days instantiates the 30-day survival endpoint.
 - recorded in (BCSOR:060) BCSO:0096 Observation record: the discharge or death record.
 - precedes / follows (BCSOR:044) BCSO:0234 Outcome assessment: realization comes before the assessment of it.
@@ -72,7 +72,7 @@ Not warranted: a realization is a single observed value of a measure already par
 An immutable `OutcomeRealization` event in RT06 linked to its spec; RT05 refuses to create an assessment without a realization; RT12 replays the realization-to-assessment path. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Outcome realization; P009 Recovered and P010 ApparentRecovery read recovered-state classes in M10 instead.
+Not warranted: no release predicate names Outcome realization; P009 Recovered and P010 ApparentRecovery read recovered-state classes in M10 instead.
 
 ## 19. Executable check
 `record_realization(spec, value, time)` refuses a realization with no specification or with a time before the intervention.

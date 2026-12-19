@@ -15,9 +15,9 @@ links:
 # BCSO:0122 Prior belief
 
 ## 1. Identity
-ID BCSO:0122, label Prior belief, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "Belief state regarding hypotheses before incorporation of a specified evidence item or set."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0122, label Prior belief, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Belief state regarding hypotheses before incorporation of a specified evidence item or set."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a belief state, relative to a named evidence item or set. "Prior" is a role: the same belief is the posterior of an earlier update and the prior of the next. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a belief distribution over the current differential, indexed to t
 - `subject_ref`, `differential_ref` and version, `distribution` over hypotheses (including the residual "other"), `before_evidence_ref`, `source` (base rate | earlier posterior | structured judgment), `source_population` (A45), `time`, `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - precedes (BCSOR:044) BCSO:0123 Posterior belief.
 - constrained by (BCSOR:018) BCSO:0115 Differential set: the prior is defined on its members.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record.
@@ -80,7 +80,7 @@ The prior probability assigned to each failure cause in an automated diagnosis e
 A `BeliefState` object with role `prior` relative to an evidence reference, produced by RT07 inference adapters and checked by RT05 (semantic validator). RT06 (event-sourced state store) records its source and version so the update chain can be replayed (A35). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0122 in its source basis, and no predicate takes a prior belief as an argument.
+Not warranted: no release UBSRL predicate names BCSO:0122 in its source basis, and no predicate takes a prior belief as an argument.
 
 ## 19. Executable check
 `validate_prior(p)` requires a differential reference, a distribution summing to one (with a residual member), a named evidence item it precedes and a source. It refuses a prior with no source or population, refuses one with no named evidence reference, and refuses a missing prior silently replaced by a uniform distribution without declaring it (A12).
@@ -105,7 +105,7 @@ If posterior probabilities computed from registry-based priors were no better ca
 - S4: Sox HC, Higgins MC and Owens DK, 2013, Medical Decision Making, 2nd edition, Wiley-Blackwell, ISBN 978-0-470-65866-6, chapter 3 (Probability: Quantifying Uncertainty, from p. 27) and chapter 4 (Understanding New Information: Bayes' Theorem, from p. 61); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Prior and posterior are roles of one belief state relative to an evidence item; the frozen core models them as two classes, so the same object can be an instance of both at different references. A profile needs an identity rule to avoid duplication. "Belief state" is undefined in the frozen core.
+Prior and posterior are roles of one belief state relative to an evidence item; the RC-2.2 core, carried into RC-3.0 models them as two classes, so the same object can be an instance of both at different references. A profile needs an identity rule to avoid duplication. "Belief state" is undefined in the RC-2.2 core, carried into RC-3.0.
 Source check 2026-12-18: S2 (Nunez 2009) page range corrected from 346 to 350 to 346 to 352 and DOI added; the cited ABC score content matched the abstract.
 
 ## 25. Status and claim maturity

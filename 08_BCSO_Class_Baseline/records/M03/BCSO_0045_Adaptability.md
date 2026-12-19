@@ -13,9 +13,9 @@ links:
 # BCSO:0045 Adaptability
 
 ## 1. Identity
-ID BCSO:0045, label Adaptability, module M03 Regulation & Control, frozen parent System quality.
-Frozen definition: "Ability to modify behavior, structure, policy, or internal state to preserve viability or function under changing conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0045, label Adaptability, module M03 Regulation & Control, RC-3.0 parent System quality.
+RC-3.0 definition: "Ability to modify behavior, structure, policy, or internal state to preserve viability or function under changing conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A system quality: capacity to change itself. Parent "System quality" is upper level. [authoring judgment]
@@ -33,7 +33,7 @@ A system quality: capacity to change itself. Parent "System quality" is upper le
 - `modifiable_elements[]`, `conditions_class`, `rate_limits`, `cost`.
 
 ## 6. Connections
-- is_a System quality (frozen parent, upper level).
+- is_a System quality (release parent, upper level).
 - realized in (BCSOR:005) BCSO:0038 Adaptive control: baroreflex resetting.
 - realized in (BCSOR:005) BCSO:0040 Allostatic adaptation: perfusion reprioritization.
 - consumes (BCSOR:015) BCSO:0046 Resource: adaptation costs energy and substrates.
@@ -72,7 +72,7 @@ A system with parameters θ(t) that evolve on a slow time scale, dθ/dt = g(x, �
 A property of the runtime model: which elements are modifiable and at what rate. RT11 schedules follow-up observations matched to adaptation time scales; any adaptation of the runtime's own policies goes through governance (A33). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Adaptability; its realizations affect reserve and recovery predicates through M04 and M10 classes.
+Not warranted: no release predicate names Adaptability; its realizations affect reserve and recovery predicates through M04 and M10 classes.
 
 ## 19. Executable check
 `declare_adaptability(elements, conditions, rates)` refuses an adaptability claim with no modifiable element or no conditions class.
@@ -93,7 +93,7 @@ If the declared modifiable elements do not change when conditions change within 
 - S2: Shander A et al., 2023, Recommendations from the International Consensus Conference on Anemia Management in Surgical Patients (ICCAMS), Annals of Surgery 277(4), 581 to 590, doi:10.1097/SLA.0000000000005721 (modified RAND Delphi expert consensus; published online 2022); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition joins structural change and policy change; the record does not separate them.
+The release definition joins structural change and policy change; the record does not separate them.
 Source check 2026-12-18: ICCAMS (S2) is a modified Delphi consensus, so its field 13 evidence tag is corrected from guideline to expert consensus; Annals of Surgery 277(4), 581 to 590, DOI added.
 
 ## 25. Status and claim maturity

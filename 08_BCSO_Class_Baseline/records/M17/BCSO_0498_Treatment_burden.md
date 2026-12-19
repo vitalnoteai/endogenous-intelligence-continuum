@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0498, label Treatment burden, module M17 Decision, Objective & Value Semantics, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "Workload, cost and disruption imposed on the principal by carrying out an intervention regimen."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a regimen relative to the principal who carries it out. The same regimen burdens different people differently. Parent Quality fits if the bearer is the regimen-in-use by a principal (field 24). [authoring judgment]

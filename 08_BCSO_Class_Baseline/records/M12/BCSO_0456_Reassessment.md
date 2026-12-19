@@ -124,7 +124,7 @@ If patients whose treatment was reassessed on this schedule and decision rule ha
 - S4: Hernández G et al., 2019, Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock: the ANDROMEDA-SHOCK randomized clinical trial, JAMA 321(7):654 to 664.
 - S5: Monnet X, Marik P and Teboul JL, 2016, Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis, Intensive Care Medicine 42(12):1935 to 1947.
 - S6: Jansen TC et al., 2010, Early lactate-guided therapy in intensive care unit patients: a multicenter, open-label, randomized controlled trial, American Journal of Respiratory and Critical Care Medicine 182(6):752 to 761.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P008, P017.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P008, P017.
 
 ## 24. Known gaps and limitations
 P017 ReassessmentRequired does not name this class in its source basis although it is the class P017 calls for; adding BCSO:0456 to P017's source basis would make the binding checkable. The definition lists only four decisions; "reopen the differential" (P017) is an outcome of the comparison that the definition does not mention. No relation states "compared against baseline"; the link to Baseline state BCSO:0462 is held as an attribute. Wished relation: "compared against / comparator for" (reassessment to baseline state). ATLS response categories are qualitative and their thresholds vary.

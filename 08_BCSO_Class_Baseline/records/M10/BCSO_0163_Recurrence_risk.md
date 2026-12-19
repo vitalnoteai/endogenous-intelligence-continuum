@@ -14,9 +14,9 @@ links:
 # BCSO:0163 Recurrence risk
 
 ## 1. Identity
-ID BCSO:0163, label Recurrence risk, module M10 Response, Recovery & Prevention, frozen parent Risk.
-Frozen definition: "Risk specifically concerning recurrence of a previously manifested dysfunction or failure mode."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0163, label Recurrence risk, module M10 Response, Recovery & Prevention, RC-3.0 parent Risk.
+RC-3.0 definition: "Risk specifically concerning recurrence of a previously manifested dysfunction or failure mode."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a probability (or rate) of a specified recurrence over a horizon, for a defined individual or population. Parent Risk BCSO:0129 fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance names the prior dysfunction, the recurrence event, a horizon and the
 - `prior_dysfunction_ref`, `event_definition`, `horizon`, `estimate` (probability or rate), `uncertainty`, `model_or_source`, `reference_population` (A45), `scale` (individual or population, A53), `modifiers[]`, `assessed_at`.
 
 ## 6. Connections
-- is_a Risk BCSO:0129 (frozen parent, M08).
+- is_a Risk BCSO:0129 (release parent, M08).
 - has boundary condition (BCSOR:066) BCSO:0232 Outcome horizon.
 - moderated by (BCSOR:027) BCSO:0084 Predisposing factor: anticoagulation, age, comorbidity.
 - moderated by (BCSOR:027) BCSO:0086 Maintaining factor: persistent Helicobacter pylori infection, continued NSAID use.
@@ -80,7 +80,7 @@ R(H | x) = P(T_rec ≤ H | x, recovered at t_0), with T_rec the time to recurren
 A `RecurrenceRisk` estimate with model, horizon, population and uncertainty. RT05 (semantic validator) refuses an estimate with no horizon or reference population; RT08 (planner) uses it to set surveillance intensity and to weigh prevention options; RT11 (monitor) recomputes it when modifiers change [S3, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Recurrence risk in its source basis. It sets the surveillance horizon and intensity used when evaluating P011 Recurrence, and can enter P009's Robustness term where a profile defines robustness as low recurrence risk [S4, high]. [authoring judgment]
+No release predicate names Recurrence risk in its source basis. It sets the surveillance horizon and intensity used when evaluating P011 Recurrence, and can enter P009's Robustness term where a profile defines robustness as low recurrence risk [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 `recurrence_risk(prior, event, horizon, model)` refuses an estimate with no horizon, no prior manifested dysfunction, or no reference population; it refuses a point estimate with no uncertainty and treats missing modifiers as UNKNOWN, not absent.
@@ -101,11 +101,11 @@ If observed recurrence rates in groups the model ranks as high risk are no highe
 ## 23. Source register
 - S1: Laine L and Peterson WL, 1994, Bleeding peptic ulcer, New England Journal of Medicine 331(11):717 to 727.
 - S2: Laine L, Barkun AN, Saltzman JR, Martel M and Leontiadis GI, 2021, ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding, American Journal of Gastroenterology 116(5):899 to 917.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P009 and P011.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P009 and P011.
 
 ## 24. Known gaps and limitations
-The frozen relation set has no link from a risk to the event it concerns, so recurrence risk cannot point at BCSO:0162 directly; the tie is carried by the definition. The pooled stigmata figures predate modern endoscopic therapy and are graded moderate.
+The release relation set has no link from a risk to the event it concerns, so recurrence risk cannot point at BCSO:0162 directly; the tie is carried by the definition. The pooled stigmata figures predate modern endoscopic therapy and are graded moderate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

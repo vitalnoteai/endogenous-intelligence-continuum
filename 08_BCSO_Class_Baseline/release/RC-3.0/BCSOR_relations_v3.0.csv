@@ -1,0 +1,127 @@
+id,label,family,domain_range,semantics
+BCSOR:001,has part / part of,Mereological,Entity or information content entity -> Entity or information content entity,Relates a whole to a constituent or constituent to whole under a stated boundary. The first label of the pair holds from subject to object and the second from object to subject.
+BCSOR:002,has process / process of,Participation,Entity or process -> Entity or process,Relates a system to a process that occurs in or through it. The first label of the pair holds from subject to object and the second from object to subject.
+BCSOR:003,participates in,Participation,Entity or process -> Entity or process,Relates an entity to a process in which it bears a role.
+BCSOR:004,has function / function of,Realizable,Entity or function -> Function or process,Relates an entity/system to a realizable function. The first label of the pair holds from subject to object and the second from object to subject.
+BCSOR:005,realized in,Realizable,Entity or function -> Function or process,Relates a function/disposition to the process that realizes it.
+BCSOR:006,has state,State,Entity or state -> System state or state variable,Relates a system/entity to its time- indexed state.
+BCSOR:007,has state variable,State,Entity or state -> System state or state variable,Relates a state/model to a variable used to characterize it.
+BCSOR:008,has target,Regulation,"System entity, state, or process -> Regulatory entity, target, or process","Relates regulated variable/process to target value, range, or trajectory."
+BCSOR:009,regulated by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates a variable/function to its regulatory process/controller.
+BCSOR:010,sensed by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates a variable/phenomenon to a sensor/observation process.
+BCSOR:011,estimated by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates latent state to an estimator/model.
+BCSOR:012,controlled by,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates process/variable to controller or policy.
+BCSOR:013,acts through,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates control action to effector/interface.
+BCSOR:014,feeds back to,Regulation,"System entity or process -> Regulatory entity, target, or process",Relates response information to a controller/decision process.
+BCSOR:015,consumes,Resource,Process or system -> Resource or reserve,Relates a process to resource consumed.
+BCSOR:016,draws on reserve,Resource,Process or system -> Resource or reserve,Relates a process/compensation to reserve mobilized.
+BCSOR:017,replenishes,Resource,"Process or system -> Resource, reserve, or recovery debt",Relates a process to resource/reserve restored.
+BCSOR:018,constrained by,Constraint,"Entity, process, or model -> Constraint","Relates entity/action/model to capacity, policy, boundary, or other constraint."
+BCSOR:019,perturbed by,Dynamics,"System, state, or process -> Perturbation or response",Relates system/state to perturbation.
+BCSOR:020,responds to,Dynamics,"System, state, or process -> Perturbation or response",Relates system/process to perturbation/intervention.
+BCSOR:021,compensates for,Compensation,"Process or stressor -> Dysfunction, burden, or resource",Relates compensatory process to deficit/dysfunction it masks or offsets.
+BCSOR:022,increases burden on,Compensation,"Process or stressor -> Dysfunction, burden, or resource",Relates stress/compensation to burdened resource/component.
+BCSOR:023,depletes,Resource,Process or system -> Resource or reserve,Relates process to resource or reserve reduction.
+BCSOR:024,causes,Causal,"Entity, process, or variable -> Entity, process, or variable","Causal relation asserted only with explicit model, assumptions, and evidence scope."
+BCSOR:025,contributes to,Causal,"Entity, process, or variable -> Entity, process, or variable",Partial causal contribution that is neither necessary nor sufficient by itself.
+BCSOR:026,mediated by,Causal,"Entity, process, or variable -> Entity, process, or variable",Relates causal influence to intermediate mechanism/process.
+BCSOR:027,moderated by,Causal,"Entity, process, or variable -> Entity, process, or variable",Relates effect to context/variable that changes magnitude or direction.
+BCSOR:028,manifests as,Clinical reasoning,"State, mechanism, or condition -> Manifestation, severity, or prognosis",Relates underlying state/mechanism to observable manifestation.
+BCSOR:029,evidence for,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence item/set to proposition or hypothesis it supports.
+BCSOR:030,evidence against,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence item/set to proposition or hypothesis it weakens.
+BCSOR:031,has provenance,Provenance,Information content entity -> Provenance record,Relates information/assertion to provenance record.
+BCSOR:032,has uncertainty,Epistemic,"Information content entity -> Proposition, evidence, uncertainty, or confidence",Relates estimate/assertion/decision to uncertainty representation.
+BCSOR:033,conflicts with,Epistemic,"Information content entity -> Proposition, evidence, or uncertainty",Relates evidence/assertions that are materially inconsistent.
+BCSOR:034,updates belief in,Inference,"Evidence or assessment -> Hypothesis, diagnosis, or belief state",Relates new evidence to hypothesis belief revision.
+BCSOR:035,discriminates among,Inference,"Evidence or assessment -> Hypothesis, diagnosis, or belief state",Relates test/evidence to competing hypotheses.
+BCSOR:036,diagnoses,Inference,"Evidence or assessment -> Hypothesis, diagnosis, or belief state",Relates assessment/decision process to diagnosed condition/mechanism.
+BCSOR:037,has severity,Clinical reasoning,"State, mechanism, or condition -> Manifestation, severity, or prognosis",Relates condition/dysfunction to severity measure.
+BCSOR:038,has prognosis,Clinical reasoning,"State, mechanism, or condition -> Manifestation, severity, or prognosis",Relates state/condition to future- outcome prediction.
+BCSOR:039,targets,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction","Relates intervention to target variable, mechanism, component, or behavior."
+BCSOR:040,justified by,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates intervention/decision to rationale and supporting evidence.
+BCSOR:041,requires precondition,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates action to state/condition that must hold before action.
+BCSOR:042,contraindicated by,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates action to condition that blocks or raises action threshold.
+BCSOR:043,interacts with,Intervention,"Intervention or decision -> Target, rationale, condition, or interaction",Relates interventions/processes whose effects are mutually modified.
+BCSOR:044,precedes / follows,Temporal,"Entity, state, or process -> Temporal specification or entity",Ordered temporal/sequence relation. The first label of the pair holds from subject to object and the second from object to subject.
+BCSOR:045,requires prior completion of,Sequence,Process or intervention -> Process or intervention,Dependency requiring another action/process to reach a completion criterion.
+BCSOR:046,expected to produce,Response,Intervention or response -> Response or outcome,Relates intervention to expected response.
+BCSOR:047,produced observed response,Response,Intervention or response -> Response or outcome,Relates an intervention to a temporally associated observed response; causal attribution requires separate causal evidence or a declared causal model.
+BCSOR:048,has adverse effect,Response,Intervention or response -> Response or outcome,Relates intervention to adverse outcome when causal/plausible relation is asserted.
+BCSOR:049,meets response criterion,Response,Intervention or response -> Response or outcome,Relates observed response to declared response criterion.
+BCSOR:050,meets recovery criterion,Recovery,"State, event, or intervention -> Recovery criterion, recurrence, or risk",Relates state/trajectory to declared recovery criterion.
+BCSOR:051,recurs after,Recovery,"State, event, or intervention -> Recovery criterion, recurrence, or risk",Relates recurrence event to prior recovery/remission period.
+BCSOR:052,reduces recurrence risk,Recovery,"State, event, or intervention -> Recovery criterion, recurrence, or risk","Relates preventive intervention to recurrence-risk change, requiring evidence scope."
+BCSOR:053,authorized by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/decision to role/authority.
+BCSOR:054,performed by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/process to agent.
+BCSOR:055,reviewed by,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates assertion/action/decision to reviewer.
+BCSOR:056,overridden by,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates recommendation/default to authorized override.
+BCSOR:057,escalates to,Governance,"Action, decision, or information -> Agent, role, policy, authority, or governance process",Relates issue/state to higher authority/capability process.
+BCSOR:058,handed off to,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates responsibility/state packet to receiving agent/system.
+BCSOR:059,governed by,Governance,"Action, decision, or information -> Agent, role, policy, or authority",Relates action/system to policy/requirement.
+BCSOR:060,recorded in,Documentation,"Entity, event, or assertion -> Documentation or audit record",Relates event/assertion to documentation/audit record.
+BCSOR:061,supports code,Healthcare lifecycle,Clinical evidence or administrative artifact -> Administrative artifact or rule,Relates source clinical evidence to coding assertion.
+BCSOR:062,supports claim,Healthcare lifecycle,Clinical evidence or administrative artifact -> Administrative artifact or rule,Relates documentation/coding/evidence to claim.
+BCSOR:063,evaluated under,Healthcare lifecycle,Clinical evidence or administrative artifact -> Administrative artifact or rule,Relates claim/action to coverage/policy rules.
+BCSOR:064,maps to,Translation,"Mapping, construct, or profile -> Construct, mapping metadata, or profile",Relates source construct to target construct with mapping type.
+BCSOR:065,has mapping type,Translation,"Mapping, construct, or profile -> Construct, mapping metadata, or profile",Relates translation mapping to its semantic strength/type.
+BCSOR:066,has boundary condition,Translation,"Mapping, construct, or profile -> Construct, mapping metadata, or profile",Relates model/mapping/claim to validity condition.
+BCSOR:067,has counterexample,Translation,"Mapping, construct, or profile -> Construct, mapping metadata, or profile",Relates generalization/mapping to evidence demonstrating failure.
+BCSOR:068,valid in domain profile,Translation,"Mapping, construct, or profile -> Construct, mapping metadata, or profile",Relates class/rule/mapping to target profile in which it has been validated.
+BCSOR:069,starts at / ends at,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates state/process to temporal boundary.
+BCSOR:070,persists for,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates state/response to duration/persistence specification.
+BCSOR:071,has latency,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates cause/intervention to delay before defined response.
+BCSOR:072,has trend,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates variable/measure series to temporal pattern.
+BCSOR:073,changes at rate,Temporal,"Entity, state, or process -> Temporal specification or entity",Relates variable to rate-of-change measure.
+BCSOR:074,observes,Measurement,Observation act -> Feature of interest or observable property,Links an observation act to the feature or property it observes.
+BCSOR:075,has result,Measurement,"Observation act, planned process, intervention, or process -> Observation record, measurement record, or other information content entity or outcome",Links an observation or measurement act to its resulting information artifact.
+BCSOR:076,uses procedure,Measurement,Observation act -> Measurement procedure or plan specification,Links an observation act to its declared procedure.
+BCSOR:077,has quantity kind,Measurement,"Measurement record, state variable, or observable property -> Quantity kind",Declares the dimensional or semantic quantity kind of a measurable variable or result.
+BCSOR:078,has quantity value,Measurement,Measurement record -> Quantity value,Links a measurement record to a value representation.
+BCSOR:079,has unit,Measurement,"Quantity value, state variable, quantity kind, or measurement record -> Unit of measure",Associates a value or variable with a unit.
+BCSOR:080,has scale,Measurement,Measurement record or variable -> Measurement scale,Associates a value or variable with an interpretation scale.
+BCSOR:081,has measurement uncertainty,Measurement,Measurement record -> Measurement uncertainty,Associates a measurement result with procedure-linked uncertainty.
+BCSOR:082,has reference interval,Measurement,Measurement record or observable property -> Reference interval,Links a measurement interpretation to its declared reference region.
+BCSOR:083,has calibration state,Measurement,Sensor or measurement procedure -> Calibration state,Declares calibration validity associated with a measurement- producing entity or procedure.
+BCSOR:084,has causal role,Causal,"Causal variable -> Causal role, causal variable, or causal model","Declares a variable role such as exposure, outcome, confounder, mediator, collider, or effect modifier in a causal model."
+BCSOR:085,has estimand,Causal,Causal effect estimate -> Causal effect,Links an estimate to the causal effect it estimates.
+BCSOR:086,depends on assumption,Causal,Causal claim or effect estimate -> Identification assumption or transportability assumption,Links a causal result to an assumption required for identification or transport.
+BCSOR:087,transported to,Causal,"Causal claim, model, or causal effect estimate -> Domain profile",Declares the target profile to which a causal or mechanistic claim is proposed to transport.
+BCSOR:088,has objective,Decision,"Decision process, policy, or system -> Objective",Links a decision system or policy to a declared objective.
+BCSOR:089,has utility,Decision,Outcome or decision option -> Utility,Links an option or outcome to a declared utility representation.
+BCSOR:090,has loss,Decision,Outcome or decision option -> Loss,Links an option or outcome to a declared loss representation.
+BCSOR:091,has preference,Decision,"Agent, role, or policy, including decision policy -> Preference",Links stakeholder or policy authority to an explicit preference ordering.
+BCSOR:092,has risk tolerance,Decision,"Agent, role, or policy, including decision policy -> Risk tolerance",Links a decision authority to a declared risk tolerance.
+BCSOR:093,uses decision rule,Decision,Decision process or functional entity -> Decision rule,Links a decision process to its rule.
+BCSOR:094,valid at scale,Multiscale,"Assertion, model, or mapping -> Scale",Declares the scale at which an assertion is intended to hold.
+BCSOR:095,aggregated by,Multiscale,"Lower-scale variables, entities, or scale items -> Aggregation rule",Links lower-scale elements to a rule used for higher-scale representation.
+BCSOR:096,decomposed by,Multiscale,Higher-scale construct -> Decomposition rule,Links a higher-scale construct to a decomposition rule.
+BCSOR:097,coupled to,Multiscale,"Subsystem, component, or scale -> Subsystem, component, or scale",Declares a dependency that affects dynamics across components or scales.
+BCSOR:098,has hazard,Safety,"System, intervention, or process -> Hazard",Links a system or action to a recognized hazard.
+BCSOR:099,mitigated by,Safety,"Hazard, threat, or propagating process -> Defense mechanism or intervention",Links a hazard or threat to a mitigating mechanism or action.
+BCSOR:100,supported by safety case,Safety,"System, high-consequence intervention, or translation mapping -> Safety case",Links a governed deployment or action to its evidence-backed safety argument.
+BCSOR:101,derived from / derivation of,Provenance,Information content entity -> Information content entity or observation act,"Relates an information artifact to the inputs it was computed, interpreted or operationalized from."
+BCSOR:102,indicator of / indicated by,Epistemic,"Indicator, state variable, measurement record, or finding -> System state, state variable, or intervention target",Relates a measured or derived quantity to the state or target it stands in for.
+BCSOR:103,is about / subject of,Epistemic,"Information content entity -> Entity, process, state, mechanism, variable, or agent","Relates an information artifact to what it describes, proposes or applies to."
+BCSOR:104,assesses / assessed by,Response,"Outcome assessment or assessment process -> Outcome realization, state, or process",Relates an assessment to the realized outcome it evaluates (A46).
+BCSOR:105,triggers / triggered by,Dynamics,"Event, state, response, or criterion -> Transition, process, intervention, or rule activation","Relates an initiating occurrence to the transition or action it starts, without asserting full causation."
+BCSOR:106,satisfies,Constraint,"Entity, state, process, or record -> Requirement, criterion, safety invariant, or policy",Relates a subject to a requirement or criterion it meets.
+BCSOR:107,violates,Constraint,"Entity, state, process, or record -> Requirement, criterion, safety invariant, or policy",Relates a subject to a requirement or criterion it fails to meet.
+BCSOR:108,has horizon,Temporal,"Information content entity, decision, or process -> Temporal specification","Relates a prediction, decision or scope to the time horizon over which it holds."
+BCSOR:109,has phase / phase of,Temporal,"Process, response, trajectory, or progression -> Phase or stage",Relates a process to an ordered interval within it.
+BCSOR:110,bears role / role of,Realizable,"Entity, process, or variable -> Role",Relates a bearer to a role it holds in a declared context.
+BCSOR:111,inhibits / inhibited by,Causal,"Entity, process, or variable -> Process, function, capacity, or recovery","Relates a factor to a process or capacity it impedes or defeats, under a declared model."
+BCSOR:112,tests / tested by,Epistemic,"Planned process, diagnostic test, or evidence item -> Hypothesis, assumption, mapping, or question",Relates a test or check to what it evaluates.
+BCSOR:113,defined against / reference for,Resource,"Capacity, reserve, or demand -> Demand, function, or process","Relates a capacity or reserve to the demand it is measured against, and a demand to the function that imposes it (A06)."
+BCSOR:114,realizes class / realized by,Translation,"Domain realization, process, or perturbation -> BCSO class, mechanism, or threat","Relates a target-domain item to the BCSO concept, mechanism or threat it instantiates."
+BCSOR:115,gates / gated by,Governance,"Permission gate, validation obligation, precondition, or evidence sufficiency -> Action, intervention, mapping use, or state mutation",Relates a check to the action it must pass before execution.
+BCSOR:116,conditions on,Causal,"Analysis, causal effect estimate, selection mechanism, or transportability assumption -> Causal variable","Relates an analysis or mechanism to a variable it adjusts for, stratifies on or selects on."
+BCSOR:117,has quality / quality of,Realizable,"Entity, process, or information content entity -> Quality",Relates a bearer to a quality that inheres in it.
+BCSOR:118,has member / member of,Mereological,"Collection, aggregate, or information content entity -> Entity, process, or information content entity",Non-mereological membership in a set or listing.
+BCSOR:119,explained by,Translation,Counterexample -> Boundary condition,Relates a counterexample to the validity limit that accounts for it.
+BCSOR:120,binds / bound by,Modulation,"Ligand, messenger, or agent -> Target, receptor, or binding site",Relates an agent to the target or site it associates with; binding alone asserts no functional consequence.
+BCSOR:121,modulates / modulated by,Modulation,"Modulator, agent, or modulatory signal -> Function, process, target, or parameter","Relates a modulator to the function whose gain, sensitivity, threshold or set point it changes without supplying the function."
+BCSOR:122,acts at / site of action of,Modulation,"Agent, ligand, or modulator -> Pharmacological target, receptor, or binding site",Relates an agent to the target interaction through which its effect is initiated (mechanism of action).
+BCSOR:123,administered by route / route of,Exposure,Administration event or administered agent -> Administration route,Relates a delivery of an agent to the route by which it enters the system.
+BCSOR:124,transformed into / formed from,Exposure,"Administered agent, metabolite, or messenger -> Transformation product or active metabolite",Relates a parent agent to the product a biotransformation or processing step forms from it.
+BCSOR:125,has exposure / exposure of,Exposure,"System, compartment, or target -> Exposure or exposure metric",Relates a system or site to the exposure it receives from an agent over a declared interval.
+BCSOR:126,counteracts / counteracted by,Modulation,"Mechanism of action, intervention, or agent -> Mechanism, mechanism hypothesis, or pathological process","Relates a mechanism of action or intervention to the maintained causal mechanism (or mechanism hypothesis) whose effect it is chosen to oppose; asserts the mechanistic rationale, not an achieved effect (P018)."

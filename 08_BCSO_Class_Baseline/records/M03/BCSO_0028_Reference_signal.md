@@ -13,9 +13,9 @@ links:
 # BCSO:0028 Reference signal
 
 ## 1. Identity
-ID BCSO:0028, label Reference signal, module M03 Regulation & Control, frozen parent Information content entity.
-Frozen definition: "A target value, trajectory, or policy input against which a regulated variable is compared."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0028, label Reference signal, module M03 Regulation & Control, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A target value, trajectory, or policy input against which a regulated variable is compared."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: the comparison input to a controller. Parent fits. [authoring judgment]
@@ -33,7 +33,7 @@ An information artifact: the comparison input to a controller. Parent fits. [aut
 - `variable_ref`, `value_or_path`, `unit`, `source` (intrinsic set point or external policy), `adjustable_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0019 Target range: the reference is the controller-facing form of the target.
 - feeds back to (BCSOR:014) BCSO:0031 Controller: the medulla compares baroreceptor input with its set point.
 - regulated by (BCSOR:009) BCSO:0040 Allostatic adaptation: baroreflex set point resets during exercise and chronic hypertension.
@@ -72,7 +72,7 @@ r(t), the reference input in e(t) = r(t) − y(t). [S3, high]
 A `Reference` input on each control loop in the runtime model, versioned so that resets are visible. RT05 refuses a loop with no reference; RT06 logs each reset with its cause. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate reads a reference directly; target terms in P002 use Target state and Target range.
+Not warranted: no release predicate reads a reference directly; target terms in P002 use Target state and Target range.
 
 ## 19. Executable check
 `declare_reference(loop, value, unit, source)` refuses a reference in a unit incompatible with the regulated variable or with no source.

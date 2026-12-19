@@ -13,9 +13,9 @@ links:
 # BCSO:0232 Outcome horizon
 
 ## 1. Identity
-ID BCSO:0232, label Outcome horizon, module M14 Temporal Semantics, frozen parent Temporal specification.
-Frozen definition: "Time point or interval at which an outcome is evaluated."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0232, label Outcome horizon, module M14 Temporal Semantics, RC-3.0 parent Temporal specification.
+RC-3.0 definition: "Time point or interval at which an outcome is evaluated."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A temporal specification attached to an outcome specification or assessment. Parent Temporal specification fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the outcome, its anchor (injury, randomisation, admission) and
 - `outcome_ref`, `anchor`, `point` or `interval`, `unit`, `competing_events_rule`, `censoring_rule`.
 
 ## 6. Connections
-- is_a Temporal specification (frozen parent, upper level).
+- is_a Temporal specification (release parent, upper level).
 - part of (BCSOR:001) BCSO:0024 Outcome specification: reverse reading of the specification's has part link; 24-hour and 30-day horizons.
 - part of (BCSOR:001) BCSO:0262 Causal effect estimate: A49 requires the horizon in every estimand.
 - part of (BCSOR:001) BCSO:0234 Outcome assessment: an assessment states the time at which it was made.
@@ -77,7 +77,7 @@ For outcome Y and anchor t₀, Y_H = Y(t₀ + H) for a point horizon, or Y_[t₀
 An `OutcomeHorizon` {outcome_ref, anchor, point or interval, unit, censoring_rule}. RT05 evaluates outcome assessments only at or after the horizon; RT12 records the horizon in every estimand for replay; claims at one horizon are not projected to another. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Outcome horizon in its frozen source basis; recovery horizons used by P009 are a separate class, Recovery horizon BCSO:0167.
+Not warranted: no UBSRL predicate names Outcome horizon in its release source basis; recovery horizons used by P009 are a separate class, Recovery horizon BCSO:0167.
 
 ## 19. Executable check
 `validate_outcome_horizon(h)` requires an outcome, an anchor and a time with unit. It refuses an outcome assessment dated before its horizon, refuses an effect estimate with no horizon (A49), and refuses to reuse an effect stated at one horizon as evidence at a different horizon.
@@ -100,7 +100,7 @@ If treatment effects in haemorrhage trials were stable across 24-hour and 30-day
 - S2: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734), 23 to 32.
 
 ## 24. Known gaps and limitations
-Overlap with Recovery horizon BCSO:0167 is semantic: the frozen core places both under Temporal specification, not one under the other. A competing-risks treatment is left to profiles.
+Overlap with Recovery horizon BCSO:0167 is semantic: the RC-2.2 core, carried into RC-3.0 places both under Temporal specification, not one under the other. A competing-risks treatment is left to profiles.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

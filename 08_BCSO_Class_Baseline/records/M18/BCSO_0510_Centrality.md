@@ -43,7 +43,7 @@ An instance names the graph, its node and edge definitions, whether edges are di
 - `graph_ref` with node and edge definitions, `directed` and `weighted` flags, `measure` with its exact definition and normalization, `element_ref`, `value`, `rank`, `null_model` used for comparison, `scale` (A53), `provenance` of the graph (how it was constructed and from what evidence).
 
 ## 6. Connections
-- is_a BCSO:0009 Topology (frozen parent, M01).
+- is_a BCSO:0009 Topology (release parent, M01).
 - is about (BCSOR:103) BCSO:0003 Component: the measure is predicated of a node, which in a system graph is a component, or of an edge, which is a connection.
 - indicator of (BCSOR:102) BCSO:0058 Bottleneck: high centrality with no alternative path is the evidence for the bottleneck role.
 - contributes to (BCSOR:025) BCSO:0284 Fragility: the difference between random and targeted removal is a centrality effect, demonstrated for heterogeneous networks.
@@ -109,7 +109,7 @@ If, in a network of heterogeneous degree, removal of the highest-centrality node
 - A55 Network reserve semantics: accessibility, routing and alternative paths are what turn a rank into a claim about consequence.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0510.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0510.
 - S2: Freeman LC, 1978, Centrality in social networks: conceptual clarification, Social Networks 1(3):215 to 239.
 - S3: Jeong H, Mason SP, Barabási AL and Oltvai ZN, 2001, Lethality and centrality in protein networks, Nature 411(6833):41 to 42.
 - S4: Albert R, Jeong H and Barabási AL, 2000, Error and attack tolerance of complex networks, Nature 406(6794):378 to 382.

@@ -14,9 +14,9 @@ links:
 # BCSO:0127 Stage
 
 ## 1. Identity
-ID BCSO:0127, label Stage, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A categorized position within a modeled progression or lifecycle based on defined criteria."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0127, label Stage, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A categorized position within a declared progression model, assigned by defined criteria rather than by position in a time course."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a category assigned by applying criteria to a modeled progression. It is about a state, not the state itself. Parent Information content entity fits. [authoring judgment]
@@ -24,25 +24,25 @@ An information content entity: a category assigned by applying criteria to a mod
 ## 3. Scope and distinctions
 An instance is a stage label from a named staging system applied to a subject at a time: KDIGO acute kidney injury stage 2 on day 1 after haemorrhagic shock; "compensated", "decompensated" or "irreversible" shock in a declared shock-progression model; a TNM stage.
 - Severity BCSO:0126: magnitude now. Stage is position in a sequence. ATLS haemorrhage classes are severity grades, not stages, because they do not claim a modeled lifecycle; the compensated-to-decompensated sequence of shock is a progression model.
-- Phase BCSO:0229: a temporal segment of a process; a stage is a criteria-based category within a modeled progression, which may or may not align with phases.
+- Phase BCSO:0229: a defined interval or regime within a lifecycle, response or progression, fixed by where the process has got to in time. Test: is the position assigned by applying declared criteria to observations, or by the interval the process is in? Criteria-based assignment is a stage; a time-course interval (the first 24 hours of resuscitation, the flow phase of injury) is a phase, even when the intervals are ordered and named.
 - Progression BCSO:0090: the process that moves a condition through stages.
 - Prognosis BCSO:0128: the forecast that a stage often informs.
 
 ## 4. Necessary conditions
-- A modeled progression or lifecycle with ordered positions. Remove it and the label is a category, not a stage.
-- Defined, published or declared criteria for each position.
+- A declared progression model with ordered positions. Remove it and the label is a category, not a stage.
+- Defined, published or declared criteria for each position, applied to observations. A position read off elapsed time or off the interval the process is in is a Phase BCSO:0229, not a stage.
 - A subject and time of assignment (A02).
 
 ## 5. Required attributes
 - `subject_ref`, `staging_system` with version, `stage_value`, `criteria_met[]` with the observations used, `time`, `progression_model_ref`, `population` to which the system applies, `assigned_by`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: ordered stage categories.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: population and version.
 - has prognosis (BCSOR:038) BCSO:0128 Prognosis.
 - governed by (BCSOR:059) BCSO:0179 Policy: the guideline or standard that defines the criteria.
-- The progression the stage is a position in is Progression BCSO:0090; no frozen relation expresses "position in", so it is held as an attribute.
+- The progression the stage is a position in is Progression BCSO:0090; no release relation expresses "position in", so it is held as an attribute.
 
 ## 7. Domain profile bindings
 HL7 FHIR R4 Condition.stage (summary, assessment, type) carries a stage with the staging system and supporting assessments in the clinical profile [S4, high]. Mapping is structural; the staging system itself (KDIGO, AJCC) supplies the codes. [authoring judgment]
@@ -66,7 +66,7 @@ Question: where along the modeled progression is this condition, and what does t
 Stage-based management is guideline practice in acute kidney injury: avoiding nephrotoxins and optimizing volume and perfusion across stages, with renal replacement considered at higher stages or with life-threatening complications [Evidence: guideline] [S1, high].
 
 ## 14. Non-biological realization
-Software release stages (alpha, beta, release candidate, general availability) assigned by declared criteria in a lifecycle model, or degradation stages of a battery cell under a declared ageing model. Mapping kind: structural; TM0. [authoring judgment]
+Software release stages (alpha, beta, release candidate, general availability) assigned by declared criteria in a declared progression model, not by time since the first build, or degradation stages of a battery cell under a declared ageing model. Mapping kind: structural; TM0. [authoring judgment]
 
 ## 15. Mathematical representation
 A staging system is an ordered set S = (s_1 < s_2 < ... < s_n) with criteria functions c_i: observations → {true, false}; stage(x, t) = max{s_i : c_i(x_t) = true} under the system's tie rules [S1, high]. Order supports comparison but not arithmetic. [authoring judgment]
@@ -82,10 +82,10 @@ A staging system is an ordered set S = (s_1 < s_2 < ... < s_n) with criteria fun
 A `Stage` assignment produced by a versioned staging function from declared observations and windows. RT05 (semantic validator) applies the criteria and returns UNKNOWN when a required input (for example, baseline creatinine) is missing; RT03 keeps the staging system version (A35); RT11 opens obligations tied to stage transitions. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0127 in its source basis, and no predicate takes a stage as an argument.
+Not warranted: no release UBSRL predicate names BCSO:0127 in its source basis, and no predicate takes a stage as an argument.
 
 ## 19. Executable check
-`validate_stage(st)` requires a staging system with version, the observations used, a time and a subject. It refuses a stage with no named staging system, refuses a stage assigned when a required criterion input is missing (returns UNKNOWN instead), and refuses arithmetic on stage values.
+`validate_stage(st)` requires a staging system with version, the observations used, a time and a subject. It refuses a stage with no named staging system, refuses a stage assigned when a required criterion input is missing (returns UNKNOWN instead), refuses an assignment whose only input is elapsed time or the interval the process is in (that position is a Phase BCSO:0229), and refuses arithmetic on stage values.
 
 ## 20. Falsifier
 If patients assigned to higher stages of a declared staging system showed no ordered difference in the outcomes the progression model predicts (for example, KDIGO stage not associated with mortality or renal replacement in the validated population), the staging would not represent positions in a real progression.
@@ -108,7 +108,7 @@ If patients assigned to higher stages of a declared staging system showed no ord
 - S4: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition resource, stage element.
 
 ## 24. Known gaps and limitations
-No BCSOR relation expresses "position in" between a stage and the Progression BCSO:0090 or lifecycle it belongs to. BCSOR:038 has prognosis is defined from a state or condition; using it from a stage (an information entity) is an approximation. The frozen core does not distinguish severity grades (ATLS classes) from stages; this record draws the line at whether a progression model is claimed.
+No BCSOR relation expresses "position in" between a stage and the Progression BCSO:0090 or lifecycle it belongs to. BCSOR:038 has prognosis is defined from a state or condition; using it from a stage (an information entity) is an approximation. RC-3.0 C076 made a declared progression model and criteria-based assignment necessary, which draws in the release both the line against Phase BCSO:0229 (time-course intervals) and the line against severity grades such as ATLS haemorrhage classes, which claim no progression model. What the change does not supply is a definition of "progression model", so whether a loose clinical sequence such as compensated-to-decompensated shock counts as one is still a profile judgment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

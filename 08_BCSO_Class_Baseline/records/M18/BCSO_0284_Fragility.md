@@ -14,9 +14,9 @@ links:
 # BCSO:0284 Fragility
 
 ## 1. Identity
-ID BCSO:0284, label Fragility, module M18 Multiscale, Network & Regime Dynamics, frozen parent System quality.
-Frozen definition: "Propensity for small or localized perturbations to produce disproportionate loss of function, stability, or safety under specified conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0284, label Fragility, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent System quality.
+RC-3.0 definition: "Propensity for small or localized perturbations to produce disproportionate loss of function, stability, or safety under specified conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional quality of a system under specified conditions: a property of its response curve to perturbation, realized only when a perturbation occurs. Parent System quality fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names a system, a perturbation class and size, the conditions, and t
 - `system_ref`, `perturbation_class`, `perturbation_size` with unit, `response_measure`, `reference_state`, `disproportion` (ratio or curvature), `conditions`, `scale` (A53), `time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent).
+- is_a System quality (release parent).
 - perturbed by (BCSOR:019) BCSO:0061 Perturbation: the induction dose, the further 200 mL bleed, the change of position.
 - moderated by (BCSOR:027) BCSO:0050 Reserve capacity: at low reserve the pressure-volume response steepens, so small losses cause large falls.
 - contributes to (BCSOR:025) BCSO:0091 Cascade: hypotension leads to hypoperfusion, acidosis and further cardiovascular depression.
@@ -79,7 +79,7 @@ For response loss L(p) to perturbation size p in state z, fragility over [0, pâ‚
 A `Fragility` assessment `{system_ref, perturbation_class, response_gain, convexity, reference_state, conditions}` produced from response models or probe data. RT09 (assurance kernel) raises the evidence and authority threshold for an action whose expected perturbation is large relative to estimated fragility (A36). RT08 (planner) prefers sequences that restore reserve before a perturbing action. RT05 (semantic validator) refuses a fragility statement with no perturbation class. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Fragility in its frozen source; it informs the Safety term of P007 and the Robustness term of P009 indirectly.
+Not warranted: no UBSRL predicate names Fragility in its release source; it informs the Safety term of P007 and the Robustness term of P009 indirectly.
 
 ## 19. Executable check
 `fragility(system, perturbation_class)` refuses a claim with no perturbation class or reference state, refuses to infer low fragility from normal current output alone, and returns UNKNOWN when no response model or probe data exist.
@@ -108,7 +108,7 @@ If patients judged fragile by the record's criteria showed no greater loss of fu
 - S8: Buldyrev SV et al., 2010, Catastrophic cascade of failures in interdependent networks, Nature 464:1025 to 1028.
 
 ## 24. Known gaps and limitations
-"Small", "localized" and "disproportionate" have no reference in the frozen definition; a profile must declare the reference state and the disproportion measure. Constraint A36 is used in field 17 for the action threshold but is not bound in front matter because the class itself is not an intervention. The frozen core has no inverse relation for Robustness; maps to is used.
+"Small", "localized" and "disproportionate" have no reference in the release definition; a profile must declare the reference state and the disproportion measure. Constraint A36 is used in field 17 for the action threshold but is not bound in front matter because the class itself is not an intervention. The RC-2.2 core, carried into RC-3.0 has no inverse relation for Robustness; maps to is used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

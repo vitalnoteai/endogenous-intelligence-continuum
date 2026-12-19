@@ -20,7 +20,7 @@ links:
 ## 1. Identity
 ID BCSO:0558, label Allosteric cooperativity, module M20 Pharmacodynamics & Modulation, release parent Quality.
 Release definition (RC-3.0 draft, Tier 3): "The magnitude and direction of reciprocal influence between allosteric and orthosteric ligands on affinity (alpha) and efficacy (beta)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of a ternary arrangement, not of a molecule: it inheres jointly in a modulator, an orthosteric ligand and a target, and is expressed as two dimensionless factors. The release parent Quality fits, provided the bearer is read as the pair-at-a-target rather than the modulator alone. [authoring judgment]
@@ -121,7 +121,7 @@ If a modulator's concentration-response shift of an orthosteric curve grew witho
 - S5: Kenakin T, 2005, New concepts in drug discovery: collateral efficacy and permissive antagonism, Nature Reviews Drug Discovery 4(11):919 to 927; cited for probe dependence of allosteric effects; pages not independently verified.
 - S6: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58; cited for the contrast between a unit-slope Schild plot and a plateau.
 - S7: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S8: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007 and P018.
+- S8: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition names alpha and beta but does not say that the two are often identifiable only as a product, which is the commonest honest state of a fitted dataset; a record that follows the definition literally will overstate what was measured. Second finding: the definition says "reciprocal influence" without admitting the neutral case, yet Silent allosteric modulator BCSO:0570 in the same module requires alpha = beta = 1 to be a value of this quality; the record reads 1 as in range. Third: the parent is Quality while the bearer is a triple (modulator, probe, target), and nothing in the release obliges a quality to declare its bearer set, so A45 and the BCSOR:117 links do that work. Fourth: the three BCSOR:117 links to BCSO:0533, BCSO:0555 and BCSO:0545 all read "quality of", which is correct but loses the signed information; a relation such as "has sign" or "distinguishes" would carry it. No relation in this release expresses "is the limiting case of", which is what the alpha = 0 reduction to Competitive antagonism BCSO:0537 actually is, so that connection is prose only.

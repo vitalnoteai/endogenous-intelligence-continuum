@@ -14,9 +14,9 @@ links:
 # BCSO:0126 Severity
 
 ## 1. Identity
-ID BCSO:0126, label Severity, module M08 Diagnostic Reasoning, frozen parent Quality.
-Frozen definition: "Magnitude or extent of dysfunction, burden, risk, or functional impairment under a declared scale."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0126, label Severity, module M08 Diagnostic Reasoning, RC-3.0 parent Quality.
+RC-3.0 definition: "Magnitude or extent of dysfunction, burden, or functional impairment under a declared scale. A predicted probability of an adverse outcome is a risk estimate, not a severity grade."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a condition, dysfunction or burden: how much of it there is, on a declared scale. Parent Quality fits. [authoring judgment]
@@ -24,12 +24,12 @@ A quality of a condition, dysfunction or burden: how much of it there is, on a d
 ## 3. Scope and distinctions
 An instance is a magnitude of a named dysfunction on a named scale at a time: ATLS haemorrhage class III; shock index 1.2; base deficit 8 mmol/L; SOFA score 6.
 - Stage BCSO:0127: position in a modeled progression. Severity is magnitude now; stage is where along a sequence. A cancer can be early stage and severe in symptoms; haemorrhage class is a severity grade, not a lifecycle stage.
-- Risk BCSO:0129 and Prognosis BCSO:0128: future-directed. The frozen definition lets severity include "risk", which overlaps; this record treats a risk-based severity scale as severity only when the scale itself is declared as a severity scale.
+- Risk BCSO:0129 and Prognosis BCSO:0128: future-directed. Test: does the value state how much dysfunction, burden or impairment is present now, or the probability of an outcome later? A predicted-mortality score (for example a probability from a trauma score) is a risk estimate and not a severity grade, even when it is reported beside severity grades. A scale whose inputs are current physiology but whose output is a present magnitude (base deficit band, ATLS class) stays severity.
 - Functional loss BCSO:0026: the loss itself; severity is its graded magnitude.
 - Dysfunction BCSO:0078: the bearer.
 
 ## 4. Necessary conditions
-- A bearer: a dysfunction, burden, risk or impairment.
+- A bearer: a dysfunction, burden or functional impairment present at the time of assessment.
 - A declared scale with ordered levels or a quantity. Remove the scale and "severe" is undefined.
 - A time of assessment.
 
@@ -37,7 +37,7 @@ An instance is a magnitude of a named dysfunction on a named scale at a time: AT
 - `bearer_ref`, `value`, `scale_ref` with version, `quantity_kind`, `unit` or ordinal levels, `time`, `inputs[]` (the observations used), `scale_population` and validity domain, `organizational_scale` (A53).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: ATLS class, shock index, base deficit bands, SOFA.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: patient-level shock severity, not organ-level.
 - has trend (BCSOR:072) BCSO:0223 Trend.
@@ -83,10 +83,10 @@ sev: X_t → L, a map from the observed state to an ordered set L (ordinal scale
 A `Severity` value computed by a versioned scale function from declared inputs. RT05 (semantic validator) applies the scale only within its validated population and refuses arithmetic on ordinal grades; RT07 inference adapters and RT04 (type and unit checker) supply checked inputs; RT11 tracks trend-based obligations (for example, rising severity triggers escalation). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0126 in its source basis; severity feeds profile thresholds used by P001 and P003 only through profile rules.
+Not warranted: no release UBSRL predicate names BCSO:0126 in its source basis; severity feeds profile thresholds used by P001 and P003 only through profile rules.
 
 ## 19. Executable check
-`validate_severity(s)` requires a bearer, a declared scale with version, inputs and a time. It refuses a severity with no declared scale, refuses averaging or subtracting ordinal grades, and refuses a haemorrhage severity derived from heart rate alone.
+`validate_severity(s)` requires a bearer, a declared scale with version, inputs and a time. It refuses a severity with no declared scale, refuses averaging or subtracting ordinal grades, refuses a value whose scale output is a predicted probability of an adverse outcome (that value is a Risk BCSO:0129), and refuses a haemorrhage severity derived from heart rate alone.
 
 ## 20. Falsifier
 If a declared severity scale showed no ordered relation to outcomes it is meant to track (for example, higher ATLS class or shock index group not associated with greater transfusion need or mortality in the validated population), it would not be measuring severity in this sense.
@@ -112,7 +112,7 @@ If a declared severity scale showed no ordered relation to outcomes it is meant 
 - S7: Holcomb JB et al., 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
 
 ## 24. Known gaps and limitations
-The frozen definition includes "risk" in what severity can measure, which overlaps with Risk BCSO:0129; a profile must say whether a risk score (for example, predicted mortality) is a severity scale or a risk estimate. "Scale" is used both for measurement scale (BCSO:0243) and organizational scale (BCSO:0276); this record links both, with distinct meanings.
+RC-3.0 C067 removed "risk" from what severity can measure and excluded predicted probabilities, so the boundary against Risk BCSO:0129 is now stated in the release rather than left to the profile: a predicted-mortality score is a risk estimate. The change does not settle composite scores whose points are awarded partly for current dysfunction and partly for outcome-predictive features; such a scale must still declare which of the two it reports. "Scale" is used both for measurement scale (BCSO:0243) and organizational scale (BCSO:0276); this record links both, with distinct meanings.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

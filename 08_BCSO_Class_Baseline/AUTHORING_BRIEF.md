@@ -4,13 +4,13 @@ Working directory: /home/user/endogenous-intelligence-continuum/08_BCSO_Class_Ba
 
 Read first: TEMPLATE.md (the locked 25-field template and its rules). Then read three finished examples:
 records/M01/BCSO_0001_System.md, one record in records/M04/, and records/M05/BCSO_0065_Compensation.md (or whichever file in M05 is Compensation).
-The frozen source of truth is frozen_core/*.csv: classes with verbatim definitions and parents, the 100 BCSOR relations, the A-axioms, and the UBSRL predicates with their source_basis.
+The source of truth is the canonical release in release/RC-3.0/*.csv (RC-2.2 is archived in archive/RC-2.2/): classes with verbatim definitions and parents, the 100 BCSOR relations, the A-axioms, and the UBSRL predicates with their source_basis.
 tools/bcso_records.py shows the parser. tools/check_module.py shows every rule the checker enforces.
 
 Write one file per class at records/<MODULE>/BCSO_NNNN_<Label_with_underscores>.md. Name files the way record_path() in tools/bcso_records.py does.
 
 ## Rules
-- **Front matter** must match the frozen class (id, label, module, parent). Field 1 quotes the frozen definition verbatim, typos included.
+- **Front matter** must match the release class row (id, label, module, parent). Field 1 quotes the release definition verbatim.
 - **Core fields** (1, 3, 6, 15, 17, 20, 25) are always filled.
 - **Other fields** are filled only when they genuinely apply. Otherwise write "Not warranted: <a reason of at least 8 words, specific to this class>". Do not pad.
 - **Links:**
@@ -47,6 +47,6 @@ Write one file per class at records/<MODULE>/BCSO_NNNN_<Label_with_underscores>.
 
 Then report back briefly:
 - the PASS line;
-- frozen-core findings, meaning places where the definition, parent, predicate source_basis or relation set made a record awkward (also record each one in that record's field 24);
+- release findings, meaning places where the definition, parent, predicate source_basis or relation set made a record awkward (also record each one in that record's field 24);
 - relations you wished existed;
 - errors you spotted in other modules.

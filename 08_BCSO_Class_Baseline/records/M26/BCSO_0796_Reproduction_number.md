@@ -113,7 +113,7 @@ If populations with estimated R_eff persistently below one showed sustained grow
 - S3: Fine P, Eames K and Heymann DL, 2011, "Herd immunity": a rough guide, Clinical Infectious Diseases 52(7):911 to 916.
 - S4: Li Q et al., 2020, Early transmission dynamics in Wuhan, China, of novel coronavirus-infected pneumonia, New England Journal of Medicine 382(13):1199 to 1207.
 - S5: Cori A, Ferguson NM, Fraser C and Cauchemez S, 2013, A new framework and software to estimate time-varying reproduction numbers during epidemics, American Journal of Epidemiology 178(9):1505 to 1512.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006.
 - S7: Pastor-Satorras R and Vespignani A, 2001, Epidemic spreading in scale-free networks, Physical Review Letters 86(14):3200 to 3203.
 
 ## 24. Known gaps and limitations

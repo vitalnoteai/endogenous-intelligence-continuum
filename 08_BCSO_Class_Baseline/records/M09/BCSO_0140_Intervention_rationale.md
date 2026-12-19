@@ -15,9 +15,9 @@ links:
 # BCSO:0140 Intervention rationale
 
 ## 1. Identity
-ID BCSO:0140, label Intervention rationale, module M09 Intervention & Treatment Logic, frozen parent Information content entity.
-Frozen definition: "Explicit justification linking evidence and mechanism to an intervention target and expected effect."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0140, label Intervention rationale, module M09 Intervention & Treatment Logic, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Explicit justification linking evidence and mechanism to an intervention target and expected effect."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a structured argument, not the evidence and not the mechanism themselves. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance links named evidence and a named mechanism to a named target and exp
 - `intervention_ref`, `target_ref`, `mechanism_hypothesis_ref`, `evidence_refs[]` with grades, `expected_effect` with uncertainty, `boundary_conditions[]`, `transport_assumptions[]`, `author`, `time`, `provenance_ref`, `review_status`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: guideline version, trial publication, who assembled the argument.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the absolute reduction in bleeding death is modest and uncertain for an individual.
 - depends on assumption (BCSOR:086) BCSO:0264 Transportability assumption: that CRASH-2's population resembles this patient.
@@ -80,7 +80,7 @@ Not warranted: a rationale is a structured argument, and its numeric content bel
 A `Rationale` document in RT06 (event-sourced state store), versioned and linked to evidence, mechanism hypothesis, target and expected response. RT09 (assurance kernel) evaluates P018 MechanismMatched from it and refuses consequence-bearing action whose rationale is missing, stale or outside its boundary conditions; RT12 can replay the decision with the rationale as it stood. [authoring judgment]
 
 ## 18. Predicate roles
-- P018 MechanismMatched(intervention, hypothesis, Profile): the rationale supplies the explicit link between intervention target and maintained mechanism hypothesis that P018 tests [S4, high]. P018's frozen source names BCSO:0133 and BCSO:0114, not this class; it is bound here because the predicate reads it.
+- P018 MechanismMatched(intervention, hypothesis, Profile): the rationale supplies the explicit link between intervention target and maintained mechanism hypothesis that P018 tests [S4, high]. P018's release source names BCSO:0133 and BCSO:0114, not this class; it is bound here because the predicate reads it.
 - P006 EvidenceSufficient evaluates the evidence the rationale cites [S4, high].
 
 ## 19. Executable check
@@ -105,10 +105,10 @@ If interventions with complete rationales were no more often matched to the corr
 - S1: Ritter JM, Flower RJ, Henderson G, Loke YK, MacEwan D, Robinson E and Fullerton J, 2023, Rang and Dale's Pharmacology, 10th edition, Elsevier; chapter/page not verified; verified 2026-12-18.
 - S2: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734):23 to 32.
 - S3: CRASH-2 collaborators, 2011, The importance of early treatment with tranexamic acid in bleeding trauma patients: an exploratory analysis of the CRASH-2 randomised controlled trial, Lancet 377(9771):1096 to 1101.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P018.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P018.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: no BCSOR relation links a rationale to the evidence set it cites or the mechanism hypothesis it uses; BCSOR:029 evidence for runs from evidence to proposition, and BCSOR:040 justified by runs from the intervention. Relations such as "cites evidence" and "uses mechanism" would let the graph carry the definition's own content. P018 does not name this class in its source basis.
+Finding for the RC-2.2 core, carried into RC-3.0: no BCSOR relation links a rationale to the evidence set it cites or the mechanism hypothesis it uses; BCSOR:029 evidence for runs from evidence to proposition, and BCSOR:040 justified by runs from the intervention. Relations such as "cites evidence" and "uses mechanism" would let the graph carry the definition's own content. P018 does not name this class in its source basis.
 Source check 2026-12-18: Rang and Dale's Pharmacology register entry corrected to the current 10th edition (2023), whose first author is Ritter JM, not Rang HP.
 
 ## 25. Status and claim maturity

@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0331, label Cross-tolerance, module M05 Stress, Adaptation & Compensation, release parent BCSO:0076 Tolerance, tier 2.
 Release definition (RC-3.0 draft): "Tolerance to one agent that confers reduced response to another agent acting through a shared target or mechanism."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A state, or more precisely the reduced-responsiveness disposition that the parent Tolerance BCSO:0076 names, individuated by the fact that it is expressed towards an agent other than the one that induced it. It is not a process; the processes that produce it are Target down-regulation BCSO:0339, Desensitization BCSO:0328 and counter-regulatory adaptation. [authoring judgment]

@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0566, label Median effective dose, module M20 Pharmacodynamics & Modulation, release parent Information content entity.
 Release definition (RC-3.0 draft, Tier 3): "The dose producing a specified response in 50% of a population (ED50)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 An information content entity: a population statistic read from a cumulative frequency distribution, carrying the endpoint, route and population it was computed for. The parent fits. The bearer of the quantity is a population and an endpoint, not an individual and not a molecule. [authoring judgment]
@@ -113,7 +113,7 @@ If repeated studies in the same declared population, endpoint, route and window 
 - S4: Rowland M and Tozer TN, 2011, Clinical Pharmacokinetics and Pharmacodynamics: Concepts and Applications, 4th edition, Lippincott Williams and Wilkins; variability and special population chapters (edition and page to confirm); not opened in this session, graded moderate.
 - S5: United States Code of Federal Regulations, 21 CFR 320.33, criteria for drugs with a narrow therapeutic ratio; cited as the regulatory use of a ratio of medians; regulation text not opened in this session, graded moderate.
 - S6: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606; cited for the distinction between graded and quantal statistics.
-- S7: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P007 and P012.
+- S7: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P007 and P012.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says "a specified response in 50% of a population" without requiring the population, route or observation window to be declared, and those three are what make two published medians incomparable; A45 and the BCSOR:066 boundary-condition link carry the obligation here. Second finding: nothing in the release prevents a profile from treating this class and Half-maximal effective concentration BCSO:0539 as the same kind of "50%", although one is a fraction of individuals and the other a fraction of one subject's maximal response; the record asks a validator to refuse the interconversion, and a release-level unit or quantity-kind distinction would be better. Third: the median alone is not a safe basis for any ratio, since two distributions with equal medians and different slopes carry different risk; the release has no class for the slope of a quantal curve, so it lives here as a required attribute. Fourth: no relation in this release expresses "is a percentile of" or "is a statistic of a population", so BCSOR:101 derived from and BCSOR:103 is about together have to carry the construction.

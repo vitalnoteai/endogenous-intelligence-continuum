@@ -2,7 +2,7 @@
 id: BCSO:0062
 label: Stressor
 module: M05
-parent: Entity or process
+parent: BCSO:0173
 constraints: A14, A58
 predicates: none
 links:
@@ -14,28 +14,29 @@ links:
 # BCSO:0062 Stressor
 
 ## 1. Identity
-ID BCSO:0062, label Stressor, module M05 Stress, Adaptation & Compensation, frozen parent Entity or process.
-Frozen definition: "A perturbing influence capable of increasing regulatory demand, burden, damage, or risk."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0062, label Stressor, module M05 Stress, Adaptation & Compensation, RC-3.0 parent BCSO:0173 Role.
+RC-3.0 definition: "A perturbing influence capable of increasing regulatory demand, burden, damage, or risk."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-bearing entity or process: the same thing (cold, a toxin, an open wound with bleeding) is a stressor only relative to a system whose demand, burden, damage or risk it can raise. The disjunctive parent "Entity or process" fits that spread, though it behaves more like a role (field 24). [authoring judgment]
+A role: the same thing (cold, a toxin, an open wound with bleeding) is a stressor only relative to a system whose demand, burden, damage or risk it can raise. RC-3.0 parents it to Role BCSO:0173; the entity or process that holds the role is attached as its bearer by bears role (BCSOR:110). [authoring judgment]
 
 ## 3. Scope and distinctions
-- Perturbation BCSO:0061: any change that can alter trajectory. A stressor is the subset that can raise demand, burden, damage or risk; a perturbation that only shifts the operating point harmlessly is not a stressor.
+- Perturbation BCSO:0061: any change that can alter trajectory. The stressor is what carries such a change into the system, and holds the role only where the change can raise demand, burden, damage or risk; what carries a perturbation that only shifts the operating point harmlessly is not a stressor.
 - Etiologic factor BCSO:0083: initiates a pathological process. A stressor need not cause disease; most are absorbed by regulation.
 - Hazard BCSO:0288: a source of potential harm in a safety analysis; a stressor is defined by its effect on regulatory demand.
 - Threat actor BCSO:0291: a strategic stressor that adapts (A58).
 
 ## 4. Necessary conditions
 - An influence on a declared system.
+- A bearer: the entity or process that holds the role in that context (BCSOR:110). The role is not a kind the bearer belongs to, so the same item is a stressor here and not there.
 - A demonstrated or modelled capacity to increase at least one of regulatory demand, burden, damage or risk (A14).
 
 ## 5. Required attributes
-- `system_ref`, `kind` (physical, chemical, biological, psychological, informational), `intensity` with unit, `exposure_window`, `effect_path` (demand, burden, damage, risk), `strategic` (boolean).
+- `system_ref`, `bearer_ref`, `kind` (physical, chemical, biological, psychological, informational), `intensity` with unit, `exposure_window`, `effect_path` (demand, burden, damage, risk), `strategic` (boolean).
 
 ## 6. Connections
-- is_a Entity or process (frozen parent, upper level).
+- is_a Role BCSO:0173 (RC-3.0 parent): stressor is a status held relative to a system, with the bearer attached by bears role (BCSOR:110); no bearer class is named here because any entity or process can hold it.
 - participates in (BCSOR:003) BCSO:0061 Perturbation: the bleeding wound carries the volume-loss perturbation.
 - contributes to (BCSOR:025) BCSO:0052 Demand: volume loss raises the demand on baroreflex, renin-angiotensin and vasopressin systems.
 - increases burden on (BCSOR:022) BCSO:0069 Adaptive burden: sustained vasoconstriction and tachycardia carry tissue and metabolic cost.
@@ -73,10 +74,10 @@ A disturbance d(t) with a declared effect map d → ΔD (demand), ΔB (burden), 
 Not warranted: stressor intensity has no class-level range; units depend entirely on the stressor kind.
 
 ## 17. Computational realization
-A `Stressor` entity linked to the perturbation it carries and the demand it raises. RT05 uses it to attribute rising demand to a cause; RT11 keeps an obligation open while an active stressor is unaddressed. [authoring judgment]
+A `Stressor` role assertion binding a bearer (entity or process) to the system, the perturbation it carries and the demand it raises. RT05 uses it to attribute rising demand to a cause; RT11 keeps an obligation open while an active stressor is unaddressed. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a stressor directly; it acts through demand, burden and deficit terms.
+Not warranted: no release UBSRL predicate takes a stressor directly; it acts through demand, burden and deficit terms.
 
 ## 19. Executable check
 `stressor(s)` requires a system, an effect path, and an exposure window. It refuses a stressor with no declared effect path, because without one it is only a perturbation (A14).
@@ -100,7 +101,7 @@ If removing a declared stressor produced no fall in regulatory demand or burden,
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S1 (Schadt and Ludbrook 1991) places adrenal catecholamine and vasopressin release mainly in phase II, not in a graded rise with loss; field 8 corrected, cortisol re-cited to S4, and the harm clause in field 9 marked authoring judgment.
-Finding for the frozen core: the parent "Entity or process" is a union type; the class reads more naturally as a role (Role BCSO:0173) borne by an entity or process relative to a system. "Capable of" makes membership dispositional and model-dependent.
+RC-3.0 C030 reparented this class to Role (BCSO:0173), borne by an entity or process relative to a declared system, which is what this record asked for; the union parent "Entity or process" is gone. "Capable of" makes membership dispositional and model-dependent.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

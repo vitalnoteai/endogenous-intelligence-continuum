@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0867, label Potential landscape, module M28 Physical, Chemical & Information Foundations, release parent Information content entity (upper level), tier 2.
 Release definition (RC-3.0 draft): "A scalar function over state space whose gradients drive or bias dynamics, with minima corresponding to stable states and saddles to transition barriers."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information artifact: a mathematical function belonging to a model, not a physical object. Parent Information content entity fits. A physical potential energy surface is a property of a physical system; the landscape is its representation over a chosen state space. [authoring judgment]

@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0571, label Stimulus-response coupling efficiency, module M20 Pharmacodynamics & Modulation, release parent Quality.
 Release definition (RC-3.0 draft, Tier 3): "The efficiency with which target activation is converted into a system response, expressed in the operational model as the transducer ratio tau."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of a system, or more precisely of a target-system-response triple: it is what remains of a response model when the ligand's own properties are removed. The parent Quality fits. The class is the system-side partner of Intrinsic efficacy BCSO:0565, and the pair is the main reason pharmacodynamic knowledge can be transported at all. [authoring judgment]
@@ -119,7 +119,7 @@ If, in a system where an agonist's dissociation constant has been measured indep
 - S6: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S7: Kenakin T, 2009, A Pharmacology Primer: Theory, Applications and Methods, 3rd edition, Academic Press; chapters on the operational model and on estimating system parameters (edition and page to confirm); not opened in this session, graded moderate.
 - S8: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
-- S9: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P002, P003, P005 and P017.
+- S9: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002, P003, P005 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition calls tau an efficiency of the system, but tau is not a pure system quantity, since it contains the ligand's intrinsic efficacy through epsilon; a record that stores one tau per system will be wrong as soon as a second ligand is considered, and this record therefore requires the ligand in the attributes. A release-level fix would define the class as a quality of a target-system-response-ligand quadruple, or define the pure system factor R_total/K_E as the class and leave tau derived. Second finding: this class and Receptor reserve BCSO:0557 are two readings of one arithmetic, and nothing in the release says which is primary; the records agree that reserve should be computed from tau, but a profile could store both and drift. Third: the class is Tier 3 while Receptor reserve BCSO:0557 is Tier 2 and Gain BCSO:0312 is Tier 1, so the quantity that the Tier 1 and Tier 2 records both need sits below them in scope; the Tier 1 gate's pressor case test found exactly this and had to use a synthetic value, which is why field 16 here carries an explicit authoring-judgment exemplar row. Fourth: no relation in this release expresses "is the pharmacological case of", so the link to Gain BCSO:0312 is prose in field 3 rather than a link.

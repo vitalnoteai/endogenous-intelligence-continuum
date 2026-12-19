@@ -15,23 +15,23 @@ links:
 # BCSO:0182 Audit trail
 
 ## 1. Identity
-ID BCSO:0182, label Audit trail, module M11 Governance & Workflow, frozen parent Provenance record.
-Frozen definition: "Ordered, tamper-evident or otherwise reconstructable record of relevant state, evidence, decisions, actions, actors, and timestamps."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0182, label Audit trail, module M11 Governance & Workflow, RC-3.0 parent Provenance record.
+RC-3.0 definition: "Ordered, tamper-evident record of relevant state, evidence, decisions, actions, actors, and timestamps. A reconstructable but mutable log is a Provenance record, not an Audit trail."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information content entity: an append-only, ordered sequence of entries about a governed system. The frozen parent Provenance record fits, since each entry records origin, actor, method and time. [authoring judgment]
+An information content entity: an append-only, ordered sequence of entries about a governed system. The release parent Provenance record fits, since each entry records origin, actor, method and time. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the trail for one governed scope (a patient episode, a system, a service): the electronic record's access and change log for a trauma admission; the blood bank's issue and transfusion trail; a decision-support service's log of inputs, model version and output.
-- Provenance record BCSO:0109 (M07, parent): may describe one item's origin. An audit trail is ordered across many events and must allow reconstruction of the whole governed sequence.
+- Provenance record BCSO:0109 (M07, parent): may describe one item's origin, and may be reconstructable while still mutable. An audit trail is ordered across many events, is tamper-evident, and must allow reconstruction of the whole governed sequence; a mutable log stays a Provenance record.
 - Decision record BCSO:0184: one decision with alternatives and rationale; it is an entry in the trail.
 - Clinical documentation BCSO:0196 (M12): written for clinical communication; may be edited with addenda. The trail records that it was written and changed.
 - Clinical-to-administrative trace BCSO:0204 (M12): a provenance chain for billing, a narrower purpose.
 
 ## 4. Necessary conditions
 - Order: entries carry timestamps and a sequence, so their order can be reconstructed.
-- Tamper evidence or another reconstruction guarantee: alteration or deletion of an entry must be detectable, or the original must be recoverable.
+- Tamper evidence: alteration or deletion of an entry must be detectable. A log that is reconstructable from backups but mutable is a Provenance record, not an Audit trail.
 - Coverage of the governed elements: state, evidence, decisions, actions and actors relevant to the scope. A log that records only successful logins is not an audit trail for clinical decisions.
 
 ## 5. Required attributes
@@ -39,7 +39,7 @@ An instance is the trail for one governed scope (a patient episode, a system, a 
 - `retention_policy_ref`, `access_policy_ref`.
 
 ## 6. Connections
-- is_a Provenance record (frozen parent, BCSO:0109).
+- is_a Provenance record (release parent, BCSO:0109).
 - has part (BCSOR:001) BCSO:0184 Decision record: the massive transfusion activation decision.
 - has part (BCSOR:001) BCSO:0096 Observation record: the lactate and blood pressure readings the decision relied on, by value or by hash.
 - constrained by (BCSOR:018) BCSO:0219 Temporal order: products issued must not appear before the order that requested them.
@@ -81,7 +81,7 @@ Not warranted: retention periods and clock tolerances are jurisdiction and profi
 The append-only event log of RT06 (event-sourced state store), with hash chaining. RT12 uses it to evaluate P013 ReplayValid and RT03, RT06 and RT12 jointly evaluate P014 VersionClosed from the version references in each entry [S6, high]. RT05 refuses events that lack actor or timestamp. [authoring judgment]
 
 ## 18. Predicate roles
-- P013 ReplayValid(trace, tolerance): the audit trail is the trace argument; replay of its pinned inputs, mappings, rules, policies and authorities must reproduce the normative output; P013 names BCSO:0182 in its frozen source [S6, high].
+- P013 ReplayValid(trace, tolerance): the audit trail is the trace argument; replay of its pinned inputs, mappings, rules, policies and authorities must reproduce the normative output; P013 names BCSO:0182 in its release source [S6, high].
 - P014 VersionClosed(decision_context): the trail's version references must make every material ontology, profile, policy, model, adapter and dataset version resolvable; P014 names BCSO:0182 [S6, high].
 
 ## 19. Executable check
@@ -107,10 +107,10 @@ If replay from the trail of a sample of governed decisions failed to reproduce t
 - S3: Haber S and Stornetta WS, 1991, How to time-stamp a digital document, Journal of Cryptology 3(2):99 to 111.
 - S4: US Code of Federal Regulations, 21 CFR Part 11, Electronic records; electronic signatures, section 11.10(e).
 - S5: Laurie B, Langley A and Kasper E, 2013, Certificate Transparency, IETF RFC 6962.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P013, P014, including runtime_crossref.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P013, P014, including runtime_crossref.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: "tamper-evident or otherwise reconstructable" lets a mutable log with backups qualify, which is weaker than P013 ReplayValid needs; profiles for high-consequence use should require tamper evidence. P014 VersionClosed names this class, though version closure depends as much on a version registry as on the trail; the trail can only reference versions, not hold them. Field 11 cites 21 CFR Part 11 for the requirement that audit trails be retained, but retention periods vary and are not given here.
+RC-3.0 C043 removed "or otherwise reconstructable" and now requires tamper evidence, with a mutable log falling back to the parent class Provenance record, so the integrity P013 ReplayValid assumes is carried by the definition rather than left to the profile. P014 VersionClosed names this class, though version closure depends as much on a version registry as on the trail; the trail can only reference versions, not hold them. Field 11 cites 21 CFR Part 11 for the requirement that audit trails be retained, but retention periods vary and are not given here.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

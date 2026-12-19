@@ -13,9 +13,9 @@ links:
 # BCSO:0034 Feedback
 
 ## 1. Identity
-ID BCSO:0034, label Feedback, module M03 Regulation & Control, frozen parent Information flow.
-Frozen definition: "Information about system response returned to a controller or decision process and capable of modifying subsequent action."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0034, label Feedback, module M03 Regulation & Control, RC-3.0 parent Information flow.
+RC-3.0 definition: "Information about system response returned to a controller or decision process and capable of modifying subsequent action."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information flow from response back to controller. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An information flow from response back to controller. Parent fits. [authoring ju
 - `source_variable`, `sensor_ref`, `controller_ref`, `latency`, `sign` (if known).
 
 ## 6. Connections
-- is_a Information flow (frozen parent, upper level).
+- is_a Information flow (release parent, upper level).
 - feeds back to (BCSOR:014) BCSO:0031 Controller: baroreceptor firing returns to the medulla.
 - has latency (BCSOR:071) BCSO:0227 Latency: under a second for the baroreflex, hours for lab results.
 - mediated by (BCSOR:026) BCSO:0029 Sensor: baroreceptors and bedside monitors.
@@ -74,7 +74,7 @@ The path y → C in a closed loop; loop transfer L(s) = C(s)P(s)H(s), with H the
 A `FeedbackEdge` from a monitored variable to a controller with latency. RT11 collects responses and returns them to RT08 for replanning; RT05 refuses to treat an action as effective until feedback has arrived (A05). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Feedback; P017 ReassessmentRequired is triggered by response information that feedback carries.
+Not warranted: no release predicate names Feedback; P017 ReassessmentRequired is triggered by response information that feedback carries.
 
 ## 19. Executable check
 `declare_feedback(variable, sensor, controller, latency)` refuses a feedback path with no controller, no sensor or no latency.
@@ -96,7 +96,7 @@ Open the loop (block the sensor). If the controller's actions do not change in r
 - S4: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
 
 ## 24. Known gaps and limitations
-The frozen definition requires feedback to be "capable of modifying" action, which is hard to verify for implicit physiological loops.
+The release definition requires feedback to be "capable of modifying" action, which is hard to verify for implicit physiological loops.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -13,12 +13,12 @@ links:
 # BCSO:0087 Latent failure
 
 ## 1. Identity
-ID BCSO:0087, label Latent failure, module M06 Dysfunction & Pathology, frozen parent Failure mode.
-Frozen definition: "Failure condition present but not yet directly manifested under current demand or observation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0087, label Latent failure, module M06 Dysfunction & Pathology, RC-3.0 parent Failure mode.
+RC-3.0 definition: "A failure mode in which the failure condition is present but not yet directly manifested under current demand or observation."
+Development record. RC-3.0 definition controls.
 
 ## 2. Ontological category
-A failure condition (a state of a component or system) that is present but hidden. The frozen parent Failure mode is an information entity, which fits a catalogued type of latent failure but not the present condition the definition describes. [authoring judgment]
+An information content entity, by inheritance from Failure mode BCSO:0079: a defined manner of failing, namely the one in which the failure condition is present but not manifest under current demand or observation. RC-3.0 states this in the definition, so the class is the mode and the hidden condition in a particular patient or item is an occurrence that the mode describes, asserted of that item and not an instance of the information entity. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance names the failing item, the condition, why it is not manifest (insufficient demand or insufficient observation) and the demand or test that would expose it. Occult hypoperfusion in a trauma patient with normal vital signs and raised lactate is one; a subcapsular splenic haematoma that later ruptures is another; in engineering, a standby pump that will not start.
@@ -28,15 +28,15 @@ An instance names the failing item, the condition, why it is not manifest (insuf
 - Hazardous state BCSO:0289: a latent failure is one source of hazardous state.
 
 ## 4. Necessary conditions
-- A failure condition that is present now.
-- No direct manifestation under current demand or current observation.
+- A failure condition present now in the item the mode is asserted of.
+- No direct manifestation of it under current demand or current observation.
 - A named demand or observation that would expose it.
 
 ## 5. Required attributes
 - `item_ref`, `condition`, `concealment` (demand-limited or observation-limited), `exposing_demand` or `exposing_test`, `detection_interval` for tested items, `time` (A02), `uncertainty` (A12).
 
 ## 6. Connections
-- is_a Failure mode (frozen parent, BCSO:0079 in this module).
+- is_a Failure mode (release parent, BCSO:0079 in this module).
 - moderated by (BCSOR:027) BCSO:0052 Demand: a standby failure shows only when called on; occult hypoperfusion shows when demand rises.
 - precedes (BCSOR:044) BCSO:0088 Acute failure: delayed splenic rupture presents as acute haemorrhage.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: the manifestation that appears once the condition is exercised or measured.
@@ -75,7 +75,7 @@ Latent(i, t) ≡ Fault(i, t) ∧ ¬Manifest(i, t | D(t), O(t)), where D is curre
 A `LatentFailure` hypothesis or catalogue entry with its exposing test. RT11 schedules the exposing test or repeat measurement; RT05 returns UNKNOWN rather than "no failure" when the item has not been exercised or tested within its interval (A12). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Latent failure. An untested latent failure makes P001 Viable and P009 Recovered UNKNOWN rather than TRUE when it concerns a critical function [S5, high]. [authoring judgment]
+No release predicate names Latent failure. An untested latent failure makes P001 Viable and P009 Recovered UNKNOWN rather than TRUE when it concerns a critical function [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses "no failure" for an item not exercised or tested within its declared interval, refuses a latent-failure entry with no exposing demand or test, and refuses normal vital signs alone as excluding occult hypoperfusion when lactate is raised or unmeasured.
@@ -98,10 +98,10 @@ If raising demand or applying the exposing test never produces the predicted man
 - S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S3: Reason J, 2000, Human error: models and management, BMJ 320(7237).
 - S4: IEC 61508-6:2010, Functional safety of electrical/electronic/programmable electronic safety-related systems, Part 6: Guidelines on the application of IEC 61508-2 and IEC 61508-3, edition 2.0, International Electrotechnical Commission, 2010; Annex B, B.3, where the channel equivalent mean down time for dangerous undetected failures is T1/2 + MRT (page not verified; edition 2.0 is current, edition 3 expected about 2027); verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P009.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P009.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition describes a present failure condition, but the parent Failure mode is an information content entity, so a latent failure in a patient is not, strictly, an instance of an information entity. Reason's "latent conditions" in organizational safety are broader (design and management decisions) than this class. The T/2 approximation holds for constant failure rate and perfect proof tests.
+RC-3.0 C032 reworded this definition as "a failure mode in which" the condition is present, so the class no longer describes an occurring condition under an information-entity parent; the occurrence is now kept separate from the mode and the existing hierarchy stands. Reason's "latent conditions" in organizational safety are broader (design and management decisions) than this class. The T/2 approximation holds for constant failure rate and perfect proof tests.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -6,7 +6,7 @@ parent: Recurrence
 constraints: A12, A14, A22
 predicates: P011
 links:
-  - BCSOR:051 BCSO:0158 | recurs after: relapse follows a period of remission or improvement
+  - BCSOR:051 BCSO:0158 | recurs after: relapse follows a period meeting declared remission or recovery criteria
   - BCSOR:026 BCSO:0116 | mediated by: relapse runs through persistence or reactivation of the same modeled mechanism
   - BCSOR:027 BCSO:0086 | moderated by: maintaining factors still present make relapse more likely
   - BCSOR:028 BCSO:0095 | manifests as: relapse shows as the return of the condition's defined manifestations
@@ -14,9 +14,9 @@ links:
 # BCSO:0168 Relapse
 
 ## 1. Identity
-ID BCSO:0168, label Relapse, module M10 Response, Recovery & Prevention, frozen parent Recurrence.
-Frozen definition: "Return of manifestations or dysfunction associated with persistence/reactivation of the same modeled condition after improvement."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0168, label Relapse, module M10 Response, Recovery & Prevention, RC-3.0 parent Recurrence.
+RC-3.0 definition: "Return of manifestations or dysfunction associated with persistence/reactivation of the same modeled condition after a period meeting declared recovery or remission criteria."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An event, a subclass of Recurrence BCSO:0162, distinguished by identity of the underlying condition. Parent fits. [authoring judgment]
@@ -28,7 +28,7 @@ An instance is the return of manifestations attributed to the same modeled condi
 - Progression BCSO:0090: worsening without an intervening improvement.
 
 ## 4. Necessary conditions
-- A prior improvement (remission or recovery criteria met), as for the parent.
+- A prior period meeting declared recovery or remission criteria, as both the definition and the parent now require; improvement that meets no declared criterion is not enough.
 - Return of manifestations or dysfunction.
 - Evidence or a declared model that the same condition persisted or reactivated. Without that, the event is recurrence of undetermined type.
 
@@ -36,8 +36,8 @@ An instance is the return of manifestations attributed to the same modeled condi
 - All of BCSO:0162, plus `condition_ref` (same as the prior episode), `identity_evidence` (same lesion at endoscopy, same clone by molecular markers), `identity_status` (established, presumed, unknown).
 
 ## 6. Connections
-- is_a Recurrence BCSO:0162 (frozen parent, this module).
-- recurs after (BCSOR:051) BCSO:0158 Remission.
+- is_a Recurrence BCSO:0162 (release parent, this module).
+- recurs after (BCSOR:051) BCSO:0158 Remission: the prior period must meet declared remission or recovery criteria, not merely show improvement.
 - mediated by (BCSOR:026) BCSO:0116 Mechanism: persistent ulcer, residual leukaemic clone.
 - moderated by (BCSOR:027) BCSO:0086 Maintaining factor: H. pylori persistence, continued NSAID use; measurable residual disease.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation.
@@ -97,11 +97,11 @@ If events classed as relapse respond to repeat of the original therapy no better
 ## 23. Source register
 - S1: Döhner H et al., 2022, Diagnosis and management of AML in adults: 2022 recommendations from an international expert panel on behalf of the ELN, Blood 140(12):1345 to 1377.
 - S2: Laine L, Barkun AN, Saltzman JR, Martel M and Leontiadis GI, 2021, ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding, American Journal of Gastroenterology 116(5):899 to 917.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P011.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P011.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition says "after improvement", which is weaker than the parent's "period meeting declared recovery or remission criteria"; a subclass should not loosen its parent's condition. This record follows the parent. There is no frozen relation for "same condition as", so identity is carried as an attribute.
+RC-3.0 C038 replaced "after improvement" with the parent's "period meeting declared recovery or remission criteria", so the subclass no longer loosens the condition it inherits and the choice this record had made by hand is now carried by the release. There is no release relation for "same condition as", so identity is carried as an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

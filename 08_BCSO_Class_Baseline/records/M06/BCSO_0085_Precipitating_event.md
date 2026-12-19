@@ -14,9 +14,9 @@ links:
 # BCSO:0085 Precipitating event
 
 ## 1. Identity
-ID BCSO:0085, label Precipitating event, module M06 Dysfunction & Pathology, frozen parent Event.
-Frozen definition: "An event that initiates or accelerates a transition into dysfunction within a susceptible system."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0085, label Precipitating event, module M06 Dysfunction & Pathology, RC-3.0 parent Event.
+RC-3.0 definition: "An event that initiates or accelerates a transition into dysfunction within a susceptible system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An event: a bounded occurrence with a time of onset. Parent Event fits. It is a precipitating event only relative to a susceptible system and a transition. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the event, its time, the susceptible system and the transition
 - `event_ref`, `time`, `system_ref`, `susceptibility_refs[]`, `transition_ref`, `role` (initiates or accelerates), `window`, `causal_model_ref`.
 
 ## 6. Connections
-- is_a Event (frozen parent, upper level).
+- is_a Event (release parent, upper level).
 - precedes (BCSOR:044) BCSO:0080 Pathological state: anaesthetic induction precedes the collapse.
 - contributes to (BCSOR:025) BCSO:0023 Transition: the event and the susceptibility together produce the transition.
 - moderated by (BCSOR:027) BCSO:0084 Predisposing factor: hypovolaemia makes induction dangerous; a euvolaemic patient tolerates it.
@@ -77,7 +77,7 @@ Not warranted: windows and effect sizes are specific to each event and transitio
 A `PrecipitatingEvent` record with time, susceptibility references and the transition it links to. RT11 checks the transition falls inside the declared window; RT07 holds the causal attribution as a hypothesis (A14). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Precipitating event. It often marks the time step at which P004 Decompensated becomes true [S5, high]. [authoring judgment]
+No release predicate names Precipitating event. It often marks the time step at which P004 Decompensated becomes true [S5, high]. [authoring judgment]
 
 ## 19. Executable check
 A validator refuses a precipitating event with no time, refuses one with no named susceptibility, and refuses a causal attribution based only on the transition following the event.
@@ -100,10 +100,10 @@ If, in comparable susceptible systems, the transition occurs at the same rate an
 - S2: American College of Surgeons, Advanced Trauma Life Support (ATLS) Student Course Manual, 10th edition, 2018, American College of Surgeons; airway and shock chapters (chapter/page not verified); verified 2026-12-18.
 - S3: McDonagh TA et al., 2021, 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure, European Heart Journal 42(36).
 - S4: Hill AB, 1965, The environment and disease: association or causation?, Proceedings of the Royal Society of Medicine 58(5).
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P004.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P004.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: Event is not a BCSO class, so the parent is upper level only; the relation to Transition BCSO:0023 needs a "triggers" relation, and contributes to (BCSOR:025) carries it here. The ATLS statements on induction in hypovolaemia need page confirmation.
+Release finding (inherited from RC-2.2): Event is not a BCSO class, so the parent is upper level only; the relation to Transition BCSO:0023 needs a "triggers" relation, and contributes to (BCSOR:025) carries it here. The ATLS statements on induction in hypovolaemia need page confirmation.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

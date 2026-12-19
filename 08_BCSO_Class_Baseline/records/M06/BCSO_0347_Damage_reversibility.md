@@ -16,7 +16,7 @@ links:
 ## 1. Identity
 ID BCSO:0347, label Damage reversibility, module M06 Dysfunction & Pathology, release parent Quality (upper level), tier 2.
 Release definition (RC-3.0 draft): "Quality of damage indicating whether the component can return to prior structure and function once the stressor is removed, without replacement."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quality of a quality: it inheres in a damage instance and takes values reversible, irreversible or unknown (or a probability). Parent Quality fits. [authoring judgment]

@@ -12,9 +12,9 @@ links:
 # BCSO:0240 Quantity kind
 
 ## 1. Identity
-ID BCSO:0240, label Quantity kind, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A kind of measurable quantity that determines dimensional meaning and compatible units."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0240, label Quantity kind, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A kind of measurable quantity that determines dimensional meaning and compatible units."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a type label carrying a dimension and comparison rules, not a property of any particular thing. Parent fits. [authoring judgment]
@@ -35,7 +35,7 @@ An instance is a kind such as pressure, substance concentration, mass concentrat
 - `kind_id`, `dimension` vector over SI base dimensions, `compatible_units[]`, `default_unit`, `external_ref` (QUDT or similar) (A27).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: pressure admits mmHg, kPa and cmH2O.
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: pressure is a ratio-scale kind; a score kind such as consciousness level is ordinal.
 - Incoming: Interface BCSO:0006, State variable BCSO:0017 and Functional performance BCSO:0025 declare a quantity kind; Observable property BCSO:0239 has one.
@@ -75,7 +75,7 @@ A kind k has a dimension vector d(k) ∈ ℤ⁷ over the SI base dimensions (L, 
 A `QuantityKind` entry resolved by RT03 (ontology and profile resolver) from an external vocabulary. RT04 (type and unit checker) refuses arithmetic or comparison across incompatible kinds and refuses a unit outside the kind's compatible set. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a quantity kind as an argument; it acts beneath the predicates as a type constraint enforced by RT04.
+Not warranted: no release UBSRL predicate takes a quantity kind as an argument; it acts beneath the predicates as a type constraint enforced by RT04.
 
 ## 19. Executable check
 `compatible(k1, k2)` returns TRUE only for equal dimension and tag. The checker refuses comparison of heart rate with a decay rate despite equal dimension, refuses a threshold in mg/dL against a value in mmol/L without a declared conversion, and refuses a dimensionless index whose source units differ from those it was defined with.
@@ -102,7 +102,7 @@ If a profile could compare and threshold values safely using dimension alone, wi
 - S6: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8):801 to 810.
 
 ## 24. Known gaps and limitations
-The relation set has no "has dimension" relation, so dimension is an attribute, not a link. BCSOR:079 is declared from quantity values and state variables to units; using it from a kind to its compatible units stretches the domain. Shock index exposes a gap: the frozen core has no way to say that a "dimensionless" index is unit-dependent.
+The relation set has no "has dimension" relation, so dimension is an attribute, not a link. BCSOR:079 is declared from quantity values and state variables to units; using it from a kind to its compatible units stretches the domain. Shock index exposes a gap: the RC-2.2 core, carried into RC-3.0 has no way to say that a "dimensionless" index is unit-dependent.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

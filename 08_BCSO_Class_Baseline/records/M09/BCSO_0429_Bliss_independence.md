@@ -105,7 +105,7 @@ If two agents with demonstrably independent targets and no exposure interaction 
 - A43 Unit compatibility: inputs must be dimensionless fractions of the same quantity kind before the product term is formed.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0429.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0429.
 - S2: Bliss CI, 1939, The toxicity of poisons applied jointly, Annals of Applied Biology 26(3):585 to 615.
 - S3: Berenbaum MC, 1989, What is synergy?, Pharmacological Reviews 41(2):93 to 141.
 - S4: Levy B, Fritz C, Tahon E, Jacquot A, Auchet T and Kimmoun A, 2018, Vasoplegia treatments: the past, the present, and the future, Critical Care 22(1):52, doi:10.1186/s13054-018-1967-3.

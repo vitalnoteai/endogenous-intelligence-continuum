@@ -105,7 +105,7 @@ If patients recognized as being in a terminal phase by the stated criteria recov
 ## 23. Source register
 - S1: Sepúlveda C, Marlin A, Yoshida T and Ullrich A, 2002, Palliative care: the World Health Organization's global perspective, Journal of Pain and Symptom Management 24(2):91 to 96.
 - S2: National Institute for Health and Care Excellence, 2015, Care of dying adults in the last days of life, NICE guideline NG31.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P016.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P016.
 
 ## 24. Known gaps and limitations
 Release finding: the definition fuses a state judgment (irreversible progression) with a decision (care objectives shift). The two can come apart: a patient may be dying while family or patient choose continued restorative care, or comfort goals may be chosen before irreversibility (intervention ceiling). Separating "terminal phase" (judged trajectory) from "comfort-focused care goal" would be cleaner. No relation links a phase to the care goal it implies (has objective BCSOR:088 is declared for decision processes); wished relation: "implies objective". The triggers links use the recognition event, not the phase itself, as trigger.

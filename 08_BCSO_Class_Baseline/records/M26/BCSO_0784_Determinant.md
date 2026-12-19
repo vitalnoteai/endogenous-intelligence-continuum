@@ -104,7 +104,7 @@ If changing a factor recorded as a determinant, by intervention or natural exper
 - S2: Commission on Social Determinants of Health, 2008, Closing the gap in a generation: health equity through action on the social determinants of health, Final report, Geneva: World Health Organization.
 - S3: MacKenzie EJ et al., 2006, A national evaluation of the effect of trauma-center care on mortality, New England Journal of Medicine 354(4):366 to 378.
 - S4: Rothman KJ, Greenland S and Lash TL, 2008, Modern Epidemiology, 3rd edition, Lippincott Williams and Wilkins; measures of effect and impact, attributable fractions (page to confirm).
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P018.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P018.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0083 Etiologic factor is defined by initiation of a pathological or failure process; the definition of Determinant covers favourable outcomes and distributions and causes of incidence that are not causes of any case. The parent is too narrow; Etiologic factor would fit better as a subclass of Determinant, or both under "Causal factor". Wished relation: "determinant of" (factor to the distribution of an outcome in a population), distinct from contributes to, which is read as a cause of individual events. Wanted Tier 3 link: Structural determinant BCSO:0810 will hang from this class.

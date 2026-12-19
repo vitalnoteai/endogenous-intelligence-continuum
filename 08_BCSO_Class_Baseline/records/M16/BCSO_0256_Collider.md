@@ -2,23 +2,24 @@
 id: BCSO:0256
 label: Collider
 module: M16
-parent: Causal variable
+parent: BCSO:0173
 constraints: A12, A15, A48
 predicates: none
 links:
   - BCSOR:084 BCSO:0117 | the collider role is declared relative to a path in a declared causal model
   - BCSOR:025 BCSO:0108 | conditioning on a collider contributes collider-stratification bias to an estimate
   - BCSOR:003 BCSO:0258 | a collider bears the selection-variable role when inclusion or observation is conditioned on it
+  - BCSOR:110 BCSO:0251 | role of: the collider role is borne by a causal variable, which stays the bearer type
 ---
 # BCSO:0256 Collider
 
 ## 1. Identity
-ID BCSO:0256, label Collider, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Causal variable.
-Frozen definition: "A variable causally influenced by two or more variables such that conditioning on it may induce noncausal association."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0256, label Collider, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent BCSO:0173 Role.
+RC-3.0 definition: "A variable causally influenced by two or more variables such that conditioning on it may induce noncausal association."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-bearing information entity. Collider status is a property of a variable on a particular path (two arrowheads meet at it), so one variable can be a collider on one path and not on another. Parent Causal variable fits when read as a role (A48). [authoring judgment]
+A role. Collider status is held by a variable on a particular path (two arrowheads meet at it), so one variable can be a collider on one path and not on another. RC-3.0 parents it to Role BCSO:0173, asserted relative to a declared model and path (A48), with Causal variable BCSO:0251 as the bearer type. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a common effect on a path: "arrived at hospital alive" is influenced both by injury severity and by prehospital care, so restricting a study to patients who arrived alive conditions on a collider and can make prehospital care look harmful or helpful spuriously [S1, high].
@@ -36,7 +37,8 @@ An instance is a common effect on a path: "arrived at hospital alive" is influen
 - `variable_ref`, `model_ref`, `path_ref` (the two parents whose arrows meet), `conditioned_on: true|false|via_descendant`, `conditioning_mode` (restriction, stratification, adjustment, selection).
 
 ## 6. Connections
-- is_a Causal variable BCSO:0251 (frozen parent).
+- is_a Role BCSO:0173 (RC-3.0 parent): the collider role is asserted relative to a declared causal model, not held as a type of the variable.
+- role of (BCSOR:110) BCSO:0251 Causal variable: the variable that bears the role in that model.
 - has causal role (BCSOR:084) BCSO:0117 Causal model: the role is path and model relative.
 - contributes to (BCSOR:025) BCSO:0108 Bias: conditioning creates collider-stratification bias.
 - participates in (BCSOR:003) BCSO:0258 Selection mechanism: when inclusion is conditioned on it.
@@ -75,7 +77,7 @@ Not warranted: collider bias magnitude depends on the strengths of the specific 
 A `ColliderRole` assertion `{variable_ref, path_ref, conditioned_on}` computed from the declared DAG rather than entered by hand. RT05 runs d-separation on the analysis's conditioning set and refuses to label an estimate unbiased when the set includes a collider (or descendant) on a path between exposure and outcome. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0256. Collider bias bears on P006 EvidenceSufficient only through profile policy on bias assessment; the collider is not a predicate argument. [authoring judgment]
+No release predicate names BCSO:0256. Collider bias bears on P006 EvidenceSufficient only through profile policy on bias assessment; the collider is not a predicate argument. [authoring judgment]
 
 ## 19. Executable check
 `check_conditioning(dag, A, Y, S)` returns the set of paths opened by S. It refuses an adjustment or restriction set containing a collider or descendant of a collider on any A–Y path, and returns UNKNOWN when the DAG lacks the arrows needed to decide (A12).
@@ -101,7 +103,7 @@ If restricting haemorrhage analyses to survivors-to-admission produced the same 
 - S5: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, section 1.2.3, The d-Separation Criterion (p. 16). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: collider status is path-relative, so a subclass of Causal variable cannot express it fully; the record stores the path. Role subclassing is in tension with A48. The survival-bias exemplar mixes immortal-time bias and collider stratification, which are related but not identical. Relation wished: "conditioned on in" from a variable to an analysis.
+RC-3.0 C031 reparented this class to Role (BCSO:0173), borne by a causal variable relative to a declared model, which is what path-relative status needs: the path itself is still carried in the record's `path_ref`, since no release field holds it. The survival-bias exemplar mixes immortal-time bias and collider stratification, which are related but not identical. Relation wished: "conditioned on in" from a variable to an analysis.
 Source check 2026-12-18: Snyder 2009 (S3) describes survival bias, not collider stratification; the collider reading is now marked authoring judgment.
 
 ## 25. Status and claim maturity

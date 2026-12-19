@@ -15,9 +15,9 @@ links:
 # BCSO:0517 Agonist
 
 ## 1. Identity
-ID BCSO:0517, label Agonist, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0523 Ligand.
-Frozen definition: "A ligand that binds a receptor and alters its state to produce a response (IUPHAR)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0517, label Agonist, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0523 Ligand.
+RC-3.0 definition: "A ligand that binds a receptor and alters its state to produce a response (IUPHAR)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role: Ligand plus positive efficacy at a named receptor and pathway. The role is contextual twice over, because the same molecule may be an agonist at one receptor and an antagonist at another, and a partial agonist can behave as an antagonist in a low-reserve system [S1, high].
@@ -27,7 +27,7 @@ An instance is a named entity activating a named receptor: noradrenaline at alph
 - Antagonist BCSO:0518: binds without producing a response, and reduces the response to an agonist.
 - Partial agonist BCSO:0528: a subclass of this class whose ceiling is below the system maximum; it reduces full-agonist responses when co-present, so it carries both behaviours.
 - Inverse agonist (BCSO:0541, Tier 2): reduces constitutive activity below baseline; not an agonist on this definition.
-- Activator (BCSO:0532, Tier 2): increases activity of a non-receptor target such as an enzyme or channel; Agonist is reserved for receptors by the frozen definition.
+- Activator (BCSO:0532, Tier 2): increases activity of a non-receptor target such as an enzyme or channel; Agonist is reserved for receptors by the release definition.
 - Modulator BCSO:0526: changes the gain or threshold of an ongoing function; an agonist supplies the drive itself rather than tuning it. Where an agonist is given to replace an absent endogenous signal, the Modulation reading is wrong and the Agonist reading is right.
 
 ## 4. Necessary conditions
@@ -39,7 +39,7 @@ An instance is a named entity activating a named receptor: noradrenaline at alph
 - `entity_ref`, `receptor_ref`, `pathway`, `efficacy_ref` (tau or alpha with reference agonist), `affinity_ref`, `origin` (endogenous or administered), `response_measure`, `system_ref`, and for therapeutic use a declared expected response and monitoring criterion (A16, A21).
 
 ## 6. Connections
-- is_a BCSO:0523 Ligand (frozen parent).
+- is_a BCSO:0523 Ligand (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: the defining association.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the receptor is the site of action through which the whole effect chain starts.
 - causes (BCSOR:024) BCSO:0636 Signal transduction: occupancy with positive efficacy produces a receiver state change.
@@ -87,7 +87,7 @@ With occupancy f_occ = [A]/([A] + KA) and positive efficacy, the response in the
 An `AgonistRole` edge extending the ligand edge with `{efficacy_ref, pathway, sign: positive}`, and a dose-response block that reads exposure, KA, tau and nH to predict response. RT05 (semantic validator) refuses an agonist edge with no efficacy value and refuses to infer activation from a ligand edge alone; RT08 (planner) may propose an agonist as an intervention only with a target, rationale, expected response and monitoring criterion attached (A16); RT11 (monitor) tracks response and harm channels together (A21) and treats a falling response at constant exposure as a desensitization candidate rather than as an under-dosing signal; RT09 (assurance kernel) gates escalation above the declared range. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. An agonist intervention is an action argument to P007 ActionAdmissible and the target-and-rationale half of P018 MechanismMatched; the frozen predicate text requires that the intervention's target and rationale link to a maintained mechanism, and "alpha-1 agonism raises vascular tone" is exactly such a link [S10, high]. P017 ReassessmentRequired fires when the response to adequate agonist exposure is absent or outside its expected window.
+No release predicate names this class. An agonist intervention is an action argument to P007 ActionAdmissible and the target-and-rationale half of P018 MechanismMatched; the release predicate text requires that the intervention's target and rationale link to a maintained mechanism, and "alpha-1 agonism raises vascular tone" is exactly such a link [S10, high]. P017 ReassessmentRequired fires when the response to adequate agonist exposure is absent or outside its expected window.
 
 ## 19. Executable check
 `agonist_response(exposure, K_A, tau, n_H, E_max)` returns a predicted response with uncertainty. It refuses to run without an efficacy parameter; refuses to classify an entity as an agonist when its fitted asymptote is indistinguishable from baseline; refuses to treat a rise in mean arterial pressure alone as evidence of adequate response when perfusion markers are absent or worsening; and refuses to attribute a lost response to under-dosing when exposure is unchanged and the response fell over hours.
@@ -116,10 +116,10 @@ If a selective antagonist at the named receptor, at a concentration known to occ
 - S7: Asfar P et al., 2014, High versus low blood-pressure target in patients with septic shock, New England Journal of Medicine 370(17):1583 to 1593.
 - S8: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S9: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S10: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P017 and P018.
+- S10: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P017 and P018.
 
 ## 24. Known gaps and limitations
-Release finding: the frozen definition restricts Agonist to receptors, while the sibling class Activator BCSO:0532 covers non-receptor targets; that boundary is defensible but means a drug activating an enzyme is not an agonist in this ontology, which conflicts with loose clinical usage and should be stated in the profile documentation. The definition also does not distinguish full from partial agonism, so Partial agonist BCSO:0528 sits under it and inherits "produces a response" without inheriting "produces the maximal response"; that is consistent but makes the parent's phrase "a response" load-bearing. Wanted links: BCSOR:117 BCSO:0564 Intrinsic activity, Tier 3; BCSOR:027 BCSO:0557 Receptor reserve, Tier 2.
+Release finding: the release definition restricts Agonist to receptors, while the sibling class Activator BCSO:0532 covers non-receptor targets; that boundary is defensible but means a drug activating an enzyme is not an agonist in this ontology, which conflicts with loose clinical usage and should be stated in the profile documentation. The definition also does not distinguish full from partial agonism, so Partial agonist BCSO:0528 sits under it and inherits "produces a response" without inheriting "produces the maximal response"; that is consistent but makes the parent's phrase "a response" load-bearing. Wanted links: BCSOR:117 BCSO:0564 Intrinsic activity, Tier 3; BCSOR:027 BCSO:0557 Receptor reserve, Tier 2.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -14,9 +14,9 @@ links:
 # BCSO:0061 Perturbation
 
 ## 1. Identity
-ID BCSO:0061, label Perturbation, module M05 Stress, Adaptation & Compensation, frozen parent Process.
-Frozen definition: "A change in input, environment, structure, parameter, or state that can alter system trajectory."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0061, label Perturbation, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Process.
+RC-3.0 definition: "A change in input, environment, structure, parameter, or state that can alter system trajectory."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process: a change that happens over an interval, to an input, the environment, structure, a parameter or the state. Parent Process fits. The word "can" makes the class dispositional at its edge: a change counts even if regulation absorbs it completely. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is a declared change, with onset, magnitude, rate and duration, rela
 - `system_ref`, `target` (input, environment, structure, parameter or state variable), `onset_time`, `magnitude` with unit, `rate`, `duration`, `source` (internal or external to the boundary), `adversarial` (boolean, A58).
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - contributes to (BCSOR:025) BCSO:0022 Trajectory: bleeding bends the trajectory of MAP, cardiac output and lactate; contribution, not sole cause, because regulation co-determines the path.
 - changes at rate (BCSOR:073) BCSO:0224 Rate of change: the same volume lost fast or slow produces different responses.
 - persists for (BCSOR:070) BCSO:0222 Duration: a single venesection is a pulse; an uncontrolled bleed is sustained.
@@ -83,7 +83,7 @@ A disturbance input d(t) in dx/dt = f(x, u, d, θ), or a change Δθ in a parame
 A `Perturbation` event record with onset, magnitude, rate, duration and target, time-stamped (A02). RT05 reads it to decide which regulated variables to watch and to classify severity; RT11 keeps an obligation open while the perturbation is flagged ongoing. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a perturbation directly; it enters through deficit and demand terms owned by M04.
+Not warranted: no release UBSRL predicate takes a perturbation directly; it enters through deficit and demand terms owned by M04.
 
 ## 19. Executable check
 `perturbation(p)` validates target, onset, magnitude with unit, and duration or an ongoing flag. It refuses a perturbation with no time index (A02), and refuses a magnitude without a unit or reference (percent of what).

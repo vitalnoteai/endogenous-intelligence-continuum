@@ -16,9 +16,9 @@ links:
 # BCSO:0186 Encounter
 
 ## 1. Identity
-ID BCSO:0186, label Encounter, module M12 Healthcare Lifecycle, frozen parent Process.
-Frozen definition: "Interaction between patient and healthcare actors or services for assessment, treatment, monitoring, or other care purpose."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0186, label Encounter, module M12 Healthcare Lifecycle, RC-3.0 parent Process.
+RC-3.0 definition: "Interaction between patient and healthcare actors or services for assessment, treatment, monitoring, or other care purpose."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process with a patient participant and at least one healthcare actor or service participant, bounded in time. Parent Process fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs a patient, a healthcare actor or service, a care purpose, and 
 - `patient_ref`, `participants[]` with roles, `class` (emergency, inpatient, ambulatory, virtual), `location`, `period` (start, end), `reason_refs[]`, `episode_ref`, `disposition`, `service_provider`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - part of (BCSOR:001) BCSO:0185 Care episode: the ED visit is one encounter in the trauma episode.
 - has part (BCSOR:001) BCSO:0187 Assessment: primary survey, secondary survey, FAST.
 - performed by (BCSOR:054) BCSO:0172 Agent: the trauma team, the emergency physician, the radiographer.
@@ -82,7 +82,7 @@ Enc = ⟨patient, P, purpose, [t_s, t_e], A⟩ with P a nonempty set of (actor, 
 An event stream in RT06 (event-sourced state store) with an open event, activity events and a close event; RT05 (semantic validator) checks participants, patient identity and time ordering; at close, a handoff packet is assembled and checked against A24, and RT12 can replay what was known at each time step. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Encounter; it scopes the time window of other predicates but is not taken as their argument.
+Not warranted: no release predicate names Encounter; it scopes the time window of other predicates but is not taken as their argument.
 
 ## 19. Executable check
 `encounter_valid(enc)` refuses an encounter with no patient, no healthcare participant, or a start time after its end; it refuses closure without a recorded disposition and receiving role when the patient is transferred.
@@ -108,7 +108,7 @@ If closed encounters with complete handoff packets showed no fewer omitted activ
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 
 ## 24. Known gaps and limitations
-The frozen definition does not say whether a remote or proxy interaction counts; this record includes virtual and proxy encounters. No frozen relation expresses "occurs at location". Encounter granularity (one admission versus one per ward) varies by system and must be fixed by profile.
+The release definition does not say whether a remote or proxy interaction counts; this record includes virtual and proxy encounters. No release relation expresses "occurs at location". Encounter granularity (one admission versus one per ward) varies by system and must be fixed by profile.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

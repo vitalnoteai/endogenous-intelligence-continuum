@@ -13,9 +13,9 @@ links:
 # BCSO:0286 Hysteresis
 
 ## 1. Identity
-ID BCSO:0286, label Hysteresis, module M18 Multiscale, Network & Regime Dynamics, frozen parent System quality.
-Frozen definition: "Path dependence in which transitions or recovery thresholds differ according to prior state or direction of change."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0286, label Hysteresis, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent System quality.
+RC-3.0 definition: "Path dependence in which transitions or recovery thresholds differ according to prior state or direction of change."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a system's dynamics: its response depends on history, not only on current inputs. Parent System quality fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the variable driven, the response, the forward and return thre
 - `driver` with unit, `response` with unit, `forward_threshold`, `return_threshold`, `memory_variable` (what carries the history), `relaxation_time`, `time` (A02), `evidence_basis`.
 
 ## 6. Connections
-- is_a System quality (frozen parent).
+- is_a System quality (release parent).
 - has boundary condition (BCSOR:066) BCSO:0285 Tipping point: lungs open at a higher pressure on inflation than the pressure at which they close on deflation.
 - contributes to (BCSOR:025) BCSO:0094 Residual dysfunction: after prolonged shock, vascular hyporesponsiveness and organ injury persist after volume is restored.
 - moderated by (BCSOR:027) BCSO:0157 Recovery process: recovery must do more than undo the insult, for example recruitment manoeuvres or support while vascular reactivity recovers.
@@ -76,7 +76,7 @@ Not warranted: the width of physiological hysteresis loops varies with condition
 A `Hysteresis` record `{driver, response, forward_threshold, return_threshold, memory_variable, relaxation_time}` attached to a model. RT05 (semantic validator) refuses a recovery prediction that assumes reversal along the forward path when hysteresis is declared (A56). RT06 (event-sourced state store) keeps the state history the memory variable needs. RT11 (monitor) keeps a recovery obligation open until the return threshold, not the forward one, is crossed (A22). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Hysteresis in its frozen source; it constrains how P009 Recovered horizons are set, but is not a predicate argument.
+Not warranted: no UBSRL predicate names Hysteresis in its release source; it constrains how P009 Recovered horizons are set, but is not a predicate argument.
 
 ## 19. Executable check
 `validate_hysteresis(h)` refuses a record with equal forward and return thresholds, with no memory variable, or with a difference shorter than the relaxation time (that is lag). `predict_recovery(model)` refuses to use the forward threshold for return when hysteresis is declared.
@@ -101,7 +101,7 @@ If, after prolonged shock in a well-controlled model, restoring volume returned 
 - S4: Strogatz SH, Nonlinear Dynamics and Chaos, 2nd edition, 2015, chapter on bifurcations and hysteresis (page to confirm).
 
 ## 24. Known gaps and limitations
-The irreversible-shock exemplar comes from historical animal models; in humans, the separation of true hysteresis from ongoing injury is not well established. The frozen definition does not distinguish hysteresis from slow relaxation; this record adds the relaxation-time test. The frozen core has no relation for "return path differs from"; has boundary condition is the nearest fit.
+The irreversible-shock exemplar comes from historical animal models; in humans, the separation of true hysteresis from ongoing injury is not well established. The release definition does not distinguish hysteresis from slow relaxation; this record adds the relaxation-time test. The RC-2.2 core, carried into RC-3.0 has no relation for "return path differs from"; has boundary condition is the nearest fit.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -15,7 +15,7 @@ links:
 ## 1. Identity
 ID BCSO:0463, label Critical period, module M14 Temporal Semantics, release parent BCSO:0229 Phase, tier 2.
 Release definition (RC-3.0 draft): "A time window in a system's development during which an exposure has lasting effects on structure or function that the same exposure does not produce at other times."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A temporal interval within a developmental process, picked out by a dispositional contrast (lasting effect inside, none outside). Parent Phase fits. A "sensitive period", where effects are larger but not absent outside, is a weaker form the definition does not cover (field 24). [authoring judgment]

@@ -14,16 +14,16 @@ links:
 # BCSO:0104 Uncertainty
 
 ## 1. Identity
-ID BCSO:0104, label Uncertainty, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "Explicit representation of incomplete confidence about state, mechanism, parameter, prediction, or evidence interpretation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0104, label Uncertainty, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Explicit representation of incomplete confidence about state, mechanism, parameter, prediction, or evidence interpretation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: the explicit representation, not the epistemic condition itself. Parent fits. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is attached to a specific estimate or assertion and declares its form: "estimated blood loss 1.5 L, 90 percent interval 0.8 to 2.4 L"; "intra-abdominal source probability 0.7".
-- Measurement uncertainty BCSO:0245: the frozen subclass for procedure-linked uncertainty of a measured value.
+- Measurement uncertainty BCSO:0245: the release subclass for procedure-linked uncertainty of a measured value.
 - Noise BCSO:0107: random variation in data, one source of uncertainty, not its representation.
 - Bias BCSO:0108: systematic error; an unknown bias is a source of uncertainty, a known bias should be corrected.
 - Missingness BCSO:0105: absent information, another source.
@@ -40,7 +40,7 @@ An instance is attached to a specific estimate or assertion and declares its for
 - `bearer_ref`, `kind` (aleatory, epistemic, model inadequacy; A39), `form` (interval, distribution, probability, grade, UNKNOWN), `parameters` (bounds, coverage, distribution parameters), `basis` (method), `sources[]` (noise, bias, missingness, conflict, model), `time` (A02), `scale` (A53, where aggregation is involved).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: the method and data behind the stated interval.
 - recorded in (BCSOR:060) BCSO:0184 Decision record: unresolved uncertainty at the time of decision is recorded and handed off (A24).
 - contributes to (BCSOR:025) BCSO:0275 Value of information: a CT scan has value only when uncertainty about the bleeding source could change the decision.
@@ -82,7 +82,7 @@ A distribution p(θ | data, model) or interval [θ_L, θ_U] with coverage. Combi
 An `Uncertainty` object attached to every estimate in RT06 (event-sourced state store). RT04 (type and unit checker) gives the uncertainty the same unit as its bearer. RT05 (semantic validator) propagates it through derivations and refuses to drop it. RT09 (assurance kernel) treats uncertainty that straddles a decision threshold as UNKNOWN, feeding P016. [authoring judgment]
 
 ## 18. Predicate roles
-- P016 SafeAbstentionRequired(Z_t, action, Profile): when required evidence or state is UNKNOWN, abstention or escalation is required; this class carries the UNKNOWN and the width that make a term undecidable [S6, high]. The frozen source basis of P016 names BCSO:0174 and BCSO:0181, so this binding is by role.
+- P016 SafeAbstentionRequired(Z_t, action, Profile): when required evidence or state is UNKNOWN, abstention or escalation is required; this class carries the UNKNOWN and the width that make a term undecidable [S6, high]. The release source basis of P016 names BCSO:0174 and BCSO:0181, so this binding is by role.
 - Every predicate evaluated in three-valued logic (P001 to P018) reads uncertainty to decide between a definite value and UNKNOWN. [authoring judgment]
 
 ## 19. Executable check
@@ -107,10 +107,10 @@ If stated 90 percent intervals contained the true value far less or far more tha
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Der Kiureghian A and Ditlevsen O, 2009, Aleatory or epistemic? Does it matter? Structural Safety 31(2):105 to 112.
 - S5: Kalman RE, 1960, A new approach to linear filtering and prediction problems, Journal of Basic Engineering 82(1):35 to 45.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P016.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P016.
 
 ## 24. Known gaps and limitations
-The claim that visual estimates underestimate large losses is graded moderate and should be checked against the ATLS edition. BCSOR:095 aggregated by is a multiscale relation; using it for uncertainty propagation stretches its domain, and a dedicated "propagated by" relation would be cleaner. There is no frozen relation from uncertainty to its sources (noise, bias, missingness), so those appear as attributes.
+The claim that visual estimates underestimate large losses is graded moderate and should be checked against the ATLS edition. BCSOR:095 aggregated by is a multiscale relation; using it for uncertainty propagation stretches its domain, and a dedicated "propagated by" relation would be cleaner. There is no release relation from uncertainty to its sources (noise, bias, missingness), so those appear as attributes.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

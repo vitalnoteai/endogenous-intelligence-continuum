@@ -16,9 +16,9 @@ links:
 # BCSO:0119 Diagnostic test
 
 ## 1. Identity
-ID BCSO:0119, label Diagnostic test, module M08 Diagnostic Reasoning, frozen parent Planned process.
-Frozen definition: "An observation-producing process selected to discriminate among relevant hypotheses or characterize severity/state."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0119, label Diagnostic test, module M08 Diagnostic Reasoning, RC-3.0 parent Planned process.
+RC-3.0 definition: "An observation-producing process selected to discriminate among relevant hypotheses or characterize severity/state without deliberately changing the system."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A planned process: an observation act chosen for a diagnostic purpose. It is the act, not the result (A41). Parent Planned process fits. [authoring judgment]
@@ -27,19 +27,20 @@ A planned process: an observation act chosen for a diagnostic purpose. It is the
 An instance is a performed or planned observation with a declared purpose: FAST in a hypotensive trauma patient, a chest radiograph, an arterial blood gas for lactate and base deficit, a CT of the abdomen in a stable patient.
 - Observation act BCSO:0236: any act that produces an observation. A diagnostic test is selected for its power to discriminate hypotheses or characterize state. Routine monitoring not tied to a question is an observation act, not a diagnostic test.
 - Diagnostic result BCSO:0120: what the test produces.
-- Diagnostic intervention BCSO:0137: an intervention done for diagnostic purpose, often invasive (diagnostic peritoneal lavage, exploratory laparotomy). The boundary is a profile choice; this record treats the test as the observation-producing process and the intervention as the act on the patient that may contain it.
+- Diagnostic intervention BCSO:0137: an intervention done for diagnostic purpose that deliberately changes the system state to generate discriminating evidence (diagnostic peritoneal lavage, exploratory laparotomy). Test: does the act deliberately change the state of the system it is reading? If it does, it is a diagnostic intervention; a diagnostic test only reads. An invasive act whose instrumentation is incidental to reading (venepuncture for a blood gas) is still a test.
 - Measurement procedure BCSO:0244: the plan the test follows.
 
 ## 4. Necessary conditions
 - It produces an observation.
 - It is selected for a purpose: to discriminate among named hypotheses or to characterize severity or state. Remove the purpose and it is a generic observation act.
 - It follows a declared procedure (A44).
+- It does not deliberately change the system it observes. Incidental disturbance (the pressure of the probe, the blood drawn) does not disqualify it; a deliberate change made to produce the evidence moves the act to Diagnostic intervention BCSO:0137.
 
 ## 5. Required attributes
 - `purpose` (discriminate | characterize), `question_ref`, `hypotheses_targeted[]`, `procedure_ref`, `observable_property`, `operator` or device, `start_time`, `end_time`, `performance` (sensitivity, specificity or likelihood ratios in a named population), `hazards[]`, `result_ref`.
 
 ## 6. Connections
-- is_a Planned process (frozen parent, upper level).
+- is_a Planned process (release parent, upper level).
 - discriminates among (BCSOR:035) BCSO:0115 Differential set.
 - justified by (BCSOR:040) BCSO:0118 Diagnostic question.
 - observes (BCSOR:074) BCSO:0239 Observable property: for example, presence of free fluid.
@@ -85,10 +86,10 @@ A test T with result space R and conditional distributions P(r | h_i) for each h
 A `DiagnosticTest` process record with purpose, question, procedure, performance characteristics bound to a population profile, hazards and a result pointer. RT05 (semantic validator) checks that a test is justified by a question and that its performance data apply to the patient's profile; RT09 (assurance kernel) weighs its hazards; RT06 (event-sourced state store) records who performed it and when. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate names BCSO:0119 in its source basis; P006 EvidenceSufficient acts on the evidence the test produces.
+Not warranted: no release UBSRL predicate names BCSO:0119 in its source basis; P006 EvidenceSufficient acts on the evidence the test produces.
 
 ## 19. Executable check
-`validate_test(t)` requires a purpose, a procedure, an observable, a time and performance data tied to a population. It refuses a test with no linked question or targeted hypotheses, refuses to treat the test act as identical to its result (A41), and refuses performance data that do not name the population in which they were measured.
+`validate_test(t)` requires a purpose, a procedure, an observable, a time and performance data tied to a population. It refuses a test with no linked question or targeted hypotheses, refuses an act whose declared method includes a deliberate change of system state (that act is a Diagnostic intervention BCSO:0137), refuses to treat the test act as identical to its result (A41), and refuses performance data that do not name the population in which they were measured.
 
 ## 20. Falsifier
 If FAST results did not change the probability of intra-abdominal haemorrhage in hypotensive blunt-trauma patients (likelihood ratios near 1 in a well-conducted accuracy study in this population), its use here as a discriminating test would be wrong.
@@ -111,7 +112,7 @@ If FAST results did not change the probability of intra-abdominal haemorrhage in
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, ServiceRequest, DiagnosticReport and Observation resources.
 
 ## 24. Known gaps and limitations
-The line between Diagnostic test BCSO:0119 (Planned process) and Diagnostic intervention BCSO:0137 (Intervention) is not drawn in the frozen core; the same act (diagnostic peritoneal lavage) could be either. The frozen definition also allows tests that "characterize severity/state" without discriminating hypotheses, so the decision-relevance requirement of Diagnostic question BCSO:0118 is not inherited.
+RC-3.0 C072 drew the line between Diagnostic test BCSO:0119 (Planned process) and Diagnostic intervention BCSO:0137 (Intervention) at deliberate change of the system state, so an act such as diagnostic peritoneal lavage is now placed by the release rather than by the profile. What the change does not settle is the mixed act, where one procedure both reads and deliberately changes (lavage that also decompresses): the release gives no rule for splitting it into two objects. The RC-3.0 definition also allows tests that "characterize severity/state" without discriminating hypotheses, so the decision-relevance requirement of Diagnostic question BCSO:0118 is not inherited.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

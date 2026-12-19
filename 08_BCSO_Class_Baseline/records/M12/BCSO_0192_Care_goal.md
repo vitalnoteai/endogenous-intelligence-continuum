@@ -2,7 +2,7 @@
 id: BCSO:0192
 label: Care goal
 module: M12
-parent: Target state specification
+parent: System state specification
 constraints: A04, A38, A46, A52
 predicates: none
 links:
@@ -14,12 +14,12 @@ links:
 # BCSO:0192 Care goal
 
 ## 1. Identity
-ID BCSO:0192, label Care goal, module M12 Healthcare Lifecycle, frozen parent Target state specification.
-Frozen definition: "Desired patient-centered or clinical state/outcome that guides planning and evaluation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0192, label Care goal, module M12 Healthcare Lifecycle, RC-3.0 parent System state specification.
+RC-3.0 definition: "Desired patient-centered or clinical state/outcome that guides planning and evaluation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information artifact specifying a desired state or outcome. The frozen parent "Target state specification" is not itself a registry class; the nearest registry classes are Target state BCSO:0018 and Outcome specification BCSO:0024. [authoring judgment]
+An information artifact specifying a desired state or outcome. The RC-3.0 parent "System state specification" is the same label Target state BCSO:0018 carries, though it is still not itself a registry class; the nearest registry classes are Target state BCSO:0018 and Outcome specification BCSO:0024. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance needs a desired state or outcome, an owner (patient, clinician, or both), and a role in planning or evaluation. "Systolic pressure 80 to 90 mmHg until haemorrhage is controlled" (clinical) and "walk to the bathroom unaided by discharge" (patient-centred) are both care goals.
@@ -37,7 +37,7 @@ An instance needs a desired state or outcome, an owner (patient, clinician, or b
 - `patient_ref`, `description`, `target` (measure, detail, due date), `priority`, `lifecycle_status`, `achievement_status`, `expressed_by`, `addresses[]` (conditions), `horizon`, `outcome_assessments[]`.
 
 ## 6. Connections
-- is_a Target state specification (frozen parent, outside the registry).
+- is_a System state specification (release parent, outside the registry; the same parent as Target state BCSO:0018).
 - maps to (BCSOR:064) BCSO:0018 Target state: the clinical goal "SBP 80 to 90 mmHg" is a target state for a regulated variable.
 - justified by (BCSOR:040) BCSO:0271 Preference: patient-centred goals, and limits such as declining transfusion, rest on preference.
 - constrained by (BCSOR:018) BCSO:0020 Viability envelope: permissive hypotension is bounded by cerebral and coronary perfusion; it is not used with severe brain injury.
@@ -79,7 +79,7 @@ G = ⟨patient, measure m, target set T_m, due τ, priority π, owner⟩; achiev
 A goal object in RT06 (event-sourced state store) referenced by the care plan; RT08 (planner) ranks actions against active goals with their declared priorities; RT05 (semantic validator) evaluates achievement through outcome assessments, refusing to infer global recovery from one achieved goal; RT11 (monitor) watches due dates. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Care goal; goals supply profile targets for FunctionWithinTarget in P002 and RecoveryCriteriaMet in P009, but the class is not itself an argument.
+Not warranted: no release predicate names Care goal; goals supply profile targets for FunctionWithinTarget in P002 and RecoveryCriteriaMet in P009, but the class is not itself an argument.
 
 ## 19. Executable check
 `goal_valid(g)` refuses a goal with no evaluable target or horizon, refuses two conflicting active goals with no declared priority, and refuses to mark recovery from one goal's achievement.
@@ -103,7 +103,7 @@ If pressure-targeted goals of 80 to 90 mmHg systolic before haemorrhage control 
 - S3: Bickell WH et al., 1994, Immediate versus delayed fluid resuscitation for hypotensive patients with penetrating torso injuries, New England Journal of Medicine 331(17):1105 to 1109.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the parent "Target state specification" is not a registry class; Target state BCSO:0018 has parent "System state specification", so the two parents are near-synonyms that the registry does not reconcile. The frozen definition does not say who owns a goal when patient and clinician disagree.
+RC-3.0 C028 replaced "Target state specification" with "System state specification", so Care goal and Target state BCSO:0018 now share one parent label; that label is still not a registry class, so is_a continues to leave BCSO at this point. The release definition does not say who owns a goal when patient and clinician disagree.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -12,9 +12,9 @@ links:
 # BCSO:0246 Detection limit
 
 ## 1. Identity
-ID BCSO:0246, label Detection limit, module M15 Measurement, Quantity & Data Semantics, frozen parent Information content entity.
-Frozen definition: "A procedure-specific boundary below or above which a target property cannot be reliably detected or quantified."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0246, label Detection limit, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A procedure-specific boundary below or above which a target property cannot be reliably detected or quantified."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a declared boundary value attached to a procedure. Parent fits. [authoring judgment]
@@ -34,7 +34,7 @@ An instance is the limit of blank, limit of detection or limit of quantitation o
 - `procedure_ref`, `matrix`, `limit_type` (LoB, LoD, LoQ, upper reportable limit), `value`, `unit`, `criterion` (alpha, beta, CV goal), `determination_method`, `date`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: a limit established in serum does not transfer to whole blood or to a different reagent lot without verification.
 - has uncertainty (BCSOR:032) BCSO:0245 Measurement uncertainty: LoB and LoD are computed from the standard deviation of blank and low-level samples.
 - Incoming: Measurement act BCSO:0237 and Measurement procedure BCSO:0244 are constrained by it (BCSOR:018).
@@ -74,7 +74,7 @@ Following CLSI EP17 under normal assumptions: LoB = mean_blank + 1.645·SD_blank
 A `DetectionLimit` attribute on each procedure version, resolved by RT03 (ontology and profile resolver). RT05 (semantic validator) converts out-of-range raw values into censored quantity values and refuses numeric arithmetic that treats censored values as exact; statistical summaries use censored-data methods. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes a detection limit as an argument; it shapes the values that state variables and evidence carry.
+Not warranted: no release UBSRL predicate takes a detection limit as an argument; it shapes the values that state variables and evidence carry.
 
 ## 19. Executable check
 `apply_limits(v, procedure)` returns a censored value when v is below LoD or above the upper limit. It refuses a limit with no procedure or matrix, refuses to store a censored value as exact, and refuses to reuse a limit across procedure versions without verification.
@@ -98,7 +98,7 @@ If treating censored results as exact numbers at the limit produced no change in
 - S4: Armbruster DA and Pry T, 2008, Limit of blank, limit of detection and limit of quantitation, Clinical Biochemist Reviews 29(Suppl 1):S49 to S52.
 
 ## 24. Known gaps and limitations
-The running haemorrhage exemplar fits poorly; the clearest clinical use is a troponin rule-out, outside the case. The frozen definition merges detection and quantitation ("detected or quantified") into one boundary, whereas practice distinguishes LoB, LoD and LoQ; profiles should record the type. The troponin limit is assay-specific and should be confirmed for any assay used.
+The running haemorrhage exemplar fits poorly; the clearest clinical use is a troponin rule-out, outside the case. The release definition merges detection and quantitation ("detected or quantified") into one boundary, whereas practice distinguishes LoB, LoD and LoQ; profiles should record the type. The troponin limit is assay-specific and should be confirmed for any assay used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

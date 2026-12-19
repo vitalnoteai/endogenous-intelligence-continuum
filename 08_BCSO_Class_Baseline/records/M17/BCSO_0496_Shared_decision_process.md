@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0496, label Shared decision process, module M17 Decision, Objective & Value Semantics, release parent Process (upper level), tier 2.
 Release definition (RC-3.0 draft): "A deliberative process in which an expert agent and the affected principal exchange evidence on options and preferences to reach a jointly endorsed decision."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process with two participants in distinct roles and an output (the endorsed decision). Parent Process fits. [authoring judgment]

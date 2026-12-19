@@ -15,9 +15,9 @@ links:
 # BCSO:0529 Pharmacological target
 
 ## 1. Identity
-ID BCSO:0529, label Pharmacological target, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0139 Intervention target.
-Frozen definition: "The specific entity whose interaction with a modulator initiates the modulator's effect, such as a receptor, enzyme, ion channel or transporter."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0529, label Pharmacological target, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0139 Intervention target.
+RC-3.0 definition: "The specific entity whose interaction with a modulator initiates the modulator's effect, such as a receptor, enzyme, ion channel or transporter."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role borne by a material entity, usually a macromolecule, in relation to a modulator. Parent Intervention target BCSO:0139 covers "the component, process, mechanism, variable, behavior, or constraint that an intervention is aimed at"; this class narrows it to the molecular locus where the effect chain starts, which is a different thing from the variable the clinician wants to change. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is a named molecular entity acted on by a named agent: the alpha-1 a
 - `entity_ref` (gene product, complex or structure), `target_class` (receptor, enzyme, channel, transporter, structural, nucleic acid), `site_refs[]`, `tissue_distribution`, `expression_state` (may change with disease or prior drug exposure), `modulators[]` with affinity and efficacy, `system_ref`, `scale` (A53).
 
 ## 6. Connections
-- is_a BCSO:0139 Intervention target (frozen parent).
+- is_a BCSO:0139 Intervention target (release parent).
 - bound by (BCSOR:120) BCSO:0523 Ligand: the target is the partner of the ligand in binding.
 - role of (BCSOR:110) BCSO:0635 Receptor: receptors are the paradigm bearers of the role, which the definition lists first.
 - site of action of (BCSOR:122) BCSO:0526 Modulator: the modulator's effect begins here, which is what distinguishes this class from the variable being aimed at.
@@ -85,7 +85,7 @@ The target enters the model as the site population R_total with its distribution
 A `PharmacologicalTarget` record `{entity_ref, external_id, target_class, sites[], tissue_distribution, R_total_estimate, system_ref, scale}`, referenced by ligand edges, mechanism-of-action records and off-target effect records. RT03 (ontology and profile resolver) resolves the entity to its external identifier so that two agents acting at the same target are recognised as interacting; RT05 (semantic validator) refuses a pharmacological-target assertion whose entity is a physiological variable rather than a molecular entity, and refuses an intervention whose only declared target is a variable when its rationale is molecular (A16); RT09 (assurance kernel) uses shared-target detection to flag pharmacodynamic interactions before an action proceeds; RT11 (monitor) tracks engagement evidence against response. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. It is the target argument of P018 MechanismMatched: the frozen text requires the intervention target and rationale to be linked to a maintained mechanism, and in pharmacology that link is the target-plus-action-type statement [S9, high]. It also feeds P007 ActionAdmissible, because two agents sharing a target is a precondition-and-interaction fact the kernel must see.
+No release predicate names this class. It is the target argument of P018 MechanismMatched: the text inherited from RC-2.2 requires the intervention target and rationale to be linked to a maintained mechanism, and in pharmacology that link is the target-plus-action-type statement [S9, high]. It also feeds P007 ActionAdmissible, because two agents sharing a target is a precondition-and-interaction fact the kernel must see.
 
 ## 19. Executable check
 `target_valid(record)` requires a resolvable molecular entity, a target class, at least one site and a declared system. It refuses a record whose entity resolves to a physiological variable, a tissue or a syndrome; refuses to treat an in vitro target as the clinical target without an engagement or inference declaration; and refuses to merge two agents' targets as identical unless their external identifiers match.
@@ -110,10 +110,10 @@ If the effect attributed to an agent persisted unchanged when the named target w
 - S3: Norepinephrine bitartrate injection, US prescribing information, DailyMed, National Library of Medicine; clinical pharmacology section (label version and revision date to confirm).
 - S4: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S5: Brunton LL and Knollmann BC (eds), 2023, Goodman and Gilman's The Pharmacological Basis of Therapeutics, 14th edition, McGraw Hill; pharmacodynamics and drug development chapters (edition and page to confirm).
-- S6: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv, A16 Intervention rationale.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv, A16 Intervention rationale.
 - S7: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S8: Furchgott RF, 1966, The use of beta-haloalkylamines in the differentiation of receptors and in the determination of dissociation constants of receptor-agonist complexes, Advances in Drug Research 3:21 to 55; page range not independently verified.
-- S9: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P018.
+- S9: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition says the target is the entity whose interaction with a modulator initiates the effect, which makes the role modulator-relative, while the parent Intervention target BCSO:0139 is intervention-relative; a profile must therefore hold both a pharmacological target and an intervention target for the same action and must not let one stand for the other. The definition's phrase "such as a receptor, enzyme, ion channel or transporter" leaves nucleic acids, structural proteins and physicochemical targets (osmotic agents, chelators, buffers) unlisted, and chemical antagonists that act on the agent rather than on the system have no target at all in this sense. Wanted links: BCSOR:001 BCSO:0536 Binding site, Tier 2; BCSOR:117 BCSO:0557 Receptor reserve, Tier 2.

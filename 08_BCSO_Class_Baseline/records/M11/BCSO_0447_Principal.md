@@ -103,7 +103,7 @@ If decisions made with an explicit principal binding were no more consistent wit
 - S1: Arrow KJ, 1963, Uncertainty and the welfare economics of medical care, American Economic Review 53(5):941 to 973.
 - S2: Jensen MC and Meckling WH, 1976, Theory of the firm: managerial behavior, agency costs and ownership structure, Journal of Financial Economics 3(4):305 to 360.
 - S3: Stacey D et al., 2017, Decision aids for people facing health treatment or screening decisions, Cochrane Database of Systematic Reviews 2017(4):CD001431.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P009, P018.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P009, P018.
 
 ## 24. Known gaps and limitations
 The definition begins "An agent on whose behalf", which describes the bearer, while the parent is Role; a cleaner wording would be "A role of an agent on whose behalf...". No relation links an acting agent to its principal ("acts on behalf of"); the acting agent is held as an attribute. Wished relation: "acts on behalf of / represented by". The has objective link (BCSOR:088) is declared for decision systems; it is stretched here to a role.

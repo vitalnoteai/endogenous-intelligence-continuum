@@ -13,17 +13,17 @@ links:
 # BCSO:0251 Causal variable
 
 ## 1. Identity
-ID BCSO:0251, label Causal variable, module M16 Causal, Counterfactual & Transport Semantics, frozen parent State variable.
-Frozen definition: "A variable represented as a node or quantity in a declared causal model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0251, label Causal variable, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent State variable.
+RC-3.0 definition: "A variable represented as a node or quantity in a declared causal model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-An information-bearing entity: a variable as it is represented inside a model, not the physical quantity it denotes. The frozen parent State variable fits variables that characterize system state (blood volume, MAP, lactate). It fits less well for variables that characterize a decision, an assignment or a selection indicator (randomized arm, "arrived alive"), which are causal variables but not aspects of system state (field 24). [authoring judgment]
+An information-bearing entity: a variable as it is represented inside a model, not the physical quantity it denotes. The release parent State variable fits variables that characterize system state (blood volume, MAP, lactate). It fits less well for variables that characterize a decision, an assignment or a selection indicator (randomized arm, "arrived alive"), which are causal variables but not aspects of system state (field 24). [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is any variable that appears as a node (or a structural quantity) in a declared causal model BCSO:0117: in a haemorrhage model, blood loss, transfusion ratio, oxygen delivery, lactate, injury severity and 24-hour death are all causal variables.
 - State variable BCSO:0017 (parent): any variable characterizing state. Test: is there a declared causal model in which it is a node? If not, it is a state variable only.
-- Exposure, outcome, confounder, mediator, collider and effect modifier (BCSO:0252 to BCSO:0257): roles a causal variable takes relative to a causal question (A48). Test: does the assertion name the question? The same variable (lactate) can be an outcome in one model and a mediator in another.
+- Exposure, outcome, confounder, mediator, collider and effect modifier (BCSO:0252 to BCSO:0257): roles a causal variable bears relative to a causal question (A48), not kinds of variable. Test: does the assertion name the question? The same variable (lactate) can be an outcome in one model and a mediator in another.
 - Causal model BCSO:0117: the whole structure; a causal variable is one node of it.
 - Observation record BCSO:0096 and measurement record BCSO:0097: a measured value is evidence about a causal variable, not the variable (A03).
 - Counterfactual outcome BCSO:0260: the value a variable would take under an intervention, not the variable itself.
@@ -38,11 +38,11 @@ An instance is any variable that appears as a node (or a structural quantity) in
 - `model_ref` (BCSO:0117), `name`, `value_domain`, `unit` (or declared unitless) and `quantity_kind` for quantitative variables, `time_index` (A02), `scale` (A53), `measured: true|false|partially`, `parents[]` and `children[]` in the model.
 
 ## 6. Connections
-- is_a State variable BCSO:0017 (frozen parent).
+- is_a State variable BCSO:0017 (release parent).
 - part of (BCSOR:001) BCSO:0117 Causal model: the variable is a node of the model and has causal standing only inside it.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: blood loss per patient and hospital transfusion policy are variables at different scales.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: oxygen delivery in mL/min, lactate in mmol/L.
-- Incoming: the six role classes Exposure variable BCSO:0252, Outcome variable BCSO:0253, Confounder BCSO:0254, Mediator BCSO:0255, Collider BCSO:0256 and Effect modifier BCSO:0257 are its subclasses; Counterfactual state BCSO:0259 has it as a state variable.
+- Incoming: the six role classes Exposure variable BCSO:0252, Outcome variable BCSO:0253, Confounder BCSO:0254, Mediator BCSO:0255, Collider BCSO:0256 and Effect modifier BCSO:0257 are roles this class bears, each attached by bears role (BCSOR:110) rather than by subsumption (RC-3.0 C031); Counterfactual state BCSO:0259 has it as a state variable.
 
 ## 7. Domain profile bindings
 Not warranted: causal variable is a model-relative role-bearing construct, and no external clinical terminology codes variables by their membership in a causal model.
@@ -78,7 +78,7 @@ Not warranted: causal variable has no class-level numeric parameter; ranges belo
 A `CausalVariable` node: `{id, model_ref, name, value_domain, unit, quantity_kind, time_index, scale, measured, parents[], children[], role_assertions[]}`. RT03 resolves it to a domain-profile variable; RT05 validates that every causal edge, role assertion or effect estimate references variables that exist in the same declared model, are time indexed and have compatible units; RT06 versions the model so that adding or removing a node creates a new model version. Role assertions (exposure, confounder and so on) are stored as edges from the variable to a causal question, never as fixed types of the variable (A48). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0251 in its source basis, and no UBSRL predicate takes a causal variable as a direct argument. Causal variables reach the runtime only indirectly, as components of Z_t that the state-level predicates read. [authoring judgment]
+No release predicate names BCSO:0251 in its source basis, and no UBSRL predicate takes a causal variable as a direct argument. Causal variables reach the runtime only indirectly, as components of Z_t that the state-level predicates read. [authoring judgment]
 
 ## 19. Executable check
 `validate_causal_variable(v)` refuses a variable with no `model_ref`, no `value_domain`, no `time_index`, or a quantitative domain with no unit and no declared unitless status. It refuses a role assertion stored as an intrinsic type rather than relative to a causal question. It returns UNKNOWN, not "unmeasured", when measurement status is missing (A12).
@@ -105,7 +105,7 @@ If a causal model could be specified, estimated and audited using quantities tha
 - S4: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 1 (starts p. 1). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the six M16 role classes (BCSO:0252 to BCSO:0257) are frozen as subclasses of this class, which presents roles as types, while A48 says roles are not timeless intrinsic types. This record treats the subclasses as role-bearing variables relative to a question. Frozen-core finding: the parent State variable does not cleanly cover decision, assignment or selection-indicator variables. A relation such as "node of" or "conditions on" would be clearer than BCSOR:001 part of for model membership.
+RC-3.0 C031 moved the six M16 role classes (BCSO:0252 to BCSO:0257) from subclasses of this class to subclasses of Role BCSO:0173, which this class bears relative to a declared causal question. That retires the conflict with A48, which forbids asserting a role as a timeless intrinsic type; collider status is path-relative and effect modification is estimand-relative, so neither could be a subclass of a variable type. Release finding: the parent State variable does not cleanly cover decision, assignment or selection-indicator variables. A relation such as "node of" or "conditions on" would be clearer than BCSOR:001 part of for model membership.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -13,9 +13,9 @@ links:
 # BCSO:0282 Degeneracy
 
 ## 1. Identity
-ID BCSO:0282, label Degeneracy, module M18 Multiscale, Network & Regime Dynamics, frozen parent System quality.
-Frozen definition: "Ability of structurally different components or pathways to perform overlapping functions under changing conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0282, label Degeneracy, module M18 Multiscale, Network & Regime Dynamics, RC-3.0 parent System quality.
+RC-3.0 definition: "Ability of structurally different components or pathways to perform overlapping functions under changing conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A dispositional quality of a system: the overlap in function among structurally different elements, realized when conditions change. Parent System quality fits. [authoring judgment]
@@ -35,7 +35,7 @@ An instance names a function, two or more structurally different mechanisms that
 - `function_ref`, `elements[]` with mechanism type, `overlap` (fraction of function each can carry), `conditions[]` (where each dominates), `time_scale` per element, `scale` (A53), `time`.
 
 ## 6. Connections
-- is_a System quality (frozen parent).
+- is_a System quality (release parent).
 - realized in (BCSOR:005) BCSO:0066 Compensatory mechanism: baroreflex, renin-angiotensin and vasopressin each raise vascular tone through different receptors and signalling.
 - contributes to (BCSOR:025) BCSO:0077 Resilience: when sympathetic outflow is blocked, hormonal vasoconstrictors still support pressure.
 - contributes to (BCSOR:025) BCSO:0045 Adaptability: fast neural and slow hormonal mechanisms cover different time scales.
@@ -74,7 +74,7 @@ Not warranted: no reliable numerical degeneracy measure for human circulatory co
 A `Degeneracy` record over a function `{elements, mechanism_types, overlap, conditions, time_scales}`. RT08 (planner) checks whether a proposed action blocks more than one degenerate element of a critical function. RT05 (semantic validator) refuses to treat elements as interchangeable outside the conditions where their overlap is declared. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Degeneracy in its frozen source; it supports robustness reasoning outside the predicate layer.
+Not warranted: no UBSRL predicate names Degeneracy in its release source; it supports robustness reasoning outside the predicate layer.
 
 ## 19. Executable check
 `degeneracy(function)` refuses elements that share one mechanism type (those are redundancy), refuses an overlap claim without a condition of validity, and refuses to report full substitutability when only partial overlap is declared.
@@ -100,7 +100,7 @@ If blocking one of the declared mechanisms consistently removed the whole functi
 - S6: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-The frozen definitions of Redundancy and Degeneracy overlap, separated only by "structurally different"; the boundary is a judgment. Degeneracy measures exist for network models but not for clinical use. The ATHOS-3 result supports angiotensin II for raising pressure in vasodilatory shock, not in haemorrhagic shock, so it illustrates degenerate pathways rather than haemorrhage treatment.
+The release definitions of Redundancy and Degeneracy overlap, separated only by "structurally different"; the boundary is a judgment. Degeneracy measures exist for network models but not for clinical use. The ATHOS-3 result supports angiotensin II for raising pressure in vasodilatory shock, not in haemorrhagic shock, so it illustrates degenerate pathways rather than haemorrhage treatment.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

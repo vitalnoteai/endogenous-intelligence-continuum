@@ -21,7 +21,7 @@ Definition: "Defense process that recruits effectors, mediators and resources to
 Development record. The RC-3.0 draft definition controls.
 
 ## 2. Ontological category
-A process, despite the parent being Defense mechanism BCSO:0295, which the frozen registry defines as "a causal process or control structure", so a process reading is available under it. [authoring judgment]
+A process, despite the parent being Defense mechanism BCSO:0295, which the release registry defines as "a causal process or control structure", so a process reading is available under it. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is the recruitment of effectors, mediators and resources to a site: vasodilation, increased vascular permeability, neutrophil margination and extravasation, cytokine and eicosanoid release, with the classical signs of redness, heat, swelling, pain and loss of function [S1, high]. The trigger may be an infection or a sterile injury.

@@ -101,11 +101,11 @@ If the host's native function, measured by a weaning trial, were systematically 
 - A36 Reversibility awareness: some substitutions (ECMO cannulation) are high-consequence and hard to reverse; thresholds should reflect that.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0403.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0403.
 - S2: Brodie D and Bacchetta M, 2011, Extracorporeal membrane oxygenation for ARDS in adults, New England Journal of Medicine 365(20):1905 to 1914.
 - S3: Acute Respiratory Distress Syndrome Network, 2000, Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome, New England Journal of Medicine 342(18):1301 to 1308.
 - S4: Levine S, Nguyen T, Taylor N et al., 2008, Rapid disuse atrophy of diaphragm fibers in mechanically ventilated humans, New England Journal of Medicine 358(13):1327 to 1335.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P002 and P009.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002 and P009.
 
 ## 24. Known gaps and limitations
 Release finding: the why_needed draft [S1, high] says earlier records flagged the undefined status of external support; P002 now settles it for compensation, but no class holds the state of depending on support. Support dependence BCSO:0440 (Tier 2) is that state (wanted link: BCSOR:024 causes or BCSOR:006 has state BCSO:0440, Tier 2); Bridging intervention BCSO:0413 and Weaning BCSO:0442 (Tier 2) are the natural neighbours (wanted links: BCSOR:044 precedes BCSO:0442; is_a overlap with BCSO:0413). Where the line falls between substitution and support (high-dose vasopressor, partial-support modes of ventilation) is a profile decision; the test in field 3 is authoring judgment. Relation wished for: "substitutes for / substituted by" between an external system and the host function.

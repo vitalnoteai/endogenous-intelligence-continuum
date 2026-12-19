@@ -13,9 +13,9 @@ links:
 # BCSO:0207 Mapping scope
 
 ## 1. Identity
-ID BCSO:0207, label Mapping scope, module M13 Translation, frozen parent Information content entity.
-Frozen definition: "Boundary conditions, level of organization, time horizon, and context over which a translation claim is intended to hold."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0207, label Mapping scope, module M13 Translation, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Boundary conditions, level of organization, time horizon, and context over which a translation claim is intended to hold."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a composite declaration of where, at what level, for how long and in what context a translation claim is meant to hold. Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is the full declared region of intended validity for one translation
 - `mapping_ref`, `scale` (A53), `time_horizon` with unit, `context` (population, operating regime, deployment), `boundary_conditions[]`, `declared_at` (A02).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0213 Boundary condition: for the baroreflex example, perturbations within the linear range of the reflex, before saturation and before phase II.
 - valid at scale (BCSOR:094) BCSO:0276 Scale: whole-circulation, single regulated variable; not cellular or population.
 - has part (BCSOR:001) BCSO:0231 Decision horizon: the time horizon over which the claim is intended to support decisions.
@@ -79,7 +79,7 @@ Not warranted: the class is domain-neutral by construction, and its instances al
 A `MappingScope` object attached to each `TranslationMapping`. RT04 (type and unit checker) checks horizon units. RT05 (semantic validator) refuses a use outside scope and treats a missing horizon or scale as incomplete rather than unlimited. RT03 (ontology and profile resolver) supplies the scale vocabulary. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Mapping scope. P012 MappingEntitled reads boundary conditions and, through the profile contract, the scope of the proposed use, so this class is an indirect input to P012 [S1, high].
+No release predicate names Mapping scope. P012 MappingEntitled reads boundary conditions and, through the profile contract, the scope of the proposed use, so this class is an indirect input to P012 [S1, high].
 
 ## 19. Executable check
 `in_scope(use, sigma)` returns TRUE, FALSE or UNKNOWN. It refuses to return TRUE when scale or horizon is missing, refuses a use at a different scale without a declared aggregation or decomposition rule (A37), and returns UNKNOWN when a boundary condition cannot be evaluated (A12).
@@ -99,11 +99,11 @@ If mappings used outside their declared scope failed no more often than mappings
 - A53 Scale binding: the scope names the scale at which the claim is intended to hold.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-2.2 frozen release, A_constraints_v2.2.csv (A28, A31, A37, A53) and UBSRL_predicates_v2.2.csv (P012).
+- S1: BCSO-UBSRL RC-2.2 RC-3.0 release, A_constraints_v3.0.csv (A28, A31, A37, A53) and UBSRL_predicates_v3.0.csv (P012).
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, Philadelphia, ISBN 978-0-323-59712-8; chapter 18, Nervous Regulation of the Circulation and Rapid Control of Arterial Pressure, and chapter 19, Role of the Kidneys in Long-Term Control of Arterial Pressure and in Hypertension (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the frozen relation set has no "has scope" relation, so the mapping-to-scope link uses "constrained by" (BCSOR:018) and the scope-to-horizon link uses "has part" (BCSOR:001), which is mereological and declared for entities. Time horizon is linked to Decision horizon BCSO:0231 because no general "time horizon" class exists; a mapping's validity horizon is not strictly a decision horizon.
+Release finding (inherited from RC-2.2): the release relation set has no "has scope" relation, so the mapping-to-scope link uses "constrained by" (BCSOR:018) and the scope-to-horizon link uses "has part" (BCSOR:001), which is mereological and declared for entities. Time horizon is linked to Decision horizon BCSO:0231 because no general "time horizon" class exists; a mapping's validity horizon is not strictly a decision horizon.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

@@ -19,7 +19,7 @@ links:
 ## 1. Identity
 ID BCSO:0879, label State machine, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0303 Dynamical model, tier 3.
 Release definition (RC-3.0 draft): "A formal model consisting of a set of states, inputs, and a transition function that maps each state and input to a next state and optional output."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a formal model with discrete states and event-driven transitions. Parent Dynamical model BCSO:0303 ("rules by which state variables evolve in time given current state, parameters and inputs") fits: a state machine is its discrete-state, event-driven case. [authoring judgment]

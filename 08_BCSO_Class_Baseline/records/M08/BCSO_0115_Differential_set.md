@@ -15,9 +15,9 @@ links:
 # BCSO:0115 Differential set
 
 ## 1. Identity
-ID BCSO:0115, label Differential set, module M08 Diagnostic Reasoning, frozen parent Information content entity.
-Frozen definition: "A maintained set of competing hypotheses considered plausible enough to influence testing or action."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0115, label Differential set, module M08 Diagnostic Reasoning, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A maintained set of competing hypotheses considered plausible enough to influence testing or action."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a versioned collection of hypotheses with their support and status. It persists while its members change. Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance is the current list of competing hypotheses for one subject at one t
 - `subject_ref`, `version`, `time`, `members[]` (hypothesis references with support and status), `residual_member` (unlisted causes, with support or UNKNOWN), `inclusion_rule` (test threshold or relevance rule), `exclusions[]` with reason and evidence, `owner`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0113 Hypothesis and BCSO:0114 Mechanism hypothesis: its members.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: the spread of support across members.
 - constrained by (BCSOR:018) BCSO:0130 Decision threshold: a hypothesis stays in the set while its probability is above the testing threshold or it could still change action.
@@ -81,7 +81,7 @@ D_t = {h_1, ..., h_k, h_other}, with support p_t(h_i) on a declared scale and Σ
 A versioned `DifferentialSet` object owned by RT05 (semantic validator). RT11 (monitor) opens a new version when P017 fires; RT11 (monitor) keeps open an obligation to test or explicitly exclude each member; RT06 (event-sourced state store) stores each version so a reviewer can see what was considered and when. [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): the frozen definition says it "reopens the maintained differential"; this class is the object P017 reopens. Its source basis names BCSO:0114, a member type of this set, rather than this class.
+- P017 ReassessmentRequired(response, window, Profile): the release definition says it "reopens the maintained differential"; this class is the object P017 reopens. Its source basis names BCSO:0114, a member type of this set, rather than this class.
 
 ## 19. Executable check
 `validate_differential(D)` requires at least two members (one may be the residual), a time, and an inclusion rule. It refuses a new version in which a previously active member is absent without a recorded exclusion, reason and evidence (A11), and refuses a residual "other" probability left blank and read as zero (A12).
@@ -107,7 +107,7 @@ If recorded differentials that retained an explicit residual member and required
 - S5: HL7 International, FHIR Release 4 (4.0.1), 2019, Condition and ClinicalImpression resources.
 
 ## 24. Known gaps and limitations
-P017's definition names "the maintained differential" as its object but its frozen source basis lists BCSO:0150 and BCSO:0114, not this class; the binding here is by the predicate's definition, not its source basis. "Plausible enough" is not quantified by the frozen definition; profiles must state the inclusion rule. Using BCSOR:018 to a decision threshold is the nearest available relation for an inclusion rule.
+P017's definition names "the maintained differential" as its object but its release source basis lists BCSO:0150 and BCSO:0114, not this class; the binding here is by the predicate's definition, not its source basis. "Plausible enough" is not quantified by the release definition; profiles must state the inclusion rule. Using BCSOR:018 to a decision threshold is the nearest available relation for an inclusion rule.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

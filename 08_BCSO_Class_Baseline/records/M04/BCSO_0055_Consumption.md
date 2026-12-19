@@ -14,9 +14,9 @@ links:
 # BCSO:0055 Consumption
 
 ## 1. Identity
-ID BCSO:0055, label Consumption, module M04 Resource, Capacity & Reserve, frozen parent Process.
-Frozen definition: "Use or depletion of a resource during system activity."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0055, label Consumption, module M04 Resource, Capacity & Reserve, RC-3.0 parent Process.
+RC-3.0 definition: "Use or depletion of a resource during system activity."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process. Parent Process fits. [authoring judgment]
@@ -36,7 +36,7 @@ An instance is a process in which system activity uses a resource: mitochondrial
 - `resource_ref`, `consuming_process_ref`, `rate` with unit, `interval` (A02), `scale` (A37), `measured_or_estimated`.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - consumes (BCSOR:015) BCSO:0046 Resource: oxygen, glucose, fibrinogen.
 - depletes (BCSOR:023) BCSO:0047 Resource pool: fibrinogen consumed at wound sites depletes the plasma fibrinogen pool.
 - changes at rate (BCSOR:073) BCSO:0224 Rate of change: oxygen consumption rises with shivering and falls when supply-limited.
@@ -77,7 +77,7 @@ A flow c(t) ≥ 0 out of a stock R: dR/dt = s(t) − c(t). For oxygen, VO2 = Q �
 A `Flow` record `{resource_ref, process_ref, rate, unit, interval, scale}` appended as events in RT06 (event-sourced state store), which integrates flows into pool sizes. RT05 (semantic validator) refuses a consumption of an undeclared resource; RT04 (type and unit checker) refuses summing flows of different units. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Consumption; its effect reaches P001 only as falling resource levels in the pools it depletes.
+Not warranted: no release predicate names Consumption; its effect reaches P001 only as falling resource levels in the pools it depletes.
 
 ## 19. Executable check
 `consume(resource, process, rate, interval)` refuses a negative rate, a rate without unit or interval, and a consumption that would drive the pool below zero.
@@ -101,7 +101,7 @@ If a declared consumption flow is stopped and the pool's decline is unchanged, t
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: "use or depletion" merges use by system activity with depletion by loss or dilution, which have different treatments; a profile should tag the mechanism. The frozen core has no class or relation for resource loss across the boundary as distinct from consumption.
+Finding for the RC-2.2 core, carried into RC-3.0: "use or depletion" merges use by system activity with depletion by loss or dilution, which have different treatments; a profile should tag the mechanism. The RC-2.2 core, carried into RC-3.0 has no class or relation for resource loss across the boundary as distinct from consumption.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

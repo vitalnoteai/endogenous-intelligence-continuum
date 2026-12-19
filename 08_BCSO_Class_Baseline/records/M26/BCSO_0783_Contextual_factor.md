@@ -101,7 +101,7 @@ If ICF performance in the current environment never differed from capacity in a 
 ## 23. Source register
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; contextual factors, environmental factors chapters and qualifiers (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
-- S3: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P009.
+- S3: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P009.
 
 ## 24. Known gaps and limitations
 Release finding: the parent BCSO:0005 Environment ("outside the focal boundary") fits environmental factors but not personal factors, which the definition includes and which lie inside the agent; a parent such as "Entity or quality" with environmental and personal subclasses would fit better. BCSOR:027 moderated by runs from the effect to the context, so this class cannot state "moderates" from its own side; BCSOR:121 modulates is used for the effect on functional performance, which is a stretch from its pharmacological origin. Wished relation: "moderates" as the inverse of BCSOR:027.

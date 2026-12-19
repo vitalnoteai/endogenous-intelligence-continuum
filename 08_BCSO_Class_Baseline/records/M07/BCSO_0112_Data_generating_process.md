@@ -15,9 +15,9 @@ links:
 # BCSO:0112 Data-generating process
 
 ## 1. Identity
-ID BCSO:0112, label Data-generating process, module M07 Observation & Evidence, frozen parent Process.
-Frozen definition: "Process by which observations or records are produced, including sampling, measurement, transformation, and selection mechanisms."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0112, label Data-generating process, module M07 Observation & Evidence, RC-3.0 parent Process.
+RC-3.0 definition: "Process by which observations or records are produced, including sampling, measurement, transformation, and selection mechanisms."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process, often a composite one spanning clinical, technical and administrative steps. Parent fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is the declared chain from patient state to stored record for some d
 - `source_population`, `steps[]` (ordering or trigger, sampling, measurement, transformation, selection, storage), `procedures[]` (A44), `selection_rules`, `missingness_mechanism` (BCSO:0105), `known_biases[]` (BCSO:0108), `time` span (A02), `version` of each transformation.
 
 ## 6. Connections
-- is_a Process (frozen parent, upper level).
+- is_a Process (release parent, upper level).
 - has part (BCSOR:001) BCSO:0249 Sampling process: which patients and when are sampled.
 - has part (BCSOR:001) BCSO:0237 Measurement act: each measurement within the chain.
 - mediated by (BCSOR:026) BCSO:0258 Selection mechanism: a lactate is drawn mainly when a clinician suspects shock.
@@ -79,7 +79,7 @@ Not warranted: a data-generating process is described by its structure; its nume
 A declared process model per data source, held by RT03 (ontology and profile resolver). RT05 (semantic validator) uses it to attach missingness mechanisms and known biases to incoming data, and refuses to treat registry or EHR data as a random sample when the declared process says otherwise. Version changes in any step are logged in RT06 (event-sourced state store). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Data-generating process. P006 EvidenceSufficient includes scope and independence policy, which depend on how the data were generated, so the class is an indirect input. [authoring judgment]
+No release predicate names Data-generating process. P006 EvidenceSufficient includes scope and independence policy, which depend on how the data were generated, so the class is an indirect input. [authoring judgment]
 
 ## 19. Executable check
 `validate_dgp(source)` refuses a data source with no declared selection rule, refuses to combine sources whose processes differ in a step the profile marks material without a harmonisation rule, and refuses inference that assumes missingness at random when the declared process makes it depend on the patient's condition.
@@ -102,7 +102,7 @@ If data from a source showed no dependence on the declared selection or ordering
 - S3: Hernán MA, Hernández-Díaz S and Robins JM, 2004, A structural approach to selection bias, Epidemiology 15(5):615 to 625.
 
 ## 24. Known gaps and limitations
-The haemorrhage survivor-selection example is supported by general selection-bias sources (S2) and a trauma-specific source should be added. There is no frozen relation from the process to the records it produces (BCSOR:075 has result starts at an observation act), so the output side of the process cannot be linked directly.
+The haemorrhage survivor-selection example is supported by general selection-bias sources (S2) and a trauma-specific source should be added. There is no release relation from the process to the records it produces (BCSOR:075 has result starts at an observation act), so the output side of the process cannot be linked directly.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

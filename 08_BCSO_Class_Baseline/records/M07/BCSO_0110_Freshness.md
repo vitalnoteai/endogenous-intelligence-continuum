@@ -13,9 +13,9 @@ links:
 # BCSO:0110 Freshness
 
 ## 1. Identity
-ID BCSO:0110, label Freshness, module M07 Observation & Evidence, frozen parent Quality.
-Frozen definition: "Degree to which evidence remains temporally appropriate for the decision or state being inferred."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0110, label Freshness, module M07 Observation & Evidence, RC-3.0 parent Quality.
+RC-3.0 definition: "Degree to which evidence remains temporally appropriate for the decision or state being inferred."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of evidence relative to a decision time and a state's rate of change. Parent fits. Freshness is not age: a two-hour-old height is fresh, a two-hour-old haemoglobin in active bleeding is not. [authoring judgment]
@@ -37,7 +37,7 @@ An instance is a graded or Boolean judgement for one item and one use at one tim
 - `evidence_ref`, `effective_time`, `evaluation_time`, `use_ref`, `max_age` or decay rule with its basis, `state_rate_ref` (BCSO:0224), `status` (fresh, stale, unknown).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0231 Decision horizon: evidence must still be valid over the horizon of the decision it supports.
 - moderated by (BCSOR:027) BCSO:0224 Rate of change: in active haemorrhage, pressure and haemoglobin change within minutes, so readings expire quickly.
 - contributes to (BCSOR:025) BCSO:0103 Evidence sufficiency: fresh items satisfy sufficiency requirements that stale ones fail.
@@ -79,7 +79,7 @@ Fresh(e, t, U) = TRUE if t − t_eff(e) ≤ τ_max(U, ẋ), FALSE if beyond it, 
 RT05 (semantic validator) computes freshness for every evidence item at evaluation time from its effective time and the profile's decay rule resolved by RT03 (ontology and profile resolver). RT11 (monitor) raises a re-observation obligation when a required item is about to go stale. Stale items are passed to P006 as failing the freshness term. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): freshness is a named policy term in the predicate; this class supplies it for each item [S4, high]. The frozen source basis of P006 names BCSO:0101, so this binding is by role.
+- P006 EvidenceSufficient(E, Use, Profile): freshness is a named policy term in the predicate; this class supplies it for each item [S4, high]. The release source basis of P006 names BCSO:0101, so this binding is by role.
 
 ## 19. Executable check
 `fresh(e, t, use, profile)` refuses to evaluate an item with no effective time (returns UNKNOWN, not TRUE), refuses to use the issued or documentation time in place of the effective time, and refuses to apply an age limit declared for a different variable or use.
@@ -100,11 +100,11 @@ If decisions made on items judged stale were as accurate as decisions made on it
 - S1: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S2: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S3: Levy MM, Evans LE and Rhodes A, 2018, The Surviving Sepsis Campaign bundle: 2018 update, Critical Care Medicine 46(6):997 to 1000, doi:10.1097/CCM.0000000000003119 (an expression of concern about it was published in European Journal of Emergency Medicine 2019;26(4):232 to 233; the repeat-timing window was not verified); verified 2026-12-18.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: the 2 to 4 hour repeat-lactate window could not be verified in S3 (Levy et al. 2018); the field 16 basis is now authoring judgment and S3 is cited for remeasuring a raised lactate in field 8.
-Freshness limits are variable- and setting-specific and are largely authoring judgment here; a domain profile must supply them. The frozen relation set has no relation from freshness to the evidence item it qualifies; it is held as an attribute.
+Freshness limits are variable- and setting-specific and are largely authoring judgment here; a domain profile must supply them. The release relation set has no relation from freshness to the evidence item it qualifies; it is held as an attribute.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

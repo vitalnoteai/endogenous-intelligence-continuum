@@ -16,9 +16,9 @@ links:
 # BCSO:0150 Nonresponse
 
 ## 1. Identity
-ID BCSO:0150, label Nonresponse, module M10 Response, Recovery & Prevention, frozen parent Outcome assessment.
-Frozen definition: "An assessment that a prespecified meaningful response criterion was not met within the relevant interval after adequate intervention exposure."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0150, label Nonresponse, module M10 Response, Recovery & Prevention, RC-3.0 parent Outcome assessment.
+RC-3.0 definition: "An assessment that a prespecified meaningful response criterion was not met within the relevant interval after adequate intervention exposure."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a judgment over an observed response, a criterion and an exposure record. Parent Outcome assessment fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance declares, for one intervention and one criterion, that adequate expo
 - `intervention_ref`, `criterion_ref`, `exposure_record` (dose, route, duration, adherence), `adequacy_judgment` with basis, `observed_response_refs[]`, `window`, `assessed_at` (A02), `assessor`.
 
 ## 6. Connections
-- is_a Outcome assessment BCSO:0234 (frozen parent, M02).
+- is_a Outcome assessment BCSO:0234 (release parent, M02).
 - constrained by (BCSOR:018) BCSO:0166 Response criterion: the ATLS response categories.
 - has boundary condition (BCSOR:066) BCSO:0141 Dose or intensity: was the bolus or transfusion actually given at the planned volume?
 - has boundary condition (BCSOR:066) BCSO:0142 Intervention duration: was the window long enough for the mechanism?
@@ -83,7 +83,7 @@ NR(a, c) = Adequate(a) ∧ Observed(c, W) ∧ ¬Met(c, W), with Adequate(a) = do
 A `Nonresponse` assessment produced by RT05 (semantic validator) when RT11 (monitor) reports a closed window with an unmet criterion and the exposure record shows adequacy. It sets P017 TRUE; RT11 then opens a reassessment obligation, and the planner RT08 may not re-propose the same intervention without a new rationale [S5, high] [S6, high]. [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): nonresponse is the first trigger listed and P017 names BCSO:0150 in its frozen source [S6, high]. This class is the main input that makes P017 TRUE.
+- P017 ReassessmentRequired(response, window, Profile): nonresponse is the first trigger listed and P017 names BCSO:0150 in its release source [S6, high]. This class is the main input that makes P017 TRUE.
 - P018 MechanismMatched is re-evaluated after nonresponse because the evidence for the mechanism has weakened. [authoring judgment]
 
 ## 19. Executable check
@@ -107,8 +107,8 @@ If cases labelled nonresponse under this record's rules were no more likely, on 
 - S2: Hall JE and Hall ME, 2021, Guyton and Hall Textbook of Medical Physiology, 14th edition, Philadelphia: Elsevier; chapter/page not verified; verified 2026-12-18.
 - S3: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S4: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
 There is no frozen class for implementation failure, which the definition excludes by requiring adequate exposure; profiles need somewhere to put it. "Meaningful" in the definition is not operationalized; it must come from the response criterion. ATLS 10th edition gives the usual initial warmed isotonic bolus as 1 liter for adults and 20 mL/kg for children under 40 kg (chapter 3); other editions or local protocols may differ.

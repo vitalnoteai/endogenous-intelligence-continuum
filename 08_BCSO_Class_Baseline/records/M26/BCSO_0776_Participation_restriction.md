@@ -104,7 +104,7 @@ If participation outcomes were fully predicted by activity limitation scores, wi
 - S1: World Health Organization, 2001, International Classification of Functioning, Disability and Health (ICF), Geneva: WHO; activities and participation, environmental factors (page to confirm).
 - S2: World Health Organization and World Bank, 2011, World Report on Disability, Geneva: WHO.
 - S3: Üstün TB et al. (eds), 2010, Measuring Health and Disability: Manual for WHO Disability Assessment Schedule (WHODAS 2.0), Geneva: WHO.
-- S4: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P009, P010.
+- S4: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P009, P010.
 
 ## 24. Known gaps and limitations
 The parent Functional loss suggests a loss in the agent, but many participation restrictions are imposed by the environment on a fully capable agent; a parent such as "Relational quality" would fit better. The definition's "operating ecosystem" is broader than the ICF's "life situations", which helps the non-biological translation. No relation links the restriction to the Role BCSO:0173 it concerns; the role is held as an attribute. Wished relation: "restricts involvement in" (to Participation BCSO:0789, Tier 2). Wanted links: BCSOR:001 BCSO:0785 Disability, Tier 2 (part of); BCSOR:027 BCSO:0783 Contextual factor and BCSO:0782 Barrier, Tier 2 (moderated by; the link to Environment BCSO:0005 stands in for them).

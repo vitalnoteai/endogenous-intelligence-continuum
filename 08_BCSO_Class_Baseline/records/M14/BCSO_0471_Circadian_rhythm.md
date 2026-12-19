@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0471, label Circadian rhythm, module M14 Temporal Semantics, release parent BCSO:0465 Endogenous rhythm, tier 3.
 Release definition (RC-3.0 draft): "Endogenous rhythm with a period near 24 hours that is entrainable and temperature-compensated."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A process: the daily periodic variation of a state variable, generated internally. Parent Endogenous rhythm BCSO:0465 fits; the three classical criteria of the definition (near-24-hour free-running period, entrainability, temperature compensation) are the differentiae that separate it from other endogenous rhythms. [authoring judgment]

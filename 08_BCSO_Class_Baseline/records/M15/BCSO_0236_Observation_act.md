@@ -16,9 +16,9 @@ links:
 # BCSO:0236 Observation act
 
 ## 1. Identity
-ID BCSO:0236, label Observation act, module M15 Measurement, Quantity & Data Semantics, frozen parent Process.
-Frozen definition: "An act or process that observes a feature of interest and an observable property using a declared procedure and produces an observation result."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0236, label Observation act, module M15 Measurement, Quantity & Data Semantics, RC-3.0 parent Process.
+RC-3.0 definition: "An act or process that observes a feature of interest and an observable property using a declared procedure and produces an observation result."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A process (an occurrent with a start and an end), not an information artifact. Parent Process fits. Its output, the observation record, is an information content entity and belongs to a different class (A41). [authoring judgment]
@@ -42,7 +42,7 @@ An instance is one occasion of observing: the nurse counting a radial pulse for 
 - `feature_of_interest_ref`, `observable_property_ref`, `procedure_ref`, `performer_ref` (agent or device), `start_time`, `end_time` or `phenomenon_time` (A02), `result_ref`, `status` (completed, cancelled, failed).
 
 ## 6. Connections
-- is_a Process (frozen parent, BCSO:0014).
+- is_a Process (release parent, BCSO:0014).
 - observes (BCSOR:074) BCSO:0238 Feature of interest: the bleeding patient's arterial circulation.
 - observes (BCSOR:074) BCSO:0239 Observable property: systolic arterial pressure of that circulation.
 - has result (BCSOR:075) BCSO:0096 Observation record: the charted value with its time and method; kept apart from the act (A41).
@@ -86,7 +86,7 @@ An observation act is a tuple o = (f, p, π, a, [t_s, t_e], r), with feature f, 
 An append-only `ObservationAct` event in RT06 (event-sourced state store) with the attributes of field 5, linked to its result record. RT05 (semantic validator) refuses a result with no act or procedure behind it and enforces A41 by keeping act and record as distinct objects. RT04 (type and unit checker) checks the result against the property's quantity kind. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen UBSRL predicate takes an observation act as an argument; acts feed predicates only through the records and evidence they produce.
+Not warranted: no release UBSRL predicate takes an observation act as an argument; acts feed predicates only through the records and evidence they produce.
 
 ## 19. Executable check
 `validate_observation_act(o)` refuses an act with no feature of interest or no observable property, refuses an act with no procedure unless the profile declares a default procedure for that property, refuses an act whose end time precedes its start time, and refuses to store a failed act as a numeric result.
@@ -113,7 +113,7 @@ If two observation acts with the same feature, property, procedure and time yiel
 - S5: Wax DB, Lin HM and Leibowitz AB, 2011, Invasive and concomitant noninvasive intraoperative blood pressure monitoring: observed differences in measurements and associated therapeutic interventions, Anesthesiology 115(5):973 to 978.
 
 ## 24. Known gaps and limitations
-The frozen definition requires a "declared procedure", but much bedside observation (general appearance, skin mottling) has only an implicit procedure; profiles must decide whether a default procedure may be inherited. Continuous streams (arterial line) have no natural act boundary, so the act grain is a profile choice. The parent Process is generic; the frozen core has no Planned process parent for this class even though BCSO:0265 uses one.
+The release definition requires a "declared procedure", but much bedside observation (general appearance, skin mottling) has only an implicit procedure; profiles must decide whether a default procedure may be inherited. Continuous streams (arterial line) have no natural act boundary, so the act grain is a profile choice. The parent Process is generic; the RC-2.2 core, carried into RC-3.0 has no Planned process parent for this class even though BCSO:0265 uses one.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -16,9 +16,9 @@ links:
 # BCSO:0195 Referral
 
 ## 1. Identity
-ID BCSO:0195, label Referral, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Request or transfer directing a patient/question to another service, clinician, or level of care."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0195, label Referral, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Request or transfer directing a patient/question to another service, clinician, or level of care."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A directive information artifact that requests involvement of another service; it may accompany a physical transfer. Parent Information content entity fits; the transport itself is a separate process. [authoring judgment]
@@ -38,7 +38,7 @@ An instance needs a referrer, a receiver (service, clinician or level of care), 
 - `patient_ref`, `referrer`, `receiver`, `reason` or `question`, `urgency`, `type` (advice, shared care, transfer), `clinical_summary_ref`, `status`, `authored_on`, `accepted_at`, `response_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - handed off to (BCSOR:058) BCSO:0172 Agent: the receiving trauma surgeon or centre.
 - escalates to (BCSOR:057) BCSO:0173 Role: the higher level of care, a trauma centre with interventional radiology.
 - authorized by (BCSOR:053) BCSO:0174 Authority: the referring physician.
@@ -80,7 +80,7 @@ Not warranted: referral timing targets are set by local service agreements and h
 A referral object in RT06 (event-sourced state store) whose open status is tracked by RT11 (monitor) as an obligation until closed; RT05 (semantic validator) checks that the attached handoff summary carries state, treatments given, open questions and obligations (A24); RT09 (assurance kernel) checks referrer authority. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Referral; an open referral is one obligation that P008 tracks, but the class is not a predicate argument.
+Not warranted: no release predicate names Referral; an open referral is one obligation that P008 tracks, but the class is not a predicate argument.
 
 ## 19. Executable check
 `referral_valid(r)` refuses a referral with no receiver or no question, refuses a transfer referral whose summary omits treatments given and active orders, and refuses to treat "sent" as "accepted"; an unacknowledged referral stays UNKNOWN, not accepted (A12).
@@ -104,7 +104,7 @@ If closed-loop referral tracking did not reduce the proportion of referrals with
 - S4: Emergency Medical Treatment and Labor Act, 42 U.S.C. 1395dd(c), restricting transfers until the individual is stabilized.
 
 ## 24. Known gaps and limitations
-The frozen definition joins "request" and "transfer", which have different responsibility consequences; this record uses a type attribute to separate advice, shared care and transfer. No frozen relation expresses "accepted by". Coverage referral requirements vary by plan and do not apply to emergency care.
+The release definition joins "request" and "transfer", which have different responsibility consequences; this record uses a type attribute to separate advice, shared care and transfer. No release relation expresses "accepted by". Coverage referral requirements vary by plan and do not apply to emergency care.
 S2 corrected 2026-12-18: 360X is an IHE Patient Care Coordination supplement (Rev. 1.2, 2021), not an IT Infrastructure profile.
 
 ## 25. Status and claim maturity

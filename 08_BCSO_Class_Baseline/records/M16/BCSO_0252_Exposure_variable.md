@@ -2,7 +2,7 @@
 id: BCSO:0252
 label: Exposure variable
 module: M16
-parent: Causal variable
+parent: BCSO:0173
 constraints: A14, A15, A48, A49
 predicates: none
 links:
@@ -10,16 +10,17 @@ links:
   - BCSOR:024 BCSO:0253 | under the declared model the exposure is the hypothesized cause of the outcome; the effect may be null and is asserted only with model and assumptions (A14)
   - BCSOR:026 BCSO:0255 | the exposure's influence on the outcome may be carried through declared mediators
   - BCSOR:069 BCSO:0220 | starts at: the exposure has a declared time zero (onset) from which follow-up and eligibility are aligned
+  - BCSOR:110 BCSO:0251 | role of: the exposure role is borne by a causal variable, which stays the bearer type
 ---
 # BCSO:0252 Exposure variable
 
 ## 1. Identity
-ID BCSO:0252, label Exposure variable, module M16 Causal, Counterfactual & Transport Semantics, frozen parent Causal variable.
-Frozen definition: "A causal variable representing an intervention, treatment, input, condition, or exposure whose effect is under study."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0252, label Exposure variable, module M16 Causal, Counterfactual & Transport Semantics, RC-3.0 parent BCSO:0173 Role.
+RC-3.0 definition: "A causal variable representing an intervention, treatment, input, condition, or exposure whose effect is under study."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
-A role-bearing information entity: a causal variable in the exposure role for a stated causal question. The frozen parent Causal variable fits, provided the subclassing is read as role relative to a question (A48) rather than as a fixed type. [authoring judgment]
+A role: what a causal variable counts as when a stated causal question makes its contrast the one under study. RC-3.0 parents it to Role BCSO:0173, asserted relative to a causal model (A48), with Causal variable BCSO:0251 as the bearer type. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is a causal variable whose alternative values define the contrast of interest: tranexamic acid versus placebo within 8 hours of injury, a 1:1:1 versus 1:1:2 plasma:platelet:red cell ratio, or prehospital versus in-hospital first transfusion.
@@ -38,7 +39,8 @@ An instance is a causal variable whose alternative values define the contrast of
 - `variable_ref` (BCSO:0251), `question_ref`, `levels[]` with operational definitions (drug, dose, route, timing), `time_zero`, `assignment_mechanism` (randomized, protocol, observed), `scale`.
 
 ## 6. Connections
-- is_a Causal variable BCSO:0251 (frozen parent).
+- is_a Role BCSO:0173 (RC-3.0 parent): the exposure role is asserted relative to a declared causal model, not held as a type of the variable.
+- role of (BCSOR:110) BCSO:0251 Causal variable: the variable that bears the role in that model.
 - has causal role (BCSOR:084) BCSO:0117 Causal model: the exposure role is declared relative to a model and question.
 - causes (BCSOR:024) BCSO:0253 Outcome variable: the hypothesized causal edge under study; it may turn out null.
 - mediated by (BCSOR:026) BCSO:0255 Mediator: tranexamic acid acts on death through reduced fibrinolysis and blood loss.
@@ -81,7 +83,7 @@ For exposure A with levels a and a′, the potential outcomes Y^a and Y^{a′} a
 An `ExposureRole` assertion `{variable_ref, question_ref, levels[], time_zero, assignment_mechanism}`. RT05 refuses an effect estimate whose exposure lacks levels or time zero; RT08 (intervention planner) uses the exposure definition to check that a proposed action matches the version for which evidence exists, for example refusing to carry an under-3-hours effect to a 5-hour administration. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names BCSO:0252. P018 MechanismMatched evaluates an intervention against a maintained mechanism; the exposure definition behind the supporting evidence is an indirect input to that judgement, not an argument of the predicate. [authoring judgment]
+No release predicate names BCSO:0252. P018 MechanismMatched evaluates an intervention against a maintained mechanism; the exposure definition behind the supporting evidence is an indirect input to that judgement, not an argument of the predicate. [authoring judgment]
 
 ## 19. Executable check
 `validate_exposure(e)` refuses an exposure with fewer than two levels, no time zero, or no question reference; refuses a level defined only by a label without dose, route and timing when the domain profile requires them; and refuses to pair an estimate with a proposed action whose version lies outside the estimate's exposure definition.
@@ -110,7 +112,7 @@ If effect estimates for haemorrhage interventions proved invariant to time zero 
 - S7: Pearl J, 2009, Causality: Models, Reasoning, and Inference, 2nd edition, Cambridge University Press, chapter 3 (starts p. 65). Verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the frozen definition includes "condition" (a non-manipulable state such as sex or genotype), for which interventions and counterfactuals are contested; profiles must say whether non-manipulable exposures are allowed. The subclassing under Causal variable presents a role as a type, in tension with A48. Relation wished: an "assigned at" or "has time zero" relation; BCSOR:069 starts at is used for time zero.
+Release finding: the RC-3.0 definition still includes "condition" (a non-manipulable state such as sex or genotype), for which interventions and counterfactuals are contested; profiles must say whether non-manipulable exposures are allowed. RC-3.0 C031 reparented this class to Role (BCSO:0173), asserted relative to a causal model, so the role-as-type tension with A48 is settled in the release rather than left to the record; Causal variable (BCSO:0251) is the bearer type. Relation wished: an "assigned at" or "has time zero" relation; BCSOR:069 starts at is used for time zero.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0.

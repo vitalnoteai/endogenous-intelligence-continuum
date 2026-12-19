@@ -13,9 +13,9 @@ links:
 # BCSO:0009 Topology
 
 ## 1. Identity
-ID BCSO:0009, label Topology, module M01 Structure & Boundary, frozen parent Information content entity.
-Frozen definition: "A representation of system entities and their structural or dependency relations."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0009, label Topology, module M01 Structure & Boundary, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A representation of system entities and their structural or dependency relations."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a representation, not the physical layout itself. Parent Information content entity fits. [authoring judgment]
@@ -33,7 +33,7 @@ An information artifact: a representation, not the physical layout itself. Paren
 - `system_ref`, `nodes[]`, `edges[]`, `relation_kind` (structural or dependency), `version`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - maps to (BCSOR:064) BCSO:0012 System architecture: the topology is the connection layer of the architecture.
 - moderated by (BCSOR:027) BCSO:0283 Network reserve: how much reserve can reach a deficit depends on the paths available.
 - contributes to (BCSOR:025) BCSO:0284 Fragility: a topology with single points of failure is fragile.
@@ -72,7 +72,7 @@ Not warranted: topology is described by graph properties computed per instance, 
 A versioned graph object. RT05 rejects edges referring to undeclared nodes; RT08 computes alternative paths and articulation points when planning; network reserve evaluation (A55) traverses it. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate takes a topology as an argument; P005 ReserveAdequate depends on topology through reserve accessibility.
+Not warranted: no release predicate takes a topology as an argument; P005 ReserveAdequate depends on topology through reserve accessibility.
 
 ## 19. Executable check
 `validate_topology(G)` computes connectivity and articulation points. It refuses an edge referring to an undeclared node or a node with no relation to anything.

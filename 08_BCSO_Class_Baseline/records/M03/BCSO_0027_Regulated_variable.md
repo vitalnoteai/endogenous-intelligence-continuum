@@ -14,9 +14,9 @@ links:
 # BCSO:0027 Regulated variable
 
 ## 1. Identity
-ID BCSO:0027, label Regulated variable, module M03 Regulation & Control, frozen parent State variable (BCSO:0017).
-Frozen definition: "A state variable for which a regulatory process acts to maintain, track, or constrain values relative to a target region."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0027, label Regulated variable, module M03 Regulation & Control, RC-3.0 parent State variable (BCSO:0017).
+RC-3.0 definition: "A state variable for which a regulatory process acts to maintain, track, or constrain values relative to a target region."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A state variable with a regulatory process acting on it. Parent State variable fits. [authoring judgment]
@@ -36,7 +36,7 @@ A state variable with a regulatory process acting on it. Parent State variable f
 - `variable_ref`, `target_ref`, `regulator_ref`, `sensor_ref`, `effectors[]`.
 
 ## 6. Connections
-- is_a BCSO:0017 State variable (frozen parent).
+- is_a BCSO:0017 State variable (release parent).
 - has target (BCSOR:008) BCSO:0019 Target range: mean arterial pressure held near its set point.
 - regulated by (BCSOR:009) BCSO:0039 Homeostatic regulation: arterial pressure homeostasis.
 - sensed by (BCSOR:010) BCSO:0029 Sensor: carotid sinus and aortic arch baroreceptors.
@@ -76,7 +76,7 @@ A coordinate y of the state with a reference r and error e = r − y fed to a co
 A `RegulatedVariable` role on a variable, with required target, sensor and controller references. RT05 refuses a regulated variable without a target (A04), and refuses to treat the presence of control action as evidence that regulation succeeded (A05). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Regulated variable; P003 StrainedCompensation reads ControlEffortAboveBaseline, which belongs to the loop regulating it (Control effort BCSO:0042).
+Not warranted: no release predicate names Regulated variable; P003 StrainedCompensation reads ControlEffortAboveBaseline, which belongs to the loop regulating it (Control effort BCSO:0042).
 
 ## 19. Executable check
 `declare_regulated(variable, target, sensor, controller)` refuses a variable without a target or without a regulator, and refuses to infer regulation success from controller output alone.

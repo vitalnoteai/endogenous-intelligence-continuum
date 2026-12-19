@@ -15,9 +15,9 @@ links:
 # BCSO:0528 Partial agonist
 
 ## 1. Identity
-ID BCSO:0528, label Partial agonist, module M20 Pharmacodynamics & Modulation, frozen parent BCSO:0517 Agonist.
-Frozen definition: "An agonist that cannot produce the system's maximal response even at full occupancy, and so reduces full-agonist responses when co-present."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0528, label Partial agonist, module M20 Pharmacodynamics & Modulation, RC-3.0 parent BCSO:0517 Agonist.
+RC-3.0 definition: "An agonist that cannot produce the system's maximal response even at full occupancy, and so reduces full-agonist responses when co-present."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A role: Agonist with efficacy sufficient for a response but insufficient for the system maximum. Because the system's maximum is part of the definition, the role is system-relative: the same ligand is a full agonist in a high-reserve tissue and a partial agonist, or an antagonist, in a low-reserve one [S1, high]. Parent Agonist BCSO:0517 fits.
@@ -39,7 +39,7 @@ An instance is a named ligand with a submaximal ceiling at a named receptor in a
 - `entity_ref`, `receptor_ref`, `reference_full_agonist`, `intrinsic_activity` (alpha, 0 < alpha < 1) or `tau` of order 1, `system_ref` with its reserve state, `K_A`, `response_measure`, and a note of the native drive level at which the agent switches from net stimulation to net inhibition.
 
 ## 6. Connections
-- is_a BCSO:0517 Agonist (frozen parent).
+- is_a BCSO:0517 Agonist (release parent).
 - binds (BCSOR:120) BCSO:0635 Receptor: at the same site as the full agonist, which is why it competes.
 - acts at (BCSOR:122) BCSO:0529 Pharmacological target: the receptor whose submaximal activation it produces.
 - constrained by (BCSOR:018) BCSO:0521 Efficacy: the ceiling is an efficacy fact, not a dosing fact, so no dose reaches the full-agonist maximum.
@@ -85,7 +85,7 @@ With intrinsic activity alpha, E_partial = alpha·Emax·f_occ, so the ceiling is
 A `PartialAgonistRole` edge extending the agonist edge with `{alpha, reference_full_agonist, tau_P, system_reserve_state}`. RT04 (type and unit checker) enforces 0 < alpha < 1 and dimensionless tau; RT05 (semantic validator) refuses an alpha asserted without a reference full agonist and system (A45), and refuses to predict a full-agonist-level response from any dose of a partial agonist; RT07 computes the co-presence response with the weighted-occupancy form rather than by adding effects; RT08 (planner) is blocked from proposing escalation past the declared ceiling; RT11 (monitor) reports a response plateau at the predicted ceiling as expected behaviour rather than as nonresponse, so that P017 is not triggered spuriously. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. It matters to P017 ReassessmentRequired, whose trigger is nonresponse after adequate exposure: a plateau at a partial agonist's predicted ceiling is adequate exposure with an expected response, not nonresponse, and a profile that misses the distinction will reopen the differential for no reason [S7, high]. It also matters to P007 ActionAdmissible when a planned full agonist shares a receptor with a partial agonist already on board.
+No release predicate names this class. It matters to P017 ReassessmentRequired, whose trigger is nonresponse after adequate exposure: a plateau at a partial agonist's predicted ceiling is adequate exposure with an expected response, not nonresponse, and a profile that misses the distinction will reopen the differential for no reason [S7, high]. It also matters to P007 ActionAdmissible when a planned full agonist shares a receptor with a partial agonist already on board.
 
 ## 19. Executable check
 `partial_agonist_response(conc, alpha, K_A, full_agonist_state)` returns the predicted response and the net direction relative to the full agonist alone. It refuses alpha outside the open interval 0 to 1; refuses a prediction above alpha·Emax at any concentration; refuses to classify an entity as a partial agonist without a named reference full agonist in the same system; and refuses to report a ceiling plateau as nonresponse.
@@ -111,7 +111,7 @@ If a concentration high enough to saturate the receptor produced the same maxima
 - S4: Neubig RR, Spedding M, Kenakin T and Christopoulos A, 2003, International Union of Pharmacology Committee on Receptor Nomenclature and Drug Classification. XXXVIII. Update on terms and symbols in quantitative pharmacology, Pharmacological Reviews 55(4):597 to 606.
 - S5: Furchgott RF, 1966, The use of beta-haloalkylamines in the differentiation of receptors and in the determination of dissociation constants of receptor-agonist complexes, Advances in Drug Research 3:21 to 55; page range not independently verified.
 - S6: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P017.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition is system-relative ("the system's maximal response") but the class sits in the hierarchy as though it were a property of the ligand; a profile must therefore record the system with every partial-agonist assertion, and the release gives no attribute for the system's reserve state, which is what decides the classification. Receptor reserve BCSO:0557, the class that explains the context dependence, is Tier 2 while this class is Tier 1, so the explanation is out of scope for linking here. The definition's second clause, "reduces full-agonist responses when co-present", holds for competition at a shared site and would not hold for a partial agonist acting at a separate site on a different receptor population, which the wording does not exclude. Wanted links: BCSOR:027 BCSO:0557 Receptor reserve, Tier 2; BCSOR:117 BCSO:0564 Intrinsic activity, Tier 3; BCSOR:065 BCSO:0560 Full agonist, Tier 3.

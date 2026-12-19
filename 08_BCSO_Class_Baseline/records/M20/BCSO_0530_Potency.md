@@ -15,9 +15,9 @@ links:
 # BCSO:0530 Potency
 
 ## 1. Identity
-ID BCSO:0530, label Potency, module M20 Pharmacodynamics & Modulation, frozen parent Quality.
-Frozen definition: "The amount of an agent required to produce a defined effect, expressed by EC50 or ED50; depends on affinity and efficacy and is distinct from maximal effect."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0530, label Potency, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Quality.
+RC-3.0 definition: "The amount of an agent required to produce a defined effect, expressed by EC50 or ED50; depends on affinity and efficacy and is distinct from maximal effect."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of an agent in a system, expressed as a quantity on the concentration or dose axis. It is inverse in sense: a smaller number means greater potency, which is a standing source of error in automated comparison. Parent Quality fits. [authoring judgment]
@@ -86,7 +86,7 @@ From the Hill form E = Emax·C^nH/(EC50^nH + C^nH), EC50 is the concentration at
 A `Potency` record `{agent_ref, effect_defined, measure_type, value, unit, uncertainty, system_ref, route, curve_ref, conditions}`. RT04 (type and unit checker) enforces concentration or dose units and refuses to compare a pEC50 with an EC50 (A43); RT05 (semantic validator) refuses a potency with no defined effect or system (A45), refuses to compare potencies for different effects, and refuses to treat an EC50 and an ED50 as the same quantity; RT07 uses it to compute dose-equivalence proposals, which are always flagged as approximate; RT11 (monitor) refits potency from accumulating titration data and reports a rightward drift as a desensitization candidate. The runtime must store potency so that smaller is more potent is handled explicitly, since naive ranking inverts it. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Potency sets the expected dose and window against which P017 ReassessmentRequired judges whether exposure was adequate before declaring nonresponse, and a potency estimate transported from another population or preparation is a mapping-entitlement question for P012 MappingEntitled [S7, high].
+No release predicate names this class. Potency sets the expected dose and window against which P017 ReassessmentRequired judges whether exposure was adequate before declaring nonresponse, and a potency estimate transported from another population or preparation is a mapping-entitlement question for P012 MappingEntitled [S7, high].
 
 ## 19. Executable check
 `potency_valid(record)` and `dose_equivalent(agent_a, agent_b, effect)` operate on potency records. The validator refuses a value with no defined effect, no system and no unit; refuses an EC50 derived from a curve that does not bracket the half-maximal response; and refuses a comparison between potencies for different effects or routes. The equivalence function refuses to return a conversion when the two agents' maximal effects differ materially, because equipotent doses are not equieffective there, and refuses to extrapolate a conversion beyond the range in which both curves were measured.
@@ -112,7 +112,7 @@ If, in the declared system, half the maximal effect occurred at a concentration 
 - S4: Evans L et al., 2021, Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021, Critical Care Medicine 49(11):e1063 to e1143.
 - S5: Black JW and Leff P, 1983, Operational models of pharmacological agonism, Proceedings of the Royal Society of London Series B 220(1219):141 to 162.
 - S6: De Backer D et al., 2010, Comparison of dopamine and norepinephrine in the treatment of shock, New England Journal of Medicine 362(9):779 to 789.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P012 and P017.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P012 and P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition joins EC50 and ED50 in one class, but EC50 is a graded-response concentration in one system while ED50 is a population dose for an all-or-none response; they belong to different parents in this very module (Concentration-response relationship BCSO:0520 versus Quantal dose-response relationship BCSO:0556) and a profile that treats them as one quantity will compare incomparable numbers. A later release should either split Potency or require the measure type to be part of the identity, which this record does by attribute. Second finding: potency is inverse-ordered, and no axiom or relation in the release carries direction of merit, so a runtime ranking "higher is better" silently inverts it; a comparison-direction field would be worth adding. Wanted links: BCSOR:065 BCSO:0539 Half-maximal effective concentration, Tier 2; BCSOR:065 BCSO:0566 Median effective dose, Tier 3; BCSOR:033 BCSO:0543 Maximal effect, Tier 2.

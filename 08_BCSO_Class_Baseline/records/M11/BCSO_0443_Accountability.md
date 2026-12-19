@@ -108,7 +108,7 @@ If, in audited incidents, the agent named accountable by the record was routinel
 - S3: Santoni de Sio F and Mecacci G, 2021, Four responsibility gaps with artificial intelligence: why they matter and how to address them, Philosophy and Technology 34:1057 to 1084.
 - S4: Starmer AJ et al., 2014, Changes in medical errors after implementation of a handoff program, New England Journal of Medicine 371(19):1803 to 1812.
 - S5: Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 14 Human oversight; article text to confirm against the Official Journal version.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P008.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P008.
 
 ## 24. Known gaps and limitations
 No relation in the release expresses "accountable for" (agent to action or outcome) or "answerable to" (agent to forum); the record holds both as attributes. Wished relations: "accountable for" and "answerable to". The definition says "an agent", but health care accountability is often held by teams or organizations; this record reads Agent BCSO:0172 broadly to include collective agents. The has part link to Obligation treats the answerability duties as parts of the relation, which is a modelling choice rather than settled mereology.

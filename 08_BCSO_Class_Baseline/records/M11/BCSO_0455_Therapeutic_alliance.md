@@ -106,7 +106,7 @@ If client-rated alliance measured early in treatment showed no association with 
 - A52 Value plurality: where the patient's goals and the clinician's differ, the disagreement is represented rather than resolved into one score.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0455.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0455.
 - S2: Bordin ES, 1979, The generalizability of the psychoanalytic concept of the working alliance, Psychotherapy: Theory, Research and Practice 16(3):252 to 260.
 - S3: Flückiger C, Del Re AC, Wampold BE and Horvath AO, 2018, The alliance in adult psychotherapy: a meta-analytic synthesis, Psychotherapy 55(4):316 to 340.
 - S4: DeRubeis RJ, Brotman MA and Gibbons CJ, 2005, A conceptual and methodological analysis of the nonspecifics argument, Clinical Psychology: Science and Practice 12(2):174 to 183; page for the early-change argument to confirm.

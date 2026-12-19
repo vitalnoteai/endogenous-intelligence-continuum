@@ -13,9 +13,9 @@ links:
 # BCSO:0105 Missingness
 
 ## 1. Identity
-ID BCSO:0105, label Missingness, module M07 Observation & Evidence, frozen parent Information content entity.
-Frozen definition: "Representation that expected or potentially relevant information is unavailable, uncollected, inaccessible, or absent from the record."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0105, label Missingness, module M07 Observation & Evidence, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Representation that expected or potentially relevant information is unavailable, uncollected, inaccessible, or absent from the record."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a positive statement that something is absent. Parent fits. The class exists so that absence is represented rather than implied by a blank. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names the expected item and the reason it is absent: "FAST not perfo
 - `expected_item` (what is missing), `context_ref` (task, protocol or evidence set), `reason` (not done, unavailable, inaccessible, unknown, declined, not applicable), `mechanism_class` (MCAR, MAR, MNAR, or unknown), `noted_by`, `time` (A02), `expected_by` (deadline, where relevant).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: a missing lactate widens uncertainty about perfusion.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: who recorded the gap and why.
 - recorded in (BCSOR:060) BCSO:0096 Observation record: the gap is a coded entry (FHIR dataAbsentReason), not an empty field.
@@ -76,7 +76,7 @@ Not warranted: there is no universal numeric range for missingness; acceptable m
 A typed `Missing` value in RT06 (event-sourced state store), distinct from null, zero and negative. RT04 (type and unit checker) refuses arithmetic on it. RT05 (semantic validator) propagates it as UNKNOWN through predicates. RT11 (monitor) can raise an obligation when a required item stays missing past its deadline. [authoring judgment]
 
 ## 18. Predicate roles
-- P016 SafeAbstentionRequired(Z_t, action, Profile): required evidence that is missing makes the term UNKNOWN, which triggers abstention or escalation without a safe exception [S5, high]. The frozen source basis of P016 names BCSO:0174 and BCSO:0181, so this binding is by role.
+- P016 SafeAbstentionRequired(Z_t, action, Profile): required evidence that is missing makes the term UNKNOWN, which triggers abstention or escalation without a safe exception [S5, high]. The release source basis of P016 names BCSO:0174 and BCSO:0181, so this binding is by role.
 - P006 EvidenceSufficient cannot return TRUE while a required item is missing (see BCSO:0101). [authoring judgment]
 
 ## 19. Executable check
@@ -98,10 +98,10 @@ If decisions taken with missing items declared explicitly were no different in e
 - S2: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)? Journal of Trauma 66(2):346 to 352.
 - S3: Agniel D, Kohane IS and Weber GM, 2018, Biases in electronic health record data due to processes within the healthcare system: retrospective observational study, BMJ 361:k1479.
 - S4: Little RJA and Rubin DB, 2019, Statistical Analysis with Missing Data, 3rd edition, Wiley, Hoboken NJ, doi:10.1002/9781119482260; chapter 1, Introduction, pp. 1 to 28; verified 2026-12-18.
-- S5: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006 and P016.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006 and P016.
 
 ## 24. Known gaps and limitations
-The definition covers "potentially relevant" information, which is open-ended; a profile must bound what is expected, or every record is infinitely incomplete. The frozen core has no class for missingness mechanism (MCAR, MAR, MNAR); it appears as an attribute. Selection mechanism BCSO:0258 is the nearest class but is about selection into a sample.
+The definition covers "potentially relevant" information, which is open-ended; a profile must bound what is expected, or every record is infinitely incomplete. The RC-2.2 core, carried into RC-3.0 has no class for missingness mechanism (MCAR, MAR, MNAR); it appears as an attribute. Selection mechanism BCSO:0258 is the nearest class but is about selection into a sample.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

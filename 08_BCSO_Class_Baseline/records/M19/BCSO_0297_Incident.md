@@ -13,9 +13,9 @@ links:
 # BCSO:0297 Incident
 
 ## 1. Identity
-ID BCSO:0297, label Incident, module M19 Safety, Security & Adversarial Systems, frozen parent Event.
-Frozen definition: "A realized event in which a safety invariant, security objective, or governed operational boundary is violated or nearly violated."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0297, label Incident, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Event.
+RC-3.0 definition: "A realized event in which a safety invariant, security objective, or governed operational boundary is violated or nearly violated."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An event: a time-bounded occurrence, realized rather than possible. Parent Event fits. Near misses are included by definition, so harm is not required. [authoring judgment]
@@ -37,7 +37,7 @@ An instance names the event, its time (A02), the invariant, objective or boundar
 - `event_time` and `detection_time` (A02), `invariant_or_objective_ref`, `violated` or `near_miss`, `harm` (none, assessed, unknown), `severity`, `reporter`, `evidence[]` with provenance (A13), `containment_ref`, `obligations[]` (investigation, notification), `status`.
 
 ## 6. Connections
-- is_a Event (frozen parent, upper level).
+- is_a Event (release parent, upper level).
 - recorded in (BCSOR:060) BCSO:0182 Audit trail: the incident record, linked to the actions and actors around it, reconstructable later (A26).
 - escalates to (BCSOR:057) BCSO:0177 Escalation: to the transfusion laboratory and haemovigilance lead, or to the incident commander for a cyber event.
 - has severity (BCSOR:037) BCSO:0126 Severity: from no harm through to death, by the profile's scale.
@@ -77,7 +77,7 @@ Not warranted: incident rates and near-miss thresholds depend on the invariant, 
 An `Incident` event appended to RT06 (event-sourced state store) and linked in the audit trail. RT11 (monitor) opens the obligations the profile attaches (investigation, notification, containment) with deadlines and escalates on breach (P008). RT12 can replay the decisions and state around the incident. RT05 (semantic validator) refuses to close an incident whose obligations are unresolved. [authoring judgment]
 
 ## 18. Predicate roles
-- P008 ObligationsResolved: each incident triggers critical obligations; P008 stays FALSE until they are completed, cancelled by authorized policy or superseded with provenance, and deadline violations create escalation events [S6, high]. No frozen predicate names this class. [authoring judgment]
+- P008 ObligationsResolved: each incident triggers critical obligations; P008 stays FALSE until they are completed, cancelled by authorized policy or superseded with provenance, and deadline violations create escalation events [S6, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `incident_valid(i)` refuses an incident with no invariant, objective or boundary reference, no event time, or a harm field silently set to none when unassessed (it must be UNKNOWN). It refuses closure while obligations are open.
@@ -101,10 +101,10 @@ If the event recorded as an incident did not, on review, violate or come within 
 - S3: Serious Hazards of Transfusion (SHOT) Steering Group, Annual SHOT Report 2023 (published 2024), Chapter 10 Incorrect Blood Component Transfused (IBCT), with the near miss chapter; near miss chapter number and pages not verified; verified 2026-12-18.
 - S4: Reason J, 2000, Human error: models and management, BMJ 320(7237):768 to 770.
 - S5: Soutar R et al., British Society for Haematology, 2023, Guideline on the investigation and management of acute transfusion reactions, British Journal of Haematology, doi:10.1111/bjh.18789; volume and pages not verified; verified 2026-12-18.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P008.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P008.
 
 ## 24. Known gaps and limitations
-Finding: no relation reads "violates" from an incident to the Safety invariant BCSO:0181 it breaches, which is the defining tie; it is carried as an attribute. "Nearly violated" needs a profile-declared near-miss criterion; the frozen definition gives none. Source S5's citation details are to be confirmed.
+Finding: no relation reads "violates" from an incident to the Safety invariant BCSO:0181 it breaches, which is the defining tie; it is carried as an attribute. "Nearly violated" needs a profile-declared near-miss criterion; the release definition gives none. Source S5's citation details are to be confirmed.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -17,9 +17,9 @@ links:
 # BCSO:0185 Care episode
 
 ## 1. Identity
-ID BCSO:0185, label Care episode, module M12 Healthcare Lifecycle, frozen parent Process aggregate.
-Frozen definition: "Temporally and clinically related set of healthcare activities organized around a condition, goal, or period of care."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0185, label Care episode, module M12 Healthcare Lifecycle, RC-3.0 parent Process aggregate.
+RC-3.0 definition: "Temporally and clinically related set of healthcare activities organized around a condition, goal, or period of care."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An aggregate of processes (encounters, assessments, interventions) held together by a declared organizing criterion: a condition, a goal, or a period. Parent Process aggregate fits; the episode is not itself a single continuous process. [authoring judgment]
@@ -40,7 +40,7 @@ An instance needs a declared organizing criterion (condition, goal or period), a
 - `patient_ref`, `organizing_criterion` (condition_ref, goal_ref or period), `managing_organization`, `start`, `end` or `closing_rule`, `member_encounters[]`, `care_plan_ref`, `status`, `context` (A01).
 
 ## 6. Connections
-- is_a Process aggregate (frozen parent, upper level).
+- is_a Process aggregate (release parent, upper level).
 - has part (BCSOR:001) BCSO:0186 Encounter: the ED encounter, the theatre encounter, the ICU stay.
 - targets (BCSOR:039) BCSO:0188 Clinical condition: haemorrhagic shock after injury.
 - has target (BCSOR:008) BCSO:0192 Care goal: haemorrhage control, then restoration of perfusion, then return to function.
@@ -83,7 +83,7 @@ Not warranted: episode length and composition are set by local or payer rules, n
 An aggregate object in RT06 (event-sourced state store) that accumulates encounter and activity events under one organizing criterion; RT05 (semantic validator) checks that every member activity references the episode's patient and lies within its interval; RT11 (monitor) keeps goal and obligation status open across encounter boundaries and refuses to mark recovery from episode closure alone. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Care episode; it supplies the context window inside which P008 and P009 are evaluated but is not their argument.
+Not warranted: no release predicate names Care episode; it supplies the context window inside which P008 and P009 are evaluated but is not their argument.
 
 ## 19. Executable check
 `episode_valid(E)` refuses an episode with no organizing criterion, refuses member activities that fall outside the interval or belong to another patient, and refuses to derive Recovered from the episode's end status.
@@ -107,7 +107,7 @@ If grouping encounters by declared organizing criterion carried no more handoff-
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; chapter 3, Shock (page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The frozen definition allows three organizing criteria (condition, goal, period) without stating which wins when they disagree; a profile must choose. The parent Process aggregate is not itself a BCSO class, so is_a resolves outside the registry. No frozen relation says "groups" or "member of" for non-mereological membership; has part is used.
+The release definition allows three organizing criteria (condition, goal, period) without stating which wins when they disagree; a profile must choose. The parent Process aggregate is not itself a BCSO class, so is_a resolves outside the registry. No release relation says "groups" or "member of" for non-mereological membership; has part is used.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

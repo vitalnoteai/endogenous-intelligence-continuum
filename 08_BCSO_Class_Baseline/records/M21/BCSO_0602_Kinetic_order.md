@@ -86,7 +86,7 @@ First-order: dA/dt = -k·A, A(t) = A_0·e^(-k·t), half-life ln2/k, constant and
 An enumerated field on a process node, `order in {first, zero, mixed}`, with the declared range it holds over. RT04 (type and unit checker) refuses a rate constant k (1/time) where a zero-order rate k_0 (amount per time) is required and the reverse (A43); RT05 (semantic validator) refuses a half-life, a linear clearance or a dose-proportional exposure prediction for a process declared zero- or mixed-order, and refuses a first-order declaration used above its declared range (A31, A39); RT07 (reasoning engine) selects the integration form accordingly. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. The order determines whether the exposure prediction behind P017 ReassessmentRequired may be scaled linearly from a dose change, so a wrong order silently corrupts that predicate's input. [authoring judgment]
+No release predicate names this class. The order determines whether the exposure prediction behind P017 ReassessmentRequired may be scaled linearly from a dose change, so a wrong order silently corrupts that predicate's input. [authoring judgment]
 
 ## 19. Executable check
 `declare_order(process, order, range)` and `predict_exposure(dose, model)`. The validator refuses an order declared without a concentration range, refuses a constant half-life requested for a zero-order process, refuses linear dose scaling of exposure when the order is zero or mixed, and refuses a first-order declaration whose range overlaps a declared Michaelis constant.

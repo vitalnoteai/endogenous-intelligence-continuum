@@ -16,9 +16,9 @@ links:
 # BCSO:0164 Recurrence-prevention
 
 ## 1. Identity
-ID BCSO:0164, label Recurrence-prevention, module M10 Response, Recovery & Prevention, frozen parent Preventive intervention.
-Frozen definition: "Intervention intended to modify causes, vulnerabilities, exposures, or maintaining factors to reduce the probability or severity of recurrence over a declared horizon."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0164, label Recurrence-prevention, module M10 Response, Recovery & Prevention, RC-3.0 parent Preventive intervention.
+RC-3.0 definition: "Intervention intended to modify causes, vulnerabilities, exposures, or maintaining factors to reduce the probability or severity of recurrence over a declared horizon."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A planned process (intervention) directed at the future. Parent Preventive intervention BCSO:0134 fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance targets a cause, vulnerability, exposure or maintaining factor of a 
 - `prior_dysfunction_ref`, `targets[]`, `rationale_ref`, `expected_risk_reduction` with estimand and uncertainty (A49), `horizon`, `harm_watch[]` (A21), `adherence_plan`, `review_points`.
 
 ## 6. Connections
-- is_a Preventive intervention BCSO:0134 (frozen parent, M09).
+- is_a Preventive intervention BCSO:0134 (release parent, M09).
 - reduces recurrence risk (BCSOR:052) BCSO:0163 Recurrence risk.
 - targets (BCSOR:039) BCSO:0086 Maintaining factor: H. pylori infection, NSAID use.
 - targets (BCSOR:039) BCSO:0084 Predisposing factor: anticoagulation intensity reviewed.
@@ -81,7 +81,7 @@ Effect over horizon H: ΔR(H) = R(H | do(no prevention)) − R(H | do(prevention
 A `RecurrencePrevention` intervention linked to the recurrence-risk estimate it should lower. RT08 (planner) proposes it from modifiable modifiers of the risk; RT09 (assurance kernel) checks admissibility, including harm trade-offs; RT11 (monitor) tracks target status (test of cure) and recurrence over the horizon [S3, high]. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class in its source basis. As an intervention it is subject to P007 ActionAdmissible and P018 MechanismMatched (its target must link to a maintained mechanism, and proxy improvement such as a negative test alone is not proof of reduced recurrence) [S4, high]. [authoring judgment]
+No release predicate names this class in its source basis. As an intervention it is subject to P007 ActionAdmissible and P018 MechanismMatched (its target must link to a maintained mechanism, and proxy improvement such as a negative test alone is not proof of reduced recurrence) [S4, high]. [authoring judgment]
 
 ## 19. Executable check
 `recurrence_prevention(prior, targets, rationale, horizon)` refuses an intervention with no prior manifested dysfunction, no named target, no horizon, or no harm watch; it refuses a claimed risk reduction with no estimand.
@@ -103,11 +103,11 @@ If recurrence rates over the declared horizon are no lower among those receiving
 ## 23. Source register
 - S1: Laine L, Barkun AN, Saltzman JR, Martel M and Leontiadis GI, 2021, ACG Clinical Guideline: Upper Gastrointestinal and Ulcer Bleeding, American Journal of Gastroenterology 116(5):899 to 917.
 - S2: Gisbert JP et al., 2004, H. pylori eradication therapy vs. antisecretory non-eradication therapy (with or without long-term maintenance antisecretory therapy) for the prevention of recurrent bleeding from peptic ulcer, Cochrane Database of Systematic Reviews 2004(2):CD004062.
-- S3: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007 and P018.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007 and P018.
 
 ## 24. Known gaps and limitations
-The label "Recurrence-prevention" is hyphenated in the frozen registry; the file name drops the hyphen as record_path() requires. The definition includes reducing severity of recurrence, but BCSOR:052 names only risk; there is no relation for severity reduction. The haemorrhage exemplar is gastrointestinal rather than traumatic, because trauma haemorrhage has little recurrence-prevention evidence.
+The label "Recurrence-prevention" is hyphenated in the release registry; the file name drops the hyphen as record_path() requires. The definition includes reducing severity of recurrence, but BCSOR:052 names only risk; there is no relation for severity reduction. The haemorrhage exemplar is gastrointestinal rather than traumatic, because trauma haemorrhage has little recurrence-prevention evidence.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

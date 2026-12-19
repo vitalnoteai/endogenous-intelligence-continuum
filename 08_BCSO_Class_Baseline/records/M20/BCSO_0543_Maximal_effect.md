@@ -16,17 +16,17 @@ links:
 # BCSO:0543 Maximal effect
 
 ## 1. Identity
-ID BCSO:0543, label Maximal effect, module M20 Pharmacodynamics & Modulation, frozen parent Information content entity.
-Frozen definition: "The largest response an agent can produce in a given system, the upper asymptote of its concentration-response curve (Emax)."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0543, label Maximal effect, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Information content entity.
+RC-3.0 definition: "The largest response an agent can produce in a given system, the upper asymptote of its concentration-response curve (Emax)."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
-An information content entity: a fitted value with a unit, a system of reference and an uncertainty. The frozen parent fits. The definition binds the value to a system twice over, in "in a given system" and in "its concentration-response curve", which is correct and is what keeps E_max from being read as a property of the drug. [authoring judgment]
+An information content entity: a fitted value with a unit, a system of reference and an uncertainty. The release parent fits. The definition binds the value to a system twice over, in "in a given system" and in "its concentration-response curve", which is correct and is what keeps E_max from being read as a property of the drug. [authoring judgment]
 
 ## 3. Scope and distinctions
 An instance is one fitted asymptote: the maximal rise in systemic vascular resistance obtainable with noradrenaline in a named preparation, the maximal analgesic effect of a partial agonist on a named scale.
 - Potency BCSO:0530 and Half-maximal effective concentration BCSO:0539: where on the concentration axis, not how high. The standing clinical error is to read "more potent" as "stronger"; this class is the quantity that "stronger" should mean [S1, high].
-- Efficacy BCSO:0521: the disposition. E_max is the system-filtered observable of it, so two agents of different efficacy can share an E_max in a high-reserve tissue and separate in a low-reserve one, which is why the frozen definition's "in a given system" cannot be dropped [S2, high].
+- Efficacy BCSO:0521: the disposition. E_max is the system-filtered observable of it, so two agents of different efficacy can share an E_max in a high-reserve tissue and separate in a low-reserve one, which is why the release definition's "in a given system" cannot be dropped [S2, high].
 - Capacity BCSO:0048 and Reserve capacity BCSO:0050: the system's own ceiling, which bounds every agent's maximum; a vasopressor cannot raise pressure beyond what the vasculature and the heart can generate.
 - Partial agonist BCSO:0528: defined by an E_max below the system maximum at full occupancy.
 - Receptor reserve (BCSO:0557, Tier 2): the reason an E_max is robust to partial target loss until the reserve is gone.

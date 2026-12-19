@@ -15,9 +15,9 @@ links:
 # BCSO:0289 Hazardous state
 
 ## 1. Identity
-ID BCSO:0289, label Hazardous state, module M19 Safety, Security & Adversarial Systems, frozen parent System state.
-Frozen definition: "A state in which exposure to a hazard, failed control, or unsafe configuration materially increases risk of harm."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0289, label Hazardous state, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent System state.
+RC-3.0 definition: "A state in which exposure to a hazard, failed control, or unsafe configuration materially increases risk of harm."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A time-indexed system state, picked out by its relation to risk: the state raises the probability or severity of harm compared with a declared reference state. Parent System state fits. [authoring judgment]
@@ -40,7 +40,7 @@ An instance names a focal system, a time or interval (A02), the route into the s
 - `system_ref`, `time` or interval (A02), `route` (exposure, failed control, unsafe configuration), `hazard_ref` or `control_ref`, `risk_increase` with uncertainty (A12), `severity`, `evidence[]` (observations, kept separate from the state, A03), `regime_flag` (whether a tipping point is near, A56).
 
 ## 6. Connections
-- is_a System state (frozen parent, M02).
+- is_a System state (release parent, M02).
 - has state variable (BCSOR:007) BCSO:0060 Safety margin: the distance in blood volume to the 30 to 40 percent range in which compensation commonly fails characterizes how hazardous the state is.
 - manifests as (BCSOR:028) BCSO:0095 Manifestation: shock index, lactate, base deficit, altered mental state, falling urine output.
 - has severity (BCSOR:037) BCSO:0126 Severity: graded, for example by ATLS class or shock index band.
@@ -113,10 +113,10 @@ If patients flagged in the state, by the declared route and threshold, had no hi
 - S4: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2).
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S6: CRASH-2 trial collaborators, 2010, Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial, Lancet 376(9734):23 to 32.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P016.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P016.
 
 ## 24. Known gaps and limitations
-"Materially increases risk" needs a profile-declared reference state and threshold; the frozen definition does not say against what the increase is measured. Finding: the class lacks a predicate of its own; there is no UBSRL "Hazardous" predicate between Viable and Decompensated, so the record binds P001 and P016 as consumers. Shock index bands come from a single large registry and are graded moderate.
+"Materially increases risk" needs a profile-declared reference state and threshold; the release definition does not say against what the increase is measured. Finding: the class lacks a predicate of its own; there is no UBSRL "Hazardous" predicate between Viable and Decompensated, so the record binds P001 and P016 as consumers. Shock index bands come from a single large registry and are graded moderate.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

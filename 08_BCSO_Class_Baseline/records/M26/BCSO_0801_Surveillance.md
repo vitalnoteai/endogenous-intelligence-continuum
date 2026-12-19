@@ -109,7 +109,7 @@ If populations covered by functioning surveillance detected outbreaks or harms n
 - S3: World Health Organization, 2005, International Health Regulations (2005), 3rd edition 2016, Article 6 (notification).
 - S4: Farrington CP, Andrews NJ, Beale AD and Catchpole MA, 1996, A statistical algorithm for the early detection of outbreaks of infectious disease, Journal of the Royal Statistical Society Series A 159(3):547 to 563.
 - S5: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P006, P017.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P006, P017.
 
 ## 24. Known gaps and limitations
 Release finding: the definition restricts surveillance to "health events", while its M27 subclasses (Evidence surveillance BCSO:0819, Post-deployment surveillance BCSO:0834) monitor evidence and intervention performance; the parent definition should read "events of interest" or the subclasses strain it. Feeds back to (BCSOR:014) is declared for regulatory entities; the target here is an intervention. Wanted link: BCSOR:105 BCSO:0808 Outbreak, Tier 3 (surveillance detects outbreaks, which trigger response). Wished relation: "detects / detected by" (monitoring process to the event or signal it finds). The exceedance formula is a generic form; Farrington's method (S4) uses a quasi-Poisson regression baseline, not this exact z-score.

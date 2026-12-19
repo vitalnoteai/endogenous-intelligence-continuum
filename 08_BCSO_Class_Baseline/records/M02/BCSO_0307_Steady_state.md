@@ -26,7 +26,7 @@ A state, time-indexed over an interval rather than an instant, since invariance 
 ## 3. Scope and distinctions
 An instance declares which variables are invariant, over what interval, within what tolerance, and under what input. A noradrenaline infusion held at a fixed rate reaches a steady plasma concentration within a few minutes, because its half-life is about 2 to 3 minutes [S1, moderate]. A patient in a stable shock state is also in a steady state: steadiness does not mean health (A08).
 - Normal functional state BCSO:0304: in-range function with reserve; a steady state may be far outside range.
-- Stabilization BCSO:0156: the transition into relative steadiness after deterioration.
+- Stabilized state BCSO:0156: the transition into relative steadiness after deterioration.
 - Settling point BCSO:0315: a steady state whose value emerges from opposing processes without any reference signal; this class says nothing about how the value is set.
 - Equilibrium in the thermodynamic sense: no flux. A physiological steady state is usually a non-equilibrium state held by continuous flux, which the definition allows explicitly.
 - Attractor BCSO:0500 (Tier 1): the limit set a stable steady state corresponds to in a model.

@@ -15,9 +15,9 @@ links:
 # BCSO:0114 Mechanism hypothesis
 
 ## 1. Identity
-ID BCSO:0114, label Mechanism hypothesis, module M08 Diagnostic Reasoning, frozen parent Hypothesis.
-Frozen definition: "A hypothesis proposing a causal process or structure responsible for observed findings or system behavior."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0114, label Mechanism hypothesis, module M08 Diagnostic Reasoning, RC-3.0 parent Hypothesis.
+RC-3.0 definition: "A hypothesis proposing a causal process or structure responsible for observed findings or system behavior."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity: a proposition whose content is a causal process or structure. It is about a Mechanism BCSO:0116 but is not one (A10). Parent Hypothesis fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance names a causal process and the findings it is proposed to explain: "
 - Inherited from Hypothesis BCSO:0113, plus `mechanism_ref` or mechanism description, `explained_findings[]`, `causal_assumptions[]` (A14), `predicted_response_to_intervention` (for P017 and P018), `expected_response_window`, `scale` (A53), `boundary_conditions[]`.
 
 ## 6. Connections
-- is_a Hypothesis BCSO:0113 (frozen parent).
+- is_a Hypothesis BCSO:0113 (release parent).
 - part of (BCSOR:001) BCSO:0115 Differential set: it competes with other hypotheses there.
 - depends on assumption (BCSOR:086) BCSO:0263 Identification assumption: the causal claim rests on declared assumptions (A14).
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: for example, "in a patient without spinal cord injury".
@@ -82,8 +82,8 @@ A mechanism hypothesis is a tuple m = (G_m, F_m, A_m, Y_m), where G_m is a causa
 A `MechanismHypothesis` object extending `Hypothesis`, with a pointer to a causal model, predicted findings and predicted intervention responses with time windows. RT05 evaluates P018 MechanismMatched before an intervention is admitted; RT08 (planner) reads the mechanism target; RT11 (monitor) evaluates P017 ReassessmentRequired when the observed response is compared with the prediction, and holds the reassessment obligation. [authoring judgment]
 
 ## 18. Predicate roles
-- P017 ReassessmentRequired(response, window, Profile): BCSO:0114 is named in its frozen source. The maintained mechanism hypothesis supplies the expected response and window; nonresponse, adverse or paradoxical response, or a response outside the window reopens the differential that holds this hypothesis.
-- P018 MechanismMatched(intervention, hypothesis, Profile): BCSO:0114 is named in its frozen source and is the `hypothesis` argument. The intervention target and rationale must be explicitly linked to a maintained mechanism hypothesis whose evidence meets the action threshold; proxy improvement alone does not satisfy it.
+- P017 ReassessmentRequired(response, window, Profile): BCSO:0114 is named in its release source. The maintained mechanism hypothesis supplies the expected response and window; nonresponse, adverse or paradoxical response, or a response outside the window reopens the differential that holds this hypothesis.
+- P018 MechanismMatched(intervention, hypothesis, Profile): BCSO:0114 is named in its release source and is the `hypothesis` argument. The intervention target and rationale must be explicitly linked to a maintained mechanism hypothesis whose evidence meets the action threshold; proxy improvement alone does not satisfy it.
 
 ## 19. Executable check
 `validate_mechanism_hypothesis(m)` requires a causal process, explained findings, declared assumptions, predicted responses and a response window. It refuses a hypothesis that names only a state label, refuses one with no declared assumptions (A14), and refuses to mark it confirmed on a proxy improvement such as pressure rising after vasopressor alone.

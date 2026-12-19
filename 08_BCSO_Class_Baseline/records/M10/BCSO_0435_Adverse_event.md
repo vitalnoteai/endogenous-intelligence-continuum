@@ -99,11 +99,11 @@ If recording only events judged drug-related at the time detected the same safet
 - A26 Audit reconstructability: events are reconstructable with time and exposure.
 
 ## 23. Source register
-- S1: BCSO-UBSRL RC-3.0 draft release, release_rc3/BCSO_classes_rc3_additions.csv, row BCSO:0435.
+- S1: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/source/class_additions.csv, row BCSO:0435.
 - S2: International Council for Harmonisation, 1994, ICH E2A: Clinical Safety Data Management: Definitions and Standards for Expedited Reporting, step 4 guideline.
 - S3: Smith MD and Maani CV, Norepinephrine, StatPearls, NCBI Bookshelf NBK537259, Treasure Island (FL): StatPearls Publishing; update year to confirm.
 - S4: Asfar P, Meziani F, Hamel JF et al., 2014, High versus low blood-pressure target in patients with septic shock, New England Journal of Medicine 370(17):1583 to 1593.
-- S5: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P017.
+- S5: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
 Release finding: the why_needed draft [S1, high] (raw input before causality judgment) is right, but no relation links an adverse event to the adverse effect it may become evidence for; BCSOR:029 evidence for has an information-entity domain, and the event is an occurrence. A relation "assessed as / assessment of" or a link through Causality assessment BCSO:0479 (Tier 2; wanted link: BCSOR:105 triggers BCSO:0479) would help. Safety signal BCSO:0816 (Tier 1, M27) is derived from aggregated adverse events; BCSOR:101 derived from runs from the signal, so the link belongs in that record. The ICH E2A definition refers to a patient or subject; "unit" generalizes it.

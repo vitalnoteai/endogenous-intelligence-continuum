@@ -16,9 +16,9 @@ links:
 # BCSO:0548 Occupancy
 
 ## 1. Identity
-ID BCSO:0548, label Occupancy, module M20 Pharmacodynamics & Modulation, frozen parent Quality.
-Frozen definition: "The fraction of a target population bound by a ligand at a given time; at equilibrium a function of ligand concentration relative to KD."
-Development record. RC-3.0 is a draft release; the frozen RC-2.2 core controls where the two meet.
+ID BCSO:0548, label Occupancy, module M20 Pharmacodynamics & Modulation, RC-3.0 parent Quality.
+RC-3.0 definition: "The fraction of a target population bound by a ligand at a given time; at equilibrium a function of ligand concentration relative to KD."
+Development record against the canonical RC-3.0 release; RC-2.2 is archived in archive/RC-2.2/.
 
 ## 2. Ontological category
 A quality of a target population at a time, expressed as a dimensionless fraction between 0 and 1. It is not a quality of the ligand: the same ligand concentration gives different occupancies at targets of different affinity, and the same target has one occupancy per ligand per instant. Parent Quality fits; the time index is essential (A02). [authoring judgment]
@@ -92,7 +92,7 @@ Single-site equilibrium (Langmuir, Clark): f_occ = C/(C + K_D), equivalently B/B
 An `Occupancy` state record `{ligand_ref, target_ref, site_ref, f_occ, uncertainty, t, equilibrium_assumed, C_site, C_source (measured|modelled), K_D, K_D_source, competitors[]}`, written as a time-indexed state and never as a property of the agent. RT04 (type and unit checker) enforces that f_occ is dimensionless and within 0 to 1 and that C_site and K_D share units (A43); RT05 (semantic validator) refuses an occupancy with no target population, no site and no time or equilibrium declaration, and refuses to carry a literature K_D into a new system without a transport declaration (A45); RT07 computes f_occ from the exposure model and recomputes it when a competitor is added; RT11 (monitor) raises a saturation flag when f_occ exceeds a declared ceiling, so that escalation past the flat part of the curve is visible as added exposure without added effect; RT03 records whether the value was measured or modelled, since the two have different provenance (A13-adjacent). [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names this class. Occupancy supplies the quantitative half of P018 MechanismMatched: a mechanism claim that an agent acts at a named target is testable only if the occupancy achievable at the exposure in use is stated, since an agent at 1 percent occupancy of its nominal target is not acting there in any useful sense [S8, high]. It also feeds P017 ReassessmentRequired, because a response that falls at unchanged computed occupancy points to the target population or its coupling rather than to exposure.
+No release predicate names this class. Occupancy supplies the quantitative half of P018 MechanismMatched: a mechanism claim that an agent acts at a named target is testable only if the occupancy achievable at the exposure in use is stated, since an agent at 1 percent occupancy of its nominal target is not acting there in any useful sense [S8, high]. It also feeds P017 ReassessmentRequired, because a response that falls at unchanged computed occupancy points to the target population or its coupling rather than to exposure.
 
 ## 19. Executable check
 `occupancy(C_site, K_D, competitors, nH)` returns f_occ with propagated uncertainty. It refuses to return a value when the target population is not declared, because a fraction needs a denominator; refuses an f_occ outside 0 to 1; refuses to treat a plasma concentration as a site concentration unless the record declares that substitution; refuses to apply the equilibrium form to a ligand whose half-life is shorter than the binding relaxation time constant, returning the kinetic form instead; and refuses to convert occupancy to a predicted response without a declared efficacy and receptor reserve.
@@ -120,7 +120,7 @@ If, in a system with a measured K_D and a measured site concentration, the bound
 - S5: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter and confounders of the heart-rate response (chapter and page not verified).
 - S6: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305.
 - S7: Arunlakshana O and Schild HO, 1959, Some quantitative uses of drug antagonists, British Journal of Pharmacology and Chemotherapy 14(1):48 to 58.
-- S8: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017 and P018.
+- S8: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017 and P018.
 
 ## 24. Known gaps and limitations
 Release finding: the definition's two halves describe different objects. "The fraction of a target population bound by a ligand at a given time" is a time-indexed state; "at equilibrium a function of ligand concentration relative to KD" is a model that holds only when binding is fast relative to concentration change. For short-lived agents such as noradrenaline the second clause is an approximation the record must flag rather than apply, and the class would be cleaner if the equilibrium clause were an attribute rather than part of the definition. Second finding: the parent is the upper-level Quality rather than a BCSO class, so nothing in the ontology states that occupancy is borne by a target population and bounded 0 to 1; the record carries that in fields 4 and 16 and BCSOR:117 to BCSO:0529 carries the bearer. Third: there is no relation in this release for "computed from a model" as distinct from BCSOR:101 derived from, so the difference between a measured and a modelled occupancy lives in an attribute, not in the graph. Wanted links: BCSOR:018 BCSO:0572 Target residence time, Tier 3 (which sets whether the equilibrium form may be used at all); BCSOR:027 BCSO:0563 Hill coefficient, Tier 3.

@@ -13,9 +13,9 @@ links:
 # BCSO:0043 Stability
 
 ## 1. Identity
-ID BCSO:0043, label Stability, module M03 Regulation & Control, frozen parent System quality.
-Frozen definition: "Property describing whether system trajectories remain bounded or return toward an admissible region following perturbation under stated conditions."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0043, label Stability, module M03 Regulation & Control, RC-3.0 parent System quality.
+RC-3.0 definition: "Property describing whether system trajectories remain bounded or return toward an admissible region following perturbation under stated conditions."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A system quality concerning dynamics after perturbation. Parent "System quality" is upper level. [authoring judgment]
@@ -34,7 +34,7 @@ A system quality concerning dynamics after perturbation. Parent "System quality"
 - `admissible_region`, `perturbation_class`, `conditions`, `kind` (local, global, bounded-input bounded-output), `margin`.
 
 ## 6. Connections
-- is_a System quality (frozen parent, upper level).
+- is_a System quality (release parent, upper level).
 - perturbed by (BCSOR:019) BCSO:0061 Perturbation: a small additional blood loss.
 - has boundary condition (BCSOR:066) BCSO:0020 Viability envelope: stability is assessed relative to it.
 - moderated by (BCSOR:027) BCSO:0227 Latency: longer loop delays reduce stability margin.
@@ -73,7 +73,7 @@ Lyapunov stability of an equilibrium x*: for every ε there is δ such that |x(0
 A computed property of a model at an operating point (RT07 adapters return eigenvalues or simulated responses as evidence). RT05 refuses a stability claim without stated conditions and perturbation class (A31) and refuses to extend a local stability result across a regime boundary (A56). [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Stability, though P009 Recovered includes stability-related sustainability terms through the M10 classes.
+Not warranted: no release predicate names Stability, though P009 Recovered includes stability-related sustainability terms through the M10 classes.
 
 ## 19. Executable check
 `stability(model, x_star, perturbation_class)` refuses without stated conditions and refuses global claims from a local linearization.

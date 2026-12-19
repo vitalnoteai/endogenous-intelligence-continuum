@@ -16,9 +16,9 @@ links:
 # BCSO:0196 Clinical documentation
 
 ## 1. Identity
-ID BCSO:0196, label Clinical documentation, module M12 Healthcare Lifecycle, frozen parent Information content entity.
-Frozen definition: "Authoritative or supporting record of clinical observations, reasoning, decisions, services, and outcomes."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0196, label Clinical documentation, module M12 Healthcare Lifecycle, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Authoritative or supporting record of clinical observations, reasoning, decisions, services, and outcomes."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact, typically composed of entries with authors and times. Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance needs content about observations, reasoning, decisions, services or 
 - `patient_ref`, `encounter_ref`, `type` (note, report, summary, record), `author`, `authored_at`, `refers_to_time`, `sections[]`, `status` (preliminary, final, amended, entered-in-error), `attester`, `version`, `amends_ref`, `authority_status` (authoritative or supporting).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: author, device, time, amendment chain.
 - performed by (BCSOR:054) BCSO:0172 Agent: the trauma team leader, the scribe nurse, the anaesthetist.
 - reviewed by (BCSOR:055) BCSO:0175 Human review: attending co-signature of a resident note.
@@ -82,7 +82,7 @@ Doc = ⟨patient, {e_i}⟩, each entry e_i = ⟨content, author, t_auth, t_ref, 
 Append-only entries in RT06 (event-sourced state store) with provenance; RT05 (semantic validator) checks author, time and status and distinguishes authoritative from supporting entries; amendments create new versions with a link to the old (A33, A35); RT12 replays what the record said at any decision time. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Clinical documentation; documentation supplies evidence items to P006 and inputs to P013 replay, but is not a predicate argument.
+Not warranted: no release predicate names Clinical documentation; documentation supplies evidence items to P006 and inputs to P013 replay, but is not a predicate argument.
 
 ## 19. Executable check
 `doc_entry_valid(e)` refuses an entry with no author or authoring time, refuses in-place edits of a final entry (amendments must append), and refuses to treat a preliminary or entered-in-error entry as authoritative.
@@ -106,7 +106,7 @@ If documentation with enforced provenance and append-only amendment did not impr
 - S3: Tsou AY et al., 2017, Safe practices for copy and paste in the EHR: systematic review, recommendations, and novel model for health IT collaboration, Applied Clinical Informatics 8(1):12 to 34.
 
 ## 24. Known gaps and limitations
-The frozen definition joins "authoritative or supporting" without saying who decides authority; this record makes it an explicit attribute. Many systems lack separate authored and refers-to times. CPT time rules change between editions and must be confirmed.
+The release definition joins "authoritative or supporting" without saying who decides authority; this record makes it an explicit attribute. Many systems lack separate authored and refers-to times. CPT time rules change between editions and must be confirmed.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

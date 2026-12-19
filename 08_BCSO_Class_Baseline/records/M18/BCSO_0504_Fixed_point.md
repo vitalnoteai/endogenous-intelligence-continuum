@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0504, label Fixed point, module M18 Multiscale, Network & Regime Dynamics, release parent BCSO:0500 Attractor, tier 2.
 Release definition (RC-3.0 draft): "An attractor or other invariant state at which all state variables have zero rate of change under the modeled dynamics."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 An information content entity: a point in the state space of a model, found by solving f(x) = 0, inheriting the model-object reading recorded for Attractor BCSO:0500. The physical state a stable fixed point describes is a system state and is held separately; a patient does not contain a fixed point, a model of the patient does. [authoring judgment]

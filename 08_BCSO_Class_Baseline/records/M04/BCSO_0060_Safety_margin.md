@@ -13,9 +13,9 @@ links:
 # BCSO:0060 Safety margin
 
 ## 1. Identity
-ID BCSO:0060, label Safety margin, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Distance between current state or load and a declared unsafe or nonviable boundary."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0060, label Safety margin, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Distance between current state or load and a declared unsafe or nonviable boundary."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relational quality: a distance in state space between a current state and a declared boundary. Parent Quality fits. [authoring judgment]
@@ -35,7 +35,7 @@ A relational quality: a distance in state space between a current state and a de
 - `state_ref` or `load_ref`, `boundary_ref`, `metric`, `value` with unit, `uncertainty` (A12), `trend`, `time`, `regime_note` (A56, whether the edge is a tipping point).
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0020 Viability envelope: the margin to critical oxygen delivery is measured to the envelope edge.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: both the current delivery and the critical threshold are uncertain.
 - has trend (BCSOR:072) BCSO:0223 Trend: a margin falling over minutes signals ongoing loss.
@@ -78,7 +78,7 @@ m(t) = d(x(t), ∂K), the distance from state x(t) to the boundary ∂K of envel
 A derived value computed by RT05 (semantic validator) from the state in RT06 (event-sourced state store) and the envelope; RT11 (monitor) raises an obligation when margin or its trend crosses a profile threshold; RT09 (assurance kernel) refuses actions whose expected effect leaves a margin below the profile minimum, and refuses to treat an UNKNOWN margin as adequate. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Safety margin. It is a continuous companion to the WithinViabilityEnvelope term of P001 Viable, and a falling margin is one form of AdverseSustainabilityTrend in P003 [S7, high]. [authoring judgment]
+No release predicate names Safety margin. It is a continuous companion to the WithinViabilityEnvelope term of P001 Viable, and a falling margin is one form of AdverseSustainabilityTrend in P003 [S7, high]. [authoring judgment]
 
 ## 19. Executable check
 `margin(state, boundary, metric)` refuses a margin with no declared boundary, no uncertainty, incompatible units, or a missing input treated as a large margin.
@@ -102,10 +102,10 @@ If patients with smaller computed margins cross the boundary no more often or so
 - S4: Mutschler M et al., 2013, The Shock Index revisited: a fast guide to transfusion requirement? A retrospective analysis on 21,853 patients derived from the TraumaRegister DGU, Critical Care 17(4):R172.
 - S5: Rossaint R et al., 2023, The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition, Critical Care 27:80.
 - S6: Diamond J, 2002, Quantitative evolutionary design, Journal of Physiology 542(Pt 2):337-345, doi:10.1113/jphysiol.2002.018366; safety factor defined as capacity/load, about 1.2 to 10 for most engineered and biological components; verified 2026-12-18.
-- S7: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001 and P003.
+- S7: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001 and P003.
 
 ## 24. Known gaps and limitations
-The critical oxygen delivery value is population- and method-dependent and graded low. The frozen definition allows margins from state or from load, which need different metrics; a profile must declare which.
+The critical oxygen delivery value is population- and method-dependent and graded low. The release definition allows margins from state or from load, which need different metrics; a profile must declare which.
 Source check 2026-12-18: S2 (Ronco 1993) group means are 3.8 and 4.5 mL/kg/min, so DO2_crit is now stated as 3.8 to 4.5 and the margin as three- to fourfold; S6 (Diamond 2002) defines the safety factor as capacity/load and its 1.2-10 range covers engineered and biological components, grade raised to moderate.
 
 ## 25. Status and claim maturity

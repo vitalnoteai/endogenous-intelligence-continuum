@@ -14,9 +14,9 @@ links:
 # BCSO:0180 Requirement
 
 ## 1. Identity
-ID BCSO:0180, label Requirement, module M11 Governance & Workflow, frozen parent Information content entity.
-Frozen definition: "Condition that a system, process, action, or record must satisfy."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0180, label Requirement, module M11 Governance & Workflow, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Condition that a system, process, action, or record must satisfy."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A normative information content entity stating a condition over a subject (system, process, action or record). Parent Information content entity fits. [authoring judgment]
@@ -38,7 +38,7 @@ An instance is one verifiable condition on a named subject: "every red cell unit
 - `req_id`, `version`, `subject_class`, `condition` (machine-evaluable expression), `force` (shall, should), `verification_method` (inspection, analysis, test, demonstration), `source_ref`, `policy_ref`, `context_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - governed by (BCSOR:059) BCSO:0179 Policy: the bedside identity check belongs to the transfusion policy.
 - has boundary condition (BCSOR:066) BCSO:0011 System context: the requirement applies to in-hospital transfusion, not to field transfusion by prehospital teams with a separate protocol.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: derived from a national guideline, approved by the transfusion committee.
@@ -79,7 +79,7 @@ Not warranted: a requirement as a class carries no numeric parameter; the number
 A `Requirement` object with a machine-evaluable condition, resolved by RT03 and evaluated by RT05 (semantic validator) on each subject instance. RT13 exports requirement conditions as properties for model checking and property-based testing; RT11 raises an obligation when a subject fails a "shall" requirement. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Requirement in its source basis. P001 Viable reads HardInvariantsSatisfied, which ranges over the Safety invariant subclass; P008 ObligationsResolved and P012 MappingEntitled range over the Validation obligation subclass. Requirement is therefore an indirect input through its subclasses [S3, high].
+No release predicate names Requirement in its source basis. P001 Viable reads HardInvariantsSatisfied, which ranges over the Safety invariant subclass; P008 ObligationsResolved and P012 MappingEntitled range over the Validation obligation subclass. Requirement is therefore an indirect input through its subclasses [S3, high].
 
 ## 19. Executable check
 `evaluate_requirement(req, subject)` returns TRUE, FALSE or UNKNOWN. It refuses a requirement whose condition is not machine-evaluable, refuses a requirement with no verification method, refuses evaluation of a subject whose class is not the requirement's subject class, and returns UNKNOWN, never TRUE, when an input to the condition is missing.
@@ -100,10 +100,10 @@ If requirements meeting this record's form (subject, evaluable condition, verifi
 ## 23. Source register
 - S1: ISO/IEC/IEEE 29148:2018, Systems and software engineering: Life cycle processes: Requirements engineering.
 - S2: Robinson S et al., 2018, The administration of blood components: a British Society for Haematology guideline, Transfusion Medicine 28(1):3 to 21.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P001, P008, P012.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P001, P008, P012.
 
 ## 24. Known gaps and limitations
-The frozen definition does not require verifiability, but A34 and A60 make unverifiable requirements unusable in a computable profile; this record adds verifiability as a necessary condition for profile use. No BCSOR relation expresses "satisfies" or "violates" between a subject and a requirement; satisfaction is held as an evaluation result instead of a graph edge.
+The release definition does not require verifiability, but A34 and A60 make unverifiable requirements unusable in a computable profile; this record adds verifiability as a necessary condition for profile use. No BCSOR relation expresses "satisfies" or "violates" between a subject and a requirement; satisfaction is held as an evaluation result instead of a graph edge.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

@@ -15,9 +15,9 @@ links:
 # BCSO:0300 Safety case
 
 ## 1. Identity
-ID BCSO:0300, label Safety case, module M19 Safety, Security & Adversarial Systems, frozen parent Information content entity.
-Frozen definition: "A structured, evidence-backed argument that a system or intervention is acceptably safe for a declared scope, context, and set of hazards."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0300, label Safety case, module M19 Safety, Security & Adversarial Systems, RC-3.0 parent Information content entity.
+RC-3.0 definition: "A structured, evidence-backed argument that a system or intervention is acceptably safe for a declared scope, context, and set of hazards."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: an argument (claims, sub-claims, reasoning) connected to evidence. Parent Information content entity fits. [authoring judgment]
@@ -39,7 +39,7 @@ An instance names the system or intervention, the top-level safety claim, the sc
 - `subject_ref` (system or intervention), `version` (A35), `top_claim`, `scope`, `context`, `hazard_set_ref`, `argument` (claims, strategies, assumptions, justifications), `evidence[]` with provenance (A13), `residual_risk`, `defeaters[]` and counterexamples (A30), `reviewer_ref`, `review_date`, `validity_limits` (A31).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: test reports, validation studies and incident data, each with origin and date.
 - reviewed by (BCSOR:055) BCSO:0175 Human review: the clinical safety officer, independent assessor or regulator.
 - has boundary condition (BCSOR:066) BCSO:0213 Boundary condition: the case holds for adult emergency department use, not paediatrics; for the deployed version, not the next.
@@ -48,7 +48,7 @@ An instance names the system or intervention, the top-level safety claim, the sc
 - Incoming: Rollback BCSO:0298 is supported by it; governed deployments and high-consequence interventions link to it through BCSOR:100.
 
 ## 7. Domain profile bindings
-Systems and software assurance profile: ISO/IEC/IEEE 15026-2 "assurance case" (claims, arguments and evidence) is a close match, of which a safety case is the safety-specific instance [S1, moderate]. UK defence standard Def Stan 00-56 defines a safety case as a structured argument, supported by a body of evidence, that a system is safe for a given application in a given environment, which matches the frozen definition closely [S2, moderate].
+Systems and software assurance profile: ISO/IEC/IEEE 15026-2 "assurance case" (claims, arguments and evidence) is a close match, of which a safety case is the safety-specific instance [S1, moderate]. UK defence standard Def Stan 00-56 defines a safety case as a structured argument, supported by a body of evidence, that a system is safe for a given application in a given environment, which matches the release definition closely [S2, moderate].
 
 ## 8. Physiological exemplar
 No physiological structure argues for safety, so the honest instance is clinical-practice. Under the UK standards DCB0129 and DCB0160, the manufacturer and the deploying hospital of a clinical decision support system each keep a hazard log and a clinical safety case report signed by a clinical safety officer, arguing that clinical risks are reduced as low as reasonably practicable for the declared use [S3, moderate]. For a massive-haemorrhage decision aid in the emergency department, the case would argue against hazards such as a missed shock signal, including a requirement that effort is not inferred from heart rate alone [authoring judgment].
@@ -81,7 +81,7 @@ Not warranted: safety cases have no numeric parameters of their own; residual-ri
 A versioned `SafetyCase` graph stored with provenance (A35). RT09 (assurance kernel) checks that a high-consequence deployment or action has a current, reviewed case whose scope covers the context, and blocks optimization claims otherwise (A57). RT05 (semantic validator) refuses a case with unaddressed declared hazards or claims without evidence paths, and treats evidence that fails P006 as no support. RT11 (monitor) reopens the case when an incident counterexample is recorded. [authoring judgment]
 
 ## 18. Predicate roles
-- P006 EvidenceSufficient(E, Use, Profile): each evidence node in the case must satisfy P006 for the use the case supports; a case whose evidence fails P006 does not support its claim [S6, high]. No frozen predicate names this class. [authoring judgment]
+- P006 EvidenceSufficient(E, Use, Profile): each evidence node in the case must satisfy P006 for the use the case supports; a case whose evidence fails P006 does not support its claim [S6, high]. No release predicate names this class. [authoring judgment]
 
 ## 19. Executable check
 `safety_case_valid(sc, context)` refuses a case with no declared scope or hazard set, with a declared hazard that no claim addresses, with a claim that has no path to evidence, with no independent review, or used in a context outside its boundary conditions. Open defeaters return UNKNOWN validity, not valid.
@@ -108,7 +108,7 @@ If a deployment covered by a valid, reviewed safety case suffered harms from a d
 - S3: NHS England (formerly NHS Digital), DCB0129 Clinical Risk Management: its Application in the Manufacture of Health IT Systems, and DCB0160 Clinical Risk Management: its Application in the Deployment and Use of Health IT Systems (version and clause to confirm).
 - S4: Haddon-Cave C, 2009, The Nimrod Review: an independent review into the broader issues surrounding the loss of the RAF Nimrod MR2 aircraft XV230 in Afghanistan in 2006, HC 1025, The Stationery Office (chapter to confirm).
 - S5: Kelly T and Weaver R, 2004, The Goal Structuring Notation: a safety argument notation, Proceedings of the Dependable Systems and Networks 2004 Workshop on Assurance Cases.
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006.
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006.
 
 ## 24. Known gaps and limitations
 Finding: BCSOR has no relation from a safety case to the hazards it addresses ("addresses hazard") or to the evidence it uses ("supported by evidence"); BCSOR:029 evidence for runs from evidence to proposition, so the case's internal structure is carried in attributes. Finding: no UBSRL predicate evaluates a safety case as a whole (a "SafetyCaseValid" would sit beside P006 and P012). The heart-rate requirement in the exemplar is an authoring illustration drawn from the M05 case-test finding.

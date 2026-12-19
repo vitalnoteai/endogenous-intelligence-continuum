@@ -18,7 +18,7 @@ links:
 ## 1. Identity
 ID BCSO:0880, label Thermodynamic equilibrium, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0307 Steady state, tier 3.
 Release definition (RC-3.0 draft): "A steady state with zero net flux of every conserved quantity and no net free-energy dissipation, satisfying detailed balance."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A system state: the limiting state in which all net fluxes and driving forces vanish. Parent Steady state BCSO:0307 fits as the genus (time-invariant variables), with the differentiae that distinguish equilibrium from the dissipative steady states that living systems occupy. [authoring judgment]

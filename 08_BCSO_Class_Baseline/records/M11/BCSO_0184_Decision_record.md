@@ -16,9 +16,9 @@ links:
 # BCSO:0184 Decision record
 
 ## 1. Identity
-ID BCSO:0184, label Decision record, module M11 Governance & Workflow, frozen parent Information content entity.
-Frozen definition: "Record containing the decision, alternatives, evidence, uncertainty, rationale, authority, and outcome- monitoring obligation."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0184, label Decision record, module M11 Governance & Workflow, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Record containing the decision, alternatives, evidence, uncertainty, rationale, authority, and outcome-monitoring obligation."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information content entity documenting one decision. Parent Information content entity fits. It is about a decision process, not the process itself. [authoring judgment]
@@ -41,7 +41,7 @@ An instance records one decision with its seven required elements. Examples: "Ac
 - `decision`, `decided_at` (A02), `alternatives[]` with reasons for rejection, `evidence_set_ref`, `uncertainty`, `rationale`, `authority_ref`, `decider_ref`, `objective_refs[]`, `decision_rule_ref` with version (if any), `monitoring_obligation` with criteria, deadline and owner, `versions` (policy, model, profile).
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - justified by (BCSOR:040) BCSO:0101 Evidence set: the vital signs, FAST result and mechanism at decision time.
 - has uncertainty (BCSOR:032) BCSO:0104 Uncertainty: bleeding source unknown; pelvic contribution not excluded.
 - authorized by (BCSOR:053) BCSO:0174 Authority: the team leader's protocol-activation authority.
@@ -84,7 +84,7 @@ A tuple Δ = (d, t, A, E, U, ρ, α, M) with chosen option d ∈ A, the alternat
 A `DecisionRecord` entity written by RT10 at the moment an action is executed or deliberately withheld, appended to the RT06 log. RT11 opens the monitoring obligation and tracks it to closure; RT12 replays the decision from its evidence references and versions. RT05 refuses records missing any required element unless the element is explicitly UNKNOWN. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Decision record in its source basis. Its monitoring obligation is input to P008 ObligationsResolved; its evidence references are the E argument of P006 EvidenceSufficient; its version references are read by P014 VersionClosed [S4, high].
+No release predicate names Decision record in its source basis. Its monitoring obligation is input to P008 ObligationsResolved; its evidence references are the E argument of P006 EvidenceSufficient; its version references are read by P014 VersionClosed [S4, high].
 
 ## 19. Executable check
 `record_decision(record)` refuses a record with no alternatives, refuses a record with no authority or no monitoring obligation, refuses evidence references that do not resolve, refuses a missing uncertainty field (it must be filled or explicitly UNKNOWN), and refuses edits after creation except as a linked amendment.
@@ -107,10 +107,10 @@ If retrospective reviewers reached the same conclusions about decision quality f
 - S1: Alonso-Coello P et al., 2016, GRADE Evidence to Decision (EtD) frameworks: a systematic and transparent approach to making well informed healthcare choices. 1: Introduction, BMJ 353:i2016.
 - S2: Nunez TC et al., 2009, Early prediction of massive transfusion in trauma: simple as ABC (assessment of blood consumption)?, Journal of Trauma 66(2):346 to 352.
 - S3: Tyree J and Akerman A, 2005, Architecture decisions: demystifying architecture, IEEE Software 22(2):19 to 27.
-- S4: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P006, P008, P014.
+- S4: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P006, P008, P014.
 
 ## 24. Known gaps and limitations
-The frozen definition contains a spacing typo ("outcome- monitoring"), quoted verbatim. It lists seven elements but not the objective, which A51 requires of a normative recommendation; this record adds objective references through the rationale. There is no BCSOR relation "has alternative"; alternatives are held as an attribute. The ABC score is a prediction tool with moderate accuracy in its derivation and validation cohorts, so its use in the exemplar does not imply it is sufficient alone.
+RC-3.0 C087 corrected the broken hyphenation ("outcome- monitoring") in the definition, with no other wording change. It lists seven elements but not the objective, which A51 requires of a normative recommendation; this record adds objective references through the rationale. There is no BCSOR relation "has alternative"; alternatives are held as an attribute. The ABC score is a prediction tool with moderate accuracy in its derivation and validation cohorts, so its use in the exemplar does not imply it is sufficient alone.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

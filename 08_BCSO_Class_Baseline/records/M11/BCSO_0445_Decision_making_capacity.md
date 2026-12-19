@@ -107,7 +107,7 @@ If independent assessors applying the four abilities to the same patient, decisi
 - S3: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, chapter 3 Shock, classes of haemorrhage table (page to confirm).
 - S4: Raymont V et al., 2004, Prevalence of mental incapacity in medical inpatients and associated risk factors: cross-sectional study, Lancet 364(9443):1421 to 1427.
 - S5: Grisso T and Appelbaum PS, 1998, Assessing Competence to Consent to Treatment: A Guide for Physicians and Other Health Professionals, Oxford University Press (MacCAT-T scoring, page to confirm).
-- S6: BCSO-UBSRL RC-3.0 draft release, release_rc3/UBSRL_predicates_rc3.csv, P007, P016.
+- S6: BCSO-UBSRL RC-3.0 draft release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P007, P016.
 
 ## 24. Known gaps and limitations
 The four-ability model (Appelbaum) and the statutory test (understand, retain, weigh, communicate) differ slightly; the definition follows Appelbaum and omits "retain". No relation links capacity to its bearer agent directly; the bearer is held as an attribute. No relation expresses "decision passes to surrogate when capacity is lost"; wished relation: "substituted by". Wanted link: BCSOR:115 BCSO:0448 Advance directive, Tier 2 (gates: loss of capacity activates a directive made while capable).

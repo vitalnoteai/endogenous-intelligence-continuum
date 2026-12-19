@@ -13,9 +13,9 @@ links:
 # BCSO:0054 Utilization
 
 ## 1. Identity
-ID BCSO:0054, label Utilization, module M04 Resource, Capacity & Reserve, frozen parent Quality.
-Frozen definition: "Fraction or degree of a defined capacity or resource pool being used over a stated interval."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0054, label Utilization, module M04 Resource, Capacity & Reserve, RC-3.0 parent Quality.
+RC-3.0 definition: "Fraction or degree of a defined capacity or resource pool being used over a stated interval."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A relational quality: a ratio between a usage and a declared capacity or pool, over an interval. Parent Quality fits. [authoring judgment]
@@ -35,7 +35,7 @@ A relational quality: a ratio between a usage and a declared capacity or pool, o
 - `denominator_ref` (capacity or pool), `usage`, `interval` (A02), `value` (dimensionless, 0 to 1 for capacity), `method`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - has boundary condition (BCSOR:066) BCSO:0230 Observation window: mean utilization over an hour can hide minutes at saturation.
 - contributes to (BCSOR:025) BCSO:0072 Saturation: oxygen extraction near its maximum is extraction saturation.
 - has scale (BCSOR:080) BCSO:0243 Measurement scale: ratio scale, dimensionless.
@@ -77,7 +77,7 @@ Server utilization in a queueing system, where mean wait grows as 1/(1 − ρ) [
 A derived dimensionless value computed by RT05 (semantic validator) from usage and a referenced capacity, with the window recorded; RT04 (type and unit checker) refuses a ratio of incompatible quantities; RT11 (monitor) flags sustained high utilization. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names Utilization; high utilization feeds P003 only through effort and reserve, which are bound elsewhere.
+Not warranted: no release predicate names Utilization; high utilization feeds P003 only through effort and reserve, which are bound elsewhere.
 
 ## 19. Executable check
 `utilization(usage, denominator, window)` refuses a missing window, a denominator of zero or unknown, incompatible units, and a value above one against a declared hard capacity.

@@ -17,7 +17,7 @@ links:
 ## 1. Identity
 ID BCSO:0861, label Conserved quantity, module M28 Physical, Chemical & Information Foundations, release parent BCSO:0240 Quantity kind, tier 2.
 Release definition (RC-3.0 draft): "A quantity whose total within an isolated system is invariant over time, changing in an open system only through boundary exchange."
-Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their frozen meaning.
+Development record. The RC-3.0 draft definition controls; RC-2.2 classes it links to keep their release meaning.
 
 ## 2. Ontological category
 A quantity kind with an invariance property. Parent Quantity kind fits. Conservation is a property of the kind (energy, charge, mass of each element) under declared physics, not of a particular measurement. [authoring judgment]

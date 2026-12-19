@@ -16,9 +16,9 @@ links:
 # BCSO:0179 Policy
 
 ## 1. Identity
-ID BCSO:0179, label Policy, module M11 Governance & Workflow, frozen parent Information content entity.
-Frozen definition: "Normative rule or set of rules governing permissible action, priority, access, or required process."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0179, label Policy, module M11 Governance & Workflow, RC-3.0 parent Information content entity.
+RC-3.0 definition: "Normative rule or set of rules governing which action, priority, access, or process is permitted, forbidden, or required, and under which decision rules and decision policies operate."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A normative information content entity: it says what may, must or must not be done, by whom and in what order. Parent Information content entity fits. [authoring judgment]
@@ -26,8 +26,8 @@ A normative information content entity: it says what may, must or must not be do
 ## 3. Scope and distinctions
 An instance is a versioned rule or rule set: a hospital massive transfusion protocol, a blood-release policy, an access-control policy for the electronic record, a policy that AI-generated findings require radiologist confirmation.
 - Requirement BCSO:0180: a single condition that must be satisfied. A policy is usually a set of requirements plus priorities and scope. Test: does it contain priorities or role assignments as well as conditions?
-- Decision rule BCSO:0273 (M17): maps evidence and state to a recommended choice. Test: does it recommend what is best, or govern what is permitted?
-- Decision policy BCSO:0274 (M17): a strategy over sequential decisions in the decision-theoretic sense; the word "policy" there is a control-theory term.
+- Decision rule BCSO:0273 (M17): maps evidence and state to a recommended choice for a single decision, without permitting or forbidding it. Test: does it recommend what is best, or govern what is permitted?
+- Decision policy BCSO:0274 (M17): a strategy that selects among permitted actions over sequential decisions; the word "policy" there is a control-theory term. Both classes operate under a Policy in the sense of this class.
 - Coverage rule BCSO:0200 (M12): a subclass of Policy for payer coverage.
 - Authority BCSO:0174: a grant to a holder that a policy confers.
 
@@ -41,14 +41,14 @@ An instance is a versioned rule or rule set: a hospital massive transfusion prot
 - `policy_id`, `version`, `issuer_ref`, `authority_ref`, `scope`, `rules[]` (requirements), `priorities` among rules and objectives (A38), `effective_from`, `superseded_at`, `objective_refs[]`, `risk_tolerance_ref`.
 
 ## 6. Connections
-- is_a Information content entity (frozen parent, upper level).
+- is_a Information content entity (release parent, upper level).
 - has part (BCSOR:001) BCSO:0180 Requirement: "two patient identifiers checked at the bedside" is one requirement of the transfusion policy.
 - has objective (BCSOR:088) BCSO:0266 Objective: get blood to the bleeding patient fast while preventing ABO-incompatible transfusion.
 - authorized by (BCSOR:053) BCSO:0174 Authority: the hospital transfusion committee's mandate.
 - has provenance (BCSOR:031) BCSO:0109 Provenance record: version history, approvers, evidence cited.
 - valid in domain profile (BCSOR:068) BCSO:0209 Domain profile: adult trauma care in a given institution.
 - has risk tolerance (BCSOR:092) BCSO:0272 Risk tolerance: accepting uncrossmatched group O release under emergency conditions.
-- Incoming: Agent BCSO:0172 is constrained by it; Role BCSO:0173, Authority BCSO:0174, Human review BCSO:0175, Handoff BCSO:0178, Requirement BCSO:0180, Safety invariant BCSO:0181, Audit trail BCSO:0182 and Permission gate BCSO:0183 are governed by it; Target state BCSO:0018 and Objective BCSO:0266 point to it as well.
+- Incoming: Agent BCSO:0172 is constrained by it; Role BCSO:0173, Authority BCSO:0174, Human review BCSO:0175, Handoff BCSO:0178, Requirement BCSO:0180, Safety invariant BCSO:0181, Audit trail BCSO:0182 and Permission gate BCSO:0183 are governed by it; Target state BCSO:0018 and Objective BCSO:0266 point to it as well; Decision rule BCSO:0273 and Decision policy BCSO:0274 operate under it.
 
 ## 7. Domain profile bindings
 In an access-control profile, OASIS XACML 3.0 Policy and PolicySet are clean structural matches for machine-executable policies [S1, high]. Mapping kind: structural; XACML covers access decisions, not clinical priority rules.
@@ -84,7 +84,7 @@ Not warranted: a policy's numeric content (ratios, thresholds) belongs to the sp
 A versioned `Policy` object resolved by RT03 (ontology and profile resolver). RT09 (assurance kernel) evaluates admissibility against the version in force; RT05 (semantic validator) refuses a policy set whose rules conflict with no declared priority; RT12 replays decisions against the policy version recorded at the time; RT13 can export the rules for model checking. [authoring judgment]
 
 ## 18. Predicate roles
-No frozen predicate names Policy in its source basis. P007 ActionAdmissible evaluates its safety and authority terms against policy; P008 ObligationsResolved accepts cancellation "by authorized policy"; P014 VersionClosed requires the policy version to be resolvable [S3, high].
+No release predicate names Policy in its source basis. P007 ActionAdmissible evaluates its safety and authority terms against policy; P008 ObligationsResolved accepts cancellation "by authorized policy"; P014 VersionClosed requires the policy version to be resolvable [S3, high].
 
 ## 19. Executable check
 `load_policy(policy)` refuses a policy with no version, no issuer or no scope; refuses a policy set in which two rules give conflicting decisions for the same request with no declared priority or combining rule; and refuses a decision trace that references a policy version not in the registry.
@@ -107,10 +107,10 @@ If decisions made under explicit, versioned policies were no more reproducible o
 ## 23. Source register
 - S1: OASIS, 2013, eXtensible Access Control Markup Language (XACML) Version 3.0, OASIS Standard, 22 January 2013.
 - S2: Holcomb JB et al. (PROPPR Study Group), 2015, Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial, JAMA 313(5):471 to 482.
-- S3: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P007, P008, P014.
+- S3: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P007, P008, P014.
 
 ## 24. Known gaps and limitations
-Finding for the frozen core: Policy (normative governance), Decision rule BCSO:0273 and Decision policy BCSO:0274 overlap in name and partly in content; the frozen core gives no criterion to separate them, and this record uses "governs what is permitted" versus "recommends what is best". BCSOR:092 has risk tolerance is used because the relation's domain explicitly includes policy.
+RC-3.0 C064 separated the three classes in the release: Policy permits, forbids or requires and governs the decision rules and decision policies used in its scope, Decision rule recommends for a single decision without authorizing it, and Decision policy selects among permitted actions over a series, so the criterion this record had to supply is now stated in the definitions. BCSOR:092 has risk tolerance is used because the relation's domain explicitly includes policy.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

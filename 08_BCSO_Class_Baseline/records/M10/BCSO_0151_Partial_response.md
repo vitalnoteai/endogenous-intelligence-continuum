@@ -14,9 +14,9 @@ links:
 # BCSO:0151 Partial response
 
 ## 1. Identity
-ID BCSO:0151, label Partial response, module M10 Response, Recovery & Prevention, frozen parent Outcome assessment.
-Frozen definition: "An assessment that some but not all prespecified response criteria were met within the relevant interval."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0151, label Partial response, module M10 Response, Recovery & Prevention, RC-3.0 parent Outcome assessment.
+RC-3.0 definition: "An assessment that some but not all prespecified response criteria were met within the relevant interval."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 An information artifact: a judgment over a set of criteria, recording which were met and which were not. Parent Outcome assessment fits. [authoring judgment]
@@ -37,7 +37,7 @@ An instance requires at least two prespecified criteria, at least one met and at
 - `intervention_ref`, `criteria[]` each with status met, unmet or unknown, `window`, `exposure_adequacy`, `assessed_at` (A02), `pattern` (which domains responded).
 
 ## 6. Connections
-- is_a Outcome assessment BCSO:0234 (frozen parent, M02).
+- is_a Outcome assessment BCSO:0234 (release parent, M02).
 - constrained by (BCSOR:018) BCSO:0166 Response criterion: the set of criteria (pressure, heart rate, lactate, urine output).
 - has boundary condition (BCSOR:066) BCSO:0230 Observation window.
 - updates belief in (BCSOR:034) BCSO:0115 Differential set: pressure up but lactate not clearing suggests ongoing occult hypoperfusion or a second process (A09).
@@ -101,11 +101,11 @@ If patients classed as partial responders had the same subsequent course as full
 - S2: Eisenhauer EA et al., 2009, New response evaluation criteria in solid tumours: revised RECIST guideline (version 1.1), European Journal of Cancer 45(2):228 to 247.
 - S3: Spahn DR et al., 2019, The European guideline on management of major bleeding and coagulopathy following trauma: fifth edition, Critical Care 23:98.
 - S4: Singer M et al., 2016, The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3), JAMA 315(8).
-- S5: BCSO-UBSRL RC-2.2 frozen release, Runtime_components_informative_v2.2.csv (informative, non-normative).
-- S6: BCSO-UBSRL RC-2.2 frozen release, UBSRL_predicates_v2.2.csv, P017.
+- S5: BCSO-UBSRL RC-2.2 RC-3.0 release, Runtime_components_informative_v2.2.csv (informative, non-normative).
+- S6: BCSO-UBSRL RC-2.2 RC-3.0 release, UBSRL_predicates_v3.0.csv, P017.
 
 ## 24. Known gaps and limitations
-Frozen-core finding: the definition ("some but not all criteria") excludes the common graded usage where partial response is an intermediate level of one criterion (RECIST, many drug-response scales). Profiles using graded scales must map their category onto this class explicitly. P017 does not list partial response as a trigger. The lactate threshold is borrowed from Sepsis-3 as a flag only.
+Release finding (inherited from RC-2.2): the definition ("some but not all criteria") excludes the common graded usage where partial response is an intermediate level of one criterion (RECIST, many drug-response scales). Profiles using graded scales must map their category onto this class explicitly. P017 does not list partial response as a trigger. The lactate threshold is borrowed from Sepsis-3 as a flag only.
 
 ## 25. Status and claim maturity
 Draft, 2026-12-18, template v0.3. CM0: coherent specification only, not independently reviewed or tested.

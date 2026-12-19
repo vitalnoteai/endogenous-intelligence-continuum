@@ -4,7 +4,7 @@ label: Compensatory mechanism
 module: M05
 parent: Mechanism
 constraints: A05, A10, A14
-predicates: none
+predicates: P002
 links:
   - BCSOR:024 BCSO:0065 | causes: the mechanism produces the compensation, under a declared physiological model
   - BCSOR:001 BCSO:0029 | has part: the baroreflex mechanism includes its sensors
@@ -14,9 +14,9 @@ links:
 # BCSO:0066 Compensatory mechanism
 
 ## 1. Identity
-ID BCSO:0066, label Compensatory mechanism, module M05 Stress, Adaptation & Compensation, frozen parent Mechanism.
-Frozen definition: "A causal process by which compensation is produced."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0066, label Compensatory mechanism, module M05 Stress, Adaptation & Compensation, RC-3.0 parent Mechanism.
+RC-3.0 definition: "A causal process by which compensation is produced."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A mechanism: a causal structure of parts and operations (sensor, controller, effector) that produces compensation. Parent Mechanism fits. [authoring judgment]
@@ -35,7 +35,7 @@ A mechanism: a causal structure of parts and operations (sensor, controller, eff
 - `name`, `parts[]` (sensors, controller, effectors), `latency`, `gain`, `maximum`, `model_ref` (A14), `evidence_refs[]` (A10).
 
 ## 6. Connections
-- is_a Mechanism (frozen parent, upper level).
+- is_a Mechanism (release parent, upper level).
 - causes (BCSOR:024) BCSO:0065 Compensation: under the closed-loop baroreflex model, unloading raises sympathetic outflow and holds MAP.
 - has part (BCSOR:001) BCSO:0029 Sensor: carotid sinus and aortic arch baroreceptors, cardiopulmonary receptors.
 - acts through (BCSOR:013) BCSO:0032 Effector: sinus node, myocardium, arterioles, capacitance veins, kidney.
@@ -76,7 +76,7 @@ A causal subgraph from deficit D through sensor s, controller C and effector e t
 A `Mechanism` node with parts, operations, latency, gain and ceiling, referenced by a `Compensation` assertion. RT05 uses the set of active mechanisms to estimate remaining compensatory capacity; RT08 uses it to check whether an intervention will block a mechanism the patient depends on. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no frozen predicate names compensatory mechanism directly; it supports the CompensationActive term of P002 through BCSO:0065.
+P002 Compensated reads this class as a source of its CompensationActive term [S6, high]. RC-3.0 put it there: RC-2.2 listed BCSO:0092 Common-cause failure beside BCSO:0065, which was a transcription error, and the owner chose this class as the input it stood in for (change C001). The role is the mechanism itself, not the capacity: P002 asks whether compensation is active, so an instance satisfies the term when a causal process producing compensation is running, and BCSO:0067 Compensatory capacity answers the different question of how much is left. A profile names which process counts for the declared deficit; where only external support is running, P002's own definition excludes it unless the profile says otherwise.
 
 ## 19. Executable check
 `mechanism(m)` requires parts, a causal model reference and at least one effector. It refuses a mechanism asserted with no model reference (A14), and refuses to use a mechanism record as evidence for itself (A10).
@@ -99,9 +99,11 @@ If blocking the named mechanism (for example baroreceptor denervation in an expe
 - S3: Schadt JC and Ludbrook J, 1991, Hemodynamic and neurohumoral responses to acute hypovolemia in conscious mammals, American Journal of Physiology 260(2 Pt 2):H305 to H318, doi:10.1152/ajpheart.1991.260.2.H305; verified 2026-12-18.
 - S4: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 - S5: Astrom KJ and Murray RM, 2008, Feedback Systems, Princeton University Press.
+- S6: BCSO-UBSRL RC-3.0 release, release/RC-3.0/UBSRL_predicates_v3.0.csv, P002 Compensated, and release/RC-3.0/CHANGES_FROM_RC2.2.csv, change C001.
 
 ## 24. Known gaps and limitations
 Source check 2026-12-18: S3 (Schadt and Ludbrook 1991) describes phase II as sympathetic withdrawal with relative or absolute bradycardia; the unverified "vagally mediated" wording was removed from field 9.
+RC-3.0 C001 bound this class to P002 in place of the mis-transcribed BCSO:0092, so the role field 18 used to reach only through BCSO:0065 is now stated in the release.
 The definition does not separate the mechanism from its realization in a case. The same structure switches role across the bleed (compensatory, then failure-contributing in phase II), which a static class assignment cannot capture.
 
 ## 25. Status and claim maturity

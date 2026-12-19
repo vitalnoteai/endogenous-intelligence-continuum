@@ -13,9 +13,9 @@ links:
 # BCSO:0224 Rate of change
 
 ## 1. Identity
-ID BCSO:0224, label Rate of change, module M14 Temporal Semantics, frozen parent Quality.
-Frozen definition: "Change in a quantity per unit time over a specified interval or model."
-Development record. RC-2.2 frozen definition controls.
+ID BCSO:0224, label Rate of change, module M14 Temporal Semantics, RC-3.0 parent Quality.
+RC-3.0 definition: "Change in a quantity per unit time over a specified interval or model."
+Development record. The RC-3.0 release row controls meaning.
 
 ## 2. Ontological category
 A quality of a changing quantity: its first time derivative or finite difference. Parent Quality fits for the true rate; the estimated rate in a record is an information artifact about it. [authoring judgment]
@@ -36,7 +36,7 @@ An instance names a quantity, its rate with unit per time, and the interval or m
 - `quantity_ref`, `value`, `unit` (quantity unit per time unit), `interval` or `model_ref`, `estimator`, `uncertainty`.
 
 ## 6. Connections
-- is_a Quality (frozen parent, upper level).
+- is_a Quality (release parent, upper level).
 - constrained by (BCSOR:018) BCSO:0230 Observation window: a rate over 5 minutes and over 1 hour differ.
 - estimated by (BCSOR:011) BCSO:0030 Estimator: finite difference, regression slope or filter.
 - has unit (BCSOR:079) BCSO:0242 Unit of measure: mL/min, g/dL per h, mmHg per min.
@@ -76,7 +76,7 @@ Not warranted: plausible rates depend entirely on the quantity being differentia
 A `RateOfChange` value {quantity_ref, value, unit, interval or model, estimator, uncertainty}. RT05 computes it and checks units (A43); RT04 uses it to project time to a resource floor; RT07 flags rates whose uncertainty exceeds their magnitude. [authoring judgment]
 
 ## 18. Predicate roles
-Not warranted: no UBSRL predicate names Rate of change in its frozen source basis or takes a rate as a named argument.
+Not warranted: no UBSRL predicate names Rate of change in its release source basis or takes a rate as a named argument.
 
 ## 19. Executable check
 `validate_rate(r)` requires a unit of the form quantity per time, an interval or model, and an estimator. It refuses comparison of rates with incompatible units (A43), refuses an endpoint rate from samples spaced closer than the measurement error allows, and refuses to use haemoglobin slope alone as the rate of bleeding in the first hours.
@@ -99,7 +99,7 @@ If haemoglobin slope in the first hour after injury tracked measured blood loss 
 - S2: American College of Surgeons Committee on Trauma, 2018, Advanced Trauma Life Support Student Course Manual, 10th edition, American College of Surgeons, Chicago; shock chapter (chapter/page not verified); verified 2026-12-18.
 
 ## 24. Known gaps and limitations
-The parent Quality fits the true derivative, but every computed instance is an estimate (an information artifact); the frozen core does not distinguish the two. Estimator choice and minimum sampling are left to profiles.
+The parent Quality fits the true derivative, but every computed instance is an estimate (an information artifact); the RC-2.2 core, carried into RC-3.0 does not distinguish the two. Estimator choice and minimum sampling are left to profiles.
 Source check 2026-12-18: the drain-output and shock-index escalation example in field 12 is not supported by ATLS (S2) and is now marked authoring judgment.
 
 ## 25. Status and claim maturity
