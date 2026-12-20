@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2177,
+  "file_count": 2178,
   "files": [
     {
       "path": ".gitattributes",
@@ -5799,6 +5799,11 @@
       "bytes": 16197
     },
     {
+      "path": "07_Workspace/verification/continuum/pilot-study.json.gz",
+      "sha256": "1af65471b128bb4b49a6f888f44bb17868490f0e5850d7faff9165a669661744",
+      "bytes": 25080
+    },
+    {
       "path": "07_Workspace/verification/continuum/practice-1440.png",
       "sha256": "af0317fc20d8b789009a0e10f8678fcac1774fe94ef3d10e53b688a87e4e3f35",
       "bytes": 288246
@@ -6085,8 +6090,8 @@
     },
     {
       "path": "07_Workspace/verification/pilots/README.md",
-      "sha256": "8e6d9711d57f7d1e917e7d9b2830aa539e42e0d449dc199464dccf03ec88a3d8",
-      "bytes": 3653
+      "sha256": "9ad92f64e6e7a21ea72623fabb96492f4ccc24882e7784da3ea451a6868b135b",
+      "bytes": 5532
     },
     {
       "path": "07_Workspace/verification/pilots/judge.py",
