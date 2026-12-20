@@ -1,0 +1,15 @@
+# Three successive experiments in learning how to plan
+
+[Initial service experiment](README.md) · [Program generator](../../bridge/continuum/pilots/successors.py) · [Full P7 criteria](../plan/ACCEPTANCE.md#p7)
+
+On a completed service rehearsal choose **Evolve learning rules** (`eic.successors`). Each run uses a fresh random key. The rehearsal investigates why a rule that wins during development can perform worse than a simpler rule. It tests a change to how EIC learns a planning procedure. The plan checker, service objective and budget are fixed.
+
+## Protocol
+
+1. Start with the original learner that minimizes rank loss. In each of three rounds, use 24 new tasks to acquire a planning method under each proposed learning rule. For each of the 51 orderings, EIC can measure rank, relative distance from the best cost, failure to match the best cost and tie count. Combine the inherited rule with a statistic using integer mean, minimum, maximum, absolute difference or scaled product. Limit expressions to three levels. Unresolved plans incur a separate penalty.
+2. Compare the resulting policies on 24 separate selection tasks using the same fixed rank criterion. In a tie retain the inherited rule if it is among the best. Freeze the choice. Only the new learning expression carries forward, even if a subsequent audit fails. All three comparisons are experimental. There is no release or promotion authority.
+3. Discard the acquired policies and task-specific information. Obtain another 24 support tasks. Relearn the original, immediate parent and proposed method on exactly the same observations. Freeze the three procedures.
+4. Generate 12 fresh workload pairs per service, each with the original and tightened constraints. This gives 72 tasks per round. Allow 48 transition checks per procedure per task. Commit all submissions before grading. Reuse the same independent exhaustive checker as the first trial. Repeated controls must produce identical plans. Verify any unchanged method gives the same answer.
+5. Record better, equal and worse costs against each predecessor on common valid plans. Inspect service totals, missing plans and optimum matches separately. Keep ties, failed edits and regressions. No aggregate victory can erase a service failure. An unchanged expression or unchanged behavior earns zero improvement credit.
+
+The trial uses the same public families throughout. It tests bounded edits to a learner on new instances. Only the small expression tree is editable. The grammar, feature vocabulary, branch builder and supply of candidate actions are engineered. Transition counts include the development searches and repeated worker controls. The study does not meter every cost of invention, compare independent external families or certify P7.

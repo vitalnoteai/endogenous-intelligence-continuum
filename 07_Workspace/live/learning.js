@@ -62,7 +62,13 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'pilots') {
+  if (item.type === 'successors') {
+    controls += next('Initial rehearsal', 'inspect', item.method);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
+    result = item.complete ? successorPanel(item) : '<p>' + esc(item.error) + '</p>';
+  } else if (item.type === 'pilots') {
+    if (item.complete && (!data.metadata || data.metadata.valid))
+      controls += next('Evolve learning rules', 'successors', item.run);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
     result = item.complete ? servicePanel(item) : '<p>' + esc(item.error) + '</p>';
   } else if (item.type === 'invention') {
@@ -175,6 +181,28 @@ function learningPanel(data, summary) {
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
 }
 
+function successorPanel(item) {
+  const expr = e => Array.isArray(e) ? e[0] + '(' + expr(e[1]) + ', ' + expr(e[2]) + ')' : e;
+  const rows = item.rounds.flatMap((r,i) => Object.entries(r.scores).map(([domain,s]) => ({
+    round:i+1, service:domain, plans:s.child.plans, missed:s.child.missed,
+    better_than_parent:s.parent.wins, worse:s.parent.losses,
+    better_than_original:s.original.wins, worse_than_original:s.original.losses
+  })));
+  return '<h3>After resetting task memory</h3><p>Each round uses new examples and 72 fresh public simulations. A tie does not count as progress.</p>' +
+    table(rows) + item.rounds.map((r,i) => {
+      const p = r.proposal;
+      return '<h3>Round ' + (i+1) + '</h3>' + facts({parent:expr(p.parent), proposed:expr(p.child),
+        development_loss:p.previous + ' → ' + p.selected, training_checks:r.training_visits, test_checks:r.evaluation_visits}) +
+        expandStudy('Tested edits',table(p.attempts.map(a => ({rule:expr(a.expression), loss:a.loss})))) +
+        expandStudy('Rebuilt procedures','<pre>' + esc(JSON.stringify(r.policies,null,2)) + '</pre>') +
+        expandStudy('Plan costs',table(r.records.map(t => {
+          const [a,b,c] = t.score.assessments;
+          return {service:t.domain, group:t.group+1, variant:t.variant, original:a.value ?? '—',
+            parent:b.value ?? '—', proposed:c.value ?? '—', unit:c.unit ?? '—'};
+        })));
+    }).join('');
+}
+
 function servicePanel(item) {
   const names = {D21:'Rail freight', D04:'Water', D17:'Manufacturing'};
   const arms = ['default', 'global', 'learned'];
@@ -210,7 +238,7 @@ function followLearning(action, value) {
   const data = record.result.data;
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
-  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
+  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer', successors: 'successors',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;

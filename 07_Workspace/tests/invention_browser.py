@@ -44,6 +44,15 @@ def run(browser, url, width):
     panel.get_by_text("Group 1 · base · valid", exact=True).first.click()
     expect(panel).to_contain_text("Original order")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    if width != 390:
+        panel.get_by_role("button", name="Evolve learning rules").click()
+        expect(page.locator("h1")).to_have_text("Evolve learning rules")
+        page.locator("#submit").click()
+        expect(panel).to_contain_text("Round 3", timeout=30000)
+        panel.get_by_text("Tested edits", exact=True).first.click()
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        panel.get_by_role("button", name="Initial rehearsal").click()
+        expect(panel).to_contain_text("What EIC learned")
     assert not errors, errors
     page.close()
     print(width, "verified learning, prediction, inspection, withdrawal and pilot plans")
