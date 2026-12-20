@@ -48,6 +48,29 @@ def equivalence():
                 require(rec["prediction"]==value,"Incorrect partial forecast.")
                 counter["verified"]+=1
     print("All original interventions unchanged.",counter)
+    extra=HERE/"supplemental"
+    test=extra/"author"
+    hashes=read(HERE/"pair-lock.json")
+    require(hashes["input"]==sha((test/"mech.json").read_bytes()) and
+            hashes["key"]==sha((test/"mech-key.json").read_bytes()),"New challenge changed.")
+    cases,keys=read(test/"mech.json"),read(test/"mech-key.json")
+    new=list(map(investigate_failure,proposal_jobs(cases,initial)))
+    require(new==read(extra/"results/proposals.json"),"Amended forecasts changed.")
+    counts=Counter()
+    jobs=evaluation_jobs(cases,initial,new)
+    for s,key,p,job in zip(cases,keys,new,jobs,strict=True):
+        require(check_repair(job)["repaired"]==key["truth"],"Failed complete intervention.")
+        for attempt in p["attempts"]:
+            if len(attempt["edit"])!=1:
+                continue
+            result=interventions.replay(s,key,attempt["edit"])[0]
+            if "held" in attempt:
+                require(attempt["prediction"] is None,"Unsupported forecast.")
+                counts["held"]+=1
+            else:
+                require(attempt["prediction"]==result["execution"],"Incorrect prediction.")
+                counts["verified"]+=1
+    print("Supplemental interventions",counts)
 
 
 if __name__=="__main__":

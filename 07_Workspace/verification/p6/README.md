@@ -1,5 +1,7 @@
 # P6 · Finding a bad step and testing a repair
 
+[Results, failed partial predictions, correction and fresh checks](RESULTS.md)
+
 ## Registered protocol
 
 The P5 repair passed the two AI decisions first. For P6 the custodian writes the mechanical interventions, holds the scoring keys for both draws and runs the candidate once. The grading reviewer implements the second assessor and authors a separate natural workload. Each can hold the decision. These roles operate on a shared machine. The targets are offline.

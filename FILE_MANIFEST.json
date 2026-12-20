@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2680,
+  "file_count": 2694,
   "files": [
     {
       "path": ".gitattributes",
@@ -8355,13 +8355,18 @@
     },
     {
       "path": "07_Workspace/verification/p6/.gitattributes",
-      "sha256": "9c73c0edd141de80daa7f4249f4624d01756de12a067af66b181875c5577029c",
-      "bytes": 234
+      "sha256": "f34967323209f319cb57893aeb7f95199377e33b4f11039b2a3cfda6b2525f76",
+      "bytes": 291
     },
     {
       "path": "07_Workspace/verification/p6/README.md",
-      "sha256": "e91376b5797a15d0f1398ddcdf6e6d8154c37a6acb0cdf67a16801295f902cc8",
-      "bytes": 4868
+      "sha256": "dd31441af2e1365b6727cf47f748b7203e9f8a2bddb23ce042e141022fbc9967",
+      "bytes": 4948
+    },
+    {
+      "path": "07_Workspace/verification/p6/RESULTS.md",
+      "sha256": "da610372d3d9a99782aa236db175dc533c97a66272bebed6563c722538ed8437",
+      "bytes": 4089
     },
     {
       "path": "07_Workspace/verification/p6/assess.py",
@@ -8490,8 +8495,8 @@
     },
     {
       "path": "07_Workspace/verification/p6/pairs.py",
-      "sha256": "7232b6ed45f11ca37e8eea7c575d14202a13f04bb866c6c857ed062e930f84cb",
-      "bytes": 2517
+      "sha256": "0444583d3ee6b9c55dbd43ba79b74bc7039d7431d79211dd4c81a97f287c3fd1",
+      "bytes": 3721
     },
     {
       "path": "07_Workspace/verification/p6/pilot-choices.json",
@@ -8567,6 +8572,71 @@
       "path": "07_Workspace/verification/p6/retrieval.json",
       "sha256": "c1d9ef94d07703d9a1abc7be5f3de0dfcedaca01e68590ae921f242d593cea40",
       "bytes": 10277
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/author.py",
+      "sha256": "f3ee018c5484d70cee4387713a2a33c54cc931c6362e079f79687ff67f81e5d9",
+      "bytes": 4742
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/bodies.json",
+      "sha256": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+      "bytes": 1009
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/entropy.hex",
+      "sha256": "04b6e5972e97fb2847d62abfeab6756e26b2fc3981b98f3d0d1078e4abd8f6c2",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/graphs.py",
+      "sha256": "6f8cce0e0239bf126876bcce064ef030111ae6a441cb4d578aa20ea3e3f41bdc",
+      "bytes": 1532
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/interventions.py",
+      "sha256": "1794748e1523ccc34eded4bf2c93ebaaf6225e1c8f1b1cdf449b1e570a5cee20",
+      "bytes": 5770
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/manifest.json",
+      "sha256": "3c324d5277cdccb98abb87ee50c321264aca681958004cf8b0c72d12402fea12",
+      "bytes": 769
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/mech-key.json",
+      "sha256": "bb84e5d57166885332e760ebbfdca436e9e48fa7b099ec3f196327ea50619218",
+      "bytes": 17106
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/mech.json",
+      "sha256": "f816e3c4a17f945d3eab92a10c83e62c8e4d3318618a77e23e5e1961cd2cde2c",
+      "bytes": 42915
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/author/pairs.py",
+      "sha256": "6f45e7b2a860d2f901c53a9c2ff2658bf97d9ee43463ab98c78eef9c6bb262de",
+      "bytes": 1262
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/results/mechanical-decisions.json",
+      "sha256": "de9b5ae1702e22504ad3ada6c292dca457b930b027eea32ce5bfb00406125feb",
+      "bytes": 6062
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/results/meters.json",
+      "sha256": "43b9d541da8a6a86d07afd172a0c7f844dd96020169d32e2214145610a14ba34",
+      "bytes": 995
+    },
+    {
+      "path": "07_Workspace/verification/p6/supplemental/results/proposals.json",
+      "sha256": "940137594640211aaec1de3ed805755e9a0147bff49d8870b5552843d82e9d7e",
+      "bytes": 19647
     },
     {
       "path": "07_Workspace/verification/p6/trial.py",

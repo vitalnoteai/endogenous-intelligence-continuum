@@ -1,5 +1,6 @@
 author/** -text whitespace=cr-at-eol,-blank-at-eof
 review/** -text whitespace=cr-at-eol,-blank-at-eof
 results/** -text whitespace=cr-at-eol,-blank-at-eof
+supplemental/** -text whitespace=cr-at-eol,-blank-at-eof
 manifest*.json -text whitespace=cr-at-eol
 pilot*.hex -text whitespace=cr-at-eol
