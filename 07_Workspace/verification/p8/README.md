@@ -1,5 +1,9 @@
 # P8 · Three campaigns across the 30 service assignments
 
+[Results and limitations](RESULTS.md) · [All 90 decisions](MATRIX.md) · [Try a service plan](WORKSPACE.md)
+
+Both AI reviewers passed all three consecutive campaigns. The registration below is preserved from [the frozen study](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/d61d7fab4bb8a182a7fa454cec0005d7be93545e/07_Workspace/verification/p8/README.md).
+
 ## Registration
 
 The author committed its source and service law manifest before scoring. SHA-256 of the manifest is `7a7dddec350bff81a75de0e2078f7184b8c0234d62d3548ba55cb11ffe2d5a56`. The generator digest is `23eb96566cfb1f4056ac76b18c124a1804681f58e5dc64864ed507e44322dbe3`. The [locked grader files](planning/grade-lock.json) include the independently implemented service laws, controls, price tests and solver. The alternate sensitivity study also reports costs if installation wiring were supplied, if more than one probe round were allowed or if preparation had to be recovered on only 16 lineages. These comparisons are descriptive and cannot change the pass rule.

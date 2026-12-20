@@ -62,7 +62,10 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'generations') {
+  if (item.type === 'campaign') {
+    controls += next('New workload', 'newWorkload') + next('New installation', 'newSite');
+    result = campaignPanel(item);
+  } else if (item.type === 'generations') {
     result = generationPanel(item);
   } else if (item.type === 'diagnosis') {
     const p = item.proposal, outcomes = item.trials;
@@ -259,6 +262,58 @@ function learningPanel(data, summary) {
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
 }
 
+function campaignPanel(item) {
+  const result = item.decision, outcome = result.native;
+  const rules = item.probe_plan.features;
+  const pct = 100 * result.queries / item.original_queries;
+  const answer = (outcome.numerator / outcome.denominator).toLocaleString(undefined,{maximumFractionDigits:5});
+  const dataset = item.campaign === null ? (item.training ? 'New installation' : 'Reused local calibration') :
+    item.mode + ' · Campaign ' + item.campaign;
+  const price = item.training ?
+    'This local run used ' + item.training.training + ' preparation credits plus ' +
+    item.training.baseline_setup + ' for the original plan. The comparison below counts only probes on this job.' :
+    'These counts cover only this job. Campaign comparisons include the cost of learning the rules.';
+  let body = '<h3>Service plan</h3><p>' + esc(item.target) + ' · ' + esc(dataset) + '</p>' +
+    facts({installation:item.site, outcome:answer + ' ' + outcome.unit, violations:outcome.violations,
+      setting:result.setting, evidence:item.state}) +
+    '<h3>Measurements used</h3><p class="hint">' + esc(price) + '</p>' +
+    '<div class="probeBars">' + [['Original',100,item.original_queries],['Selected',pct,result.queries]]
+      .map(([title,width,n]) => '<div><span>' + title + '</span><span class="probeTrack"><span style="width:' +
+        Number(width) + '%"></span></span><b>' + esc(n) + '</b></div>').join('') + '</div>' +
+    '<h3>Six selected components</h3>' + table(item.options);
+  if (rules) {
+    body += expandStudy('Which controls affected each component', table(rules.map((mask,i) => ({
+      component:i+1, controls:[0,1,2,3,4,5].filter(bit=>mask & (1 << bit)).map(bit=>bit+1).join(', ')}))));
+  } else {
+    body += '<p>The installation had no approved calibration yet. This plan used general measurements.</p>';
+  }
+  const detail = item.artifact.plans[0].source ? 'Software changes' :
+    item.artifact.plans[0].point ? 'Spatial forecasts and intervals' : 'Full service artifact';
+  body += expandStudy(detail,'<pre>'+esc(JSON.stringify(item.artifact,null,2))+'</pre>') +
+    expandStudy('Measured settings and responses', '<pre>'+esc(JSON.stringify({
+      settings:item.probe_plan.probes, observations:item.observations, receipt:result},null,2))+'</pre>');
+  if (item.training) body += expandStudy('How the new rule was learned',
+    '<pre>'+esc(JSON.stringify(item.training,null,2))+'</pre>');
+  if (item.matrix) {
+    const percent = v => (v * 100).toFixed(2) + '%';
+    body += '<h3>Three reviewed campaigns</h3>' +
+      '<p>Credits per workload across three installations, including preparation spread over 128 workloads. Lower costs are better.</p>' +
+      table(item.comparison.map(row => ({campaign:row.campaign, site:row.calibrated_site, optimal:row.complete_optimal_services + '/384',
+        parent:row.parent_credits.toFixed(2), child:row.child_credits.toFixed(2),
+        saved:percent(row.parent_saving), vs_original:percent(row.original_saving)}))) +
+      '<p class="hint">A different installation received calibration each time. The jobs changed while each ' +
+      'installation kept its controls. With just 16 workloads, preparation cost more than the savings in every model.</p>' +
+      expandStudy('Explore all 30 domains','<p>Each cell shows the savings over the previous version. ' +
+      'Select a cell to open the corresponding service and campaign.</p>' +
+      '<div class="tableWrap"><table class="serviceMatrix"><thead><tr><th>Service</th>' +
+      '<th>1</th><th>2</th><th>3</th></tr></thead><tbody>' + item.matrix.map((r,i) =>
+        '<tr><td>'+esc(r.service)+'</td>'+r.savings.map((v,j) => '<td>' +
+          btn('campaignCase',percent(v),'','stroke tiny',i+'-'+j)+'</td>').join('')+'</tr>').join('') +
+        '</tbody></table></div>');
+  }
+  return body;
+}
+
 function generationPanel(item) {
   const p = item.proposal, e = p.edit, archive = item.recorded;
   const order = r => r.priority === 'mass' ? 'Largest groups first' : 'First seen';
@@ -372,10 +427,27 @@ function followLearning(action, value) {
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
     successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
+    newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'removeMapping') {
+  if (action === 'campaignCase') {
+    const [index,pass] = value.split('-').map(Number);
+    el('field-domain').value = method.matrix[index].service;
+    el('field-campaign').value = pass + 1;
+    el('field-group').value = method.group;
+    el('field-site').value = method.site;
+    el('inputs').requestSubmit();
+  } else if (action === 'newSite' || action === 'newWorkload') {
+    el('field-domain').value = method.target;
+    el('field-site').value = method.site;
+    el('field-group').value = method.group;
+    el('field-campaign').value = method.campaign ?? 3;
+    el('field-mode').value = action === 'newSite' ? 'New installation' : 'New workload';
+    el('field-installation_run').value = action === 'newSite' ? '' :
+      (method.training ? method.run : method.installation_run || '');
+    el('inputs').requestSubmit();
+  } else if (action === 'removeMapping') {
     el('field-withdraw').value = value;
     notice('Run to withdraw this mapping and its dependent choices. Earlier source methods stay available.');
   } else if (action === 'repair') {

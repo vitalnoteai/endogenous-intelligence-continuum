@@ -81,6 +81,7 @@ function chrome() {
     btn('choose', 'Combine learned methods', 'Layers', '', 'eic.compose') +
     btn('choose', 'Diagnose a failure', 'Layers', '', 'eic.diagnose') +
     btn('choose', 'Test a learning rule', 'Compass', '', 'eic.generations') +
+    btn('choose', 'Test a service plan', 'Layers', '', 'eic.campaigns') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
@@ -485,6 +486,9 @@ document.addEventListener('click', (event) => {
     case 'reasonCase':
     case 'replayDomain':
     case 'removeMapping':
+    case 'newSite':
+    case 'newWorkload':
+    case 'campaignCase':
     case 'inspect':
     case 'measure':
     case 'revise':

@@ -1,6 +1,26 @@
 .origin {
   margin-top: 6px !important;
 }
+.probeBars {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 22px;
+  font-variant-numeric: tabular-nums;
+}
+.probeBars > div {
+  display: grid;
+  grid-template-columns: 70px 1fr 25px;
+  align-items: center;
+  gap: 10px;
+}
+.probeTrack, .probeTrack > span {
+  display: block;
+  height: 9px;
+  border-radius: 6px;
+  background: var(--edge);
+}
+.probeTrack > span { background: #9da9bf; }
+.probeBars > div:last-child .probeTrack > span { background: var(--mint); }
 .limits {
   margin-top: 15px;
   border-top: 1px solid var(--edge);

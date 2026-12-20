@@ -1,0 +1,1 @@
+Verified storage, withdrawal and restoration {'generation': 1, 'parent': None, 'version': '635a513c99ed7668501fc870c72dc519965200c6e56085a9851ce8b98d5189c4', 'source': '39b3dfd181845aaf3ec0502ad18611193e17a7a96c5f8d1d841ab3f3bd4668c1', 'programs': 30, 'events': 3, 'stale_blocked': True, 'rollback': True, 'reopened': True, 'restored': True}
