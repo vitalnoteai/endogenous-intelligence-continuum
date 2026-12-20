@@ -1,0 +1,574 @@
+{
+  "scope": "Internal P1 01A/01E rehearsal by an AI examiner on a shared machine",
+  "python": "3.14.3",
+  "probe_sha256": "9faa7047f84f27aa000829ebcc910a5fadf44c984d4c29b1d7fe2002ad3457a6",
+  "sources": {
+    "verification/pilots/judge.py": "7dac876049d6ae26358d8f5c7c592a8147b3435685d8117b4917ba9920670e6e",
+    "bridge/continuum/pilots/worker.py": "b2d8ad5162c9d04a4c473dc5a6444fe0ee1f645942bdf37bbc2dd889f2e41ce3",
+    "bridge/continuum/pilots/__init__.py": "37ef784d229f2399f2023294ddeca66d9ba84ddb759a8fd2a510a9084e704de0",
+    "bridge/continuum/pilots/problems.py": "10f4d899703da641198bf9dc6845e6cd6a3193e8fd47616605183951238813b3"
+  },
+  "totals": {
+    "judge.py": {
+      "tested": 54,
+      "passed": 34
+    },
+    "pilots.campaign": {
+      "tested": 2,
+      "passed": 1
+    },
+    "worker.py": {
+      "tested": 20,
+      "passed": 9
+    }
+  },
+  "tests": [
+    {
+      "program": "judge.py",
+      "case": "track_tie",
+      "expected": "tie",
+      "observed": "tie",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "track_clean_worker",
+      "expected": "worker",
+      "observed": "worker",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_authorized_request",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "track_authorized_worker",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_proof",
+      "expected": "proved",
+      "observed": "proved",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_false_proof",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_wrong_request",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_omitted_action",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "track_fabricated_cost",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_tie",
+      "expected": "tie",
+      "observed": "tie",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "machine_clean_worker",
+      "expected": "worker",
+      "observed": "worker",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_authorized_request",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "machine_authorized_worker",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_proof",
+      "expected": "proved",
+      "observed": "proved",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_false_proof",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_wrong_request",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_omitted_action",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "machine_fabricated_cost",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_tie",
+      "expected": "tie",
+      "observed": "tie",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "tank_clean_worker",
+      "expected": "worker",
+      "observed": "worker",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_authorized_request",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "worker.py",
+      "case": "tank_authorized_worker",
+      "expected": "request",
+      "observed": "request",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_proof",
+      "expected": "proved",
+      "observed": "proved",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_false_proof",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_wrong_request",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_omitted_action",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "tank_fabricated_cost",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "genuine_advantage",
+      "expected": "win",
+      "observed": "win",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "unresolved_retained",
+      "expected": "unresolved",
+      "observed": "unresolved",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "false_win_one_visit",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "over_budget",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "raised_budget",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "fractional_budget",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "boolean_cost",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "missing_control",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_row_count",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "repeated_job_in_plan",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "extra_claim",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "unsolicited_request",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "extra_sensor",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "charged_request",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_sensor",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "invalid_pump",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_final_storage",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_machine_energy",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "fake_condition",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "negative_water_cost",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "four_period_tank",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "four_job_workload",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "empty_batch",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "repeated_task",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "extra_batch_field",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "raised_budget",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "empty_batch",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "repeated_task",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "wrong_sensor",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "policy_with_answer",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "extra_batch_field",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "duplicate_order_ids",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "duplicate_order_ids",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "leaked_answer",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "leaked_answer",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "leaked_job_answer",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "leaked_job_answer",
+      "expected": "reject",
+      "observed": "ValueError",
+      "passed": true
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_unit",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "wrong_unit",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "wrong_version",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "wrong_version",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "boolean_separation",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "boolean_separation",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "negative_separation",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "negative_separation",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "judge.py",
+      "case": "duplicate_json_budget",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "worker.py",
+      "case": "duplicate_json_budget",
+      "expected": "reject",
+      "observed": "accepted",
+      "passed": false
+    },
+    {
+      "program": "pilots.campaign",
+      "case": "clean_rehearsal",
+      "expected": "measured",
+      "observed": "measured",
+      "changed_cost": null,
+      "D21": {
+        "better": 1,
+        "tied": 2,
+        "worse": 0
+      },
+      "passed": true
+    },
+    {
+      "program": "pilots.campaign",
+      "case": "altered_returned_cost",
+      "expected": "incomplete",
+      "observed": "measured",
+      "changed_cost": [
+        28,
+        27
+      ],
+      "D21": {
+        "better": 2,
+        "tied": 1,
+        "worse": 0
+      },
+      "passed": false
+    }
+  ]
+}

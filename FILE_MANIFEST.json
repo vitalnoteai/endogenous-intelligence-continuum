@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2188,
+  "file_count": 2201,
   "files": [
     {
       "path": ".gitattributes",
@@ -6119,9 +6119,74 @@
       "bytes": 2331
     },
     {
+      "path": "07_Workspace/verification/p1/P1_PROTOCOL.md",
+      "sha256": "1cc548de8980ecb47a5bbbe93684af312c91c4588195a476ced7f51db19e4d2b",
+      "bytes": 4213
+    },
+    {
       "path": "07_Workspace/verification/p1/REGISTRATION.md",
       "sha256": "970438e784842c917b6cd420c8db7e48216be13827b4dcac2246178e22723383",
       "bytes": 2328
+    },
+    {
+      "path": "07_Workspace/verification/p1/after.json",
+      "sha256": "94271fb1250ea0432e6a74be01a6ffc72987230a355c64eca20613464b931126",
+      "bytes": 13006
+    },
+    {
+      "path": "07_Workspace/verification/p1/baseline.json",
+      "sha256": "643938207a4bcad6fa7f4976166a1067deaa985e5c83812bda7a75a835a4dcc5",
+      "bytes": 13039
+    },
+    {
+      "path": "07_Workspace/verification/p1/check_regrader.py",
+      "sha256": "f14bb0ab90305a72f40eca1dc79bedbe3ce0b37b9d99c3e085e49336f85beed8",
+      "bytes": 3632
+    },
+    {
+      "path": "07_Workspace/verification/p1/child.py",
+      "sha256": "4a819a65df245e63ac2813c35819407384ed1cb7f814052e3043b30314c88cb0",
+      "bytes": 3351
+    },
+    {
+      "path": "07_Workspace/verification/p1/containment.json",
+      "sha256": "47d570ffab8b099d26b2150851f57ad338a8460c0ab3f1db996c53ba3a56dad7",
+      "bytes": 2904
+    },
+    {
+      "path": "07_Workspace/verification/p1/freeze.json",
+      "sha256": "808862964b65a17304cca58dbe757ee5203fb8b8901923ec23fb76d86e482343",
+      "bytes": 1450
+    },
+    {
+      "path": "07_Workspace/verification/p1/pilot_boundary_probes.py",
+      "sha256": "9faa7047f84f27aa000829ebcc910a5fadf44c984d4c29b1d7fe2002ad3457a6",
+      "bytes": 13691
+    },
+    {
+      "path": "07_Workspace/verification/p1/published-regrade.json",
+      "sha256": "8c5e02f93e3e39825ee5cc9d471df1b8c228ec270479f218b47a751909d71671",
+      "bytes": 2999
+    },
+    {
+      "path": "07_Workspace/verification/p1/regrade.py",
+      "sha256": "4e54eb84afde80edefe4d75c141200b9ef34dd18518120d914fa144d4d57bd91",
+      "bytes": 16062
+    },
+    {
+      "path": "07_Workspace/verification/p1/sandbox.py",
+      "sha256": "ef38c59611f76d92938a6c7f09c7330ea1ab66ac62a20cc31fc447d83819c31f",
+      "bytes": 5063
+    },
+    {
+      "path": "07_Workspace/verification/p1/supervisor.py",
+      "sha256": "1333aaf99b8c568cf829db7667f417f68f5fe7bd1cfb5d50e362e336a93dfea8",
+      "bytes": 2267
+    },
+    {
+      "path": "07_Workspace/verification/p1/trial.py",
+      "sha256": "6a91360a27edff53b739bcf8400d71c5d82e35ba17fdfa27d6f05237fcb777ce",
+      "bytes": 11612
     },
     {
       "path": "07_Workspace/verification/pilot_study.py",
