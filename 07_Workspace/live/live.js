@@ -33,7 +33,7 @@ const ib = (action, label, symbol) =>
 const historyRuns = [];
 let skills = [],
   selected,
-  category = 'Invent',
+  category = 'Discover',
   currentProject = 'local',
   record = null,
   tab = 'Skills',
@@ -71,7 +71,8 @@ function chrome() {
   el('side').innerHTML =
     btn('new', 'New task', 'Plus', 'primary') +
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
-    btn('choose', 'Across 30 domains', 'Compass', '', 'eic.reason') +
+    btn('choose', 'Native research', 'Compass', '', 'eic.native') +
+    btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
     btn('connections', 'Connected apps', 'Plug') +
@@ -370,7 +371,7 @@ async function run(args) {
   record = null;
   tab = 'Skills';
   const headers = { 'Content-Type': 'application/json' };
-  if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason'].includes(selected.name)) {
+  if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason', 'eic.native', 'eic.induce'].includes(selected.name)) {
     const key = crypto.randomUUID().replaceAll('-', '');
     headers['X-EIC-Practice'] = key;
     controller.practice = '/api/practice/' + key;
@@ -443,8 +444,8 @@ document.addEventListener('click', (event) => {
       break;
     case 'new':
       if (pending) return;
-      category = 'Invent';
-      choose(skills.find((s) => s.name === 'eic.develop'));
+      category = 'Discover';
+      choose(skills.find((s) => s.name === 'eic.native'));
       break;
     case 'category':
       if (pending) return;
@@ -462,6 +463,7 @@ document.addEventListener('click', (event) => {
       choose(skills.find((s) => s.name === value));
       break;
     case 'apply':
+    case 'useStream':
     case 'reasonCase':
     case 'replayDomain':
     case 'inspect':
@@ -566,7 +568,7 @@ fetch('/api/skills')
   .then((r) => r.json())
   .then((catalog) => {
     skills = catalog;
-    if (!openMemory()) choose(skills.find((s) => s.name === 'eic.develop'));
+    if (!openMemory()) choose(skills.find((s) => s.name === 'eic.native'));
   })
   .catch(() => {
     el('thread').textContent =

@@ -2,7 +2,9 @@
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The working interface runs 27 registered skills through the local server. **Autonomous practice** opens by default. Run it to [learn procedures across 30 recorded domains](REASONING.md) and [use them to review fresh simulator trials](LEARNING.md). Open **Discover** to teach an unrelated task or inspect a particular domain. Inspect committed trials in **Project memory**.
+The local server exposes 30 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. This requires the registered local ZIP and scientific dependencies.
+
+**Discover** also offers [stream procedure discovery](STREAMS.md) and [reasoning over recorded evidence](REASONING.md). Use **Invent → Autonomous practice** to [learn numeric procedures in the dispatch simulator](LEARNING.md). These options work without the ZIP.
 
 **Approved visual and interaction reference** · [Original handoff](reference/EIC-Reference.html) · [Interactive preview](preview/index.html) · [Verification](verification/README.md) · [Integration review](INTEGRATION.md)
 

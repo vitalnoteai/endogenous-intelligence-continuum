@@ -10,7 +10,7 @@ async function monitorPractice(controller) {
       const state = await response.json();
       if (pending !== controller || !state.active) continue;
       el('progressText').textContent = state.stop ? 'Stopping at the next checkpoint…' :
-        state.stage + ' · ' + state.completed + ' trials recorded';
+        state.stage + (state.completed ? ' · ' + state.completed + ' trials recorded' : '');
     } catch {
       if (pending === controller) el('progressText').textContent = 'Status unavailable. Retrying…';
     }
@@ -60,7 +60,17 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'reasoning') {
+  if (item.type === 'native') {
+    controls += next('Comparison study', 'inspect', item.study);
+    if (item.previous) controls += next('Previous cycle', 'inspect', item.previous);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw run', 'revise', item.run);
+    result = nativePanel(item, data);
+  } else if (item.type === 'stream') {
+    if (item.state === 'trial' && data.active !== false) controls += next('Apply procedure', 'useStream', item.run);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw procedure', 'revise', item.run);
+    if (item.source) controls += next('Reused procedure', 'inspect', item.source);
+    result = operatorPanel(item, data);
+  } else if (item.type === 'reasoning') {
     const active = item.state === 'trial' && data.active !== false;
     if (active) controls += next('Try a new case', 'reasonCase', item.run);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw study', 'revise', item.run);
@@ -108,7 +118,7 @@ function followLearning(action, value) {
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise',
-    reasonCase: 'infer', replayDomain: 'infer'}[action];
+    useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
   if (action === 'replayDomain') {

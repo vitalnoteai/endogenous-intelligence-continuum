@@ -25,7 +25,8 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [EIC workspace · 01 Vector Cut](07_Workspace/README.md) | Working local skills, public data connections, offline reference, browser checks and open integration decisions |
 | [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
 | [Cross-domain reasoning](07_Workspace/REASONING.md) | Learn procedures from recorded evidence across 30 domains, test them on withheld source groups and teach new relational tasks |
-| [Fresh native experiments](07_Workspace/NATIVE.md) | Run the 30 original software profiles with the registered source bundle and test reproducibility in reversed arm order |
+| [Fresh native experiments](07_Workspace/NATIVE.md) | Run all 30 original profiles, choose follow-up tests, predict a fresh replication and compare learned procedures with earlier methods |
+| [Learning from ordered observations](07_Workspace/STREAMS.md) | Discover reusable procedures with memory, inspect their transitions and test them on unseen sequences |
 
 ## Evidence at a glance
 

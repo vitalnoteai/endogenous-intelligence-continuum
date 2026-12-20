@@ -13,7 +13,7 @@ Set-Location 07_Workspace
 & "$env:LOCALAPPDATA\EIC\workspace-venv\Scripts\python.exe" -B -m bridge.server
 ```
 
-On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements.txt`, then `python -B -m bridge.server`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
+On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 30 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md) also needs the registered ZIP. The other skills need only `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
 
 ## Use a source
 
@@ -27,7 +27,8 @@ Choose **Research → Search publications**, enter public terms, then choose **R
 | Documents and data | Profile CSV, check CSV or JSON fields, search text by line, compare versions, export Markdown or text |
 | Artifacts and media | Build SVG charts and HTML slide decks, inspect WAV and MP4 headers up to 2 MiB |
 | Research | Search 30 atlas entries, inspect 15 development mechanisms, invoke the D14 allocation and D02–D04 dispatch operators within their stated limits |
-| Reasoning | [Discover](REASONING.md) develops and checks procedures across the 30 recorded domains. Use the same skills to teach new tasks and apply the results to new cases. |
+| Autonomous research | [Run native models](NATIVE.md) in 30 domains, select follow-up tests and predict the results of fresh replications. |
+| Reasoning | [Discover](REASONING.md) develops and checks procedures across the 30 recorded domains. [Stream procedures](STREAMS.md) learn from ordered sequences and can compose previously learned methods. |
 | Learning | Practice on the dispatch simulator, fit normalized CSV observations, forecast, check outcomes, correct evidence and inspect project memory. The station calculator also accepts explicit W and kW inputs. |
 | Automation | Run up to six stateless local skills with explicit result references. Call persistent learning skills directly. |
 
@@ -37,7 +38,7 @@ Public sources receive only their own request parameters. Provider results are e
 
 - **Python** callers import `catalog` and `execute` from [bridge.registry](bridge/registry.py). For example, `execute("data.profile", {"csv_text": "name,units\nA,4\nB,8"})` runs locally. External access requires `allow_public=True`.
 - **HTTP** callers discover input schemas at `GET /api/skills`, then send a JSON object to `POST /api/skills/{name}`. For public reads only, confirm the catalog's exact host with the `X-EIC-Destination` header. This is a routing confirmation, not authentication. The server exposes an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) description.
-- **MCP** hosts can start the same environment's Python executable with arguments `-B -m bridge.mcp_server` and working directory `07_Workspace`. The [stdio server](bridge/mcp_server.py) exposes 15 local tools by default. The optional `--public-data` argument enables three public reads. Separately, `--project-memory` enables nine tools with access to local records, including writes and withdrawals. Enable this only for a trusted host.
+- **MCP** hosts can start the same environment's Python executable with arguments `-B -m bridge.mcp_server` and working directory `07_Workspace`. The [stdio server](bridge/mcp_server.py) exposes 15 local tools by default. The optional `--public-data` argument enables three public reads. Separately, `--project-memory` enables 12 tools with access to local records, including writes and withdrawals. Enable this only for a trusted host.
 - Each completed call returns its ID, skill, destination, UTC timestamp, duration, input and result hashes, summary, data, sources and limitations. These hashes support comparison. They provide no independent authenticity guarantee.
 - To add a skill, define a bounded `Inputs` model and a handler returning `Result` using [contracts.py](bridge/contracts.py). Register the module's `SKILLS` list in [registry.py](bridge/registry.py), add tests, then restart. The current form renderer supports flat strings, enums, dates, numbers and file inputs. Treat credentials, write actions and external authorization separately before adding any service with side effects.
 

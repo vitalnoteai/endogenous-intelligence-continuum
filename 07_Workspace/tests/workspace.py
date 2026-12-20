@@ -13,7 +13,7 @@ def check(page, live):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(20000)
     page.goto(ORIGIN)
-    expect(page.locator("h1")).to_have_text("Autonomous practice")
+    expect(page.locator("h1")).to_have_text("Autonomous research")
     page.locator('#ribbon [data-value="Research"]').click()
     page.locator("#field-query").fill("coastal erosion satellite imagery")
     page.locator("#submit").click()

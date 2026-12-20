@@ -73,7 +73,7 @@ Four selected procedures used the library to recognize opposing changes. Includi
 
 All four folds matched the separate sign check on every one of 1,554 synthetic comparison panels of one to four endpoints. None of four shuffled outcome controls fit all discovery judgments. The synthetic check and all expected results live outside the learner.
 
-These are correlated checks of selected questions on known research data. The software and tests were developed with access to this public panel. The folds isolate data within a run. Independent replication calls for fresh tasks, groups and observations. No original simulator archive was available for this study. These results establish neither general intelligence nor real-world effectiveness in the 30 domains.
+These are correlated checks of selected questions on known research data. The software and tests were developed with access to this public panel. The folds isolate data within a run. Independent replication calls for fresh tasks, groups and observations. The [native cycle](NATIVE.md) uses the separately supplied source archive to run new pairs and combines these comparison procedures with [learned stream operators](STREAMS.md). The recorded study alone establishes neither general intelligence nor real-world effectiveness in the 30 domains.
 
 ## Reproduce and integrate
 

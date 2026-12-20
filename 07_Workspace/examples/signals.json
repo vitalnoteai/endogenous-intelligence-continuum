@@ -1,0 +1,30 @@
+{
+  "name": "signals",
+  "examples": [
+    {"group":"g10_0","input":["b","a","b","a","b","b","b","a","b","a"],"output":["red","blue","blue","red","red","red","red","blue","blue","red"]},
+    {"group":"g10_1","input":["a","b","b","a","b","b","a","a","b","a"],"output":["blue","blue","blue","red","red","red","blue","red","red","blue"]},
+    {"group":"g10_2","input":["b","b","a","b","b","b","b","a","a","a"],"output":["red","red","blue","blue","blue","blue","blue","red","blue","red"]},
+    {"group":"g10_3","input":["b","a","a","b","a","b","a","a","b","b"],"output":["red","blue","red","red","blue","blue","red","blue","blue","blue"]},
+    {"group":"g10_4","input":["a","a","a","a","a","b","b","b","b","a"],"output":["blue","red","blue","red","blue","blue","blue","blue","blue","red"]},
+    {"group":"g10_5","input":["b","a","b","a","b","a","a","b","b","a"],"output":["red","blue","blue","red","red","blue","red","red","red","blue"]},
+    {"group":"g10_6","input":["a","a","a","b","a","a","a","a","b","b"],"output":["blue","red","blue","blue","red","blue","red","blue","blue","blue"]},
+    {"group":"g10_7","input":["b","a","a","a","a","b","a","a","a","a"],"output":["red","blue","red","blue","red","red","blue","red","blue","red"]},
+    {"group":"g10_8","input":["b","a","b","b","a","b","b","b","b","a"],"output":["red","blue","blue","blue","red","red","red","red","red","blue"]},
+    {"group":"g10_9","input":["a","a","a","a","b","b","a","a","a","b"],"output":["blue","red","blue","red","red","red","blue","red","blue","blue"]},
+    {"group":"g10_10","input":["a","a","a","b","a","a","a","a","b","a"],"output":["blue","red","blue","blue","red","blue","red","blue","blue","red"]},
+    {"group":"g10_11","input":["a","a","b","a","b","b","b","a","b","b"],"output":["blue","red","red","blue","blue","blue","blue","red","red","red"]},
+    {"group":"g10_12","input":["a","a","b","b","b","b","b","a","b","b"],"output":["blue","red","red","red","red","red","red","blue","blue","blue"]},
+    {"group":"g10_13","input":["a","b","b","b","a","b","b","b","b","a"],"output":["blue","blue","blue","blue","red","red","red","red","red","blue"]},
+    {"group":"g10_14","input":["b","a","b","b","a","a","a","a","a","a"],"output":["red","blue","blue","blue","red","blue","red","blue","red","blue"]},
+    {"group":"g10_15","input":["b","b","a","b","b","b","a","b","b","a"],"output":["red","red","blue","blue","blue","blue","red","red","red","blue"]},
+    {"group":"g10_16","input":["a","b","b","a","b","b","b","b","a","a"],"output":["blue","blue","blue","red","red","red","red","red","blue","red"]},
+    {"group":"g10_17","input":["a","a","a","a","b","b","a","b","b","b"],"output":["blue","red","blue","red","red","red","blue","blue","blue","blue"]},
+    {"group":"g10_18","input":["b","a","b","b","b","b","a","b","b","a"],"output":["red","blue","blue","blue","blue","blue","red","red","red","blue"]},
+    {"group":"g10_19","input":["a","a","b","b","a","a","a","a","b","b"],"output":["blue","red","red","red","blue","red","blue","red","red","red"]},
+    {"group":"g10_20","input":["a","b","b","a","b","a","b","b","a","a"],"output":["blue","blue","blue","red","red","blue","blue","blue","red","blue"]},
+    {"group":"g10_21","input":["b","b","b","b","b","b","a","a","b","a"],"output":["red","red","red","red","red","red","blue","red","red","blue"]},
+    {"group":"g10_22","input":["b","b","a","b","a","a","b","b","b","a"],"output":["red","red","blue","blue","red","blue","blue","blue","blue","red"]},
+    {"group":"g10_23","input":["b","b","a","a","b","a","a","b","b","b"],"output":["red","red","blue","red","red","blue","red","red","red","red"]},
+    {"group":"g10_24","input":["b","b","a","b","b","a","b","a","a","a"],"output":["red","red","blue","blue","blue","red","red","blue","red","blue"]}
+  ]
+}

@@ -1,6 +1,6 @@
 # EIC local learning runtime
 
-For reasoning over sets, observations and relationships, open **Discover** and follow the [30-domain study](REASONING.md). Both learning paths share project memory, withdrawal, local controls and the skill registry.
+For [fresh native experiments](NATIVE.md), [stream discovery](STREAMS.md) or [reasoning over sets and relationships](REASONING.md), open **Discover**. All learning paths share project memory, withdrawal, local controls and the skill registry.
 
 An active study in the same project [reviews numeric trials](REASONING.md#review-eics-own-learning). It can block priority for a search order that sacrifices accuracy to reduce work. Numeric promotion still requires the original validation checks.
 

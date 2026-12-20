@@ -12,7 +12,9 @@ def exercise(browser, origin, project, width):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.goto(origin)
-    page.locator('#ribbon [data-value="Discover"]').click()
+    page.locator('#header [data-action="search"]').click()
+    page.locator('#query').fill("eic.reason")
+    page.locator('dialog [data-value="eic.reason"]').click()
     expect(page.locator("h1")).to_have_text("Reason across 30 domains")
     page.locator("#field-project").fill(project)
     page.locator("#submit").click()

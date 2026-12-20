@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2063,
+  "file_count": 2076,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,8 +5025,8 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "34c87a45b12ca6b6f14f871044cba0cbff66d3e8e27287ac662aef14a0a36b9c",
-      "bytes": 6093
+      "sha256": "47e7fee3312e8aeb3b8e7c889da09a4712a5ac538fff65cddd08bb18eb8c7ba4",
+      "bytes": 6399
     },
     {
       "path": "07_Workspace/INTEGRATION.md",
@@ -5035,23 +5035,28 @@
     },
     {
       "path": "07_Workspace/LEARNING.md",
-      "sha256": "e1f1063327d1032e80a1b6c58d98dd7829c379b84ae6048e26531d59600d4cf3",
-      "bytes": 14923
+      "sha256": "3ce0b24d1e0623bd48a1d8a44c62af4b63357c25db463e36c374fd19b6d5bd9e",
+      "bytes": 14950
     },
     {
       "path": "07_Workspace/NATIVE.md",
-      "sha256": "e8acfec041bba1054b575cacf6d0c99ac4095dfef0c59185daa9f22744571f7a",
-      "bytes": 3093
+      "sha256": "1e00b042601bd2edbcc94f933102061e38d92435d0b263494aba4f2b2eeec902",
+      "bytes": 7685
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "925a110162a1343cb10e2c1406d7bf5f0ee09ab7df21bf9341b2282aa6e8698d",
-      "bytes": 5559
+      "sha256": "e3e0ecbae9c849073913aada7fd8ad753c2e786303fe5f3ec3497bbfdf2e6beb",
+      "bytes": 5760
     },
     {
       "path": "07_Workspace/REASONING.md",
-      "sha256": "0da1abb9140941509a8a98261aac92d551b708b9f5d1b357ababd6967348f2a4",
-      "bytes": 10274
+      "sha256": "0c7ce70121570b042c89697f20d07450fe3f9aef61318b891f09fa6389e51e1f",
+      "bytes": 10404
+    },
+    {
+      "path": "07_Workspace/STREAMS.md",
+      "sha256": "49b3945ce5816dc665e194a24b3738e577d0ed2c215acbc6e4b1fd447db439c9",
+      "bytes": 4311
     },
     {
       "path": "07_Workspace/brand/Discover.svg",
@@ -5115,8 +5120,13 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "31016ae6161b1b8a5e8a8b801797bbd2f203e3a418edb98e6b36f03e6ea5369e",
-      "bytes": 5755
+      "sha256": "fcc802d0f00637a5017e1a27c6dd63b61ee1ed6eaa03cbe96e08e8655f9bcd70",
+      "bytes": 5870
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/automata.py",
+      "sha256": "d353040ae2c159cc6579836fbfcc039df94ecd3fcba1f0869b68761c64b093dc",
+      "bytes": 4512
     },
     {
       "path": "07_Workspace/bridge/continuum/control.py",
@@ -5125,8 +5135,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/decisions.py",
-      "sha256": "19e52033bfcc38dd0f52d2747a234de78da2ddc812a7061b1271436cb2492cd9",
-      "bytes": 10340
+      "sha256": "08074c44e9cf249c8374568b66acd0c13454ec377fffba95fe79a939ee01ff48",
+      "bytes": 10362
     },
     {
       "path": "07_Workspace/bridge/continuum/design.py",
@@ -5154,9 +5164,19 @@
       "bytes": 4105
     },
     {
+      "path": "07_Workspace/bridge/continuum/native/cycle.py",
+      "sha256": "f2f04f95abca145971904984691dcf3b1be8c6e3e9e95a644214eb11ffd514be",
+      "bytes": 9251
+    },
+    {
       "path": "07_Workspace/bridge/continuum/native/instruments.py",
       "sha256": "67e08ee2818585bfc4838d81850e8816c16c3421c70c7aa8735eb8b205c8d865",
       "bytes": 8908
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/native/methods.py",
+      "sha256": "ac2f01593af0a898a056a057ef438bdec5090595ff70fedb6cb38cb3f14ab6b2",
+      "bytes": 6377
     },
     {
       "path": "07_Workspace/bridge/continuum/native/panel.py",
@@ -5202,6 +5222,11 @@
       "path": "07_Workspace/bridge/continuum/sources.py",
       "sha256": "b1c14db8bcdcff74e3f1c532a0b45d9e11fab5627c3e7bfdd0e743a947a1c710",
       "bytes": 6729
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/streams.py",
+      "sha256": "e0956270652be9eacf7de8d7694f87a7898e736862e50ddc3038e823bab5e312",
+      "bytes": 11477
     },
     {
       "path": "07_Workspace/bridge/continuum/synthesis.py",
@@ -5295,8 +5320,8 @@
     },
     {
       "path": "07_Workspace/bridge/server.py",
-      "sha256": "6ff49fcb23444d1a054598ddeb62505b840a18d689893a20c445dde9a17ee119",
-      "bytes": 3988
+      "sha256": "41e76fd9ad95c5e56a9e420beeb5332b081d14cf7e545b9aac4e4caee91b3ed1",
+      "bytes": 4016
     },
     {
       "path": "07_Workspace/bridge/workflow.py",
@@ -5309,19 +5334,29 @@
       "bytes": 340
     },
     {
+      "path": "07_Workspace/examples/labels.json",
+      "sha256": "d2e909a3e419c6cc507de6e7b0a8eee268983c2c5ab6bc02bf107d053ca69a62",
+      "bytes": 3699
+    },
+    {
       "path": "07_Workspace/examples/routes.json",
       "sha256": "09d5228f240b4ab493be380b559151700bf7a69c29faced8ee5d5e381f2ebb2c",
       "bytes": 3304
     },
     {
+      "path": "07_Workspace/examples/signals.json",
+      "sha256": "19a08afa2982d4c86522f358cffece283d0a1daa48a5d4cb0e4b95cee0e29f7c",
+      "bytes": 3783
+    },
+    {
       "path": "07_Workspace/live/index.html",
-      "sha256": "8a4dda2d877ba807fb5552edd106989f99640a23c9afdbef072b6a4ae7e68a51",
-      "bytes": 1372
+      "sha256": "2edd1a7bce2ba31a0c1f386fe635bc282c10432281aab185bce9a1403948c055",
+      "bytes": 1422
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "6fdc3b3d8de18b15a3699aa2b7552b08e11f9278d5033b58ef05e7619d7e35d0",
-      "bytes": 8031
+      "sha256": "93accfddcea8dc89a2f36d4261e4ec51d97b93b0e590b8241715d4bed8619480",
+      "bytes": 8794
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5330,8 +5365,13 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "83bc24f71c2e284f07db90f41a87f5e8405767093ff90fb2e80860fc59c41c82",
-      "bytes": 22802
+      "sha256": "9b3d017eee1b107955cc2273e437a0f2cf0eb1e5a4110005a226d7c9a60bd330",
+      "bytes": 22918
+    },
+    {
+      "path": "07_Workspace/live/native.js",
+      "sha256": "8b771597826e268686779d4bbc85760ab70e7144113ff39e3a5f19dbcc1681f1",
+      "bytes": 4279
     },
     {
       "path": "07_Workspace/live/reasoning.js",
@@ -5404,14 +5444,19 @@
       "bytes": 11912
     },
     {
+      "path": "07_Workspace/tests/native_browser.py",
+      "sha256": "43e4bbb07f7dd92b8274b3d0327718c1e74d2ba3c90797ab7136a7cb66b3de81",
+      "bytes": 2231
+    },
+    {
       "path": "07_Workspace/tests/practice_browser.py",
       "sha256": "0ccf6c86e09b9b0b144c8492982c2cd08f022ecf50e51197889eafc41f54cd66",
       "bytes": 4823
     },
     {
       "path": "07_Workspace/tests/reasoning_browser.py",
-      "sha256": "ca2e1dae7f40168bf453e7be065fc188c7f0170dd474be60a5492280f28e9485",
-      "bytes": 3543
+      "sha256": "8a7521e90fe19309425779b0adea080fb00091238f1c8a17e51b790ab40d41ea",
+      "bytes": 3649
     },
     {
       "path": "07_Workspace/tests/test_artifacts.py",
@@ -5439,6 +5484,11 @@
       "bytes": 4409
     },
     {
+      "path": "07_Workspace/tests/test_native.py",
+      "sha256": "9eb39a1e4b4554e0a41ec3bdf81146e58ff0600905026605ad01eb6f33f4542a",
+      "bytes": 7173
+    },
+    {
       "path": "07_Workspace/tests/test_public.py",
       "sha256": "8a8797323d287af7e0211cf47f1a8adab4c5a29e79e8085faea51d99bcc68ca8",
       "bytes": 1906
@@ -5454,6 +5504,11 @@
       "bytes": 3530
     },
     {
+      "path": "07_Workspace/tests/test_streams.py",
+      "sha256": "7ea1fd92f8bd11c2dfb14d47159e247533d054faeee3335db5b1877e52f615ab",
+      "bytes": 4264
+    },
+    {
       "path": "07_Workspace/tests/test_workflow.py",
       "sha256": "b9e7e5f04fe86e286e4740dc9a0b873654fe608d6224f63c87c2def9b1aca751",
       "bytes": 4517
@@ -5465,7 +5520,7 @@
     },
     {
       "path": "07_Workspace/tests/workspace.py",
-      "sha256": "24d37c2e31cefc6f24928e0b7b13c17c8571b154b34f652846a6564c9a2a2f9e",
+      "sha256": "7dde360390693b6a5f206624de972db0de943c60a353672a64f1ef61c1b6436b",
       "bytes": 3446
     },
     {
@@ -5519,6 +5574,11 @@
       "bytes": 9896
     },
     {
+      "path": "07_Workspace/verification/continuum/native-learning.json",
+      "sha256": "5dab6fbb5451ec99fa1e73229c507cc6aec6848788feb2cfce2a3e392ca8f96f",
+      "bytes": 24773
+    },
+    {
       "path": "07_Workspace/verification/continuum/native-order.json",
       "sha256": "bb0f55301862fac0f14407600e4097cf7b9a9629ba8528e919f7a94d11c4d3b5",
       "bytes": 32591
@@ -5552,6 +5612,11 @@
       "path": "07_Workspace/verification/continuum/traceability.csv",
       "sha256": "a22a6b19d33de6fa918c651474c5be68fef29caeb649547fab6287eef8c5c4ab",
       "bytes": 78658
+    },
+    {
+      "path": "07_Workspace/verification/native_learning.py",
+      "sha256": "613a815987ce53d9a6c66888af5599e6d2903833e3edbc86815fa081ad58cfa5",
+      "bytes": 5067
     },
     {
       "path": "07_Workspace/verification/native_sources.py",
@@ -10315,8 +10380,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "ed718956eade72820c40c82408c4431e5ef64ca9c7144f6fedeed2cd73482e0d",
-      "bytes": 10285
+      "sha256": "b4a26f6e458afa6622cd952f83d699b789ac58ce35cfd2c167ba5aafd806b2c5",
+      "bytes": 10470
     }
   ]
 }
