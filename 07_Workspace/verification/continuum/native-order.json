@@ -1,0 +1,875 @@
+{
+  "cases": [
+    {
+      "domain": "D01",
+      "dose": 0.5,
+      "factor": "Offline arithmetic request operand",
+      "kernel": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "probe": {
+        "all_scalars_hash": "4545aaa72edc062ca9be37e2228f319c0a2e8c6ae42fe8a9c101b217de11a502",
+        "setting": [
+          864,
+          210
+        ],
+        "values": {
+          "answer_contains_expected_value": true
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "4545aaa72edc062ca9be37e2228f319c0a2e8c6ae42fe8a9c101b217de11a502",
+        "setting": [
+          864,
+          209
+        ],
+        "values": {
+          "answer_contains_expected_value": true
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "7069c6224df5492062ff2a29570b03cd8ae632a55969a592d23b7facc401291b",
+      "seed": 32589954
+    },
+    {
+      "domain": "D02",
+      "dose": 0.5,
+      "factor": "Service reserve mobilization limit",
+      "kernel": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "probe": {
+        "all_scalars_hash": "0761e2aeaffb6790887a428d11d1ca35d6b513ff06191b3de6e6dbbfa6bbcbd2",
+        "setting": 3.0,
+        "values": {
+          "burden_area": 87.01383872670041,
+          "final_critical_queue": 0.0,
+          "final_routine_queue": 48.50585638006493
+        },
+        "workload_hash": "1506ac596cdc217dfc8407eac2d61d980d121519d374c6b44554d748d3ce9e3f"
+      },
+      "reference": {
+        "all_scalars_hash": "1385555c7826439c95e3e942e8b9de7fd8a7d99643802e36415494e47877fda5",
+        "setting": 4.0,
+        "values": {
+          "burden_area": 100.45838190336362,
+          "final_critical_queue": 0.0,
+          "final_routine_queue": 53.445793058668116
+        },
+        "workload_hash": "1506ac596cdc217dfc8407eac2d61d980d121519d374c6b44554d748d3ce9e3f"
+      },
+      "reverse_hash": "a78c7d72572342dbeedc4973782f4ce20f6152f08fc4e1349dbb6333fa3e42f6",
+      "seed": 52864794
+    },
+    {
+      "domain": "D03",
+      "dose": 0.5,
+      "factor": "Grid reserve mobilization limit",
+      "kernel": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "probe": {
+        "all_scalars_hash": "583d932032b9b61de416e44d7347e8adfadcc4e10e02697ddef54b2f2203a493",
+        "setting": 5.25,
+        "values": {
+          "burden_area": 45.98339641329274,
+          "critical_missed": 22.80068137491172,
+          "reserve_below_20pct": 0
+        },
+        "workload_hash": "f8ebe52c64322e9d198e129a15613066c847ec9036035c64c3933a9cbc19afd5"
+      },
+      "reference": {
+        "all_scalars_hash": "a375ab51a5302c8031ea88c32d51b22f2f4e65fab7f5f02f3377b86cffad3fbb",
+        "setting": 7.0,
+        "values": {
+          "burden_area": 56.043598413186075,
+          "critical_missed": 17.182809137744627,
+          "reserve_below_20pct": 2
+        },
+        "workload_hash": "f8ebe52c64322e9d198e129a15613066c847ec9036035c64c3933a9cbc19afd5"
+      },
+      "reverse_hash": "e57879fb860e529d107092a96ba85622f0c651c0b487a20dbfa5090718af69f2",
+      "seed": 46200871
+    },
+    {
+      "domain": "D04",
+      "dose": 1.5,
+      "factor": "Water reserve mobilization limit",
+      "kernel": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "probe": {
+        "all_scalars_hash": "43c59bfa69b44cfdde03d339310d505e54ea2fea516e022a4edff278951f6468",
+        "setting": 8.75,
+        "values": {
+          "burden_area": 37.74479354179963,
+          "critical_missed": 96.70875365558528,
+          "reserve_below_20pct": 0
+        },
+        "workload_hash": "83eac57f481fe9d8535907d9d21f2b031133bb9c9c93565d85ece369bf4c0b20"
+      },
+      "reference": {
+        "all_scalars_hash": "d13872015a6c8d0571c6667a64fe7935f82f1215a24ef592aa61ff47edb2e70e",
+        "setting": 35.0,
+        "values": {
+          "burden_area": 121.12285272603869,
+          "critical_missed": 5.54303384864896,
+          "reserve_below_20pct": 0
+        },
+        "workload_hash": "83eac57f481fe9d8535907d9d21f2b031133bb9c9c93565d85ece369bf4c0b20"
+      },
+      "reverse_hash": "0f7c1812b6ef894ad3f0e2e0e4895cca1793b6077c19109157a907762c51e800",
+      "seed": 18199727
+    },
+    {
+      "domain": "D05",
+      "dose": 0.5,
+      "factor": "Evaporation multiplier",
+      "kernel": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "probe": {
+        "all_scalars_hash": "e7ab9bf3fb499d94e331b0ffa7150cf636fc5cf1b5154b788c11db1971e6dd14",
+        "setting": 0.9,
+        "values": {
+          "eco_deficit": 5.850115131657418,
+          "evaporation": 14.647120683064568,
+          "human_deficit": 318.37221681941276,
+          "model_cost": 0.19999999999999996
+        },
+        "workload_hash": "3d066a44570949daa0583a1924397bc36871a58c2fb4f50221eb616fa0fa9fbd"
+      },
+      "reference": {
+        "all_scalars_hash": "c1ebc886369fd6d10c5d01f66022e2494deab6bf487a385292aacffe2501aa7d",
+        "setting": 1.0,
+        "values": {
+          "eco_deficit": 5.869717246960519,
+          "evaporation": 16.228762519324796,
+          "human_deficit": 319.43899392771675,
+          "model_cost": 0.0
+        },
+        "workload_hash": "3d066a44570949daa0583a1924397bc36871a58c2fb4f50221eb616fa0fa9fbd"
+      },
+      "reverse_hash": "5ed75c3fd836dfaedcd621efe962cd43a6d0c3451061a8f05a0bdfc2128b8337",
+      "seed": 3739735
+    },
+    {
+      "domain": "D06",
+      "dose": 1.5,
+      "factor": "Historical strength threshold in MPa",
+      "kernel": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "probe": {
+        "all_scalars_hash": "5d953cf93b906344b2a6fb68462f9c7e4dd05b22337525b82ac232ebca193972",
+        "setting": 42.00928774440954,
+        "values": {
+          "estimated_cost_proxy_usd_m3": 78.55,
+          "estimated_gwp_proxy_kgco2e_m3": 206.94
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "3eaf3a3ed40ccdbba76938d559a8fa5c03538987f9bd163ce9b9cb115c6f9eb2",
+        "setting": 34.50928774440954,
+        "values": {
+          "estimated_cost_proxy_usd_m3": 83.21,
+          "estimated_gwp_proxy_kgco2e_m3": 189.08
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "f8d93e5466f935b06c3d214d7d3bcbd66b8536552d9e45a23632dc83d95bbce1",
+      "seed": 74331545
+    },
+    {
+      "domain": "D07",
+      "dose": 1,
+      "factor": "Documentation support enabled",
+      "kernel": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "probe": {
+        "all_scalars_hash": "3514510e5a9c13a3e933099f8937331e1de1422475e34aac4365abadee85c9f6",
+        "setting": true,
+        "values": {
+          "ed_wait_patient_shifts": 158.123,
+          "irrecoverable_denial_usd": 72433.65,
+          "operating_expenses_usd": 1712190.92,
+          "safety_exposure_index": 0.622
+        },
+        "workload_hash": "e00cfc158e1d25f2800902fa8556c62e4ca2de4e92373940b387ecf371971ab3"
+      },
+      "reference": {
+        "all_scalars_hash": "eb6e6b316f8a0accb604b4eb9cb7592d316f0c992e2a68217239d04958518b78",
+        "setting": false,
+        "values": {
+          "ed_wait_patient_shifts": 158.123,
+          "irrecoverable_denial_usd": 99011.76,
+          "operating_expenses_usd": 1692990.92,
+          "safety_exposure_index": 0.622
+        },
+        "workload_hash": "e00cfc158e1d25f2800902fa8556c62e4ca2de4e92373940b387ecf371971ab3"
+      },
+      "reverse_hash": "6db9e2b75035c23fcaba0b77193f008c7f474d84c5be9c75568cae961ac96726",
+      "seed": 5346274
+    },
+    {
+      "domain": "D08",
+      "dose": 1,
+      "factor": "Hospital status input enabled",
+      "kernel": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "probe": {
+        "all_scalars_hash": "e8ef0b49fe581ea757278d2548964ce403dc2f0ef61f5b6baedbdffc5acd4887",
+        "setting": false,
+        "values": {
+          "ed_wait_mean_min": 0.5739656805046656,
+          "five_year_cost_musd": 117.11724211903854,
+          "hospital_offload_mean_min": 12.731269051291182,
+          "p90_response_min": 56.18177305842073
+        },
+        "workload_hash": "2e208471c6327467b8ab1e4697fea90031d04acf4f158139132406fb69a220d4"
+      },
+      "reference": {
+        "all_scalars_hash": "d592e41c8619e02d64af2e93021cd9725312dc1e37e0690b8eba7add3b560648",
+        "setting": true,
+        "values": {
+          "ed_wait_mean_min": 0.16591157977020327,
+          "five_year_cost_musd": 117.63833311880914,
+          "hospital_offload_mean_min": 12.32321495055672,
+          "p90_response_min": 60.15416622431667
+        },
+        "workload_hash": "2e208471c6327467b8ab1e4697fea90031d04acf4f158139132406fb69a220d4"
+      },
+      "reverse_hash": "5e62d5b9e44a4f463ab610c3755645298dda3ce555a739008e2915788bfaac39",
+      "seed": 18803362
+    },
+    {
+      "domain": "D09",
+      "dose": 1,
+      "factor": "Administrative reporting interruption",
+      "kernel": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "probe": {
+        "all_scalars_hash": "253890a32a9b64ad433a799c19947c05c228b05e5b827f14ebfe59a08dbd4a7c",
+        "setting": true,
+        "values": {
+          "investigator_backlog_day_mean": 0.142857142857143,
+          "mean_lab_backlog": 3223.154761904762,
+          "measured_operating_cost_usd_day": 90624.1161121983
+        },
+        "workload_hash": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749"
+      },
+      "reference": {
+        "all_scalars_hash": "253890a32a9b64ad433a799c19947c05c228b05e5b827f14ebfe59a08dbd4a7c",
+        "setting": false,
+        "values": {
+          "investigator_backlog_day_mean": 0.142857142857143,
+          "mean_lab_backlog": 3223.154761904762,
+          "measured_operating_cost_usd_day": 90624.1161121983
+        },
+        "workload_hash": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749"
+      },
+      "reverse_hash": "b6562207a0d1182004a167617991b7e6423966440ed94247a7d74e8f4d6286e0",
+      "seed": 22810978
+    },
+    {
+      "domain": "D10",
+      "dose": 1,
+      "factor": "Capacity sharing",
+      "kernel": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "probe": {
+        "all_scalars_hash": "8655f4c79eef990a60e106e47c9d05db4037589836983587294c8a515b68c291",
+        "setting": true,
+        "values": {
+          "on_time_pct": 92.65074736434266,
+          "p95_ready_min": 103.9280000000101,
+          "period_operating_cost_usd": 2884589.16,
+          "tech_hours": 3981.91
+        },
+        "workload_hash": "7d3681369f9946895b4a1b6808e9bd64c779268c77b4b897f2197fac1819e76d"
+      },
+      "reference": {
+        "all_scalars_hash": "6c47bb248277eb8a6b02f9a8f9a52a3f844a0eba3ca7699d4e7be3d4343471e6",
+        "setting": false,
+        "values": {
+          "on_time_pct": 92.64870817104753,
+          "p95_ready_min": 103.93000000002212,
+          "period_operating_cost_usd": 2884589.16,
+          "tech_hours": 3992.89
+        },
+        "workload_hash": "7d3681369f9946895b4a1b6808e9bd64c779268c77b4b897f2197fac1819e76d"
+      },
+      "reverse_hash": "a1aeb53f6fa9e18eba351e81b245462ea964c70b322237c6757dda7d93bff5da",
+      "seed": 48879158
+    },
+    {
+      "domain": "D11",
+      "dose": 1,
+      "factor": "Synthetic follow-up effect multiplier",
+      "kernel": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "probe": {
+        "all_scalars_hash": "daf000a91ae01fa251cf4d78ffb46800a19b13ef661bcaa711b93e0ec3b4412c",
+        "setting": 0.75,
+        "values": {
+          "annual_cost_per_patient": 29780.85466666667,
+          "patient_burden_minutes_per_patient_week": 31.020833333333332
+        },
+        "workload_hash": "57dd03d79e389d121b304635c955429b726552a725391c54041a470555727406"
+      },
+      "reference": {
+        "all_scalars_hash": "2cf1627847356c62c06b47c2c369d2be97c226d7c1afb5000aa157de1888470b",
+        "setting": 1,
+        "values": {
+          "annual_cost_per_patient": 28612.125777777776,
+          "patient_burden_minutes_per_patient_week": 29.4375
+        },
+        "workload_hash": "57dd03d79e389d121b304635c955429b726552a725391c54041a470555727406"
+      },
+      "reverse_hash": "bcd1ed90321508f5c80a654019a2ade1ffc1437f35da50e7ee4dbaca69fa2a56",
+      "seed": 2451679
+    },
+    {
+      "domain": "D12",
+      "dose": 1,
+      "factor": "Logistics cost multiplier",
+      "kernel": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "probe": {
+        "all_scalars_hash": "d2c5f1bff6ba50573b43ad91ec4628112885ac6a68799d89fc3c9dddc1d291ac",
+        "setting": 1.1,
+        "values": {
+          "mean_transit_h": 5.566929190250101,
+          "staff_hours": 398.128,
+          "total_cost_usd": 299615.51868459437,
+          "transplanted": 33
+        },
+        "workload_hash": "02a47e891354078a7fb17d7b9475c4cdc2cc1207e5af93678bf630c6d5e3bdd3"
+      },
+      "reference": {
+        "all_scalars_hash": "34bb40f166c57805e5ed27b076c9697cfaa9ecfee1127aa9ced0292959019f9a",
+        "setting": 1,
+        "values": {
+          "mean_transit_h": 5.566929190250101,
+          "staff_hours": 398.128,
+          "total_cost_usd": 279745.11661239585,
+          "transplanted": 33
+        },
+        "workload_hash": "02a47e891354078a7fb17d7b9475c4cdc2cc1207e5af93678bf630c6d5e3bdd3"
+      },
+      "reverse_hash": "b49ea97864f0a52ee91747589e7ce4537457c1f8f99ff4aacade59b9c32eb48a",
+      "seed": 84660397
+    },
+    {
+      "domain": "D13",
+      "dose": 0.5,
+      "factor": "Routine demand multiplier",
+      "kernel": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "probe": {
+        "all_scalars_hash": "2f99ee7a0f0542a15b37bdd5c51e57fc06502f0ad135f9ebaaf28e8198c9b03b",
+        "setting": 1.025,
+        "values": {
+          "operating_cost_MUSD_h": 33.737154542159395,
+          "total_loss_GW": 2.0353417637491757,
+          "unserved_GW": 0.0
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "7d4949c5dab88974340b5b5f55e74c204c279ab7cc4e856b4f7a05fadebf6096",
+        "setting": 1.0,
+        "values": {
+          "operating_cost_MUSD_h": 32.7995264279613,
+          "total_loss_GW": 2.0816581875496274,
+          "unserved_GW": 0.0
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "b2dd30f173e6175f7a80d0baa15bf271defd16d53a6561ece2b55eb133452d88",
+      "seed": 85320054
+    },
+    {
+      "domain": "D14",
+      "dose": 0.5,
+      "factor": "Wet bulb offset in degrees C",
+      "kernel": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "probe": {
+        "all_scalars_hash": "9e7c4c9cbcfb9eaae1aad23cddecd4f0e598f71d01e3afb2577b743b9e35b836",
+        "setting": 1.0,
+        "values": {
+          "facility_kWh": 2128.4173864483887,
+          "peak_queue_node_h": 1.7763568394002505e-15,
+          "thermal_shortfall_kWh": 0.0,
+          "unmet_node_h": 0.0
+        },
+        "workload_hash": "94da7a785ef900527adefce3bcd3c05c1f524397b053916a273a5b06e7b7338b"
+      },
+      "reference": {
+        "all_scalars_hash": "9e7c4c9cbcfb9eaae1aad23cddecd4f0e598f71d01e3afb2577b743b9e35b836",
+        "setting": 0.0,
+        "values": {
+          "facility_kWh": 2128.4173864483887,
+          "peak_queue_node_h": 1.7763568394002505e-15,
+          "thermal_shortfall_kWh": 0.0,
+          "unmet_node_h": 0.0
+        },
+        "workload_hash": "94da7a785ef900527adefce3bcd3c05c1f524397b053916a273a5b06e7b7338b"
+      },
+      "reverse_hash": "4e87d92ec448216f50dbfa74f14535f5022bd93dc1835af832451aeddae76704",
+      "seed": 70463736
+    },
+    {
+      "domain": "D15",
+      "dose": 1.5,
+      "factor": "Reserve fraction",
+      "kernel": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "probe": {
+        "all_scalars_hash": "7b02e603675578079df2c70918c431f92b955347f539270bb18c322ae00b79f4",
+        "setting": 0.15000000000000002,
+        "values": {
+          "aux_kwh": 12.43737560032161,
+          "safety_limit_violations": 0,
+          "unserved_kwh": 80.4676976789006
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "cc0f9eac496761a2bec09997c3ef16e3634844b483be4c14049d0679550b1f29",
+        "setting": 0.0,
+        "values": {
+          "aux_kwh": 12.756784159623901,
+          "safety_limit_violations": 0,
+          "unserved_kwh": 0.0
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "b8671c752b1b2155aa22c510080ea618d544dc5e2ecf1f6c7bb0ac6b0462761c",
+      "seed": 54527727
+    },
+    {
+      "domain": "D16",
+      "dose": 1,
+      "factor": "Installed EUV tools removed",
+      "kernel": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "probe": {
+        "all_scalars_hash": "fc73b6bf8bec37df6a996501d5f9b1e5508039590d612a9d5e750ea142f51688",
+        "setting": 1,
+        "values": {
+          "backlog_wafers": 92133.72067533707,
+          "cycle_time_days": 72.0,
+          "energy_mwh_day": 2168.737382107109,
+          "good_wpd": 774.8583161132815
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "ad71671b80a5787d9971ff6b91304122aa33ae7d03d954db1ebc86af81fa0a61",
+        "setting": 0,
+        "values": {
+          "backlog_wafers": 92133.72067533708,
+          "cycle_time_days": 72.0,
+          "energy_mwh_day": 2184.894062295542,
+          "good_wpd": 774.8583161132815
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "3f926df92a70bbc7c5a35e8660a5bf52c4f714e6a598d3c9bf9f603f49b734f3",
+      "seed": 33431662
+    },
+    {
+      "domain": "D17",
+      "dose": 1,
+      "factor": "Mobile carriers removed",
+      "kernel": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "probe": {
+        "all_scalars_hash": "6c7444b57e74f817aafea8500f04eae58f7b3c0bb70be95eeff9547b682c708d",
+        "setting": 1,
+        "values": {
+          "cost_per_good_usd": 70.55596010376343,
+          "daily_operating_cost_usd": 5150.58508757473,
+          "good_shipped": 73,
+          "kwh_per_good": 3.1616103117684027
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "b1229da1c6f951557ddefd4f124ac89cf794670e8166ea51a6e016bf796d6a2e",
+        "setting": 0,
+        "values": {
+          "cost_per_good_usd": 71.13800214904188,
+          "daily_operating_cost_usd": 5193.074156880058,
+          "good_shipped": 73,
+          "kwh_per_good": 3.160540772172289
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "0b9c8259fe3e3f291730998432a28d4c607f4dd31af6f512e56682b2b326ce32",
+      "seed": 82389459
+    },
+    {
+      "domain": "D18",
+      "dose": 0.5,
+      "factor": "Initial water in kg",
+      "kernel": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "probe": {
+        "all_scalars_hash": "06fd354b34635983ecca6a2864b6360544d806025c94c991c12909b363c032a6",
+        "setting": 332.5,
+        "values": {
+          "critical_hours": 0,
+          "electricity_kWh": 231.39,
+          "min_potable_kg": 331.902
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "fee44182dcdd0aa5b49c641a0e8cf08cf945991a8e1f90ddf5470465d84e8aac",
+        "setting": 350,
+        "values": {
+          "critical_hours": 0,
+          "electricity_kWh": 231.39,
+          "min_potable_kg": 349.402
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "fe3e5c8342a34083b45555399d91d958b9770e3a7712e4616e42ab5692f63e0c",
+      "seed": 55619753
+    },
+    {
+      "domain": "D19",
+      "dose": 1,
+      "factor": "Overhaul shifts",
+      "kernel": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "probe": {
+        "all_scalars_hash": "36ac99b055f14f3889d9abd35034b761e35663be976e9da05251c2633f162162",
+        "setting": 4,
+        "values": {
+          "fleet_availability_pct": 64.977,
+          "non_delay_operating_cost_usd": 19570112.0,
+          "total_operating_and_delay_cost_usd": 61791312.0
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "47e9d69ad765028a9d412ab0180e59b0e8e2e96ba4a5150e01c6b3dacbb1c1b8",
+        "setting": 3,
+        "values": {
+          "fleet_availability_pct": 69.039,
+          "non_delay_operating_cost_usd": 20974280.0,
+          "total_operating_and_delay_cost_usd": 58449080.0
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "80adabda59d3a04e781a75cfbb89a773ae652cb8ad7ec58e9bc3268b213b5d1d",
+      "seed": 60224885
+    },
+    {
+      "domain": "D20",
+      "dose": 0.5,
+      "factor": "Lane capacity multiplier",
+      "kernel": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "probe": {
+        "all_scalars_hash": "68a2df11288fc64214b828e9232232b62102041c3dfcf1fc4679280a9da201eb",
+        "setting": 0.95,
+        "values": {
+          "delivered_vph": 24570.366399999606,
+          "operating_and_user_cost_usd_per_h": 102355.751333125,
+          "peak_queued_vehicle_equivalents": 20.28519999999917
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "f8a4afe458cf9110eeb46b94c18dbc16d43a441c718f6cb41cdb77137d6603b4",
+        "setting": 1.0,
+        "values": {
+          "delivered_vph": 24601.574399999605,
+          "operating_and_user_cost_usd_per_h": 101422.31549422647,
+          "peak_queued_vehicle_equivalents": 0.0
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "c4d2e62b6137b88c032a1eeeaa87891b67e76d3a2c4f2ca5993876919ce60400",
+      "seed": 24787670
+    },
+    {
+      "domain": "D21",
+      "dose": 0.5,
+      "factor": "Offered train load multiplier",
+      "kernel": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "probe": {
+        "all_scalars_hash": "e80d345a5d710d09ed1c4c5ac3be7f92675e415f13f54b83790199961b788221",
+        "setting": 1.05,
+        "values": {
+          "end_backlog": 0,
+          "late_or_unserved": 65,
+          "total_cost_usd": 82048246.82761483
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "3b0e0f747511956df0c3379287c8f04d427689886f8f36b382c5d382b796b736",
+        "setting": 1.0,
+        "values": {
+          "end_backlog": 0,
+          "late_or_unserved": 58,
+          "total_cost_usd": 79714864.73845597
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "fb84f17b0009576d0b790b9b3ad751fda1b450de0041daed7d094017470fc3e9",
+      "seed": 65294797
+    },
+    {
+      "domain": "D22",
+      "dose": 0.5,
+      "factor": "Electricity tariff multiplier",
+      "kernel": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "probe": {
+        "all_scalars_hash": "a8ca3d1d36564c2a2eff9642dba9c1d5bdca8d789cdcef23def9201c3f920257",
+        "setting": 1.125,
+        "values": {
+          "electricity_mwh": 19194.1,
+          "operating_cost_musd": 32.9,
+          "vessel_turnaround_p95_h": 28
+        },
+        "workload_hash": "08558cbc6239485313c89efbce1eef5d81266007b23cbd0b01550812bb42d2d3"
+      },
+      "reference": {
+        "all_scalars_hash": "09dcf642612f420c241dcd6a7c0ad2e48922313a3a88dc9c3f08d23a90202bed",
+        "setting": 1.0,
+        "values": {
+          "electricity_mwh": 19194.1,
+          "operating_cost_musd": 32.516,
+          "vessel_turnaround_p95_h": 28
+        },
+        "workload_hash": "08558cbc6239485313c89efbce1eef5d81266007b23cbd0b01550812bb42d2d3"
+      },
+      "reverse_hash": "13ccd83c76e86d03bb45bc6556624a2f5828a8a9198a5b4d073a73c45daf7ce8",
+      "seed": 48203261
+    },
+    {
+      "domain": "D23",
+      "dose": 0.5,
+      "factor": "Late demand multiplier after warm-up",
+      "kernel": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "probe": {
+        "all_scalars_hash": "ffb7827a334dfb6c159742c672369f5efcffb6b5fd69e40ee70994d16c69ce31",
+        "setting": 1.1,
+        "values": {
+          "backlog_essential": 4663.041900991554,
+          "cash_per_served": 1019.5179847710993,
+          "energy_per_served": 648.4760211835592,
+          "fill_rate": 0.7587173932211493
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "0a08642c39307baae8a956a7e0ec948a879864bcbcb9a58be67aea6d054fc7fb",
+        "setting": 1.0,
+        "values": {
+          "backlog_essential": 4605.815875276402,
+          "cash_per_served": 1050.6599806110871,
+          "energy_per_served": 678.2089210776279,
+          "fill_rate": 0.7653697144692398
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "d88079d52319fbf5044374883c13a5f225957e39cce1b9e5b3e5bd5f104ab59b",
+      "seed": 21887375
+    },
+    {
+      "domain": "D24",
+      "dose": 0.5,
+      "factor": "Blower rating multiplier",
+      "kernel": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "probe": {
+        "all_scalars_hash": "9152e4f187b3d11ca017c3f7f7707a5575a8c1833802c831e59dc6143a363c07",
+        "setting": 0.9,
+        "values": {
+          "NH4_N_mg_l": 0.012822342592656265,
+          "annualized_full_cost_usd_m3": 0.5797579244492193,
+          "compliant_hours_pct": 16.666666666666664,
+          "gross_energy_kwh_m3": 0.2892799986483116
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "03cfeb648d461159190b975a0aebf9249a4a2b8848fc69b6395d3ef976b4ca59",
+        "setting": 1.0,
+        "values": {
+          "NH4_N_mg_l": 0.012822342592656265,
+          "annualized_full_cost_usd_m3": 0.580350337291999,
+          "compliant_hours_pct": 16.666666666666664,
+          "gross_energy_kwh_m3": 0.2892799986483116
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "46b275def242a08b8c8bd21f8e3210b6e009acfed5b1be8f19a2581ca19ecced",
+      "seed": 58167792
+    },
+    {
+      "domain": "D25",
+      "dose": 1.5,
+      "factor": "Seasonal allocation multiplier",
+      "kernel": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "probe": {
+        "all_scalars_hash": "1cd46b25bebfb22881f7e4f4eae7953d0dc001d7f96d527099e05f1c2471663f",
+        "setting": 0.625,
+        "values": {
+          "energy_kwh": 27895.952115344477,
+          "lifecycle_annual_cost_usd": 203113.85200611665,
+          "nitrogen_leached_kg": 214.3954929457622,
+          "yield_t_ha": 8.983707679093833
+        },
+        "workload_hash": "2ca37d8c9be7558dddb0ad4df4656f988446bc14b6ba32b596a8cd0f15bb3c1d"
+      },
+      "reference": {
+        "all_scalars_hash": "21837099d9530e452a79f22cd6e243edea8c60ccf5e7e862e39d073e6cfdb4a0",
+        "setting": 1.0,
+        "values": {
+          "energy_kwh": 39932.309813128355,
+          "lifecycle_annual_cost_usd": 209334.03369590096,
+          "nitrogen_leached_kg": 372.07256096558126,
+          "yield_t_ha": 9.31623355739421
+        },
+        "workload_hash": "2ca37d8c9be7558dddb0ad4df4656f988446bc14b6ba32b596a8cd0f15bb3c1d"
+      },
+      "reverse_hash": "f149bceaac536e74e93488f6bf151a8ed1d9bd51a711554db77892a0833d95cd",
+      "seed": 76332312
+    },
+    {
+      "domain": "D26",
+      "dose": 1.5,
+      "factor": "Synthetic ambient wind multiplier",
+      "kernel": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "probe": {
+        "all_scalars_hash": "cd4dcdfc4edf309c5eebbb07e1b8ccb452e7e3e0fe9517b92bc59a754ff614bf",
+        "setting": 0.775,
+        "values": {
+          "burned_ha": 2.0,
+          "operating_and_damage_cost_usd": 1022062,
+          "restoration_months_80pct": 168.7
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "e0525ce5f2096164220855d79497d38eb8f94ea20285955e05ee2bf6afe38ccd",
+        "setting": 1.0,
+        "values": {
+          "burned_ha": 2.0,
+          "operating_and_damage_cost_usd": 1022062,
+          "restoration_months_80pct": 168.7
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "7f7b515074c033bd91716a7826d1e08e7d855b0006879892017495cb2af6c8b9",
+      "seed": 62160738
+    },
+    {
+      "domain": "D27",
+      "dose": 1.5,
+      "factor": "Reserve multiplier",
+      "kernel": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "probe": {
+        "all_scalars_hash": "5ba2dbe49f0610eaab0a3b46dec8a47061638e4f75326f86579223d335692fcc",
+        "setting": 0.625,
+        "values": {
+          "availability_pct": 99.66088989818094,
+          "crew_use_person_h": 26880.0,
+          "service_outage_hours": 0.8138642443657496,
+          "total_cost_musd": 92.47574848976367
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "d06049394149062b8cf8b0dd83e0363282bff1bad5fad885983a85d24cfa4367",
+        "setting": 1.0,
+        "values": {
+          "availability_pct": 99.66088989818094,
+          "crew_use_person_h": 26880.0,
+          "service_outage_hours": 0.8138642443657496,
+          "total_cost_musd": 92.4496484470995
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "8fd588e641ddc44615b6b6a432d77003bf9cbfbd4e21196628708283af751c95",
+      "seed": 18916957
+    },
+    {
+      "domain": "D28",
+      "dose": 1,
+      "factor": "Local cache disabled",
+      "kernel": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "probe": {
+        "all_scalars_hash": "80f67cd715dd52d68a563e5778bbe744f67dc6641abe604bade296273f5e583d",
+        "setting": true,
+        "values": {
+          "cash_usd": 6248.030976,
+          "delivered_gbps": 9.24,
+          "latency_ms": 18.199360659648107,
+          "transport_peak_utilization": 0.784425
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "070f2db6afd55617f79dfa2e520c9aa9aaeeb35b93fc25b6db529d8e974d893b",
+        "setting": false,
+        "values": {
+          "cash_usd": 6248.030975888,
+          "delivered_gbps": 9.239995,
+          "latency_ms": 18.04112493957917,
+          "transport_peak_utilization": 0.643225
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "538670c2051b0cb8d8c32ffe6ba92cc81f8095e827242ab19440158dd2104761",
+      "seed": 39955083
+    },
+    {
+      "domain": "D29",
+      "dose": 1,
+      "factor": "Ordinary service demand multiplier",
+      "kernel": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "probe": {
+        "all_scalars_hash": "a3f9453621773757a307db304428985950803773613fa0b7555b71c464ac6e6d",
+        "setting": 1.1,
+        "values": {
+          "energy_kwh": 117259.78102028594,
+          "mean_availability": 0.9886768329128082,
+          "operating_cost_usd": 118710.45515304289,
+          "terminal_queue": 0
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "e8ef8fea3c770e7a5415b032fd6ef0355256e5083ab6e3fb8cb4f4946bd8fe7e",
+        "setting": 1,
+        "values": {
+          "energy_kwh": 111878.05547298706,
+          "mean_availability": 0.9984346876414948,
+          "operating_cost_usd": 117903.19632094806,
+          "terminal_queue": 0
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "bda3a6d4485977829cdd32aa3e8fb15ff43c3b75cc3ce2b2181cf6c0d18cba4d",
+      "seed": 45145820
+    },
+    {
+      "domain": "D30",
+      "dose": 1,
+      "factor": "Reserve transfer delay in intervals",
+      "kernel": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "probe": {
+        "all_scalars_hash": "0af98e1042f8aa7d6561ee6eb2a1d9a5137868d340db06dd22978439791787b6",
+        "setting": 1,
+        "values": {
+          "estimated_total_cost_usd": 430678.33999999997,
+          "latency_p95_min": 3.4,
+          "legitimate_finalized": 8503,
+          "queue_integral": 12
+        },
+        "workload_hash": null
+      },
+      "reference": {
+        "all_scalars_hash": "7d2790b25f7fca20181d8c6ff383bc19f78ba413a37890dadcd2e1310cf4a2ea",
+        "setting": 0,
+        "values": {
+          "estimated_total_cost_usd": 430678.33999999997,
+          "latency_p95_min": 3.4,
+          "legitimate_finalized": 8503,
+          "queue_integral": 11
+        },
+        "workload_hash": null
+      },
+      "reverse_hash": "52545edf9abbcea7e8a9262fc34e618abe463742f3c7d706349fe4846a7bd6f1",
+      "seed": 40936232
+    }
+  ],
+  "registry": "d884547e750b8a8cfa5f406d2e675fcffe9c5fdf924875faa3bf0220c144ac56",
+  "seed": 160875024509404,
+  "source": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3"
+}
