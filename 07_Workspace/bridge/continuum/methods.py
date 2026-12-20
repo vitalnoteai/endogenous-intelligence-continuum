@@ -65,7 +65,7 @@ class Ledger:
         need(uid == digest([kind,json.loads(body),json.loads(parents),v]),"Changed evidence.")
         return dict(kind=kind,body=json.loads(body),active=bool(active),parents=json.loads(parents),revision=v)
 
-    def commit(self,version,kind,body,parents=(),*,withdraw=(),reason=""):
+    def commit(self,version,kind,body,parents=(),*,withdraw=(),reason="",arrival=None):
         self.db.execute("BEGIN IMMEDIATE")
         try:
             need(type(version) is int and version == self.version(),"Stale worker.")
@@ -85,6 +85,8 @@ class Ledger:
             self.db.execute("INSERT INTO entries VALUES(?,?,?,1,?,?)",
                             (uid,kind,js(body),js(parents),version+1))
             self.db.execute("INSERT INTO changes VALUES(?,?,?,?)",(version+1,kind,js(sorted(invalid)),reason))
+            if arrival is not None:
+                self.db.execute("INSERT INTO arrivals VALUES(?,?,?)",(*arrival,uid))
             self.db.commit()
             return uid, sorted(invalid)
         except BaseException:

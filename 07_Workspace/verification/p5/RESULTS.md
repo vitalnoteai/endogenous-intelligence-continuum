@@ -1,6 +1,6 @@
 # Transfer results on three new task sets
 
-**P5 passed for these offline models on the corrected release `362aabb`.** The [custodian](author/WITNESS.md) verified all 66 workers. The independent grader passed all 156 comparisons, 220 mapping controls and 19 withdrawal controls after the repair. The supplemental 512 duplicate-library tests passed. The original preparation meter was elapsed time. The [replay measurements](preparation-replay.json) distinguish later CPU measurements from the unknown original CPU charge. Each arm was charged for the same full preparation.
+**P5 passed for these offline models on the corrected release `362aabb`.** The [custodian](author/WITNESS.md) verified all 66 workers. The [independent grader](review/README.md) passed all 156 comparisons, 220 mapping controls and 19 withdrawal controls after the repair. The supplemental 512 duplicate-library tests passed. The original preparation meter was elapsed time. The [replay measurements](preparation-replay.json) distinguish later CPU measurements from the unknown original CPU charge. Each arm was charged for the same full preparation.
 
 [Design](README.md) · [A service equations](author/A/protocol.md) · [B service equations](author/B/README.md) · [C service equations](author/C/protocol.md) · [Family outcomes](assessment.json)
 
