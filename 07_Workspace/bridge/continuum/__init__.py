@@ -6,7 +6,7 @@ from pydantic import Field
 from ..contracts import Result, Skill
 from . import decisions, development, language, pilots, reasoning, series, sources, streams
 from .invention import lab, transfer
-from .pilots import successors
+from .pilots import successors, reassessment
 from .journal import Journal
 from .learning import acquire
 
@@ -80,6 +80,7 @@ SKILLS = [
     *lab.SKILLS,
     *pilots.SKILLS,
     *successors.SKILLS,
+    *reassessment.SKILLS,
     *language.SKILLS,
     *reasoning.SKILLS,
     *streams.SKILLS,

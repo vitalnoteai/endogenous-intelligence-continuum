@@ -8,13 +8,26 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from bridge.continuum.pilots import successors as s
+from bridge.continuum.pilots import successors as s, reassessment
 from bridge.continuum.journal import Journal
 from bridge.registry import execute
 from verification.pilot_study import TRIAL
 
 
 class LearningPrograms(TestCase):
+    def test_order_reversal_and_indifference(self):
+        fit = dict(trials=[dict(costs=[v], rule=[i]) for i, v in enumerate([1, 2, 2, 5, None])])
+        stats = s.statistics(fit)
+        failed = ["min", "rank", "ties"]
+        c = reassessment.counterexample(fit, stats, failed)
+        self.assertEqual((c["cheaper"]["cost"], c["dearer"]["cost"]), (2, 5))
+        self.assertIsNone(reassessment.counterexample(fit, stats, "rank"))
+        self.assertIsNone(reassessment.counterexample(fit, stats, "miss"))
+        reviewed = reassessment.screen(dict(attempts=[dict(expression=failed, loss=0),
+                                                       dict(expression="rank", loss=2)]), fit)
+        self.assertEqual(reviewed["selected"], "rank")
+        self.assertEqual(reviewed["excluded"], 1)
+
     def test_protected_objects_and_depth(self):
         for expr in ["budget", "oracle", "score", "domain", ["write", "rank", "miss"],
                      ["min", 0, "rank"], {"source": "cost"}, ["mean", "rank"]]:

@@ -62,7 +62,22 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'successors') {
+  if (item.type === 'reassessment') {
+    controls += next('Source rounds', 'inspect', item.method);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
+    result = item.complete ? '<h3>Cost inversions</h3>' +
+      table(item.checks.map(r => ({round:r.round, excluded:r.excluded, tried:r.checked.length,
+        previous:JSON.stringify(r.submitted), screened:JSON.stringify(r.selected)}))) +
+      item.checks.filter(r => r.counterexample).map(r => expandStudy('Counterexample · round ' + r.round,
+        '<pre>' + esc(JSON.stringify(r.counterexample,null,2)) + '</pre>')).join('') +
+      '<h3>Fresh comparisons</h3>' + (item.retests.length ? table(item.retests.flatMap(r =>
+        Object.entries(r.scores).map(([domain,v]) => ({round:r.round, trial:r.repetition, domain,
+          vs_submitted_wins:v.parent.wins, losses:v.parent.losses, vs_predecessor_wins:v.original.wins,
+          predecessor_losses:v.original.losses, unresolved:v.child.missed})))) : '<p>Selections were unchanged.</p>') :
+      '<p>' + esc(item.error) + '</p>';
+  } else if (item.type === 'successors') {
+    if (item.complete && (!data.metadata || data.metadata.valid))
+      controls += next('Check learning rules', 'reassess', item.run);
     controls += next('Initial rehearsal', 'inspect', item.method);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
     result = item.complete ? successorPanel(item) : '<p>' + esc(item.error) + '</p>';
@@ -238,7 +253,8 @@ function followLearning(action, value) {
   const data = record.result.data;
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
-  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer', successors: 'successors',
+  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
+    successors: 'successors', reassess: 'reassess',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;

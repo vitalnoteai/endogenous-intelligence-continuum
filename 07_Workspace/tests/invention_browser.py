@@ -51,6 +51,12 @@ def run(browser, url, width):
         expect(panel).to_contain_text("Round 3", timeout=30000)
         panel.get_by_text("Tested edits", exact=True).first.click()
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        panel.get_by_role("button", name="Check learning rules").click()
+        expect(page.locator("h1")).to_have_text("Check learning rules")
+        page.locator("#submit").click()
+        expect(panel).to_contain_text("Cost inversions", timeout=30000)
+        panel.get_by_role("button", name="Source rounds").click()
+        expect(panel).to_contain_text("Round 3")
         panel.get_by_role("button", name="Initial rehearsal").click()
         expect(panel).to_contain_text("What EIC learned")
     assert not errors, errors

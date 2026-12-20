@@ -1,5 +1,11 @@
 # Three successive experiments in learning how to plan
 
+## Counterexample test
+
+The third edit sometimes gives a lower loss to a more expensive procedure on the same workload. **Check learning rules** (`eic.reassess`) reconstructs the original development sets and searches for a pair of feasible plans whose order the proposed learning statistic reverses. Equal penalties are allowed. It excludes every expression with a witnessed reversal and repeats the selection using the original development scores. This new check is an engineering intervention. EIC selects the replacement from its own recorded alternatives.
+
+Freeze the replacement before any follow-up. For each changed selection, run three independent repetitions of 24 support tasks and 72 new service tests. Relearn the pre-edit parent, the unsuccessful proposal and the screened replacement from the same fresh support. Compare the replacement against both other arms. Report failures and unresolved work in every repetition. Recheck all plans by enumeration. No replacement is deployed automatically.
+
 ## Recorded result
 
 [Frozen protocol and code](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/23d454b72905d33117c825a67d5c055bb3bc7432) · [Complete evidence](../continuum/successor-study.json.gz)
