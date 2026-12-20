@@ -1,5 +1,9 @@
 # EIC workspace · 01 Vector Cut
 
+**[Build a reasoning method](verification/p4/README.md)** learns from three histories and generates a new decision program. Select it in the sidebar and run the example to see the inputs the old method missed. Change the calibration reading or withhold it to see how the plan changes. To run your own evidence, use the [example JSON format](verification/p4/example.json). Each test contains readings only. A prediction stays unverified until independently scored.
+
+**[Check service evidence](verification/p2/README.md)** revises a plan after a changed observation. **[Choose measurements](verification/p3/README.md)** chooses the next reading using the cost of a wrong decision. All three tools save their evidence in project memory.
+
 **[Evolve learning rules](verification/pilots/SUCCESSORS.md)** runs three fresh comparisons against the original learner and the preceding attempt. Start from a completed service rehearsal. Use **Check learning rules** on a finished experiment to find cost reversals and test a revised selection.
 
 **[Test service plans](verification/pilots/README.md)** lets EIC develop one search procedure for simulated freight, water and manufacturing workloads. Inspect individual actions, costs, missing observations and infeasibility decisions.
@@ -10,7 +14,7 @@
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The local server exposes 39 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
+The local server exposes 42 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
 
 **Discover** also offers [stream procedure discovery](STREAMS.md) and [reasoning over recorded evidence](REASONING.md). Use **Invent → Autonomous practice** to [learn numeric procedures in the dispatch simulator](LEARNING.md). These options work without the ZIP.
 

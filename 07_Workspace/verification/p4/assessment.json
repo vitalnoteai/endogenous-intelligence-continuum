@@ -1,0 +1,527 @@
+{
+  "D04": {
+    "cases": 4608,
+    "comparisons": {
+      "competence": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.2999131944444445,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "disabled": {
+        "accepted": true,
+        "interval": [
+          1.6666666666666667,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 2.8932291666666665,
+        "n": 192,
+        "tail": 1.3474474762844408e-36,
+        "wins": 177
+      },
+      "old": {
+        "accepted": true,
+        "interval": [
+          2.75,
+          4.333333333333333
+        ],
+        "margin": 0.04,
+        "mean": 3.875,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "original": {
+        "accepted": true,
+        "interval": [
+          1.5,
+          2.5
+        ],
+        "margin": 0.04,
+        "mean": 2.453125,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "procedure": {
+        "accepted": true,
+        "interval": [
+          1.6666666666666667,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 2.8932291666666665,
+        "n": 192,
+        "tail": 1.3474474762844408e-36,
+        "wins": 177
+      },
+      "raw": {
+        "accepted": true,
+        "interval": [
+          1.8333333333333333,
+          3.75
+        ],
+        "margin": 0.04,
+        "mean": 3.455295138888889,
+        "n": 192,
+        "tail": 1.3526271395651635e-43,
+        "wins": 183
+      },
+      "removal": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.04,
+        "mean": -0.5620659722222222,
+        "n": 192,
+        "tail": 1.0530069070129527e-11,
+        "wins": 142
+      },
+      "representation": {
+        "accepted": true,
+        "interval": [
+          2.75,
+          4.375
+        ],
+        "margin": 0.04,
+        "mean": 3.896050347222222,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_high": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_low": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "substitute": {
+        "accepted": true,
+        "interval": [
+          1.6666666666666667,
+          3.5
+        ],
+        "margin": 0.04,
+        "mean": 3.306423611111111,
+        "n": 192,
+        "tail": 6.577173114505485e-45,
+        "wins": 184
+      },
+      "withheld": {
+        "accepted": true,
+        "interval": [
+          1.5,
+          2.5
+        ],
+        "margin": 0.04,
+        "mean": 2.453125,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      }
+    },
+    "cost": {
+      "conventional": 370610,
+      "disabled": 382560,
+      "full": 369228,
+      "old": 387084,
+      "original": 380532,
+      "procedure": 382560,
+      "raw": 385150,
+      "representation": 387181,
+      "restored": 369228,
+      "substitute": 384464,
+      "withheld": 380532
+    },
+    "mistakes": {
+      "conventional": 220,
+      "disabled": 1870,
+      "full": 0,
+      "old": 2314,
+      "original": 2304,
+      "procedure": 1870,
+      "raw": 2148,
+      "representation": 2322,
+      "restored": 0,
+      "substitute": 2112,
+      "withheld": 2304
+    }
+  },
+  "D17": {
+    "cases": 4608,
+    "comparisons": {
+      "competence": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.5911458333333334,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "disabled": {
+        "accepted": true,
+        "interval": [
+          2.1666666666666665,
+          3.5
+        ],
+        "margin": 0.04,
+        "mean": 3.7591145833333335,
+        "n": 192,
+        "tail": 1.5640803894042221e-34,
+        "wins": 175
+      },
+      "old": {
+        "accepted": true,
+        "interval": [
+          3.25,
+          4.666666666666667
+        ],
+        "margin": 0.04,
+        "mean": 4.559027777777778,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "original": {
+        "accepted": true,
+        "interval": [
+          2.0,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 2.828125,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "procedure": {
+        "accepted": true,
+        "interval": [
+          2.1666666666666665,
+          3.5
+        ],
+        "margin": 0.04,
+        "mean": 3.7591145833333335,
+        "n": 192,
+        "tail": 1.5640803894042221e-34,
+        "wins": 175
+      },
+      "raw": {
+        "accepted": true,
+        "interval": [
+          2.5,
+          4.333333333333333
+        ],
+        "margin": 0.04,
+        "mean": 4.045138888888888,
+        "n": 192,
+        "tail": 1.128091203157785e-37,
+        "wins": 178
+      },
+      "removal": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.04,
+        "mean": -0.2860243055555555,
+        "n": 192,
+        "tail": 3.9830837088844017e-13,
+        "wins": 145
+      },
+      "representation": {
+        "accepted": true,
+        "interval": [
+          3.5,
+          4.75
+        ],
+        "margin": 0.04,
+        "mean": 4.516276041666667,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_high": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_low": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "substitute": {
+        "accepted": true,
+        "interval": [
+          2.25,
+          3.5
+        ],
+        "margin": 0.04,
+        "mean": 3.58203125,
+        "n": 192,
+        "tail": 1.3474474762844408e-36,
+        "wins": 177
+      },
+      "withheld": {
+        "accepted": true,
+        "interval": [
+          2.0,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 2.828125,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      }
+    },
+    "cost": {
+      "conventional": 107664,
+      "disabled": 122262,
+      "full": 104940,
+      "old": 125948,
+      "original": 117972,
+      "procedure": 122262,
+      "raw": 123580,
+      "representation": 125751,
+      "restored": 104940,
+      "substitute": 121446,
+      "withheld": 117972
+    },
+    "mistakes": {
+      "conventional": 340,
+      "disabled": 2012,
+      "full": 0,
+      "old": 2302,
+      "original": 2304,
+      "procedure": 2012,
+      "raw": 2140,
+      "representation": 2312,
+      "restored": 0,
+      "substitute": 1966,
+      "withheld": 2304
+    }
+  },
+  "D21": {
+    "cases": 4608,
+    "comparisons": {
+      "competence": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.3763020833333333,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "disabled": {
+        "accepted": true,
+        "interval": [
+          2.4166666666666665,
+          4.583333333333333
+        ],
+        "margin": 0.04,
+        "mean": 4.509982638888888,
+        "n": 192,
+        "tail": 1.128091203157785e-37,
+        "wins": 178
+      },
+      "old": {
+        "accepted": true,
+        "interval": [
+          3.3333333333333335,
+          5.5
+        ],
+        "margin": 0.04,
+        "mean": 4.787109375,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "original": {
+        "accepted": true,
+        "interval": [
+          1.5,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 3.0364583333333335,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "procedure": {
+        "accepted": true,
+        "interval": [
+          2.4166666666666665,
+          4.583333333333333
+        ],
+        "margin": 0.04,
+        "mean": 4.509982638888888,
+        "n": 192,
+        "tail": 1.128091203157785e-37,
+        "wins": 178
+      },
+      "raw": {
+        "accepted": true,
+        "interval": [
+          2.6666666666666665,
+          5.0
+        ],
+        "margin": 0.04,
+        "mean": 4.766059027777778,
+        "n": 192,
+        "tail": 4.145385014121999e-41,
+        "wins": 181
+      },
+      "removal": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.04,
+        "mean": -0.2560763888888889,
+        "n": 192,
+        "tail": 1.1751834453436475e-14,
+        "wins": 148
+      },
+      "representation": {
+        "accepted": true,
+        "interval": [
+          3.3333333333333335,
+          5.25
+        ],
+        "margin": 0.04,
+        "mean": 4.954210069444445,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_high": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "restored_low": {
+        "accepted": true,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "margin": -0.02,
+        "mean": 0.0,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      },
+      "substitute": {
+        "accepted": true,
+        "interval": [
+          2.6666666666666665,
+          4.75
+        ],
+        "margin": 0.04,
+        "mean": 4.450086805555555,
+        "n": 192,
+        "tail": 1.3526271395651635e-43,
+        "wins": 183
+      },
+      "withheld": {
+        "accepted": true,
+        "interval": [
+          1.5,
+          3.0
+        ],
+        "margin": 0.04,
+        "mean": 3.0364583333333335,
+        "n": 192,
+        "tail": 1.5930919111324523e-58,
+        "wins": 192
+      }
+    },
+    "cost": {
+      "conventional": 120498,
+      "disabled": 139546,
+      "full": 118764,
+      "old": 140823,
+      "original": 132756,
+      "procedure": 139546,
+      "raw": 140726,
+      "representation": 141593,
+      "restored": 118764,
+      "substitute": 139270,
+      "withheld": 132756
+    },
+    "mistakes": {
+      "conventional": 196,
+      "disabled": 2176,
+      "full": 0,
+      "old": 2288,
+      "original": 2304,
+      "procedure": 2176,
+      "raw": 2234,
+      "representation": 2348,
+      "restored": 0,
+      "substitute": 2202,
+      "withheld": 2304
+    }
+  }
+}

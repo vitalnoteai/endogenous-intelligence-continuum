@@ -75,6 +75,9 @@ function chrome() {
     btn('choose', 'Expand language', 'Lightbulb', '', 'eic.evolve') +
     btn('choose', 'Learn how to search', 'Compass', '', 'eic.invent') +
     btn('choose', 'Test service plans', 'Layers', '', 'eic.pilots') +
+    btn('choose', 'Check service evidence', 'Layers', '', 'eic.problem') +
+    btn('choose', 'Choose measurements', 'Compass', '', 'eic.investigate') +
+    btn('choose', 'Build a reasoning method', 'Lightbulb', '', 'eic.construct') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +

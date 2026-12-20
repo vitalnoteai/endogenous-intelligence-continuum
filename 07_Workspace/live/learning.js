@@ -62,7 +62,27 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'investigation') {
+  if (item.type === 'construction') {
+    const c = item.candidate;
+    const method = c.method;
+    const graph = (program,task) => ({task, hops:program.hop, first:program.a+1,
+      second:program.b+1, comparison:program.op, aggregate:program.reduce});
+    result = '<h3>What the old method missed</h3><p>' +
+      esc(c.contrast.question || c.contrast.reason) + '</p><h3>Building a new program</h3>' +
+      table(item.parents.map((p,i) => graph(p,'Earlier ' + (i+1))).concat(
+        method ? [graph(method.program,'New')] : [])) +
+      facts({proposals:c.fit?.proposals || 0, exact:c.fit?.exact || 0,
+        calibration:item.calibration?.orientation == null ? 'Unresolved' :
+          item.calibration.orientation ? 'Reversed' : 'Aligned'}) +
+      (item.decisions.length ? '<h3>Service predictions</h3><p>Costs assume the predicted state. ' +
+        'The instrument reading sets the direction of the comparison.</p>' +
+        table(item.decisions.map((d,i) => ({case:i+1, scores:d.trace.scores.join(' / '),
+          plan:d.plan+1, cost:d.forecast?.cost ?? 'Unknown', basis:d.identified ? 'Calibrated' : 'Prior'}))) +
+        table(item.plans.map((p,i) => ({plan:i+1, actions:p.join(' → ')}))) : '') +
+      expandStudy('Learned rule and evidence','<pre>' + esc(JSON.stringify({
+        production:item.production, method, calibration:item.calibration, witness:c.contrast.witness
+      },null,2)) + '</pre>');
+  } else if (item.type === 'investigation') {
     const e = item.evidence;
     result = '<h3>Measurement decisions</h3>' + facts({plan:e.plan+1, cost:item.cost,
       measurements:e.calls, stopped:e.reason, actions:item.selected.join(' → ')}) +
