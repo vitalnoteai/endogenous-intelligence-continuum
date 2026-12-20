@@ -2,7 +2,21 @@
 
 **Purpose** — Build a platform that can take an unfamiliar problem, decide what it needs to learn, invent and test a method, and leave the next generation better able to solve other problems. The long-term ambition is independently verified, broadly superhuman research and engineering performance.
 
-**Starting build** — [`d70e8e1`](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d70e8e14ab050c483cdae46daaf9c58056285e39). P0 is the existing system. P1 onward is proposed work. The numerical targets below are planning choices, open to review before experiments. They are not a scientific definition of superintelligence.
+**Starting build** — [`d70e8e1`](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d70e8e14ab050c483cdae46daaf9c58056285e39). P0 is the reference system. Its historical results have been replayed. P1 has early examiner findings. No later phase has qualified. The acceptance thresholds are engineering proposals. Review them for practical significance and freeze them before each trial. They do not define superintelligence.
+
+**Progress rule** — EIC advances when it demonstrates a new ability under independent testing. Passing a test on a familiar example is insufficient. The examiner must be able to reproduce the improvement on fresh work, explain which change caused it and identify what remains unproven.
+
+**Current position** — EIC learns procedures and predicts the direction of changes. The first useful product is a researcher that can take a goal, find a missing fact, test an explanation, deliver a checked plan and reuse what it learned. At P7, EIC must repeatedly improve how it learns. The program continues through broad application, original discoveries, expert comparisons and independent operation.
+
+| Decision | Evidence required | Where to start |
+| --- | --- | --- |
+| Can we trust a reported win? | P0–P1. Independent scoring, equal budgets, reproducible results and rejection of deliberately bad comparisons. | [First work orders](07_Workspace/ENGINEERING_BACKLOG.md#prerequisites-for-a-trustworthy-comparison) and [registered exams](07_Workspace/verification/examiners/REGISTRATION.md) |
+| Can EIC do research? | P2–P4. A checked solution that depended on an experiment and a method EIC devised. | [Integrated build](07_Workspace/ENGINEERING_BACKLOG.md#one-system-from-goal-to-evidence) |
+| Does it get better at learning? | P5–P7. Transfer, diagnosis and three successive improvements designed by EIC itself. | [Responsibilities and dependencies](07_Workspace/ENGINEERING_BACKLOG.md#work-orders-through-release) |
+| Does that work broadly? | P8–P9. Repeated gains in all 30 domains and accepted work in five unfamiliar families. | [Thirty domain assignments](07_Workspace/DOMAIN_PLAN.md) |
+| Has it earned the larger claim? | P10–P12. Original work, superiority to experts and leading systems, and independent operation. | [Final decisions](#success) |
+
+**Working rule** — Program the means to investigate, test, remember and revise. EIC has to supply the explanation, experiment choice, reasoning procedure and solution. The examiner controls the answer key, budgets and acceptance test. An engineer-written improvement counts as platform engineering. Only a change proposed, built and tested by EIC with a traceable history can count toward self-improvement.
 
 ## What the finished platform must do
 
@@ -26,19 +40,21 @@ The selected operation gave observations from the requested setting double weigh
 
 **Exit check** — Reproduce the [two studies](07_Workspace/EVOLUTION.md), verify the release inventory and run the workspace tests. Archive the exact source, environment, initial state and resource records available for comparison. Record any missing cost measurements as unknown. Treat every published case as development evidence from here forward.
 
+**Open defects at P0** — The reliability examiner passed 4 of 11 checks on the reference build. A malformed comparator could manufacture a win. A single observed symbol could receive weight 1.0, tied leaders were hidden, arithmetic could saturate silently, and the exported qualification could disagree with the sealed study. Require these checks in P1 before relying on any new score. The saved studies still replay. A replay shows that a result can be reproduced, while a defective scoring path can still fail on a new input.
+
 ## P1–P4 · Build an autonomous research system
 
 ### P1 · Give EIC real problems and an independent examiner
 
 **Build** — Evaluation engineering owns a versioned task interface with observations, permissible actions, resource limits, a primary outcome in native units and hard constraints. A separate process holds hidden cases and scoring. Measure time, compute, memory, experiments, tool calls, prior training and human help. Give every competing method the same applicable limits.
 
-**First tasks** — Use offline freight scheduling, water allocation and manufacturing queues. Measure late freight, unmet demand and completed orders respectively. Each has a new constraint, an infeasible case and a case where more information is needed. Write an independent checker for feasibility and total cost.
+**First tasks** — Use offline rail freight scheduling (D21), water distribution (D04) and manufacturing queues (D17). Measure late minutes per delivered train, pumping energy per 1,000 compliant cubic meters and late minutes per accepted part. Require complete service so withholding work cannot improve a score. Each pilot includes a changed constraint, an infeasible case and a case where more information is needed. Write an independent checker for feasibility and total cost.
 
 **Pass** — The evaluator can replay every score. It detects seeded answer leakage, duplicated task families, altered outcomes, budget overruns and invalid plans. Include a legitimate infeasibility result. Hold the release if the learner can read final cases or change the scoring process.
 
 ### P2 · Build one working model of the problem
 
-**Build** — Reasoning engineering connects the [existing methods](07_Workspace/INTEGRATION.md) through one versioned state. Represent entities, relationships, units, time, uncertainty, resource balances, assumptions and conflicting evidence. Every claim links to its observations and dependent decisions. Predict what would happen under competing actions, including doing nothing.
+**Build** — Reasoning engineering connects the [existing methods](07_Workspace/LEARNING.md) through one versioned state. Represent entities, relationships, units, time, uncertainty, resource balances, assumptions and conflicting evidence. Every claim links to its observations and dependent decisions. Predict what would happen under competing actions, including doing nothing.
 
 **Pass** — On the three pilots, preserve decisions under equivalent unit and name changes. Detect inconsistent units, impossible resource balances and missing facts. When an observation is corrected, invalidate every affected conclusion, retain unrelated evidence and recompute the plan. Compare predicted and observed consequences on held-out interventions.
 
@@ -52,7 +68,7 @@ The selected operation gave observations from the requested setting double weigh
 
 **Build** — Language engineering extends the [current interpreter](07_Workspace/bridge/continuum/language/runtime.py) with typed collections, relations, conditional procedures, bounded iteration and composition. EIC proposes new representations and executable procedures from recurring failures. It must state the assumptions, estimated cost and a test that could disprove each proposal. Check generated methods in isolated, disposable workers with independent execution and resource limits.
 
-**Pass** — A learned operation improves an actual task outcome on at least three unrelated non-battery families. Removing that operation removes the gain. Compare with the frozen P0 program, equal-history search without reusable definitions, matched voting where applicable and the strongest task-specific solver. Reject aliases, answer tables and improvements explained by extra compute.
+**Pass** — A learned operation improves an actual task outcome on at least three unrelated non-battery families. Removing that operation removes the gain. Compare with the [original eligible reference](07_Workspace/DOMAIN_PLAN.md#counting-progress), equal-history search without reusable definitions, matched voting where applicable and the strongest task-specific solver. Reject aliases, answer tables and improvements explained by extra compute.
 
 ## P5–P8 · Make learning cumulative
 
@@ -60,7 +76,7 @@ The selected operation gave observations from the requested setting double weigh
 
 **Build** — Learning engineering stores each verified method with its prerequisites, units, dependencies, failure cases and cost. EIC decides when to reuse, adapt or reject it. Train on source families and freeze a library before revealing target families. Hold out entire mechanisms and source lineages. D02–D04 share a kernel and count together.
 
-**Pass** — Run three independently authored target sets. In each, show gains on at least three unrelated non-D15 families after removing the largest contributor. Compare against reset memory, retrieval disabled, promotion disabled and a fresh solver with the same evidence. Require gains to survive the [transfer controls](06_Competitive_Validation/phase_i/protocols/transfer/README.md). Failures to transfer must change the recorded conditions of use.
+**Pass** — Run three independently authored target sets, each with at least four unrelated non-D15 families. In each, show gains on at least three such families after removing the largest contributor. Compare against reset memory, retrieval disabled, promotion disabled and a fresh solver with the same evidence. Require gains to survive the [transfer controls](06_Competitive_Validation/phase_i/protocols/transfer/README.md). Failures to transfer must change the recorded conditions of use.
 
 ### P6 · Make EIC diagnose its own mistakes
 
@@ -72,13 +88,13 @@ The selected operation gave observations from the requested setting double weigh
 
 **Build** — Systems engineering gives EIC a research copy of its own search, representation, memory and experiment-selection components. It proposes a change, predicts the effect, builds a candidate and trains parent and candidate from matched starting conditions. Keep the evaluator, budgets, credentials, authority and release mechanism outside the candidate's control.
 
-**Pass** — Three successive EIC-authored generations each beat their immediate parent and P0 on independently refreshed tasks at equal lifetime cost. Each generation must also reach a fixed quality target with fewer observations or less compute than its parent. Disable the changed component and repeat to attribute the gain. Any failed generation stays recorded. Roll back and restart the consecutive-success count.
+**Pass** — Three successive EIC-authored generations each beat their immediate parent and the original eligible reference on independently refreshed tasks at equal lifetime cost. Each generation must also reach a fixed quality target with fewer observations or less compute than its parent. Disable the changed component and repeat to attribute the gain. Any failed generation stays recorded. Roll back and restart the consecutive-success count.
 
 ### P8 · Sustain improvement across all 30 domains
 
 **Build** — Platform engineering adds long-running research queues, checkpoint recovery, memory consolidation, cost accounting, regression checks and reversible releases. Extend the three pilot interfaces to the full [30-domain catalog](06_Competitive_Validation/phase_i/protocols/domains.json). Define one meaningful service outcome and protected limits per domain before scoring it.
 
-**Pass** — Complete three full campaigns across all 30 domains. Each domain must clear its competence and regression limits in every campaign. Show a practical improvement over P0 in each domain on a prespecified quality or efficiency endpoint before claiming improvement in all 30. Choose an efficiency endpoint in advance for ceiling cases. Report any unresolved domain separately. Rehearse interruption, recovery and rollback without losing evidence or duplicating actions.
+**Pass** — Complete three fresh campaigns across all 30 domains. Test a frozen successor against its parent and the original eligible reference in each campaign. Every domain must meet all service constraints and improve on its declared quality or efficiency endpoint in all three campaigns. Use the [domain comparison rules](07_Workspace/DOMAIN_PLAN.md#counting-progress) when P0 cannot perform a task. Choose an efficiency endpoint before testing for ceiling cases. Report any unresolved domain separately. Rehearse interruption, recovery and rollback without losing evidence or duplicating actions.
 
 ## P9–P12 · Establish what the platform can do outside the original research setting
 
@@ -86,7 +102,7 @@ The selected operation gave observations from the requested setting double weigh
 
 **Build** — Product and reasoning engineering combine problem intake, model building, tool use, simulation, experiment design and solution verification in a single project. Accept conflicting documents, data tables, diagrams and executable specifications. Return a checked artifact, an explanation of its limits and the evidence behind it. Separate any external action from the proposed solution.
 
-**Pass** — Outside authors supply five new families absent from the curriculum, including at least one long project with a mid-course requirement change. Deliver a usable artifact in each family, pass all critical checks and meet the agreed quality, cost and deadline in at least 90% of independent projects per family. Run from a written goal without engineer-written task adapters, solution hints or manual selection of the best run.
+**Pass** — Outside authors supply five new families absent from the curriculum, including a project whose requirements change after work begins. Deliver a usable artifact in each family, pass all critical checks and meet the agreed quality and resource limits in at least 90% of independent projects per family. Run from a written goal without engineer-written task adapters, solution hints or manual selection of the best run.
 
 ### P10 · Produce original discoveries
 
@@ -116,7 +132,9 @@ The selected operation gave observations from the requested setting double weigh
 | Engineering team | Fix the underlying mechanism, document tradeoffs and freeze one candidate. | Development cases and published evidence only before final scoring. |
 | Independent custodian and external specialists | Hold final tasks, adjudicate science and compare humans and systems for P9–P12. | Commitments before testing and an independent signed report after testing. |
 
-Separate AI examiners in a shared environment can start the first three roles today. They provide adversarial engineering feedback. Institutional independence requires separate people, infrastructure, custody and authority. The [external replication kit](08_External_Replication/README.md) is a useful model for registrations, deviation logs and witnessed runs. Its existing results cover different questions.
+Three AI examiners have started the first three roles in a shared environment. They provide adversarial engineering feedback. Institutional independence requires separate people, infrastructure, custody and authority. The [external replication kit](08_External_Replication/README.md) is a useful model for registrations, deviation logs and witnessed runs. Its existing results cover different questions. The [staffing plan](07_Workspace/ENGINEERING_BACKLOG.md#who-does-the-work) assigns responsibility for putting that outside team in place.
+
+The first [registered diagnostic trials](07_Workspace/verification/examiners/REGISTRATION.md) cover transfer and adaptation. Original EIC answered 162 of 400 and 283 of 600 development questions correctly. Exact-setting voting scored 164 and 300 respectively. The 400 and 800 reserved cases remain unscored. These are synthetic prediction tasks. Even a pass on both leaves the three operational pilots and subsequent phases open.
 
 ### One improvement cycle
 
@@ -128,20 +146,18 @@ Separate AI examiners in a shared environment can start the first three roles to
 
 For confirmatory transfer and superiority claims, independent task lineages are the units. Repeated seeds on one underlying problem do not multiply the evidence. Freeze the primary metric, practical margin, non-regression limits, sample size, comparison roster and failure rules before each trial. Use the repository's [paired transfer design](06_Competitive_Validation/phase_i/protocols/transfer/README.md) where appropriate, with simultaneous 95% intervals and correction across planned comparisons. Require the lower confidence limit to clear the practical margin. Set margins in real units with domain specialists. The [30 domain contracts](06_Competitive_Validation/phase_i/protocols/README.md) still require individual qualification.
 
-## Delivery sequence
+## How a capability is earned
 
-These are proposed engineering checkpoints. Scientific success has no guaranteed completion date. The phases describe dependencies for evidence. Infrastructure, independent testing and recruitment can proceed in parallel.
+Advance only on a demonstrated accomplishment. A phase number identifies a capability. A prototype, a merged change or an experiment count cannot close a phase. Builders may develop components in parallel. A reviewer can certify a capability only after the [listed prerequisites](07_Workspace/ENGINEERING_BACKLOG.md#work-orders-through-release) hold for the tested version.
 
-| Window | Deliverable | Decision |
-| --- | --- | --- |
-| Now | P0 replay and failure inventory. Establish the AI testing team. | Identify the largest unsupported claims and reproducible defects. |
-| First 2 weeks | P1 scoring isolation, cost meters, regression tests and three pilot task specifications. | Accept the examiner only after it detects known bad submissions. |
-| Weeks 3–6 | P2 executable problem state and independent checkers for the three pilots. | Check unit consistency, uncertainty and recovery from wrong assumptions. |
-| Weeks 7–12 | P3 question selection and a P4 candidate with locked comparisons. | Report a first blind pass or a failed hypothesis, including costs. |
-| After the pilots | P4–P8 invention, transfer, diagnosis, successive generations and expansion to all domains. | Fund broader trials only as the evidence passes each phase. |
-| After broad internal qualification | P9–P12 outside challenges, discovery replication, expert comparisons and independent installations. | Release the evidence and scope of the result, including gaps. |
+| Decision | What must happen |
+| --- | --- |
+| Demonstrated | Attach the frozen candidate, parent, task commitments, raw attempts, costs, comparisons, removal tests and independent verdict. Identify exactly which claim is supported. |
+| Failed | Save a minimal failure, assign the missing capability, repair its general mechanism and return with new hidden cases. Retain the previous qualified version. |
+| Inconclusive | Record the missing evidence or uncertainty. Improve the measurement or secure an eligible comparator. The capability stays open. |
+| Regressed | Withdraw the affected claim and suspend dependent claims. Restore the last qualified version. Recheck the dependency chain before reinstatement. |
 
-Minimum responsibilities include platform engineering, learning research, evaluation engineering and relevant domain expertise. Independent teams must control the decisive tests. Estimate staffing and compute from the first metered pilot. Do not infer a full program budget or a date for superintelligence from simulator execution counts.
+**Next accomplishment** — A separate examiner can reproduce a genuine win, reject a fabricated win and explain the difference from the evidence. EIC must then build a model and use an experiment it selected to improve a checked operational plan. The larger program remains open until the full set of capabilities is demonstrated together.
 
 ## Success
 

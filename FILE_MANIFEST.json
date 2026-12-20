@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2099,
+  "file_count": 2101,
   "files": [
     {
       "path": ".gitattributes",
@@ -5027,6 +5027,16 @@
       "path": "07_Workspace/CONNECTIONS.md",
       "sha256": "bb3f2d4c31883f0209620d30946123a3cecad655c49a532a37d1082c0d448f74",
       "bytes": 7033
+    },
+    {
+      "path": "07_Workspace/DOMAIN_PLAN.md",
+      "sha256": "324bc4a9c23e93d8c2fa0d145e27e696b91b17ac3c2b6b985c0982ca02b52d8e",
+      "bytes": 9852
+    },
+    {
+      "path": "07_Workspace/ENGINEERING_BACKLOG.md",
+      "sha256": "5430e79e1154106980c7842bef8f72882f9f81c8e4ee38247a9b3a18846d9c5b",
+      "bytes": 21073
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
@@ -10490,8 +10500,8 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "3f6a3531bb75a7242db458cf7c078c033783fea14293b58cbb9bb08cefbd5fd8",
-      "bytes": 19648
+      "sha256": "42ddae75d1af1e63e132b3207784f46170b7571e05087b8ee996515f740a29e8",
+      "bytes": 23323
     },
     {
       "path": "README.md",
