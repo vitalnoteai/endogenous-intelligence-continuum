@@ -1,0 +1,11 @@
+{
+  "decision": {
+    "custody": true,
+    "generation": 1,
+    "review": true,
+    "seal": "b47cc9b217f82973e63382f2a953a94720f82f7574c71021b768fc84e5923087",
+    "streak": 1
+  },
+  "sha256": "79e4765ae0f9976d657a544bbf61624d03d6d98df464e97c9475ab24b31ed567",
+  "utc": "2026-12-20T22:19:23.853146+00:00"
+}

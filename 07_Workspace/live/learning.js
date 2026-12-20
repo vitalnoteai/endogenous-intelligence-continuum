@@ -62,7 +62,9 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'diagnosis') {
+  if (item.type === 'generations') {
+    result = generationPanel(item);
+  } else if (item.type === 'diagnosis') {
     const p = item.proposal, outcomes = item.trials;
     result = '<h3>Failure analysis</h3><p>' + esc(p.reason || item.state) + '</p>' +
       (item.changed_scope ? facts({new_tests:p.tests, usable:p.trusted, plans:outcomes.actions.map(k=>k+1).join(', ')}) :
@@ -255,6 +257,60 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function generationPanel(item) {
+  const p = item.proposal, e = p.edit, archive = item.recorded;
+  const order = r => r.priority === 'mass' ? 'Largest groups first' : 'First seen';
+  const verdict = v => v === undefined ? 'No proposal' : v ? 'Passed' : 'Held';
+  const columns = xs => xs.map(i => i + 1).join(', ');
+  let body = '<h3>Learning rule</h3>' +
+    '<p>' + (e ? (e.remove.length ? 'Try sharing an observation across different values in column ' +
+        columns(e.remove) : 'Try splitting observations by column ' + columns(e.insert)) + '.' :
+        'No eligible change was found.') + '</p>' +
+    table([item.parent, item.child].map((r,i) => ({
+      rule:i ? 'Candidate' : 'Parent', columns:columns(r.features), probe_order:order(r)}))) +
+    facts({alternatives:p.alternatives.length, validation:verdict(item.checks.validation),
+      audit:verdict(item.checks.audit), development:item.state});
+  if (item.practice) {
+    const a = item.practice;
+    body += '<h3>New observations</h3>' +
+      facts({rule:a.rule, answered:a.observed, covered:a.covered+' / '+a.answers.length,
+        next_row:a.next === null ? 'Complete' : a.next}) +
+      '<p class="hint">Row indices begin at zero. A blank answer means no matching observation yet.</p>' +
+      expandStudy('Predictions by row','<pre>'+esc(JSON.stringify(a.answers))+'</pre>');
+  }
+  if (archive) {
+    body += '<h3>Recorded attempt ' + esc(item.attempt) + '</h3>' +
+      facts({review:archive.approved ? 'Approved' : 'Held', consecutive:archive.streak,
+             training_credits:archive.fee});
+    if (archive.curves.length) {
+      body += '<p>Lower costs are better. Each line shows average excess cost per decision over 128 groups. ' +
+        'Credits include training and measurements.</p>';
+      for (const {service,unit,lines} of archive.curves) {
+        const series = Object.entries(lines), max = Math.max(1,...series.flatMap(([,d])=>d.loss));
+        const colors = {ancestor:'#98a1b7',parent:'#c99355',child:'#289e87'};
+        const strokes = series.slice().reverse().map(([name,d]) =>
+          '<polyline fill="none" stroke="' + colors[name] + '" stroke-width="2.5" ' +
+          (name === 'ancestor' ? 'stroke-dasharray="5 4" ' : '') +
+          'points="' + d.loss.map((v,i)=>(8+3*i)+','+(113-105*v/max)).join(' ') + '"/>').join('');
+        body += '<h4>'+esc(service)+' · '+esc(unit)+'</h4>' +
+          '<svg role="img" aria-label="Average loss by observation budget" viewBox="0 0 400 136" width="100%">' +
+          '<path d="M8 6V114H392" stroke="currentColor" opacity=".3" fill="none"/>' + strokes +
+          '<g fill="currentColor" font-size="11"><text x="8" y="130">0</text>' +
+          '<text x="196" y="130" text-anchor="middle">256 credits</text>' +
+          '<text x="392" y="130" text-anchor="end">512</text></g></svg>' +
+          table(['ancestor','parent','child'].map(name => ({rule:titleCase(name), initial:lines[name].loss[0],
+            final:lines[name].loss.at(-1), to_target:lines[name].credits ?? 'Missed',
+            reached:lines[name].hit + '/128'})));
+      }
+      body += '<p class="hint">Gray dashed line · ancestor. Amber · parent. Green · child. ' +
+        'Target cost uses the median credits among groups that cut loss by 10% at two consecutive checks.</p>';
+    }
+  } else {
+    body += '<p>Local development check only. This proposal has no external review or installation authority.</p>';
+  }
+  return body + expandStudy('Reversal and evidence','<pre>'+esc(JSON.stringify(p,null,2))+'</pre>');
 }
 
 function successorPanel(item) {

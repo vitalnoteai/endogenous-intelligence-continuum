@@ -1,5 +1,7 @@
 # EIC workspace · 01 Vector Cut
 
+**[Test a learning rule](verification/p7/README.md)** replays an attempt to change how observations are shared between cases. Inspect the parent and candidate rules, switch attempts, or provide [six new histories](verification/p7/WORKSPACE.md). The recorded charts show how much each rule learned at the same budget.
+
 **[Diagnose a failure](verification/p6/README.md)** compares recorded steps with their inputs. [Try an incident](verification/p6/example.json) or enable **Missing method** to [reopen a mapping](verification/p6/retrieval.json). The result is a proposed correction. Only an independent check can approve it.
 
 **[Combine learned methods](verification/p5/README.md)** tests whether two of the earlier methods can work together on an unfamiliar service. Run the [example](verification/p5/example.json), inspect which observations ruled out each alternative, and check which bank was read. **Review withdrawal** fills in a mapping ID. Running that request invalidates its dependent choices while retaining the historical record.
@@ -18,7 +20,7 @@
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The local server exposes 44 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
+The local server exposes 45 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
 
 **Discover** also offers [stream procedure discovery](STREAMS.md) and [reasoning over recorded evidence](REASONING.md). Use **Invent → Autonomous practice** to [learn numeric procedures in the dispatch simulator](LEARNING.md). These options work without the ZIP.
 

@@ -36,8 +36,20 @@ def run(browser, origin, width):
     page.locator("#submit").click()
     expect(canvas).to_contain_text("Failure analysis")
     expect(canvas).to_contain_text("Sibling 2")
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.generations")
+    page.locator('dialog [data-value="eic.generations"]').click()
+    page.locator("#field-observations").fill('{"rows":[[1,1,1,1,1,1,1,1,1,1,1,1]],"observations":[]}')
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Recorded attempt 1")
+    expect(canvas).to_contain_text("Port turnaround")
+    expect(canvas).to_contain_text("New observations")
+    expect(canvas.locator('svg[role="img"]')).to_have_count(3)
+    canvas.get_by_role("button",name="Evidence log").click()
+    expect(canvas).to_contain_text("Computing energy")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors,errors
-    print("Checked service decisions, questions, construction and memory at",width)
+    print("Checked P2 through P7 and project memory at",width)
     page.close()
 
 

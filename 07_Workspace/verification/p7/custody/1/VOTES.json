@@ -1,0 +1,9 @@
+{
+  "custody": true,
+  "custody_report": "d2a97cfb0ba3fd181042cb50f3019ec915a91ef5dac06c970a36557f04194103",
+  "generation": 1,
+  "review": true,
+  "review_report": "935cbad34bcddc8ba63753b324fc2febc01dfa655a3cac54a0788186a5800ee8",
+  "seal": "b47cc9b217f82973e63382f2a953a94720f82f7574c71021b768fc84e5923087",
+  "utc": "2026-12-20T22:19:23.850287+00:00"
+}

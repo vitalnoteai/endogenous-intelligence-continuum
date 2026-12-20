@@ -80,6 +80,7 @@ function chrome() {
     btn('choose', 'Build a reasoning method', 'Lightbulb', '', 'eic.construct') +
     btn('choose', 'Combine learned methods', 'Layers', '', 'eic.compose') +
     btn('choose', 'Diagnose a failure', 'Layers', '', 'eic.diagnose') +
+    btn('choose', 'Test a learning rule', 'Compass', '', 'eic.generations') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +

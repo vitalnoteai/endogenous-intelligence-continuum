@@ -1,0 +1,26 @@
+{
+  "archive_seed_lock": "9938450e69f9eb2a14412be0eb9df2cf40c321c356b2425b0657ba93e05a65e2",
+  "author_matches_commitment": true,
+  "committed_source": {
+    ".gitattributes": "d63ee73e00c9734f0ed5446c050accab94bb949633d18ce2352ff778d45da0b2",
+    "PROTOCOL.md": "229e87197bd112ec7877a915ed33e68b24a8c6933b18f2d6152a2226abac0fe2",
+    "author.py": "1686180c8dfdbf950010c6da1db34155b96694e76612a368fb8bcbe75c595b05",
+    "entropy-commitment.json": "7340b03a1a541beb37410e84783630e3a30107092d15c8cec2f5e9d56d0bec54",
+    "seed-lock.json": "9938450e69f9eb2a14412be0eb9df2cf40c321c356b2425b0657ba93e05a65e2",
+    "seeds/audit-2.hex": "ca2c2c49f6b0130f3259b4166f52275584b440285f5afa9271c68a93874f1cda",
+    "seeds/held-2.hex": "a7d01362fbc188af57a4eb45c4cdf4db39aa395b666a33e6bf996915f7ba8e7c",
+    "seeds/layout.hex": "9bf900e946d342f43dcce03d06ba21cc12d3d976a0e9f9372f5763a0ee0e655e",
+    "seeds/proposal-2.hex": "39500be91c8e884334efb61792382f3f6afe6c31dd4aa1f1c6430d085bdf50f4",
+    "seeds/validation-2.hex": "e220612e7045d93eff246a0537d8f05cb0e04245d02778fa6c74b66db33dc7f4",
+    "validate.py": "c2cb25d53c9a23796905f58bbb634e1ec6e80255712da13db2d12795f12a9ae8"
+  },
+  "generation": 2,
+  "note": "After staging had checked the author tree against the committed hashes, the outer logging script reused its expected variable for the prior result tree. The STARTED source field therefore equals prior_digest. The post-run comparison used the wrong tree. The original records are unchanged. Each source hash matched its precommitment on independent review. No resubmission.",
+  "original_wrapper": "750ada304deb3dc0ccd312205f384eed2f0544c0a2ef39f93756ae2fd6d986b6",
+  "prior_matches_start": true,
+  "records_match_retirement": true,
+  "retired": "1a69b0a5bce2d41f17f4a0e400152325ff69bba1940166a89113838fbef52d03",
+  "started": "e011aa183f5269d1cd8afeb388ae8f3cfd9bfa08e0e3197c9afb3c2622e37069",
+  "trial_exit": 0,
+  "utc": "2026-12-20T22:20:35.461524+00:00"
+}
