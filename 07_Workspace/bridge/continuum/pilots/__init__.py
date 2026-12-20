@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from pydantic import Field
+import pilot_contract
 
 from ...contracts import Result, Skill
 from ...kit.engine import digest, need
@@ -47,7 +48,13 @@ def call(path, body, meter):
         account.update(output_bytes=len(child.stdout), code=child.returncode)
         need(child.returncode == 0, f"{path.name} rejected the pilot batch.")
         need(len(child.stdout) <= MAX_BYTES, "Oversized pilot response.")
-        report = json.loads(child.stdout)
+        report = pilot_contract.loads(child.stdout)
+        if path == JUDGE:
+            from verification.pilots.judge import check
+            need(digest(report) == digest(check(body)), "Grading response changed in transit.")
+        else:
+            from .worker import main
+            need(digest(report) == digest(main(body)), "Candidate response changed in transit.")
         account["outcome"] = "returned"
         return report
     except subprocess.TimeoutExpired as exc:
@@ -80,7 +87,7 @@ def summarize(records):
 
 def campaign(journal, seed, cohorts):
     stamps = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
-              (WORKER, JUDGE, HERE / "problems.py")}
+              (WORKER, JUDGE, HERE / "problems.py", Path(pilot_contract.__file__))}
     journal.begin("pilots", cohorts=cohorts, instrument=stamps, commitment=digest(seed), limit=LIMIT)
     meter, records = [], []
     report = dict(type="pilots", state="incomplete", target="Service pilot rehearsal", seed=seed,

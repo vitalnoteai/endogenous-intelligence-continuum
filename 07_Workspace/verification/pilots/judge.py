@@ -2,6 +2,11 @@
 from itertools import permutations, product
 import json
 import sys
+from pathlib import Path
+
+if not __package__ and "pilot_contract" not in sys.modules:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import pilot_contract as contract
 
 
 def require(ok, message):
@@ -81,6 +86,8 @@ def reference(t):
 
 
 def grade(t, submission, budget, ref):
+    contract.task(t)
+    contract.integer(budget, 1)
     s = submission
     require(type(s) is dict and type(s.get("visits")) is int and 0 <= s["visits"] <= budget,
             "Invalid search account.")
@@ -94,7 +101,7 @@ def grade(t, submission, budget, ref):
         require(set(s) == keys, "Unexpected claim.")
         return dict(verdict="unresolved")
     if s["status"] == "infeasible":
-        require(set(s) == keys | {"certificate"} and ref["feasible"] == 0, "False infeasibility.")
+        require(set(s) == keys | {"certificate"} and ref["feasible"] == 0 and s["visits"] == 0, "False infeasibility.")
         c = s["certificate"]
         if t["kind"] == "tank":
             lower = sum(t["demand"])
@@ -106,7 +113,8 @@ def grade(t, submission, budget, ref):
                 and c == dict(required=lower, available=maximum), "Invalid lower bound.")
         return dict(verdict="proved")
     require(s["status"] == "plan" and set(s) == keys | {"plan", "cost"}
-            and type(s["plan"]) is list and type(s["cost"]) is int and s["visits"] > 0,
+            and type(s["plan"]) is list and type(s["cost"]) is int
+            and s["visits"] >= (21 if t["kind"] == "tank" else 15),
             "Malformed plan.")
     total, trace = evaluate(t, s["plan"])
     require(s["cost"] == total and ref["optimum"] is not None and total >= ref["optimum"], "Fabricated cost.")
@@ -116,13 +124,15 @@ def grade(t, submission, budget, ref):
 
 
 def check(batch):
+    contract.batch(batch, ("tasks", "submissions", "budget"))
+    require(type(batch["submissions"]) is list, "Expected a submission list.")
     results = []
     for task, pair in zip(batch["tasks"], batch["submissions"], strict=True):
-        require(len(pair) == 3, "Missing control.")
+        require(type(pair) is list and len(pair) == 3, "Missing control.")
         ref = None if any(v is None for v in task.values()) else reference(task)
         results.append(dict(reference=ref, assessments=[grade(task, s, batch["budget"], ref) for s in pair]))
     return results
 
 
 if __name__ == "__main__":
-    json.dump(check(json.load(sys.stdin)), sys.stdout, allow_nan=False)
+    json.dump(check(contract.loads(sys.stdin.buffer.read())), sys.stdout, allow_nan=False)

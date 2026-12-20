@@ -38,8 +38,7 @@ def capture(project, run, review=False):
 
 def replay(saved, review=False):
     trial = json.loads(gzip.decompress(TRIAL.read_bytes()))["evidence"]
-    replay_source(trial)
-    source = trial["result"]
+    source = replay_source(trial, current=True)
     with TemporaryDirectory() as directory, patch.dict(os.environ, EIC_STATE_DIR=directory):
         with closing(Journal("check")) as j:
             j.begin("pilots")

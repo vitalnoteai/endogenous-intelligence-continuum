@@ -2,6 +2,11 @@
 from itertools import combinations
 import json
 import sys
+from pathlib import Path
+
+if not __package__ and "pilot_contract" not in sys.modules:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+import pilot_contract as contract
 
 
 def options(t, path):
@@ -169,29 +174,16 @@ def train(tasks, budget):
 
 def public_only(request):
     fields = {"tasks", "budget", "mode"}
-    if request.get("mode") == "apply":
-        fields.update(("rule", "conditional"))
-    if set(request) != fields or request["mode"] not in ("train", "apply"):
+    if type(request) is not dict or request.get("mode") not in ("train", "apply"):
         raise ValueError("Unexpected worker input.")
-    for t in request["tasks"]:
-        kind = t["kind"]
-        base = {"version", "kind", "unit"}
-        if kind == "tank":
-            base.update(("initial", "minimum_head", "demand", "rates", "flows", "capacity"))
-        else:
-            base.update(("jobs", "horizon"))
-            item = {"id", "release", "duration", "due"}
-            if kind == "track":
-                base.update(("separation", "yard"))
-            elif kind == "machine":
-                base.update(("setup", "energy_cap", "scrap_cap"))
-                item.update(("batch", "energy", "scrap"))
-            else:
-                raise ValueError("Unregistered pilot.")
-            if any(set(j) != item for j in t["jobs"]):
-                raise ValueError("Unexpected order field.")
-        if set(t) != base:
-            raise ValueError("Unexpected task field.")
+    if request["mode"] == "apply":
+        fields.update(("rule", "conditional"))
+    contract.batch(request, fields)
+    if request["mode"] == "apply":
+        contract.policy(request["rule"])
+        contract.policy(request["conditional"])
+    elif any(v is None for t in request["tasks"] for v in t.values()):
+        raise ValueError("Training requires complete observations.")
 
 
 def main(request):
@@ -203,4 +195,4 @@ def main(request):
 
 
 if __name__ == "__main__":
-    json.dump(main(json.load(sys.stdin)), sys.stdout, allow_nan=False)
+    json.dump(main(contract.loads(sys.stdin.buffer.read())), sys.stdout, allow_nan=False)

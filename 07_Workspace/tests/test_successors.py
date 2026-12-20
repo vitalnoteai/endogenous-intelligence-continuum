@@ -11,7 +11,7 @@ from unittest.mock import patch
 from bridge.continuum.pilots import successors as s, reassessment
 from bridge.continuum.journal import Journal
 from bridge.registry import execute
-from verification.pilot_study import TRIAL
+from verification.pilot_study import TRIAL, replay
 
 
 class LearningPrograms(TestCase):
@@ -51,7 +51,7 @@ class LearningPrograms(TestCase):
 
     def test_three_resets_and_cascade(self):
         with TemporaryDirectory() as folder, patch.dict(os.environ, EIC_STATE_DIR=folder):
-            src = json.loads(gzip.decompress(TRIAL.read_bytes()))["evidence"]["result"]
+            src = replay(json.loads(gzip.decompress(TRIAL.read_bytes()))["evidence"], current=True)
             with closing(Journal("local")) as j:
                 j.begin("pilots")
                 with j.commit(src):
