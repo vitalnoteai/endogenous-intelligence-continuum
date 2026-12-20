@@ -62,9 +62,12 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'evolution') {
+  if (item.type === 'challenge') {
+    controls += next('Language study', 'inspect', item.method);
+    result = challengePanel(item, data);
+  } else if (item.type === 'evolution') {
     const active = item.state === 'trial' && data.active !== false;
-    if (active) controls += next('Predict a symbol', 'useLanguage');
+    if (active) controls += next('Predict a symbol', 'useLanguage') + next('Test frozen program', 'challenge', item.run);
     if (item.incumbent) controls += next('Prior library', 'inspect', item.incumbent);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw study', 'revise', item.run);
     result = evolutionPanel(item, data, active);
@@ -128,7 +131,7 @@ function followLearning(action, value) {
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise',
-    useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
+    challenge: 'challenge', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
   if (action === 'useLanguage') {

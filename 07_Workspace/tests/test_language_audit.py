@@ -4,7 +4,7 @@ import gzip
 import json
 import unittest
 
-from bridge.continuum.language import induction, runtime
+from bridge.continuum.language import challenge, induction, runtime
 from verification.language_study import SAVED, check, profile_table
 
 
@@ -68,3 +68,32 @@ class AuditTests(unittest.TestCase):
                          for key in ("previous_eic", "repeat_last"))
             self.assertEqual(winner, data["decision"]["passed"][block["number"] - 1])
         self.assertEqual(recount, {k: v["correct"] for k, v in data["decision"]["totals"].items()})
+
+    def test_followup_ignores_first_study_replications(self):
+        data = deepcopy(self.saved["result"])
+        history, programs = challenge.freeze(data)
+        for block in data["blocks"]:
+            del block["replications"]
+            del block["forecasts"]
+            del block["profiles"]
+        self.assertEqual((history, programs), challenge.freeze(data))
+        self.assertEqual({len(v) for v in history.values()}, {54})
+        self.assertEqual(programs["evolved"], data["selected"])
+
+    def test_followup_requires_strict_wins_and_rejects_missing_controls(self):
+        observations = {d: {k: ["ties"] * challenge.N for k in entry["goals"]}
+                        for d, entry in self.saved["result"]["catalog"].items()}
+        predictions = {k: deepcopy(observations) for k in
+                       ("evolved", "frozen", "no_library", "pooled", "matched", "repeat_last")}
+        result = challenge.score_all(predictions, observations)
+        self.assertFalse(result["sustained"])
+        for key in ("frozen", "no_library"):
+            row = next(iter(predictions[key]["D01"].values()))
+            for i in range(0, challenge.N, challenge.WIDTH):
+                row[i] = "losses"
+        self.assertTrue(challenge.score_all(predictions, observations)["sustained"])
+        row[challenge.WIDTH] = "ties"
+        self.assertEqual(challenge.score_all(predictions, observations)["passed"], [True, False, True])
+        del predictions["no_library"]
+        with self.assertRaisesRegex(ValueError, "control"):
+            challenge.score_all(predictions, observations)

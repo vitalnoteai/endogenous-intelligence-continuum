@@ -48,6 +48,11 @@ def check(browser, url, width):
     link = url + "/#memory/" + project + "/" + model["run"]
     page.goto(link)
     expect(panel).to_contain_text("3 of 3 blocks passed")
+    panel.get_by_role("button", name="Test frozen program").click()
+    expect(page.locator("#field-method")).to_have_value(model["run"])
+    expect(page.locator("#field-project")).to_have_value(project)
+    page.goto("about:blank")
+    page.goto(link)
     panel.get_by_text(model["selected"][0] + "($0)", exact=True).click()
     panel.get_by_role("button", name="Use operation").click()
     form = page.locator("#field-case")

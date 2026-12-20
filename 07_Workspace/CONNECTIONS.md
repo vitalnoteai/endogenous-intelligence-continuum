@@ -13,7 +13,7 @@ Set-Location 07_Workspace
 & "$env:LOCALAPPDATA\EIC\workspace-venv\Scripts\python.exe" -B -m bridge.server
 ```
 
-On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 32 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md) and [language expansion](EVOLUTION.md) also need the registered ZIP. The other skills need only `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
+On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 33 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md), [language expansion and its follow-up](EVOLUTION.md) also need the registered ZIP. The other skills need only `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
 
 ## Use a source
 
@@ -39,7 +39,7 @@ Public sources receive only their own request parameters. Provider results are e
 
 - **Python** callers import `catalog` and `execute` from [bridge.registry](bridge/registry.py). For example, `execute("data.profile", {"csv_text": "name,units\nA,4\nB,8"})` runs locally. External access requires `allow_public=True`.
 - **HTTP** callers discover input schemas at `GET /api/skills`, then send a JSON object to `POST /api/skills/{name}`. For public reads only, confirm the catalog's exact host with the `X-EIC-Destination` header. This is a routing confirmation, not authentication. The server exposes an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) description.
-- **MCP** hosts can start the same environment's Python executable with arguments `-B -m bridge.mcp_server` and working directory `07_Workspace`. The [stdio server](bridge/mcp_server.py) exposes 15 local tools by default. The optional `--public-data` argument enables three public reads. Separately, `--project-memory` enables 14 tools with access to local records, including writes and withdrawals. Enable this only for a trusted host.
+- **MCP** hosts can start the same environment's Python executable with arguments `-B -m bridge.mcp_server` and working directory `07_Workspace`. The [stdio server](bridge/mcp_server.py) exposes 15 local tools by default. The optional `--public-data` argument enables three public reads. Separately, `--project-memory` enables 15 tools with access to local records, including writes and withdrawals. Enable this only for a trusted host.
 - Each completed call returns its ID, skill, destination, UTC timestamp, duration, input and result hashes, summary, data, sources and limitations. These hashes support comparison. They provide no independent authenticity guarantee.
 - To add a skill, define a bounded `Inputs` model and a handler returning `Result` using [contracts.py](bridge/contracts.py). Register the module's `SKILLS` list in [registry.py](bridge/registry.py), add tests, then restart. The current form renderer supports flat strings, enums, dates, numbers and file inputs. Treat credentials, write actions and external authorization separately before adding any service with side effects.
 
@@ -49,6 +49,6 @@ Project memory persists outside the checkout. A tab remembers the last project u
 
 From `07_Workspace` run `python -B -m unittest discover -s tests -p "test_*.py"` with the server dependencies installed. From a Python environment with Playwright and Chromium, run `python -B tests/workspace.py` against the running server. Add `--live` for the public Crossref check.
 
-On 20 December 2026, 68 automated tests passed with the scientific dependencies and registered ZIP installed. The local archive check is skipped when the ZIP is absent. The [native experiments](NATIVE.md) have separate reproducibility checks. The browser checks in `tests/native_browser.py` use temporary projects, real stream discovery and recorded fixtures for the multi-cycle interface.
+On 20 December 2026, 78 automated tests passed with the scientific dependencies and registered ZIP installed. The local archive check is skipped when the ZIP is absent. The [native experiments](NATIVE.md) and [language studies](EVOLUTION.md) have separate reproducibility checks. The browser checks in `tests/native_browser.py` and `tests/language_browser.py` use temporary projects and include synthetic fixtures for interface testing.
 
 On 19 December 2026, 34 automated tests passed, including a separate MCP client process. Live reads succeeded against the three public providers. The desktop browser fetched eight Crossref records and verified the source links, export and reopened receipt. At 390 × 844 and 320 × 690 the same checks passed using a chart generated from a new CSV. These are connection and interface checks. They do not evaluate autonomous intelligence.

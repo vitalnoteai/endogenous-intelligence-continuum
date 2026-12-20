@@ -1,4 +1,4 @@
 """Discover reusable operations over measurement histories."""
-from . import application, experiment
+from . import application, challenge, experiment
 
-SKILLS = [*experiment.SKILLS, *application.SKILLS]
+SKILLS = [*experiment.SKILLS, *application.SKILLS, *challenge.SKILLS]

@@ -372,7 +372,8 @@ async function run(args) {
   record = null;
   tab = 'Skills';
   const headers = { 'Content-Type': 'application/json' };
-  if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason', 'eic.native', 'eic.induce', 'eic.evolve'].includes(selected.name)) {
+  if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason', 'eic.native', 'eic.induce',
+       'eic.evolve', 'eic.challenge'].includes(selected.name)) {
     const key = crypto.randomUUID().replaceAll('-', '');
     headers['X-EIC-Practice'] = key;
     controller.practice = '/api/practice/' + key;
@@ -466,6 +467,7 @@ document.addEventListener('click', (event) => {
     case 'apply':
     case 'useStream':
     case 'useLanguage':
+    case 'challenge':
     case 'reasonCase':
     case 'replayDomain':
     case 'inspect':

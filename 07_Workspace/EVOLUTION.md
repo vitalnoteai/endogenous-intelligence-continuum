@@ -75,3 +75,19 @@ Running `python -B verification/language_study.py` against the saved measurement
 This separate follow-up was specified after the first study and before drawing follow-up observations. Freeze the final program, first program and final base-language comparator. Give all three the same 54 eligible observations per profile from the first study, excluding its replications. Use three consecutive blocks of six new anchors and six new replications per profile, balanced within each block. Each forecast also sees its own anchor. Seal the entire follow-up forecast before drawing any replication seed. Do not update the library or train on this follow-up.
 
 Require strictly more correct predictions and a higher mean profile accuracy than both equal-history program controls in every block. Also report repeating the anchor, pooled and matched voting. Report all 30 profiles regardless of the outcome. This check measures whether the selected rule's advantage repeats when the available history is held equal. Its outcome cannot change the first study's verdict.
+
+## Frozen follow-up results
+
+The [follow-up protocol](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d612e00bb4fb016a08be1770a41d4dc892af6fa1) was recorded before the follow-up measurements. The additional 2,160 executions used 1,080 new seeds. The original study and follow-up together used 3,780 distinct seeds. Each method predicted 606 endpoint directions in each block.
+
+| Block | Final program | First program | Base language | Pooled vote | Matched vote | Repeat anchor |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 578 | 574 | 574 | 574 | 576 | 553 |
+| 2 | 571 | 567 | 567 | 567 | 572 | 558 |
+| 3 | 559 | 555 | 555 | 555 | 559 | 540 |
+| Total | 1,708 | 1,696 | 1,696 | 1,696 | 1,707 | 1,651 |
+| Mean profile accuracy | 93.70% | 92.96% | 92.96% | 92.96% | 93.64% | 90.43% |
+
+The final program exceeded the first and base-language programs by four predictions and 0.74 percentage points in mean profile accuracy in each block. It changed exactly four predictions per block. All twelve changes were correct, and **all were in D15, battery energy storage**. There, the final program scored 54 of 54, compared with 42 for both program controls. Both repeating the anchor and voting only at the requested setting also scored 54. The other 29 profiles tied the program controls. The one additional correct prediction over matched voting overall came from D03. The blocks share the same history and include deterministic measurements, so the repeated difference should not be interpreted as twelve independent discoveries.
+
+Select **Test frozen program** on a qualified language study or call `eic.challenge` with its project and method ID to run this follow-up on new pairs. Open the [profile report](verification/continuum/frozen-profiles.csv) or [follow-up record](verification/continuum/frozen-study.json.gz) to inspect the saved evaluation. From `07_Workspace`, run `python -B verification/frozen_study.py` to verify the commitments, reclassify the recorded pairs and reproduce the comparisons using the original library.
