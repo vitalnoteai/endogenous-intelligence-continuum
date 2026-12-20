@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2184,
+  "file_count": 2185,
   "files": [
     {
       "path": ".gitattributes",
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "903af21b90ece308840a1eceed25bace498bc5d6f8881376116cbe146f931c26",
-      "bytes": 6811
+      "sha256": "f3a9a264a97a38a08addc64a326c68cebf76f6eb4342156aac97716cd0491081",
+      "bytes": 6918
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -5145,7 +5145,7 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "9da6cfdc7aca3feac6b835e6752672ebf00972b87ce092c5462c4c03f11f81e1",
+      "sha256": "3f118a2a61e74187f8c695ae1a0dfda855fb3cf542746e6addb47fe13af6fc38",
       "bytes": 6109
     },
     {
@@ -5839,6 +5839,11 @@
       "bytes": 25566
     },
     {
+      "path": "07_Workspace/verification/continuum/reassessment-study.json.gz",
+      "sha256": "cd87edc36f757d71a7cb9150932fb316867dc016e4c2327094c91cac35651fc1",
+      "bytes": 29462
+    },
+    {
       "path": "07_Workspace/verification/continuum/repair-profiles.csv",
       "sha256": "9b4de7ffcfff894dbbe36b04d2d3aee8f29ce86e00ff5c3e32ebe287d0c5ba53",
       "bytes": 1728
@@ -6115,8 +6120,8 @@
     },
     {
       "path": "07_Workspace/verification/pilots/SUCCESSORS.md",
-      "sha256": "ca9f04e4aaa0f42b7343a86c6e3f4bc583a0163f4a6d6c654ee54427b4da65b7",
-      "bytes": 5366
+      "sha256": "79f539e3be46040211efa283a0ac6f90be10a172615cb5604fd2b92e40a1c172",
+      "bytes": 6866
     },
     {
       "path": "07_Workspace/verification/pilots/judge.py",
@@ -10920,8 +10925,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "8be8ad342063b3b09b7cd0812942fe31b20aad7270bc5b48dc2bbb9fb3af44b1",
-      "bytes": 11016
+      "sha256": "989ad08af08eb1214c34ae3ac7bee41f82b4260c2e8f4cc059b1d07faee63e03",
+      "bytes": 11304
     }
   ]
 }

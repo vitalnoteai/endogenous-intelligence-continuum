@@ -10,6 +10,8 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
+[Engineering plan](ENGINEERING_PLAN.md) · [Research loop and 30-profile tests](07_Workspace/RESEARCH_LOOP.md) · [Service pilots](07_Workspace/verification/pilots/README.md) · [Three successive learning trials and counterexample retest](07_Workspace/verification/pilots/SUCCESSORS.md)
+
 | Resource | Purpose |
 | --- | --- |
 | [Research manuscript](01_Manuscript/Endogenous_Intelligence_Continuum_Corrected_2026.pdf) | Architectural derivation, study design, results, and limitations |

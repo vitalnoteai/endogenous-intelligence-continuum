@@ -6,6 +6,21 @@ The third edit sometimes gives a lower loss to a more expensive procedure on the
 
 Freeze the replacement before any follow-up. For each changed selection, run three independent repetitions of 24 support tasks and 72 new service tests. Relearn the pre-edit parent, the unsuccessful proposal and the screened replacement from the same fresh support. Compare the replacement against both other arms. Report failures and unresolved work in every repetition. Recheck all plans by enumeration. No replacement is deployed automatically.
 
+### Outcome of the retest
+
+[Frozen cost-order check](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/a6445d632d315e8398e00e147d870047b69b35bf) · [Replay evidence](../continuum/reassessment-study.json.gz)
+
+The check excluded six of 19 alternatives in each round. Only the third selection changed. One recorded counterexample assigned loss 8 to a plan costing 8 and loss 0 to a plan costing 24. The original expression used the minimum of rank and tie count. A unique result could receive zero loss regardless of its cost. EIC selected the scaled product of rank and relative cost distance from its recorded proposals.
+
+| Fresh comparisons for the replacement | Better | Tied | Worse | Unpaired |
+| --- | ---: | ---: | ---: | ---: |
+| Against the failed edit | 34 | 164 | 17 | 1 |
+| Against the original learner | 6 | 180 | 30 | 0 |
+
+The replacement served all 216 workloads. The failed edit did not resolve one manufacturing workload. The replacement matched the original learner in the first and third repetitions. All six gains and 30 losses against the original occurred in the second repetition. There was no sustained improvement. Keep the original learner. This test used new instances of familiar synthetic problems. The counterexample check was supplied by engineers.
+
+From `07_Workspace`, run `python -B verification/successor_study.py --review` to replay the original service rehearsal, three successive experiments, counterexample selection and all three retests.
+
 ## Recorded result
 
 [Frozen protocol and code](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/23d454b72905d33117c825a67d5c055bb3bc7432) · [Complete evidence](../continuum/successor-study.json.gz)

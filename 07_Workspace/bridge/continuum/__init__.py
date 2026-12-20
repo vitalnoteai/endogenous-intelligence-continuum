@@ -76,11 +76,6 @@ def learn(args):
 
 SKILLS = [
     *series.SKILLS,
-    *transfer.SKILLS,
-    *lab.SKILLS,
-    *pilots.SKILLS,
-    *successors.SKILLS,
-    *reassessment.SKILLS,
     *language.SKILLS,
     *reasoning.SKILLS,
     *streams.SKILLS,
@@ -105,4 +100,9 @@ SKILLS = [
           ["Discover", "Invent", "Validate"], Memory, memory, persistent=True, read_only=True),
     Skill("eic.station", "Check a field station", "Compare hourly demand, energy margin and power limits.",
           ["Analyze", "Validate"], sources.Station, sources.station),
+    *transfer.SKILLS,
+    *lab.SKILLS,
+    *pilots.SKILLS,
+    *successors.SKILLS,
+    *reassessment.SKILLS,
 ]

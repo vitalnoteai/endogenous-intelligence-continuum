@@ -1,6 +1,6 @@
 # EIC workspace · 01 Vector Cut
 
-**[Evolve learning rules](verification/pilots/SUCCESSORS.md)** runs three fresh comparisons against the original learner and the preceding attempt. Start from a completed service rehearsal.
+**[Evolve learning rules](verification/pilots/SUCCESSORS.md)** runs three fresh comparisons against the original learner and the preceding attempt. Start from a completed service rehearsal. Use **Check learning rules** on a finished experiment to find cost reversals and test a revised selection.
 
 **[Test service plans](verification/pilots/README.md)** lets EIC develop one search procedure for simulated freight, water and manufacturing workloads. Inspect individual actions, costs, missing observations and infeasibility decisions.
 
