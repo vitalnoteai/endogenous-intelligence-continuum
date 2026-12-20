@@ -1,0 +1,55 @@
+{
+  "domain": "D05",
+  "software": "HEC-ResSim 4.1.2",
+  "release_url": "https://www.hec.usace.army.mil/software/hec-ressim/downloads/hec-ressim-4.1.2-win-x86_64.zip",
+  "release_sha256": "b54c93ab5ff52feb16f53da857793396e325c03f6d6e6aad1aed79c772bca5f5",
+  "examples_member": "HEC-ResSim-4.1.2/Examples/ExampleWatersheds.zip",
+  "examples_sha256": "4f6715705b10ef54232fa529a3f0a997b500ea513f32bb81aed214329b7802cb",
+  "dss_sha256": "465df9007ac2a17a1549cde17452255217964acb1a20b1713817cc2de2c1473b",
+  "observation_type": "recalculated_from_publisher_distributed_simulation_outputs",
+  "fresh_simulator_execution": false,
+  "whole_system_matched_comparison": false,
+  "watershed": "Bald Eagle",
+  "event": "1993_Nov_Event",
+  "location": "Sayers-Pool",
+  "parameter": "Flow-OUT",
+  "time_step": "1 hour",
+  "lookback_start": "24Nov1993 2400",
+  "evaluation_start": "27Nov1993 1400",
+  "end": "05Dec1993 1200",
+  "rows": [
+    {
+      "alternative": "NoDSOps---0",
+      "mean_cfs": 561.0670260215876,
+      "min_cfs": 242.39999389648438,
+      "max_cfs": 5999.655107789065,
+      "hourly_observations_including_lookback": 253,
+      "summary": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/NoDSOps---0.rssout",
+      "summary_sha256": "797a768322bf1f8e67fd919688f0a288292613f8974bb1791a69dc4453f1a308",
+      "log": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/NoDSOps---0.log",
+      "log_sha256": "a34457a206d58fe49a13923571cca3e5f9ab63c5a0e1818c3de608de08982e33"
+    },
+    {
+      "alternative": "OldOps----0",
+      "mean_cfs": 561.0670260215877,
+      "min_cfs": 130.0,
+      "max_cfs": 2581.8899875054703,
+      "hourly_observations_including_lookback": 253,
+      "summary": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/OldOps----0.rssout",
+      "summary_sha256": "9888b8e2d8c280af985de5adbde9377e0291f53058bcf0aca782127e358404d2",
+      "log": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/OldOps----0.log",
+      "log_sha256": "13491a101bca5850d04a5337ecc9b96d44c66068d31018cb9d0d758439bedb93"
+    },
+    {
+      "alternative": "WithDSOps-0",
+      "mean_cfs": 561.0670260215868,
+      "min_cfs": 231.94448864224705,
+      "max_cfs": 2559.565824986714,
+      "hourly_observations_including_lookback": 253,
+      "summary": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/WithDSOps-0.rssout",
+      "summary_sha256": "12597819bdefca0ec6076d2f3850f76ba9937d4ab58b1be783628d69478d5a8a",
+      "log": "BaldEagle_v4.1.2/rss/1993_Nov_Event/rss/WithDSOps-0.log",
+      "log_sha256": "c3b1be22bf2ce0ddaa710cf6bc77280665874def78faf2b22bea24003cd517d6"
+    }
+  ]
+}

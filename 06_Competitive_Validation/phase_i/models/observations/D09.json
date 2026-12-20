@@ -1,0 +1,63 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749",
+      "metrics": {
+        "clinical_reporting_observed_days": 1,
+        "investigator_backlog_day_mean": 0.142857142857143,
+        "lab_recovery_backlog_end": 6685.0,
+        "max_lab_backlog": 6685.0,
+        "mean_lab_backlog": 3231.785714285714,
+        "measured_operating_cost_usd_day": 90647.94944553165,
+        "mobile_response_backlog_mean": 0.0
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 7,
+        "observed_line_sites": 152,
+        "primary_code_objects": 14,
+        "primary_line_sites": 234
+      }
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749",
+      "metrics": {
+        "clinical_reporting_observed_days": 1,
+        "investigator_backlog_day_mean": 0.142857142857143,
+        "lab_recovery_backlog_end": 6685.0,
+        "max_lab_backlog": 6685.0,
+        "mean_lab_backlog": 3231.785714285714,
+        "measured_operating_cost_usd_day": 90647.94944553165,
+        "mobile_response_backlog_mean": 0.0
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 7,
+        "observed_line_sites": 153,
+        "primary_code_objects": 14,
+        "primary_line_sites": 234
+      }
+    }
+  ],
+  "definition": [
+    "Aggregate surveillance reporting",
+    "Use one synthetic administrative count series. Compare normal reporting with the existing report-loss flag enabled."
+  ],
+  "domain": "D09",
+  "failures": [],
+  "inner_archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+  "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+  "probe_minus_reference": {
+    "clinical_reporting_observed_days": 0,
+    "investigator_backlog_day_mean": 0.0,
+    "lab_recovery_backlog_end": 0.0,
+    "max_lab_backlog": 0.0,
+    "mean_lab_backlog": 0.0,
+    "measured_operating_cost_usd_day": 0.0,
+    "mobile_response_backlog_mean": 0.0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

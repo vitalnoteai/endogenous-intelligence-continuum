@@ -1,0 +1,28 @@
+{
+  "domain": "D23",
+  "function": "run",
+  "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "len:daily": 13,
+    "out.cash_cost": 1003564.4007857782,
+    "out.energy_kwh": 621148.3168109639,
+    "out.generalized_cost": 1295610.6555480475,
+    "out.served": 1078.7789705462646
+  },
+  "reference": {
+    "len:daily": 13,
+    "out.cash_cost": 1003564.4007857782,
+    "out.energy_kwh": 621148.3168109639,
+    "out.generalized_cost": 1295610.6555480475,
+    "out.served": 1078.7789705462646
+  },
+  "units": {
+    "len:daily": "days",
+    "out.cash_cost": "native_currency/day",
+    "out.energy_kwh": "kWh/day",
+    "out.generalized_cost": "native_currency/day",
+    "out.served": "native_items/day"
+  }
+}

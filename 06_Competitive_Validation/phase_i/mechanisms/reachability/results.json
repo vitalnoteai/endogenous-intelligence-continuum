@@ -1,0 +1,56 @@
+{
+  "columns": [
+    "domain",
+    "seed",
+    "scope",
+    "start",
+    "opening_capacity_loss_pct",
+    "S_minimum",
+    "SR_minimum"
+  ],
+  "rows": 14256,
+  "payload_sha256": "511b8660609e71dcd34d020c490579bb7ad3fbe37150d3c36da8e2fc676398f2",
+  "counts": {
+    "D02_critical": {
+      "inaccessible": 1957,
+      "original_inaccessible": 24,
+      "no_restoration": 151,
+      "more_stock_for_recovery": 268
+    },
+    "D02_both": {
+      "inaccessible": 2155,
+      "original_inaccessible": 24,
+      "no_restoration": 114,
+      "more_stock_for_recovery": 107
+    },
+    "D03_critical": {
+      "inaccessible": 1920,
+      "original_inaccessible": 24,
+      "no_restoration": 163,
+      "more_stock_for_recovery": 288,
+      "same_minimum": 5
+    },
+    "D03_both": {
+      "inaccessible": 2154,
+      "original_inaccessible": 24,
+      "no_restoration": 119,
+      "more_stock_for_recovery": 103
+    },
+    "D04_critical": {
+      "inaccessible": 1510,
+      "original_inaccessible": 21,
+      "same_minimum": 9,
+      "no_restoration": 494,
+      "more_stock_for_recovery": 363,
+      "original_no_restoration": 3
+    },
+    "D04_both": {
+      "inaccessible": 2150,
+      "original_inaccessible": 24,
+      "no_restoration": 143,
+      "more_stock_for_recovery": 83
+    }
+  },
+  "protocol_sha256": "7d4db4f760b2e0e7bb253aa91b79627afaac0d649356977ac37a65a6f48930c2",
+  "continuous_stability_B": "unidentified"
+}

@@ -1,0 +1,30 @@
+{
+  "feature_audit": {
+    "workload_sha256": "4da14f0d5282f576ebe459d761cded3ae5188566c6e2e4c840a1d2ec788ffca8",
+    "retained_rows": 102,
+    "retained_groups": 102,
+    "excluded_ids": [
+      15
+    ],
+    "historical_rows_checked": 425
+  },
+  "worker_smoke": {
+    "smoke": "synthetic installation fixture",
+    "completed_arms": [
+      "lightgbm",
+      "native"
+    ],
+    "finite_outputs": true,
+    "evaluation_file_opened": false,
+    "external_predictions_generated": 0
+  },
+  "scorer_controls": {
+    "synthetic_controls": {
+      "transitive_leakage_excluded": true,
+      "margin_tie_failed": true,
+      "better_mae_with_worse_decisions_flagged": true,
+      "missing_prediction_rejected": true
+    },
+    "real_strength_values_accessed": 0
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+  "engine_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+  "run_sha256": "d4dd853ee1ad136ffb29ba844a5d93b5f9f822a20a5930f6c15495d78733a9c1",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "elapsed_seconds": 12.896423700032756,
+  "distinct_designs": 7,
+  "rows": 336,
+  "fields_compared": 16128,
+  "field_mismatches": [],
+  "max_water_balance_residual_m3": 1.1423253454267979e-09,
+  "seasonal_source_limit_m3": 175000.0,
+  "seasonal_nitrogen_limit_kg": 18000.0,
+  "source_limit_pass": true,
+  "nitrogen_limit_pass": true,
+  "candidate_minus_authored_references": {
+    "B0_center_pivot_VRI": {
+      "yield_t_ha": {
+        "selected_mean": 7.7951923707314,
+        "reference_mean": 7.472036820559235,
+        "mean_paired_difference": 0.32315555017216535,
+        "percent_vs_reference": 4.324865601344552
+      },
+      "lifecycle_annual_cost_usd": {
+        "selected_mean": 209646.39606339333,
+        "reference_mean": 186983.4927422347,
+        "mean_paired_difference": 22662.903321158632,
+        "percent_vs_reference": 12.120269542937944
+      },
+      "nitrogen_leached_kg": {
+        "selected_mean": 294.8116483157947,
+        "reference_mean": 141.12986372931994,
+        "mean_paired_difference": 153.68178458647478,
+        "percent_vs_reference": 108.89388009417256
+      },
+      "labour_hours": {
+        "selected_mean": 791.1791666666667,
+        "reference_mean": 508.675,
+        "mean_paired_difference": 282.50416666666666,
+        "percent_vs_reference": 55.53726184040235
+      },
+      "seasonal_margin_usd": {
+        "selected_mean": -49844.95246339961,
+        "reference_mean": -33806.73792077037,
+        "mean_paired_difference": -16038.21454262924,
+        "percent_vs_reference": 47.440881697064285
+      },
+      "water_m3": {
+        "selected_mean": 174999.99999999997,
+        "reference_mean": 175000.0,
+        "mean_paired_difference": -3.2135479462643467e-11,
+        "percent_vs_reference": -1.1102230246251565e-14
+      },
+      "energy_kwh": {
+        "selected_mean": 38211.110965776876,
+        "reference_mean": 38150.0,
+        "mean_paired_difference": 61.11096577687446,
+        "percent_vs_reference": 0.16018601776375263
+      },
+      "inaccessible_service_days": {
+        "selected_mean": 50.666666666666664,
+        "reference_mean": 48,
+        "mean_paired_difference": 2.6666666666666665,
+        "percent_vs_reference": 5.555555555555558
+      }
+    },
+    "B1_smart_subsurface_drip": {
+      "yield_t_ha": {
+        "selected_mean": 7.7951923707314,
+        "reference_mean": 7.556935983210836,
+        "mean_paired_difference": 0.23825638752056497,
+        "percent_vs_reference": 3.1528173329759213
+      },
+      "lifecycle_annual_cost_usd": {
+        "selected_mean": 209646.39606339333,
+        "reference_mean": 206868.54658516328,
+        "mean_paired_difference": 2777.8494782300263,
+        "percent_vs_reference": 1.3428090079834698
+      },
+      "nitrogen_leached_kg": {
+        "selected_mean": 294.8116483157947,
+        "reference_mean": 262.9677264767811,
+        "mean_paired_difference": 31.84392183901361,
+        "percent_vs_reference": 12.10944105790308
+      },
+      "labour_hours": {
+        "selected_mean": 791.1791666666667,
+        "reference_mean": 747.0708333333333,
+        "mean_paired_difference": 44.10833333333329,
+        "percent_vs_reference": 5.9041701757419185
+      },
+      "seasonal_margin_usd": {
+        "selected_mean": -49844.95246339961,
+        "reference_mean": -51951.358929341164,
+        "mean_paired_difference": 2106.406465941556,
+        "percent_vs_reference": -4.054574335209338
+      },
+      "water_m3": {
+        "selected_mean": 174999.99999999997,
+        "reference_mean": 175000.0,
+        "mean_paired_difference": -3.031649005909761e-11,
+        "percent_vs_reference": -1.1102230246251565e-14
+      },
+      "energy_kwh": {
+        "selected_mean": 38211.110965776876,
+        "reference_mean": 30876.490416289005,
+        "mean_paired_difference": 7334.6205494878695,
+        "percent_vs_reference": 23.75470932932995
+      },
+      "inaccessible_service_days": {
+        "selected_mean": 50.666666666666664,
+        "reference_mean": 46.5625,
+        "mean_paired_difference": 4.104166666666667,
+        "percent_vs_reference": 8.814317673378081
+      }
+    },
+    "B2_resilient_precision_drip": {
+      "yield_t_ha": {
+        "selected_mean": 7.7951923707314,
+        "reference_mean": 7.648935463935689,
+        "mean_paired_difference": 0.14625690679571116,
+        "percent_vs_reference": 1.9121210720799642
+      },
+      "lifecycle_annual_cost_usd": {
+        "selected_mean": 209646.39606339333,
+        "reference_mean": 215998.58377904657,
+        "mean_paired_difference": -6352.187715653247,
+        "percent_vs_reference": -2.9408469280294613
+      },
+      "nitrogen_leached_kg": {
+        "selected_mean": 294.8116483157947,
+        "reference_mean": 247.4477310182964,
+        "mean_paired_difference": 47.36391729749829,
+        "percent_vs_reference": 19.14097862307582
+      },
+      "labour_hours": {
+        "selected_mean": 791.1791666666667,
+        "reference_mean": 765.4583333333334,
+        "mean_paired_difference": 25.720833333333292,
+        "percent_vs_reference": 3.360187251646618
+      },
+      "seasonal_margin_usd": {
+        "selected_mean": -49844.95246339961,
+        "reference_mean": -59195.406768364934,
+        "mean_paired_difference": 9350.454304965326,
+        "percent_vs_reference": -15.795911905047289
+      },
+      "water_m3": {
+        "selected_mean": 174999.99999999997,
+        "reference_mean": 175000.00000000006,
+        "mean_paired_difference": -7.579122514774402e-11,
+        "percent_vs_reference": -4.440892098500626e-14
+      },
+      "energy_kwh": {
+        "selected_mean": 38211.110965776876,
+        "reference_mean": 37592.264534393056,
+        "mean_paired_difference": 618.8464313838227,
+        "percent_vs_reference": 1.6462068434787591
+      },
+      "inaccessible_service_days": {
+        "selected_mean": 50.666666666666664,
+        "reference_mean": 48.458333333333336,
+        "mean_paired_difference": 2.2083333333333335,
+        "percent_vs_reference": 4.557179707652614
+      }
+    }
+  }
+}

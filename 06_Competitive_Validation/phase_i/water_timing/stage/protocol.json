@@ -1,0 +1,28 @@
+{
+  "id": "D25-production-path-1",
+  "stage": "Phase I mechanism identification only. Prior calendar and reverse outcomes known. Never use as independent admission.",
+  "profiles": [
+    "native",
+    "uniform",
+    "reversed",
+    "permuted"
+  ],
+  "arms": [
+    "native",
+    "uniform",
+    "calendar",
+    "reversed",
+    "permuted"
+  ],
+  "prior": [
+    531041,
+    531060
+  ],
+  "fresh": [
+    540001,
+    540020
+  ],
+  "permutation": "Random(seed+3500) permutes 150 original weights. Production and release use the same permutation when indicated. Keep 63 high days and 87 low. Uniform production uses equal weight on all days.",
+  "test": "Cross 5 matched release rules with 4 production valuations applied to the same daily growth. The archived production weight enters only the accumulation and denominator. Confirm full rerun with valuation removed agrees with independent dot product and identical physical and weather trajectory. Preserve water and service ledger through day 150.",
+  "primary": "Calendar minus reversed under native valuation minus same contrast under reversed valuation. Positive paired lower bound above 0.1 t/ha tests dependence on the assumed stage valuation. Permutation vs calendar, uniform and early arms are descriptive controls. Report fresh paired t95 by seed separately from prior. Reject unqualified improvement if any additional water, energy, deficit days, unfilled volume or lower terminal soil water vs original. Fictitious reweightings are sensitivity tests only, no cultivar or real physiological claims."
+}

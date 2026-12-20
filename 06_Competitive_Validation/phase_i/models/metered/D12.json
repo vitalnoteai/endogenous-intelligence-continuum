@@ -1,0 +1,64 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 35770368,
+        "process_cpu_ns": 15625000,
+        "wall_ns": 6572200
+      },
+      "metrics": {
+        "authorized_accepted": 27,
+        "cost_per_transplanted_usd": 9951.070911667617,
+        "courier_km": 16100,
+        "mean_transit_h": 4.671398066826385,
+        "organs_observed": 40,
+        "staff_hours": 331.962,
+        "total_cost_usd": 238825.70188002283,
+        "transplanted": 24
+      },
+      "nonscalar_or_nonfinite_fields": []
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 36012032,
+        "process_cpu_ns": 15625000,
+        "wall_ns": 6000500
+      },
+      "metrics": {
+        "authorized_accepted": 27,
+        "cost_per_transplanted_usd": 10608.506769957668,
+        "courier_km": 16100,
+        "mean_transit_h": 4.671398066826385,
+        "organs_observed": 40,
+        "staff_hours": 331.962,
+        "total_cost_usd": 254604.16247898404,
+        "transplanted": 24
+      },
+      "nonscalar_or_nonfinite_fields": []
+    }
+  ],
+  "definition": [
+    "Transplant logistics accounting",
+    "Change the synthetic cost multiplier from 1 to 1.1 for the same assigned design and 40 generated organs."
+  ],
+  "domain": "D12",
+  "failures": [],
+  "inner_archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+  "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+  "probe_minus_reference": {
+    "authorized_accepted": 0,
+    "cost_per_transplanted_usd": 657.4358582900513,
+    "courier_km": 0,
+    "mean_transit_h": 0.0,
+    "organs_observed": 0,
+    "staff_hours": 0.0,
+    "total_cost_usd": 15778.460598961217,
+    "transplanted": 0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

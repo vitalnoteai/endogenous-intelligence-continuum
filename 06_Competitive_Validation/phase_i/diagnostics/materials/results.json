@@ -1,0 +1,831 @@
+{
+  "protocol_sha256": "1883c15834e628d1cbe6647866c10c83979a68963f8d4de19c61410256ac1812",
+  "source": {
+    "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+    "archive": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+    "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+    "kernel": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+    "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+    "published": "BCSO_UBSRL_Materials_Design_v7/data/uci_concrete_28d.csv",
+    "published_sha256": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c",
+    "default_bank": "BCSO_UBSRL_Materials_Design_v7/research/qualified_measured_training_bank.csv",
+    "default_bank_sha256": "65a6e3f5f6a0240e1c9efbe393d25d8bbc3dd98f3949129975b8496939dadcd6"
+  },
+  "native_default_rows": 253,
+  "native_complete_rows": 425,
+  "distinct_native_recipe_keys": 416,
+  "native_key_rounding_collision_count": 0,
+  "max_exact_minus_native_absolute_errors": {
+    "cost": 2.842170943040401e-14,
+    "gwp": 1.1368683772161603e-13
+  },
+  "row_classifications_sha256_uncompressed": "76f2a78481f4b1d11100f6d45b34faab201bb9651c17717e43656d9d2e004b17",
+  "scope": "Native laboratory measurement and source-linear price/GWP proxies. Values, comparisons and step bounds retain their own units. No external evaluation data, field mix, or new material design is included.",
+  "native_physical_gate_limits": {
+    "water_binder_ratio_min_inclusive": 0.27,
+    "water_binder_ratio_max_inclusive": 0.68,
+    "scm_share_max_inclusive": 0.75,
+    "binder_kg_m3_min_inclusive": 200,
+    "absolute_volume_proxy_m3_min_inclusive": 0.84,
+    "absolute_volume_proxy_m3_max_inclusive": 1.16
+  },
+  "targets": [
+    {
+      "target_mpa": 35,
+      "minimum_historical_strength_mpa": 38,
+      "incumbent": {
+        "source_28day_row": 104,
+        "recipe_key_sha256": "63355bc2d76ddd6526cab2d01bb606ca6506d1748504a5cc5b15ad9242501a65",
+        "values": {
+          "cost_proxy_usd_m3": 83.214,
+          "gwp_proxy_kgco2e_m3": 189.08417,
+          "measured_strength_mpa": 39.16,
+          "water_kg_m3": 179.9
+        },
+        "candidate_minus_incumbent": {
+          "cost_proxy_usd_m3": 0.0,
+          "gwp_proxy_kgco2e_m3": 0.0,
+          "measured_strength_mpa": 0.0,
+          "water_kg_m3": 0.0
+        },
+        "native_screen_values": {
+          "water_binder_ratio": 0.42190431519699817,
+          "scm_share": 0.5825515947467167,
+          "binder_kg_m3": 426.4,
+          "absolute_volume_proxy_m3": 1.0106583480154694
+        },
+        "failed_native_gate_bounds": [],
+        "laboratory_workability_and_durability_qualification": "UNKNOWN"
+      },
+      "native_status": "LAB_REVIEW_REQUIRED",
+      "native_qualification": "Historical source lab strength only. Lab trial, actual EPD, complete ACI mix review and QC required.",
+      "cases": [
+        {
+          "scope": "253_default_recommendation_bank",
+          "policy": "target_policy",
+          "source_rows": 253,
+          "eligible_different_rows": 89,
+          "eligible_distinct_native_recipes": 86,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 14,
+          "below_target_plus_margin": 161,
+          "below_incumbent_measured_strength": 167,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 85,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 3,
+            "higher_cost_lower_gwp": 1
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 82,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 3,
+            "higher_cost_lower_gwp": 1
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 4,
+              "recipe_key_sha256": "a43ae29a3a5f6d2deebfd922c4974786ed56ca8f3216122176ff04584b6560db",
+              "values": {
+                "cost_proxy_usd_m3": 93.236,
+                "gwp_proxy_kgco2e_m3": 443.7664,
+                "measured_strength_mpa": 39.29,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 10.022,
+                "gwp_proxy_kgco2e_m3": 254.68223,
+                "measured_strength_mpa": 0.13,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.48,
+                "scm_share": 0.0,
+                "binder_kg_m3": 475.0,
+                "absolute_volume_proxy_m3": 0.9657167277167278
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 6,
+              "recipe_key_sha256": "da23f73939d26dbc455fac2f0847b3b944fb2515e76481d404ab68cfbbf89157",
+              "values": {
+                "cost_proxy_usd_m3": 77.732,
+                "gwp_proxy_kgco2e_m3": 292.5264,
+                "measured_strength_mpa": 47.81,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -5.482,
+                "gwp_proxy_kgco2e_m3": 103.44223,
+                "measured_strength_mpa": 8.65,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.2,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9668686792135068
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": {
+              "source_28day_row": 105,
+              "recipe_key_sha256": "dcb5a5560c1f2dbb1d458bb0766b68962068f5d39d5dd1b68df1d52723949956",
+              "values": {
+                "cost_proxy_usd_m3": 92.7595,
+                "gwp_proxy_kgco2e_m3": 185.83335,
+                "measured_strength_mpa": 41.2,
+                "water_kg_m3": 175.5
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 9.5455,
+                "gwp_proxy_kgco2e_m3": -3.25082,
+                "measured_strength_mpa": 2.04,
+                "water_kg_m3": -4.4
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.41206856069499886,
+                "scm_share": 0.606949988260155,
+                "binder_kg_m3": 425.9,
+                "absolute_volume_proxy_m3": 1.0106322208526106
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            }
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "253_default_recommendation_bank",
+          "policy": "retained_strength_policy",
+          "source_rows": 253,
+          "eligible_different_rows": 83,
+          "eligible_distinct_native_recipes": 80,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 14,
+          "below_target_plus_margin": 161,
+          "below_incumbent_measured_strength": 167,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 79,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 3,
+            "higher_cost_lower_gwp": 1
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 76,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 3,
+            "higher_cost_lower_gwp": 1
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 4,
+              "recipe_key_sha256": "a43ae29a3a5f6d2deebfd922c4974786ed56ca8f3216122176ff04584b6560db",
+              "values": {
+                "cost_proxy_usd_m3": 93.236,
+                "gwp_proxy_kgco2e_m3": 443.7664,
+                "measured_strength_mpa": 39.29,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 10.022,
+                "gwp_proxy_kgco2e_m3": 254.68223,
+                "measured_strength_mpa": 0.13,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.48,
+                "scm_share": 0.0,
+                "binder_kg_m3": 475.0,
+                "absolute_volume_proxy_m3": 0.9657167277167278
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 6,
+              "recipe_key_sha256": "da23f73939d26dbc455fac2f0847b3b944fb2515e76481d404ab68cfbbf89157",
+              "values": {
+                "cost_proxy_usd_m3": 77.732,
+                "gwp_proxy_kgco2e_m3": 292.5264,
+                "measured_strength_mpa": 47.81,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -5.482,
+                "gwp_proxy_kgco2e_m3": 103.44223,
+                "measured_strength_mpa": 8.65,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.2,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9668686792135068
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": {
+              "source_28day_row": 105,
+              "recipe_key_sha256": "dcb5a5560c1f2dbb1d458bb0766b68962068f5d39d5dd1b68df1d52723949956",
+              "values": {
+                "cost_proxy_usd_m3": 92.7595,
+                "gwp_proxy_kgco2e_m3": 185.83335,
+                "measured_strength_mpa": 41.2,
+                "water_kg_m3": 175.5
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 9.5455,
+                "gwp_proxy_kgco2e_m3": -3.25082,
+                "measured_strength_mpa": 2.04,
+                "water_kg_m3": -4.4
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.41206856069499886,
+                "scm_share": 0.606949988260155,
+                "binder_kg_m3": 425.9,
+                "absolute_volume_proxy_m3": 1.0106322208526106
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            }
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "425_full_native_historical_matrix",
+          "policy": "target_policy",
+          "source_rows": 425,
+          "eligible_different_rows": 169,
+          "eligible_distinct_native_recipes": 161,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 21,
+          "below_target_plus_margin": 251,
+          "below_incumbent_measured_strength": 263,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 157,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 5,
+            "higher_cost_lower_gwp": 7
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 149,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 5,
+            "higher_cost_lower_gwp": 7
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 0,
+              "recipe_key_sha256": "e96e4653fc4b6484b1b820fabdf450764cf6f42cd63c624cddafb9dff34ec843",
+              "values": {
+                "cost_proxy_usd_m3": 111.71,
+                "gwp_proxy_kgco2e_m3": 508.1386,
+                "measured_strength_mpa": 79.99,
+                "water_kg_m3": 162.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 28.496,
+                "gwp_proxy_kgco2e_m3": 319.05443,
+                "measured_strength_mpa": 40.83,
+                "water_kg_m3": -17.9
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.3,
+                "scm_share": 0.0,
+                "binder_kg_m3": 540.0,
+                "absolute_volume_proxy_m3": 0.9957012987012988
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 3,
+              "recipe_key_sha256": "a88fe68e40ff2553b50b710b6031aaf3b62abda70deb05aa42b464168f4b974d",
+              "values": {
+                "cost_proxy_usd_m3": 76.022,
+                "gwp_proxy_kgco2e_m3": 260.4164,
+                "measured_strength_mpa": 45.85,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -7.192,
+                "gwp_proxy_kgco2e_m3": 71.33223,
+                "measured_strength_mpa": 6.69,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.3,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9679086354258768
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": {
+              "source_28day_row": 94,
+              "recipe_key_sha256": "fdd4bdd7512ebe937840dad5dfeef56d024860a0225c5a8deb2c9e61e58f9e1a",
+              "values": {
+                "cost_proxy_usd_m3": 86.53,
+                "gwp_proxy_kgco2e_m3": 176.5856,
+                "measured_strength_mpa": 39.4,
+                "water_kg_m3": 182.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 3.316,
+                "gwp_proxy_kgco2e_m3": -12.49857,
+                "measured_strength_mpa": 0.24,
+                "water_kg_m3": 2.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.44390243902439025,
+                "scm_share": 0.6097560975609756,
+                "binder_kg_m3": 410.0,
+                "absolute_volume_proxy_m3": 0.9907932419071849
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            }
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "425_full_native_historical_matrix",
+          "policy": "retained_strength_policy",
+          "source_rows": 425,
+          "eligible_different_rows": 157,
+          "eligible_distinct_native_recipes": 149,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 21,
+          "below_target_plus_margin": 251,
+          "below_incumbent_measured_strength": 263,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 146,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 5,
+            "higher_cost_lower_gwp": 6
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 138,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 5,
+            "higher_cost_lower_gwp": 6
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 0,
+              "recipe_key_sha256": "e96e4653fc4b6484b1b820fabdf450764cf6f42cd63c624cddafb9dff34ec843",
+              "values": {
+                "cost_proxy_usd_m3": 111.71,
+                "gwp_proxy_kgco2e_m3": 508.1386,
+                "measured_strength_mpa": 79.99,
+                "water_kg_m3": 162.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 28.496,
+                "gwp_proxy_kgco2e_m3": 319.05443,
+                "measured_strength_mpa": 40.83,
+                "water_kg_m3": -17.9
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.3,
+                "scm_share": 0.0,
+                "binder_kg_m3": 540.0,
+                "absolute_volume_proxy_m3": 0.9957012987012988
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 3,
+              "recipe_key_sha256": "a88fe68e40ff2553b50b710b6031aaf3b62abda70deb05aa42b464168f4b974d",
+              "values": {
+                "cost_proxy_usd_m3": 76.022,
+                "gwp_proxy_kgco2e_m3": 260.4164,
+                "measured_strength_mpa": 45.85,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -7.192,
+                "gwp_proxy_kgco2e_m3": 71.33223,
+                "measured_strength_mpa": 6.69,
+                "water_kg_m3": 48.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.3,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9679086354258768
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": {
+              "source_28day_row": 94,
+              "recipe_key_sha256": "fdd4bdd7512ebe937840dad5dfeef56d024860a0225c5a8deb2c9e61e58f9e1a",
+              "values": {
+                "cost_proxy_usd_m3": 86.53,
+                "gwp_proxy_kgco2e_m3": 176.5856,
+                "measured_strength_mpa": 39.4,
+                "water_kg_m3": 182.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 3.316,
+                "gwp_proxy_kgco2e_m3": -12.49857,
+                "measured_strength_mpa": 0.24,
+                "water_kg_m3": 2.1
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.44390243902439025,
+                "scm_share": 0.6097560975609756,
+                "binder_kg_m3": 410.0,
+                "absolute_volume_proxy_m3": 0.9907932419071849
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            }
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "target_mpa": 40,
+      "minimum_historical_strength_mpa": 43,
+      "incumbent": {
+        "source_28day_row": 91,
+        "recipe_key_sha256": "e384580d059be3357a0afc88ae5c7eef3b11857054b87c3218c455657934eaa7",
+        "values": {
+          "cost_proxy_usd_m3": 78.55,
+          "gwp_proxy_kgco2e_m3": 206.937,
+          "measured_strength_mpa": 49.25,
+          "water_kg_m3": 190.0
+        },
+        "candidate_minus_incumbent": {
+          "cost_proxy_usd_m3": 0.0,
+          "gwp_proxy_kgco2e_m3": 0.0,
+          "measured_strength_mpa": 0.0,
+          "water_kg_m3": 0.0
+        },
+        "native_screen_values": {
+          "water_binder_ratio": 0.475,
+          "scm_share": 0.5,
+          "binder_kg_m3": 400.0,
+          "absolute_volume_proxy_m3": 1.016688349964212
+        },
+        "failed_native_gate_bounds": [],
+        "laboratory_workability_and_durability_qualification": "UNKNOWN"
+      },
+      "native_status": "LAB_REVIEW_REQUIRED",
+      "native_qualification": "Historical source lab strength only. Lab trial, actual EPD, complete ACI mix review and QC required.",
+      "cases": [
+        {
+          "scope": "253_default_recommendation_bank",
+          "policy": "target_policy",
+          "source_rows": 253,
+          "eligible_different_rows": 62,
+          "eligible_distinct_native_recipes": 59,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 14,
+          "below_target_plus_margin": 188,
+          "below_incumbent_measured_strength": 212,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 61,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 1,
+            "higher_cost_lower_gwp": 0
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 58,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 1,
+            "higher_cost_lower_gwp": 0
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 15,
+              "recipe_key_sha256": "0a1bddc152c936394e47093e97ea460c214f74ca5075db2df6a61450b561e002",
+              "values": {
+                "cost_proxy_usd_m3": 140.6869,
+                "gwp_proxy_kgco2e_m3": 431.61245,
+                "measured_strength_mpa": 60.29,
+                "water_kg_m3": 153.5
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 62.1369,
+                "gwp_proxy_kgco2e_m3": 224.67545,
+                "measured_strength_mpa": 11.04,
+                "water_kg_m3": -36.5
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.2889139845661585,
+                "scm_share": 0.2000752870318088,
+                "binder_kg_m3": 531.3,
+                "absolute_volume_proxy_m3": 1.008998884257505
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 6,
+              "recipe_key_sha256": "da23f73939d26dbc455fac2f0847b3b944fb2515e76481d404ab68cfbbf89157",
+              "values": {
+                "cost_proxy_usd_m3": 77.732,
+                "gwp_proxy_kgco2e_m3": 292.5264,
+                "measured_strength_mpa": 47.81,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -0.818,
+                "gwp_proxy_kgco2e_m3": 85.5894,
+                "measured_strength_mpa": -1.44,
+                "water_kg_m3": 38.0
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.2,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9668686792135068
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": null
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "253_default_recommendation_bank",
+          "policy": "retained_strength_policy",
+          "source_rows": 253,
+          "eligible_different_rows": 38,
+          "eligible_distinct_native_recipes": 35,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 14,
+          "below_target_plus_margin": 188,
+          "below_incumbent_measured_strength": 212,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 38,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 0,
+            "higher_cost_lower_gwp": 0
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 35,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 0,
+            "higher_cost_lower_gwp": 0
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 15,
+              "recipe_key_sha256": "0a1bddc152c936394e47093e97ea460c214f74ca5075db2df6a61450b561e002",
+              "values": {
+                "cost_proxy_usd_m3": 140.6869,
+                "gwp_proxy_kgco2e_m3": 431.61245,
+                "measured_strength_mpa": 60.29,
+                "water_kg_m3": 153.5
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 62.1369,
+                "gwp_proxy_kgco2e_m3": 224.67545,
+                "measured_strength_mpa": 11.04,
+                "water_kg_m3": -36.5
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.2889139845661585,
+                "scm_share": 0.2000752870318088,
+                "binder_kg_m3": 531.3,
+                "absolute_volume_proxy_m3": 1.008998884257505
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": null,
+            "higher_cost_lower_gwp": null
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "425_full_native_historical_matrix",
+          "policy": "target_policy",
+          "source_rows": 425,
+          "eligible_different_rows": 116,
+          "eligible_distinct_native_recipes": 108,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 21,
+          "below_target_plus_margin": 304,
+          "below_incumbent_measured_strength": 343,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 111,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 2,
+            "higher_cost_lower_gwp": 3
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 103,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 2,
+            "higher_cost_lower_gwp": 3
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 0,
+              "recipe_key_sha256": "e96e4653fc4b6484b1b820fabdf450764cf6f42cd63c624cddafb9dff34ec843",
+              "values": {
+                "cost_proxy_usd_m3": 111.71,
+                "gwp_proxy_kgco2e_m3": 508.1386,
+                "measured_strength_mpa": 79.99,
+                "water_kg_m3": 162.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 33.16,
+                "gwp_proxy_kgco2e_m3": 301.2016,
+                "measured_strength_mpa": 30.74,
+                "water_kg_m3": -28.0
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.3,
+                "scm_share": 0.0,
+                "binder_kg_m3": 540.0,
+                "absolute_volume_proxy_m3": 0.9957012987012988
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": {
+              "source_28day_row": 3,
+              "recipe_key_sha256": "a88fe68e40ff2553b50b710b6031aaf3b62abda70deb05aa42b464168f4b974d",
+              "values": {
+                "cost_proxy_usd_m3": 76.022,
+                "gwp_proxy_kgco2e_m3": 260.4164,
+                "measured_strength_mpa": 45.85,
+                "water_kg_m3": 228.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": -2.528,
+                "gwp_proxy_kgco2e_m3": 53.4794,
+                "measured_strength_mpa": -3.4,
+                "water_kg_m3": 38.0
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.6,
+                "scm_share": 0.3,
+                "binder_kg_m3": 380.0,
+                "absolute_volume_proxy_m3": 0.9679086354258768
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "higher_cost_lower_gwp": {
+              "source_28day_row": 103,
+              "recipe_key_sha256": "ed653e410f8343845cb9fafe15248561daa17fdadccc1fa0b08ef96226113214",
+              "values": {
+                "cost_proxy_usd_m3": 93.2232,
+                "gwp_proxy_kgco2e_m3": 184.03823,
+                "measured_strength_mpa": 46.39,
+                "water_kg_m3": 175.1
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 14.6732,
+                "gwp_proxy_kgco2e_m3": -22.89877,
+                "measured_strength_mpa": -2.86,
+                "water_kg_m3": -14.9
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.41141917293233077,
+                "scm_share": 0.612312030075188,
+                "binder_kg_m3": 425.6,
+                "absolute_volume_proxy_m3": 1.0105897161808706
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            }
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        },
+        {
+          "scope": "425_full_native_historical_matrix",
+          "policy": "retained_strength_policy",
+          "source_rows": 425,
+          "eligible_different_rows": 77,
+          "eligible_distinct_native_recipes": 70,
+          "same_recipe_rows_in_scope": 1,
+          "failed_any_physical_limit": 21,
+          "below_target_plus_margin": 304,
+          "below_incumbent_measured_strength": 343,
+          "row_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 77,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 0,
+            "higher_cost_lower_gwp": 0
+          },
+          "distinct_recipe_counts": {
+            "candidate_dominates": 0,
+            "incumbent_dominates": 70,
+            "equal_cost_and_gwp": 0,
+            "lower_cost_higher_gwp": 0,
+            "higher_cost_lower_gwp": 0
+          },
+          "all_simultaneous_improvement_ids": [],
+          "no_more_water_improvement_ids": [],
+          "smallest_source_id_witness_by_class": {
+            "candidate_dominates": null,
+            "incumbent_dominates": {
+              "source_28day_row": 0,
+              "recipe_key_sha256": "e96e4653fc4b6484b1b820fabdf450764cf6f42cd63c624cddafb9dff34ec843",
+              "values": {
+                "cost_proxy_usd_m3": 111.71,
+                "gwp_proxy_kgco2e_m3": 508.1386,
+                "measured_strength_mpa": 79.99,
+                "water_kg_m3": 162.0
+              },
+              "candidate_minus_incumbent": {
+                "cost_proxy_usd_m3": 33.16,
+                "gwp_proxy_kgco2e_m3": 301.2016,
+                "measured_strength_mpa": 30.74,
+                "water_kg_m3": -28.0
+              },
+              "native_screen_values": {
+                "water_binder_ratio": 0.3,
+                "scm_share": 0.0,
+                "binder_kg_m3": 540.0,
+                "absolute_volume_proxy_m3": 0.9957012987012988
+              },
+              "failed_native_gate_bounds": [],
+              "laboratory_workability_and_durability_qualification": "UNKNOWN"
+            },
+            "equal_cost_and_gwp": null,
+            "lower_cost_higher_gwp": null,
+            "higher_cost_lower_gwp": null
+          },
+          "no_more_water_improvement_witness": null,
+          "simultaneous_proxy_improvement_exists": false,
+          "field_qualification": "UNKNOWN"
+        }
+      ]
+    }
+  ]
+}

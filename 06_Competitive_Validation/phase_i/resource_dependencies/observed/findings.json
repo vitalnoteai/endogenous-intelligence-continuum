@@ -1,0 +1,1478 @@
+{
+  "raw_sha256": "7c60a8c9ac4345c0fd802670b9ee987ccada441a5c789b38d3f7d588c23cbc66",
+  "counts": {
+    "observed_call_events": 8302684,
+    "bindings": 194,
+    "with_function_call_sites": 165,
+    "with_paired_target_witness": 165,
+    "all_indexed_call_sites_observed_in_each_arm": 62,
+    "with_resolved_return_shape": 11,
+    "with_reducer_check": 11
+  },
+  "domains": [
+    {
+      "domain": "D01",
+      "meters": {
+        "len:trace.actions": {
+          "indexed_call_sites": 25,
+          "observed_in_both": 13,
+          "different_target_sets": 0,
+          "unseen_in_both": 12
+        },
+        "trace.state_projection.action_budget_initial": {
+          "indexed_call_sites": 25,
+          "observed_in_both": 13,
+          "different_target_sets": 0,
+          "unseen_in_both": 12
+        },
+        "trace.state_projection.remaining_action_budget": {
+          "indexed_call_sites": 25,
+          "observed_in_both": 13,
+          "different_target_sets": 0,
+          "unseen_in_both": 12
+        }
+      },
+      "call_sites_by_arm": [
+        14,
+        14
+      ],
+      "opaque_call_sites_in_meter_function": 25
+    },
+    {
+      "domain": "D02",
+      "meters": {
+        "len:demands": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.capacity": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.charge_eff": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.mobilize_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.reserve_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        7,
+        7
+      ],
+      "opaque_call_sites_in_meter_function": 6
+    },
+    {
+      "domain": "D03",
+      "meters": {
+        "len:demands": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.capacity": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.charge_eff": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.mobilize_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.reserve_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        7,
+        7
+      ],
+      "opaque_call_sites_in_meter_function": 6
+    },
+    {
+      "domain": "D04",
+      "meters": {
+        "len:demands": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.capacity": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.charge_eff": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.mobilize_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "p.reserve_cap": {
+          "indexed_call_sites": 6,
+          "observed_in_both": 6,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        7,
+        7
+      ],
+      "opaque_call_sites_in_meter_function": 6
+    },
+    {
+      "domain": "D05",
+      "meters": {
+        "design.cost": {
+          "indexed_call_sites": 7,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        },
+        "design.storage_plus": {
+          "indexed_call_sites": 7,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        },
+        "global.K0": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "len:flows": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "sum:flows": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        30,
+        30
+      ],
+      "opaque_call_sites_in_meter_function": 7
+    },
+    {
+      "domain": "D06",
+      "meters": {
+        "out.ingredient_inputs_kg_m3.cement_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.coarse_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.fine_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.flyash_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.slag_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.ingredient_inputs_kg_m3.water_kg_m3": {
+          "indexed_call_sites": 15,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        }
+      },
+      "call_sites_by_arm": [
+        22,
+        22
+      ],
+      "opaque_call_sites_in_meter_function": 15
+    },
+    {
+      "domain": "D07",
+      "meters": {
+        "out.billed_revenue_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.irrecoverable_denial_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.operating_expenses_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.other_collection_loss_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.overtime_hours": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.recognized_revenue_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "out.unrealized_supported_documentation_usd": {
+          "indexed_call_sites": 74,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        }
+      },
+      "call_sites_by_arm": [
+        103,
+        103
+      ],
+      "opaque_call_sites_in_meter_function": 74
+    },
+    {
+      "domain": "D08",
+      "meters": {
+        "annual": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "capital": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "cost.base_dispatch_usd": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "cost.integrated_control_plane_usd": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "hours": {
+          "indexed_call_sites": 3,
+          "observed_in_both": 3,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "maint": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "motor": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "payroll": {
+          "indexed_call_sites": 5,
+          "observed_in_both": 5,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "spent_km": {
+          "indexed_call_sites": 3,
+          "observed_in_both": 3,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        62,
+        62
+      ],
+      "opaque_call_sites_in_meter_function": 5
+    },
+    {
+      "domain": "D09",
+      "meters": {
+        "T": {
+          "indexed_call_sites": 53,
+          "observed_in_both": 45,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        },
+        "cost": {
+          "indexed_call_sites": 57,
+          "observed_in_both": 49,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        },
+        "d.it_daily_cost": {
+          "indexed_call_sites": 53,
+          "observed_in_both": 45,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        },
+        "out.human_approvals": {
+          "indexed_call_sites": 56,
+          "observed_in_both": 48,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        },
+        "personnel": {
+          "indexed_call_sites": 53,
+          "observed_in_both": 45,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        },
+        "tests_processed": {
+          "indexed_call_sites": 53,
+          "observed_in_both": 45,
+          "different_target_sets": 0,
+          "unseen_in_both": 8
+        }
+      },
+      "call_sites_by_arm": [
+        134,
+        134
+      ],
+      "opaque_call_sites_in_meter_function": 59
+    },
+    {
+      "domain": "D10",
+      "meters": {
+        "bridge_annual": {
+          "indexed_call_sites": 47,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "carrying": {
+          "indexed_call_sites": 85,
+          "observed_in_both": 77,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "cost_courier_variable": {
+          "indexed_call_sites": 47,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "courier_minutes": {
+          "indexed_call_sites": 47,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "expired_cost": {
+          "indexed_call_sites": 49,
+          "observed_in_both": 41,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "labor": {
+          "indexed_call_sites": 47,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "ordered_cost": {
+          "indexed_call_sites": 84,
+          "observed_in_both": 76,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "period_operating": {
+          "indexed_call_sites": 85,
+          "observed_in_both": 77,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        },
+        "regional_facility": {
+          "indexed_call_sites": 47,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 7
+        }
+      },
+      "call_sites_by_arm": [
+        131,
+        132
+      ],
+      "opaque_call_sites_in_meter_function": 85
+    },
+    {
+      "domain": "D11",
+      "meters": {
+        "RESOURCE.patient_minute_cost": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "annual_acute": {
+          "indexed_call_sites": 113,
+          "observed_in_both": 97,
+          "different_target_sets": 0,
+          "unseen_in_both": 16
+        },
+        "annual_fixed": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "annual_labor": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "annual_patient": {
+          "indexed_call_sites": 124,
+          "observed_in_both": 107,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "annual_total": {
+          "indexed_call_sites": 128,
+          "observed_in_both": 111,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "perf.patient_minutes": {
+          "indexed_call_sites": 124,
+          "observed_in_both": 107,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        }
+      },
+      "call_sites_by_arm": [
+        174,
+        174
+      ],
+      "opaque_call_sites_in_meter_function": 128
+    },
+    {
+      "domain": "D12",
+      "meters": {
+        "cost_mult": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "stats.OR_occupied_h": {
+          "indexed_call_sites": 33,
+          "observed_in_both": 33,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "stats.coord_staff_h": {
+          "indexed_call_sites": 33,
+          "observed_in_both": 33,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "stats.perfuse_machine_h": {
+          "indexed_call_sites": 33,
+          "observed_in_both": 33,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "stats.prep_staff_h": {
+          "indexed_call_sites": 34,
+          "observed_in_both": 34,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "stats.proc_occupied_h": {
+          "indexed_call_sites": 33,
+          "observed_in_both": 33,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        118,
+        118
+      ],
+      "opaque_call_sites_in_meter_function": 34
+    },
+    {
+      "domain": "D13",
+      "meters": {
+        "out.AC_resistive_loss_GW": {
+          "indexed_call_sites": 59,
+          "observed_in_both": 59,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.HVDC_converter_loss_GW": {
+          "indexed_call_sites": 61,
+          "observed_in_both": 61,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.demand_GW": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 56,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        },
+        "out.generation_GW": {
+          "indexed_call_sites": 56,
+          "observed_in_both": 56,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.served_GW": {
+          "indexed_call_sites": 56,
+          "observed_in_both": 56,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.total_loss_GW": {
+          "indexed_call_sites": 67,
+          "observed_in_both": 67,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.unserved_GW": {
+          "indexed_call_sites": 56,
+          "observed_in_both": 56,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        126,
+        126
+      ],
+      "opaque_call_sites_in_meter_function": 81
+    },
+    {
+      "domain": "D14",
+      "meters": {
+        "out.completed_node_h": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.cooling_aux_kWh": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.facility_kWh": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.it_kWh": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.work_requested_node_h": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        5,
+        5
+      ],
+      "opaque_call_sites_in_meter_function": 2
+    },
+    {
+      "domain": "D15",
+      "meters": {
+        "ac_charge": {
+          "indexed_call_sites": 70,
+          "observed_in_both": 67,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "ac_discharge": {
+          "indexed_call_sites": 70,
+          "observed_in_both": 67,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "aux": {
+          "indexed_call_sites": 71,
+          "observed_in_both": 68,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "cool_kwh": {
+          "indexed_call_sites": 71,
+          "observed_in_both": 68,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        },
+        "dt_h": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "duration_h": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "electronics_kwh": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "energy_in": {
+          "indexed_call_sites": 72,
+          "observed_in_both": 69,
+          "different_target_sets": 0,
+          "unseen_in_both": 3
+        }
+      },
+      "call_sites_by_arm": [
+        99,
+        99
+      ],
+      "opaque_call_sites_in_meter_function": 73
+    },
+    {
+      "domain": "D16",
+      "meters": {
+        "capex": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "days": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.energy_mwh_day": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.good_wpd": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.operational_cost_musd_day": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "score_start": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        16,
+        16
+      ],
+      "opaque_call_sites_in_meter_function": 12
+    },
+    {
+      "domain": "D17",
+      "meters": {
+        "capex": {
+          "indexed_call_sites": 14,
+          "observed_in_both": 14,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "day_cost": {
+          "indexed_call_sites": 17,
+          "observed_in_both": 17,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "global.DAY_COST_CAPEX_FRACTION": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "global.ELECTRIC_USD_PER_KWH": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "global.LABOR_USD_PER_SHIFT": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "material_cost": {
+          "indexed_call_sites": 12,
+          "observed_in_both": 12,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "total_kwh": {
+          "indexed_call_sites": 16,
+          "observed_in_both": 16,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        50,
+        50
+      ],
+      "opaque_call_sites_in_meter_function": 17
+    },
+    {
+      "domain": "D18",
+      "meters": {
+        "initial_total": {
+          "indexed_call_sites": 4,
+          "observed_in_both": 4,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "n": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.waste_brine_kg": {
+          "indexed_call_sites": 126,
+          "observed_in_both": 102,
+          "different_target_sets": 0,
+          "unseen_in_both": 24
+        },
+        "out.water_recovered_kg": {
+          "indexed_call_sites": 126,
+          "observed_in_both": 102,
+          "different_target_sets": 0,
+          "unseen_in_both": 24
+        },
+        "s.power_kwh": {
+          "indexed_call_sites": 126,
+          "observed_in_both": 102,
+          "different_target_sets": 0,
+          "unseen_in_both": 24
+        },
+        "s.vented": {
+          "indexed_call_sites": 126,
+          "observed_in_both": 102,
+          "different_target_sets": 0,
+          "unseen_in_both": 24
+        }
+      },
+      "call_sites_by_arm": [
+        221,
+        221
+      ],
+      "opaque_call_sites_in_meter_function": 128
+    },
+    {
+      "domain": "D19",
+      "meters": {
+        "count.flight_missed": {
+          "indexed_call_sites": 94,
+          "observed_in_both": 90,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        },
+        "count.mobile_relocations": {
+          "indexed_call_sites": 94,
+          "observed_in_both": 90,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        },
+        "fixed_labor": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "operating": {
+          "indexed_call_sites": 95,
+          "observed_in_both": 91,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        },
+        "parts_cost": {
+          "indexed_call_sites": 94,
+          "observed_in_both": 90,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        },
+        "transport_cost": {
+          "indexed_call_sites": 93,
+          "observed_in_both": 89,
+          "different_target_sets": 0,
+          "unseen_in_both": 4
+        }
+      },
+      "call_sites_by_arm": [
+        162,
+        162
+      ],
+      "opaque_call_sites_in_meter_function": 95
+    },
+    {
+      "domain": "D20",
+      "meters": {
+        "CO2": {
+          "indexed_call_sites": 48,
+          "observed_in_both": 39,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "annualized_civil": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "cost_hour": {
+          "indexed_call_sites": 49,
+          "observed_in_both": 40,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "infrastructure": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "operations": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "passenger_minutes": {
+          "indexed_call_sites": 46,
+          "observed_in_both": 37,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "pending": {
+          "indexed_call_sites": 41,
+          "observed_in_both": 32,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        }
+      },
+      "call_sites_by_arm": [
+        113,
+        113
+      ],
+      "opaque_call_sites_in_meter_function": 49
+    },
+    {
+      "domain": "D21",
+      "meters": {
+        "amortized": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "capital": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "cost_backlog": {
+          "indexed_call_sites": 8,
+          "observed_in_both": 8,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "cost_fuel": {
+          "indexed_call_sites": 66,
+          "observed_in_both": 64,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        },
+        "cost_labor": {
+          "indexed_call_sites": 65,
+          "observed_in_both": 63,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        },
+        "cost_maintenance": {
+          "indexed_call_sites": 65,
+          "observed_in_both": 63,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        },
+        "operating": {
+          "indexed_call_sites": 67,
+          "observed_in_both": 65,
+          "different_target_sets": 0,
+          "unseen_in_both": 2
+        }
+      },
+      "call_sites_by_arm": [
+        168,
+        168
+      ],
+      "opaque_call_sites_in_meter_function": 67
+    },
+    {
+      "domain": "D22",
+      "meters": {
+        "annual_all_in": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "discharged": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "elec_kwh": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "global.KWH_RATE": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "global.LABOR_RATE": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "opex": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "road_annual": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "shared_annual_capital": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "terminal_labor_h": {
+          "indexed_call_sites": 60,
+          "observed_in_both": 51,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        }
+      },
+      "call_sites_by_arm": [
+        138,
+        138
+      ],
+      "opaque_call_sites_in_meter_function": 60
+    },
+    {
+      "domain": "D23",
+      "meters": {
+        "len:daily": {
+          "indexed_call_sites": 135,
+          "observed_in_both": 126,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "out.cash_cost": {
+          "indexed_call_sites": 96,
+          "observed_in_both": 87,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "out.energy_kwh": {
+          "indexed_call_sites": 96,
+          "observed_in_both": 87,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "out.generalized_cost": {
+          "indexed_call_sites": 96,
+          "observed_in_both": 87,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        },
+        "out.served": {
+          "indexed_call_sites": 96,
+          "observed_in_both": 87,
+          "different_target_sets": 0,
+          "unseen_in_both": 9
+        }
+      },
+      "call_sites_by_arm": [
+        172,
+        172
+      ],
+      "opaque_call_sites_in_meter_function": 135
+    },
+    {
+      "domain": "D24",
+      "meters": {
+        "inp": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "sum:df.chp_kwh": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "sum:df.energy_kwh": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "sum:df.net_energy_kwh": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "sum:df.operating_cost_usd": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "v": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        48,
+        48
+      ],
+      "opaque_call_sites_in_meter_function": 2
+    },
+    {
+      "domain": "D25",
+      "meters": {
+        "annualized": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "energy_cost": {
+          "indexed_call_sites": 136,
+          "observed_in_both": 135,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "fert_cost": {
+          "indexed_call_sites": 118,
+          "observed_in_both": 117,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "fixed": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "labor_cost": {
+          "indexed_call_sites": 119,
+          "observed_in_both": 118,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "other": {
+          "indexed_call_sites": 119,
+          "observed_in_both": 118,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "price": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "soil_cost": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "total_cost": {
+          "indexed_call_sites": 139,
+          "observed_in_both": 138,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "water_fee": {
+          "indexed_call_sites": 129,
+          "observed_in_both": 128,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        }
+      },
+      "call_sites_by_arm": [
+        235,
+        235
+      ],
+      "opaque_call_sites_in_meter_function": 139
+    },
+    {
+      "domain": "D26",
+      "meters": {
+        "crew_cost": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "ecosystem_damage": {
+          "indexed_call_sites": 125,
+          "observed_in_both": 112,
+          "different_target_sets": 0,
+          "unseen_in_both": 13
+        },
+        "equipment_energy_gj": {
+          "indexed_call_sites": 120,
+          "observed_in_both": 107,
+          "different_target_sets": 0,
+          "unseen_in_both": 13
+        },
+        "equipment_fuel_gal": {
+          "indexed_call_sites": 120,
+          "observed_in_both": 107,
+          "different_target_sets": 0,
+          "unseen_in_both": 13
+        },
+        "recovery_cost": {
+          "indexed_call_sites": 120,
+          "observed_in_both": 107,
+          "different_target_sets": 0,
+          "unseen_in_both": 13
+        },
+        "road_cost": {
+          "indexed_call_sites": 10,
+          "observed_in_both": 9,
+          "different_target_sets": 0,
+          "unseen_in_both": 1
+        },
+        "total_cost": {
+          "indexed_call_sites": 132,
+          "observed_in_both": 119,
+          "different_target_sets": 0,
+          "unseen_in_both": 13
+        }
+      },
+      "call_sites_by_arm": [
+        187,
+        187
+      ],
+      "opaque_call_sites_in_meter_function": 132
+    },
+    {
+      "domain": "D27",
+      "meters": {
+        "cost": {
+          "indexed_call_sites": 144,
+          "observed_in_both": 134,
+          "different_target_sets": 0,
+          "unseen_in_both": 10
+        },
+        "energy": {
+          "indexed_call_sites": 143,
+          "observed_in_both": 133,
+          "different_target_sets": 0,
+          "unseen_in_both": 10
+        },
+        "global.DT_H": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "global.STEPS": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "out.crew_use_person_h": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        200,
+        200
+      ],
+      "opaque_call_sites_in_meter_function": 146
+    },
+    {
+      "domain": "D28",
+      "meters": {
+        "cash": {
+          "indexed_call_sites": 28,
+          "observed_in_both": 20,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "econ": {
+          "indexed_call_sites": 32,
+          "observed_in_both": 24,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "energy_kwh": {
+          "indexed_call_sites": 26,
+          "observed_in_both": 18,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "fuel_used": {
+          "indexed_call_sites": 2,
+          "observed_in_both": 2,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "global.ELECTRICITY_RATE": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "service_loss": {
+          "indexed_call_sites": 28,
+          "observed_in_both": 20,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        }
+      },
+      "call_sites_by_arm": [
+        66,
+        53
+      ],
+      "opaque_call_sites_in_meter_function": 32
+    },
+    {
+      "domain": "D29",
+      "meters": {
+        "capex": {
+          "indexed_call_sites": 0,
+          "observed_in_both": 0,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "energy": {
+          "indexed_call_sites": 83,
+          "observed_in_both": 72,
+          "different_target_sets": 0,
+          "unseen_in_both": 11
+        },
+        "false_alert": {
+          "indexed_call_sites": 11,
+          "observed_in_both": 11,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "hours": {
+          "indexed_call_sites": 1,
+          "observed_in_both": 1,
+          "different_target_sets": 0,
+          "unseen_in_both": 0
+        },
+        "labor_hours": {
+          "indexed_call_sites": 82,
+          "observed_in_both": 71,
+          "different_target_sets": 0,
+          "unseen_in_both": 11
+        },
+        "life_cost": {
+          "indexed_call_sites": 86,
+          "observed_in_both": 74,
+          "different_target_sets": 0,
+          "unseen_in_both": 12
+        },
+        "operating": {
+          "indexed_call_sites": 86,
+          "observed_in_both": 74,
+          "different_target_sets": 0,
+          "unseen_in_both": 12
+        }
+      },
+      "call_sites_by_arm": [
+        117,
+        117
+      ],
+      "opaque_call_sites_in_meter_function": 86
+    },
+    {
+      "domain": "D30",
+      "meters": {
+        "cfg.central_cost": {
+          "indexed_call_sites": 68,
+          "observed_in_both": 48,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "global.CENT": {
+          "indexed_call_sites": 68,
+          "observed_in_both": 48,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "operating_fees": {
+          "indexed_call_sites": 69,
+          "observed_in_both": 49,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "out.duplicate_finality": {
+          "indexed_call_sites": 70,
+          "observed_in_both": 50,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        },
+        "out.negative_balances": {
+          "indexed_call_sites": 69,
+          "observed_in_both": 48,
+          "different_target_sets": 0,
+          "unseen_in_both": 18
+        },
+        "out.total_money_conserved": {
+          "indexed_call_sites": 70,
+          "observed_in_both": 50,
+          "different_target_sets": 0,
+          "unseen_in_both": 17
+        }
+      },
+      "call_sites_by_arm": [
+        127,
+        129
+      ],
+      "opaque_call_sites_in_meter_function": 73
+    }
+  ]
+}

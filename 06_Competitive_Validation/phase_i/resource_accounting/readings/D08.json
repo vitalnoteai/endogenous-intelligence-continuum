@@ -1,0 +1,40 @@
+{
+  "domain": "D08",
+  "function": "simulate",
+  "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "annual": 22868187.25589054,
+    "capital": 806250.0,
+    "cost.base_dispatch_usd": 850000,
+    "cost.integrated_control_plane_usd": 280000,
+    "hours": 6,
+    "maint": 624000,
+    "motor": 1752337.255890542,
+    "payroll": 18555600.0,
+    "spent_km": 1765.0455840960333
+  },
+  "reference": {
+    "annual": 22868187.25589054,
+    "capital": 806250.0,
+    "cost.base_dispatch_usd": 850000,
+    "cost.integrated_control_plane_usd": 280000,
+    "hours": 6,
+    "maint": 624000,
+    "motor": 1752337.255890542,
+    "payroll": 18555600.0,
+    "spent_km": 1765.0455840960333
+  },
+  "units": {
+    "annual": "USD/year",
+    "capital": "USD/year",
+    "cost.base_dispatch_usd": "USD/year",
+    "cost.integrated_control_plane_usd": "USD/year",
+    "hours": "h",
+    "maint": "USD/year",
+    "motor": "USD/year",
+    "payroll": "USD/year",
+    "spent_km": "km"
+  }
+}

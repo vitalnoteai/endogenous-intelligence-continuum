@@ -1,0 +1,19 @@
+{
+  "scope": "Phase 1 component baseline. The unchanged public D13 DispatchHighs adapter solves the standard 30-bus case30pwl on a sequence of three RHS updates per dispatch. Only the solver adapter transfers from the original D13 national-grid implementation.",
+  "adapter_sha256": "96ff18d561e144e8b33566779645d9fe8f9a2aa9956bd1853925431531f756bc",
+  "versions": {"highspy": "1.16.1", "swiglpk": "5.0.13", "PYPOWER": "5.1.21"},
+  "pypower_case30pwl_sha256_lf": "05c716efddd288a079c7dd6d61d1e065ca73aad0a024b1fa6e8fcbc164c8436b",
+  "model": "Lossless steady-state DC OPF on the unmodified case30pwl network, active demand proportionally scaled at every bus. Minimize the supplied convex piecewise-linear generator cost, without load shedding. Native branch and generator limits apply. Fix the slack angle. Derive the static peak from a separate LP that maximizes the common demand multiplier under the same network limits.",
+  "arms": ["d13_reset", "d13_cold", "highs_native_reoptimization", "glpk_native_reoptimization"],
+  "independent_model_check": "PYPOWER's own DC OPF with its PIPS interior-point method at catalog load and at 95% of the solved static peak. No timed comparison to full PYPOWER.",
+  "profiles": [
+    {"name":"normal", "base":"catalog", "factors":[0.9, 0.95, 1.0]},
+    {"name":"peak", "base":"peak", "factors":[0.98, 0.99, 1.0]},
+    {"name":"overload_recovery", "base":"peak", "factors":[0.98, 1.01, 0.95]}
+  ],
+  "repeats": 8,
+  "order": "One untimed warmup per arm then rotate arm order every repeat; a fresh model at the start of every three-step profile. Repeat 0 is first measured.",
+  "controls": "One local process and one thread per solver, same dense prepared LP matrices, RHS, objective, bounds, source load, no tuning. Six-second native simplex limit per LP. GLPK dual simplex and standard initial basis with automatic reoptimization, HiGHS simplex with automatic reoptimization. D13 retains its original instrumentation. Native arms time construction and extraction; the arms' instrumentation costs differ. Wall times are descriptive end-to-end diagnostics only.",
+  "checks": {"feasibility_absolute": 0.00001, "objective_relative": 0.000001, "capacity_multiplier_absolute": 0.000001, "peak_plus_1pct": "infeasible", "recovery": "optimal"},
+  "evidence": "Solver executions are measured. Dispatch, capacity and cost are simulated. Independent checks compare objective and primal feasibility; alternate optimal vectors are possible. Iterations and times are for this case. No commercial, D13 national-grid, or sustained physical-capacity inference."
+}

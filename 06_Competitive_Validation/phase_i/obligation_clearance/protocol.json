@@ -1,0 +1,36 @@
+{
+  "id": "phase-i-obligation-clearance-v1",
+  "scope": "Prospective follow-up to the published D23 60-day supply panel and D17 eight-seed finite order histories. Earlier service and cutoff observations are known. No extension or pricing outcomes have been computed. Preserve all arms, censored windows, imbalances, nonresponses and sign changes.",
+  "D23": {
+    "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+    "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+    "prior_native_gzip_sha256": "18ee807d1c30e267b49132390b7775d3a9759eed2f5f355be599b03df3f21142",
+    "seed": 314159,
+    "cases": {"reference": 1.0, "probe": 1.2},
+    "horizon_days": 180,
+    "first_zero_arrival_day": 60,
+    "warmup_days": 5,
+    "design": "Run the original D23 routine repair configuration and default history in isolated processes. Preserve the published 60-day input matrices and reported daily results exactly. From zero-based day 60 through 179 inclusive let the kernel draw its ordinary demand matrix, then set the realized new order matrix to zero immediately before it is consumed. Keep endogenous production, reserve targets, extraction, routing, repair, loss and operating charges active. This is an explicit demand intervention. Never delete backlog, reset stock or change decisions.",
+    "states": "At each close record service, demand, remaining backlog, raw and finished inventory, waiting and moving cargo, declared inbound, reserve shortfalls against the original opening inventories by site and class, and unfinished repair count. Separately time the first close at or after the original day-59 cutoff with empty order backlog, with additionally restored opening inventories and no unfinished repairs, and with additionally empty physical cargo pipeline. Strict restoration also requires both the inbound ledger gap and cumulative uncharged cargo losses to be negligible. Censor missing events at 120 follow-up days. Record first attainment and end state separately. A zero order backlog does not alone establish restoration.",
+    "balances": "Check prior backlog plus admitted work minus actual delivery equals closing backlog, including the prefix. Check aggregate physical inventory consisting of raw, finished, waiting and moving cargo. Its daily change equals actual external additions less delivered work, native waste and small unforwarded packet remainders. Separately retain damaged inventory and overflow, independently accumulate positive residual quantities of at most 0.2 that the native forwarding queue omits, compare cumulative omissions to the inbound ledger gap, and report discrepancies. Check native cash plus 520 per recorded waste unit plus 58 per backlog unit-day equals generalized cost. Tolerance 1e-7 absolute or 1e-10 relative. Empty-stock threshold 1e-7 native units. Retain any residual above tolerance as a failed identity.",
+    "windows": "Use common pre-treatment stock at opening day 50. Report original exposure [50,60), equal drain [60, later first order-clearance day inclusive], cumulative [50, later clearance inclusive] and [50,180). Also report sums from day 50 through each arm's individual first clearance. If clearance is censored, use day 179 and label the result accordingly. Keep closing WIP, reserves, losses, offered work and delivered work separate. Price per unit actually delivered includes service of opening backlog. Long idle carry after clearance includes continuing native operations and cannot all be attributed to the original orders.",
+    "shortage_per_unit_day": [0, 29, 58, 116],
+    "waste_per_unit": [0, 260, 520, 1040],
+    "unrecorded_loss_per_unit": [0, 520],
+    "pricing": "For each window report direct cash, shortage, waste, modeled native total, kWh and each fixed price grid total and cost per served item. Report the probe minus reference total and the break-even shortage tariff at native waste price when backlog-area difference is nonzero. Reprice recorded outcomes arithmetically. The original apparent saving is reversed only where the common cumulative probe cost exceeds the corresponding reference cost. Unpriced stock shortfall or unmatched initial states preclude a full economic-equivalence claim."
+  },
+  "D17": {
+    "archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+    "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+    "prior_report_sha256": "2befda6f78166cd336ce1c954870dbef8251e6fa19f03e3bb984a2d2981fdbfd",
+    "seeds": [314159, 314160, 314161, 314162, 314163, 314164, 314165, 314166],
+    "carriers": [3, 2],
+    "shift_minutes": 480,
+    "design": "Replay the original registered normal finite order cohorts through native event exhaustion, without changing arrival or dispatch policy. Match each arm's prior report, final order identities and clearance time. Reconcile incoming orders to good and scrap and record committed post-shift active energy, remaining WIP minutes, and whether all equipment is free and each carrier is already at its initial ingress location. Use native station kW and actual total processing minutes less charged shift minutes to extend the native 16 percent station idle rule through natural clearance. No post-close tariffs are observed.",
+    "conditional_reset": "Report natural terminal disposition separately from a modeled direct empty return of each non-ingress carrier from its terminal location to ingress after all orders clear. Use native normal-graph shortest path and control speed, parallel travel with no handling, charging or added contention. Report total distance, last return duration, active carrier energy and extra station idle. This scenario estimates reset requirements and does not physically execute the moves.",
+    "overtime_labor_multiplier": [0, 1, 1.5, 2],
+    "postclose_capital_prorated": [false, true],
+    "added_wip_usd_per_order_minute": [0, 0.1, 1],
+    "pricing": "Starting at native shift cost add modeled post-close active plus station-idle kWh at the native electricity rate. Apply overtime to elapsed post-shift minutes at the listed multiple of native shift labor divided by 480. Where selected, add pro-rata native allocated shift capital and the specified charge on post-close WIP order-minutes. Report both natural and conditional return scenarios, total and per final good shipment, two-minus-three contrast and WIP break-even price at 1.5x labor and pro-rata capital. Preserve scrapped units. A lower total on this finite cohort cannot establish recurring production cost or resource readiness beyond observed equipment states."
+  }
+}

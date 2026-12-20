@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+  "domain": "D23",
+  "fixture_sha256": "6b2bf54a70e04d706d45b4670d64a2e304ab6817e5653889d34d5dacec66415a",
+  "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+  "original_endpoint_counts": [
+    28,
+    28
+  ],
+  "original_endpoints_reproduced": true,
+  "seed": 314159,
+  "source_fixture": "models/observations/D23.json",
+  "streams": {
+    "offered_demand_matrix": {
+      "changed_positions": [],
+      "probe": {
+        "ordered_samples": [
+          "514d5f4677355989b771840b3a5c22d1bd5b9c0973f6ab3cb5ef0c66a73f2fa2",
+          "f64501724bf780f1e4bc23e39f2b8238dd36f5ca1eb10a8252fd6b41994c007b",
+          "dad669cfbb527f0734cd45127f0ded9f091f2d96cfb47da29dd848b76e41ad9e",
+          "771caf48d7738f05754c9ef8e68212376e6f8fb0d8bb094d98ff284ea5a5a484",
+          "50b9259a41a6aeb8f4e0a40b309d198aae4bfb1219d629b41c92a5b8641b5469",
+          "42dc2d146d29427f6e562f0724c47a5284fa41be06477339148898e1784dc350",
+          "4ac33217495f5fba12430fcfa6af3e0668d5d443919bb39400e7cecb2838da85",
+          "b5a1ac7954c644cba20d3822e32f1d1c87d516736fcc2cec2bf9628096bf4919",
+          "ce290603fa3f564eba79b24862fdbae5572b15533999ca3c84945f1e554ec072",
+          "2f1fcc311b227d37b23918b5f5c51bb838f8769a8c07b90e6166cb7aaa0d71d0",
+          "2043d0b0c9ea9cdb1687f75c5bce4fa4573932c016dee5fa0a51fd9f891af9b4",
+          "26ca789dd1660af25868b80e1bd8abc7ffaabb0fb7937024dbc0503f72f1f13d",
+          "d43ee4d46008eff248a62ce462c51fa089ec54b7c990bc47080e0d624c048d59",
+          "ab814d914cce6bec64d83a91fc13e67565287e0dc42cceb5526dd04e79e05cbd",
+          "a8fdc71cb124f498584d847b3fe4b698cb9ee0dfc9fb5ef629e656e7a91a1d7a",
+          "459bcf6c7cc17c8b3d98e8ac665089ac9cfce07ee1c0e9e95c1e38894ac658a7",
+          "8e3ffcb96e52c25f4c0599520789dcd40678dcf0d9e682d4363978023202af92",
+          "19200d0dc9a30bd136dcb6226a14a7b6aaaf5aa23e233cce35463c58f950f2da"
+        ],
+        "sha256": "ffc2640cabfc3b0b5db3316cf51bd3bd87abb8d748cc9d2b481fec24349770ca"
+      },
+      "reference": {
+        "ordered_samples": [
+          "514d5f4677355989b771840b3a5c22d1bd5b9c0973f6ab3cb5ef0c66a73f2fa2",
+          "f64501724bf780f1e4bc23e39f2b8238dd36f5ca1eb10a8252fd6b41994c007b",
+          "dad669cfbb527f0734cd45127f0ded9f091f2d96cfb47da29dd848b76e41ad9e",
+          "771caf48d7738f05754c9ef8e68212376e6f8fb0d8bb094d98ff284ea5a5a484",
+          "50b9259a41a6aeb8f4e0a40b309d198aae4bfb1219d629b41c92a5b8641b5469",
+          "42dc2d146d29427f6e562f0724c47a5284fa41be06477339148898e1784dc350",
+          "4ac33217495f5fba12430fcfa6af3e0668d5d443919bb39400e7cecb2838da85",
+          "b5a1ac7954c644cba20d3822e32f1d1c87d516736fcc2cec2bf9628096bf4919",
+          "ce290603fa3f564eba79b24862fdbae5572b15533999ca3c84945f1e554ec072",
+          "2f1fcc311b227d37b23918b5f5c51bb838f8769a8c07b90e6166cb7aaa0d71d0",
+          "2043d0b0c9ea9cdb1687f75c5bce4fa4573932c016dee5fa0a51fd9f891af9b4",
+          "26ca789dd1660af25868b80e1bd8abc7ffaabb0fb7937024dbc0503f72f1f13d",
+          "d43ee4d46008eff248a62ce462c51fa089ec54b7c990bc47080e0d624c048d59",
+          "ab814d914cce6bec64d83a91fc13e67565287e0dc42cceb5526dd04e79e05cbd",
+          "a8fdc71cb124f498584d847b3fe4b698cb9ee0dfc9fb5ef629e656e7a91a1d7a",
+          "459bcf6c7cc17c8b3d98e8ac665089ac9cfce07ee1c0e9e95c1e38894ac658a7",
+          "8e3ffcb96e52c25f4c0599520789dcd40678dcf0d9e682d4363978023202af92",
+          "19200d0dc9a30bd136dcb6226a14a7b6aaaf5aa23e233cce35463c58f950f2da"
+        ],
+        "sha256": "ffc2640cabfc3b0b5db3316cf51bd3bd87abb8d748cc9d2b481fec24349770ca"
+      },
+      "samples_per_arm": 18
+    },
+    "requested_overload_multiplier": {
+      "changed_positions": [
+        0
+      ],
+      "probe": {
+        "ordered_samples": [
+          "04b14b658818b078db961486153e28a9ec3a4e7da71846757894b642e00cb2a8"
+        ],
+        "sha256": "5de9f2ab267431d2bc54df505be3a05178a9ce5b2bbae65e3eccc72cfcb72310"
+      },
+      "reference": {
+        "ordered_samples": [
+          "46d8c602ee5b9d44f0ed0dd2458d78159b12ffc3ff2ef8425e680918ad6a3c3d"
+        ],
+        "sha256": "08d0411ff18b93545ba14e1a240ec8c49aeb8936e53ed339c6418cfd0c321165"
+      },
+      "samples_per_arm": 1
+    }
+  }
+}

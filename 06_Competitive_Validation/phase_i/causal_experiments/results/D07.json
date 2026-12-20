@@ -1,0 +1,454 @@
+{
+  "anchor_checks": [
+    {
+      "exact_numeric_fields": [
+        "accounting_violations",
+        "admissions_count",
+        "billed_revenue_usd",
+        "discharge_count",
+        "ed_wait_patient_shifts",
+        "expected_valid_documented_increment_usd",
+        "irrecoverable_denial_usd",
+        "operating_expenses_usd",
+        "recognized_revenue_usd",
+        "safety_exposure_index"
+      ],
+      "factors": [
+        false,
+        1.0
+      ]
+    },
+    {
+      "exact_numeric_fields": [
+        "accounting_violations",
+        "admissions_count",
+        "billed_revenue_usd",
+        "discharge_count",
+        "ed_wait_patient_shifts",
+        "expected_valid_documented_increment_usd",
+        "irrecoverable_denial_usd",
+        "operating_expenses_usd",
+        "recognized_revenue_usd",
+        "safety_exposure_index"
+      ],
+      "factors": [
+        true,
+        1
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "factors": [
+        false,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 29308.51,
+        "irrecoverable_denial_usd": 101929.48,
+        "operating_expenses_usd": 1775555.46,
+        "recognized_revenue_usd": 1701186.61,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        false,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 29308.51,
+        "irrecoverable_denial_usd": 101929.48,
+        "operating_expenses_usd": 1775555.46,
+        "recognized_revenue_usd": 1701186.61,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        false,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 29308.51,
+        "irrecoverable_denial_usd": 101929.48,
+        "operating_expenses_usd": 1775555.46,
+        "recognized_revenue_usd": 1701186.61,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        true,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 48016.06,
+        "irrecoverable_denial_usd": 102962.02,
+        "operating_expenses_usd": 1794755.46,
+        "recognized_revenue_usd": 1718419.75,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        true,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 48016.06,
+        "irrecoverable_denial_usd": 89493.51,
+        "operating_expenses_usd": 1794755.46,
+        "recognized_revenue_usd": 1731551.54,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        true,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 269.979,
+        "billed_revenue_usd": 1879786.27,
+        "discharge_count": 251.979,
+        "ed_wait_patient_shifts": 406.436,
+        "expected_valid_documented_increment_usd": 48016.06,
+        "irrecoverable_denial_usd": 76025.01,
+        "operating_expenses_usd": 1794755.46,
+        "recognized_revenue_usd": 1744683.33,
+        "safety_exposure_index": 7.827
+      },
+      "seed": 314159,
+      "trace_rows": 30,
+      "workload_sha256": "b82444a85156566f494f1924cff25da26eb21284d173effe5a354b8794652780"
+    },
+    {
+      "factors": [
+        false,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 29282.11,
+        "irrecoverable_denial_usd": 102473.08,
+        "operating_expenses_usd": 1771170.62,
+        "recognized_revenue_usd": 1704324.67,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        false,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 29282.11,
+        "irrecoverable_denial_usd": 102473.08,
+        "operating_expenses_usd": 1771170.62,
+        "recognized_revenue_usd": 1704324.67,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        false,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 29282.11,
+        "irrecoverable_denial_usd": 102473.08,
+        "operating_expenses_usd": 1771170.62,
+        "recognized_revenue_usd": 1704324.67,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        true,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 47972.81,
+        "irrecoverable_denial_usd": 103508.1,
+        "operating_expenses_usd": 1790370.62,
+        "recognized_revenue_usd": 1721538.96,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        true,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 47972.81,
+        "irrecoverable_denial_usd": 90012.56,
+        "operating_expenses_usd": 1790370.62,
+        "recognized_revenue_usd": 1734697.12,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        true,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 270.846,
+        "billed_revenue_usd": 1883518.63,
+        "discharge_count": 252.846,
+        "ed_wait_patient_shifts": 222.085,
+        "expected_valid_documented_increment_usd": 47972.81,
+        "irrecoverable_denial_usd": 76517.01,
+        "operating_expenses_usd": 1790370.62,
+        "recognized_revenue_usd": 1747855.27,
+        "safety_exposure_index": 8.222
+      },
+      "seed": 314160,
+      "trace_rows": 30,
+      "workload_sha256": "7b83858cc95cbc77a57abc41503e8acd7b62b79c916d20e100f7f9bc3cc0836c"
+    },
+    {
+      "factors": [
+        false,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 30266.69,
+        "irrecoverable_denial_usd": 99316.01,
+        "operating_expenses_usd": 1708466.04,
+        "recognized_revenue_usd": 1737560.85,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    },
+    {
+      "factors": [
+        false,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 30266.69,
+        "irrecoverable_denial_usd": 99316.01,
+        "operating_expenses_usd": 1708466.04,
+        "recognized_revenue_usd": 1737560.85,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    },
+    {
+      "factors": [
+        false,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 30266.69,
+        "irrecoverable_denial_usd": 99316.01,
+        "operating_expenses_usd": 1708466.04,
+        "recognized_revenue_usd": 1737560.85,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    },
+    {
+      "factors": [
+        true,
+        0.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 49585.86,
+        "irrecoverable_denial_usd": 100335.5,
+        "operating_expenses_usd": 1727666.04,
+        "recognized_revenue_usd": 1755403.04,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    },
+    {
+      "factors": [
+        true,
+        0.5
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 49585.86,
+        "irrecoverable_denial_usd": 86612.09,
+        "operating_expenses_usd": 1727666.04,
+        "recognized_revenue_usd": 1768783.36,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    },
+    {
+      "factors": [
+        true,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "640ba3f2bdecad5d6caa36b8deef39297d72abe3c5593c8c68e141f008ca9ca2",
+      "metrics": {
+        "accounting_violations": 0,
+        "admissions_count": 263.985,
+        "billed_revenue_usd": 1915560.23,
+        "discharge_count": 259.968,
+        "ed_wait_patient_shifts": 106.675,
+        "expected_valid_documented_increment_usd": 49585.86,
+        "irrecoverable_denial_usd": 72888.68,
+        "operating_expenses_usd": 1727666.04,
+        "recognized_revenue_usd": 1782163.68,
+        "safety_exposure_index": 1.872
+      },
+      "seed": 314161,
+      "trace_rows": 30,
+      "workload_sha256": "e5eb72aa7ec2e1383389389c372aa3a22dfd3d0fe8c80a98949772e28ba0ce22"
+    }
+  ],
+  "domain": "D07",
+  "historical_anchor_sha256": "7de73e2adc9ebbee5e10c1ff533e1848481bbea34c2e11883f93672d738017b0",
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e",
+  "python": "3.14.3",
+  "reference_factors": [
+    false,
+    1.0
+  ],
+  "seeds": [
+    314159,
+    314160,
+    314161
+  ],
+  "source_archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+  "source_kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+  "trace_payload_sha256": "e0fd448d60e88215ef71cf375c3ddb8dea53b8c4c022cbfb0e6509ed2538c4b9"
+}

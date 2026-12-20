@@ -1,0 +1,150 @@
+{
+  "D28": {
+    "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+    "case_data_sha256": "6fdcb17dc3ee0ad45f3ec25fe96d135410db24856219c297a116fb4962fd3012",
+    "cases": 432,
+    "directed_link_checks": 34786,
+    "gateway_checks": 1152,
+    "historical_inputs_sha256": {
+      "problems.json.gz": "cb12afd9ea3de36c748e87bd542f17f6b6da432aee545cf782f82b115a3ea70d",
+      "snapshots.csv": "374bdae4791222b2ab58beb57d0b5962bf2f5cca77dbe732bac244c9ce1ce2f8",
+      "stages.csv": "b476411d280a71e8c3fc77aa33e5ce46df3b776615895075a4fad1a799c51e58"
+    },
+    "maximum_directed_link_excess_units": 0,
+    "maximum_gateway_excess_units": 0,
+    "shared_cache_violations": [
+      {
+        "design": "bcso_G4_41",
+        "event": "compound",
+        "excess_gbps": 0.1559250000000001,
+        "hour": 0,
+        "local_gbps": 0.155925,
+        "overload_fraction": 0.1299375000000001,
+        "routed_gbps": 1.2,
+        "seed": 7867,
+        "site": "T5",
+        "site_rating_gbps": 1.2
+      },
+      {
+        "design": "bcso_G4_41",
+        "event": "two_hit",
+        "excess_gbps": 0.14968800000000004,
+        "hour": 0,
+        "local_gbps": 0.149688,
+        "overload_fraction": 0.12474000000000005,
+        "routed_gbps": 1.2,
+        "seed": 7867,
+        "site": "T5",
+        "site_rating_gbps": 1.2
+      }
+    ],
+    "site_checks": 1200,
+    "source_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6"
+  },
+  "D30": {
+    "archival_journal": {
+      "charged_link_traversals": 15663,
+      "final_balances_cents": {
+        "L": 0,
+        "R": 6519640030,
+        "S": 20680359970
+      },
+      "finalized_events": 8408,
+      "journal_entries": 8430,
+      "member_sha256": {
+        "FINALIZED_TRANSACTION_AUDIT": "88b3e62532c46afb05a65fca6cf7fc6d9459b370cfe526935a4e07586c1f48f9",
+        "RECOVERY_AND_BURDEN_TRAJECTORY": "dc4e0fd07264d6743aacedad4d42039284da2c95d3df92cfe347eb55d77d1fe3",
+        "TRANSACTION_LEDGER_JOURNAL_AUDIT": "1e0ba6e7c03ed6deebc53753c92a7856828769b24c087bd4d01ad5d803e71da5"
+      },
+      "nonsettlement_postings": 22,
+      "scope": "Separate original saved synthetic journal; archival provenance only.",
+      "seed": 31,
+      "settled_principal_cents": 77958868300,
+      "ticks": 64,
+      "total_cents": 27200000000
+    },
+    "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+    "by_design": {
+      "G3_recovery_mesh": {
+        "cases": 208,
+        "queue_range": [
+          0,
+          2050
+        ],
+        "recovery_timeouts": 42,
+        "reserve_draw_cents_range": [
+          764190710,
+          5944065989
+        ],
+        "traversals_per_finalized_pooled": 1.8657111117613618
+      },
+      "baseline_rtgs_lsm": {
+        "cases": 208,
+        "queue_range": [
+          0,
+          1915
+        ],
+        "recovery_timeouts": 44,
+        "reserve_draw_cents_range": [
+          490016584,
+          5412657903
+        ],
+        "traversals_per_finalized_pooled": 2.0
+      }
+    },
+    "case_data_sha256": "649298100c2b9e653aa902e6ddde66283aaa8504033298cfd179b0ca18b2cd1c",
+    "cases": 416,
+    "historical_inputs_sha256": {
+      "outage.json": "8175f8ac995dc0c21ea2f6dcc232c6b456a796538220bd070c18aa05046a0c1b",
+      "seed_240031.json": "c0646cd2c2984347137b6b3a5edb3cddaea10ec79859ddd9f2cee910ceab13d0",
+      "seed_240037.json": "cc8daa745351e8aab555e2f0713af597ed0b8363444cb20dd13cc38afb72b67d",
+      "seed_240041.json": "10932edbdf712944365d5e37a08d6d5fbcb64d4d6221051182d0f803899acd22",
+      "seed_240043.json": "773d809aaa5a6190ffa2b03585aabc6cf84a81984235086740248c5c41c2b80a",
+      "seed_240047.json": "d36b1508c711f24b7c7a699c681dd632128a0019b69b0f967b011c0e9b1868cf",
+      "seed_240049.json": "d27cfcb2f357fdcf01befa3e8e85fb419093fb877daeeecb78ea992b2e99d9f5",
+      "seed_240059.json": "5dde5c42147dd687c5b9a6f07ed86ef3fa6c0ec88ac3d4a19167d4e34f1f7f41",
+      "seed_240061.json": "6d5080e612fe7dd232667770e050966e394c38f1bf1ba883518341fabdcd5c7c"
+    },
+    "matched_blocks": 104,
+    "native_config": {
+      "G3_recovery_mesh": {
+        "central_cost": 37500,
+        "family": "hybrid",
+        "release_limit": 3000000,
+        "reserve_band": 2800000,
+        "reserve_delay": 0
+      },
+      "baseline_rtgs_lsm": {
+        "central_cost": 28000,
+        "family": "star",
+        "release_limit": 3000000,
+        "reserve_band": 1500000,
+        "reserve_delay": 1
+      }
+    },
+    "nominal_link_units_per_interval": 480,
+    "normal_processor_payment_ceiling_per_interval": 175,
+    "opening_reserve_cents": 8000000000,
+    "outage_observations": [
+      {
+        "common_hub_adjacent_to_all_banks": true,
+        "common_hub_id": 16,
+        "design": "baseline_rtgs_lsm",
+        "excluded_ids_present_in_topology": [],
+        "excluded_node_ids": [],
+        "outage_window_end_backlog": 605
+      },
+      {
+        "common_hub_adjacent_to_all_banks": true,
+        "common_hub_id": 16,
+        "design": "G3_recovery_mesh",
+        "excluded_ids_present_in_topology": [],
+        "excluded_node_ids": [
+          17
+        ],
+        "outage_window_end_backlog": 0
+      }
+    ],
+    "source_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f"
+  }
+}

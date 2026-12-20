@@ -1,0 +1,27 @@
+{
+  "id": "D24-energy-coupling-2022-site-unmatched-v1",
+  "phase": "I, native mechanism identification only",
+  "scope": "The historic kernel is immutable. This tests a simulated accounting symmetry and quantifies what would falsify a prospective energy gain. No field operation, process design, physical efficiency claim, biological intervention, external comparator or Phase II candidate.",
+  "source": {
+    "outer_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+    "inner_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+    "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa"
+  },
+  "prior_evidence": "The published D24 two-day probe already changed blower nameplate by 20 percent. All seven historical chosen specifications assume 2.0 kg/kWh transfer. No new 14-day paired outcomes were extracted before this registration.",
+  "designs": ["first two native BASELINES in declared order", "last native generated_candidates(seed=314159,n=3) as used by the original probe"],
+  "scenarios": ["nominal", "storm", "equipment", "load_ramp"],
+  "seeds": [314159, 42, 2022],
+  "days": 14,
+  "arms": {
+    "reference": [1.0,1.0],
+    "nameplate_only": [0.8,1.0],
+    "efficiency_only": [1.0,1.25],
+    "reciprocal": [0.8,1.25]
+  },
+  "intervention": "Factor pairs multiply native blower nameplate B and electrical transfer coefficient eta only. The hypothetical 1.25 is the reciprocal of the published nameplate perturbation. It lies outside the fixed historical chosen-design transfer coefficient and has no priced implementation in the kernel. All four calls use the same plant, seed, reset, elapsed window and complete hourly native forcing, verified by a digest of the entire synthetic input stream.",
+  "hypothesis": "For B' = B / lambda and eta' = lambda eta, every term containing their product is invariant. At identical transferred duty O(t), model gross kWh reduction is D(t) = O(t) / eta (1 - 1/lambda). The floor of 0.09 times treated m3 is dominated by four nonnegative base terms totaling 0.135 times flow. Verify the full energy identity including membrane, fouling and biofilm terms. At fixed eta a nameplate-only adjustment must have zero direct kWh effect once duty, fouling and flow are held fixed.",
+  "checks": "Use every hour in every pair. Retain all four arms, all failed checks and all zero or negative effects. Fail if input stream differs, common hours differ, a numeric value is nonfinite, either energy expression exceeds 1e-7 kWh absolute error, reciprocal effective capacity differs by more than 1e-8 kg/h, any hourly protected scalar differs by more than 1e-7 in its native units, any design-goal boolean changes, any hourly OPEX difference residual exceeds 1e-7 native USD or any nominal capex equation residual exceeds 1e-5 USD. Protected scalars include every emitted numeric field except hourly gross and net electricity and operating cost. Report original goal misses, effluent, flow, overflow, duty, reserve, equipment-loss windows, gross and net energy, operating expense and capital surrogate. Treat result as inconclusive for any missing evidence.",
+  "economic_bound": "Verify the hourly grid bill against the kernel's positive-part net purchase at its fixed 0.13 USD/kWh. Record incremental synthetic OPEX and the separate capex difference predicted by 1750 USD/kW times plant capital multiplier. Hold extra equipment price, maintenance, utilization and field tariff unknown. No capital saving is credited toward the engineering envelope.",
+  "new_diagnostic": "Calculate the joint hourly break-even envelope for unpriced auxiliary energy a kWh per hour plus b kWh/m3 times actual treated volume V(t). Its feasible half-planes are a + b V(t) <= D(t) for every simulated hour. Preserve the binding hour and resource terms for each case, both intercepts, global lower envelope and its breakpoints over the nonnegative quadrant. Use the envelope only when reciprocal quality and energy identities hold on all pairs. A positive conditional budget must survive the worst hourly case. Compare with a weaker total-energy-only allowance, derive the overrun at a constant add-on halfway between the two if different, and show whether total savings can conceal an hourly increase. Include at least one control violating the envelope and one satisfying the envelope when feasible. Distinguish zero from missing.",
+  "interpretation": "Any accepted identity identifies simulated coupling, including unpriced transfer assumptions. The envelope bounds additional overhead conditional on invariant quality and resources. It establishes neither available hardware nor an implementable change. The operator panel and EIA discrepancy are independent evidence; no 2022 facility score enters this mechanism."
+}

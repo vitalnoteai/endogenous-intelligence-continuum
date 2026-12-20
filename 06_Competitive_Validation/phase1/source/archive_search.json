@@ -1,0 +1,591 @@
+{
+  "per_file_limit_bytes": 167772160,
+  "max_depth": 8,
+  "root_labels": [
+    "agent",
+    "downloads",
+    "early_research",
+    "evaluation",
+    "foundation",
+    "ontology",
+    "originals",
+    "public_deposit"
+  ],
+  "matching_domains": [
+    "D06",
+    "D07",
+    "D24",
+    "D25",
+    "D28",
+    "D29",
+    "D30"
+  ],
+  "counts": {
+    "unique_containers": 92,
+    "candidate_python_members_hashed": 30
+  },
+  "skipped": [
+    {
+      "entry": "downloads/DEV0032_4_Direct_Mathematical_Research_Execution.zip!DEV0032_4_Direct_Mathematical_Research_Execution.zip",
+      "reason": "ReadError"
+    }
+  ],
+  "auxiliary_source_names": [
+    "OCRIR.py",
+    "physenic.py",
+    "run_fao_case.py",
+    "run_fao_case_v3.py"
+  ],
+  "auxiliary_members": [
+    {
+      "member": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip!OCRIR.py",
+      "sha256": "554901b8119d39440abb46d42b122b7b43d96742883ebc79491f9bb20f8026b5"
+    },
+    {
+      "member": "downloads/OCRIR_Personal_Intelligence_Agent_Lab_v1.zip!OCRIR.py",
+      "sha256": "5bc9661918c8cdaf806a490cf38b0704a299e3ef8b93134b4481014e5624940a"
+    }
+  ],
+  "top_level_files": [
+    {
+      "file": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip",
+      "sha256": "6bc8bfab63d7d9bddb2dbed78f93962ea8f3a66700efc6fa141558e359b913c3"
+    },
+    {
+      "file": "downloads/Agent1_DEV0031_Mathematical_Discovery_Full_Reproducible_Package_v2.1.zip",
+      "sha256": "63af2c4fadf69b121990e202b86761abb6c0ade1fe7a2281078cf7628fb87705"
+    },
+    {
+      "file": "downloads/Agent1_DEV0035_Coupled_Lifecycle_Mathematical_Discovery_Reproducible_v3.0.zip",
+      "sha256": "3da43bd05b60c728ef3944d1c1f171778cc2a9e0fd64db45a6fdbc3eb320308b"
+    },
+    {
+      "file": "downloads/Agent1_DEV0036_Generative_Mathematical_Discovery_Complete_v4.0.zip",
+      "sha256": "43395c7f150a5a0ac54729df61e7cb4bc477edc50fdc965af68cce5df943977e"
+    },
+    {
+      "file": "downloads/Agent1_DEV0037_SourceLoss_Recovery_Mathematical_Discovery_v1.0_COMPLETE.zip",
+      "sha256": "72886405ed1a707ab218ddd7d2efe31035a9e09b0a9478e1f7c11725ad71f769"
+    },
+    {
+      "file": "downloads/Agent3_DEV0028_Two_Family_Prospective_Validation_v2_0.zip",
+      "sha256": "9c1a865e487ab22b21d8b1407be698352e290ca6fee4cd49a0cad009df4b84bb"
+    },
+    {
+      "file": "downloads/Agent3_DEV0035_Independent_Physical_Validation_v3_0.zip",
+      "sha256": "2dc7f1594d25b20124364cbb42d3ddadd48592b940d999e0a137d5f80249f938"
+    },
+    {
+      "file": "downloads/Agent3_DEV0036_Physical_Validation_Execution_Readiness_v4_0.zip",
+      "sha256": "e631f7315a437eb7d9f758e83aff5ff665f1ced686d336696b433095bbb34110"
+    },
+    {
+      "file": "downloads/Agent3_DEV0037_Prospective_Mechanism_Trials_v4_1.zip",
+      "sha256": "4d2bf99677c05a67694feff68170b93ebd249ac2085e1293b8f383f330ac7b85"
+    },
+    {
+      "file": "downloads/Agent4_DEV0034_Adversarial_Source_Robustness_and_Novelty_v0.5.zip",
+      "sha256": "b97305f3961dae15b8ef116388c7e4ef5451eb1dde8815884022576d6f0675a2"
+    },
+    {
+      "file": "downloads/Agent4_DEV0034_Extended_Independent_Falsification_v0.3.zip",
+      "sha256": "ca21cd4c1f5e8ec34ac707168c7a13c953dad7555dcc5415cc087dcf2787bdb4"
+    },
+    {
+      "file": "downloads/Agent4_DEV0034_Falsification_and_Originality_Audit_v0.4.zip",
+      "sha256": "ba67cae500939265ce314dc8b33dc936f279da322a0be26575f46ce20426bdc7"
+    },
+    {
+      "file": "downloads/Agent4_DEV0034_Independent_Scientific_Falsification_v0.2.zip",
+      "sha256": "702203bd993271be4ccadc91ee5253fab10e3ea09d2c1f626d3ff712bbc1d9a8"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Central_Executable_Research_Engine.zip",
+      "sha256": "971f74174149407abbaeba1bcb7c32574c372e17e60f782291ad5fa96130f8f8"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Engine_Corrected_Equation_Kernel (1) (1).zip",
+      "sha256": "c8f79124363e3daaba452bcc0203a9df3e17a88d71637d1fcddf42e0dd0c7a2f"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Engine_Corrected_Equation_Kernel (1).zip",
+      "sha256": "c8f79124363e3daaba452bcc0203a9df3e17a88d71637d1fcddf42e0dd0c7a2f"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Engine_Corrected_Equation_Kernel.zip",
+      "sha256": "c8f79124363e3daaba452bcc0203a9df3e17a88d71637d1fcddf42e0dd0c7a2f"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Healthcare_Knowledge_Integration_DEV0040.zip",
+      "sha256": "3520a3103bcbe1a111eeab01fb7abd77c8fe7a98171d18ef1a9ced2165b822e2"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Master_Development_Research_Proof_Package_v2.2.0.zip",
+      "sha256": "2b23a2db19a9f407cddb3d48366b5af2d8974ae632d6699160be14ba196db0ed"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Master_Research_Development_Plan_v1_0.zip",
+      "sha256": "b3435f86eac43fc842388ac53aa550b046bc6412dc1eed34a603589a9ade8d1b"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Municipal_Wastewater_Executed_v1.zip",
+      "sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_TB2H_001_Research_Claim_v1.0.zip",
+      "sha256": "d9ec7a51ac9fd7400fe437c7bd7ff3b9923ce2b92d33641197028d26e6fe9bcd"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Unified_Engine_v3_Quantitative_Scientific_Development.zip",
+      "sha256": "ac6ca43cd370c5db4415cdd1bd7ef15cf8a91db493aabedfbb0469b7fc8d5bcc"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Unified_Executable_Intelligence_and_Systems_Engine_v3.zip",
+      "sha256": "04e2ea6778fab7dfdde240806790d7f48c3b49f0e534bbfaa0b4c9ab3450d8f7"
+    },
+    {
+      "file": "downloads/BCSO_UBSRL_Unified_Mathematical_Engine_Executed_Mathematics.zip",
+      "sha256": "d59bded446269c2e30254f4f8a852b7b1a1eca47f5f075e7acc9f146506d3b3d"
+    },
+    {
+      "file": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip",
+      "sha256": "e9e5ce5663d98b0599712ff2368e995267f6c1e560b0b9a8c4cd656545cc2c4a"
+    },
+    {
+      "file": "downloads/Cody_Burgamy_BCSO_UBSRL_Scientific_Research_Package_v1.zip",
+      "sha256": "249d84d58eec8dd39826fc5e171fc8b982b4e5d81a18ebd2e5875f85d546661c"
+    },
+    {
+      "file": "downloads/Cody_Integrated_Living_Ontology.zip",
+      "sha256": "2ef94d4e8de5c22d1495d7e2420296d7a50066a54e815a75967fbb08d7c0ce7d"
+    },
+    {
+      "file": "downloads/Cody_Ontology_Portable_Package.zip",
+      "sha256": "fdef5ce6048fb7c9ec0a7e9963c6b94212bbb5edc714f74b1fa87e3565def1ea"
+    },
+    {
+      "file": "downloads/dataverse_files.zip",
+      "sha256": "70bc528fe207c09d78449156369078cf921f70892e017bdc34215f21136c3b14"
+    },
+    {
+      "file": "downloads/DEV0012_BCSO_UBSRL_Cross_Family_Research_v0.3.zip",
+      "sha256": "b8b603df8bd05846524be207164860ead10dd4975aac7cf7e2f300251cef616a"
+    },
+    {
+      "file": "downloads/DEV0013_BCSO_UBSRL_Formal_Safety_Mechanism_Research_v0.4.zip",
+      "sha256": "1835b0ab58bc569f9055490ef31044fc5083b07de44ead2df7f6cf07aab13b9e"
+    },
+    {
+      "file": "downloads/DEV0014_BCSO_UBSRL_Adversarial_Falsification_Research_v0.5(10).zip",
+      "sha256": "3c81dfe0fa6c24b1111c6276b24cff925202b0cf4cdeb4c01c0dc5dbe95bf9cb"
+    },
+    {
+      "file": "downloads/DEV0014_BCSO_UBSRL_Adversarial_Falsification_Research_v0.5.zip",
+      "sha256": "3c81dfe0fa6c24b1111c6276b24cff925202b0cf4cdeb4c01c0dc5dbe95bf9cb"
+    },
+    {
+      "file": "downloads/DEV0018_BCSO_UBSRL_Physical_System_Research_v0.9.zip",
+      "sha256": "d39cdd1487605f6105632fb9bde71369f1400ad64a40edf5148a7c5114a87f86"
+    },
+    {
+      "file": "downloads/DEV0019_BCSO_UBSRL_Whole_Lifecycle_Research_v1.0.zip",
+      "sha256": "648a74f108bd85011c74610a12cd0f67d30f949acb01f4591ca63fa5721c8247"
+    },
+    {
+      "file": "downloads/DEV001_BCSO_UBSRL_RC22_Reference_Engine_Research_v0.1.zip",
+      "sha256": "02e79282ec9905012aecacd5d97f43b490146fcfcc1a9042b606c9659d449e57"
+    },
+    {
+      "file": "downloads/DEV0020_BCSO_UBSRL_Full_Lifecycle_Scientific_Review_Package_v1.1.zip",
+      "sha256": "4cb7ffaa6ffed769c8416592e7f2b7a9ac74f1a193262554cb4afd9f0a3805f8"
+    },
+    {
+      "file": "downloads/DEV0021_BCSO_UBSRL_Whole_Lifecycle_Design_Synthesis_Research_v1.2.zip",
+      "sha256": "41c549b364cf07ca18ae0535ac83b95aa003658f48e6ebee827476a8c087c7ce"
+    },
+    {
+      "file": "downloads/DEV0022_BCSO_UBSRL_Whole_Lifecycle_Four_Agent_Research_v1.3.zip",
+      "sha256": "a357ccd95c4223befc877ae9497aa8701cabe7edd3214467e6dbf1359e962b45"
+    },
+    {
+      "file": "downloads/DEV0023_BCSO_UBSRL_Four_Agent_Scientific_Integration_v1.4.zip",
+      "sha256": "9f3b27539953a877f39c6b7a8c3426ed613f6739f4c89fa0fbd5a3701252a418"
+    },
+    {
+      "file": "downloads/DEV0024_BCSO_UBSRL_Full_Lifecycle_Semantic_And_Prospective_Validation_v1.5.zip",
+      "sha256": "b35599639f2f958a522e73350f69c20b7fbc89d9b99b004ed16d1128fd8126fa"
+    },
+    {
+      "file": "downloads/DEV0027_BCSO_UBSRL_Mathematical_Synthesis_Engine_v1.8.zip",
+      "sha256": "057766c4b4d6665f3ea11aae7b84a7fec826fc2dba5ef2dea585e5053ff19767"
+    },
+    {
+      "file": "downloads/DEV0028_1_BCSO_UBSRL_Extended_Mathematical_Language_v2.0.zip",
+      "sha256": "c2963429de98a17bbd5d9b09f0f21d4edff79962d525479d7532b2f631f3402d"
+    },
+    {
+      "file": "downloads/DEV0028_2_BCSO_UBSRL_Mechanism_Driven_Synthesis_v2.1.zip",
+      "sha256": "355d209e8bd010ddd85495cab65ae37be246cb572e6bcc787a6d68ba248e1f5b"
+    },
+    {
+      "file": "downloads/DEV0028_4_BCSO_UBSRL_Mathematical_Operator_Discovery_v2.3.zip",
+      "sha256": "ca62ed0d9fb8605dfdb9f1cf0d743c24cac0cac8ab9e13a6c690b36f06395b51"
+    },
+    {
+      "file": "downloads/DEV0028_5_BCSO_UBSRL_Physioclinical_Mathematical_Operator_Discovery_v2.4 (1).zip",
+      "sha256": "6a4e618191f4159e0ecd9c078c59007922ba32391ac33c948c3237535ce387e6"
+    },
+    {
+      "file": "downloads/DEV0028_5_BCSO_UBSRL_Physioclinical_Mathematical_Operator_Discovery_v2.4.zip",
+      "sha256": "6a4e618191f4159e0ecd9c078c59007922ba32391ac33c948c3237535ce387e6"
+    },
+    {
+      "file": "downloads/DEV0028_BCSO_UBSRL_Executable_Semantic_Generator_v1.9 (1).zip",
+      "sha256": "c4fcea411d1b09dbbdfb3717caaf1e8c6a010b8037879f69123e4f9cb13dcdf7"
+    },
+    {
+      "file": "downloads/DEV0028_BCSO_UBSRL_Executable_Semantic_Generator_v1.9.zip",
+      "sha256": "c4fcea411d1b09dbbdfb3717caaf1e8c6a010b8037879f69123e4f9cb13dcdf7"
+    },
+    {
+      "file": "downloads/DEV0029_BCSO_UBSRL_Source_Driven_Mathematical_Operator_Discovery_v2.5.zip",
+      "sha256": "7b0a50eb51f56d9b09a14931484bbfb0d1afb2180aedc0780f740261561c126f"
+    },
+    {
+      "file": "downloads/DEV0030_BCSO_UBSRL_Integrated_Physioclinical_Robust_Engineering_v2.6.zip",
+      "sha256": "39356320eb10deb9c7a33deb139f18c3ecec959ab9b61fbd93465e4e71314106"
+    },
+    {
+      "file": "downloads/DEV0032_1_Full_Physiopathological_Generative_Expansion.zip",
+      "sha256": "3583656e44789f5e192803e0df6d13b194882f06688c4ddb35100a35c5f71b69"
+    },
+    {
+      "file": "downloads/DEV0032_2_Full_Spectrum_Medicine_Source_Expansion_v1_0.zip",
+      "sha256": "b1b8f15e75d313ae8b090502a4646d421df121c8b1eee13b457022e21f125cbf"
+    },
+    {
+      "file": "downloads/DEV0032_4_Direct_Mathematical_Research_Execution.zip",
+      "sha256": "6a89be0eb8284cecf48a482581cf173a7b4ae1a0d7b4d4a15a41f2ab9e17aa8d"
+    },
+    {
+      "file": "downloads/eic-v1.1.0.zip",
+      "sha256": "7bf6b01ae36ab46fecb47d3bff47b1e90992427676370c640c2b58d88f2b503d"
+    },
+    {
+      "file": "downloads/EIC_DOI_PUBLIC_DEPOSIT_2026-11-13.zip",
+      "sha256": "5348f78afc25136bb9a1888a661794dcb175baeb894189d7a02f1e4b8b7ef5ca"
+    },
+    {
+      "file": "downloads/endogenous-intelligence-continuum-1.tar.gz",
+      "sha256": "42aa31891bb97ba18fe53a63bc2f6e70787674dc7c42f8b15ed56db088f83864"
+    },
+    {
+      "file": "downloads/Endogenous_Intelligence_Continuum_Manuscript_Package.zip",
+      "sha256": "9f32ecdd114efdc9d96211e395c802f626aa74a5435b2bd91cda8c8b4f26e877"
+    },
+    {
+      "file": "downloads/exogenous-intelligence-continuum-1 (1).zip",
+      "sha256": "c91e6d653670894be28a7b6ffc09662b2e50894ba425495a7cd176ff40d8ebb9"
+    },
+    {
+      "file": "downloads/exogenous-intelligence-continuum-1.tar.gz",
+      "sha256": "463e649edcaebcca6538eac314a7c15a7a99a47466870496e051ed0177ab42d0"
+    },
+    {
+      "file": "downloads/exogenous-intelligence-continuum-1.zip",
+      "sha256": "c91e6d653670894be28a7b6ffc09662b2e50894ba425495a7cd176ff40d8ebb9"
+    },
+    {
+      "file": "downloads/OCRIR_Dot_Complete_Research_Handoff_2026-11-06.zip",
+      "sha256": "c0ba214fcde5795a70183531506d605b745b68d05caf766ef4279127c7165b6e"
+    },
+    {
+      "file": "downloads/OCRIR_Personal_Intelligence_Agent_Lab_v1.zip",
+      "sha256": "cae1b9148576d588aa3e318aec6da4ef196b5341daed89c966e29766875f2440"
+    },
+    {
+      "file": "early_research/Agent1_DEV0031_Mathematical_Discovery_Full_Reproducible_Package_v2.1.zip",
+      "sha256": "63af2c4fadf69b121990e202b86761abb6c0ade1fe7a2281078cf7628fb87705"
+    },
+    {
+      "file": "early_research/Agent1_DEV0035_Coupled_Lifecycle_Mathematical_Discovery_Reproducible_v3.0.zip",
+      "sha256": "3da43bd05b60c728ef3944d1c1f171778cc2a9e0fd64db45a6fdbc3eb320308b"
+    },
+    {
+      "file": "early_research/Agent3_DEV0028_Two_Family_Prospective_Validation_v2_0.zip",
+      "sha256": "9c1a865e487ab22b21d8b1407be698352e290ca6fee4cd49a0cad009df4b84bb"
+    },
+    {
+      "file": "early_research/Agent3_DEV0035_Independent_Physical_Validation_v3_0.zip",
+      "sha256": "2dc7f1594d25b20124364cbb42d3ddadd48592b940d999e0a137d5f80249f938"
+    },
+    {
+      "file": "early_research/Agent4_DEV0034_Extended_Independent_Falsification_v0.3.zip",
+      "sha256": "40e3cd7cd0705dccd9f9b9c85de4aaf7509cf33612afd97d2db08ebab0cedd8c"
+    },
+    {
+      "file": "early_research/Agent4_DEV0034_Independent_Scientific_Falsification_v0.2.zip",
+      "sha256": "702203bd993271be4ccadc91ee5253fab10e3ea09d2c1f626d3ff712bbc1d9a8"
+    },
+    {
+      "file": "early_research/BCSO_UBSRL_Master_Development_Research_Proof_Package_v2.2.0.zip",
+      "sha256": "2b23a2db19a9f407cddb3d48366b5af2d8974ae632d6699160be14ba196db0ed"
+    },
+    {
+      "file": "early_research/DEV0012_BCSO_UBSRL_Cross_Family_Research_v0.3.zip",
+      "sha256": "b8b603df8bd05846524be207164860ead10dd4975aac7cf7e2f300251cef616a"
+    },
+    {
+      "file": "early_research/DEV0013_BCSO_UBSRL_Formal_Safety_Mechanism_Research_v0.4.zip",
+      "sha256": "1835b0ab58bc569f9055490ef31044fc5083b07de44ead2df7f6cf07aab13b9e"
+    },
+    {
+      "file": "early_research/DEV0014_BCSO_UBSRL_Adversarial_Falsification_Research_v0.5.zip",
+      "sha256": "3c81dfe0fa6c24b1111c6276b24cff925202b0cf4cdeb4c01c0dc5dbe95bf9cb"
+    },
+    {
+      "file": "early_research/DEV0018_BCSO_UBSRL_Physical_System_Research_v0.9.zip",
+      "sha256": "d39cdd1487605f6105632fb9bde71369f1400ad64a40edf5148a7c5114a87f86"
+    },
+    {
+      "file": "early_research/DEV0019_BCSO_UBSRL_Whole_Lifecycle_Research_v1.0.zip",
+      "sha256": "648a74f108bd85011c74610a12cd0f67d30f949acb01f4591ca63fa5721c8247"
+    },
+    {
+      "file": "early_research/DEV001_BCSO_UBSRL_RC22_Reference_Engine_Research_v0.1.zip",
+      "sha256": "02e79282ec9905012aecacd5d97f43b490146fcfcc1a9042b606c9659d449e57"
+    },
+    {
+      "file": "early_research/DEV0020_BCSO_UBSRL_Full_Lifecycle_Scientific_Review_Package_v1.1.zip",
+      "sha256": "4cb7ffaa6ffed769c8416592e7f2b7a9ac74f1a193262554cb4afd9f0a3805f8"
+    },
+    {
+      "file": "early_research/DEV0021_BCSO_UBSRL_Whole_Lifecycle_Design_Synthesis_Research_v1.2.zip",
+      "sha256": "41c549b364cf07ca18ae0535ac83b95aa003658f48e6ebee827476a8c087c7ce"
+    },
+    {
+      "file": "early_research/DEV0022_BCSO_UBSRL_Whole_Lifecycle_Four_Agent_Research_v1.3.zip",
+      "sha256": "a357ccd95c4223befc877ae9497aa8701cabe7edd3214467e6dbf1359e962b45"
+    },
+    {
+      "file": "early_research/DEV0023_BCSO_UBSRL_Four_Agent_Scientific_Integration_v1.4.zip",
+      "sha256": "9f3b27539953a877f39c6b7a8c3426ed613f6739f4c89fa0fbd5a3701252a418"
+    },
+    {
+      "file": "early_research/DEV0027_BCSO_UBSRL_Mathematical_Synthesis_Engine_v1.8.zip",
+      "sha256": "057766c4b4d6665f3ea11aae7b84a7fec826fc2dba5ef2dea585e5053ff19767"
+    },
+    {
+      "file": "early_research/DEV0028_1_BCSO_UBSRL_Extended_Mathematical_Language_v2.0.zip",
+      "sha256": "c2963429de98a17bbd5d9b09f0f21d4edff79962d525479d7532b2f631f3402d"
+    },
+    {
+      "file": "early_research/DEV0028_BCSO_UBSRL_Executable_Semantic_Generator_v1.9.zip",
+      "sha256": "c4fcea411d1b09dbbdfb3717caaf1e8c6a010b8037879f69123e4f9cb13dcdf7"
+    },
+    {
+      "file": "evaluation/OCRIR_Executed_Evaluation_Package_2026-11-06.zip",
+      "sha256": "01b84db2220920fde41067ea8d2cefae00a92c1287e440c7c7f0d793fbe1d057"
+    },
+    {
+      "file": "foundation/OCRIR_Causal_Recursive_Growth_Formula_v0.5.zip",
+      "sha256": "a68d5e75a2c2c911f545147a3487d0205622e050d44c1fd043ac151a272b6215"
+    },
+    {
+      "file": "foundation/SGE_OCRI_STAGE03_MECHANISM_REGENERATION_RESEARCH.zip",
+      "sha256": "634ebc5ccaf154b76655e4e192bb9e963308a2c07de4d1cca37726fe085ec4ad"
+    },
+    {
+      "file": "foundation/SGE_STAGE02_COMPLETE_RESEARCH_RELEASE.zip",
+      "sha256": "643aa8ec6efd7c03e85d14bf9d0b98092ff15c1e7c9c8cae772f61a7cc547b09"
+    },
+    {
+      "file": "originals/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc"
+    },
+    {
+      "file": "originals/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0"
+    },
+    {
+      "file": "originals/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170"
+    },
+    {
+      "file": "originals/BCSO_UBSRL_Municipal_Wastewater_Executed_v1.zip",
+      "sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056"
+    },
+    {
+      "file": "originals/BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e"
+    }
+  ],
+  "first_unique_container_matches": [
+    {
+      "archive": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip!sources/telecom_original.zip",
+      "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "domains": [
+        "D28"
+      ]
+    },
+    {
+      "kernel": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip!sources/telecom_original.zip!BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "domains": [
+        "D28"
+      ]
+    },
+    {
+      "kernel": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip!sources/wastewater_original.zip!BCSO_UBSRL_Municipal_Wastewater_Executed_v1/primary_executed_engine/src/wastewater_engine.py",
+      "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "domains": [
+        "D24"
+      ]
+    },
+    {
+      "kernel": "agent/OCRIR_Frontier_Evaluation_Ready_v1.2.zip!src/original/telecom/multilayer_engine.py",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "domains": [
+        "D28"
+      ]
+    },
+    {
+      "archive": "downloads/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "domains": [
+        "D25"
+      ]
+    },
+    {
+      "kernel": "downloads/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip!BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+      "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "domains": [
+        "D25"
+      ]
+    },
+    {
+      "archive": "downloads/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "domains": [
+        "D29"
+      ]
+    },
+    {
+      "kernel": "downloads/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip!BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+      "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "domains": [
+        "D29"
+      ]
+    },
+    {
+      "archive": "downloads/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "domains": [
+        "D30"
+      ]
+    },
+    {
+      "kernel": "downloads/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip!code/financial_engine.py",
+      "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "domains": [
+        "D30"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/audit/scientific_source_before_training.zip!legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/history/Hospital_Architecture_Discovery_v2.zip!Hospital_Architecture_Discovery_v2/legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "archive": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/history/Hospital_Architecture_Discovery_v2.zip!Hospital_Architecture_Discovery_v2/source_archives/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/history/Hospital_Architecture_Discovery_v2.zip!Hospital_Architecture_Discovery_v2/source_archives/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip!BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/history/Hospital_Architecture_Discovery_v2.zip!Hospital_Architecture_Discovery_v2/source_archives/BCSO_UBSRL_Hospital_Nervous_System_v1_2_Live_Reimbursement.zip!BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/history/Hospital_Architecture_Discovery_v3.zip!Hospital_Architecture_Discovery_v3/legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip!Hospital_Operating_Model_v4/legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Scientific_Research_Package_v1.zip!BCSO_UBSRL_Scientific_Package_v1/Hospital_Architecture_Discovery_v2/legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Scientific_Research_Package_v1.zip!BCSO_UBSRL_Scientific_Package_v1/Hospital_Architecture_Discovery_v3/legacy_v1_2/hospital_ns/model.py",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "domains": [
+        "D07"
+      ]
+    },
+    {
+      "archive": "downloads/Cody_Burgamy_BCSO_UBSRL_Scientific_Research_Package_v1.zip!BCSO_UBSRL_Scientific_Package_v1/Hospital_Manuscript_Submission_v1/foundational_sources/OCRIR_Dot_Complete_Research_Handoff_2026-11-06(1).zip!02_RESEARCH_FOUNDATION/SGE_OCRI_STAGE03_MECHANISM_REGENERATION_RESEARCH.zip!OCRI_STAGE03/source/BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "domains": [
+        "D06"
+      ]
+    },
+    {
+      "kernel": "downloads/Cody_Burgamy_BCSO_UBSRL_Scientific_Research_Package_v1.zip!BCSO_UBSRL_Scientific_Package_v1/Hospital_Manuscript_Submission_v1/foundational_sources/OCRIR_Dot_Complete_Research_Handoff_2026-11-06(1).zip!02_RESEARCH_FOUNDATION/SGE_OCRI_STAGE03_MECHANISM_REGENERATION_RESEARCH.zip!OCRI_STAGE03/source/BCSO_UBSRL_Materials_Design_v7_Executed.zip!BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+      "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "domains": [
+        "D06"
+      ]
+    },
+    {
+      "kernel": "downloads/OCRIR_Personal_Intelligence_Agent_Lab_v1.zip!src/original/telecom/multilayer_engine.py",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "domains": [
+        "D28"
+      ]
+    }
+  ]
+}

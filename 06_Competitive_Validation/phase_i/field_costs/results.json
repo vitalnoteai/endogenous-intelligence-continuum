@@ -1,0 +1,353 @@
+{
+  "D05": {
+    "CY2022_conventional_hydro": {
+      "monthly_MWh": [
+        "237601.000",
+        "219275.000",
+        "374752.000",
+        "379000.000",
+        "390579.000",
+        "313913.000",
+        "316000.000",
+        "197917.000",
+        "187323.000",
+        "144739.000",
+        "253586.000",
+        "151883.000"
+      ],
+      "reported_annual_MWh": "3166568.000",
+      "source_rows": [
+        152,
+        4320
+      ],
+      "sum_months_minus_annual_MWh_unrounded": "0"
+    },
+    "actual_plant_operating_expense_USD": null,
+    "annual_tariff_notices": [
+      {
+        "FY": 2022,
+        "PDF_page": 2,
+        "comparative_rates_and_charge": {
+          "base_charge_USD": "67355778",
+          "capacity_USD_kW_month": "2.03",
+          "composite_mills_kWh": "20.63",
+          "energy_mills_kWh": "10.32"
+        },
+        "effective_from": "2021-10-01",
+        "schedule": "BCP-F10",
+        "through": "2022-09-30"
+      },
+      {
+        "FY": 2023,
+        "PDF_page": 9,
+        "comparative_rates_and_charge": {
+          "base_charge_USD": "66798560",
+          "capacity_USD_kW_month": "2.17",
+          "composite_mills_kWh": "22.43",
+          "energy_mills_kWh": "11.22"
+        },
+        "effective_from": "2022-10-01",
+        "schedule": "BCP-F11",
+        "through": "2023-09-30"
+      }
+    ],
+    "billing_basis": "Each contractor pays an allocation-based share of the annual base charge. Published unit rates are comparative."
+  },
+  "D24": {
+    "CY2022_DC_Water_CHP": {
+      "alternative_gross_less_station_kWh_per_outfall_m3": "0.141416069",
+      "calendar_generation_kWh_per_outfall_m3": "0.142537486",
+      "cross_schedule_status": "UNRECONCILED",
+      "direct_use_MWh": "57756",
+      "excluded": "DC Water Solar 63917 has another operator and reports annually. It is excluded from the DC Water CHP boundary.",
+      "gross_MWh": "69151",
+      "gross_less_station_use_MWh": "57756",
+      "measured_total_Blue_Plains_consumption_kWh": null,
+      "monthly_MWh": [
+        "5269.000",
+        "4458.000",
+        "5560.000",
+        "5115.000",
+        "5112.000",
+        "4828.000",
+        "4525.000",
+        "4393.000",
+        "4387.000",
+        "4846.000",
+        "4859.000",
+        "4862.000"
+      ],
+      "reported_annual_MWh": "58214.000",
+      "reported_net_minus_gross_less_station_use_MWh": "458.000",
+      "source_rows": [
+        10424,
+        10425
+      ],
+      "station_use_MWh": "11395",
+      "sum_months_minus_annual_MWh_unrounded": "-1.3174E-12"
+    },
+    "CY2022_discharge": {
+      "days": 365,
+      "derived_daily_MGD": "295.591780822",
+      "derived_m3": "408411862.787544",
+      "derived_million_US_gallons": "107891",
+      "from": "2022-01-01",
+      "through": "2022-12-31"
+    },
+    "FY2022_department": {
+      "actual_USD": {
+        "Biosolid": null,
+        "Capital Equipment": 38000,
+        "Chemicals": 29858000,
+        "Contractual Services": 8757000,
+        "Department Total": 83179000,
+        "Non Personnel Services ALL": 66615000,
+        "Personnel Services": 16564000,
+        "Small Equipment": 10000,
+        "Supplies": 298000,
+        "Utilities and Rent": 27693000,
+        "Water Purchases": null
+      },
+      "basis": "DC Water Wastewater Treatment Operations, FY2022 actual nominal USD",
+      "component_sum_minus_published_total_USD": 1000,
+      "cost_per_operator_treated_m3_USD": "0.210494943",
+      "department_USD_per_outfall_002_m3_cross_boundary": "0.210702841",
+      "electricity_only_cost_USD": null,
+      "full_facility_lifecycle_cost_USD": null,
+      "operator_treatment": {
+        "derived_m3": "395159136.131760",
+        "from": "2021-10-01",
+        "reported_MGD": "286",
+        "through": "2022-09-30"
+      },
+      "reported_MGD_minus_reconstructed_outfall_MGD": "0.282191781"
+    },
+    "FY2022_discharge": {
+      "days": 365,
+      "derived_daily_MGD": "285.717808219",
+      "derived_m3": "394769238.718008",
+      "derived_million_US_gallons": "104287",
+      "from": "2021-10-01",
+      "through": "2022-09-30"
+    },
+    "monthly_discharge_rows": [
+      {
+        "DMR_value_id": "3753631410",
+        "MGD": "269",
+        "days": 31,
+        "end": "2021-10-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3755200036",
+        "MGD": "250",
+        "days": 30,
+        "end": "2021-11-30",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3758088791",
+        "MGD": "229",
+        "days": 31,
+        "end": "2021-12-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3760439469",
+        "MGD": "295",
+        "days": 31,
+        "end": "2022-01-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3763158733",
+        "MGD": "286",
+        "days": 28,
+        "end": "2022-02-28",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3764805603",
+        "MGD": "284",
+        "days": 31,
+        "end": "2022-03-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3768028359",
+        "MGD": "299",
+        "days": 30,
+        "end": "2022-04-30",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3769448268",
+        "MGD": "313",
+        "days": 31,
+        "end": "2022-05-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3771318141",
+        "MGD": "293",
+        "days": 30,
+        "end": "2022-06-30",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3773696358",
+        "MGD": "322",
+        "days": 31,
+        "end": "2022-07-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3775462916",
+        "MGD": "307",
+        "days": 31,
+        "end": "2022-08-31",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3777242685",
+        "MGD": "281",
+        "days": 30,
+        "end": "2022-09-30",
+        "source": "DC_FY2022_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3779864756",
+        "MGD": "281",
+        "days": 31,
+        "end": "2022-10-31",
+        "source": "DC_FY2023_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3781628705",
+        "MGD": "273",
+        "days": 30,
+        "end": "2022-11-30",
+        "source": "DC_FY2023_NPDES_DMRS_LIMITS.zip"
+      },
+      {
+        "DMR_value_id": "3785405855",
+        "MGD": "311",
+        "days": 31,
+        "end": "2022-12-31",
+        "source": "DC_FY2023_NPDES_DMRS_LIMITS.zip"
+      }
+    ]
+  },
+  "calendar_2022": [
+    {
+      "CHP_net_MWh": "5269.000",
+      "Hoover_net_MWh": "237601.000",
+      "Lake_Mead_month_end_ft": "1067.09",
+      "TSS_mg_L": "1.13",
+      "end": "2022-01-31",
+      "outfall_002_MGD": "295"
+    },
+    {
+      "CHP_net_MWh": "4458.000",
+      "Hoover_net_MWh": "219275.000",
+      "Lake_Mead_month_end_ft": "1066.78",
+      "TSS_mg_L": "1.21",
+      "end": "2022-02-28",
+      "outfall_002_MGD": "286"
+    },
+    {
+      "CHP_net_MWh": "5560.000",
+      "Hoover_net_MWh": "374752.000",
+      "Lake_Mead_month_end_ft": "1061.49",
+      "TSS_mg_L": "1.05",
+      "end": "2022-03-31",
+      "outfall_002_MGD": "284"
+    },
+    {
+      "CHP_net_MWh": "5115.000",
+      "Hoover_net_MWh": "379000.000",
+      "Lake_Mead_month_end_ft": "1054.69",
+      "TSS_mg_L": "0.76",
+      "end": "2022-04-30",
+      "outfall_002_MGD": "299"
+    },
+    {
+      "CHP_net_MWh": "5112.000",
+      "Hoover_net_MWh": "390579.000",
+      "Lake_Mead_month_end_ft": "1047.69",
+      "TSS_mg_L": "1.09",
+      "end": "2022-05-31",
+      "outfall_002_MGD": "313"
+    },
+    {
+      "CHP_net_MWh": "4828.000",
+      "Hoover_net_MWh": "313913.000",
+      "Lake_Mead_month_end_ft": "1043.02",
+      "TSS_mg_L": "0.78",
+      "end": "2022-06-30",
+      "outfall_002_MGD": "293"
+    },
+    {
+      "CHP_net_MWh": "4525.000",
+      "Hoover_net_MWh": "316000.000",
+      "Lake_Mead_month_end_ft": "1040.92",
+      "TSS_mg_L": "0.82",
+      "end": "2022-07-31",
+      "outfall_002_MGD": "322"
+    },
+    {
+      "CHP_net_MWh": "4393.000",
+      "Hoover_net_MWh": "197917.000",
+      "Lake_Mead_month_end_ft": "1044.28",
+      "TSS_mg_L": "0.98",
+      "end": "2022-08-31",
+      "outfall_002_MGD": "307"
+    },
+    {
+      "CHP_net_MWh": "4387.000",
+      "Hoover_net_MWh": "187323.000",
+      "Lake_Mead_month_end_ft": "1045.03",
+      "TSS_mg_L": "0.86",
+      "end": "2022-09-30",
+      "outfall_002_MGD": "281"
+    },
+    {
+      "CHP_net_MWh": "4846.000",
+      "Hoover_net_MWh": "144739.000",
+      "Lake_Mead_month_end_ft": "1046.28",
+      "TSS_mg_L": "0.72",
+      "end": "2022-10-31",
+      "outfall_002_MGD": "281"
+    },
+    {
+      "CHP_net_MWh": "4859.000",
+      "Hoover_net_MWh": "253586.000",
+      "Lake_Mead_month_end_ft": "1043.02",
+      "TSS_mg_L": "0.79",
+      "end": "2022-11-30",
+      "outfall_002_MGD": "273"
+    },
+    {
+      "CHP_net_MWh": "4862.000",
+      "Hoover_net_MWh": "151883.000",
+      "Lake_Mead_month_end_ft": "1044.82",
+      "TSS_mg_L": "0.89",
+      "end": "2022-12-31",
+      "outfall_002_MGD": "311"
+    }
+  ],
+  "competitive_margin": null,
+  "existing_field_panel_SHA256_uncompressed": "db68d695bc9ac002f7f8dea935307719f22a4c6c04472c150ba94756c54c8405",
+  "native_model_or_competitor_equivalence": "UNKNOWN",
+  "official_records_sha256_LF": "506c96add51b1d0c54152f374d87fbea0237078dcfa397c4958c29f625f8b1b2",
+  "protocol_sha256_LF": "5701d78de394592799d6884082e84644de75995d33b45a673d4e8e597d9df9de",
+  "quality_controls": {
+    "annual_only": true,
+    "double_count": true,
+    "duplicate_month": true,
+    "mismatched_FY_CY": true,
+    "missing_month": true,
+    "unqualified_flow": true,
+    "zero_exposure": true
+  }
+}

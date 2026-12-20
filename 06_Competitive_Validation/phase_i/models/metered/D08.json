@@ -1,0 +1,61 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "4c432d12f2fe6697738c83943d0c9e65921aebc32a2e7ec40f65d1fd82758a0d",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 36052992,
+        "process_cpu_ns": 0,
+        "wall_ns": 6652600
+      },
+      "metrics": {
+        "cases": 26,
+        "crew_transport_util_pct": 37.821179257258436,
+        "ed_wait_mean_min": 0,
+        "five_year_cost_musd": 114.3409362794527,
+        "hospital_offload_mean_min": 12.045454545454545,
+        "mean_response_min": 15.663382294706963,
+        "p90_response_min": 38.11962200972604
+      },
+      "nonscalar_or_nonfinite_fields": []
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "4c432d12f2fe6697738c83943d0c9e65921aebc32a2e7ec40f65d1fd82758a0d",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 36089856,
+        "process_cpu_ns": 15625000,
+        "wall_ns": 7460500
+      },
+      "metrics": {
+        "cases": 26,
+        "crew_transport_util_pct": 37.821179257258436,
+        "ed_wait_mean_min": 0,
+        "five_year_cost_musd": 114.3409362794527,
+        "hospital_offload_mean_min": 12.045454545454545,
+        "mean_response_min": 15.663382294706963,
+        "p90_response_min": 38.11962200972604
+      },
+      "nonscalar_or_nonfinite_fields": []
+    }
+  ],
+  "definition": [
+    "Emergency service coordination",
+    "Disable hospital-state information in an otherwise identical native selected configuration on a six-hour normal schedule."
+  ],
+  "domain": "D08",
+  "failures": [],
+  "inner_archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+  "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+  "probe_minus_reference": {
+    "cases": 0,
+    "crew_transport_util_pct": 0.0,
+    "ed_wait_mean_min": 0,
+    "five_year_cost_musd": 0.0,
+    "hospital_offload_mean_min": 0.0,
+    "mean_response_min": 0.0,
+    "p90_response_min": 0.0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

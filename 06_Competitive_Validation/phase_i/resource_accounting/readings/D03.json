@@ -1,0 +1,28 @@
+{
+  "domain": "D03",
+  "function": "simulate",
+  "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "len:demands": 36,
+    "p.capacity": 20.0,
+    "p.charge_eff": 0.9,
+    "p.mobilize_cap": 3.5,
+    "p.reserve_cap": 28.0
+  },
+  "reference": {
+    "len:demands": 36,
+    "p.capacity": 20.0,
+    "p.charge_eff": 0.9,
+    "p.mobilize_cap": 7.0,
+    "p.reserve_cap": 28.0
+  },
+  "units": {
+    "len:demands": "steps",
+    "p.capacity": "MWh/step",
+    "p.charge_eff": "fraction",
+    "p.mobilize_cap": "MWh/step",
+    "p.reserve_cap": "MWh"
+  }
+}

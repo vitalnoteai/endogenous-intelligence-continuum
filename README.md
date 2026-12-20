@@ -21,6 +21,9 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
 | [External replication kit](08_External_Replication/README.md) | Registered replication protocol with frozen inputs, pass criteria and scoring tools for outside groups |
+| [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
+| [EIC workspace · 01 Vector Cut](07_Workspace/README.md) | Working local skills, public data connections, offline reference, browser checks and open integration decisions |
+| [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
 
 ## Evidence at a glance
 
@@ -33,6 +36,10 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 The structural identification Wilson 95% interval is 76.39–99.11%; the false-promotion interval is 0–16.11%. Zero observed false promotions does not establish a zero underlying rate. Controller reductions describe the stored severe-profile simulation runs, with only three seeds per policy.
 
 ## December 2026 engineering evaluation
+
+The [source recovery and experimental definition checkpoint](06_Competitive_Validation/phase_i/README.md) authenticates all thirty original kernels, records fresh bounded executions and replays for every system, and links the mechanisms behind observed changes to individual service and resource measures. Phase I remains open.
+
+The [Phase 1 competitive checkpoint](06_Competitive_Validation/phase1/README.md) maps all thirty kernels and records fresh native baselines, external reference executions, exact ties and physical feasibility failures.
 
 The [new evaluation](06_Competitive_Validation/README.md) maps all thirty atlas categories to 38 attributed public reference records and adds separately dated engineering experiments. Matrix reuse reduced grid dispatch CPU by 13.84% with identical recorded decisions across 768 paired runs. An exact microgrid revision reduced mean CPU by 68.60% relative to its earlier exact implementation; all compared controllers sustained the same 24 MW for 72 simulated hours without reserve depletion. An agricultural controller repair improved its transferred irrigation rule but did not beat the strongest tuned reference in official FAO AquaCrop evaluation. Battery component constraints and adverse outcomes are retained alongside efficiency improvements.
 
@@ -83,6 +90,8 @@ python 07_Development_Program/workflow.py
 06_Competitive_Validation/ Public comparison, new evaluations and peak-capacity evidence
 06_Future_State_of_Computation/  Scientific Research Series II
 07_Development_Program/  Executable development program
+07_Workspace/        Local learning runtime, workspace, verification and offline reference
+08_BCSO_Class_Baseline/ Ontology, relations and reasoning predicates
 08_External_Replication/ Registered external replication protocol and scoring tools
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory

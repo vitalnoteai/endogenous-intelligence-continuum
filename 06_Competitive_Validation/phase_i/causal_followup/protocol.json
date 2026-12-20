@@ -1,0 +1,26 @@
+{
+  "id": "phase-i-civilian-causal-controls-v1",
+  "scope": "Two prospective within-simulator diagnostics on the original ordinary civil service fixtures. Historical reference and one contrast per domain were known. No additional outcomes were collected before this registration. Keep all treatments, failures, neutral effects and nonbinding controls. No competitive, field or sustained-capacity inference.",
+  "D28": {
+    "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+    "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+    "seeds": [7801, 7802, 7803],
+    "base_offer_factor": [1.0, 1.25],
+    "direct_local_eligible": [true, false],
+    "routed_cache_eligible": [true, false],
+    "design": "Original bcso_G4_41, normal event, hour zero, wear zero. Apply independent booleans at the authenticated native flag checks. The direct factor controls local tower credit and removal from offered cache-class traffic. The routed factor controls access to edge targets and gateway fallback. Keep all installed locations and costs. Capture the same-tower zero-hop service possible through the routed solver when direct credit is disabled. Check both joint Boolean extremes against the native on/off calls for each block, and the original two receipt vectors at seed 7801 nominal demand.",
+    "measurement": "Hash offered and admitted rates, radio capacities and transport-capacity topology within each seed and demand stratum. Record native service, latency, weighted routing term, peak and mean link utilization, loss, energy and cash. Extract per-cache-site sink flows from the actual flow solver and direct amounts from native credited loads, plus link utilization and traffic class totals. Test simultaneous direct plus routed service against a single physical per-site cap, with 0.00005 Gbit/s numerical allowance. Report any over-credit, class percentage above 100, aggregate service clipping and signed class errors. Use 1e-7 absolute tolerance for floating identities except source/sink flows at native 0.0001 Gbit/s quantization.",
+    "contrasts": "In every seed and offer stratum report disabling direct at each routed setting, disabling routed at each direct setting and the two-factor difference in differences for delivery, latency, cost and peak utilization. Zero conditional changes indicate a nonbinding pathway for that endpoint. A nonzero interaction refutes a strictly additive attribution within the stratum. Any combined service exceeding a site budget beyond quantization bars a physical-equivalence conclusion. A routed sink can be colocated with demand, so eligibility is distinct from actual network travel."
+  },
+  "D30": {
+    "archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+    "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+    "seed": 240031,
+    "funding_per_bank_usd": [17000000, 8500000],
+    "ready_share_numerator_over_17": [12, 2],
+    "reserve_delay_intervals": [0, 1, 4, 8],
+    "design": "Run only the original normal G3_recovery_mesh payment fixture and original offer instructions. Retain the same topology, settlement rules, release rate, initial burden and all other configuration. Change initial payment-ready versus treasury account split at constant total within funding strata, cross total funding as a separate resource treatment, and vary only the ordinary treasury transfer delay. Reproduce original 0 and 1 delay anchor numeric fields in the 17 million, 12/17 ready block. Hold the canonical payment instruction digest fixed across all 16 cases. Capture only aggregate financial and timing measures.",
+    "measurement": "At each of 64 native 15-minute ticks distinguish payment-ready balances, treasury reserves, locked balances and transfer instructions still pending. Pending transfers are claims on existing reserves and must not be added to conserved cash. Retain queue count and value before settlement and at close, including remaining settlement balances and minimum per-bank ready balance. Use native code for actual funding moves. Reconcile exact total integer cents at the beginning, immediately before settlement and after each tick, ready increments against treasury decrements, queue maximum and integral, terminal queued value, throughput and flags. Preserve all censored results and report per-stratum raw and derived metrics including native operating fees separately from model fixed or estimated total cost.",
+    "contrasts": "Within each initial resource mix compare every slower delay against zero. Compare reduced ready share at each fixed funding level and delay, and reduced funding at each fixed share and delay. Compare terminal queue count, queue integral in instruction-intervals, oldest outstanding age, terminal queued amount, pending transfer amount, actual transfers, minimum ready balance, settlement latency and costs. A zero terminal count with increased queue-time exposure refutes absence of delay effects. Terminal congestion under lower liquidity is evidence of slack sensitivity on this tape. A positive terminal queue alone does not identify a permanent failure. Distinguish usable modeled payment balances from ledger money conservation; no claims about real funds or external settlement finality."
+  }
+}

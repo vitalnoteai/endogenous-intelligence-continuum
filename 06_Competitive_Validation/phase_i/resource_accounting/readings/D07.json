@@ -1,0 +1,34 @@
+{
+  "domain": "D07",
+  "function": "simulate",
+  "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "out.billed_revenue_usd": 1879786.27,
+    "out.irrecoverable_denial_usd": 76025.01,
+    "out.operating_expenses_usd": 1794755.46,
+    "out.other_collection_loss_usd": 44735.47,
+    "out.overtime_hours": 77.333,
+    "out.recognized_revenue_usd": 1744683.33,
+    "out.unrealized_supported_documentation_usd": 14342.46
+  },
+  "reference": {
+    "out.billed_revenue_usd": 1879786.27,
+    "out.irrecoverable_denial_usd": 101929.48,
+    "out.operating_expenses_usd": 1775555.46,
+    "out.other_collection_loss_usd": 43620.17,
+    "out.overtime_hours": 77.333,
+    "out.recognized_revenue_usd": 1701186.61,
+    "out.unrealized_supported_documentation_usd": 33050.02
+  },
+  "units": {
+    "out.billed_revenue_usd": "USD",
+    "out.irrecoverable_denial_usd": "USD",
+    "out.operating_expenses_usd": "USD",
+    "out.other_collection_loss_usd": "USD",
+    "out.overtime_hours": "h",
+    "out.recognized_revenue_usd": "USD",
+    "out.unrealized_supported_documentation_usd": "USD"
+  }
+}

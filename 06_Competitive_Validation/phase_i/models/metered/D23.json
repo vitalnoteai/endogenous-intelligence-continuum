@@ -1,0 +1,130 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 57528320,
+        "process_cpu_ns": 296875000,
+        "wall_ns": 299424000
+      },
+      "metrics": {
+        "backlog": 2368.539653356068,
+        "backlog_essential": 1119.3532414481556,
+        "bottleneck_count": 4.230769230769231,
+        "cash_cost": 1003564.4007857782,
+        "cash_per_served": 930.2780534158912,
+        "co2_kg": 390850.93352077494,
+        "cost_per_served": 1200.9973228269228,
+        "demand": 1435.564261887007,
+        "energy_kwh": 621148.3168109639,
+        "energy_per_served": 575.7883067524306,
+        "estimated_backlog_days": 2.1955745505093627,
+        "failures": 0,
+        "fill_rate": 0.751466861628501,
+        "finished_stock": 1084.7906783339135,
+        "fleet_utilization_proxy": 0.16923076923076924,
+        "generalized_cost": 1295610.6555480475,
+        "inbound": 6547.281738659082,
+        "mean_wear": 0.013824073880524576,
+        "on_time_rate": 0.5484782354770775,
+        "ontime": 787.3757532737387,
+        "production": 1016.9438234700402,
+        "raw_stock": 5259.839360383067,
+        "seed": 314159,
+        "served": 1078.7789705462646,
+        "shipped": 562.5344088927725,
+        "shortage_cost": 137375.29989465192,
+        "transit_teu": 6547.199383920591,
+        "waste": 297.44414397618755
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "family",
+        "scenario"
+      ]
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 58028032,
+        "process_cpu_ns": 281250000,
+        "wall_ns": 287176900
+      },
+      "metrics": {
+        "backlog": 2368.539653356068,
+        "backlog_essential": 1119.3532414481556,
+        "bottleneck_count": 4.230769230769231,
+        "cash_cost": 1003564.4007857782,
+        "cash_per_served": 930.2780534158912,
+        "co2_kg": 390850.93352077494,
+        "cost_per_served": 1200.9973228269228,
+        "demand": 1435.564261887007,
+        "energy_kwh": 621148.3168109639,
+        "energy_per_served": 575.7883067524306,
+        "estimated_backlog_days": 2.1955745505093627,
+        "failures": 0,
+        "fill_rate": 0.751466861628501,
+        "finished_stock": 1084.7906783339135,
+        "fleet_utilization_proxy": 0.16923076923076924,
+        "generalized_cost": 1295610.6555480475,
+        "inbound": 6547.281738659082,
+        "mean_wear": 0.013824073880524576,
+        "on_time_rate": 0.5484782354770775,
+        "ontime": 787.3757532737387,
+        "production": 1016.9438234700402,
+        "raw_stock": 5259.839360383067,
+        "seed": 314159,
+        "served": 1078.7789705462646,
+        "shipped": 562.5344088927725,
+        "shortage_cost": 137375.29989465192,
+        "transit_teu": 6547.199383920591,
+        "waste": 297.44414397618755
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "family",
+        "scenario"
+      ]
+    }
+  ],
+  "definition": [
+    "Supply chain flow",
+    "Increase the native overload multiplier from 1 to 1.2 for the same 18-day routine fixture."
+  ],
+  "domain": "D23",
+  "failures": [],
+  "inner_archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+  "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+  "probe_minus_reference": {
+    "backlog": 0.0,
+    "backlog_essential": 0.0,
+    "bottleneck_count": 0.0,
+    "cash_cost": 0.0,
+    "cash_per_served": 0.0,
+    "co2_kg": 0.0,
+    "cost_per_served": 0.0,
+    "demand": 0.0,
+    "energy_kwh": 0.0,
+    "energy_per_served": 0.0,
+    "estimated_backlog_days": 0.0,
+    "failures": 0,
+    "fill_rate": 0.0,
+    "finished_stock": 0.0,
+    "fleet_utilization_proxy": 0.0,
+    "generalized_cost": 0.0,
+    "inbound": 0.0,
+    "mean_wear": 0.0,
+    "on_time_rate": 0.0,
+    "ontime": 0.0,
+    "production": 0.0,
+    "raw_stock": 0.0,
+    "seed": 0,
+    "served": 0.0,
+    "shipped": 0.0,
+    "shortage_cost": 0.0,
+    "transit_teu": 0.0,
+    "waste": 0.0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

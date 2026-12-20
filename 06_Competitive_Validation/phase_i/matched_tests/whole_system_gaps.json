@@ -1,0 +1,442 @@
+{
+  "scope": "Explicit outstanding evidence for full-system test freeze. Authenticated native sources and limited measured comparisons remain available. This register records required bindings; it does not imply all requested data or products are unavailable.",
+  "access_evidence": "../protocols/access/access_matrix.json",
+  "prospective_endpoints": "../protocols/domains.json",
+  "all_domain_requirements": [
+    "Frozen, independent evaluation custody; powered independent clusters for each condition and both common-load and own-peak regimes.",
+    "Hard 100% qualified service with full energy/resource/reserve accounting, physical feasibility, terminal inventory and recovery.",
+    "Prespecified meaningful original-unit margins per competitive endpoint and explicit secondary protection. Every mandatory measure has its own decision."
+  ],
+  "rows": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "registered_targets": [
+        "GitHub Copilot coding agent"
+      ],
+      "margin_gap": "Independent labs must define a material gain for each unseen problem family and equal model, tool and human budgets.",
+      "required_build_and_access": "Versioned agent, underlying model snapshot, tool permissions, persistent-state policy and inference backend.",
+      "matched_independent_inputs_needed": "Independently escrowed unseen engineering families with hidden acceptance tests, novelty/leakage audit and reset-versus-retained lineage.",
+      "required_economic_boundary": "Per-task inference tokens, GPUs, wall time, evaluator overhead, tool calls and accumulated development cost.",
+      "reference_strength_evidence_needed": "Run strongest eligible coding and scientific agents on identical novel tasks with equal search/training budgets. An archived coding leaderboard covers another task family.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "registered_targets": [
+        "Compute Engine predictive autoscaling"
+      ],
+      "margin_gap": "The declared application latency budget and a user-valued reduction beyond that budget are missing.",
+      "required_build_and_access": "Exact predictive-autoscaling API configuration, VM template, project quota and inference service/image.",
+      "matched_independent_inputs_needed": "Paired production-shaped prompt/arrival traces, audited accuracy and latency SLO, queue initialization, failure/recovery scenarios.",
+      "required_economic_boundary": "VM/GPU time, minimum/idle capacity, start-up energy, procurement, egress and per-qualified-request charges.",
+      "reference_strength_evidence_needed": "Benchmark configured predictive autoscaling and currently competitive SLO-aware policies on the same service. MLPerf single-node throughput does not identify an autoscaler.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "registered_targets": [
+        "EcoStruxure Microgrid Advisor"
+      ],
+      "margin_gap": "A site's tariff, degradation accounting and material cost saving per MWh require agreement.",
+      "required_build_and_access": "Executable Microgrid Advisor configuration, meter layout, inverter/storage maps and allowed controls.",
+      "matched_independent_inputs_needed": "Independent site load/weather blocks, islanding windows, reserve rules, terminal SOC and common voltage/frequency limits.",
+      "required_economic_boundary": "Energy tariffs including demand charges, fuels, cycling degradation, replacement/maintenance and controller capital.",
+      "reference_strength_evidence_needed": "Run commercial site logic and a constrained optimal-dispatch reference with the same forecast rights. PyPSA package availability verifies a solver route only.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "registered_targets": [
+        "OpenFlows Water / WaterGEMS"
+      ],
+      "margin_gap": "Independent utilities must justify the kWh saving against annualized control and metering costs.",
+      "required_build_and_access": "Licensed WaterGEMS engine/options and a native pipe-level adapter representing the same hydraulic network.",
+      "matched_independent_inputs_needed": "Pipe topology, demands, elevations, leaks, pump curves, reservoir/tank levels and terminal pressure/quality constraints by withheld day.",
+      "required_economic_boundary": "Tariffs, pump-specific kWh, leakage value, capital, instrumentation and maintenance per compliant m³.",
+      "reference_strength_evidence_needed": "Compare a validated WaterGEMS deployment and an independently checked hydraulic/optimization reference; a Net3 simulator run and a vendor field case do not rank end-to-end controllers.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "registered_targets": [
+        "HEC-ResSim"
+      ],
+      "verified_scoped_reference": "HEC-ResSim 4.1.2 regenerated the original Bald Eagle event's 253 hourly Sayers Pool outlet values after deletion of the archived records. All timestamps and flow values matched the published hydrograph exactly.",
+      "evidence": "d05_ressim/fresh.json",
+      "margin_gap": "Set separate material differences for operating policy, qualified reuse, evaporation and economics. A zero-error reproduction of a published outlet is an execution check.",
+      "required_build_and_access": "The 4.1.2 engine is runnable. Validate the native-to-HEC rule, storage, routing and release mapping; identify a field reference for the physical cover and qualified reuse where applicable.",
+      "matched_independent_inputs_needed": "Use a common basin, time step, inflows, demands, inflow quality, release rights and forecasts, evaporation, starting and terminal inventories, service and reserve constraints. Native D05 uses annual Nile records, and 1941–1970 informed design selection. The sampled hourly Pennsylvania event has a different basin, objective and horizon. Secure a genuinely held-out common panel.",
+      "required_economic_boundary": "Foregone water value, release penalties, cover capital/replacement, energy and operating staff at the same site.",
+      "reference_strength_evidence_needed": "Demonstrate competitive reference strength on the matched operating task and validate cover/reuse interventions against controlled evidence. Include human, ecological and flexible service, quality, energy, costs and reliability at both equal load and peak.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "registered_targets": [
+        "SmartMix"
+      ],
+      "margin_gap": "Historical cement differences do not supply a carbon MID. Bind feedstock inventories, verified emissions factors and a procurement materiality criterion.",
+      "required_build_and_access": "Authorized SmartMix predictor, mix recommendation policy and plant catalog with corresponding native features.",
+      "matched_independent_inputs_needed": "Independent batches by plant/lot, test method and curing, strength plus workability/durability, tests for every scored decision.",
+      "required_economic_boundary": "Feedstock invoices, transport, embodied carbon, rejected batches, energy and quality-control labor per accepted m³.",
+      "reference_strength_evidence_needed": "Evaluate the versioned commercial platform and modern strongest matched predictors. The 102-recipe frozen LightGBM subtask lacks private plants and plant-service outcomes.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "registered_targets": [
+        "Command Center"
+      ],
+      "margin_gap": "A hospital must set a consequential wait reduction under the same staffing and safety commitments.",
+      "required_build_and_access": "Installed GE command-center workflow, conventional optimized scheduling policy and clinical escalation settings.",
+      "matched_independent_inputs_needed": "Independently held hospital days with census, arrivals, acuity, test durations, roster, discharge and safe-care constraints.",
+      "required_economic_boundary": "Staff overtime, beds, equipment, lab processing, adverse delays, implementation and maintenance per completed care episode.",
+      "reference_strength_evidence_needed": "Compare full command-center service and optimized conventional queues at the same hospital capacity. Published pre/post outcomes conflate staffing and workflow.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "registered_targets": [
+        "HxGN OnCall Dispatch"
+      ],
+      "margin_gap": "Dispatch service targets and clinically meaningful stratum-specific reductions need local adoption.",
+      "required_build_and_access": "Authorized offline HxGN OnCall dispatch instance, routing options, priority logic and resource access.",
+      "matched_independent_inputs_needed": "Same independently held incident days, urgency, fleet/crew eligibility, travel times and relocation permissions.",
+      "required_economic_boundary": "Crew time, overtime, fleet/mileage, standby coverage reserves, dispatch fees and patient delay valuation.",
+      "reference_strength_evidence_needed": "Head-to-head against dispatch platform and a strong independent fleet-dispatch policy by urgency stratum. Whole-trust response figures lack controller attribution.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "registered_targets": [
+        "NSSP ESSENCE"
+      ],
+      "margin_gap": "Independent public-health programs must select event definition, evidence cutoff and material lead-time gain.",
+      "required_build_and_access": "Approved NSSP ESSENCE version, ingestion/deduplication rules, alert policy and permitted analysis interface.",
+      "matched_independent_inputs_needed": "Deidentified reporting streams and independent truth adjudication, issue times, facility changes, false-alarm budget and review resources.",
+      "required_economic_boundary": "Secure ingestion, review staffing, confirmatory effort, alert infrastructure and recovery from reporting gaps.",
+      "reference_strength_evidence_needed": "Compare strongest operational surveillance and established statistical alert procedures at equal false alarms. Coverage counts and detection accuracy are different measures.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "registered_targets": [
+        "Inventory Optimization Service"
+      ],
+      "margin_gap": "A pharmacy must bind inventory valuation, supply cycle and marginal savings that pay for the workflow.",
+      "required_build_and_access": "Authorized Omnicell optimization service and native prescription/stock substitution and expiry behavior.",
+      "matched_independent_inputs_needed": "Same eligible orders, shortages, deliveries, packing units and allowed substitutes; critical readiness floors, expiry and disruptions.",
+      "required_economic_boundary": "Working capital, carrying and replenishment costs, write-offs, emergency purchases and pharmacist labor.",
+      "reference_strength_evidence_needed": "Match the inventory service and a strong inventory-control policy across independent hospital periods. Cost reductions from one customer do not identify a universal frontier.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "registered_targets": [
+        "Healthy Planet / Compass Rose"
+      ],
+      "margin_gap": "The bounded HbA1c margin is pinned separately. No clinical assay, independent paired clinic allocation, equivalent treatment rights, comparator build or other mandatory margins are bound.",
+      "required_build_and_access": "Deployed Healthy Planet/Compass Rose configuration, identical outreach and treatment rights and validated clinical assay.",
+      "matched_independent_inputs_needed": "Independent clinic clusters with baseline risks, six-month outcomes, censoring, follow-up eligibility, safety, patient/staff burden.",
+      "required_economic_boundary": "Care-team and patient time, utilization, assay cost, downstream care, program acquisition and support per patient.",
+      "reference_strength_evidence_needed": "A clinic program must be compared under equal staffing against the strongest contemporary care program. HbA1c's 0.5-point margin alone cannot freeze service or safety.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "registered_targets": [
+        "OPTN Kidney Paired Donation program rules"
+      ],
+      "registered_target_scope": "OPTN Policy 13 generates exchanges for living kidney donor-candidate pairs. D12 accepts externally assigned candidate ranks and clinical authorizations and evaluates downstream service for kidney, liver, heart and lung.",
+      "scoped_reference_candidates": [
+        "Organ procurement organization, transplant-center and courier dispatch on the same authorized missions",
+        "TransMedics National OCS Program procurement and transport for supported heart, lung and liver workflows"
+      ],
+      "evidence": "d12_transport/scope.json",
+      "observed_scoped_reference": "A two-OPO study measured vendor pickup-to-delivery time for 316 completed deceased-donor kidney transplants. Median hours were 4.9 overall, 4.6 ground and 8.3 air. These selected historical aggregates provide a timing reference.",
+      "margin_gap": "Prespecify organ-specific material pickup-to-delivery and qualified-completion improvements and protected readiness, equity and resource limits. Use explicit, independently justified margins for economics and validated outcome endpoints.",
+      "required_build_and_access": "Version a participating dispatch service or validated operator replay for each organ and transport setting. Confirm eligible missions, schedules, resources and outcome coverage. Clinical follow-up is needed for clinical performance claims.",
+      "matched_independent_inputs_needed": "Provide the same independently held-out accepted mission manifests, destinations, order, availability, routes and weather, operating-room and courier schedules, clock definitions and terminal state. Include failed, diverted and canceled accepted missions.",
+      "required_economic_boundary": "Include staffed hours, vehicle or aircraft availability, empty repositioning, fixed costs, room and equipment occupancy and failed or canceled mission costs on the same per-qualified-service basis.",
+      "reference_strength_evidence_needed": "Establish competitive strength of contemporary dispatch services by organ and modality using independently witnessed missions or validated replays, fitted to equal resources and both load regimes. The published kidney transit quartiles establish neither an all-organ leader nor a paired completion or cost comparison.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "registered_targets": [
+        "Spectrum Power Energy Management"
+      ],
+      "margin_gap": "Market settlement prices, redispatch costs, baseline build and materiality require binding to the selected grid.",
+      "required_build_and_access": "Authorized Spectrum Power EMS, native network/AC reconciliation, line and generator constraints and equal control rights.",
+      "matched_independent_inputs_needed": "Common AC network and horizon, forecast cutoff, load/weather blocks, generator/ramp and SOC state, contingencies, terminal reserves and recovery.",
+      "required_economic_boundary": "Commitment/ramping/fuel, redispatch, unsupplied load, storage, network loss, capital and recovery expenditure.",
+      "reference_strength_evidence_needed": "The original first LPs now have independent GLPK objective bounds. Bind the full nonlinear/chronological EMS and independent product benchmark; solver-level equivalence does not rank operational systems.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "registered_targets": [
+        "Turbonomic"
+      ],
+      "margin_gap": "Need fixed job equivalence, facility metering and economically consequential per-job saving.",
+      "required_build_and_access": "Pinned Turbonomic deployment/autoscaling/placement rules; same hypervisor, server and cooling power models.",
+      "matched_independent_inputs_needed": "Same workload, service SLOs, migrations, cooling/UPS dynamics, capacity and outage/restart windows.",
+      "required_economic_boundary": "Facility electricity, cooling/UPS losses, cloud billing, reserved capacity, egress, downtime and software capital.",
+      "reference_strength_evidence_needed": "Compare a tuned entitled deployment and independent constrained placement reference under equal physical and cloud rights; isolate change of software from change of resources.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "registered_targets": [
+        "Megapack"
+      ],
+      "margin_gap": "Meter uncertainty, load duration, replacement cost and economically material efficiency gain require registration.",
+      "required_build_and_access": "Megapack hardware and firmware configuration plus native/PySAM parameter map to same AC meter and battery capacity.",
+      "matched_independent_inputs_needed": "Identical power commands, timestep, SOC bounds, initial and terminal charge, environmental conditions, aging and fault controls.",
+      "required_economic_boundary": "Metered electricity, roundtrip/inventory energy accounting, degradation/replacement, installed capital, O&M and service penalties.",
+      "reference_strength_evidence_needed": "Validate both physical cell/AC behavior and dispatch policy, comparing strongest eligible hardware/controller at equal kW/kWh and duration. Published PySAM hourly replay uses a much larger bank.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "registered_targets": [
+        "Opcenter Execution Semiconductor"
+      ],
+      "margin_gap": "A fab must price cycle time at its bottleneck and set a reproducibility margin across lot mixes.",
+      "required_build_and_access": "Specific Opcenter Execution Semiconductor scheduler, MES interfaces, native dispatch availability and machine calendars.",
+      "matched_independent_inputs_needed": "Common lot recipes and machine groups, maintenance, yield/rework, shared failure calendars and ramp-up recovery.",
+      "required_economic_boundary": "Tool depreciation, scrap/rework, operator hours, energy, WIP/late-lot value and recovery cost per good wafer.",
+      "reference_strength_evidence_needed": "Execute a strong optimized scheduling reference and the configured MES against the same lots. A different supplier's scheduling case cannot establish Siemens performance.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "registered_targets": [
+        "DELMIA Ortems Production Scheduler"
+      ],
+      "margin_gap": "Delivery penalties, line-specific takt and the minimum business-relevant tardiness gain are open.",
+      "required_build_and_access": "Authorized Ortems build with its machine, routing, changeover and buffer model aligned to the native shop.",
+      "matched_independent_inputs_needed": "Independent orders, position/routing times, setups, unavailable machines, line calendars, quality gates and due dates.",
+      "required_economic_boundary": "Labor and overtime, energy, inventory, changeovers, scrap, lateness penalties and annualized software per good part.",
+      "reference_strength_evidence_needed": "Use optimality-bounded shop schedules where tractable and the deployed industrial scheduler on the same instances; a shortest-path or isolated job-shop optimum is a component result.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "registered_targets": [
+        "ISS Environmental Control and Life Support System"
+      ],
+      "margin_gap": "Mission-specific launch equivalent-mass conversion, quality hold and measurable resupply advantage remain undefined.",
+      "required_build_and_access": "Flight-like ECLSS operating configuration or qualified test rig and an independently validated common mass/energy/resource model.",
+      "matched_independent_inputs_needed": "Matched mission duty cycles, crew demand, feed composition, purity and brine limits, consumables, repeated cycles and terminal stores.",
+      "required_economic_boundary": "Launch-equivalent mass, hardware wear, crew time, power/thermal load, spare and resupply mass under common conversion factors.",
+      "reference_strength_evidence_needed": "Compare mission-matched hardware or an independently validated system baseline. A NASA recovery milestone alone omits service, reserves and economic boundary.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "registered_targets": [
+        "AVIATAR"
+      ],
+      "margin_gap": "Operator schedule valuation and minimum practically significant delay reduction by route require binding.",
+      "required_build_and_access": "Authorized AVIATAR build, fleet-specific thresholds, maintenance program and eligible repair interventions.",
+      "matched_independent_inputs_needed": "Same aircraft schedules, independent weather and degradation records, inspection/repair durations, parts and airworthiness gates.",
+      "required_economic_boundary": "Spare provisioning, labor, cancellations, maintenance delays, direct repairs, flight opportunity and platform cost.",
+      "reference_strength_evidence_needed": "Measure a tuned airline workflow and strong maintenance planner on common fleet days, with identical prediction lead time and inspection rules.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "registered_targets": [
+        "PTV Optima"
+      ],
+      "margin_gap": "A city must freeze passenger weights, emergency service thresholds, reference policies and time-value margin.",
+      "required_build_and_access": "Licensed PTV Optima instance and matching network, signal-control interfaces, detector availability and service priorities.",
+      "matched_independent_inputs_needed": "Withheld origin–destination and incident days, multi-class traffic, timed signal plans, pedestrian and emergency constraints.",
+      "required_economic_boundary": "Installation/maintenance, staff, time valuation, fuel/emissions and disruption recovery per completed trip.",
+      "reference_strength_evidence_needed": "Compare deployed Optima and a strong traffic-control baseline on identical network/demand. York-wide outcomes do not measure identical emergency flow.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "registered_targets": [
+        "TPS.live"
+      ],
+      "margin_gap": "Freight service contracts must establish which lateness increment has economic consequences.",
+      "required_build_and_access": "Authorized TPS.live freight-dispatch configuration with common signaling/headway and crew constraints.",
+      "matched_independent_inputs_needed": "Matched terminal, block, yard, train length and cargo demands, timetable disruptions, crew qualifications and restart windows.",
+      "required_economic_boundary": "Locomotive fuel, crew time/overtime, yard operations, infrastructure, freight tardiness and throughput by tonne-km.",
+      "reference_strength_evidence_needed": "Compare freight-specific dispatch and optimized timetabling under identical separation and rolling stock. Urban ATO capacity is a different operating mode.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "registered_targets": [
+        "N4 Terminal Operating System"
+      ],
+      "margin_gap": "Commercial demurrage bands, cutoffs and minimum material dwell decrease require a terminal partner.",
+      "required_build_and_access": "Licensed N4 terminal operating build, analytics modules and interfaces; align native berth/yard/gate logic.",
+      "matched_independent_inputs_needed": "Same vessel calls, manifests, berth/crane moves, yard storage, staffing, gate arrivals, failures and environmental conditions.",
+      "required_economic_boundary": "Labor, crane/yard energy, demurrage, vessel/driver wait, equipment capital and software plus reserve capacity.",
+      "reference_strength_evidence_needed": "Compare optimized full terminal schedules and a deployable N4 workflow. Crane moves or gate turn time alone do not establish full cargo-flow performance.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "registered_targets": [
+        "Maestro"
+      ],
+      "margin_gap": "Bind product mix, lost-sales accounting and a material landed-cost reduction at equal service.",
+      "required_build_and_access": "Authorized Maestro configuration and supply-chain topology, release/allocations rights and service-level semantics.",
+      "matched_independent_inputs_needed": "Independent order/disruption blocks with common SKUs, lead times, inventories, constraints and fulfillment/terminal-stock rules.",
+      "required_economic_boundary": "Holding/stockout costs, freight and energy, spoilage, logistics and software costs plus reserve working capital.",
+      "reference_strength_evidence_needed": "Compare the tuned orchestration product and independent flow/inventory optimization, including a common trace that actually exercises the overload parameter.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "registered_targets": [
+        "WEST"
+      ],
+      "margin_gap": "The Blue Plains outfall 002 monthly TSS protection is fixed at 6.1 mg/L for the selected 2022 field panel. Bind the full qualification schedule, energy boundary, tariff, capital recovery and material annual saving for any head-to-head plant evaluation.",
+      "required_build_and_access": "Entitled WEST 2026 release and process library, native process calibration and aligned aeration/settling/recycle controls.",
+      "matched_independent_inputs_needed": "The twelve 2022 outfall 002 regulatory summaries are available. Running both controls needs the same influent and temperature series by decision time, plant configuration, sampling procedure, initial/terminal sludge inventory and recovery periods. A two-day simulated volume-weighted value cannot be compared directly with monthly permit samples.",
+      "required_economic_boundary": "Aeration and pumping, chemicals, sludge disposal, permit exceedances, maintenance and capital per compliant m³.",
+      "reference_strength_evidence_needed": "Compare WEST and validated process reference on held-out plant operations with independent effluent accounting. BSM-family simulations alone do not establish plant leadership.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "registered_targets": [
+        "GrowSphere"
+      ],
+      "margin_gap": "Regional crop prices, leaching thresholds and material net margin require registration.",
+      "required_build_and_access": "GrowSphere controller/version and field configuration, sensors and irrigation/fertilizer equipment matched to native design.",
+      "matched_independent_inputs_needed": "Independent field seasons, cultivars, soils, water rights, weather, planting density, input doses and leaching/runoff measurement.",
+      "required_economic_boundary": "Pumping, irrigation/fertilizer infrastructure, water and nutrients, crop grade/price and environmental costs per hectare.",
+      "reference_strength_evidence_needed": "Compare top regional commercial and independently validated agronomic methods at equal water/land/input rights. Preserve yield, profit and leaching separately.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "registered_targets": [
+        "Wildfire Analyst / WFA Mobile"
+      ],
+      "margin_gap": "Bind mapping resolution, perimeter uncertainty and consequential forecast-error reduction with an independent evaluator.",
+      "required_build_and_access": "Authorized offline forecast product revision and locked native model, represented fuel/weather classes and output timebase.",
+      "matched_independent_inputs_needed": "Retrospective held-out labeled fire perimeters/events, identical data availability and fixed forecast horizon; aggregate safety/quality outcomes only.",
+      "required_economic_boundary": "Forecast compute and staffing, mapping/validation effort and outage recovery under a common accounting boundary.",
+      "reference_strength_evidence_needed": "Compare published event-based forecast accuracy under identical conditions. Forecast precision cannot be substituted for operationally avoided area or recovery claims.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "registered_targets": [
+        "WebEOC Nexus"
+      ],
+      "margin_gap": "Participating jurisdictions must select scored services, equity floors and consequential outage-duration margins.",
+      "required_build_and_access": "Authorized isolated WebEOC Nexus exercise configuration and matching native service/resource mapping.",
+      "matched_independent_inputs_needed": "Independent archived exercises or simulated regional service demands, shared priority rules, crews, reserve stocks and restoration windows.",
+      "required_economic_boundary": "Staff and equipment time, supply reserves, essential-service outage valuation and platform cost per region-day.",
+      "reference_strength_evidence_needed": "Compare the full service workflow under common missions. A reporting-time customer case is insufficient for a regional availability comparison.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "registered_targets": [
+        "Network Services Platform (NSP)"
+      ],
+      "margin_gap": "Class SLAs, service mix and economically meaningful latency improvements must be fixed before evaluation.",
+      "required_build_and_access": "Authorized isolated Nokia NSP build and modules, matched native topology, resource ceilings and provisioning rights.",
+      "matched_independent_inputs_needed": "Common traffic, latency classes, offline loss/repair traces, equipment constraints, caches, topology and recovery windows.",
+      "required_economic_boundary": "Network capex, bandwidth, energy, repair staffing, service credits and lifecycle operator/software cost.",
+      "reference_strength_evidence_needed": "Compare deployed control and independent network resource-allocation methods at identical service classes and offered load; projected MTTR or service-cost claims cannot establish payload capacity.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "registered_targets": [
+        "Cortex XSOAR"
+      ],
+      "margin_gap": "Independent benign workflow labels, reserve staffing and meaningful time saved with preserved user service are open.",
+      "required_build_and_access": "Entitled isolated Cortex XSOAR build with benign ticket processing and mocked actions only; frozen approval and scoring workflow.",
+      "matched_independent_inputs_needed": "Identical prerecorded benign alerts, incident labels, staffing, availability targets and service-restoration traces.",
+      "required_economic_boundary": "Analyst review hours, false closure correction, service interruption, resource reserves and license cost per qualifying resolution.",
+      "reference_strength_evidence_needed": "Compare competent human-assisted/automated benign workflows on the same labels and approvals. Published analyst-hours figures do not measure full service recovery.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "registered_targets": [
+        "Open Payment Framework",
+        "Falcon Fraud Manager"
+      ],
+      "margin_gap": "Jurisdiction-specific finality, funding prices, false-decline valuation and practical margin for each comparator remain unset.",
+      "required_build_and_access": "Authorized FIS settlement engine and FICO Falcon scoring versions; common finality, liquidity and visible fraud signals.",
+      "matched_independent_inputs_needed": "Separate but linked held-out payment streams and adjudicated labels, matched opening balances, netting, fee/finality windows and false-decline burden.",
+      "required_economic_boundary": "Intraday liquidity and funding, chargebacks, fraud loss, lost sales from false declines, staff, settlement and system fees.",
+      "reference_strength_evidence_needed": "Test both named incumbents on their intended endpoints with identical features and liquidity rights. A bank-specific fraud reduction cannot substitute for settlement economics.",
+      "whole_system_frozen": false,
+      "whole_system_accepted": false
+    }
+  ]
+}

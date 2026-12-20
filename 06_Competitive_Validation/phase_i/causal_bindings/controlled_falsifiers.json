@@ -1,0 +1,23 @@
+{
+  "evidence_kind": "Synthetic controlled checks of the binding implementation; zero additional native runs and zero external validations.",
+  "tests_passed": 17,
+  "checks": [
+    "Controlled observed increase is locally identifiable",
+    "A missing common-workload witness blocks causal promotion",
+    "A missing two-arm replay blocks causal promotion",
+    "Equal observed response falsifies a strict change prediction and reopens the differential",
+    "Exact duplicate is not a causal intervention",
+    "Unknown is retained for missing measurements",
+    "Nonfinite measurement cannot pass",
+    "Tiny roundoff does not establish change",
+    "Missing expected quantity is not zero",
+    "Observed loss is detected in a service balance",
+    "Accounting discrepancy larger than rounding cannot pass",
+    "Four cells and closed water balances identify a finite interaction",
+    "Three cells leave effect modification unknown",
+    "Water-balance failure prevents an apparent interaction from becoming identified",
+    "Parallel closed effects falsify nonzero modification",
+    "Mismatched workload digests rejected",
+    "Substituted kernel digest rejected"
+  ]
+}

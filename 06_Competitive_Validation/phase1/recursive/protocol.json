@@ -1,0 +1,22 @@
+{
+  "study": "OCRIR v1.2 incumbent structural search and exact hydraulic-design grid",
+  "phase": 1,
+  "source": "results/recursive/upgrade/protocol.json source_sha256 (all 24 entries)",
+  "archive_sha256": "6bc8bfab63d7d9bddb2dbed78f93962ea8f3a66700efc6fa141558e359b913c3",
+  "lineage": "OCRIR StructuralInventor in the owner-controlled evaluation-ready v1.2 archive. This component has its own source and search interface. D01's Standard AI Agent and the proprietary Physenic controller are separate.",
+  "probe": "Offer the unregistered beam_sizing domain to field_catalogue and mutate. Do not alter registries, add an adapter, or use the frontier network path.",
+  "domain": "agri",
+  "reference_start": "unchanged structural_inventor.BASE['agri']",
+  "incumbent": "Unchanged StructuralInventor.search_domain('agri', 'learned', 18). Instrument calls for logging only. Use BASE when the algorithm returns no winner.",
+  "incumbent_search_seeds": [2817431, 2817432, 2817433, 2817434],
+  "proposals_per_search": 18,
+  "reference": "Independently enumerate the 18-member Cartesian product below. Set only those three fields on BASE, apply historical accounted_design, score both selection splits, and maximize the smaller of the valid positive native split scores. BASE with score zero is the fallback. Break ties by product enumeration order. Exact within this physical design grid only. The native incumbent retains its original broader proposal space.",
+  "grid": {"pipe_head_m": [37,44,52], "crosslink_m3_d": [0,150,680], "feeder_m3_d": [1000,1060]},
+  "grid_provenance": "Each axis uses observed source catalogue minimum, reference or maximum. The feeder axis uses both extrema because its reference equals its minimum.",
+  "selection": {"train": ["normal","drought"], "train_seed":31, "gate":["wet_disease"], "gate_seed":37},
+  "evaluation": {"scenarios":["compound","recovery"], "seeds":[1827401,1827402,1827403,1827404]},
+  "primary": "Mean paired difference in native Lab.delta score across the 4 frozen incumbent selections and 8 held-out weather cases. The deterministic grid is searched once. Average first within case then across cases. Report each contrast and risk failure, including losses and ties.",
+  "secondary": ["yield_t_ha","lifecycle_annual_cost_usd","water_m3","water_balance_residual_m3","native risk and service"],
+  "cost": "Equal nominal proposal caps. Record actual unique simulator calls; the exhaustive grid evaluates both splits for all designs, while incumbent search may reject earlier. No wall-time superiority claim.",
+  "scope": "Phase 1 descriptive benchmark of the current offline structural inventor. No training, persistent promotion, independent physical outcome, general scientific invention, market-comparator or statistical superiority claim. Held-out weather seeds within one simulator are not held-out domains."
+}

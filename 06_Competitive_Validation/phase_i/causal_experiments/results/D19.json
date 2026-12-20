@@ -1,0 +1,316 @@
+{
+  "anchor_checks": [
+    {
+      "exact_numeric_fields": [
+        "completed_flights",
+        "courier_cost_usd",
+        "fleet_availability_pct",
+        "maintenance_delay_hours",
+        "missed_flights",
+        "non_delay_operating_cost_usd",
+        "part_repair_cost_usd",
+        "scheduled_flights",
+        "technician_hours_used",
+        "total_operating_and_delay_cost_usd"
+      ],
+      "factors": [
+        3
+      ]
+    },
+    {
+      "exact_numeric_fields": [
+        "completed_flights",
+        "courier_cost_usd",
+        "fleet_availability_pct",
+        "maintenance_delay_hours",
+        "missed_flights",
+        "non_delay_operating_cost_usd",
+        "part_repair_cost_usd",
+        "scheduled_flights",
+        "technician_hours_used",
+        "total_operating_and_delay_cost_usd"
+      ],
+      "factors": [
+        4
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "factors": [
+        2
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 12252.0,
+        "courier_cost_usd": 100188.0,
+        "fleet_availability_pct": 71.925,
+        "maintenance_delay_hours": 40224.0,
+        "missed_flights": 5028,
+        "non_delay_operating_cost_usd": 24492928.0,
+        "part_repair_cost_usd": 14425000.0,
+        "repriced_total_at_0_usd": 24492928.0,
+        "repriced_total_at_13600_usd": 92873728.0,
+        "repriced_total_at_3400_usd": 41588128.0,
+        "repriced_total_at_6800_usd": 58683328.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 17834.5,
+        "terminal_grounded": 37,
+        "terminal_in_transit_count": 4,
+        "terminal_overhaul_queue_count": 63,
+        "terminal_pending_jobs": 56,
+        "total_operating_and_delay_cost_usd": 58683328.0
+      },
+      "seed": 314159,
+      "trace_rows": 360,
+      "workload_sha256": "daa7cb0e7adab60b9f169503dab8557931d25420f2c94d7b496513ef13c96d25"
+    },
+    {
+      "factors": [
+        3
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 11783.0,
+        "courier_cost_usd": 81197.0,
+        "fleet_availability_pct": 69.209,
+        "maintenance_delay_hours": 43976.0,
+        "missed_flights": 5497,
+        "non_delay_operating_cost_usd": 21152137.0,
+        "part_repair_cost_usd": 11088000.0,
+        "repriced_total_at_0_usd": 21152137.0,
+        "repriced_total_at_13600_usd": 95911337.0,
+        "repriced_total_at_3400_usd": 39841937.0,
+        "repriced_total_at_6800_usd": 58531737.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 17109.5,
+        "terminal_grounded": 40,
+        "terminal_in_transit_count": 3,
+        "terminal_overhaul_queue_count": 77,
+        "terminal_pending_jobs": 59,
+        "total_operating_and_delay_cost_usd": 58531737.0
+      },
+      "seed": 314159,
+      "trace_rows": 360,
+      "workload_sha256": "daa7cb0e7adab60b9f169503dab8557931d25420f2c94d7b496513ef13c96d25"
+    },
+    {
+      "factors": [
+        4
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 11410.0,
+        "courier_cost_usd": 65726.0,
+        "fleet_availability_pct": 67.133,
+        "maintenance_delay_hours": 46960.0,
+        "missed_flights": 5870,
+        "non_delay_operating_cost_usd": 19363186.0,
+        "part_repair_cost_usd": 9332000.0,
+        "repriced_total_at_0_usd": 19363186.0,
+        "repriced_total_at_13600_usd": 99195186.0,
+        "repriced_total_at_3400_usd": 39321186.0,
+        "repriced_total_at_6800_usd": 59279186.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 16494.0,
+        "terminal_grounded": 42,
+        "terminal_in_transit_count": 1,
+        "terminal_overhaul_queue_count": 75,
+        "terminal_pending_jobs": 59,
+        "total_operating_and_delay_cost_usd": 59279186.0
+      },
+      "seed": 314159,
+      "trace_rows": 360,
+      "workload_sha256": "daa7cb0e7adab60b9f169503dab8557931d25420f2c94d7b496513ef13c96d25"
+    },
+    {
+      "factors": [
+        2
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 12648.0,
+        "courier_cost_usd": 92228.0,
+        "fleet_availability_pct": 74.36,
+        "maintenance_delay_hours": 37056.0,
+        "missed_flights": 4632,
+        "non_delay_operating_cost_usd": 23251968.0,
+        "part_repair_cost_usd": 13192000.0,
+        "repriced_total_at_0_usd": 23251968.0,
+        "repriced_total_at_13600_usd": 86247168.0,
+        "repriced_total_at_3400_usd": 39000768.0,
+        "repriced_total_at_6800_usd": 54749568.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 18307.0,
+        "terminal_grounded": 39,
+        "terminal_in_transit_count": 0,
+        "terminal_overhaul_queue_count": 69,
+        "terminal_pending_jobs": 62,
+        "total_operating_and_delay_cost_usd": 54749568.0
+      },
+      "seed": 314160,
+      "trace_rows": 360,
+      "workload_sha256": "9c1ba4f68bae1b97742a17d97bdd4e19986f67d305cac2e6c07fed83033b20bb"
+    },
+    {
+      "factors": [
+        3
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 12244.0,
+        "courier_cost_usd": 83792.0,
+        "fleet_availability_pct": 71.786,
+        "maintenance_delay_hours": 40288.0,
+        "missed_flights": 5036,
+        "non_delay_operating_cost_usd": 21369152.0,
+        "part_repair_cost_usd": 11318000.0,
+        "repriced_total_at_0_usd": 21369152.0,
+        "repriced_total_at_13600_usd": 89858752.0,
+        "repriced_total_at_3400_usd": 38491552.0,
+        "repriced_total_at_6800_usd": 55613952.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 17463.5,
+        "terminal_grounded": 44,
+        "terminal_in_transit_count": 3,
+        "terminal_overhaul_queue_count": 72,
+        "terminal_pending_jobs": 64,
+        "total_operating_and_delay_cost_usd": 55613952.0
+      },
+      "seed": 314160,
+      "trace_rows": 360,
+      "workload_sha256": "9c1ba4f68bae1b97742a17d97bdd4e19986f67d305cac2e6c07fed83033b20bb"
+    },
+    {
+      "factors": [
+        4
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 11438.0,
+        "courier_cost_usd": 66488.0,
+        "fleet_availability_pct": 67.18,
+        "maintenance_delay_hours": 46736.0,
+        "missed_flights": 5842,
+        "non_delay_operating_cost_usd": 19229548.0,
+        "part_repair_cost_usd": 9190000.0,
+        "repriced_total_at_0_usd": 19229548.0,
+        "repriced_total_at_13600_usd": 98680748.0,
+        "repriced_total_at_3400_usd": 39092348.0,
+        "repriced_total_at_6800_usd": 58955148.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 16836.0,
+        "terminal_grounded": 41,
+        "terminal_in_transit_count": 2,
+        "terminal_overhaul_queue_count": 68,
+        "terminal_pending_jobs": 58,
+        "total_operating_and_delay_cost_usd": 58955148.0
+      },
+      "seed": 314160,
+      "trace_rows": 360,
+      "workload_sha256": "9c1ba4f68bae1b97742a17d97bdd4e19986f67d305cac2e6c07fed83033b20bb"
+    },
+    {
+      "factors": [
+        2
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 12559.0,
+        "courier_cost_usd": 104069.0,
+        "fleet_availability_pct": 73.889,
+        "maintenance_delay_hours": 37768.0,
+        "missed_flights": 4721,
+        "non_delay_operating_cost_usd": 23594309.0,
+        "part_repair_cost_usd": 13513000.0,
+        "repriced_total_at_0_usd": 23594309.0,
+        "repriced_total_at_13600_usd": 87799909.0,
+        "repriced_total_at_3400_usd": 39645709.0,
+        "repriced_total_at_6800_usd": 55697109.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 18003.0,
+        "terminal_grounded": 29,
+        "terminal_in_transit_count": 3,
+        "terminal_overhaul_queue_count": 65,
+        "terminal_pending_jobs": 49,
+        "total_operating_and_delay_cost_usd": 55697109.0
+      },
+      "seed": 314161,
+      "trace_rows": 360,
+      "workload_sha256": "8088f49e2ae737a306eaf4d615d10120b1fda473f8b430ee74020acf6d1bbf20"
+    },
+    {
+      "factors": [
+        3
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 11793.0,
+        "courier_cost_usd": 82897.0,
+        "fleet_availability_pct": 69.286,
+        "maintenance_delay_hours": 43896.0,
+        "missed_flights": 5487,
+        "non_delay_operating_cost_usd": 21154017.0,
+        "part_repair_cost_usd": 11103000.0,
+        "repriced_total_at_0_usd": 21154017.0,
+        "repriced_total_at_13600_usd": 95777217.0,
+        "repriced_total_at_3400_usd": 39809817.0,
+        "repriced_total_at_6800_usd": 58465617.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 17168.5,
+        "terminal_grounded": 41,
+        "terminal_in_transit_count": 1,
+        "terminal_overhaul_queue_count": 73,
+        "terminal_pending_jobs": 59,
+        "total_operating_and_delay_cost_usd": 58465617.0
+      },
+      "seed": 314161,
+      "trace_rows": 360,
+      "workload_sha256": "8088f49e2ae737a306eaf4d615d10120b1fda473f8b430ee74020acf6d1bbf20"
+    },
+    {
+      "factors": [
+        4
+      ],
+      "initial_state_or_fixture_sha256": "64734683b33bcd6560394ba2568a216882a6f55c3332082bfc53ce06d4cd65ec",
+      "metrics": {
+        "completed_flights": 11407.0,
+        "courier_cost_usd": 68285.0,
+        "fleet_availability_pct": 67.041,
+        "maintenance_delay_hours": 46984.0,
+        "missed_flights": 5873,
+        "non_delay_operating_cost_usd": 18653765.0,
+        "part_repair_cost_usd": 8609000.0,
+        "repriced_total_at_0_usd": 18653765.0,
+        "repriced_total_at_13600_usd": 98526565.0,
+        "repriced_total_at_3400_usd": 38621965.0,
+        "repriced_total_at_6800_usd": 58590165.0,
+        "scheduled_flights": 17280,
+        "technician_hours_used": 16577.5,
+        "terminal_grounded": 45,
+        "terminal_in_transit_count": 1,
+        "terminal_overhaul_queue_count": 70,
+        "terminal_pending_jobs": 62,
+        "total_operating_and_delay_cost_usd": 58590165.0
+      },
+      "seed": 314161,
+      "trace_rows": 360,
+      "workload_sha256": "8088f49e2ae737a306eaf4d615d10120b1fda473f8b430ee74020acf6d1bbf20"
+    }
+  ],
+  "domain": "D19",
+  "historical_anchor_sha256": "0d1dcc9ef09d2299259afcfd00d3b974e90bc7502132234460fcfb088123c435",
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e",
+  "python": "3.14.3",
+  "reference_factors": [
+    3
+  ],
+  "seeds": [
+    314159,
+    314160,
+    314161
+  ],
+  "source_archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+  "source_kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+  "trace_payload_sha256": "e88710fe68667049edf7862c28a038867652fb256eb5a3e007485e4691843dd3"
+}

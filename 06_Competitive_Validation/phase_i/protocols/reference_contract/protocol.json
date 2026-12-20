@@ -1,0 +1,42 @@
+{
+  "id": "D06_external_reported_28d_strength_v1",
+  "status": "frozen bounded predictor comparison, evaluation withheld",
+  "scope": "Offline prediction of reported 28-day compressive strength in MPa from seven constituent masses in kg/m3. Compare an original executed D06 strength predictor with upstream LightGBM on a separate published corpus. This contract has no plant-service, product-leadership or sustainable-capacity estimand.",
+  "owner_bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "native_archive": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+  "native_archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+  "native_members_sha256": {
+    "materials_engine.py": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+    "data/uci_concrete_28d.csv": "77be287bbad60ccf288623882da7d468d418cbeafb606bc6415e12cb6b4aaa8c"
+  },
+  "source_file_candidates": "The D06 source ZIP contains 23 entries, including 18 text, program or tabular members. Case-insensitive content inspection found zero occurrences of SmartMix, Giatec, LightGBM, CatBoost or XGBoost in those 18. The public gradient-boosting implementation is a separately acquired reference.",
+  "training_provenance": "Original native 28-day subset of Yeh's UCI Concrete Compressive Strength data, DOI 10.24432/C5PK67. Preserve native split_groups(seed=2031) and fit_strength_models. Only native training and validation labels can be used for fitting and selection. The historical test subset is quarantined.",
+  "evaluation_corpus": "I-Cheng Yeh, Concrete Slump Test, UCI dataset 182, DOI 10.24432/C5FG7D, CC BY 4.0. Use only constituent masses and nominal 28-day strength. The slump and flow outcomes are forbidden predictors.",
+  "evaluation_url": "https://archive.ics.uci.edu/static/public/182/concrete+slump+test.zip",
+  "evaluation_archive_sha256": "68d6a6813261bf8ecf79d8d7cc82b665bd5e9e6800c7705a16e671688c78e491",
+  "evaluation_member_sha256": "78cea9fbb28ad8fc17f389e216e724dc04642c6c363143e67f6bcb97e74525ee",
+  "evaluation_manifest": "Group all external recipes by connected components where every ingredient differs by at most 1 kg/m3. Exclude the entire component if any member is that close to any archived native recipe, including validation and historical test. Retain all remaining groups, in source order, without outcome-based filters. This is a conservative design choice for near duplicates; lab/batch independence remains unverified.",
+  "primary": "Compute native absolute error and reference absolute error for every eligible row. Subtract native from reference, average within each retained recipe component, and give every component equal weight. Units are MPa; positive favors native.",
+  "decision": "Strictly require lower endpoint of paired two-sided 95% Student t interval across components to exceed 3.5 MPa. No refitting, row deletion, exclusion of failed predictions, multiple primary endpoints or choice of tolerance after scoring. An incomplete or nonfinite arm is inadmissible. This interval requires plausible independent group errors. Without verified independent units it is descriptive of the published corpus.",
+  "margin_mpa": 3.5,
+  "noncompensating_endpoints": "Report arm-specific row MAE, signed bias, MAE inside/outside 3.5 MPa of the 35 MPa target, false accepts and false rejections when predicted strength is at least 35 MPa, per-offered-recipe and maximum accepted strength shortfalls, fit count, CPU/wall time and peak process memory. The four observed decision safeguards each require no increase on this finite panel. A numerical primary-margin pass cannot offset any worsened safeguard. Clock/CPU/memory are separate resource measurements on a single run; sustainability, carbon, electricity, market price and lifecycle costs require independent measurements. Do not issue a combined superiority verdict.",
+  "margin_basis": "Prospective design choice requiring the mean prediction-error advantage to exceed one strength-acceptance guardband at a nominal 35 MPa order. ACI specifically reports a 3.5 MPa allowable single strength-test deficit for specified strengths at or below 35 MPa. ACI's criterion applies to cylinder-test acceptance; ACI does not prescribe an MAE margin for software. This operational yardstick cannot qualify structural concrete.",
+  "sources": [
+    "https://archive.ics.uci.edu/dataset/182/concrete+slump+test",
+    "https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength",
+    "https://www.concrete.org/frequentlyaskedquestions.aspx?faqid=13",
+    "https://pypi.org/project/lightgbm/4.7.0/"
+  ],
+  "selected_versions": {"python": "3.14.3", "numpy": "2.5.4", "scipy": "1.18.1", "pandas": "3.1.1", "scikit-learn": "1.9.1", "lightgbm": "4.7.0", "joblib": "1.5.3", "threadpoolctl": "3.6.0", "narwhals": "2.31.0"},
+  "worker_memory_limit_bytes": 2147483648,
+  "worker_timeout_seconds": 900,
+  "comparison_budget": "One pinned Windows x64 logical processor, one worker per fit, four native models versus four prespecified LightGBM configurations, one fixed training/validation split, exactly one fit per candidate, no cross-family manual tuning. Each arm gets 900 wall seconds under the same parent launcher on the same host, sequentially. Both processes read identical historical training data and projected external feature bytes. Acquisition uses existing source plus a 3,504-byte public ZIP. No paid API, cloud infrastructure, or external model calls. Timeouts invalidate the run. Timing is diagnostic only.",
+  "reference_presets": [
+    {"num_leaves":7,"min_child_samples":5,"n_estimators":300,"learning_rate":0.04},
+    {"num_leaves":15,"min_child_samples":5,"n_estimators":500,"learning_rate":0.03},
+    {"num_leaves":15,"min_child_samples":10,"n_estimators":300,"learning_rate":0.05},
+    {"num_leaves":31,"min_child_samples":5,"n_estimators":500,"learning_rate":0.03}
+  ],
+  "reference_selection": "Choose smallest validation MAE; tie goes to first in file order. Fixed random_state=17, deterministic=true, force_col_wise=true, n_jobs=1. These four presets preserve the earlier D06 comparator configurations.",
+  "external_validity_limits": ["Both published corpora have the same creator. Disjoint observed recipes alone cannot establish unseen labs, pours, or independence of specimens.", "Public outcomes cannot meet a private unseen-trial custody requirement. The feature audit read file bytes and projected ingredient fields only. It never parsed external strength numbers or scored the external cases.", "Specimen geometry, curing protocols, source lots and site identifiers are unavailable for strict equivalence. The endpoint is reported nominal laboratory strength only.", "SmartMix build, authorized execution, strongest-model ranking and a material prediction margin endorsed by a plant purchaser remain open.", "Third-party evaluator, independent escrow of predictions before scoring, building-code acceptance, whole-system service and life-cycle economics remain open."]
+}

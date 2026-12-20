@@ -1,0 +1,95 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "d615606f1d9fa818cdcde5579ed130b55117bedcefa872431fc5c5bff765c2de",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 29454336,
+        "process_cpu_ns": 78125000,
+        "wall_ns": 84126900
+      },
+      "metrics": {
+        "burden_area": 38.99563253215039,
+        "critical_area": 3.5687630705407543,
+        "critical_missed": 3.5687630705407543,
+        "critical_served": 482.4075143277796,
+        "final_burden": 1.3329307760756868,
+        "final_critical_queue": 0.0,
+        "final_reserve": 28.0,
+        "final_routine_queue": 0.0,
+        "mobilized": 30.42126649579946,
+        "recharged": 30.421266495799465,
+        "recovery_step": 35,
+        "reserve_below_20pct": 0,
+        "routine_area": 91.74673856662147,
+        "routine_missed": 91.74673856662147,
+        "routine_served": 113.24280384402913,
+        "score": 26.76904279370086,
+        "second_hit_critical": 2.7414918486237028
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "trajectory"
+      ]
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "d615606f1d9fa818cdcde5579ed130b55117bedcefa872431fc5c5bff765c2de",
+      "host": {
+        "peak_child_working_set_bytes_at_return": 29413376,
+        "process_cpu_ns": 93750000,
+        "wall_ns": 88071100
+      },
+      "metrics": {
+        "burden_area": 26.185385532611896,
+        "critical_area": 10.82579345442172,
+        "critical_missed": 10.82579345442172,
+        "critical_served": 475.1504839438987,
+        "final_burden": 0.8723233501242189,
+        "final_critical_queue": 0.0,
+        "final_reserve": 28.0,
+        "final_routine_queue": 0.0,
+        "mobilized": 20.31533438998813,
+        "recharged": 20.315334389988134,
+        "recovery_step": 31,
+        "reserve_below_20pct": 0,
+        "routine_area": 73.15065143276912,
+        "routine_missed": 73.15065143276912,
+        "routine_served": 131.83889097788145,
+        "score": 32.19102820250244,
+        "second_hit_critical": 5.9900573857315855
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "trajectory"
+      ]
+    }
+  ],
+  "definition": [
+    "Microgrid reserve mobilization",
+    "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."
+  ],
+  "domain": "D03",
+  "failures": [],
+  "inner_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+  "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "probe_minus_reference": {
+    "burden_area": -12.810246999538492,
+    "critical_area": 7.257030383880966,
+    "critical_missed": 7.257030383880966,
+    "critical_served": -7.257030383880931,
+    "final_burden": -0.46060742595146786,
+    "final_critical_queue": 0.0,
+    "final_reserve": 0.0,
+    "final_routine_queue": 0.0,
+    "mobilized": -10.10593210581133,
+    "recharged": -10.10593210581133,
+    "recovery_step": -4,
+    "reserve_below_20pct": 0,
+    "routine_area": -18.59608713385235,
+    "routine_missed": -18.59608713385235,
+    "routine_served": 18.596087133852322,
+    "score": 5.421985408801579,
+    "second_hit_critical": 3.2485655371078828
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

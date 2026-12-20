@@ -1,0 +1,310 @@
+{
+  "configuration": {
+    "comparison": "same stressor, verified learner, action library, observation contract, software resources",
+    "profiles": [
+      "severe"
+    ],
+    "seeds": [
+      1024,
+      31415,
+      20261112
+    ],
+    "ticks": 30
+  },
+  "limits": [
+    "Synthetic, internally authored model and stressors",
+    "No benchmark of existing frontier recursive intelligence systems",
+    "Not blinded or preregistered",
+    "No evidence of increased new-skill acquisition if skill counts match",
+    "Counterfactual planning uses more simulated work than reactive mode"
+  ],
+  "rows": [
+    {
+      "counterfactual_transitions": 5672,
+      "course_response_mae": 6.862992287384505e-05,
+      "decompensation_ticks": 2,
+      "failed_learning": 0,
+      "integrated_deficit": 0.018162248890140287,
+      "intervention_cost": 6.350000000000001,
+      "interventions": 19,
+      "learning_work": 43680,
+      "mode": "integrated",
+      "profile": "severe",
+      "seed": 1024,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 5668,
+      "course_response_mae": 6.989165173883177e-05,
+      "decompensation_ticks": 3,
+      "failed_learning": 0,
+      "integrated_deficit": 0.06775923668151507,
+      "intervention_cost": 6.9700000000000015,
+      "interventions": 20,
+      "learning_work": 43680,
+      "mode": "recursive_global",
+      "profile": "severe",
+      "seed": 1024,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 2540,
+      "course_response_mae": 0.0005927816885561471,
+      "decompensation_ticks": 10,
+      "failed_learning": 0,
+      "integrated_deficit": 0.5425133284967105,
+      "intervention_cost": 5.6400000000000015,
+      "interventions": 18,
+      "learning_work": 43680,
+      "mode": "reactive",
+      "profile": "severe",
+      "seed": 1024,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 1440,
+      "course_response_mae": 0.0005828491311041172,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 1.3889284390661296,
+      "intervention_cost": 4.0600000000000005,
+      "interventions": 17,
+      "learning_work": 43680,
+      "mode": "current_only",
+      "profile": "severe",
+      "seed": 1024,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 0,
+      "course_response_mae": 0.0,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 10.559504417445364,
+      "intervention_cost": 0.0,
+      "interventions": 0,
+      "learning_work": 43680,
+      "mode": "observation_only",
+      "profile": "severe",
+      "seed": 1024,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 5688,
+      "course_response_mae": 7.143087884093748e-05,
+      "decompensation_ticks": 1,
+      "failed_learning": 0,
+      "integrated_deficit": 0.010449632659604302,
+      "intervention_cost": 7.090000000000002,
+      "interventions": 21,
+      "learning_work": 43680,
+      "mode": "integrated",
+      "profile": "severe",
+      "seed": 31415,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 5688,
+      "course_response_mae": 7.143087884093748e-05,
+      "decompensation_ticks": 1,
+      "failed_learning": 0,
+      "integrated_deficit": 0.010449632659604302,
+      "intervention_cost": 7.340000000000002,
+      "interventions": 21,
+      "learning_work": 43680,
+      "mode": "recursive_global",
+      "profile": "severe",
+      "seed": 31415,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 2076,
+      "course_response_mae": 0.0005459643956509539,
+      "decompensation_ticks": 8,
+      "failed_learning": 0,
+      "integrated_deficit": 0.22948962306981524,
+      "intervention_cost": 4.790000000000001,
+      "interventions": 18,
+      "learning_work": 43680,
+      "mode": "reactive",
+      "profile": "severe",
+      "seed": 31415,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 888,
+      "course_response_mae": 0.001542243657331948,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 0.639050286465834,
+      "intervention_cost": 4.590000000000001,
+      "interventions": 17,
+      "learning_work": 43680,
+      "mode": "current_only",
+      "profile": "severe",
+      "seed": 31415,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 0,
+      "course_response_mae": 0.0,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 10.590509644885664,
+      "intervention_cost": 0.0,
+      "interventions": 0,
+      "learning_work": 43680,
+      "mode": "observation_only",
+      "profile": "severe",
+      "seed": 31415,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 5668,
+      "course_response_mae": 3.045627620914551e-05,
+      "decompensation_ticks": 0,
+      "failed_learning": 0,
+      "integrated_deficit": 0.0,
+      "intervention_cost": 6.7200000000000015,
+      "interventions": 20,
+      "learning_work": 43680,
+      "mode": "integrated",
+      "profile": "severe",
+      "seed": 20261112,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 5664,
+      "course_response_mae": 3.045627620914551e-05,
+      "decompensation_ticks": 0,
+      "failed_learning": 0,
+      "integrated_deficit": 0.0,
+      "intervention_cost": 6.7200000000000015,
+      "interventions": 20,
+      "learning_work": 43680,
+      "mode": "recursive_global",
+      "profile": "severe",
+      "seed": 20261112,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 2284,
+      "course_response_mae": 4.347808121954772e-05,
+      "decompensation_ticks": 7,
+      "failed_learning": 0,
+      "integrated_deficit": 0.17453933392367982,
+      "intervention_cost": 5.840000000000002,
+      "interventions": 19,
+      "learning_work": 43680,
+      "mode": "reactive",
+      "profile": "severe",
+      "seed": 20261112,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 1256,
+      "course_response_mae": 0.0002661896388121945,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 0.8227630882915484,
+      "intervention_cost": 5.300000000000001,
+      "interventions": 18,
+      "learning_work": 43680,
+      "mode": "current_only",
+      "profile": "severe",
+      "seed": 20261112,
+      "verified_new_skills": 9
+    },
+    {
+      "counterfactual_transitions": 0,
+      "course_response_mae": 0.0,
+      "decompensation_ticks": 11,
+      "failed_learning": 0,
+      "integrated_deficit": 10.559593992673438,
+      "intervention_cost": 0.0,
+      "interventions": 0,
+      "learning_work": 43680,
+      "mode": "observation_only",
+      "profile": "severe",
+      "seed": 20261112,
+      "verified_new_skills": 9
+    }
+  ],
+  "summary": [
+    {
+      "course_response_mae": 5.7e-05,
+      "decompensation_ticks": 1,
+      "integrated_deficit": 0.009537,
+      "intervention_cost": 6.72,
+      "interventions": 20,
+      "mode": "integrated",
+      "n": 3,
+      "profile": "severe",
+      "range_deficit": [
+        0.0,
+        0.018162
+      ],
+      "verified_new_skills": 9
+    },
+    {
+      "course_response_mae": 5.7e-05,
+      "decompensation_ticks": 1.333333,
+      "integrated_deficit": 0.02607,
+      "intervention_cost": 7.01,
+      "interventions": 20.333333,
+      "mode": "recursive_global",
+      "n": 3,
+      "profile": "severe",
+      "range_deficit": [
+        0.0,
+        0.067759
+      ],
+      "verified_new_skills": 9
+    },
+    {
+      "course_response_mae": 0.000394,
+      "decompensation_ticks": 8.333333,
+      "integrated_deficit": 0.315514,
+      "intervention_cost": 5.423333,
+      "interventions": 18.333333,
+      "mode": "reactive",
+      "n": 3,
+      "profile": "severe",
+      "range_deficit": [
+        0.174539,
+        0.542513
+      ],
+      "verified_new_skills": 9
+    },
+    {
+      "course_response_mae": 0.000797,
+      "decompensation_ticks": 11,
+      "integrated_deficit": 0.950247,
+      "intervention_cost": 4.65,
+      "interventions": 17.333333,
+      "mode": "current_only",
+      "n": 3,
+      "profile": "severe",
+      "range_deficit": [
+        0.63905,
+        1.388928
+      ],
+      "verified_new_skills": 9
+    },
+    {
+      "course_response_mae": 0.0,
+      "decompensation_ticks": 11,
+      "integrated_deficit": 10.569869,
+      "intervention_cost": 0.0,
+      "interventions": 0,
+      "mode": "observation_only",
+      "n": 3,
+      "profile": "severe",
+      "range_deficit": [
+        10.559504,
+        10.59051
+      ],
+      "verified_new_skills": 9
+    }
+  ]
+}

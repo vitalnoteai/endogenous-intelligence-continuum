@@ -1,0 +1,369 @@
+{
+  "gmail": {
+    "support": "request shapes only",
+    "auth": "Google user OAuth",
+    "resource": "account + message + thread",
+    "cursor": "historyId",
+    "capabilities": [
+      "read",
+      "draft",
+      "send"
+    ],
+    "on_gap": "rebuild selected mailbox window",
+    "write": "authorized draft first, separately authorized send",
+    "name": "Gmail",
+    "profile": "initial",
+    "role": "mail",
+    "family": "Google",
+    "blocked_case": "Recover original thread without sending",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "draft",
+      "send"
+    ],
+    "default_grant": []
+  },
+  "drive": {
+    "support": "request shapes only",
+    "auth": "Google user OAuth",
+    "resource": "drive + file + version",
+    "cursor": "pageToken",
+    "capabilities": [
+      "read",
+      "edit",
+      "share"
+    ],
+    "on_gap": "reconcile selected objects and ACLs",
+    "write": "version-aware update or user conflict",
+    "name": "Google Drive",
+    "profile": "initial",
+    "role": "files",
+    "family": "Google",
+    "blocked_case": "Recompute if a sheet is replaced",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "edit",
+      "share"
+    ],
+    "default_grant": []
+  },
+  "github": {
+    "support": "request shapes only",
+    "auth": "GitHub App user or installation, bound per purpose",
+    "resource": "installation + repository + commit + path",
+    "cursor": "delivery ID and observed ref",
+    "capabilities": [
+      "read",
+      "branch",
+      "pull_request",
+      "merge",
+      "deploy"
+    ],
+    "on_gap": "refresh installation, repository and ref",
+    "write": "compare expected head and read back exact new object",
+    "name": "GitHub",
+    "profile": "initial",
+    "role": "repository",
+    "family": "GitHub App",
+    "blocked_case": "Reject stale diff after a force push",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "branch",
+      "pull_request",
+      "merge",
+      "deploy"
+    ],
+    "default_grant": []
+  },
+  "google_calendar": {
+    "support": "fixture only",
+    "auth": "Google",
+    "resource": "account + calendar + event instance",
+    "cursor": "sync token and event revision",
+    "on_gap": "Rebuild window and exceptions",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Google Calendar",
+    "profile": "initial",
+    "role": "schedule",
+    "family": "Google",
+    "blocked_case": "Recurrence changed in another time zone",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "create",
+      "invite"
+    ],
+    "default_grant": []
+  },
+  "slack": {
+    "support": "fixture only",
+    "auth": "Slack",
+    "resource": "workspace + channel + thread + message",
+    "cursor": "event ID and message revision",
+    "on_gap": "Reconcile visible thread and membership",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Slack",
+    "profile": "initial",
+    "role": "discussion",
+    "family": "Slack",
+    "blocked_case": "Block access after private channel removal",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "post"
+    ],
+    "default_grant": []
+  },
+  "notion": {
+    "support": "fixture only",
+    "auth": "Notion",
+    "resource": "workspace + page + block",
+    "cursor": "edit time and content digest",
+    "on_gap": "Recheck parent and accessible children",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Notion",
+    "profile": "initial",
+    "role": "knowledge",
+    "family": "Notion",
+    "blocked_case": "Distinguish an inaccessible child from an empty page",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "edit"
+    ],
+    "default_grant": []
+  },
+  "outlook_mail": {
+    "support": "fixture only",
+    "auth": "Microsoft Graph",
+    "resource": "tenant + mailbox + folder + message",
+    "cursor": "resource delta where supported",
+    "on_gap": "Refresh folder and resolve moves",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Outlook Mail",
+    "profile": "substitute",
+    "role": "mail",
+    "family": "Microsoft Graph",
+    "blocked_case": "A shared inbox cannot switch sender",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "draft",
+      "send"
+    ],
+    "default_grant": []
+  },
+  "onedrive": {
+    "support": "fixture only",
+    "auth": "Microsoft Graph",
+    "resource": "tenant + drive + item",
+    "cursor": "drive delta and item version",
+    "on_gap": "Rebuild affected folder and ACLs",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "OneDrive",
+    "profile": "substitute",
+    "role": "files",
+    "family": "Microsoft Graph",
+    "blocked_case": "Moving a file must recheck its permissions",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "edit",
+      "share"
+    ],
+    "default_grant": []
+  },
+  "sharepoint": {
+    "support": "fixture only",
+    "auth": "Microsoft Graph",
+    "resource": "tenant + site + library + item",
+    "cursor": "library cursor and item version",
+    "on_gap": "Refresh site membership and selected objects",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "SharePoint",
+    "profile": "substitute",
+    "role": "files",
+    "family": "Microsoft Graph",
+    "blocked_case": "A lost site role retires linked summaries",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "edit",
+      "share"
+    ],
+    "default_grant": []
+  },
+  "outlook_calendar": {
+    "support": "fixture only",
+    "auth": "Microsoft Graph",
+    "resource": "mailbox + calendar + instance",
+    "cursor": "window delta where supported",
+    "on_gap": "Rebuild range and exceptions",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Outlook Calendar",
+    "profile": "substitute",
+    "role": "schedule",
+    "family": "Microsoft Graph",
+    "blocked_case": "Opening a meeting does not approve inviting guests",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "create",
+      "invite"
+    ],
+    "default_grant": []
+  },
+  "teams": {
+    "support": "fixture only",
+    "auth": "Microsoft Graph",
+    "resource": "tenant + team + channel + message",
+    "cursor": "notification ID and fresh lookup",
+    "on_gap": "Reconcile membership and thread",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Microsoft Teams",
+    "profile": "substitute",
+    "role": "discussion",
+    "family": "Microsoft Graph",
+    "blocked_case": "Private channel restriction overrides team role",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "post"
+    ],
+    "default_grant": []
+  },
+  "jira": {
+    "support": "fixture only",
+    "auth": "Atlassian",
+    "resource": "site + project + issue ID",
+    "cursor": "issue change and status",
+    "on_gap": "Refetch allowed workflow and fields",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Jira",
+    "profile": "conditional",
+    "role": "issue",
+    "family": "Atlassian",
+    "blocked_case": "Workflow changed during review",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "comment",
+      "transition"
+    ],
+    "default_grant": []
+  },
+  "confluence": {
+    "support": "fixture only",
+    "auth": "Atlassian",
+    "resource": "site + space + page + version",
+    "cursor": "version and restriction check",
+    "on_gap": "Reload page tree and restrictions",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Confluence",
+    "profile": "conditional",
+    "role": "knowledge",
+    "family": "Atlassian",
+    "blocked_case": "Child page restrictions block inherited summary",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "edit"
+    ],
+    "default_grant": []
+  },
+  "linear": {
+    "support": "fixture only",
+    "auth": "Linear",
+    "resource": "organization + team + issue ID",
+    "cursor": "event ID and last update",
+    "on_gap": "Reconcile selected issues",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Linear",
+    "profile": "conditional",
+    "role": "issue",
+    "family": "Linear",
+    "blocked_case": "Recheck team access after transfer",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "comment",
+      "transition"
+    ],
+    "default_grant": []
+  },
+  "figma": {
+    "support": "fixture only",
+    "auth": "Figma",
+    "resource": "team + file + node + version",
+    "cursor": "file version and node digest",
+    "on_gap": "Refresh version and assets",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Figma",
+    "profile": "conditional",
+    "role": "design",
+    "family": "Figma",
+    "blocked_case": "Old frame cannot validate a new component",
+    "live": false,
+    "separate_effects_to_qualify": [
+      "comment"
+    ],
+    "default_grant": []
+  },
+  "supabase": {
+    "support": "fixture only",
+    "auth": "restricted database role",
+    "resource": "project + approved view + row scope",
+    "cursor": "snapshot ID and schema digest",
+    "on_gap": "Recheck tenant policy and schema",
+    "capabilities": [
+      "read"
+    ],
+    "write": "disabled",
+    "name": "Supabase",
+    "profile": "conditional",
+    "role": "dataset",
+    "family": "restricted database role",
+    "blocked_case": "Row filter loss blocks all query output",
+    "live": false,
+    "separate_effects_to_qualify": [],
+    "default_grant": []
+  },
+  "custom": {
+    "support": "specification",
+    "auth": "connector-approved identity broker",
+    "resource": "versioned schema and namespace required",
+    "cursor": "adapter specific",
+    "capabilities": [],
+    "on_gap": "hold until independent check",
+    "name": "Approved extension",
+    "role": "unbound",
+    "profile": "extension",
+    "live": false,
+    "default_grant": []
+  }
+}

@@ -1,0 +1,2487 @@
+{
+  "scope": "One source-bound limit or resource basis per system. Conformance depends on the stated configuration.",
+  "owner_bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "domains": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "quantity": "Action quota",
+      "value": 6,
+      "unit": "actions per agent request",
+      "classification": "hard_gate",
+      "applicability": "This policy predicate refuses a further action once six are recorded. Other policy predicates may refuse earlier.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Comparable agent tool contracts, actual call cost and an independently approved task-level quota.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "source_archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+      "registered_kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/agent.py",
+          "first_line": 93,
+          "last_line": 108,
+          "exact_line_bytes_sha256": "29911212e9e3781d92ba905c97d1abbb2f71be08f3f034a4a33258d8465caa77"
+        },
+        {
+          "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py",
+          "first_line": 42,
+          "last_line": 42,
+          "exact_line_bytes_sha256": "6a7d34d82d8d5caf354956ebfce57836f0ed6c41ffd66ca6cf1474d45097e744"
+        },
+        {
+          "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py",
+          "first_line": 44,
+          "last_line": 47,
+          "exact_line_bytes_sha256": "df4a06ae7c9e0531198bdff0cfe81a217220b6b9f580ced38a7b3f29396638b9"
+        },
+        {
+          "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py",
+          "first_line": 46,
+          "last_line": 46,
+          "exact_line_bytes_sha256": "1db85330454a0b259191755cc73251f1390be685a710feca1685bd8f514e167d"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/agent.py": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+        "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py": "f5269e1058a943344bf153bd20545601735618fb0a2cac83199e7f079da7293a"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py",
+        "line": 42,
+        "column": 16
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/tools.py",
+          "line": 46,
+          "column": 11,
+          "mode": "value",
+          "interpretation": "Actions already used → refusal for exhaustion",
+          "input": [
+            5,
+            6,
+            7
+          ],
+          "observed": [
+            false,
+            true,
+            true
+          ],
+          "scalar_program": [
+            "ge",
+            "x",
+            "n"
+          ],
+          "native_expression_sha256": "401a35770a2a7684b875c988e72894b9082a09d7b62df1d0f62d0bd78d9a56a9"
+        }
+      ]
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "quantity": "Maximum reserve mobilization rate",
+      "value": 4.0,
+      "unit": "requests per modeled hour",
+      "classification": "hard_gate",
+      "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Production request classes, service-time traces, measured dispatch throughput and reserve availability.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "source_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 21,
+          "last_line": 29,
+          "exact_line_bytes_sha256": "b229994992a2df602652e281fe3b37a7a15265e223936219b3bf7d7e29786049"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 40,
+          "last_line": 40,
+          "exact_line_bytes_sha256": "33a724b5fe533efe8a6c7f4eb9cbc6cc4807e2d4a28fcb8d1d808aa2b6114a51"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 97,
+          "exact_line_bytes_sha256": "fed8c58c17d0f347da69777a8da7603e036bfb92123d9639d4e22d8043aac46f"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "632d7f377b17333630d746ed24ede6c5148847ba2d31d47b8c4efc335e73f952"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 98,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "07ff97cf3396f02851639fcff2c7cd0c7525f1194e6c1b97b19ee7892eb14113"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+        "line": 40,
+        "column": 66
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 98,
+          "column": 7,
+          "mode": "value",
+          "interpretation": "Requested mobilization at sufficient stock → excessive",
+          "input": [
+            3,
+            4,
+            4.000000001,
+            4.0000001
+          ],
+          "observed": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "scalar_program": [
+            "gt",
+            "x",
+            [
+              "add",
+              "n",
+              1e-08
+            ]
+          ],
+          "native_expression_sha256": "f0a6e3b0f8c13f46272fb085cbbdbbe79e951a3230959d15a1117bf6db259b64"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 97,
+          "column": 10,
+          "mode": "value",
+          "interpretation": "Available stock → maximum mobilization",
+          "input": [
+            0,
+            3,
+            5
+          ],
+          "observed": [
+            0.0,
+            3,
+            4.0
+          ],
+          "scalar_program": [
+            "max",
+            0.0,
+            [
+              "min",
+              "n",
+              "x"
+            ]
+          ],
+          "native_expression_sha256": "3db6cbd93c49db43b4ef970d652d52aec567ba9331fdab84f51bcba50f802188"
+        }
+      ]
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "quantity": "Maximum reserve mobilization rate",
+      "value": 7.0,
+      "unit": "MWh per modeled hour",
+      "classification": "hard_gate",
+      "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Installed unit ratings, telemetry, dispatch duration and electrical operating constraints at a matched site.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "source_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 21,
+          "last_line": 29,
+          "exact_line_bytes_sha256": "b229994992a2df602652e281fe3b37a7a15265e223936219b3bf7d7e29786049"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 41,
+          "last_line": 41,
+          "exact_line_bytes_sha256": "b41de64e3715e384a51f2f3c4c268ef0dd4d35a0bc4fee49151468b11bb8f16d"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 97,
+          "exact_line_bytes_sha256": "fed8c58c17d0f347da69777a8da7603e036bfb92123d9639d4e22d8043aac46f"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "632d7f377b17333630d746ed24ede6c5148847ba2d31d47b8c4efc335e73f952"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 98,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "07ff97cf3396f02851639fcff2c7cd0c7525f1194e6c1b97b19ee7892eb14113"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+        "line": 41,
+        "column": 76
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 98,
+          "column": 7,
+          "mode": "value",
+          "interpretation": "Requested mobilization at sufficient stock → excessive",
+          "input": [
+            6,
+            7,
+            7.000000001,
+            7.0000001
+          ],
+          "observed": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "scalar_program": [
+            "gt",
+            "x",
+            [
+              "add",
+              "n",
+              1e-08
+            ]
+          ],
+          "native_expression_sha256": "f0a6e3b0f8c13f46272fb085cbbdbbe79e951a3230959d15a1117bf6db259b64"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 97,
+          "column": 10,
+          "mode": "value",
+          "interpretation": "Available stock → maximum mobilization",
+          "input": [
+            0,
+            6,
+            8
+          ],
+          "observed": [
+            0.0,
+            6,
+            7.0
+          ],
+          "scalar_program": [
+            "max",
+            0.0,
+            [
+              "min",
+              "n",
+              "x"
+            ]
+          ],
+          "native_expression_sha256": "3db6cbd93c49db43b4ef970d652d52aec567ba9331fdab84f51bcba50f802188"
+        }
+      ]
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "quantity": "Maximum reserve mobilization rate",
+      "value": 35.0,
+      "unit": "m³ per modeled hour",
+      "classification": "hard_gate",
+      "applicability": "Named native nominal profile. Available stock also limits the action. Over-limit requests raise an error with a 1e-8 numerical allowance. The reduced-rate probe changes the profile.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Pump curves, pressure/demand traces and stored-volume accessibility on a matched network.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "source_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 21,
+          "last_line": 29,
+          "exact_line_bytes_sha256": "b229994992a2df602652e281fe3b37a7a15265e223936219b3bf7d7e29786049"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 42,
+          "last_line": 42,
+          "exact_line_bytes_sha256": "fca3034d0f9941551e2f7a28ba166bd3f2b6442026a840debcb0ac7b9bca65fa"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 97,
+          "exact_line_bytes_sha256": "fed8c58c17d0f347da69777a8da7603e036bfb92123d9639d4e22d8043aac46f"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 97,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "632d7f377b17333630d746ed24ede6c5148847ba2d31d47b8c4efc335e73f952"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "first_line": 98,
+          "last_line": 98,
+          "exact_line_bytes_sha256": "07ff97cf3396f02851639fcff2c7cd0c7525f1194e6c1b97b19ee7892eb14113"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+        "line": 42,
+        "column": 73
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 98,
+          "column": 7,
+          "mode": "value",
+          "interpretation": "Requested mobilization at sufficient stock → excessive",
+          "input": [
+            34,
+            35,
+            35.000000001,
+            35.0000001
+          ],
+          "observed": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "scalar_program": [
+            "gt",
+            "x",
+            [
+              "add",
+              "n",
+              1e-08
+            ]
+          ],
+          "native_expression_sha256": "f0a6e3b0f8c13f46272fb085cbbdbbe79e951a3230959d15a1117bf6db259b64"
+        },
+        {
+          "member": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+          "line": 97,
+          "column": 10,
+          "mode": "value",
+          "interpretation": "Available stock → maximum mobilization",
+          "input": [
+            0,
+            34,
+            36
+          ],
+          "observed": [
+            0.0,
+            34,
+            35.0
+          ],
+          "scalar_program": [
+            "max",
+            0.0,
+            [
+              "min",
+              "n",
+              "x"
+            ]
+          ],
+          "native_expression_sha256": "3db6cbd93c49db43b4ef970d652d52aec567ba9331fdab84f51bcba50f802188"
+        }
+      ]
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "quantity": "Base reservoir storage ceiling",
+      "value": 500.0,
+      "unit": "10⁸ m³",
+      "classification": "hard_clamp",
+      "applicability": "Native annual Nile reservoir with zero storage addition. Surplus at settlement becomes spill. Additional installed storage changes the ceiling.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Reservoir-specific storage/elevation curve, hydraulic datum, inflows, release obligations and operating period.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "source_archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+      "registered_kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+          "first_line": 19,
+          "last_line": 19,
+          "exact_line_bytes_sha256": "845d94356d2e673c68f68179c3a6d6ac974d69feb838f8dd7cb64db71e48a64f"
+        },
+        {
+          "member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+          "first_line": 109,
+          "last_line": 111,
+          "exact_line_bytes_sha256": "4d0669c1d16848903e3853e112daaaadba42b57880f455834b636c55b85cee95"
+        },
+        {
+          "member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+          "first_line": 110,
+          "last_line": 110,
+          "exact_line_bytes_sha256": "92c44487d39f91e733a90ec1454e05da9d4eac5ce532393d9b54b9885afc9386"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+        "line": 19,
+        "column": 12
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+          "line": 110,
+          "column": 14,
+          "mode": "value",
+          "interpretation": "Residual water before settlement → stored volume at zero storage addition",
+          "input": [
+            499,
+            500,
+            501
+          ],
+          "observed": [
+            499,
+            500.0,
+            500.0
+          ],
+          "scalar_program": [
+            "min",
+            "n",
+            "x"
+          ],
+          "native_expression_sha256": "25ea34a03ce6472042419abcf08231178b579291145723c0e30fc68093649a6b"
+        }
+      ]
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "quantity": "Historic-recipe strength allowance above target",
+      "value": 3,
+      "unit": "MPa",
+      "classification": "qualification_threshold",
+      "applicability": "Historical selection requires measured strength at least target plus three and a separate physical screen. Cases use 35 and 40 MPa targets. Field durability/workability remain outside this selection.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Matched mixes, strength test protocol, material variability, field workability and durability qualification.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "source_archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "registered_kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+          "first_line": 224,
+          "last_line": 224,
+          "exact_line_bytes_sha256": "8c30f08a869712527b56ec7c235a978a8ca3a0a4197d0c16c465b032ac70bb65"
+        },
+        {
+          "member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+          "first_line": 224,
+          "last_line": 226,
+          "exact_line_bytes_sha256": "d305a525e7686ed9a7fb9119affd44f9ac89585921fb809f13992564cb5049bf"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Materials_Design_v7/materials_engine.py": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+        "line": 224,
+        "column": 125
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+          "line": 224,
+          "column": 86,
+          "mode": "value",
+          "interpretation": "Measured MPa → clears strength component for target 35 MPa",
+          "input": [
+            37.9,
+            38,
+            38.1
+          ],
+          "observed": [
+            false,
+            true,
+            true
+          ],
+          "scalar_program": [
+            "ge",
+            "x",
+            [
+              "add",
+              35,
+              3
+            ]
+          ],
+          "native_expression_sha256": "c380039f8548a4228116837229b6cff8e80fc48ba8038d76cd8d3956824b59cc"
+        },
+        {
+          "member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+          "line": 224,
+          "column": 86,
+          "mode": "value",
+          "interpretation": "Measured MPa → clears strength component for target 40 MPa",
+          "input": [
+            42.9,
+            43,
+            43.1
+          ],
+          "observed": [
+            false,
+            true,
+            true
+          ],
+          "scalar_program": [
+            "ge",
+            "x",
+            [
+              "add",
+              40,
+              3
+            ]
+          ],
+          "native_expression_sha256": "c380039f8548a4228116837229b6cff8e80fc48ba8038d76cd8d3956824b59cc"
+        }
+      ]
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "quantity": "Maximum available ward beds",
+      "value": 122.0,
+      "unit": "modeled ward beds",
+      "classification": "hard_clamp",
+      "applicability": "Staffing can reduce available ward capacity. New ward placement consumes the remaining staffed capacity. Already occupied beds may produce reported unsafe excess.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Actual ward inventory, nurse skill mix, staffing by shift, occupancy and independently accepted placement requirements.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "source_archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "registered_kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+          "first_line": 231,
+          "last_line": 231,
+          "exact_line_bytes_sha256": "bdee17c1d9e19161706ce3cf64227092c4c92e19b529f341ceb665883ee4ba1b"
+        },
+        {
+          "member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+          "first_line": 231,
+          "last_line": 238,
+          "exact_line_bytes_sha256": "5362c339600c0a5653ccc2b57de74d989de2721c6cb44f386d33f99b8648bc3d"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+        "line": 231,
+        "column": 21
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+          "line": 231,
+          "column": 17,
+          "mode": "value",
+          "interpretation": "Staff-supported bed count → calculated ward capacity",
+          "input": [
+            121,
+            122,
+            123
+          ],
+          "observed": [
+            121,
+            122.0,
+            122.0
+          ],
+          "scalar_program": [
+            "min",
+            122.0,
+            "x"
+          ],
+          "native_expression_sha256": "34b4e21cfaeb1f0eeba8bba22482dbfd7842f51d72248cca57a51dbbaf9054a1"
+        }
+      ]
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "quantity": "First modeled destination's offload slots",
+      "value": 3,
+      "unit": "concurrent offload slots",
+      "classification": "finite_pool",
+      "applicability": "Troy Regional modeled destination. Offloads queue for the earliest available slot. The source describes this as a downstream-capacity assumption. Live hospital census remains unknown.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Verified offload bay availability, occupancy, staffing and concurrent-service records at the specific facility.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "source_archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+      "registered_kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine.py",
+          "first_line": 23,
+          "last_line": 25,
+          "exact_line_bytes_sha256": "8194d2445d67c327b439dc7b2eb3f40054921c1cd7823bf76124fb6ceec391a7"
+        },
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine.py",
+          "first_line": 25,
+          "last_line": 25,
+          "exact_line_bytes_sha256": "9c0b22e77d7ef3bc7d0d8c3ec69f3abfecaad39606a25308f4bfc260cfcd9f0c"
+        },
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+          "first_line": 18,
+          "last_line": 18,
+          "exact_line_bytes_sha256": "8523c0d29f3506bdd3187177aa084c7a68645aa7dd359e7594f6eb8471cdc449"
+        },
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+          "first_line": 56,
+          "last_line": 56,
+          "exact_line_bytes_sha256": "13e1e3e6462dca5e4987183a9a96715485199fdfe1418bfeb70472e2f23e6812"
+        },
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+          "first_line": 56,
+          "last_line": 59,
+          "exact_line_bytes_sha256": "38f8dd6ee2d8532fe9b055996d26db158688638e63ddda8329116ff1eb5310d7"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine.py": "1aac948409ca28309f0cbacc001a8f01d3aa8c1ca311d96e6e3a64842d76ef4f",
+        "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine.py",
+        "line": 25,
+        "column": 41
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+          "line": 56,
+          "column": 25,
+          "mode": "index_in_range",
+          "interpretation": "Zero-based slot index → within destination pool",
+          "input": [
+            2,
+            3,
+            4
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "range",
+            "n"
+          ],
+          "native_expression_sha256": "f88425c998aa6dcda8b2ef393a32448d2705de3fd363eeb384ae2dccb365bf5b"
+        }
+      ]
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "quantity": "Administrative review backlog depletion",
+      "value": 1.4,
+      "unit": "review-work units per region per modeled day",
+      "classification": "hard_clamp",
+      "applicability": "Administrative accounting step reduces accumulated review work by 7/5 and floors the result at zero. Counts are model workload units. No field staffing measurement enters this expression.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Administrative review records with independently timed completion and validated local workload-unit definition.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "source_archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+      "registered_kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+          "first_line": 252,
+          "last_line": 252,
+          "exact_line_bytes_sha256": "10e8c5082e842b3ced6d3c6eb0749d4912130b910c71a205c9819c071aed36df"
+        },
+        {
+          "member": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+          "first_line": 261,
+          "last_line": 261,
+          "exact_line_bytes_sha256": "05395d34a9abe620e047c87d64d669a7146272fe888ab3e21fdb673273a0c07f"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+        "line": 252,
+        "column": 45
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+          "line": 252,
+          "column": 20,
+          "mode": "value",
+          "interpretation": "Administrative work before daily accounting → residual review work",
+          "input": [
+            0.4,
+            1.4,
+            2.4
+          ],
+          "observed": [
+            0,
+            0,
+            1.0
+          ],
+          "scalar_program": [
+            "max",
+            0,
+            [
+              "sub",
+              "x",
+              [
+                "div",
+                7,
+                5.0
+              ]
+            ]
+          ],
+          "native_expression_sha256": "5d6e19eab57304f1c83a19b32a32854def0757945f46ce42b7258df280fdb751"
+        }
+      ]
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "quantity": "Courier dispatch pool",
+      "value": 4,
+      "unit": "courier availability slots",
+      "classification": "finite_pool",
+      "applicability": "Routine synthetic orders share four modeled courier clocks. The scheduler selects an available courier from that fixed pool. No medication decision is evaluated.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Audited courier roster, real delivery/availability windows and validated ordinary-order demand.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "source_archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+      "registered_kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+          "first_line": 291,
+          "last_line": 291,
+          "exact_line_bytes_sha256": "df10c6f9b00c6625bd7d9ada943e88f116c4b6dde481ada517a00ec68ee9a5d0"
+        },
+        {
+          "member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+          "first_line": 479,
+          "last_line": 479,
+          "exact_line_bytes_sha256": "444497c1cefc73e172433db620dde05b91d428590a2633aee663f25f04e28a51"
+        },
+        {
+          "member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+          "first_line": 479,
+          "last_line": 480,
+          "exact_line_bytes_sha256": "45d0f16c221f63181d9736ec29a47f408f7565f2b8fc830218aa678f7d0ae8db"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+        "line": 479,
+        "column": 17
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+          "line": 479,
+          "column": 11,
+          "mode": "index_in_range",
+          "interpretation": "Zero-based courier index → within courier pool",
+          "input": [
+            3,
+            4,
+            5
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "range",
+            4
+          ],
+          "native_expression_sha256": "ae12ac9cb1186f0f0dd35f8fc955ef67627231d3e4424f86e0fad9fb338038b9"
+        }
+      ]
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "quantity": "Productive weekly time per staff FTE",
+      "value": 32.0,
+      "unit": "productive hours per FTE-week",
+      "classification": "resource_budget",
+      "applicability": "Reference weekly nurse budget is 6 FTE × 32 h = 192 h at capacity multiplier one. The native endpoint checks accumulated workload with a 1e-7 rounding tolerance.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Paid and productive roster-hours by role, contracted FTE basis and observed workload over matched weeks.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "source_archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+      "registered_kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "first_line": 21,
+          "last_line": 22,
+          "exact_line_bytes_sha256": "613b5d89d17b428abb5ec106ee8fac09f616ab2afb54058656535c3711f171a6"
+        },
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "first_line": 22,
+          "last_line": 22,
+          "exact_line_bytes_sha256": "0f4f5779fd05b822398a51371e0aabfd2da1e41f048939d0771933edc8817a9e"
+        },
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "first_line": 155,
+          "last_line": 156,
+          "exact_line_bytes_sha256": "3b4e8b8c2ba2dd7c944a08fc49db352594c8d5597dc77b144bfe5d1b8f2fe913"
+        },
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "first_line": 156,
+          "last_line": 156,
+          "exact_line_bytes_sha256": "aafb9c0be1ddadaebc5852beb1b9fadaaaea0cc4d0f7fdc78f1313eaddd411ed"
+        },
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "first_line": 375,
+          "last_line": 375,
+          "exact_line_bytes_sha256": "4646f6df7445ede655742c8d394d0fd662a3961b66d1d61987f113ce3ed39939"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+        "line": 22,
+        "column": 72
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+          "line": 156,
+          "column": 8,
+          "mode": "value",
+          "interpretation": "Capacity multiplier → modeled productive nurse-hours in one week",
+          "input": [
+            0,
+            1,
+            1.25
+          ],
+          "observed": [
+            0.0,
+            192.0,
+            240.0
+          ],
+          "scalar_program": [
+            "mul",
+            [
+              "mul",
+              6,
+              "n"
+            ],
+            "x"
+          ],
+          "native_expression_sha256": "a21e11b65c582c7c1bfbb3dfa1093f26a896e11a49d459698afb6ca46aea8df8"
+        }
+      ]
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "quantity": "Operating room pool per center",
+      "value": 2,
+      "unit": "rooms per modeled center",
+      "classification": "finite_pool",
+      "applicability": "Each of eight centers receives two scheduler resources for operating rooms, stored as independent interval-booking lists. This tests resource cardinality only.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Center-specific staffed room rosters, booking/occupancy calendars and matched logistics workload.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "source_archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+      "registered_kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "first_line": 33,
+          "last_line": 33,
+          "exact_line_bytes_sha256": "110a77479c90ef79a243e63dc8022ec6d019c874f38686f1b5091e970fd27e6f"
+        },
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "first_line": 235,
+          "last_line": 242,
+          "exact_line_bytes_sha256": "ad87ea6c67389132a6990fd8f8ddfa3cf8918a1acc93ff7b72d86f0e996d2867"
+        },
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "first_line": 236,
+          "last_line": 236,
+          "exact_line_bytes_sha256": "1b529ef4de7a036f9ca053ec3aea94022630ec82db2654643abf2dfc13f08a54"
+        },
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "first_line": 250,
+          "last_line": 253,
+          "exact_line_bytes_sha256": "1a7e6bf3604c923075ac585a7a22f281182abaa4e06a4f5d07bb1d5e460bd685"
+        },
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "first_line": 289,
+          "last_line": 289,
+          "exact_line_bytes_sha256": "a91c9acc6fd21a94e002a89354792c6d520fc206a4b5ca90f4e6835a4550e7a3"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+        "line": 289,
+        "column": 26
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+          "line": 236,
+          "column": 35,
+          "mode": "index_in_range",
+          "interpretation": "Zero-based booking-list index → within center room pool",
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "range",
+            "n"
+          ],
+          "native_expression_sha256": "dd50a045c0899ea367f967958ee39c834dca688395a0b1fc478f50c414762898"
+        }
+      ]
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "quantity": "Directional intertie dispatch rating",
+      "value": 10.0,
+      "unit": "GW per modeled HVDC link and directional variable",
+      "classification": "hard_gate",
+      "applicability": "Each modeled HVDC link has this nameplate. The optimization bounds each nonnegative directional decision by the rating. Nodal feasibility requires a separate network test.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Rated intertie equipment, directional constraints, topology and an independently validated network operating point.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "source_archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+      "registered_kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+          "first_line": 33,
+          "last_line": 33,
+          "exact_line_bytes_sha256": "a9b06f54c7dd0959e87f73b18e29f71a8908f36d6336721341f2146915721af8"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+          "first_line": 255,
+          "last_line": 257,
+          "exact_line_bytes_sha256": "ed952a6a0e9eb1e98f1a8772680cc72edfbeb4d7c4e234490c63b6befe1d12ac"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+          "first_line": 351,
+          "last_line": 351,
+          "exact_line_bytes_sha256": "9144bba7ba53facb3306fae09ad3d2180e8fd1085bc427dc9a91a43b8b33ee33"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+          "first_line": 351,
+          "last_line": 352,
+          "exact_line_bytes_sha256": "6093e8eee4a03d4d2132d9e1374d42c6002ab40e6ccc8712b39f54605a6b187e"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+        "line": 33,
+        "column": 17
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+          "line": 351,
+          "column": 43,
+          "mode": "closed_interval",
+          "interpretation": "Directional GW → within the individual linear program variable bound",
+          "input": [
+            -0.1,
+            9.9,
+            10,
+            10.1
+          ],
+          "observed": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "scalar_program": [
+            "interval",
+            0,
+            "n"
+          ],
+          "native_expression_sha256": "96bbfa83a550089a97bc09bf2f248530bedafdd46f40705384754837f56b0a7b"
+        }
+      ]
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "quantity": "UPS discharge limit",
+      "value": 325.0,
+      "unit": "kW site discharge power",
+      "classification": "hard_clamp",
+      "applicability": "Active compiled simulation core takes the minimum of unmet power, energy available per step and the power limit. Controls supply 1,000 kW of energy-limited capability.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "UPS/inverter nameplate, usable battery energy, measured load step, protection settings and discharge test.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "source_archive_sha256": "0b077d491ea33b5c3be11b72d207494078b5f3a0c779181035aed14100c57bb2",
+      "registered_kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/datacenter_engine.py",
+          "first_line": 148,
+          "last_line": 148,
+          "exact_line_bytes_sha256": "d0e910be0b514f9408af901315b5650ade03315a333a05ff82479935f4d5764a"
+        },
+        {
+          "member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/datacenter_engine.py",
+          "first_line": 205,
+          "last_line": 207,
+          "exact_line_bytes_sha256": "6fc0e6a419b2a1df7f8f92d306f2c182ec578b7c5516f3f7c6117973eb8740d4"
+        },
+        {
+          "member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/fastcore.py",
+          "first_line": 159,
+          "last_line": 159,
+          "exact_line_bytes_sha256": "53ee5a7a57e39c47530ae3c0ea967b4220e51397450c96276a93e22b6589cf60"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_DataCenter_DEV0041_v1_2/datacenter_engine.py": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+        "BCSO_UBSRL_DataCenter_DEV0041_v1_2/fastcore.py": "3e3dd0c3f8562c937c8bd88fa4e159fc0eb65298f34795fef202ae2f0d95eda5"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/fastcore.py",
+        "line": 159,
+        "column": 71
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/fastcore.py",
+          "line": 159,
+          "column": 26,
+          "mode": "value",
+          "interpretation": "Positive facility power shortfall in kW → UPS discharge kW",
+          "input": [
+            324,
+            325,
+            326
+          ],
+          "observed": [
+            324,
+            325,
+            325.0
+          ],
+          "scalar_program": [
+            "min",
+            "x",
+            1000,
+            325.0
+          ],
+          "native_expression_sha256": "6769d35a532466c0931929d8740790c8f81d28718937261820d0255182e65ceb"
+        }
+      ]
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "quantity": "Minimum nominal state of charge",
+      "value": 0.1,
+      "unit": "fraction of nominal charge",
+      "classification": "qualification_threshold",
+      "applicability": "The low-side numerical violation check has a 0.002 tolerance below the 0.10 nominal floor. Normal dispatch adds the configured reserve to the nominal floor. The replay isolates the violation check.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Cell data, battery-management thresholds, SOC measurement uncertainty and independently qualified reserve requirements.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "source_archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+      "registered_kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+          "first_line": 35,
+          "last_line": 35,
+          "exact_line_bytes_sha256": "ef8682de93cb99a11879d9ef0f08c775461d8343fd028cb3cb820693c98629dc"
+        },
+        {
+          "member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+          "first_line": 185,
+          "last_line": 185,
+          "exact_line_bytes_sha256": "87bdf9a4fc846c65789174106f7b5f5fad3db2a7d6045b5d34b233815a7e3370"
+        },
+        {
+          "member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+          "first_line": 236,
+          "last_line": 236,
+          "exact_line_bytes_sha256": "f183dca1771c05314fcfa33e78ccbd0ddc869edee15baaf0e9ab16c184f0fd77"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+        "line": 35,
+        "column": 8
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+          "line": 236,
+          "column": 26,
+          "mode": "value",
+          "interpretation": "State-of-charge fraction → violation of low-side numerical threshold",
+          "input": [
+            0.0979,
+            0.098,
+            0.0981
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "lt",
+            "x",
+            [
+              "sub",
+              "n",
+              0.002
+            ]
+          ],
+          "native_expression_sha256": "f90b64b9bd0c932e3df6810cc32138a8e9b02336d6bd10a7bf5ba8f82bc2ce5f"
+        }
+      ]
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "quantity": "Installed EUV processing tools",
+      "value": 6,
+      "unit": "modeled EUV tools",
+      "classification": "resource_endowment",
+      "applicability": "Six EUV tools enter the installed processing calculation. At the declared 230 wafer-passes per tool-hour the installed nameplate is 33,120 wafer-passes/day before scheduling, visits and yield.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Installed tools, product route/visit count, measured wafer-pass rate, downtime and yield.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "source_archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+      "registered_kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "witnesses": [
+        {
+          "member": "build_semiconductor.py",
+          "first_line": 26,
+          "last_line": 26,
+          "exact_line_bytes_sha256": "ff1e0062f0b87bdb97a10de892d302bf8084d667c3c1dff936ad56b5692213c6"
+        },
+        {
+          "member": "build_semiconductor.py",
+          "first_line": 128,
+          "last_line": 131,
+          "exact_line_bytes_sha256": "3e7102da327278ed648b8c8147a653b28ea04aaaea291f0f719b5b733a022ab4"
+        },
+        {
+          "member": "build_semiconductor.py",
+          "first_line": 154,
+          "last_line": 154,
+          "exact_line_bytes_sha256": "f760354f3055cbe87ad83b8fba182ae3f6bbcda37ba10d55fac188a2e187c238"
+        },
+        {
+          "member": "build_semiconductor.py",
+          "first_line": 154,
+          "last_line": 157,
+          "exact_line_bytes_sha256": "51e979a0fbc68570a29e69a5514946b579607dccc302d898d489c8e68eac938e"
+        },
+        {
+          "member": "build_semiconductor.py",
+          "first_line": 309,
+          "last_line": 309,
+          "exact_line_bytes_sha256": "8e2d68e1287931f59c0be832c9c8c542be529028d590ad8622b0c57b2cdaba33"
+        }
+      ],
+      "source_member_sha256": {
+        "build_semiconductor.py": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9"
+      },
+      "declaration": {
+        "member": "build_semiconductor.py",
+        "line": 26,
+        "column": 73
+      },
+      "controls": [
+        {
+          "member": "build_semiconductor.py",
+          "line": 154,
+          "column": 24,
+          "mode": "value",
+          "interpretation": "Wafer-passes per EUV tool-hour → installed wafer-passes/day with six tools",
+          "input": [
+            0,
+            230,
+            231
+          ],
+          "observed": [
+            0,
+            33120,
+            33264
+          ],
+          "scalar_program": [
+            "mul",
+            [
+              "mul",
+              "n",
+              "x"
+            ],
+            24
+          ],
+          "native_expression_sha256": "d2080894c9ef17651b8fd1ef5015df3cd87d2e4d0c80f951e1dec41d2483b017"
+        }
+      ]
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "quantity": "Manufacturing station pool per stage",
+      "value": 2,
+      "unit": "station instances per modeled process stage",
+      "classification": "finite_pool",
+      "applicability": "Each process stage creates two station ready-time entries. Zero-based indices test the source range used at scheduler initialization.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Installed station roster, shift calendar, cycle-time distributions, queueing and production/yield measurements.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "source_archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+      "registered_kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+          "first_line": 106,
+          "last_line": 108,
+          "exact_line_bytes_sha256": "ea0dfaf61921ea050b1895f9d589c6670a0b3bc2095741c0c3b1c63c8db8469d"
+        },
+        {
+          "member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+          "first_line": 188,
+          "last_line": 188,
+          "exact_line_bytes_sha256": "c20f12d0b3a5aa953e9c7e9340dc40952814a31c990b52035e439a8469917cf3"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+        "line": 188,
+        "column": 66
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+          "line": 188,
+          "column": 60,
+          "mode": "index_in_range",
+          "interpretation": "Zero-based station index → within a single scheduler stage",
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "range",
+            2
+          ],
+          "native_expression_sha256": "b9058450facd2a894ad7d62db84ef68927abe3ab12ed376a9d83992d8f072f8e"
+        }
+      ]
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "quantity": "Nominal electrical power ceiling",
+      "value": 6.1,
+      "unit": "kW",
+      "classification": "resource_budget",
+      "applicability": "Nominal unfailed power header. Available power after base load floors at zero. The model uses other ceilings when the header state or rationing scenario changes.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Certified power envelope, actual loads and measured power-bus behavior over the operating scenario.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "source_archive_sha256": "62cd2b6613d6f7895e8de37c975c8fe5850a14ecf1967170c54fc5d0f0a40f30",
+      "registered_kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "witnesses": [
+        {
+          "member": "spacecraft_engine.py",
+          "first_line": 191,
+          "last_line": 191,
+          "exact_line_bytes_sha256": "df028d314417d462ae1c9f5bf9a025419fd62898fbaabcd829a273e7f21f655e"
+        },
+        {
+          "member": "spacecraft_engine.py",
+          "first_line": 297,
+          "last_line": 301,
+          "exact_line_bytes_sha256": "0ecc6c1d6c8b2cb7596a27871639238cdab4f6f6ec2eab6a8a9274ad6c0f462d"
+        },
+        {
+          "member": "spacecraft_engine.py",
+          "first_line": 315,
+          "last_line": 315,
+          "exact_line_bytes_sha256": "7ee679fcbf10cefdc0f5e355a53dd2d7b2f9eeac9f51d37e18f648298096ee0b"
+        }
+      ],
+      "source_member_sha256": {
+        "spacecraft_engine.py": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6"
+      },
+      "declaration": {
+        "member": "spacecraft_engine.py",
+        "line": 191,
+        "column": 58
+      },
+      "controls": [
+        {
+          "member": "spacecraft_engine.py",
+          "line": 315,
+          "column": 13,
+          "mode": "value",
+          "interpretation": "Nominal base load kW → kW remaining for additional loads",
+          "input": [
+            6,
+            6.1,
+            6.2
+          ],
+          "observed": [
+            0.09999999999999964,
+            0.0,
+            0.0
+          ],
+          "scalar_program": [
+            "max",
+            0.0,
+            [
+              "sub",
+              "n",
+              "x"
+            ]
+          ],
+          "native_expression_sha256": "60e7f19884bd4c0b863999b06a61675facbea0d2962843083aadd72490050714"
+        }
+      ]
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "quantity": "Baseline maintenance bays per site",
+      "value": 2,
+      "unit": "concurrent maintenance bays per site",
+      "classification": "finite_pool",
+      "applicability": "Baseline layout gives each of six sites two bays. Job allocation skips a site when all bays are used. Staff, rigs and facility state impose additional conditions.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Qualified bays, local maintenance staff and equipment availability for the matched maintenance type/period.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "source_archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+      "registered_kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+          "first_line": 170,
+          "last_line": 170,
+          "exact_line_bytes_sha256": "b1f5758e3bfdc8f354909de86f6682d0de17f5447fda89dfc17c4bbabd7866bc"
+        },
+        {
+          "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+          "first_line": 274,
+          "last_line": 278,
+          "exact_line_bytes_sha256": "6d64a109753685313022df7561ed8f47eceaa9260b4c1139a460510fab1c7e26"
+        },
+        {
+          "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+          "first_line": 383,
+          "last_line": 383,
+          "exact_line_bytes_sha256": "771860e69cc96de9c80f1b4c8096e6aa58ba2eebb5d6ec78788a7eb385ce9bed"
+        },
+        {
+          "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+          "first_line": 383,
+          "last_line": 386,
+          "exact_line_bytes_sha256": "cd33c51166d6d3e5e638897538cbb549e8b5f979d7d5c4d315ea6f46b7909abb"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+        "line": 170,
+        "column": 68
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+          "line": 383,
+          "column": 29,
+          "mode": "value",
+          "interpretation": "Bays already occupied → no additional bay available at this site",
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "observed": [
+            false,
+            true,
+            true
+          ],
+          "scalar_program": [
+            "le",
+            "n",
+            "x"
+          ],
+          "native_expression_sha256": "e6700f50ffd98bb4ee9f7dd9234b02c65d89d41ad214265f730875e580704439"
+        }
+      ]
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "quantity": "Road-widening candidate lane limit",
+      "value": 4,
+      "unit": "native lanes per modeled edge",
+      "classification": "hard_gate",
+      "applicability": "The lane-addition candidate filter excludes links already at four lanes. The separate lane-kilometre budget can also rule out widening. This is a design-search condition.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Actual road geometry, lane definitions, rights-of-way and applicable construction/design constraints.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "source_archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+      "registered_kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+          "first_line": 78,
+          "last_line": 85,
+          "exact_line_bytes_sha256": "ae506a4feb4777fe8a71e3878373addbafa05366fad4691459726c6dbe0bd000"
+        },
+        {
+          "member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+          "first_line": 95,
+          "last_line": 95,
+          "exact_line_bytes_sha256": "468378b23b067dc674a0c81f9072eb7e8a3924fc4f4f9ad16867c78b62dd6656"
+        },
+        {
+          "member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+          "first_line": 438,
+          "last_line": 438,
+          "exact_line_bytes_sha256": "8846be22864633e6854ce8ed0cef0a21621c070f3c62ca07f14b84b9fb79e025"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+        "line": 95,
+        "column": 41
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+          "line": 95,
+          "column": 32,
+          "mode": "value",
+          "interpretation": "Existing edge lane count → eligible for a lane addition on this single condition",
+          "input": [
+            3,
+            4,
+            5
+          ],
+          "observed": [
+            true,
+            false,
+            false
+          ],
+          "scalar_program": [
+            "lt",
+            "x",
+            4
+          ],
+          "native_expression_sha256": "5f17adda1570cfa11c66e0afc4acc5d797b5d007edb37c797ffa0dffc2bb87b6"
+        }
+      ]
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "quantity": "Daily crew-start ceiling",
+      "value": 265,
+      "unit": "train-link dispatches per modeled day",
+      "classification": "hard_clamp",
+      "applicability": "Dispatch is limited by the smaller of 265 crew starts and trainsets available after in-transit commitments.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Crew duty limits, actual available trainsets, network timetables and observed link dispatches per day.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "source_archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+      "registered_kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "first_line": 23,
+          "last_line": 23,
+          "exact_line_bytes_sha256": "85667ec4bf73421db53a432a7f4f306f75ebd798844517327246ae909ee9aa2c"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "first_line": 23,
+          "last_line": 25,
+          "exact_line_bytes_sha256": "957fba56e987a91c461d7f90773e02413405550d1534dfd790a71919229f1414"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "first_line": 243,
+          "last_line": 244,
+          "exact_line_bytes_sha256": "e8da985a3a45d3cd839540bae6677b6612718e2cf579531eb7df76063632d771"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "first_line": 244,
+          "last_line": 244,
+          "exact_line_bytes_sha256": "464fe8da1ef47820325e5f67a2a982b929a00c486076bbfcfea3b87968900457"
+        },
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "first_line": 286,
+          "last_line": 286,
+          "exact_line_bytes_sha256": "ab67bc3c0427544fba729a99790699aca58d4851f2c6239391daa50d97acf238"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+        "line": 23,
+        "column": 12
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+          "line": 244,
+          "column": 23,
+          "mode": "value",
+          "interpretation": "Available trainsets → maximum dispatch starts for the day",
+          "input": [
+            264,
+            265,
+            266
+          ],
+          "observed": [
+            264,
+            265,
+            265
+          ],
+          "scalar_program": [
+            "min",
+            "n",
+            "x"
+          ],
+          "native_expression_sha256": "c5a24c50a726e09a7d2d629be03910098988272b108e4a39dfeeb1494ca13251"
+        }
+      ]
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "quantity": "Port reserve activation threshold",
+      "value": 0.15,
+      "unit": "fraction of native reserve state",
+      "classification": "qualification_threshold",
+      "applicability": "Under the stressed branch of the enabled reserve policy, mobilization requires a state strictly above 0.15. Per-step draw is also capped at 0.09.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Physical reserve units, dispatch rationale and measured depletion/recharge behavior for the named port.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "source_archive_sha256": "c58d3febf5501ce440c3e4e1e477efc475a8d62ec204da795000de2abda35dd1",
+      "registered_kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+          "first_line": 262,
+          "last_line": 267,
+          "exact_line_bytes_sha256": "19f85fa424a19b88056be296ce120443b1e1414e89fe375a91f71c77fc5edeed"
+        },
+        {
+          "member": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+          "first_line": 264,
+          "last_line": 264,
+          "exact_line_bytes_sha256": "0c68d9055dbc8d9c1824462d6d8139a9b362018ec59dc88b570f6bcefd86b922"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+        "line": 264,
+        "column": 42
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+          "line": 264,
+          "column": 28,
+          "mode": "value",
+          "interpretation": "Reserve fraction → activation threshold met given the stressed branch",
+          "input": [
+            0.149,
+            0.15,
+            0.151
+          ],
+          "observed": [
+            false,
+            false,
+            true
+          ],
+          "scalar_program": [
+            "gt",
+            "x",
+            0.15
+          ],
+          "native_expression_sha256": "b74ad5a1cd396da045c3fedfe39173d8d691c901caffd8d43ae751683bb0b20f"
+        }
+      ]
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "quantity": "Default freight packet limit",
+      "value": 95.0,
+      "unit": "container-equivalent TEU per planned packet",
+      "classification": "hard_clamp",
+      "applicability": "Default build_config packet limit. Origin excess and destination need also limit each planned packet. Explicit configuration values supersede the default.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Consignment limits, handling contracts, actual route capacity and measurement of TEU per shipment.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "source_archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+      "registered_kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+          "first_line": 64,
+          "last_line": 64,
+          "exact_line_bytes_sha256": "066074e5cd81b223cb6535a464fbb142f4c1241dd423699a291e0b639611279c"
+        },
+        {
+          "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+          "first_line": 78,
+          "last_line": 78,
+          "exact_line_bytes_sha256": "1fbec9462850d0eb855920a2016f4b765535ab9a8e61d8ad41bbf76a525acee7"
+        },
+        {
+          "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+          "first_line": 200,
+          "last_line": 204,
+          "exact_line_bytes_sha256": "4aaccdc9de921ccc003c3a889973fb2656cf6091bf25050d93d1702b307257d9"
+        },
+        {
+          "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+          "first_line": 202,
+          "last_line": 202,
+          "exact_line_bytes_sha256": "b5f1c31b0107e5ec6bf692503c7808c4b6acd06229be39f8edd4da2c7a8a7715"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+        "line": 64,
+        "column": 101
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+          "line": 202,
+          "column": 10,
+          "mode": "value",
+          "interpretation": "Packet need in TEU with 1,000 available → proposed packet size in TEU",
+          "input": [
+            94,
+            95,
+            96
+          ],
+          "observed": [
+            94,
+            95,
+            95.0
+          ],
+          "scalar_program": [
+            "min",
+            "x",
+            1000,
+            "n"
+          ],
+          "native_expression_sha256": "8c2d01fc5d1208a4106b9d3579425560154fddf12eab682a91c8cc65c36c245e"
+        }
+      ]
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "quantity": "Hourly effluent TSS goal",
+      "value": 15.0,
+      "unit": "mg/L hourly modeled effluent",
+      "classification": "qualification_threshold",
+      "applicability": "One conjunct of the native hourly multipollutant compliance flag. The Blue Plains 6.1 mg/L permitted monthly daily-composite endpoint is evaluated separately.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Validated site mapping, compatible sample definitions and a complete matched calendar-month facility trace.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "source_archive_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+      "registered_kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+          "first_line": 19,
+          "last_line": 19,
+          "exact_line_bytes_sha256": "cb19506d66be31ee23ac28b43d61781c8ca25e6d9d2e6c2caa0666f33f80c319"
+        },
+        {
+          "member": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+          "first_line": 352,
+          "last_line": 352,
+          "exact_line_bytes_sha256": "27dd6b02ebfbc5a25e9586cbbe54760f4dc8c18b611254651366a48fdfc1220d"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+        "line": 19,
+        "column": 24
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+          "line": 352,
+          "column": 56,
+          "mode": "value",
+          "interpretation": "Hourly modeled TSS in mg/L → satisfies the hourly TSS conjunct",
+          "input": [
+            14.9,
+            15,
+            15.1
+          ],
+          "observed": [
+            true,
+            true,
+            false
+          ],
+          "scalar_program": [
+            "le",
+            "x",
+            "n"
+          ],
+          "native_expression_sha256": "a825a337f9bf5b1b936dccb5bc70e49db1bda6d0920f24c43cc0d0d612ab6883"
+        }
+      ]
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "quantity": "Default seasonal well stock",
+      "value": 175000.0,
+      "unit": "m³ per growing season",
+      "classification": "resource_budget",
+      "applicability": "Default initial well stock. Daily withdrawal is limited by pump capacity and remaining stock, and every withdrawal debits the store. The separate probe explicitly reduces the initial allocation.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Metered withdrawals, seasonal site allocation or permit, calibrated pump capacity and the same crop/weather window.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "source_archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "registered_kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "first_line": 15,
+          "last_line": 15,
+          "exact_line_bytes_sha256": "5bfb7fef0a448e60c8b30dd6a13ad1030518931e426a85e7d49de9bcb906ec91"
+        },
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "first_line": 79,
+          "last_line": 79,
+          "exact_line_bytes_sha256": "c92e43753a75851808e138108ce6411bb99e50add7ab16ba10245e9667d72d89"
+        },
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "first_line": 94,
+          "last_line": 94,
+          "exact_line_bytes_sha256": "0358078b364ec1f311b75bc68a17480d022f7f73094512e239a15ccec248cd32"
+        },
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "first_line": 146,
+          "last_line": 146,
+          "exact_line_bytes_sha256": "9091343a2f411269f495ac6bbc1f01269eea2984b9377d48209d2f86468b24b9"
+        },
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "first_line": 159,
+          "last_line": 161,
+          "exact_line_bytes_sha256": "fa9430f1aae0b7ae46650b6f1fa31dab7dd8cbf76ea9cc01abb23a4809e66b15"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+        "line": 15,
+        "column": 19
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+          "line": 146,
+          "column": 14,
+          "mode": "value",
+          "interpretation": "Daily pump capacity in m³/day with a full seasonal stock → first-day well supply in m³",
+          "input": [
+            174999,
+            175000,
+            175001
+          ],
+          "observed": [
+            174999,
+            175000,
+            175000.0
+          ],
+          "scalar_program": [
+            "min",
+            "x",
+            "n"
+          ],
+          "native_expression_sha256": "5f4087ad6bfce7b0aeed362bfee8ec902c8d64986438b203c7f90faa84f8f302"
+        }
+      ]
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "quantity": "Common funded workforce for passive cost accounting",
+      "value": 140,
+      "unit": "modeled paid people",
+      "classification": "accounting_endowment",
+      "applicability": "The passive ledger prices 140 people at $62/person-hour over the modeled period irrespective of measured time worked. This expression supplies a cost basis and establishes no operating or safety threshold.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Audited paid headcounts, wage contracts and timesheets. The passive cost expression cannot define a field safety ceiling.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "source_archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+      "registered_kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "witnesses": [
+        {
+          "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+          "first_line": 23,
+          "last_line": 23,
+          "exact_line_bytes_sha256": "a9cdb4bcbd79889beb6da832f25e72fe84e1dafebd78f8d73019391ed3087656"
+        },
+        {
+          "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+          "first_line": 472,
+          "last_line": 472,
+          "exact_line_bytes_sha256": "4f715756ffa7740676c7ca4630865330f884fff67cbbf5f23a8ae433c5c9269a"
+        },
+        {
+          "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+          "first_line": 486,
+          "last_line": 486,
+          "exact_line_bytes_sha256": "408961aeffac150f75ff9cc0db292d0cac46fe050df78500b8b7ad5ba3e3a677"
+        },
+        {
+          "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+          "first_line": 518,
+          "last_line": 518,
+          "exact_line_bytes_sha256": "80d70bfe134bcaeffdc45611d8a0a7b23e7c85b234d67214c84f345d468acba5"
+        }
+      ],
+      "source_member_sha256": {
+        "bcso_wildfire_v1/code/wildfire_engine.py": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b"
+      },
+      "declaration": {
+        "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+        "line": 23,
+        "column": 65
+      },
+      "controls": [
+        {
+          "member": "bcso_wildfire_v1/code/wildfire_engine.py",
+          "line": 472,
+          "column": 14,
+          "mode": "value",
+          "interpretation": "Paid accounting hours → aggregate workforce expense in modeled USD",
+          "input": [
+            0,
+            1,
+            2
+          ],
+          "observed": [
+            0,
+            8680,
+            17360
+          ],
+          "scalar_program": [
+            "mul",
+            [
+              "mul",
+              "n",
+              62
+            ],
+            "x"
+          ],
+          "native_expression_sha256": "48f5fe001b01a2f12d8d7313cbc4dc52769621c01d3f2adef26b0aecca8aec2a"
+        }
+      ]
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "quantity": "Common regional corridor-capacity budget",
+      "value": 768.0,
+      "unit": "normalized service-capacity × km",
+      "classification": "resource_budget",
+      "applicability": "The topology allocates 16 × 48 capacity-km across total corridor length. The unchanged base configuration uses the full 768 and adjustments can reduce usable capacity. The 2.75 billion USD replacement-cost basis is a separate accounting assumption.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Physical capacity units by sector, surveyed corridor lengths, as-built capacity and applicable investment commitments.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "source_archive_sha256": "2b351d41e5ab2b33e805857cbc158a0966e250d54c203dfa5fe8cdd5981d244a",
+      "registered_kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "first_line": 95,
+          "last_line": 99,
+          "exact_line_bytes_sha256": "39a6f47fbae07e3b6a514c208d862554b0516048e2082317650aacd144f2077e"
+        },
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "first_line": 118,
+          "last_line": 126,
+          "exact_line_bytes_sha256": "035523756f51437c169dee4f35d8e79a80e40455260ab26be31d2f34322b98ed"
+        },
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "first_line": 122,
+          "last_line": 122,
+          "exact_line_bytes_sha256": "6dd3eba37e1a8f989699b58eeb148362699c8a97f88b342f56b4dca312c3be16"
+        },
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "first_line": 123,
+          "last_line": 123,
+          "exact_line_bytes_sha256": "3b260bbb57fd6c6a8c95f4415dfe1f6ddac9051fd7e54d14ff11d39981e0d64a"
+        },
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "first_line": 161,
+          "last_line": 165,
+          "exact_line_bytes_sha256": "bc89382cf0d5067046f2951413ae144de5347357885e8a95ebe5b29b5481f22d"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+        "line": 122,
+        "column": 13
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+          "line": 123,
+          "column": 9,
+          "mode": "value",
+          "interpretation": "Total corridor km → normalized capacity per length with no adjustment",
+          "input": [
+            48,
+            96,
+            192
+          ],
+          "observed": [
+            16.0,
+            8.0,
+            4.0
+          ],
+          "scalar_program": [
+            "mul",
+            [
+              "div",
+              "n",
+              "x"
+            ],
+            [
+              "sub",
+              1,
+              [
+                "mul",
+                0.21,
+                0
+              ]
+            ]
+          ],
+          "native_expression_sha256": "8cc765ab5c85710eed3a7a877a06b8f0a6a3aad8e673e437ede34ae8367c8d9e"
+        }
+      ]
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "quantity": "Nominal generator fuel allocation",
+      "value": 150.0,
+      "unit": "litres per generator",
+      "classification": "qualification_threshold",
+      "applicability": "Time-based eligibility uses 150 L divided by 3 L/h, inclusive at 50 h. A separate available-power condition applies. The four-hour event steps and separate fuel-use estimate preclude certifying a continuous fuel balance from this check.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Measured fuel allocation, load-dependent fuel curve, duty cycle and generator dispatch/power log.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "source_archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "registered_kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+          "first_line": 25,
+          "last_line": 25,
+          "exact_line_bytes_sha256": "2091e5603241db66353b9b5562020acf5b86f0f520bbb641ff3f7756b138d543"
+        },
+        {
+          "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+          "first_line": 158,
+          "last_line": 158,
+          "exact_line_bytes_sha256": "b809547d5e4b95481d2208fbeb82631446c58752af2f10fe235a83dc6cf2b9ae"
+        },
+        {
+          "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+          "first_line": 164,
+          "last_line": 168,
+          "exact_line_bytes_sha256": "a858fcd731f49ddb092bef1fcbfbe61aa37ffc39b2531701a8cf9b90e9e10acd"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+        "line": 25,
+        "column": 20
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+          "line": 158,
+          "column": 46,
+          "mode": "value",
+          "interpretation": "Elapsed generator hours → fuel-duration condition satisfied",
+          "input": [
+            49.9,
+            50,
+            50.1
+          ],
+          "observed": [
+            true,
+            true,
+            false
+          ],
+          "scalar_program": [
+            "le",
+            "x",
+            [
+              "div",
+              "n",
+              3
+            ]
+          ],
+          "native_expression_sha256": "c69ef25f75f88b177eef11e4294664c188e5faeb9f4df9b6088e56fddd344723"
+        }
+      ]
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "quantity": "Capacity of an available service node",
+      "value": 100.0,
+      "unit": "native service-capacity units per node",
+      "classification": "resource_endowment",
+      "applicability": "Ordinary workload with node serving, zero incidents. Native demand coverage is capped at one and falls below one above 100 required units. The source supplies no calibrated requests-per-second mapping.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Benign hardware inventory, calibrated service-unit demand, measured throughput and a defined availability window.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "source_archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "registered_kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "witnesses": [
+        {
+          "member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+          "first_line": 291,
+          "last_line": 291,
+          "exact_line_bytes_sha256": "1db27b2a5f47a915c34abfa8f8141ccee60fced91d22b173d520ff95ec550afb"
+        },
+        {
+          "member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+          "first_line": 291,
+          "last_line": 292,
+          "exact_line_bytes_sha256": "f5613f992a6c8696ff5989110861bec5a8484924759c85901bc7bf3133e6a36a"
+        },
+        {
+          "member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+          "first_line": 292,
+          "last_line": 292,
+          "exact_line_bytes_sha256": "a7c9a425fc99c209a5b13d757992e4e9abe4be6189704671c399fd367dd1843d"
+        }
+      ],
+      "source_member_sha256": {
+        "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e"
+      },
+      "declaration": {
+        "member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+        "line": 291,
+        "column": 28
+      },
+      "controls": [
+        {
+          "member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+          "line": 292,
+          "column": 10,
+          "mode": "value",
+          "interpretation": "Ordinary required service units → node demand coverage fraction",
+          "input": [
+            99,
+            100,
+            101
+          ],
+          "observed": [
+            1,
+            1,
+            0.9900990099009901
+          ],
+          "scalar_program": [
+            "min",
+            1,
+            [
+              "div",
+              "n",
+              [
+                "max",
+                "x",
+                1.0
+              ]
+            ]
+          ],
+          "native_expression_sha256": "17a7a919cb64986631e3026a241eee15f2851d5cd803c307f8e163070b3477ac"
+        }
+      ]
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "quantity": "Post-netting minimum ledger balance",
+      "value": 0,
+      "unit": "integer USD cents per settled account",
+      "classification": "hard_gate",
+      "applicability": "The multilateral settlement pre-posting assertion requires every affected account to remain nonnegative. The audit separately checks the minimum balance. The bound concerns model ledger accounting.",
+      "frozen_scope": "Specific source definition under its stated configuration and domain",
+      "externally_validated_same_limit": "UNKNOWN",
+      "competitive_materiality": "UNKNOWN",
+      "outstanding_field_evidence": "Actual settlement rules, collateral and credit arrangements, settlement window and an independently reconciled ledger.",
+      "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "source_archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "registered_kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "witnesses": [
+        {
+          "member": "code/financial_engine.py",
+          "first_line": 47,
+          "last_line": 50,
+          "exact_line_bytes_sha256": "69f97412ccc57a8f8c6b87b657f59f05dad0a834de70e41302fe4b494c191f7f"
+        },
+        {
+          "member": "code/financial_engine.py",
+          "first_line": 49,
+          "last_line": 49,
+          "exact_line_bytes_sha256": "53fbb3f531967e32ead65b0e8cda034875036343c711a126ad049b67252b2882"
+        },
+        {
+          "member": "code/financial_engine.py",
+          "first_line": 55,
+          "last_line": 57,
+          "exact_line_bytes_sha256": "c9a078faff3d34dec14b9e61d9ef4dc8e1e023a4512f6fc2cc98cfc8cca1f74f"
+        }
+      ],
+      "source_member_sha256": {
+        "code/financial_engine.py": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f"
+      },
+      "declaration": {
+        "member": "code/financial_engine.py",
+        "line": 49,
+        "column": 38
+      },
+      "controls": [
+        {
+          "member": "code/financial_engine.py",
+          "line": 49,
+          "column": 19,
+          "mode": "value",
+          "interpretation": "Post-netting balance in cents → passes the nonnegative account condition",
+          "input": [
+            -1,
+            0,
+            1
+          ],
+          "observed": [
+            false,
+            true,
+            true
+          ],
+          "scalar_program": [
+            "ge",
+            "x",
+            0
+          ],
+          "native_expression_sha256": "d38fed9c882c820515749b91e564f64b19f310e57518c944e69d24e98c011e84"
+        }
+      ]
+    }
+  ],
+  "signed_field_rules": {
+    "D05": {
+      "field_site": "Lake Mead at Hoover Dam",
+      "calendar_year": 2022,
+      "actual_decision": {
+        "annual_plan_pdf_pages": [
+          27,
+          37
+        ],
+        "band_test": "INSIDE_2_D_1_a",
+        "forecast_ft": "1065.85",
+        "guidelines_pdf_page": 39,
+        "issuance": "August 2021 24-Month Study",
+        "lower_inclusive_ft": "1050",
+        "recorded_decision": "2022 shortage, 2007 Interim Guidelines 2.D.1.a and 2019 Lower Basin DCP III.B.1.a and III.B.2.a",
+        "target": "2022-01-01",
+        "upper_inclusive_ft": "1075"
+      },
+      "native_rule_match": "UNKNOWN",
+      "reason": "The native Nile model works in storage volume. The Bureau uses a dated elevation forecast. Matching site, datum and bathymetry remain unresolved."
+    },
+    "D24": {
+      "field_site": "DC0021199 outfall 002",
+      "calendar_year": 2022,
+      "protected_limit_mg_L": [
+        6.1
+      ],
+      "verified_months": {
+        "AT_OR_BELOW": 12
+      },
+      "native_rule_match": "UNKNOWN",
+      "reason": "The 6.1 mg/L monthly average of daily composites and 15 mg/L native hourly simulated goal have different sites, sample bases and time windows."
+    }
+  },
+  "classification_control": {
+    "domain_id": "D16",
+    "domain": "Semiconductor fabrication",
+    "quantity": "Backlog contribution to semiconductor design score",
+    "value": 0.025,
+    "unit": "score units per 100,000 backlog wafers",
+    "classification": "scoring_weight",
+    "applicability": "Source objective term increases continuously with backlog. It has no rejection predicate.",
+    "frozen_scope": "Specific source definition under its stated configuration and domain",
+    "externally_validated_same_limit": "UNKNOWN",
+    "competitive_materiality": "UNKNOWN",
+    "outstanding_field_evidence": "Installed tools, product route/visit count, measured wafer-pass rate, downtime and yield.",
+    "source_archive_member": "competitive_validation/domain_archives/BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+    "source_archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+    "registered_kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+    "witnesses": [
+      {
+        "member": "build_semiconductor.py",
+        "first_line": 177,
+        "last_line": 179,
+        "exact_line_bytes_sha256": "dc517809fd69f949f387d78f1fbebec86f5fd4a4f2bdaf6c50be9f07bae49134"
+      },
+      {
+        "member": "build_semiconductor.py",
+        "first_line": 179,
+        "last_line": 179,
+        "exact_line_bytes_sha256": "589fbe54f719ce7b778f37bf67a81a34bd220adcdedb376532d0fe95b58d750f"
+      }
+    ],
+    "source_member_sha256": {
+      "build_semiconductor.py": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9"
+    },
+    "declaration": {
+      "member": "build_semiconductor.py",
+      "line": 179,
+      "column": 50
+    },
+    "controls": [
+      {
+        "member": "build_semiconductor.py",
+        "line": 179,
+        "column": 50,
+        "mode": "value",
+        "interpretation": "Backlog wafers → contribution to the design score",
+        "input": [
+          0,
+          100000,
+          200000
+        ],
+        "observed": [
+          0.0,
+          0.025,
+          0.05
+        ],
+        "scalar_program": [
+          "div",
+          [
+            "mul",
+            0.025,
+            "x"
+          ],
+          100000
+        ],
+        "native_expression_sha256": "cca23b5b9c8314170f9930187b4a92ab004dca6fce055af3053f5b2fe7c71c7a"
+      }
+    ]
+  },
+  "source_count": 30,
+  "counts_by_class": {
+    "hard_gate": 7,
+    "hard_clamp": 6,
+    "qualification_threshold": 5,
+    "finite_pool": 5,
+    "resource_budget": 4,
+    "resource_endowment": 2,
+    "accounting_endowment": 1
+  },
+  "native_control_inputs": 106
+}

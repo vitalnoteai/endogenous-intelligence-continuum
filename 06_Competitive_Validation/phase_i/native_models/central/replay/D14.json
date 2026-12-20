@@ -1,0 +1,24 @@
+{
+  "comparison": "exact",
+  "reference_and_contrast": [
+    {
+      "nonfinite_or_null_summary_values": {
+        "avg_recovery_minutes": "None",
+        "max_recovery_minutes": "None",
+        "p95_recovery_minutes": "None"
+      },
+      "trace_length": 24,
+      "trace_sha256": "90b2603c92217533d3b51d40dea5e93d9c81ba49d6baac5543342908c7ea6502"
+    },
+    {
+      "nonfinite_or_null_summary_values": {
+        "avg_recovery_minutes": "None",
+        "max_recovery_minutes": "None",
+        "p95_recovery_minutes": "None"
+      },
+      "trace_length": 24,
+      "trace_sha256": "90b2603c92217533d3b51d40dea5e93d9c81ba49d6baac5543342908c7ea6502"
+    }
+  ],
+  "scalar_record_sha256": "da4291fd06535088d8cace6e143511ff66437c32433d0ba49b95bc2cf274c764"
+}

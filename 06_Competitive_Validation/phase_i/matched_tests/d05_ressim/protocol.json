@@ -1,0 +1,18 @@
+{
+  "id": "D05-USACE-BaldEagle-replay-1",
+  "kind": "fresh verification of publisher simulation",
+  "release_url": "https://www.hec.usace.army.mil/software/hec-ressim/downloads/hec-ressim-4.1.2-win-x86_64.zip",
+  "release_sha256": "b54c93ab5ff52feb16f53da857793396e325c03f6d6e6aad1aed79c772bca5f5",
+  "model": "ExampleWatersheds.zip/BaldEagle_v4.1.2/rss/1993_Nov_Event",
+  "alternative": "NoDSOps---0",
+  "measurement": "Sayers Pool Flow-OUT in cubic feet per second, hourly including lookback",
+  "reference": "HEC-DSS time series distributed with the original USACE 4.1.2 sample, pointwise lookup by HEC integer minute",
+  "expected_observations": 253,
+  "unchanged_inputs": "Original release, original watershed, event, local inputs, network, time window and alternative with their published units and GMT offset. The only original scientific record removed in the isolated event is the selected outlet, spanning two monthly DSS records.",
+  "freshness": "A separate process must reopen the edited scratch DSS file and find zero selected records and zero observations before compute. A separate process must reopen the same file after compute and find both records with identical timestamps to the archived target.",
+  "report": "Record distinct original and regenerated series, exact binary equality count, absolute maximum and mean error in cfs, pointwise error and original resource material. Any delta is retained. Exact numerical replication requires zero differing values.",
+  "execution": "One isolated Java process for the native run. Headless, loopback only for the RMI compute engine, no external services. One JVM per independent DSS read. Java heap cap 512 MiB per process, timeout 120 s each.",
+  "disclosure": "One exploratory direct-engine run returned zero after workspace initialization before this target-deletion and pointwise validation protocol. The original published aggregate results were known.",
+  "whole_system_superiority": false,
+  "native_D05_paired": false
+}

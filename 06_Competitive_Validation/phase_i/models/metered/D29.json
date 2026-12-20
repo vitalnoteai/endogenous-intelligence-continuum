@@ -1,0 +1,58 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 43618304,
+        "process_cpu_ns": 93750000,
+        "wall_ns": 95587700
+      },
+      "metrics": {
+        "compute_deficit_core_hours": 641.5051552325559,
+        "energy_kwh": 111756.36947906921,
+        "false_alerts": 59.0,
+        "mean_availability": 0.9989945070440982,
+        "operating_cost_usd": 117104.94342186037,
+        "terminal_queue": 0
+      },
+      "nonscalar_or_nonfinite_fields": []
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 43470848,
+        "process_cpu_ns": 93750000,
+        "wall_ns": 91817800
+      },
+      "metrics": {
+        "compute_deficit_core_hours": 6966.749809623431,
+        "energy_kwh": 117125.92642697628,
+        "false_alerts": 59.0,
+        "mean_availability": 0.989874153891345,
+        "operating_cost_usd": 117910.37696404645,
+        "terminal_queue": 0
+      },
+      "nonscalar_or_nonfinite_fields": []
+    }
+  ],
+  "definition": [
+    "Benign digital service availability",
+    "Increase ordinary offered demand from 1 to 1.1 in the existing 336-hour service fixture. All incident arrivals remain disabled."
+  ],
+  "domain": "D29",
+  "failures": [],
+  "inner_archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+  "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+  "probe_minus_reference": {
+    "compute_deficit_core_hours": 6325.244654390875,
+    "energy_kwh": 5369.556947907069,
+    "false_alerts": 0.0,
+    "mean_availability": -0.009120353152753169,
+    "operating_cost_usd": 805.4335421860742,
+    "terminal_queue": 0
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

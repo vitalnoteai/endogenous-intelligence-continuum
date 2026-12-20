@@ -1,0 +1,40 @@
+{
+  "domain": "D10",
+  "function": "eval_run",
+  "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "bridge_annual": 1380.8219178082193,
+    "carrying": 1465.121342465753,
+    "cost_courier_variable": 2265.306749999334,
+    "courier_minutes": 50340.1499999852,
+    "expired_cost": 0.0,
+    "labor": 665280,
+    "ordered_cost": 2224715.4999999995,
+    "period_operating": 2898969.763708903,
+    "regional_facility": 3863.013698630137
+  },
+  "reference": {
+    "bridge_annual": 1380.8219178082193,
+    "carrying": 1465.121342465753,
+    "cost_courier_variable": 2265.306749999334,
+    "courier_minutes": 50340.1499999852,
+    "expired_cost": 0.0,
+    "labor": 665280,
+    "ordered_cost": 2224715.4999999995,
+    "period_operating": 2898969.763708903,
+    "regional_facility": 3863.013698630137
+  },
+  "units": {
+    "bridge_annual": "USD",
+    "carrying": "USD",
+    "cost_courier_variable": "USD",
+    "courier_minutes": "min",
+    "expired_cost": "USD",
+    "labor": "USD",
+    "ordered_cost": "USD",
+    "period_operating": "USD",
+    "regional_facility": "USD"
+  }
+}

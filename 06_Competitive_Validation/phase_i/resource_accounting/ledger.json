@@ -1,0 +1,1763 @@
+{
+  "bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "domains": [
+    {
+      "domain": "D01",
+      "native_case": "models/observations/D01.json",
+      "reading": "readings/D01.json",
+      "reading_sha256": "92126b327370cfb0806e8ffd357ac08483e09ad9255253266603b795559e83f5",
+      "meter_count": 3,
+      "operating_boundary": "One offline arithmetic request",
+      "native_accounts": "Tool actions and remaining action budget",
+      "needs_field_evidence": "Task-level inference, failed attempts, tool calls, retained-state storage, training, evaluator time and rework by the recipient.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "remaining action budget",
+            "unit": "actions",
+            "reported": 5,
+            "reconstructed": 5,
+            "residual": 0,
+            "allowed_absolute_residual": 5e-12,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "remaining action budget",
+            "unit": "actions",
+            "reported": 5,
+            "reconstructed": 5,
+            "residual": 0,
+            "allowed_absolute_residual": 5e-12,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0124391375,
+        "bracket_wall_seconds": 1.1582792,
+        "bracket_meter_seconds": 1.157,
+        "average_package_W_using_wall_time": 38.661572270312725
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005952008334,
+        "bracket_wall_seconds": 0.6314524,
+        "bracket_meter_seconds": 0.615,
+        "average_package_W_using_wall_time": 33.93324659530948
+      }
+    },
+    {
+      "domain": "D02",
+      "native_case": "models/observations/D02.json",
+      "reading": "readings/D02.json",
+      "reading_sha256": "5229efbcbc0163db13875b44e18a46b284c4f2ade03b438e5998934886f4606c",
+      "meter_count": 5,
+      "operating_boundary": "36 demand steps in the synthetic request profile",
+      "native_accounts": "Service, reserve storage, mobilization and recharge",
+      "needs_field_evidence": "Billed instance time through boot, scale-in and idle reserve, instance type, cooldown, rejected requests, service deadlines and operator time.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "requests",
+            "reported": 0.0,
+            "reconstructed": 3.552713678800501e-15,
+            "residual": -3.552713678800501e-15,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "requests",
+            "reported": 0.0,
+            "reconstructed": 0.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.012126070833,
+        "bracket_wall_seconds": 1.1288611,
+        "bracket_meter_seconds": 1.128,
+        "average_package_W_using_wall_time": 38.67070536738311
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005510316667,
+        "bracket_wall_seconds": 0.6118949,
+        "bracket_meter_seconds": 0.612,
+        "average_package_W_using_wall_time": 32.419194866961625
+      }
+    },
+    {
+      "domain": "D03",
+      "native_case": "models/observations/D03.json",
+      "reading": "readings/D03.json",
+      "reading_sha256": "706906057222ca67229e68ab01eea9699dd90fc107d7a5c692f2bc78137a3da5",
+      "meter_count": 5,
+      "operating_boundary": "36 demand steps in the synthetic microgrid",
+      "native_accounts": "Reserve stock and dispatched and recharged energy",
+      "needs_field_evidence": "Synchronized site generation and load meters, charge/discharge and inverter losses, battery degradation, tariff and service during restoration.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "MWh",
+            "reported": 28.0,
+            "reconstructed": 28.000000000000004,
+            "residual": -3.552713678800501e-15,
+            "allowed_absolute_residual": 1.0028e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "MWh",
+            "reported": 28.0,
+            "reconstructed": 28.000000000000007,
+            "residual": -7.105427357601002e-15,
+            "allowed_absolute_residual": 1.0028e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.012900916667,
+        "bracket_wall_seconds": 1.1987872,
+        "bracket_meter_seconds": 1.197,
+        "average_package_W_using_wall_time": 38.741905153141445
+      },
+      "preceding_background": {
+        "energy_Wh": 0.004838766667,
+        "bracket_wall_seconds": 0.6129964,
+        "bracket_meter_seconds": 0.613,
+        "average_package_W_using_wall_time": 28.41706737788346
+      }
+    },
+    {
+      "domain": "D04",
+      "native_case": "models/observations/D04.json",
+      "reading": "readings/D04.json",
+      "reading_sha256": "1cf779f8278119e5962f2993ff3a38b7570f342803a7e67ffb4e0d98ef7c0d81",
+      "meter_count": 5,
+      "operating_boundary": "36 demand steps in the synthetic water profile",
+      "native_accounts": "Reserve stock, release rate and net recharge",
+      "needs_field_evidence": "Meter district inlet, customer delivery, tank levels, pump electricity, leaks and pressure-qualified service at coincident times.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "m3",
+            "reported": 205.0,
+            "reconstructed": 205.00000000000006,
+            "residual": -5.684341886080802e-14,
+            "allowed_absolute_residual": 1.0205000000000001e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "terminal reserve",
+            "unit": "m3",
+            "reported": 205.0,
+            "reconstructed": 205.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0205e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.013331033333,
+        "bracket_wall_seconds": 1.1961361,
+        "bracket_meter_seconds": 1.196,
+        "average_package_W_using_wall_time": 40.12229043066253
+      },
+      "preceding_background": {
+        "energy_Wh": 0.006749141667,
+        "bracket_wall_seconds": 0.6080038,
+        "bracket_meter_seconds": 0.607,
+        "average_package_W_using_wall_time": 39.96177326720655
+      }
+    },
+    {
+      "domain": "D05",
+      "native_case": "models/observations/D05.json",
+      "reading": "readings/D05.json",
+      "reading_sha256": "e1f562a6170e7c6a9e4291b54375b34bd4b91b791bc5868a08471d1723e41d4d",
+      "meter_count": 5,
+      "operating_boundary": "Eight modeled years plus a separate 100-year longitudinal diagnostic",
+      "native_accounts": "Stored water, inflows, spills, gross withdrawals and budget units",
+      "needs_field_evidence": "Actual initial and terminal storage, gauged releases and losses, enforceable allocations, electricity, construction and maintenance costs on the same reservoir.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "fresh-water stock and flow",
+            "unit": "100 million m3",
+            "reported": 9191.0,
+            "reconstructed": 9191.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.9191e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "unmet critical water",
+            "unit": "100 million m3",
+            "reported": 0.0,
+            "reconstructed": 0.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "fresh-water stock and flow",
+            "unit": "100 million m3",
+            "reported": 9191.0,
+            "reconstructed": 9191.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.9191e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "unmet critical water",
+            "unit": "100 million m3",
+            "reported": 0.0,
+            "reconstructed": 0.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.011761170833,
+        "bracket_wall_seconds": 1.2018063,
+        "bracket_meter_seconds": 1.201,
+        "average_package_W_using_wall_time": 35.23048181624609
+      },
+      "preceding_background": {
+        "energy_Wh": 0.004627979167,
+        "bracket_wall_seconds": 0.6157243,
+        "bracket_meter_seconds": 0.615,
+        "average_package_W_using_wall_time": 27.058742039578426
+      }
+    },
+    {
+      "domain": "D06",
+      "native_case": "models/observations/D06.json",
+      "reading": "readings/D06.json",
+      "reading_sha256": "e7e1b3bdf26b0789457f048ced500257fa664433d2ea6d7740577088f746f8bf",
+      "meter_count": 7,
+      "operating_boundary": "Historical recommendations at 35 and 40 MPa",
+      "native_accounts": "Seven ingredient masses, recorded 28-day strength, price and emissions proxies per cubic metre",
+      "needs_field_evidence": "Batch-level supplier prices and EPDs, moisture correction, delivered yield, transport, rejected batches, durability and field QC.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "estimated_cost_proxy_usd_m3",
+            "unit": "proxy USD/m3",
+            "reported": 83.21,
+            "reconstructed": 83.214,
+            "residual": -0.0040000000000048885,
+            "allowed_absolute_residual": 0.005000000083214,
+            "consistent": true
+          },
+          {
+            "quantity": "estimated_gwp_proxy_kgco2e_m3",
+            "unit": "proxy kg CO2e/m3",
+            "reported": 189.08,
+            "reconstructed": 189.08417,
+            "residual": -0.004169999999987795,
+            "allowed_absolute_residual": 0.00500000018908417,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "estimated_cost_proxy_usd_m3",
+            "unit": "proxy USD/m3",
+            "reported": 78.55,
+            "reconstructed": 78.55,
+            "residual": 0.0,
+            "allowed_absolute_residual": 0.00500000007855,
+            "consistent": true
+          },
+          {
+            "quantity": "estimated_gwp_proxy_kgco2e_m3",
+            "unit": "proxy kg CO2e/m3",
+            "reported": 206.94,
+            "reconstructed": 206.937,
+            "residual": 0.002999999999985903,
+            "allowed_absolute_residual": 0.00500000020694,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0185919125,
+        "bracket_wall_seconds": 1.94983,
+        "bracket_meter_seconds": 1.949,
+        "average_package_W_using_wall_time": 34.32652333793203
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005169620833,
+        "bracket_wall_seconds": 0.607714,
+        "bracket_meter_seconds": 0.607,
+        "average_package_W_using_wall_time": 30.624002407053318
+      }
+    },
+    {
+      "domain": "D07",
+      "native_case": "models/observations/D07.json",
+      "reading": "readings/D07.json",
+      "reading_sha256": "3cc348588a80338bddbce4d605797e0bd280f3d6e9a3ffd3a328c25fd8cf250a",
+      "meter_count": 7,
+      "operating_boundary": "30 synthetic hospital shifts",
+      "native_accounts": "Billed, supported, recognized and lost revenue, expenses and overtime",
+      "needs_field_evidence": "Deidentified staff rosters, actual cash collection through claim maturity, discharges and care delays, downstream review labor, and marginal cost by patient class.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "net contribution",
+            "unit": "USD",
+            "reported": -74368.85,
+            "reconstructed": -74368.84999999986,
+            "residual": -1.4551915228366852e-10,
+            "allowed_absolute_residual": 0.01500007436885,
+            "consistent": true
+          },
+          {
+            "quantity": "supported revenue shortfall",
+            "unit": "USD",
+            "reported": 178599.66,
+            "reconstructed": 178599.65999999992,
+            "residual": 8.731149137020111e-11,
+            "allowed_absolute_residual": 0.01500017859966,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "net contribution",
+            "unit": "USD",
+            "reported": -50072.12,
+            "reconstructed": -50072.12999999989,
+            "residual": 0.009999999885621946,
+            "allowed_absolute_residual": 0.015000050072129999,
+            "consistent": true
+          },
+          {
+            "quantity": "supported revenue shortfall",
+            "unit": "USD",
+            "reported": 135102.94,
+            "reconstructed": 135102.93999999994,
+            "residual": 5.820766091346741e-11,
+            "allowed_absolute_residual": 0.01500013510294,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0098504375,
+        "bracket_wall_seconds": 1.0156576,
+        "bracket_meter_seconds": 1.015,
+        "average_package_W_using_wall_time": 34.914891593387374
+      },
+      "preceding_background": {
+        "energy_Wh": 0.004688241667,
+        "bracket_wall_seconds": 0.6086821,
+        "bracket_meter_seconds": 0.608,
+        "average_package_W_using_wall_time": 27.728218065226493
+      }
+    },
+    {
+      "domain": "D08",
+      "native_case": "models/observations/D08.json",
+      "reading": "readings/D08.json",
+      "reading_sha256": "d9b21739728346d2a8d32400b3e1398e4b7c5fb63dac2aee0b706cbbbf118599",
+      "meter_count": 9,
+      "operating_boundary": "Six simulated hours expanded to a five-year cost",
+      "native_accounts": "Vehicle-km, annualized procurement, payroll, maintenance and control-plane charges",
+      "needs_field_evidence": "Actual dispatch and receiving-hospital timestamps, offload and mutual-aid costs, maintenance downtime, payroll and mileage for the same case mix.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "selected architecture annualized transport cost",
+            "unit": "USD/year",
+            "reported": 22868187.25589054,
+            "reconstructed": 22868187.25589054,
+            "residual": 0.0,
+            "allowed_absolute_residual": 2.2878187255890542e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "five years at the modeled annual cost",
+            "unit": "million USD",
+            "reported": 114.3409362794527,
+            "reconstructed": 114.3409362794527,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0114340936279453e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "selected architecture annualized transport cost",
+            "unit": "USD/year",
+            "reported": 22868187.25589054,
+            "reconstructed": 22868187.25589054,
+            "residual": 0.0,
+            "allowed_absolute_residual": 2.2878187255890542e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "five years at the modeled annual cost",
+            "unit": "million USD",
+            "reported": 114.3409362794527,
+            "reconstructed": 114.3409362794527,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0114340936279453e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0189024875,
+        "bracket_wall_seconds": 1.3695435,
+        "bracket_meter_seconds": 1.36,
+        "average_package_W_using_wall_time": 49.68732647046261
+      },
+      "preceding_background": {
+        "energy_Wh": 0.004843066666,
+        "bracket_wall_seconds": 0.6321957,
+        "bracket_meter_seconds": 0.632,
+        "average_package_W_using_wall_time": 27.57854885378056
+      }
+    },
+    {
+      "domain": "D09",
+      "native_case": "models/observations/D09.json",
+      "reading": "readings/D09.json",
+      "reading_sha256": "5c010b9fc59223031c29a8d853346c0582a3890941129b3739805e1117f85096",
+      "meter_count": 6,
+      "operating_boundary": "84 synthetic days of administrative reporting",
+      "native_accounts": "Staff allocation, software charges, laboratory-processing and review counts",
+      "needs_field_evidence": "Site-recorded staffing hours, accession and review denominators, actual lab/vendor bills, cross-site queue transfers and unresolved records.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "administrative daily cost",
+            "unit": "USD/day",
+            "reported": 90647.94944553165,
+            "reconstructed": 90647.94944553165,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0064794944553164e-07,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "administrative daily cost",
+            "unit": "USD/day",
+            "reported": 90647.94944553165,
+            "reconstructed": 90647.94944553165,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0064794944553164e-07,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0151622125,
+        "bracket_wall_seconds": 1.3975611,
+        "bracket_meter_seconds": 1.396,
+        "average_package_W_using_wall_time": 39.05658579077509
+      },
+      "preceding_background": {
+        "energy_Wh": 0.006803154167,
+        "bracket_wall_seconds": 0.6150716,
+        "bracket_meter_seconds": 0.615,
+        "average_package_W_using_wall_time": 39.81870566158476
+      }
+    },
+    {
+      "domain": "D10",
+      "native_case": "models/observations/D10.json",
+      "reading": "readings/D10.json",
+      "reading_sha256": "8f6f46b4bf4a570ab84815df22acc0348ecef85d1ce0d9e36169fcdaaa9a12d4",
+      "meter_count": 9,
+      "operating_boundary": "Synthetic pharmacy order period",
+      "native_accounts": "Labor, purchasing, carrying, expiration, courier and regional-facility expenses",
+      "needs_field_evidence": "Actual unit purchase prices, usable opening/closing inventories, order-level fill and substitutions, receiving staff and courier costs.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "period operating cost",
+            "unit": "USD",
+            "reported": 2898969.76,
+            "reconstructed": 2898969.763708903,
+            "residual": -0.0037089032121002674,
+            "allowed_absolute_residual": 0.005002898969763709,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "period operating cost",
+            "unit": "USD",
+            "reported": 2898969.76,
+            "reconstructed": 2898969.763708903,
+            "residual": -0.0037089032121002674,
+            "allowed_absolute_residual": 0.005002898969763709,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0324671125,
+        "bracket_wall_seconds": 3.3250911,
+        "bracket_meter_seconds": 3.323,
+        "average_package_W_using_wall_time": 35.15139931053317
+      },
+      "preceding_background": {
+        "energy_Wh": 0.004508904166,
+        "bracket_wall_seconds": 0.6128766,
+        "bracket_meter_seconds": 0.612,
+        "average_package_W_using_wall_time": 26.48502977206178
+      }
+    },
+    {
+      "domain": "D11",
+      "native_case": "models/observations/D11.json",
+      "reading": "readings/D11.json",
+      "reading_sha256": "6738b0e3ecdd17ead6f27d947186ef4b94ea7ff23a1bf3ee10e028eabb36a671",
+      "meter_count": 7,
+      "operating_boundary": "120 synthetic patients over six weeks, with annualized valuation",
+      "native_accounts": "Fixed cost, acute service cost and patient time carried separately",
+      "needs_field_evidence": "Patient-level exposure and follow-up, actual clinician and patient time, clinical outcomes and encounter costs across a common six-month endpoint.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "annual total",
+            "unit": "USD/year",
+            "reported": 3508244.9600000004,
+            "reconstructed": 3508244.9600000004,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.51824496e-06,
+            "consistent": true
+          },
+          {
+            "quantity": "patient time valuation",
+            "unit": "USD/year",
+            "reported": 27913.6,
+            "reconstructed": 27913.600000000002,
+            "residual": -3.637978807091713e-12,
+            "allowed_absolute_residual": 3.79136e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "per-patient annual cost",
+            "unit": "USD/patient/year",
+            "reported": 29235.37466666667,
+            "reconstructed": 29235.37466666667,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.9235374666666665e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "annual total",
+            "unit": "USD/year",
+            "reported": 3508923.0400000005,
+            "reconstructed": 3508923.0400000005,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.5189230400000005e-06,
+            "consistent": true
+          },
+          {
+            "quantity": "patient time valuation",
+            "unit": "USD/year",
+            "reported": 28591.679999999997,
+            "reconstructed": 28591.679999999997,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.8591679999999996e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "per-patient annual cost",
+            "unit": "USD/patient/year",
+            "reported": 29241.02533333334,
+            "reconstructed": 29241.02533333334,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.924102533333334e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.01042085,
+        "bracket_wall_seconds": 1.2204508,
+        "bracket_meter_seconds": 1.22,
+        "average_package_W_using_wall_time": 30.738690982053512
+      },
+      "preceding_background": {
+        "energy_Wh": 0.003318025,
+        "bracket_wall_seconds": 0.6058899,
+        "bracket_meter_seconds": 0.606,
+        "average_package_W_using_wall_time": 19.714621418841936
+      }
+    },
+    {
+      "domain": "D12",
+      "native_case": "models/observations/D12.json",
+      "reading": "readings/D12.json",
+      "reading_sha256": "487ac0624af6d97c2ef8aa70d2d92ab2e7df0c3bd43b081f99b87b08d78eb4bb",
+      "meter_count": 6,
+      "operating_boundary": "40 synthetic organ offers",
+      "native_accounts": "Prep, coordination, procurement and OR occupancy plus perfusion-machine hours",
+      "needs_field_evidence": "Identify shared room and staff hours without double-counting, donor-to-recipient transit, cold time, valid acceptances and real expense by completed case.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "labor and occupied-room accounting",
+            "unit": "native occupied h",
+            "reported": 331.962,
+            "reconstructed": 331.9619113099835,
+            "residual": 8.869001646871766e-05,
+            "allowed_absolute_residual": 0.000500000331962,
+            "consistent": true
+          },
+          {
+            "quantity": "cost per completed transplant",
+            "unit": "USD/transplant",
+            "reported": 9951.070911667617,
+            "reconstructed": 9951.070911667617,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.9951070911667616e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "labor and occupied-room accounting",
+            "unit": "native occupied h",
+            "reported": 331.962,
+            "reconstructed": 331.9619113099835,
+            "residual": 8.869001646871766e-05,
+            "allowed_absolute_residual": 0.000500000331962,
+            "consistent": true
+          },
+          {
+            "quantity": "cost per completed transplant",
+            "unit": "USD/transplant",
+            "reported": 10608.506769957668,
+            "reconstructed": 10608.506769957668,
+            "residual": 0.0,
+            "allowed_absolute_residual": 2.0608506769957668e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.009713345833,
+        "bracket_wall_seconds": 1.106825,
+        "bracket_meter_seconds": 1.106,
+        "average_package_W_using_wall_time": 31.593110924310526
+      },
+      "preceding_background": {
+        "energy_Wh": 0.00305595,
+        "bracket_wall_seconds": 0.6070581,
+        "bracket_meter_seconds": 0.606,
+        "average_package_W_using_wall_time": 18.1225157855566
+      }
+    },
+    {
+      "domain": "D13",
+      "native_case": "native_models/central/records/D13.json",
+      "reading": "readings/D13.json",
+      "reading_sha256": "1c1030d087e4eac8aa2655f0ec236e35d1bef7d22a26028c51df159c0bef4b01",
+      "meter_count": 7,
+      "operating_boundary": "One native dispatch snapshot per arm; separate six-instance first-LP comparison",
+      "native_accounts": "Delivered and unserved GW, generator output and AC/DC loss components",
+      "needs_field_evidence": "Full production cost, reserve dispatch, actual network limits and loss telemetry over common successive intervals, fuel contracts and operator control rights.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "loss components",
+            "unit": "GW",
+            "reported": 2.1308322582510937,
+            "reconstructed": 2.1308322582510937,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0002130832258252e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "demand disposition",
+            "unit": "GW",
+            "reported": 638.0,
+            "reconstructed": 638.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0638e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "loss components",
+            "unit": "GW",
+            "reported": 2.025542569790232,
+            "reconstructed": 2.025542569790232,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.000202554256979e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "demand disposition",
+            "unit": "GW",
+            "reported": 669.9000000000001,
+            "reconstructed": 669.9000000000001,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.06699e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.017586295833,
+        "bracket_wall_seconds": 1.944078,
+        "bracket_meter_seconds": 1.944,
+        "average_package_W_using_wall_time": 32.56590784875915
+      },
+      "preceding_background": {
+        "energy_Wh": 0.00282005,
+        "bracket_wall_seconds": 0.6052596,
+        "bracket_meter_seconds": 0.605,
+        "average_package_W_using_wall_time": 16.7732655541523
+      }
+    },
+    {
+      "domain": "D14",
+      "native_case": "native_models/central/records/D14.json",
+      "reading": "readings/D14.json",
+      "reading_sha256": "a8347b98522b35221aa2a13b7a06ea9094eccb5da73f1432d308c296b6bf7298",
+      "meter_count": 5,
+      "operating_boundary": "24 synthetic computing steps",
+      "native_accounts": "IT and facility energy, cooling auxiliaries, completed server work and PUE",
+      "needs_field_evidence": "Calibrated wall, IT, UPS and cooling meters; equipment curves, actionable workload, thermal limits, response latencies and time to clear deferred work.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "power usage effectiveness",
+            "unit": "ratio",
+            "reported": 1.0659490939923078,
+            "reconstructed": 1.0659490939923078,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0001065949093992e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "energy per completed service",
+            "unit": "kWh/node*h",
+            "reported": 9.49121174809649,
+            "reconstructed": 9.49121174809649,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0009491211748097e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "power usage effectiveness",
+            "unit": "ratio",
+            "reported": 1.0659490939923078,
+            "reconstructed": 1.0659490939923078,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0001065949093992e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "energy per completed service",
+            "unit": "kWh/node*h",
+            "reported": 9.49121174809649,
+            "reconstructed": 9.49121174809649,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0009491211748097e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.017127075,
+        "bracket_wall_seconds": 1.582153,
+        "bracket_meter_seconds": 1.582,
+        "average_package_W_using_wall_time": 38.97061156537958
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005658108334,
+        "bracket_wall_seconds": 0.6149075,
+        "bracket_meter_seconds": 0.615,
+        "average_package_W_using_wall_time": 33.125616458410406
+      }
+    },
+    {
+      "domain": "D15",
+      "native_case": "native_models/central/records/D15.json",
+      "reading": "readings/D15.json",
+      "reading_sha256": "e23ccef8530e570de51aeaf9f64087644e4065bb004b788b064997ad2a1d2667",
+      "meter_count": 8,
+      "operating_boundary": "24 hours at quarter-hour resolution",
+      "native_accounts": "AC charge, discharge, auxiliary cooling and electronics",
+      "needs_field_evidence": "Matched bank power/capacity curves, final cell state, degradation, replacement energy, auxiliary meters, safety envelope, purchase tariff and installed cost.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "purchased energy including auxiliaries",
+            "unit": "kWh",
+            "reported": 871.8825925145815,
+            "reconstructed": 871.8825925145815,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0871882592514582e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "reported round-trip ratio",
+            "unit": "ratio",
+            "reported": 0.917554733708737,
+            "reconstructed": 0.917554733708737,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0000917554733709e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "purchased energy including auxiliaries",
+            "unit": "kWh",
+            "reported": 841.165699451968,
+            "reconstructed": 841.165699451968,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0841165699451969e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "reported round-trip ratio",
+            "unit": "ratio",
+            "reported": 0.9168115040401841,
+            "reconstructed": 0.9168115040401841,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.000091681150404e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0053445125,
+        "bracket_wall_seconds": 0.5187368,
+        "bracket_meter_seconds": 0.518,
+        "average_package_W_using_wall_time": 37.090572714332204
+      },
+      "preceding_background": {
+        "energy_Wh": 0.006259120834,
+        "bracket_wall_seconds": 0.6110231,
+        "bracket_meter_seconds": 0.61,
+        "average_package_W_using_wall_time": 36.87722281268908
+      }
+    },
+    {
+      "domain": "D16",
+      "native_case": "native_models/central/records/D16.json",
+      "reading": "readings/D16.json",
+      "reading_sha256": "4b66f88d5dd66eec078dd03aa8a23a42c0587065ee2a3824ab71c3eb88641615",
+      "meter_count": 6,
+      "operating_boundary": "120 modeled days with a 45-day warm-up",
+      "native_accounts": "Installed equipment capital, energy, good wafer starts/completions and cost per good wafer",
+      "needs_field_evidence": "Lot routes and release times, instrumented tool power, yield after rework, equipment downtime, depreciation, staff and capital terms on a matched fab.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "energy per good wafer",
+            "unit": "kWh/wafer",
+            "reported": 2795.1793803267133,
+            "reconstructed": 2795.179380326713,
+            "residual": 4.547473508864641e-13,
+            "allowed_absolute_residual": 1.2795179380326714e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "cost per good wafer",
+            "unit": "USD/wafer",
+            "reported": 10345.000407960913,
+            "reconstructed": 10345.000407960913,
+            "residual": 0.0,
+            "allowed_absolute_residual": 2.0345000407960913e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "energy per good wafer",
+            "unit": "kWh/wafer",
+            "reported": 2774.441336087034,
+            "reconstructed": 2774.441336087034,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.2774441336087034e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "cost per good wafer",
+            "unit": "USD/wafer",
+            "reported": 10258.883273046826,
+            "reconstructed": 10258.883273046828,
+            "residual": -1.8189894035458565e-12,
+            "allowed_absolute_residual": 2.025888327304683e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.034390729167,
+        "bracket_wall_seconds": 3.051431,
+        "bracket_meter_seconds": 3.051,
+        "average_package_W_using_wall_time": 40.57329987183063
+      },
+      "preceding_background": {
+        "energy_Wh": 0.003150616667,
+        "bracket_wall_seconds": 0.6136455,
+        "bracket_meter_seconds": 0.613,
+        "average_package_W_using_wall_time": 18.483342583299315
+      }
+    },
+    {
+      "domain": "D17",
+      "native_case": "native_models/central/records/D17.json",
+      "reading": "readings/D17.json",
+      "reading_sha256": "e25ecbd12f894c7d34a1074c6e4f1bbe2b41cce4c1f072e0be11c8f7b08fb3d5",
+      "meter_count": 7,
+      "operating_boundary": "One manufacturing shift; separate post-close order clearance",
+      "native_accounts": "Machine and carrier work, labor, energy, material and allocated capital",
+      "needs_field_evidence": "Actual labor and standby power until the final order clears, overtime and scrap disposal prices, repair costs, customer deadlines and receipt of late jobs.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "shift cost",
+            "unit": "USD/shift",
+            "reported": 5193.314627240089,
+            "reconstructed": 5193.314627240089,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.519331462724009e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "shift cost",
+            "unit": "USD/shift",
+            "reported": 5150.822986146579,
+            "reconstructed": 5150.822986146579,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.515082298614658e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0091175,
+        "bracket_wall_seconds": 0.8105727,
+        "bracket_meter_seconds": 0.809,
+        "average_package_W_using_wall_time": 40.49359175309013
+      },
+      "preceding_background": {
+        "energy_Wh": 0.006666220834,
+        "bracket_wall_seconds": 0.6476266,
+        "bracket_meter_seconds": 0.648,
+        "average_package_W_using_wall_time": 37.05591308695473
+      }
+    },
+    {
+      "domain": "D18",
+      "native_case": "native_models/central/records/D18.json",
+      "reading": "readings/D18.json",
+      "reading_sha256": "e50beddc16fba51fca222784c80a25f8be8e2a67fecd0640b4a33d8b3516c8b6",
+      "meter_count": 6,
+      "operating_boundary": "Two modeled days of nominal cabin operation",
+      "native_accounts": "Whole-system material balance, electricity, recovered water, vented mass and brine",
+      "needs_field_evidence": "Matched crew loads and environmental ranges, subsystem consumables, spares and maintenance hours, launch-equivalent mass, measured losses and replenishment.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "mean electrical power",
+            "unit": "kW",
+            "reported": 4.821,
+            "reconstructed": 4.820578666053364,
+            "residual": 0.0004213339466359045,
+            "allowed_absolute_residual": 0.0005000000048210001,
+            "consistent": true
+          },
+          {
+            "quantity": "terminal global mass residual",
+            "unit": "kg",
+            "reported": -0.0,
+            "reconstructed": 0,
+            "residual": -0.0,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "mean electrical power",
+            "unit": "kW",
+            "reported": 4.821,
+            "reconstructed": 4.820578666053364,
+            "residual": 0.0004213339466359045,
+            "allowed_absolute_residual": 0.0005000000048210001,
+            "consistent": true
+          },
+          {
+            "quantity": "terminal global mass residual",
+            "unit": "kg",
+            "reported": -0.0,
+            "reconstructed": 0,
+            "residual": -0.0,
+            "allowed_absolute_residual": 1e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.005173254166,
+        "bracket_wall_seconds": 0.5067557,
+        "bracket_meter_seconds": 0.506,
+        "average_package_W_using_wall_time": 36.75087423308707
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005219758334,
+        "bracket_wall_seconds": 0.6052179,
+        "bracket_meter_seconds": 0.604,
+        "average_package_W_using_wall_time": 31.048536407135348
+      }
+    },
+    {
+      "domain": "D19",
+      "native_case": "models/observations/D19.json",
+      "reading": "readings/D19.json",
+      "reading_sha256": "cf206aa03072c846cbcab82a1e49c7082f27806f615783233883e95c565ec6f7",
+      "meter_count": 6,
+      "operating_boundary": "Native normal fleet maintenance schedule",
+      "native_accounts": "Fixed labor, part expenditure, transport, relocations and missed flights",
+      "needs_field_evidence": "Tail-number maintenance and airworthiness logs, lawful dispatches, component turnaround, safety audit, delay compensation and carryover of outstanding repairs.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "operating and delay cost",
+            "unit": "USD",
+            "reported": 58531737.0,
+            "reconstructed": 58531737.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 0.005058531737,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "operating and delay cost",
+            "unit": "USD",
+            "reported": 59279186.0,
+            "reconstructed": 59279186.0,
+            "residual": 0.0,
+            "allowed_absolute_residual": 0.005059279186,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.059906604167,
+        "bracket_wall_seconds": 3.4390402,
+        "bracket_meter_seconds": 3.438,
+        "average_package_W_using_wall_time": 62.710454795265264
+      },
+      "preceding_background": {
+        "energy_Wh": 0.003180183333,
+        "bracket_wall_seconds": 0.6109817,
+        "bracket_meter_seconds": 0.611,
+        "average_package_W_using_wall_time": 18.738138963572887
+      }
+    },
+    {
+      "domain": "D20",
+      "native_case": "models/observations/D20.json",
+      "reading": "readings/D20.json",
+      "reading_sha256": "47d6baf44fe4e4aebe1e5eb76f237a6546d7bc423471157e588e4b9ea3ec27d9",
+      "meter_count": 7,
+      "operating_boundary": "Routine modeled road network",
+      "native_accounts": "Civil capital allocation, operations, passenger minutes, pending demand and emissions",
+      "needs_field_evidence": "External queues and full trip completion, observed vehicle occupancies, intersection/roadway counts, energy use and agreed time and emissions valuations.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "infrastructure and user cost",
+            "unit": "USD/h",
+            "reported": 117357.79659808046,
+            "reconstructed": 117357.79659808046,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.2735779659808046e-07,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "infrastructure and user cost",
+            "unit": "USD/h",
+            "reported": 127668.75013862537,
+            "reconstructed": 127668.75013862537,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.376687501386254e-07,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.033529275,
+        "bracket_wall_seconds": 2.8136527,
+        "bracket_meter_seconds": 2.813,
+        "average_package_W_using_wall_time": 42.899889527943515
+      },
+      "preceding_background": {
+        "energy_Wh": 0.007886979167,
+        "bracket_wall_seconds": 0.60883,
+        "bracket_meter_seconds": 0.608,
+        "average_package_W_using_wall_time": 46.63555508302811
+      }
+    },
+    {
+      "domain": "D21",
+      "native_case": "models/observations/D21.json",
+      "reading": "readings/D21.json",
+      "reading_sha256": "dd909492d315328ff15f78d5d983d3830628b1fa8a6d1b39e3a7b4aa94ccca60",
+      "meter_count": 7,
+      "operating_boundary": "Eight demand days followed by four flush days",
+      "native_accounts": "Route capital and period amortization, fuel, labor, maintenance, backlog and in-transit trains",
+      "needs_field_evidence": "Physical train paths, crew and equipment dwell through final delivery, actual costs during flush days, fuel burn and inventory at interchanges.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "period rail expenses",
+            "unit": "USD",
+            "reported": 87312855.10780163,
+            "reconstructed": 87312855.10780163,
+            "residual": 0.0,
+            "allowed_absolute_residual": 8.732285510780163e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "offered train disposition",
+            "unit": "trains",
+            "reported": 503,
+            "reconstructed": 503,
+            "residual": 0,
+            "allowed_absolute_residual": 5.03e-10,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "period rail expenses",
+            "unit": "USD",
+            "reported": 91933285.3640632,
+            "reconstructed": 91933285.3640632,
+            "residual": 0.0,
+            "allowed_absolute_residual": 9.19432853640632e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "offered train disposition",
+            "unit": "trains",
+            "reported": 550,
+            "reconstructed": 550,
+            "residual": 0,
+            "allowed_absolute_residual": 5.5e-10,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.026962333333,
+        "bracket_wall_seconds": 2.7190722,
+        "bracket_meter_seconds": 2.718,
+        "average_package_W_using_wall_time": 35.69761773843299
+      },
+      "preceding_background": {
+        "energy_Wh": 0.006283783334,
+        "bracket_wall_seconds": 0.6038494,
+        "bracket_meter_seconds": 0.603,
+        "average_package_W_using_wall_time": 37.462354028007645
+      }
+    },
+    {
+      "domain": "D22",
+      "native_case": "models/observations/D22.json",
+      "reading": "readings/D22.json",
+      "reading_sha256": "1862b030c290f85e111c848ac3c79323ecb429114ee2eb03d2d920e48832e65e",
+      "meter_count": 9,
+      "operating_boundary": "One generated box manifest with a processing tail",
+      "native_accounts": "Electricity and unit tariff, labor, per-box charges, capital-service estimates",
+      "needs_field_evidence": "Metered terminal and vessel auxiliaries, crane/yard/landside inventories through clearance, actual calendar exposure and shared cost allocation.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "terminal operating cost",
+            "unit": "USD",
+            "reported": 32509244.665325727,
+            "reconstructed": 32509244.665325727,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.251924466532573e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "reported all-in basis",
+            "unit": "native USD",
+            "reported": 58003994.66532573,
+            "reconstructed": 58003994.66532573,
+            "residual": 0.0,
+            "allowed_absolute_residual": 5.801399466532573e-05,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "terminal operating cost",
+            "unit": "USD",
+            "reported": 33276552.372995745,
+            "reconstructed": 33276552.372995745,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.3286552372995745e-05,
+            "consistent": true
+          },
+          {
+            "quantity": "reported all-in basis",
+            "unit": "native USD",
+            "reported": 58771302.37299575,
+            "reconstructed": 58771302.37299575,
+            "residual": 0.0,
+            "allowed_absolute_residual": 5.878130237299575e-05,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0255355625,
+        "bracket_wall_seconds": 2.5590925,
+        "bracket_meter_seconds": 2.559,
+        "average_package_W_using_wall_time": 35.92211887612503
+      },
+      "preceding_background": {
+        "energy_Wh": 0.003728933334,
+        "bracket_wall_seconds": 0.6147244,
+        "bracket_meter_seconds": 0.613,
+        "average_package_W_using_wall_time": 21.837688568080267
+      }
+    },
+    {
+      "domain": "D23",
+      "native_case": "models/observations/D23.json",
+      "reading": "readings/D23.json",
+      "reading_sha256": "eb10d0f4dd33c7bdb92a02f52c51bb3a8605595008c0fef48edc84d91ad1a7be",
+      "meter_count": 5,
+      "operating_boundary": "18 modeled days; 13 days retained after warm-up",
+      "native_accounts": "Daily mean cash, energy, throughput, generalized costs and stocks",
+      "needs_field_evidence": "Actual upstream and downstream inventories, production yield, carrier and facility invoices, days of exposure and treatment of shortages and backorders.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "mean cash per served item",
+            "unit": "native currency/item",
+            "reported": 930.2780534158912,
+            "reconstructed": 930.2780534158912,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0930278053415891e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "mean energy per served item",
+            "unit": "kWh/item",
+            "reported": 575.7883067524306,
+            "reconstructed": 575.7883067524306,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0575788306752431e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "mean cash per served item",
+            "unit": "native currency/item",
+            "reported": 930.2780534158912,
+            "reconstructed": 930.2780534158912,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0930278053415891e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "mean energy per served item",
+            "unit": "kWh/item",
+            "reported": 575.7883067524306,
+            "reconstructed": 575.7883067524306,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0575788306752431e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.024909575,
+        "bracket_wall_seconds": 2.2160503,
+        "bracket_meter_seconds": 2.215,
+        "average_package_W_using_wall_time": 40.46590007456058
+      },
+      "preceding_background": {
+        "energy_Wh": 0.0050261,
+        "bracket_wall_seconds": 0.606312,
+        "bracket_meter_seconds": 0.606,
+        "average_package_W_using_wall_time": 29.84265526659542
+      }
+    },
+    {
+      "domain": "D24",
+      "native_case": "models/observations/D24.json",
+      "reading": "readings/D24.json",
+      "reading_sha256": "0442967c05151c03a89860feb7bcc1b25ffcecd503fb199c2f69ab5f3db38c34",
+      "meter_count": 6,
+      "operating_boundary": "Two simulated nominal wastewater days",
+      "native_accounts": "Volume-weighted treatment, purchased energy, CHP offset, plant OPEX and effluent",
+      "needs_field_evidence": "Matched influent and effluent observations over the permit window, lab method and censoring, electricity and chemical invoices, sludge disposal and capital service.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "net energy",
+            "unit": "kWh",
+            "reported": 9433.031204380228,
+            "reconstructed": 9433.03120438023,
+            "residual": -1.8189894035458565e-12,
+            "allowed_absolute_residual": 1.943303120438023e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "effluent volume share",
+            "unit": "%",
+            "reported": 99.99999999999999,
+            "reconstructed": 99.99999999999999,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.01e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "net energy",
+            "unit": "kWh",
+            "reported": 9433.031204380228,
+            "reconstructed": 9433.03120438023,
+            "residual": -1.8189894035458565e-12,
+            "allowed_absolute_residual": 1.943303120438023e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "effluent volume share",
+            "unit": "%",
+            "reported": 99.99999999999999,
+            "reconstructed": 99.99999999999999,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.01e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.031341566666,
+        "bracket_wall_seconds": 3.0068789,
+        "bracket_meter_seconds": 3.006,
+        "average_package_W_using_wall_time": 37.523839086968216
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005106179167,
+        "bracket_wall_seconds": 0.6160572,
+        "bracket_meter_seconds": 0.614,
+        "average_package_W_using_wall_time": 29.838536098920688
+      }
+    },
+    {
+      "domain": "D25",
+      "native_case": "models/observations/D25.json",
+      "reading": "readings/D25.json",
+      "reading_sha256": "b2481c2e4edfa9bf1e43247d01c15ab93c8bfa348d691f4f9d21cd863dad9598",
+      "meter_count": 10,
+      "operating_boundary": "One modeled growing season",
+      "native_accounts": "Water stock and flows, capital, fixed cost, water, fertilizer, energy, labor and crop receipts",
+      "needs_field_evidence": "Matched field trials with measured rainfall and well deliveries, terminal moisture and nutrients, harvest grade, pumping energy, actual supplier and farm-gate prices.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "annual field cost",
+            "unit": "USD",
+            "reported": 210324.52332347035,
+            "reconstructed": 210324.52332347038,
+            "residual": -2.9103830456733704e-11,
+            "allowed_absolute_residual": 2.203245233234704e-07,
+            "consistent": true
+          },
+          {
+            "quantity": "water closure",
+            "unit": "m3",
+            "reported": 1146277.8377340913,
+            "reconstructed": 1146277.8377340918,
+            "residual": -4.656612873077393e-10,
+            "allowed_absolute_residual": 1.1562778377340917e-06,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "annual field cost",
+            "unit": "USD",
+            "reported": 206258.96327833316,
+            "reconstructed": 206258.96327833313,
+            "residual": 2.9103830456733704e-11,
+            "allowed_absolute_residual": 2.1625896327833318e-07,
+            "consistent": true
+          },
+          {
+            "quantity": "water closure",
+            "unit": "m3",
+            "reported": 1102527.8377340913,
+            "reconstructed": 1102527.8377340916,
+            "residual": -2.3283064365386963e-10,
+            "allowed_absolute_residual": 1.1125278377340915e-06,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.0147405,
+        "bracket_wall_seconds": 1.4069961,
+        "bracket_meter_seconds": 1.405,
+        "average_package_W_using_wall_time": 37.715669574350635
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005501116666,
+        "bracket_wall_seconds": 0.6118147,
+        "bracket_meter_seconds": 0.612,
+        "average_package_W_using_wall_time": 32.36931050790378
+      }
+    },
+    {
+      "domain": "D26",
+      "native_case": "models/observations/D26.json",
+      "reading": "readings/D26.json",
+      "reading_sha256": "0c73c6547d054f9cd16564d268e14f1bc0ef80c18c4a953cf28a0149c7c7bf38",
+      "meter_count": 7,
+      "operating_boundary": "Repeat of one benign normal environmental accounting day",
+      "native_accounts": "Equipment fuel-to-energy conversion, crew, road and ecosystem restoration charges",
+      "needs_field_evidence": "Audited incident-level service and ecological recovery observations, actual equipment/crew invoices and long-term restoration obligations.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "equipment energy from metered model fuel",
+            "unit": "GJ",
+            "reported": 97.697215,
+            "reconstructed": 97.697215,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0097697215e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "equipment energy from metered model fuel",
+            "unit": "GJ",
+            "reported": 97.697215,
+            "reconstructed": 97.697215,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0097697215e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.021344591666,
+        "bracket_wall_seconds": 1.9870377,
+        "bracket_meter_seconds": 1.985,
+        "average_package_W_using_wall_time": 38.6708968821276
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005212779167,
+        "bracket_wall_seconds": 0.6100159,
+        "bracket_meter_seconds": 0.61,
+        "average_package_W_using_wall_time": 30.76314076600298
+      }
+    },
+    {
+      "domain": "D27",
+      "native_case": "models/observations/D27.json",
+      "reading": "readings/D27.json",
+      "reading_sha256": "e604d9e17042dd72ff9e963a90a1ff45bf78f3f40ebe62a99615d98c6c3cdae7",
+      "meter_count": 5,
+      "operating_boundary": "Forty quiet six-hour service intervals",
+      "native_accounts": "Aggregate service outage, nominal staffed crew time, energy and synthetic total cost",
+      "needs_field_evidence": "Customer-level service, committed crews and mutual aid, delivered supply and reserves by commodity, independently metered energy and outstanding repairs.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "service outage over observation window",
+            "unit": "service h",
+            "reported": 0.8138642443657496,
+            "reconstructed": 0.8138642443657496,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0000813864244365e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "allocated crew time",
+            "unit": "person*h",
+            "reported": 26880.0,
+            "reconstructed": 26880,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.688e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "service outage over observation window",
+            "unit": "service h",
+            "reported": 0.8138642443657496,
+            "reconstructed": 0.8138642443657496,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.0000813864244365e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "allocated crew time",
+            "unit": "person*h",
+            "reported": 26880.0,
+            "reconstructed": 26880,
+            "residual": 0.0,
+            "allowed_absolute_residual": 3.688e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.046914704167,
+        "bracket_wall_seconds": 5.3168996,
+        "bracket_meter_seconds": 5.316,
+        "average_package_W_using_wall_time": 31.765304539735897
+      },
+      "preceding_background": {
+        "energy_Wh": 0.0055872125,
+        "bracket_wall_seconds": 0.6120006,
+        "bracket_meter_seconds": 0.611,
+        "average_package_W_using_wall_time": 32.86592366085915
+      }
+    },
+    {
+      "domain": "D28",
+      "native_case": "native_models/normal/D28.json",
+      "reading": "readings/D28.json",
+      "reading_sha256": "99b333d93be7a98b5e5dddc6af0a1499bcee99cab2b913b78761a1c0e14d886b",
+      "meter_count": 6,
+      "operating_boundary": "One normal telecom snapshot with native four-hour cost conversion",
+      "native_accounts": "Offered and delivered traffic, energy charge, fuel and interruption valuation",
+      "needs_field_evidence": "Meter actual power, uptime and traffic delivered at common endpoints across a sustained trace; verify shared-site limits, standby fuel and lifecycle charges.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "snapshot expense",
+            "unit": "USD",
+            "reported": 6248.0322696,
+            "reconstructed": 6248.0322696,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.62480322696e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "cash plus unmet service charge",
+            "unit": "USD",
+            "reported": 6248.0322696,
+            "reconstructed": 6248.0322696,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.62480322696e-08,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "snapshot expense",
+            "unit": "USD",
+            "reported": 6248.0322696,
+            "reconstructed": 6248.0322696,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.62480322696e-08,
+            "consistent": true
+          },
+          {
+            "quantity": "cash plus unmet service charge",
+            "unit": "USD",
+            "reported": 6248.0322696,
+            "reconstructed": 6248.0322696,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.62480322696e-08,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.019945908333,
+        "bracket_wall_seconds": 2.021035,
+        "bracket_meter_seconds": 2.02,
+        "average_package_W_using_wall_time": 35.52895917131569
+      },
+      "preceding_background": {
+        "energy_Wh": 0.002795504167,
+        "bracket_wall_seconds": 0.6170719,
+        "bracket_meter_seconds": 0.617,
+        "average_package_W_using_wall_time": 16.308982796332163
+      }
+    },
+    {
+      "domain": "D29",
+      "native_case": "models/observations/D29.json",
+      "reading": "readings/D29.json",
+      "reading_sha256": "27925b7bc33f3199d41beb798987e9fc1c63e8cc2e0045f9e6506b2635941036",
+      "meter_count": 7,
+      "operating_boundary": "336 hours of passive service monitoring with ordinary demand",
+      "native_accounts": "Compute load, energy, staff and annualized lifecycle projection",
+      "needs_field_evidence": "Meter server and facility power, service queues, authenticated repair/restoration logs, staff allocation, and actual hardware and service procurement.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "three-year priced projection",
+            "unit": "USD",
+            "reported": 16706479.50335265,
+            "reconstructed": 16706479.503352651,
+            "residual": -1.862645149230957e-09,
+            "allowed_absolute_residual": 1.6716479503352654e-05,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "three-year priced projection",
+            "unit": "USD",
+            "reported": 16769475.91254506,
+            "reconstructed": 16769475.912545063,
+            "residual": -1.862645149230957e-09,
+            "allowed_absolute_residual": 1.6779475912545063e-05,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.019161520834,
+        "bracket_wall_seconds": 1.7751582,
+        "bracket_meter_seconds": 1.775,
+        "average_package_W_using_wall_time": 38.85933941121417
+      },
+      "preceding_background": {
+        "energy_Wh": 0.0057244625,
+        "bracket_wall_seconds": 0.6107655,
+        "bracket_meter_seconds": 0.61,
+        "average_package_W_using_wall_time": 33.74137046051226
+      }
+    },
+    {
+      "domain": "D30",
+      "native_case": "native_models/normal/D30.json",
+      "reading": "readings/D30.json",
+      "reading_sha256": "ceb8debdc503b27c2d9dcbd09b4d1868d382f7fe7dcd892ca7251ea721a2f015",
+      "meter_count": 6,
+      "operating_boundary": "64 simulated settlement intervals",
+      "native_accounts": "Principal, reserves, finality, fee cents and separately modeled losses",
+      "needs_field_evidence": "Authorized deidentified settlement cohort, intraday liquidity, price of signals and collateral, pending obligations and banking operations after the cutoff.",
+      "account_equations": {
+        "reference": [
+          {
+            "quantity": "total modeled cost",
+            "unit": "USD",
+            "reported": 1266478.7000000002,
+            "reconstructed": 1266478.7000000002,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.2764787e-06,
+            "consistent": true
+          }
+        ],
+        "probe": [
+          {
+            "quantity": "total modeled cost",
+            "unit": "USD",
+            "reported": 1266478.7000000002,
+            "reconstructed": 1266478.7000000002,
+            "residual": 0.0,
+            "allowed_absolute_residual": 1.2764787e-06,
+            "consistent": true
+          }
+        ]
+      },
+      "complete_lifecycle_resource_total": null,
+      "host_package_during_run": {
+        "energy_Wh": 0.012844566666,
+        "bracket_wall_seconds": 1.3123738,
+        "bracket_meter_seconds": 1.312,
+        "average_package_W_using_wall_time": 35.23419927889447
+      },
+      "preceding_background": {
+        "energy_Wh": 0.005979766667,
+        "bracket_wall_seconds": 0.6121249,
+        "bracket_meter_seconds": 0.609,
+        "average_package_W_using_wall_time": 35.16792079720985
+      }
+    }
+  ],
+  "domain_count": 30,
+  "domain_meter_bindings": 194,
+  "native_accounting_checks": 98,
+  "failed_native_accounting_checks": 0,
+  "total_package_Wh_in_measured_run_windows": 0.603542762497,
+  "unit_scope": "Model-world amounts and accounting prices are reported in their own units. The physical energy readings include the CPU package and co-resident activity over separate, serial execution windows. The two accounts describe different systems."
+}

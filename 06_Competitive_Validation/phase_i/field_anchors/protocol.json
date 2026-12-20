@@ -1,0 +1,20 @@
+{
+  "id": "D24-EPA-Blue-Plains-2022-v1",
+  "purpose": "Establish a site-specific protected effluent constraint and a unit/calendar comparison contract using published regulatory monitoring data. This is not a transfer of that permit to the native plant.",
+  "selection_basis": "Choose the major municipal treatment works of the US federal capital, directly permitted by EPA, and its complete-treatment outfall as defined in the applicable permit. Use calendar 2022, the last complete calendar year wholly inside the listed August 2018 to August 2023 permit term. Source selection precedes fetching any 2022 monitoring observations. Incidental search results about other calendar years are outside the selected data.",
+  "facility": "District of Columbia Water and Sewer Authority, Blue Plains Advanced Wastewater Treatment Plant, NPDES DC0021199",
+  "outfall": "002, complete-treatment effluent",
+  "period": "2022-01-01 through 2022-12-31 by monitoring_period_end_date; all twelve monthly slots",
+  "source_authority": [
+    "https://www.epa.gov/npdes-permits/final-npdes-permit-blue-plains-wastewater-treatment-plant-washington-dc",
+    "https://www.epa.gov/sites/default/files/2018-08/documents/blueplains_2018_final_permit.pdf",
+    "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-and-limit-data-set",
+    "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary"
+  ],
+  "primary": "EPA parameter 00530 total suspended solids, effluent concentration, monthly arithmetic average or 30-day average, mg/L. Match applicable outfall, sample location, reporting period, statistical base, unit, applicable limit and limit qualifier. Retain all candidate rows for this parameter in the designated outfall, including other statistics and nonqualifying units, with exclusion reasons.",
+  "secondary": "Inspect native-compatible five-day biochemical oxygen demand (00310) and actual discharge flow (50050) at the same outfall and months. Disclose carbonaceous BOD or differently conditioned flow separately if encountered; neither is an automatic substitute. No further pollutant or facility is selected for performance.",
+  "permit_comparison": "Use the signed final permit Part I.B applicable effluent table and any documented modification in effect in 2022. Check each matched limit against the DMR record; preserve disagreements and report incomplete legal interpretation if a boundary cannot be reconciled.",
+  "quality_policy": "Keep official qualifiers, no-data indicators, sample and monitoring locations, averaging type, units, dates, duplicates, reported violation indicators and missing periods. Compare an exact observed number only to its own applicable upper or lower bound. Treat qualified inequalities as intervals, report unknown if intervals do not determine the comparison; do not impute zero, substitute a detection-limit fraction, aggregate unmatched statistics, or assert general permit compliance.",
+  "native_match": "Verify the native D24 kernel and quantify documented time resolution, output TSS/BOD basis and any available flow metric in existing confirmed observations. A direct regulated effluent comparison additionally requires compatible sample definition, complete same-window data, facility configuration and hydraulic loading. Do not use reported effluent as native influent. Public permit limits may define scoped protected endpoints. A competitor gain margin, real operator comparator, sustainable capacity and costs remain separate.",
+  "outputs": "Retain official source URLs, source bytes and/or hashes, access and revision metadata, exact facility/outfall and periods, normalized and unmodified relevant fields, coverage counts, known exclusions, a replayable comparison checker, and a numeric threshold/defined-unit component when supported."
+}

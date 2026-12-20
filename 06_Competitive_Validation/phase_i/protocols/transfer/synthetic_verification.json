@@ -1,0 +1,43 @@
+{
+  "evidence_kind": "Synthetic software controls only; no agent, curriculum, real problem, secret contents or independent evaluation was used.",
+  "protocol_sha256": "979828cf45d32e98dfc14a463eab024ef109ca7657fe001492c05c6de0bc969b",
+  "synthetic_families": 2,
+  "synthetic_independent_blocks_per_family": 16,
+  "synthetic_arms": 5,
+  "synthetic_sensitivity_example_only": {
+    "alpha": 0.05,
+    "contrasts": 8,
+    "per_contrast_alpha": 0.00625,
+    "two_sided_per_tail_alpha": 0.003125,
+    "illustrative_margin": 1.0,
+    "observed_artificial_gain": 2.0
+  },
+  "checks_passed": 24,
+  "checks": [
+    "all eight contrasts retain direction and clear a synthetic sensitivity margin",
+    "synthetic positives never assert production qualification",
+    "familywise alpha allocated across all families, all contrasts and both interval tails",
+    "eight unanimous gains pass directional sign test but cannot bound the two-sided interval",
+    "a finite two-sided lower bound equal to the practical margin prevents a pass",
+    "nine distinct gains bound both tails and pass the illustrative threshold",
+    "small or empty samples retain unbounded intervals",
+    "exact order statistic ranks attain adjusted central coverage over sample sizes 1 through 30",
+    "relaxed familywise coverage rejected",
+    "ties at margin count as non-exceedances",
+    "missing practical margin stays unknown",
+    "missing arm cannot disappear from paired denominator",
+    "missing task-native failure value cannot become zero",
+    "critical failure blocks a favorable numeric result",
+    "failed competence blocks a favorable numeric result",
+    "excess comparator compute does not certify matched gain",
+    "missing comparator meter prevents qualification",
+    "duplicate arm/block receipt rejected",
+    "unmatched information rejected",
+    "state contamination across blocks rejected",
+    "identical retrieval modes rejected",
+    "unablated promotion mode rejected",
+    "a block cannot serve as independent evidence in two families",
+    "identical trained and reset state is retained as a possible null"
+  ],
+  "production_observations": 0
+}

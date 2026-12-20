@@ -1,0 +1,37 @@
+{
+  "finished_utc": "2026-12-10T23:24:16.356516+00:00",
+  "rows": 288,
+  "checks": {
+    "two_solver_static_capacity": true,
+    "static_capacity_primal_dual": true,
+    "expected_status_every_step": false,
+    "feasibility_every_optimal_solution": true,
+    "paired_objective_agreement": true,
+    "independent_network_model": true
+  },
+  "max_primal_residual": 7.298694981727749e-11,
+  "max_objective_relative_spread": 9.75652554609154e-13,
+  "by_arm": {
+    "d13_reset": {
+      "calls": 72,
+      "wall_ms": 74.1279,
+      "simplex_iterations": 1480
+    },
+    "d13_cold": {
+      "calls": 72,
+      "wall_ms": 97.4681,
+      "simplex_iterations": 1480
+    },
+    "highs_native_reoptimization": {
+      "calls": 72,
+      "wall_ms": 40.5511,
+      "simplex_iterations": 568
+    },
+    "glpk_native_reoptimization": {
+      "calls": 72,
+      "wall_ms": 20.2699,
+      "simplex_iterations": 1536
+    }
+  },
+  "evidence": "Exploratory component baseline: static simulated dispatch; local measured execution."
+}

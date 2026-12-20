@@ -1,0 +1,28 @@
+{
+  "domain": "D14",
+  "function": "evaluate",
+  "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+  "original_protocol_sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "out.completed_node_h": 225.18689871347962,
+    "out.cooling_aux_kWh": 80.10050460257187,
+    "out.facility_kWh": 2137.296538586792,
+    "out.it_kWh": 2005.064360608402,
+    "out.work_requested_node_h": 225.18689871347962
+  },
+  "reference": {
+    "out.completed_node_h": 225.18689871347962,
+    "out.cooling_aux_kWh": 80.10050460257187,
+    "out.facility_kWh": 2137.296538586792,
+    "out.it_kWh": 2005.064360608402,
+    "out.work_requested_node_h": 225.18689871347962
+  },
+  "units": {
+    "out.completed_node_h": "node*h",
+    "out.cooling_aux_kWh": "kWh",
+    "out.facility_kWh": "kWh",
+    "out.it_kWh": "kWh",
+    "out.work_requested_node_h": "node*h"
+  }
+}

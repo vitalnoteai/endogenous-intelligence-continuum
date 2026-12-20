@@ -1,0 +1,23 @@
+{
+  "scipy_highs_factor": 1.3717393805494191,
+  "glpk_factor": 1.3717393805494167,
+  "nominal_mw": 189.2,
+  "static_peak_mw": 259.53309079995006,
+  "dual_upper_factor": 1.3717393805494191,
+  "dual_sign_violation": 0.0,
+  "stationarity_max_abs": 1.7763568394002505e-15,
+  "scipy_primal": {
+    "valid": true,
+    "max_equality_residual": 5.684341886080802e-14,
+    "max_inequality_violation": 0.0,
+    "max_bound_violation": 0.0,
+    "objective": -1.3717393805494191
+  },
+  "glpk_primal": {
+    "valid": true,
+    "max_equality_residual": 3.299582829185965e-13,
+    "max_inequality_violation": 2.2737367544323206e-13,
+    "max_bound_violation": 0.0,
+    "objective": -1.3717393805494167
+  }
+}

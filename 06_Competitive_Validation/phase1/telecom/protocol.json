@@ -1,0 +1,14 @@
+{
+  "domain": "D28",
+  "archive": "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+  "archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+  "selection": ["modern_006", "bcso_G4_41"],
+  "events": ["normal", "peak", "fiber_cut", "double_cut", "storm", "power", "gateway", "compound", "two_hit"],
+  "hours_since_event": [0, 16, 36],
+  "seeds": [7801, 7811, 7823, 7829, 7841, 7853, 7867, 7873],
+  "subproblem": "For each traffic allocation requested by the unchanged native evaluator, independently maximize throughput subject to the exact directed arc capacities, offered demand and sink limits. At that maximum, minimize weighted flow cost. Preserve native class order and return original flows to the evaluator.",
+  "criterion": "Native assignments must obey integer arc capacities and flow conservation and equal the two independently optimized objective values within 0.00001 in the integer model units. Retain any disagreement.",
+  "scope": "Synthetic snapshots. Identical subproblem optimum is a ceiling for that subproblem. Neither repeated snapshots nor stagewise optimization establish sustainable service, joint multi-class optimality, complete network economics or Nokia NSP performance.",
+  "flow_unit_gbps": 0.0001,
+  "weight_unit": 0.01
+}

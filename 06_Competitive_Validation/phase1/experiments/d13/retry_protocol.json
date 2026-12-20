@@ -1,0 +1,9 @@
+{
+  "purpose": "Phase 1 exploratory comparator check prompted by HiGHS reporting unknown on the overload case in run-02. Preserve that failed comparison. Determine whether a native warm HiGHS policy can classify overload without requiring cold solves on every valid step.",
+  "starting_fraction_of_static_peak": 0.98,
+  "overload_factors": [1.001, 1.01, 1.02, 1.05, 1.15, 1.30],
+  "recovery_fraction_of_static_peak": 0.95,
+  "sequence": "For each overload factor, start all solvers fresh and execute the same pre-overload, overload and recovery RHS. One observation per distinct sequence. Compare published D13 reset, GLPK and HiGHS with a status-triggered retry. Cross-check primal residual and objective at each finite optimum. The 1.01 overload sequence was already observed in run-02. This is development evidence.",
+  "retry": "If the native HiGHS API reports anything except clean optimal or clean infeasible, preserve the first status, call clearSolver once, then rerun on the exact same model and RHS. No subsequent retries. The original six-second limit applies per solve; at most two solves occur. This policy has potentially double the allotted latency and is not a matched-deadline throughput comparison.",
+  "checks": {"order": ["optimal", "infeasible", "optimal"], "feasibility_absolute": 0.00001, "objective_relative": 0.000001}
+}

@@ -1,0 +1,20 @@
+{
+  "domain": "D28",
+  "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+  "source_fixture": "native_models/normal/D28.json",
+  "observation_function": "evaluate",
+  "streams": {
+    "offered_tower_rates": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "2f07216b4e184343b7fb64add43ee6384b5cc2463d639346209b2748737ffb56",
+      "probe_sha256": "2f07216b4e184343b7fb64add43ee6384b5cc2463d639346209b2748737ffb56"
+    },
+    "radio_capacities": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "16806387681252f059c7f266942491b177b765242868f490162ae297fe720d76",
+      "probe_sha256": "16806387681252f059c7f266942491b177b765242868f490162ae297fe720d76"
+    }
+  }
+}

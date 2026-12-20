@@ -1,0 +1,270 @@
+{
+  "domain": "D04",
+  "scope": "External simulator reference execution, default Net3 controls, demand-driven hydraulics.",
+  "evidence_type": "executed_public_simulation_reference_only",
+  "matched_bcso_execution": false,
+  "binary_url": "https://github.com/OpenWaterAnalytics/EPANET/releases/download/v2.3.5/EPANET_2_3_5_WIN_32_64.zip",
+  "binary_archive_sha256": "6f88b46310713a05856e7323b5ec5da93a074d3d64e80eec6949afb1d265d55d",
+  "binary_member": "64bit/epanet2.dll",
+  "binary_sha256": "0fec08b4ba0320a08e821e4e79ed380ce09aa926867a2b1d33e878b6159c02fa",
+  "network_url": "https://raw.githubusercontent.com/OpenWaterAnalytics/EPANET/444725fbf16ab28b0470ef0ed281dc4849d49583/example-networks/Net3.inp",
+  "network_sha256": "d95b068194ba747605bea851d608333e577ac667658aaa1680cf1c07e43faf53",
+  "results": {
+    "toolkit_version_integer": 20305,
+    "junction_count": 92,
+    "tank_count": 3,
+    "pump_count": 2,
+    "simulated_hours": 24.0,
+    "delivered_m3": 59675.65032438504,
+    "requested_m3": 59675.65032438504,
+    "reservoir_injections_excluded_from_customer_demand": true,
+    "pump_kwh": 3003.032849028538,
+    "minimum_customer_pressure_psi": 38.71113891638736,
+    "terminal_tank_change_m3": 1757.1081113692076,
+    "intervals_including_terminal_snapshot": [
+      {
+        "start_second": 0,
+        "requested_gpm": 10780.467400000001,
+        "delivered_gpm": 10780.467400000001,
+        "minimum_customer_pressure_psi": 38.71113891638736,
+        "total_tank_ft3": 733076.1159448752,
+        "pump_kw": 309.01501807094405,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 3600,
+        "requested_gpm": 12770.3334,
+        "delivered_gpm": 12770.3334,
+        "minimum_customer_pressure_psi": 39.59346470392083,
+        "total_tank_ft3": 752144.9084320654,
+        "pump_kw": 372.3001952831188,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 7200,
+        "requested_gpm": 11300.2406,
+        "delivered_gpm": 11300.2406,
+        "minimum_customer_pressure_psi": 41.18855630707588,
+        "total_tank_ft3": 782037.7183423085,
+        "pump_kw": 372.235434505585,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 10800,
+        "requested_gpm": 11310.2784,
+        "delivered_gpm": 11310.2784,
+        "minimum_customer_pressure_psi": 41.75741617312308,
+        "total_tank_ft3": 822158.957492268,
+        "pump_kw": 372.3087863397382,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 14400,
+        "requested_gpm": 9258.5636,
+        "delivered_gpm": 9258.5636,
+        "minimum_customer_pressure_psi": 44.079539323446554,
+        "total_tank_ft3": 861681.6998397524,
+        "pump_kw": 371.79252072981507,
+        "duration_seconds": 813
+      },
+      {
+        "start_second": 15213,
+        "requested_gpm": 9258.5636,
+        "delivered_gpm": 9258.5636,
+        "minimum_customer_pressure_psi": 40.88803068640884,
+        "total_tank_ft3": 873765.4724842387,
+        "pump_kw": 61.78366491401499,
+        "duration_seconds": 2787
+      },
+      {
+        "start_second": 18000,
+        "requested_gpm": 10784.2612,
+        "delivered_gpm": 10784.2612,
+        "minimum_customer_pressure_psi": 41.05809254666293,
+        "total_tank_ft3": 884257.0876757466,
+        "pump_kw": 61.9580267080644,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 21600,
+        "requested_gpm": 9299.8935,
+        "delivered_gpm": 9299.8935,
+        "minimum_customer_pressure_psi": 41.29463079737467,
+        "total_tank_ft3": 886236.8206116118,
+        "pump_kw": 61.83595666129459,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 25200,
+        "requested_gpm": 9716.477700000001,
+        "delivered_gpm": 9716.477700000001,
+        "minimum_customer_pressure_psi": 41.67012350672682,
+        "total_tank_ft3": 899415.846386229,
+        "pump_kw": 62.017594510523956,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 28800,
+        "requested_gpm": 9384.1856,
+        "delivered_gpm": 9384.1856,
+        "minimum_customer_pressure_psi": 41.904094940519016,
+        "total_tank_ft3": 909347.1916825192,
+        "pump_kw": 61.87133761124821,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 32400,
+        "requested_gpm": 11686.921,
+        "delivered_gpm": 11686.921,
+        "minimum_customer_pressure_psi": 41.696959849105454,
+        "total_tank_ft3": 921482.1518380425,
+        "pump_kw": 62.02520442125113,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 36000,
+        "requested_gpm": 11575.958800000002,
+        "delivered_gpm": 11575.958800000002,
+        "minimum_customer_pressure_psi": 41.62752512910149,
+        "total_tank_ft3": 916038.2883945421,
+        "pump_kw": 62.018002693602284,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 39600,
+        "requested_gpm": 12219.250900000001,
+        "delivered_gpm": 12219.250900000001,
+        "minimum_customer_pressure_psi": 40.995199088993395,
+        "total_tank_ft3": 911588.9372614621,
+        "pump_kw": 62.143561093216505,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 43200,
+        "requested_gpm": 12063.8076,
+        "delivered_gpm": 12063.8076,
+        "minimum_customer_pressure_psi": 40.89296006417839,
+        "total_tank_ft3": 902382.4457540114,
+        "pump_kw": 62.14057719107509,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 46800,
+        "requested_gpm": 11727.958800000002,
+        "delivered_gpm": 11727.958800000002,
+        "minimum_customer_pressure_psi": 40.849275173493574,
+        "total_tank_ft3": 894589.1658927983,
+        "pump_kw": 62.088791137192,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 50400,
+        "requested_gpm": 11221.1856,
+        "delivered_gpm": 11221.1856,
+        "minimum_customer_pressure_psi": 40.86783985938573,
+        "total_tank_ft3": 889552.2621737024,
+        "pump_kw": 61.98648975955899,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 54000,
+        "requested_gpm": 10765.9313,
+        "delivered_gpm": 10765.9313,
+        "minimum_customer_pressure_psi": 40.00348208953036,
+        "total_tank_ft3": 888532.3015340413,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 57600,
+        "requested_gpm": 10294.0069,
+        "delivered_gpm": 10294.0069,
+        "minimum_customer_pressure_psi": 40.1276664493819,
+        "total_tank_ft3": 865787.4534656634,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 61200,
+        "requested_gpm": 10151.601400000001,
+        "delivered_gpm": 10151.601400000001,
+        "minimum_customer_pressure_psi": 39.916746328828765,
+        "total_tank_ft3": 847026.0573838071,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 64800,
+        "requested_gpm": 9838.790400000002,
+        "delivered_gpm": 9838.790400000002,
+        "minimum_customer_pressure_psi": 39.77161616698652,
+        "total_tank_ft3": 829702.3024915601,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 68400,
+        "requested_gpm": 9833.790400000002,
+        "delivered_gpm": 9833.790400000002,
+        "minimum_customer_pressure_psi": 39.56415838623737,
+        "total_tank_ft3": 815129.871304999,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 72000,
+        "requested_gpm": 10415.8935,
+        "delivered_gpm": 10415.8935,
+        "minimum_customer_pressure_psi": 39.1623991213604,
+        "total_tank_ft3": 800867.4450751973,
+        "pump_kw": 0.0,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 75600,
+        "requested_gpm": 10766.1856,
+        "delivered_gpm": 10766.1856,
+        "minimum_customer_pressure_psi": 38.78142280382179,
+        "total_tank_ft3": 782377.108486478,
+        "pump_kw": 0.0,
+        "duration_seconds": 1179
+      },
+      {
+        "start_second": 76779,
+        "requested_gpm": 10766.1856,
+        "delivered_gpm": 10766.1856,
+        "minimum_customer_pressure_psi": 40.15675096406668,
+        "total_tank_ft3": 775544.4417989346,
+        "pump_kw": 308.89583723929144,
+        "duration_seconds": 2421
+      },
+      {
+        "start_second": 79200,
+        "requested_gpm": 12120.6564,
+        "delivered_gpm": 12120.6564,
+        "minimum_customer_pressure_psi": 39.490436300911576,
+        "total_tank_ft3": 788557.8161489515,
+        "pump_kw": 308.8221654495333,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 82800,
+        "requested_gpm": 13457.343700000001,
+        "delivered_gpm": 13457.343700000001,
+        "minimum_customer_pressure_psi": 38.975128316289485,
+        "total_tank_ft3": 797146.6552375144,
+        "pump_kw": 308.7392588634179,
+        "duration_seconds": 3600
+      },
+      {
+        "start_second": 86400,
+        "requested_gpm": 10780.467400000001,
+        "delivered_gpm": 10780.467400000001,
+        "minimum_customer_pressure_psi": 39.64280717644791,
+        "total_tank_ft3": 795127.803291503,
+        "pump_kw": 309.40352904305456,
+        "duration_seconds": 0
+      }
+    ]
+  }
+}

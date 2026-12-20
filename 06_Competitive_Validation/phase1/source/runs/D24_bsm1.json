@@ -1,0 +1,46 @@
+{
+  "domain_id": "D24",
+  "scope": "External BSM1 reference execution in its own plant and influent.",
+  "source": "https://pypi.org/project/bsm2-python/0.0.16/",
+  "wheel_sha256": "7e1900798caf0d3aed4acfdf81f2d5ea5e696179525e3adc460a82fa5d24f393",
+  "input_hashes": {
+    "dryinfluent.csv": "1d6c85865f7e2a030c91a546c79458aec7c7e8bb06d9c28cccd8ead329cf26e2",
+    "sensornoise.csv": "6968e057bbc2e6f71e1fe50d930f574050a234c239cba25a7b48aa4dba9de99b"
+  },
+  "initial_conditions": "Packaged ASM1 and settler initializer defaults",
+  "evaluation_window_days": [
+    7,
+    14
+  ],
+  "warmup_days": 7,
+  "data_rows_before_padding": 1344,
+  "time_step_minutes": 1,
+  "independent_influent_traces": 1,
+  "scope_peak_sustainable_capacity": false,
+  "workload_matched_to_native_D24": false,
+  "day_7_to_14": {
+    "feedback": {
+      "mean_eqi_kg_pollution_units_per_day": 6145.797223502624,
+      "total_ammonia_violation_minutes": 2419,
+      "pumping_aeration_mixing_kwh_per_m3_effluent": 0.20533993671499984
+    },
+    "open_loop": {
+      "mean_eqi_kg_pollution_units_per_day": 6311.388342926169,
+      "total_ammonia_violation_minutes": 5294,
+      "pumping_aeration_mixing_kwh_per_m3_effluent": 0.21978205708640966
+    }
+  },
+  "csv_sha256": "8bcbe3f704987c46b7bb13b42a68f5065258f96bc65060656d107f532f645daa",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "bsm2-python": "0.0.16",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "control": "0.10.2",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.1"
+  }
+}

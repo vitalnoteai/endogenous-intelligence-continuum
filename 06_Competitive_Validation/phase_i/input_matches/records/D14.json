@@ -1,0 +1,32 @@
+{
+  "domain": "D14",
+  "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+  "source_fixture": "native_models/central/records/D14.json",
+  "observation_function": "evaluate",
+  "streams": {
+    "server_demand": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "2fb8221ae4a7e62ec9512dc74fd22c29b23695ec1c3a4b326d2feae00c4ba4f2",
+      "probe_sha256": "2fb8221ae4a7e62ec9512dc74fd22c29b23695ec1c3a4b326d2feae00c4ba4f2"
+    },
+    "wet_bulb": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "01802c4da39f3bb6039cc49db89fd8bd88fa7e6bfdb0a7a0b69385875b68290a",
+      "probe_sha256": "01802c4da39f3bb6039cc49db89fd8bd88fa7e6bfdb0a7a0b69385875b68290a"
+    },
+    "events": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "ed17f2f0ba73177ca2a2fdd446e75885d4a716075d402ca0c1a84ea5a73804dc",
+      "probe_sha256": "ed17f2f0ba73177ca2a2fdd446e75885d4a716075d402ca0c1a84ea5a73804dc"
+    },
+    "dry_bulb": {
+      "samples_per_arm": 1,
+      "positions_differing": 1,
+      "reference_sha256": "6bdedbe922a763f1341d2a61c16bd0f246c6c1a1f6fc4bc1cd7e559ea00b0e28",
+      "probe_sha256": "7879a39ab06001ed49598398770cf9d64a05bb11abdf4148957caa431f93a982"
+    }
+  }
+}

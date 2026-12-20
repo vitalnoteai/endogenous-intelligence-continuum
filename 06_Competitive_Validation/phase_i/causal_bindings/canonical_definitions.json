@@ -1,0 +1,114 @@
+{
+  "release": "BCSO-UBSRL-RC-2.2",
+  "owner_bundle_sha256": "74b1c9c19e1a2265e4ca54453982bb721131d1413297cdd6d581332a8c2890f3",
+  "package_member": "competitive_validation/domain_archives/BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+  "package_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+  "payload_member": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/source/BCSO_UBSRL_RC_2.2_semantic_payload.jcs.json",
+  "payload_sha256": "97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1",
+  "definitions": {
+    "BCSOR:019": {
+      "label": "perturbed by",
+      "definition": "Relates system/state to perturbation."
+    },
+    "BCSOR:020": {
+      "label": "responds to",
+      "definition": "Relates system/process to perturbation/intervention."
+    },
+    "BCSOR:024": {
+      "label": "causes",
+      "definition": "Causal relation asserted only with explicit model, assumptions, and evidence scope."
+    },
+    "BCSOR:026": {
+      "label": "mediated by",
+      "definition": "Relates causal influence to intermediate mechanism/process."
+    },
+    "BCSOR:027": {
+      "label": "moderated by",
+      "definition": "Relates effect to context/variable that changes magnitude or direction."
+    },
+    "BCSOR:029": {
+      "label": "evidence for",
+      "definition": "Relates evidence item/set to proposition or hypothesis it supports."
+    },
+    "BCSOR:030": {
+      "label": "evidence against",
+      "definition": "Relates evidence item/set to proposition or hypothesis it weakens."
+    },
+    "BCSOR:031": {
+      "label": "has provenance",
+      "definition": "Relates information/assertion to provenance record."
+    },
+    "BCSOR:035": {
+      "label": "discriminates among",
+      "definition": "Relates test/evidence to competing hypotheses."
+    },
+    "BCSOR:036": {
+      "label": "diagnoses",
+      "definition": "Relates assessment/decision process to diagnosed condition/mechanism."
+    },
+    "BCSOR:046": {
+      "label": "expected to produce",
+      "definition": "Relates intervention to expected response."
+    },
+    "BCSOR:047": {
+      "label": "produced observed response",
+      "definition": "Relates an intervention to a temporally associated observed response; causal attribution requires separate causal evidence or a declared causal model."
+    },
+    "BCSOR:049": {
+      "label": "meets response criterion",
+      "definition": "Relates observed response to declared response criterion."
+    },
+    "BCSOR:066": {
+      "label": "has boundary condition",
+      "definition": "Relates model/mapping/claim to validity condition."
+    },
+    "BCSOR:067": {
+      "label": "has counterexample",
+      "definition": "Relates generalization/mapping to evidence demonstrating failure."
+    },
+    "BCSOR:075": {
+      "label": "has result",
+      "definition": "Links an observation or measurement act to its resulting information artifact."
+    },
+    "BCSOR:085": {
+      "label": "has estimand",
+      "definition": "Links an estimate to the causal effect it estimates."
+    },
+    "BCSOR:086": {
+      "label": "depends on assumption",
+      "definition": "Links a causal result to an assumption required for identification or transport."
+    },
+    "P005": {
+      "label": "ReserveAdequate",
+      "definition": "The profile-defined accessible reserve function meets required magnitude, topology/accessibility, mobilization-time, replenishment, and horizon constraints. No universal scalar reserve equation is implied."
+    },
+    "P006": {
+      "label": "EvidenceSufficient",
+      "definition": "Required evidence exists and satisfies profile-defined freshness, scope, provenance, integrity, independence/dependence, and uncertainty policy for the proposed use."
+    },
+    "P008": {
+      "label": "ObligationsResolved",
+      "definition": "All critical triggered obligations are completed, cancelled by authorized policy, or superseded with preserved provenance; deadline violations create explicit escalation events."
+    },
+    "P009": {
+      "label": "Recovered",
+      "definition": "Viable throughout the declared persistence horizon AND RecoveryCriteriaMet AND ReserveAdequate AND CompensationWithinSustainableBand AND BurdenAcceptable AND ResidualDeficitAcceptable AND ObligationsResolved AND Safety AND Robustness."
+    },
+    "P012": {
+      "label": "MappingEntitled",
+      "definition": "The mapping kind, TM level, validation vector, boundary conditions, evidence, counterexamples, governance state, and consequence class meet the minimum profile contract for the proposed use."
+    },
+    "P013": {
+      "label": "ReplayValid",
+      "definition": "Pinned versioned inputs, mappings, rules, policies, authorities, and deterministic adapters reproduce the material normative output within declared tolerance."
+    },
+    "P017": {
+      "label": "ReassessmentRequired",
+      "definition": "Nonresponse, adverse response, paradoxical response, response outside the expected temporal window, implementation failure, or material new evidence reopens the maintained differential according to profile rules."
+    },
+    "P018": {
+      "label": "MechanismMatched",
+      "definition": "The intervention target and rationale are explicitly linked to a maintained mechanism or policy relation whose evidence and action threshold satisfy the profile; proxy improvement alone is insufficient."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "domain": "D09",
+  "function": "sim",
+  "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "T": 84,
+    "cost": 90647.94944553165,
+    "d.it_daily_cost": 12500,
+    "out.human_approvals": 119,
+    "personnel": 58915.068493150684,
+    "tests_processed": 19919.0
+  },
+  "reference": {
+    "T": 84,
+    "cost": 90647.94944553165,
+    "d.it_daily_cost": 12500,
+    "out.human_approvals": 119,
+    "personnel": 58915.068493150684,
+    "tests_processed": 19919.0
+  },
+  "units": {
+    "T": "days",
+    "cost": "USD/day",
+    "d.it_daily_cost": "USD/day",
+    "out.human_approvals": "reviews",
+    "personnel": "USD/day",
+    "tests_processed": "tests"
+  }
+}

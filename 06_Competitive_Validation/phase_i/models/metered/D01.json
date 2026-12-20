@@ -1,0 +1,46 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 47333376,
+        "process_cpu_ns": 31250000,
+        "wall_ns": 71689900
+      },
+      "metrics": {
+        "answer_contains_expected_value": true,
+        "expected_value": 42
+      },
+      "nonscalar_or_nonfinite_fields": []
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": null,
+      "host": {
+        "peak_child_working_set_bytes_at_return": 47046656,
+        "process_cpu_ns": 46875000,
+        "wall_ns": 68813900
+      },
+      "metrics": {
+        "answer_contains_expected_value": true,
+        "expected_value": 48
+      },
+      "nonscalar_or_nonfinite_fields": []
+    }
+  ],
+  "definition": [
+    "Offline arithmetic routing",
+    "Calculate 6*7 and 6*8 with external inference disabled; verify the arithmetic answer."
+  ],
+  "domain": "D01",
+  "failures": [],
+  "inner_archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+  "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+  "probe_minus_reference": {
+    "answer_contains_expected_value": 0,
+    "expected_value": 6
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

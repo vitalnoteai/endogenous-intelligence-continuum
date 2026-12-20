@@ -1,0 +1,654 @@
+{
+  "decision_rule": "Prospective qualification requires complete qualified service and all hard constraints. Competitive endpoints are distinct and preregistered.",
+  "coverage": "Public source links and archive labels are historical provenance. The strongest contemporary matched executable version and licensing, custody, endpoint definitions, meaningful margins, sampling design and the full cost/resource schedule still need independently auditable binding per domain.",
+  "domains": [
+    {
+      "id": "D01",
+      "name": "Ontology-engineered AI agent",
+      "archive_endpoint": "15 tests passed",
+      "archive_tradeoff": "Task-success advantage not quantified",
+      "registered_targets": [
+        "GitHub Copilot coding agent"
+      ],
+      "historical_primary_sources": [
+        "https://www.vals.ai/benchmarks/swebench",
+        "https://github.com/openai/mle-bench/blob/3f3a50b15ed3a7362562dd3153bae373dde8f4d5/README.md#leaderboard",
+        "https://github.com/METR/RE-Bench/tree/a0cc6d4a91b20f84ebef505d5c72358f88b3b389"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Accepted engineering submissions per compute-day",
+      "matched_workload_candidate": "Independent unseen problem families with a validated submission service contract",
+      "competitive_endpoint_candidate": "blinded, externally tested gain over the fixed problem baseline (task-native units, separately per family)",
+      "protected_endpoint_candidates": "compute-hours and dollars per submission, invalid changes, persistent-state recovery minutes",
+      "source_scope_and_margin_gap": "Independent labs must define a material gain for each unseen problem family and equal model, tool and human budgets.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D02",
+      "name": "AI service operations",
+      "archive_endpoint": "84.8% lower composite penalty",
+      "archive_tradeoff": "Information-matched controller tied",
+      "registered_targets": [
+        "Compute Engine predictive autoscaling"
+      ],
+      "historical_primary_sources": [
+        "https://cloud.google.com/blog/products/containers-kubernetes/whats-new-in-gke-at-next26/?hl=en",
+        "https://mlcommons.org/benchmarks/inference-datacenter/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "SLO-qualified inference requests per second",
+      "matched_workload_candidate": "Identical arrival trace, model, hardware, accuracy floor and batching permissions",
+      "competitive_endpoint_candidate": "p99 time to first token (ms)",
+      "protected_endpoint_candidates": "accuracy, GPU-joules per answer, restart minutes and cost per million qualified answers",
+      "source_scope_and_margin_gap": "The declared application latency budget and a user-valued reduction beyond that budget are missing.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D03",
+      "name": "Electrical microgrid",
+      "archive_endpoint": "75.8% lower composite penalty",
+      "archive_tradeoff": "Equal-information controller tied",
+      "registered_targets": [
+        "EcoStruxure Microgrid Advisor"
+      ],
+      "historical_primary_sources": [
+        "https://www.se.com/ww/en/insights/electricity-4-0/electrification/the-future-of-energy-starts-now/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Firm qualified AC demand supplied (kW)",
+      "matched_workload_candidate": "Islanded microgrid load/weather/fault-year pairs, fixed DER fleets and storage states",
+      "competitive_endpoint_candidate": "operating cost per fully supplied MWh (currency/MWh)",
+      "protected_endpoint_candidates": "frequency and voltage limits, contingency reserve kW, black-start minutes, emissions",
+      "source_scope_and_margin_gap": "A site's tariff, degradation accounting and material cost saving per MWh require agreement.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D04",
+      "name": "Water distribution",
+      "archive_endpoint": "72.1% lower composite penalty",
+      "archive_tradeoff": "Synthetic design comparison",
+      "registered_targets": [
+        "OpenFlows Water / WaterGEMS"
+      ],
+      "historical_primary_sources": [
+        "https://www.bentley.com/en/esdg/operational-optimization-through-hydraulic-modeling-maximizing-the-return-and-efficiency-of-water-distribution-systems/",
+        "https://github.com/OpenWaterAnalytics/EPANET/releases/tag/v2.3.5"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Demand with compliant pressure and water quality (m3/h)",
+      "matched_workload_candidate": "Identical networks, pump curves, valves, diurnal demand and leakage boundary",
+      "competitive_endpoint_candidate": "pumping electricity per 1000 compliant m3 (kWh/1000 m3)",
+      "protected_endpoint_candidates": "minimum pressure, tank terminal volume, repair hours, tariff and annualized pump cost",
+      "source_scope_and_margin_gap": "Independent utilities must justify the kWh saving against annualized control and metering costs.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D05",
+      "name": "Aquatic reservoir and water recovery",
+      "archive_endpoint": "Energy -16.95%; evaporation -25.65%",
+      "archive_tradeoff": "Capital cost +42.2%",
+      "registered_targets": [
+        "HEC-ResSim"
+      ],
+      "historical_primary_sources": [
+        "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020WR028753",
+        "https://www.ladwp.com/who-we-are/water-system/water-quality/videos-and-fact-sheets",
+        "https://www.hec.usace.army.mil/software/hec-ressim/downloads.aspx"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Water allocation meeting release and storage rules (m3/day)",
+      "matched_workload_candidate": "Seasonal reservoir hydrology and release rules, with fixed storage and routing",
+      "competitive_endpoint_candidate": "evaporative loss per reservoir season (m3) for the cover subtask; operations cost per compliant release (currency/m3) for the control subtask",
+      "protected_endpoint_candidates": "terminal storage, environmental flows, energy, cover capital and outage duration",
+      "source_scope_and_margin_gap": "Cover efficacy and operating policy need separate benchmark versions, evaporation meters and economic break-even margins.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D06",
+      "name": "Advanced materials design",
+      "archive_endpoint": "Cement 427.5 to 160 kg/m^3",
+      "archive_tradeoff": "Strength +5.3%; matched optimizer tied",
+      "registered_targets": [
+        "SmartMix"
+      ],
+      "historical_primary_sources": [
+        "https://www.giatecscientific.com/company-news/giatec-launches-smartmix-an-ai-powered-mix-management-software-at-nrmcas-concreteworks-2022/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Accepted concrete mix orders per batch-hour",
+      "matched_workload_candidate": "Same feedstock lots, target class, slump, curing and durability tests",
+      "competitive_endpoint_candidate": "embodied carbon per m3 of qualifying concrete (kg CO2e/m3)",
+      "protected_endpoint_candidates": "compressive strength MPa, durability, cost per m3 and supply disruption recovery",
+      "source_scope_and_margin_gap": "Historical cement differences do not supply a carbon MID. Bind feedstock inventories, verified emissions factors and a procurement materiality criterion.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D07",
+      "name": "Hospital Nervous System",
+      "archive_endpoint": "Laboratory wait burden -96.2%; mean net +$2.02M/scenario",
+      "archive_tradeoff": "Matched optimizer tied; overtime 1,784 to 119",
+      "registered_targets": [
+        "Command Center"
+      ],
+      "historical_primary_sources": [
+        "https://www.newswise.com/articles/the-johns-hopkins-hospital-launches-capacity-command-center-to-enhance-hospital-operations",
+        "https://www.schedulingbenchmarks.org/nrp/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Completed care episodes meeting frozen clinical criteria per staffed day",
+      "matched_workload_candidate": "Same hospital acuity, lab demand, bed roster and discharge constraints",
+      "competitive_endpoint_candidate": "patient-hours of lab waiting per completed episode (h/episode)",
+      "protected_endpoint_candidates": "unsafe delays, staff overtime, bed restocking, recovery time and cost per episode",
+      "source_scope_and_margin_gap": "A hospital must set a consequential wait reduction under the same staffing and safety commitments.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D08",
+      "name": "Regional emergency medical services",
+      "archive_endpoint": "All-call response 130.08 to 85.38 min",
+      "archive_tradeoff": "Catastrophe still delayed",
+      "registered_targets": [
+        "HxGN OnCall Dispatch"
+      ],
+      "historical_primary_sources": [
+        "https://www.eastamb.nhs.uk/newsroom/ambulances-getting-to-patients-faster"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Clinically eligible calls completed within prespecified service horizon per fleet-hour",
+      "matched_workload_candidate": "Matched regions and acuity-stratified incident days with a fixed dispatch fleet",
+      "competitive_endpoint_candidate": "tail response time within each urgency stratum (min)",
+      "protected_endpoint_candidates": "coverage by neighborhood, overtime, unavailable ambulances and recovery minutes",
+      "source_scope_and_margin_gap": "Dispatch service targets and clinically meaningful stratum-specific reductions need local adoption.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D09",
+      "name": "Public-health surveillance",
+      "archive_endpoint": "Alert 4.21 to 2.38 days",
+      "archive_tradeoff": "Infections 1,955 to 2,004",
+      "registered_targets": [
+        "NSSP ESSENCE"
+      ],
+      "historical_primary_sources": [
+        "https://www.cdc.gov/nssp/hcp/about/index.html"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Eligible surveillance records processed within the reporting standard per hour",
+      "matched_workload_candidate": "Historical deidentified reporting and alert streams with blinded event labels",
+      "competitive_endpoint_candidate": "alert lead time at a fixed false-alarm budget (days)",
+      "protected_endpoint_candidates": "false alerts per site-week, access delay, review hours, backlog clearance and operating cost",
+      "source_scope_and_margin_gap": "Independent public-health programs must select event definition, evidence cutoff and material lead-time gain.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D10",
+      "name": "Hospital pharmacy",
+      "archive_endpoint": "Outage unavailable orders 355 to 48",
+      "archive_tradeoff": "Tail readiness and cost higher",
+      "registered_targets": [
+        "Inventory Optimization Service"
+      ],
+      "historical_primary_sources": [
+        "https://www.omnicell.com/resources/case-study/inventory-optimization-transforms-tidalhealths-pharmacy-operations/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Correct, available medication orders per pharmacy-hour",
+      "matched_workload_candidate": "Same formulary, order timing, substitutions, storage and shortage windows",
+      "competitive_endpoint_candidate": "inventory carrying cost per fulfilled order (currency/order)",
+      "protected_endpoint_candidates": "medication accuracy, critical stock floor, waste, emergency purchase costs and time to restock",
+      "source_scope_and_margin_gap": "A pharmacy must bind inventory valuation, supply cycle and marginal savings that pay for the workflow.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D11",
+      "name": "Longitudinal chronic disease management",
+      "archive_endpoint": "28-day follow-up 42.50% to 90.67%",
+      "archive_tradeoff": "Patient time 17.71 to 18.98 min/week",
+      "registered_targets": [
+        "Healthy Planet / Compass Rose"
+      ],
+      "historical_primary_sources": [
+        "https://www.epicshare.org/share-and-learn/virtual-transitions-of-care-reduce-readmissions"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Completed, protocol-qualified follow-ups per clinic-week",
+      "matched_workload_candidate": "Identical eligible cohort, follow-up horizon, staff and outreach rights in matched clinic units",
+      "competitive_endpoint_candidate": "change in HbA1c from baseline at six months for the bounded adult type 2 diabetes subtask (percentage points)",
+      "protected_endpoint_candidates": "severe hypoglycemia, follow-up access, patient minutes, staff hours, subgroup attrition and cost",
+      "source_scope_and_margin_gap": "The bounded HbA1c margin is pinned separately. No clinical assay, independent paired clinic allocation, equivalent treatment rights, comparator build or other mandatory margins are bound.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D12",
+      "name": "Organ transplantation",
+      "archive_endpoint": "Cascade transplants 721 to 809",
+      "archive_tradeoff": "Normal completions tied at 846",
+      "registered_targets": [
+        "OPTN Kidney Paired Donation program rules"
+      ],
+      "historical_primary_sources": [
+        "https://www.kidneyregistry.com/wp-content/uploads/2025/11/NKR-Report-2025-Q3_v13.pdf",
+        "https://jamanetwork.com/journals/jamasurgery/fullarticle/2787486"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Quality- and logistics-qualified transplant pathways completed per scheduling period",
+      "matched_workload_candidate": "Separate paired-kidney allocation instances and perfusion workflows with frozen eligibility",
+      "competitive_endpoint_candidate": "cold ischemia time per completed organ pathway (h), stratified by organ and operating protocol",
+      "protected_endpoint_candidates": "allocation equity, cancellations, laboratory resources, graft outcomes, reserve and cost",
+      "source_scope_and_margin_gap": "Clinical specialty review must bind the organ and material ischemia reduction. Matching and perfusion are distinct comparisons.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D13",
+      "name": "National electrical power grid v2",
+      "archive_endpoint": "Energy-not-served 3.979 to 2.435 GWh",
+      "archive_tradeoff": "Event losses not uniformly improved",
+      "registered_targets": [
+        "Spectrum Power Energy Management"
+      ],
+      "historical_primary_sources": [
+        "https://www.gevernova.com/software/products/gridos/advanced-distribution-management-system",
+        "https://github.com/power-grid-lib/pglib-opf/blob/dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3/BASELINE.md"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Reliably served AC power (MW)",
+      "matched_workload_candidate": "Same AC network, contingency set, independently held weather/load days and dispatch bounds",
+      "competitive_endpoint_candidate": "total feasible dispatch or restoration cost (currency/MWh), with separate task scopes",
+      "protected_endpoint_candidates": "AC feasibility, reserve MW, voltage margin, restoration minutes and capital/fuel",
+      "source_scope_and_margin_gap": "Market settlement prices, redispatch costs, baseline build and materiality require binding to the selected grid.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D14",
+      "name": "Data-center infrastructure v1.2",
+      "archive_endpoint": "Unfinished work 4,537.62 to 1,939.07 node-h",
+      "archive_tradeoff": "Corrected v1.2 -57.27%",
+      "registered_targets": [
+        "Turbonomic"
+      ],
+      "historical_primary_sources": [
+        "https://www.ibm.com/case-studies/evides"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Useful completed jobs per hour meeting workload SLOs",
+      "matched_workload_candidate": "Same job mix, cluster, cooling, battery, migration rights and power boundary",
+      "competitive_endpoint_candidate": "facility electricity per completed job (kWh/job)",
+      "protected_endpoint_candidates": "job quality, maximum temperature, SLA tail latency, reserve-time, recovery and capital",
+      "source_scope_and_margin_gap": "Need fixed job equivalence, facility metering and economically consequential per-job saving.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D15",
+      "name": "Battery energy storage",
+      "archive_endpoint": "Fault unmet load 164.1 to 1.78 kWh",
+      "archive_tradeoff": "Efficiency 91.75% to 88.43%",
+      "registered_targets": [
+        "Megapack"
+      ],
+      "historical_primary_sources": [
+        "https://www.tesla.com/megapack/design"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Dispatchable qualified AC output at fixed duration (kW)",
+      "matched_workload_candidate": "Same initial SOC and joint cycle/temperature histories, AC meter, duration and battery fleet",
+      "competitive_endpoint_candidate": "AC roundtrip efficiency (percentage points)",
+      "protected_endpoint_candidates": "usable energy kWh, end-cycle SOC, degradation, recovery hours and levelized cost",
+      "source_scope_and_margin_gap": "Meter uncertainty, load duration, replacement cost and economically material efficiency gain require registration.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D16",
+      "name": "Semiconductor fabrication",
+      "archive_endpoint": "Triple-fault good wafers 1,058.1 to 1,113.2/day",
+      "archive_tradeoff": "Absolute daily cost increased",
+      "registered_targets": [
+        "Opcenter Execution Semiconductor"
+      ],
+      "historical_primary_sources": [
+        "https://appliedsmartfactory.com/productivity-solutions/real-time-scheduling-reporting/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Qualified good wafers per fab-day",
+      "matched_workload_candidate": "Identical routes and lots, machine group calendars, yield, rework and fault windows",
+      "competitive_endpoint_candidate": "cycle time per good wafer at identical loading (h)",
+      "protected_endpoint_candidates": "yield, WIP, energy per wafer, recovery shifts and fully burdened unit cost",
+      "source_scope_and_margin_gap": "A fab must price cycle time at its bottleneck and set a reproducibility margin across lot mixes.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D17",
+      "name": "Autonomous manufacturing",
+      "archive_endpoint": "Cascade throughput 61.75 to 61.83",
+      "archive_tradeoff": "Strong reference essentially tied",
+      "registered_targets": [
+        "DELMIA Ortems Production Scheduler"
+      ],
+      "historical_primary_sources": [
+        "https://www.3ds.com/assets/invest/2024-02/delmia-ortakci-cam-case-study.pdf"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Accepted good parts per line-hour",
+      "matched_workload_candidate": "Same routings, setups, machine/calendar faults, labor, buffer and scrap accounting",
+      "competitive_endpoint_candidate": "schedule tardiness per accepted part (min)",
+      "protected_endpoint_candidates": "scrap fraction, queue/WIP, reconfiguration time, kWh and cost per good part",
+      "source_scope_and_margin_gap": "Delivery penalties, line-specific takt and the minimum business-relevant tardiness gain are open.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D18",
+      "name": "Spacecraft life support",
+      "archive_endpoint": "Potable water 234.501 to 50.620 kg",
+      "archive_tradeoff": "Electricity and dry mass increased",
+      "registered_targets": [
+        "ISS Environmental Control and Life Support System"
+      ],
+      "historical_primary_sources": [
+        "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Crew-member days of water service per fixed mission day at qualified purity",
+      "matched_workload_candidate": "Fixed crew-day demand, feed loss, multicycle state, power and mass envelope",
+      "competitive_endpoint_candidate": "resupply mass per crew-day (kg/crew-day)",
+      "protected_endpoint_candidates": "potable quality, brine, dry mass, reserve days, restart duration and energy",
+      "source_scope_and_margin_gap": "Mission-specific launch equivalent-mass conversion, quality hold and measurable resupply advantage remain undefined.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D19",
+      "name": "Aviation maintenance reliability",
+      "archive_endpoint": "Normal flights 11,911.12 to 12,020",
+      "archive_tradeoff": "Weather performance worsened",
+      "registered_targets": [
+        "AVIATAR"
+      ],
+      "historical_primary_sources": [
+        "https://www.lufthansa-technik.com/en/latam-opts-for-lufthansa-technik-s-digital-platform-aviatar-cecbda242cc7c47c",
+        "https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Airworthy scheduled flight services completed per fleet-day",
+      "matched_workload_candidate": "Matched fleet, route mix, maintenance slots, spares and independent weather periods",
+      "competitive_endpoint_candidate": "maintenance-attributable delay per flight (min)",
+      "protected_endpoint_candidates": "airworthiness limits, cancellations, deferred maintenance, technician hours and recovery costs",
+      "source_scope_and_margin_gap": "Operator schedule valuation and minimum practically significant delay reduction by route require binding.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D20",
+      "name": "Urban transportation",
+      "archive_endpoint": "Emergency travel -2.54%",
+      "archive_tradeoff": "CO2 emissions increased",
+      "registered_targets": [
+        "PTV Optima"
+      ],
+      "historical_primary_sources": [
+        "https://www.ptvgroup.com/en/resources/news/products/ptv-optima-extension-york-tackles-traffic-real-time-signal-optimization",
+        "https://github.com/Pi-Star-Lab/RESCO/tree/f1ed9a174f8de41fc9d8689373b836bc882570dc"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Completed trips satisfying safety and demand rules per network-hour",
+      "matched_workload_candidate": "Matched road network, OD demands, incidents and priorities",
+      "competitive_endpoint_candidate": "passenger-weighted delay per trip (min)",
+      "protected_endpoint_candidates": "emergency tail travel time, emissions per passenger, queue spillback and restoration time",
+      "source_scope_and_margin_gap": "A city must freeze passenger weights, emergency service thresholds, reference policies and time-value margin.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D21",
+      "name": "National railway freight",
+      "archive_endpoint": "Cascade on-time 87.24% to 87.53%",
+      "archive_tradeoff": "Interval included no difference",
+      "registered_targets": [
+        "TPS.live"
+      ],
+      "historical_primary_sources": [
+        "https://www.mobility.siemens.com/global/en/transform-mobility/digitalization/use-cases/maximized-network-capacity-for-urban-transport.html"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Qualified freight movements per corridor-day",
+      "matched_workload_candidate": "Same timetable, trains, yards, signaling headways, crews and disruption calendars",
+      "competitive_endpoint_candidate": "freight lateness per delivered train (min/train)",
+      "protected_endpoint_candidates": "safety headways, energy, yard backlog, restart delay and cost per tonne-km",
+      "source_scope_and_margin_gap": "Freight service contracts must establish which lateness increment has economic consequences.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D22",
+      "name": "Maritime port logistics",
+      "archive_endpoint": "Vessel turnaround 31.22 to 17.14 h",
+      "archive_tradeoff": "Yard dwell 29.62 to 31.42 h",
+      "registered_targets": [
+        "N4 Terminal Operating System"
+      ],
+      "historical_primary_sources": [
+        "https://kaleris.com/case-study/qingdao-new-qianwan-terminal-case-study/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Completed qualified container moves per terminal-hour",
+      "matched_workload_candidate": "Identical vessel calls, berth/crane and yard capacities, gate arrivals and disruption windows",
+      "competitive_endpoint_candidate": "cargo dwell per completed container (h/container)",
+      "protected_endpoint_candidates": "vessel turnaround, truck wait, moves per crane, recovery shifts, fuel and cost",
+      "source_scope_and_margin_gap": "Commercial demurrage bands, cutoffs and minimum material dwell decrease require a terminal partner.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D23",
+      "name": "Global supply chain",
+      "archive_endpoint": "Served volume 1,274.14 to 1,361.84",
+      "archive_tradeoff": "Energy per unit +51.64%",
+      "registered_targets": [
+        "Maestro"
+      ],
+      "historical_primary_sources": [
+        "https://www.kinaxis.com/en/blog/excess-inventory-could-be-built-component-optimization-success-story"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Qualified on-time order units per network-day",
+      "matched_workload_candidate": "Same order commitments, lead times, suppliers, logistics rights and season blocks",
+      "competitive_endpoint_candidate": "landed cost per delivered unit (currency/unit)",
+      "protected_endpoint_candidates": "energy and inventory per unit, safety stock floor, restoration days and cancellations",
+      "source_scope_and_margin_gap": "Bind product mix, lost-sales accounting and a material landed-cost reduction at equal service.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D24",
+      "name": "Municipal wastewater treatment",
+      "archive_endpoint": "Compound-stress compliance 30.43% to 65.33%",
+      "archive_tradeoff": "Independent alternate model disagreed",
+      "registered_targets": [
+        "WEST"
+      ],
+      "historical_primary_sources": [
+        "https://www.dhigroup.com/in/projects/increasing-energy-efficiency-in-bjergmarken-wastewater-treatment-plant",
+        "https://github.com/fau-evt/bsm2-python/tree/73caa8bde193c0dd8a8803dfcd67b546501c950e"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Compliant treated flow (m3/day)",
+      "matched_workload_candidate": "Time-aligned influent, season, equipment, discharge thresholds and sludge boundary",
+      "competitive_endpoint_candidate": "aeration energy per compliant m3 (kWh/m3)",
+      "protected_endpoint_candidates": "effluent limits, nutrient removal, sludge inventory, recovery days and operating cost",
+      "source_scope_and_margin_gap": "The plant-specific permit, energy boundary, tariff and meaningful annual savings are open.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D25",
+      "name": "Agricultural production",
+      "archive_endpoint": "Yield +1.91%; cost -2.94%",
+      "archive_tradeoff": "Nutrient leaching +19.1%",
+      "registered_targets": [
+        "GrowSphere"
+      ],
+      "historical_primary_sources": [
+        "https://www.netafim.com/en/crop-knowledge/corn/",
+        "https://www.netafimusa.com/contentassets/0bf10e1ee79a4ec4ba60889ecf35cfdc/todd-rokey---corn-case-study_netafim.pdf?v=4a7774",
+        "https://nutradrip.com/wp-content/uploads/Jason-Webster-2025-SDI-Data-Case-Study.pdf",
+        "https://www.precisionplanting.com/resources/research/high-management-corn-study",
+        "https://www.ars.usda.gov/research/publications/publication/?seqNo115=360588",
+        "https://www.netafim.com/en/news-and-events/announcements/orbia-netafim-launches-growsphere-flex-to-scale-digital-farming/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Marketable crop mass per growing period with fixed land and allocated water",
+      "matched_workload_candidate": "Paired independent field seasons, cultivars, soils, climate, irrigation rights and field inputs",
+      "competitive_endpoint_candidate": "net return per planted hectare (currency/ha)",
+      "protected_endpoint_candidates": "yield quality, total water, nutrient leaching, drought recovery and soil carryover",
+      "source_scope_and_margin_gap": "Regional crop prices, leaching thresholds and material net margin require registration.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D26",
+      "name": "Wildfire and ecosystem recovery",
+      "archive_endpoint": "Mean burned area 236.7 to 232.1 ha",
+      "archive_tradeoff": "95% interval includes zero",
+      "registered_targets": [
+        "Wildfire Analyst / WFA Mobile"
+      ],
+      "historical_primary_sources": [
+        "https://connectsci.au/wf/article/32/11/1492%20/86714/Performance-of-operational-fire-spread-models-in"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Validated forecast area processed per decision window (ha/window)",
+      "matched_workload_candidate": "Archival, nonoperational fire progression forecasting on independent held-out events",
+      "competitive_endpoint_candidate": "held-out perimeter spatial error at a fixed lead time (m)",
+      "protected_endpoint_candidates": "forecast latency, calibrated uncertainty, site coverage, service recovery and cost",
+      "source_scope_and_margin_gap": "Bind mapping resolution, perimeter uncertainty and consequential forecast-error reduction with an independent evaluator.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D27",
+      "name": "Regional disaster infrastructure",
+      "archive_endpoint": "Weighted availability 80.74% to 80.83%",
+      "archive_tradeoff": "EMS availability and cost worsened",
+      "registered_targets": [
+        "WebEOC Nexus"
+      ],
+      "historical_primary_sources": [
+        "https://www.juvare.com/thought-leadership/resource/case-study/how-harnett-county-emergency-services-uses-juvare-ai-to-optimize-operations-and-save-resources/"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Quality-qualified essential service requests completed per region-day",
+      "matched_workload_candidate": "Historical or simulated damage and restoration traces with fixed crews and service priorities",
+      "competitive_endpoint_candidate": "resident-hours without an independently verified essential service (person-h)",
+      "protected_endpoint_candidates": "hospital/EMS access floors, reserve inventories, recovery duration and cost",
+      "source_scope_and_margin_gap": "Participating jurisdictions must select scored services, equity floors and consequential outage-duration margins.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D28",
+      "name": "Telecommunications",
+      "archive_endpoint": "Delivered demand 86.993% to 88.089%",
+      "archive_tradeoff": "Mean latency slightly increased",
+      "registered_targets": [
+        "Network Services Platform (NSP)"
+      ],
+      "historical_primary_sources": [
+        "https://www.globenewswire.com/news-release/2021/10/05/2308400/0/en/Nokia-study-finds-operators-can-avoid-65-of-operational-costs-with-IP-network-automation.html"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Payload offered and delivered within service limits (Gbit/s)",
+      "matched_workload_candidate": "Fixed topology, mix, repair windows, offline failure traces, equipment and capex",
+      "competitive_endpoint_candidate": "p99 end-to-end delay per service class (ms)",
+      "protected_endpoint_candidates": "loss and jitter, reserve bandwidth, cache capacity, restoration time, energy and annualized cost",
+      "source_scope_and_margin_gap": "Class SLAs, service mix and economically meaningful latency improvements must be fixed before evaluation.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D29",
+      "name": "Cybersecurity and essential digital services",
+      "archive_endpoint": "Essential availability 97.17% to 98.65%",
+      "archive_tradeoff": "Separate rare-event proxy sensitivity 9.8%",
+      "registered_targets": [
+        "Cortex XSOAR"
+      ],
+      "historical_primary_sources": [
+        "https://www2.paloaltonetworks.com/customers/forvia-faurecia-puts-security-automation-in-the-driving-seat-with-palo-alto-networks"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Approved replayed benign service tickets processed per analyst-hour",
+      "matched_workload_candidate": "Benign synthetic ticket, alert and outage replays with mocked remediation and identical approvals",
+      "competitive_endpoint_candidate": "analyst handling time per correctly closed benign ticket (min/ticket)",
+      "protected_endpoint_candidates": "false closures, benign service uptime, time to safe restoration and cost",
+      "source_scope_and_margin_gap": "Independent benign workflow labels, reserve staffing and meaningful time saved with preserved user service are open.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    },
+    {
+      "id": "D30",
+      "name": "Financial transactions and liquidity",
+      "archive_endpoint": "Fraud loss approximately $226k less per scenario",
+      "archive_tradeoff": "Completion essentially tied",
+      "registered_targets": [
+        "Open Payment Framework",
+        "Falcon Fraud Manager"
+      ],
+      "historical_primary_sources": [
+        "https://investors.fico.com/news-releases/news-release-details/yapi-kredi-cuts-fraud-98-seven-years-using-fico-ai-technology"
+      ],
+      "protocol_status": "partially_specified",
+      "capacity_definition_candidate": "Finality-qualified payments per settlement window",
+      "matched_workload_candidate": "Separate payment-settlement and labeled fraud-replay tracks with identical starting balances and information rights",
+      "competitive_endpoint_candidate": "intraday liquidity cost per settled value (basis points) and realized net fraud cost per transaction (currency/transaction) on their respective tracks",
+      "protected_endpoint_candidates": "false declines, settlement finality, reserve headroom, recovery and economic cost",
+      "source_scope_and_margin_gap": "Jurisdiction-specific finality, funding prices, false-decline valuation and practical margin for each comparator remain unset.",
+      "whole_domain_margin_in_original_units": null,
+      "whole_domain_frozen": false,
+      "unseen_evaluation": "unmeasured"
+    }
+  ]
+}

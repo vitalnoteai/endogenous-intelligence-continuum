@@ -1,0 +1,237 @@
+{
+  "evidence": "Simulated public passenger traffic; reference only. No D20 execution.",
+  "runs": {
+    "FIXED/2041": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 1978,
+        "on_road": 34,
+        "uninserted": 3
+      },
+      "final": {
+        "time_s": 28894,
+        "scheduled": 2015,
+        "arrived": 2015,
+        "on_road": 0,
+        "uninserted": 0
+      },
+      "observed_after_cutoff_s": 94,
+      "clearance_s_after_cutoff": 94,
+      "all_offered_mean_elapsed_lower_bound_s": 75.66898263027295,
+      "halted_vehicle_seconds": 67974,
+      "mean_halted": 18.40119112073633,
+      "max_halted": 55,
+      "insertion_delay_mean_s": 5.514143920595534,
+      "scheduled_to_arrival_mean_s": 75.66898263027295,
+      "waiting_mean_s": 33.649131513647646,
+      "co2_kg": 322.63320775,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "MAXPRESSURE/2041": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 472,
+        "on_road": 227,
+        "uninserted": 1316
+      },
+      "final": {
+        "time_s": 30600,
+        "scheduled": 2015,
+        "arrived": 478,
+        "on_road": 221,
+        "uninserted": 1316
+      },
+      "observed_after_cutoff_s": 1800,
+      "clearance_s_after_cutoff": null,
+      "all_offered_mean_elapsed_lower_bound_s": 2804.009429280397,
+      "halted_vehicle_seconds": 1125868,
+      "mean_halted": 208.49407407407406,
+      "max_halted": 221,
+      "insertion_delay_mean_s": 0.46234309623430964,
+      "scheduled_to_arrival_mean_s": 23.93305439330544,
+      "waiting_mean_s": 0.3891213389121339,
+      "co2_kg": 1750.80290408,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "FIXED/2053": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 1979,
+        "on_road": 34,
+        "uninserted": 2
+      },
+      "final": {
+        "time_s": 28900,
+        "scheduled": 2015,
+        "arrived": 2015,
+        "on_road": 0,
+        "uninserted": 0
+      },
+      "observed_after_cutoff_s": 100,
+      "clearance_s_after_cutoff": 100,
+      "all_offered_mean_elapsed_lower_bound_s": 75.17071960297767,
+      "halted_vehicle_seconds": 67758,
+      "mean_halted": 18.31297297297297,
+      "max_halted": 54,
+      "insertion_delay_mean_s": 5.0079404466501245,
+      "scheduled_to_arrival_mean_s": 75.17071960297767,
+      "waiting_mean_s": 33.5439205955335,
+      "co2_kg": 322.37154155,
+      "teleport_starts": 1,
+      "teleport_ends": 1,
+      "zero_teleport_gate": false
+    },
+    "MAXPRESSURE/2053": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 471,
+        "on_road": 227,
+        "uninserted": 1317
+      },
+      "final": {
+        "time_s": 30600,
+        "scheduled": 2015,
+        "arrived": 477,
+        "on_road": 221,
+        "uninserted": 1317
+      },
+      "observed_after_cutoff_s": 1800,
+      "clearance_s_after_cutoff": null,
+      "all_offered_mean_elapsed_lower_bound_s": 2806.691811414392,
+      "halted_vehicle_seconds": 1126249,
+      "mean_halted": 208.56462962962962,
+      "max_halted": 221,
+      "insertion_delay_mean_s": 0.46331236897274636,
+      "scheduled_to_arrival_mean_s": 24.165618448637318,
+      "waiting_mean_s": 0.4444444444444444,
+      "co2_kg": 1751.68368278,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "FIXED/2069": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 1978,
+        "on_road": 35,
+        "uninserted": 2
+      },
+      "final": {
+        "time_s": 28889,
+        "scheduled": 2015,
+        "arrived": 2015,
+        "on_road": 0,
+        "uninserted": 0
+      },
+      "observed_after_cutoff_s": 89,
+      "clearance_s_after_cutoff": 89,
+      "all_offered_mean_elapsed_lower_bound_s": 74.34292803970223,
+      "halted_vehicle_seconds": 66726,
+      "mean_halted": 18.08782867985904,
+      "max_halted": 55,
+      "insertion_delay_mean_s": 4.9181141439205955,
+      "scheduled_to_arrival_mean_s": 74.34292803970223,
+      "waiting_mean_s": 33.0302729528536,
+      "co2_kg": 320.62727728,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "MAXPRESSURE/2069": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 471,
+        "on_road": 226,
+        "uninserted": 1318
+      },
+      "final": {
+        "time_s": 30600,
+        "scheduled": 2015,
+        "arrived": 476,
+        "on_road": 221,
+        "uninserted": 1318
+      },
+      "observed_after_cutoff_s": 1800,
+      "clearance_s_after_cutoff": null,
+      "all_offered_mean_elapsed_lower_bound_s": 2809.2640198511167,
+      "halted_vehicle_seconds": 1125757,
+      "mean_halted": 208.47351851851852,
+      "max_halted": 221,
+      "insertion_delay_mean_s": 0.44537815126050423,
+      "scheduled_to_arrival_mean_s": 23.840336134453782,
+      "waiting_mean_s": 0.49159663865546216,
+      "co2_kg": 1750.84399212,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "FIXED/2081": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 1978,
+        "on_road": 34,
+        "uninserted": 3
+      },
+      "final": {
+        "time_s": 28888,
+        "scheduled": 2015,
+        "arrived": 2015,
+        "on_road": 0,
+        "uninserted": 0
+      },
+      "observed_after_cutoff_s": 88,
+      "clearance_s_after_cutoff": 88,
+      "all_offered_mean_elapsed_lower_bound_s": 75.46799007444169,
+      "halted_vehicle_seconds": 68201,
+      "mean_halted": 18.49267895878525,
+      "max_halted": 54,
+      "insertion_delay_mean_s": 5.135980148883375,
+      "scheduled_to_arrival_mean_s": 75.46799007444169,
+      "waiting_mean_s": 33.758808933002484,
+      "co2_kg": 323.07888020999997,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    },
+    "MAXPRESSURE/2081": {
+      "cutoff": {
+        "time_s": 28800,
+        "scheduled": 2015,
+        "arrived": 473,
+        "on_road": 226,
+        "uninserted": 1316
+      },
+      "final": {
+        "time_s": 30600,
+        "scheduled": 2015,
+        "arrived": 478,
+        "on_road": 221,
+        "uninserted": 1316
+      },
+      "observed_after_cutoff_s": 1800,
+      "clearance_s_after_cutoff": null,
+      "all_offered_mean_elapsed_lower_bound_s": 2804.320099255583,
+      "halted_vehicle_seconds": 1125194,
+      "mean_halted": 208.36925925925925,
+      "max_halted": 221,
+      "insertion_delay_mean_s": 0.4811715481171548,
+      "scheduled_to_arrival_mean_s": 25.242677824267783,
+      "waiting_mean_s": 1.4414225941422594,
+      "co2_kg": 1750.25421461,
+      "teleport_starts": 0,
+      "teleport_ends": 0,
+      "zero_teleport_gate": true
+    }
+  }
+}

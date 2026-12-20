@@ -1,0 +1,34 @@
+{
+  "domain": "D06",
+  "function": "recommend",
+  "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "out.ingredient_inputs_kg_m3.cement_kg_m3": 200.0,
+    "out.ingredient_inputs_kg_m3.coarse_kg_m3": 1145.0,
+    "out.ingredient_inputs_kg_m3.fine_kg_m3": 660.0,
+    "out.ingredient_inputs_kg_m3.flyash_kg_m3": 0.0,
+    "out.ingredient_inputs_kg_m3.slag_kg_m3": 200.0,
+    "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": 0.0,
+    "out.ingredient_inputs_kg_m3.water_kg_m3": 190.0
+  },
+  "reference": {
+    "out.ingredient_inputs_kg_m3.cement_kg_m3": 178.0,
+    "out.ingredient_inputs_kg_m3.coarse_kg_m3": 1007.3,
+    "out.ingredient_inputs_kg_m3.fine_kg_m3": 746.8,
+    "out.ingredient_inputs_kg_m3.flyash_kg_m3": 118.6,
+    "out.ingredient_inputs_kg_m3.slag_kg_m3": 129.8,
+    "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": 3.6,
+    "out.ingredient_inputs_kg_m3.water_kg_m3": 179.9
+  },
+  "units": {
+    "out.ingredient_inputs_kg_m3.cement_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.coarse_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.fine_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.flyash_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.slag_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": "kg/m3",
+    "out.ingredient_inputs_kg_m3.water_kg_m3": "kg/m3"
+  }
+}

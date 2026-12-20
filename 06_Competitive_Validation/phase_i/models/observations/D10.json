@@ -1,0 +1,66 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "5a40df01d4f2cc8a8ca7656bd721b323eefbb3b73489d1c2796439b2cb165033",
+      "metrics": {
+        "availability_pct": 99.98168349071963,
+        "filled": 98254,
+        "on_time_pct": 92.76803158580267,
+        "p95_ready_min": 104.95000000001164,
+        "period_operating_cost_usd": 2898969.76,
+        "pharmacist_hours": 2601.77,
+        "requests": 98272,
+        "tech_hours": 3987.34
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 33,
+        "observed_line_sites": 320,
+        "primary_code_objects": 41,
+        "primary_line_sites": 411
+      }
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "5a40df01d4f2cc8a8ca7656bd721b323eefbb3b73489d1c2796439b2cb165033",
+      "metrics": {
+        "availability_pct": 99.98168349071963,
+        "filled": 98254,
+        "on_time_pct": 92.76904916965158,
+        "p95_ready_min": 104.95000000001164,
+        "period_operating_cost_usd": 2898969.76,
+        "pharmacist_hours": 2601.77,
+        "requests": 98272,
+        "tech_hours": 3976.2
+      },
+      "nonscalar_or_nonfinite_fields": [],
+      "primary_kernel_scope": {
+        "entered_code_objects": 33,
+        "observed_line_sites": 320,
+        "primary_code_objects": 41,
+        "primary_line_sites": 411
+      }
+    }
+  ],
+  "definition": [
+    "Medication order operations",
+    "Compare capacity sharing off and on in one synthesized system on an identical sequence of normal synthetic orders."
+  ],
+  "domain": "D10",
+  "failures": [],
+  "inner_archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+  "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+  "probe_minus_reference": {
+    "availability_pct": 0.0,
+    "filled": 0,
+    "on_time_pct": 0.0010175838489061562,
+    "p95_ready_min": 0.0,
+    "period_operating_cost_usd": 0.0,
+    "pharmacist_hours": 0.0,
+    "requests": 0,
+    "tech_hours": -11.140000000000327
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

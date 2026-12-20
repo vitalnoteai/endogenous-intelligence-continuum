@@ -1,0 +1,20 @@
+{
+  "comparison": "exact",
+  "reference_and_contrast": [
+    {
+      "nonfinite_or_null_summary_values": {
+        "recovery_after_fault_hours": "None"
+      },
+      "trace_length": 8,
+      "trace_sha256": "2ff38cf0ad0703c2dd1b7c519b6d3bf879f88ac2f90d9b19a88daffba44de704"
+    },
+    {
+      "nonfinite_or_null_summary_values": {
+        "recovery_after_fault_hours": "None"
+      },
+      "trace_length": 8,
+      "trace_sha256": "61551b70ed367f1197b041d8f02aa821dbef088e7cd2a23842bacb0190039ac4"
+    }
+  ],
+  "scalar_record_sha256": "f9338dfaac3fa24495b45bec0e8774d236b58c202285f99015332f5c7bd818c7"
+}

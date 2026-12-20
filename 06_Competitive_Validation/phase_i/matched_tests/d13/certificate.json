@@ -1,0 +1,284 @@
+{
+  "status": "bounded_optimization_comparison",
+  "case_count": 6,
+  "cases": [
+    {
+      "case": "h8-load0.9",
+      "native": {
+        "objective_usd_per_h": 30598253.31589272,
+        "objective_minus_lower_bound_usd_per_h": 4.283971949889054e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 2.1927291909962388e-14,
+          "ub": 5.964552772557969e-16
+        },
+        "demand_gw": 601.5499482769164,
+        "unserved_gw": 0.0,
+        "served_gw": 601.5499482769164,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 601.8999482769163,
+        "wall_s": 0.014982900000177324,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81616896,
+        "solver_iterations": 67
+      },
+      "reference": {
+        "objective_usd_per_h": 30598253.315892734,
+        "objective_minus_lower_bound_usd_per_h": 5.965915423275181e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 9.821277411322862e-14,
+          "ub": 5.022469170990297e-15
+        },
+        "demand_gw": 601.5499482769164,
+        "unserved_gw": 0.0,
+        "served_gw": 601.5499482769164,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 601.8999482769167,
+        "wall_s": 0.004262399976141751,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81567744,
+        "solver_iterations": 194
+      },
+      "lower_bound_usd_per_h": 30598253.315892674,
+      "exact_lower_bound_fraction_usd_per_h": "2729455402871269157570831059886511866606297833927375/89202980794122492566142873090593446023921664",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": 1.4901161193847656e-08,
+      "native_material_advantage": false
+    },
+    {
+      "case": "h8-load1.0",
+      "native": {
+        "objective_usd_per_h": 34492218.50506991,
+        "objective_minus_lower_bound_usd_per_h": 1.1813480429144598e-07,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 9.27453353967594e-15,
+          "ub": 2.4260483550856606e-16
+        },
+        "demand_gw": 668.3888314187959,
+        "unserved_gw": 0.0,
+        "served_gw": 668.3888314187959,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 668.7388314187959,
+        "wall_s": 0.00485219998518005,
+        "cpu_s": 0.015625,
+        "job_peak_process_memory_bytes": 81354752,
+        "solver_iterations": 63
+      },
+      "reference": {
+        "objective_usd_per_h": 34492218.50506989,
+        "objective_minus_lower_bound_usd_per_h": 9.887909615234727e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 1.7763568394002505e-15,
+          "eq": 2.62366991048495e-13,
+          "ub": 1.7763568394002505e-15
+        },
+        "demand_gw": 668.3888314187959,
+        "unserved_gw": 0.0,
+        "served_gw": 668.3888314187959,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 668.7388314187956,
+        "wall_s": 0.0037553999572992325,
+        "cpu_s": 0.015625,
+        "job_peak_process_memory_bytes": 81281024,
+        "solver_iterations": 206
+      },
+      "lower_bound_usd_per_h": 34492218.50506979,
+      "exact_lower_bound_fraction_usd_per_h": "1538404352427208604828912746840878782334965648091875/44601490397061246283071436545296723011960832",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": -2.2351741790771484e-08,
+      "native_material_advantage": false
+    },
+    {
+      "case": "h8-load1.1",
+      "native": {
+        "objective_usd_per_h": 38429729.14733465,
+        "objective_minus_lower_bound_usd_per_h": 2.1668990347413575e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 1.9995731450976332e-14,
+          "ub": 8.175718949384477e-16
+        },
+        "demand_gw": 735.2277145606756,
+        "unserved_gw": 0.0,
+        "served_gw": 735.2277145606756,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 735.5777145606756,
+        "wall_s": 0.006223400007002056,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81215488,
+        "solver_iterations": 63
+      },
+      "reference": {
+        "objective_usd_per_h": 38429729.14733465,
+        "objective_minus_lower_bound_usd_per_h": 2.1189374000775507e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 4.994408450431482e-14,
+          "ub": 2.0708653197875866e-14
+        },
+        "demand_gw": 735.2277145606756,
+        "unserved_gw": 0.0,
+        "served_gw": 735.2277145606756,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 735.5777145606756,
+        "wall_s": 0.004096799995750189,
+        "cpu_s": 0.015625,
+        "job_peak_process_memory_bytes": 81297408,
+        "solver_iterations": 211
+      },
+      "lower_bound_usd_per_h": 38429729.14733463,
+      "exact_lower_bound_fraction_usd_per_h": "3428046391053020019343929830130607466368842732580125/89202980794122492566142873090593446023921664",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": 0.0,
+      "native_material_advantage": false
+    },
+    {
+      "case": "h18-load0.9",
+      "native": {
+        "objective_usd_per_h": 27232165.036469456,
+        "objective_minus_lower_bound_usd_per_h": 1.5828153684626326e-07,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 2.88796554128256e-14,
+          "ub": 6.259162084618204e-16
+        },
+        "demand_gw": 542.619,
+        "unserved_gw": 0.0,
+        "served_gw": 542.619,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 543.2301848652436,
+        "wall_s": 0.005646999983582646,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81436672,
+        "solver_iterations": 67
+      },
+      "reference": {
+        "objective_usd_per_h": 27232165.036469467,
+        "objective_minus_lower_bound_usd_per_h": 1.6996086102071495e-07,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 8.684599262833202e-13,
+          "ub": 3.269579772667685e-14
+        },
+        "demand_gw": 542.619,
+        "unserved_gw": 0.0,
+        "served_gw": 542.619,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 543.2301848652438,
+        "wall_s": 0.0052127999952062964,
+        "cpu_s": 0.015625,
+        "job_peak_process_memory_bytes": 81485824,
+        "solver_iterations": 207
+      },
+      "lower_bound_usd_per_h": 27232165.036469296,
+      "exact_lower_bound_fraction_usd_per_h": "607297573682636171960786868916824543573538066169125/22300745198530623141535718272648361505980416",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": 1.1175870895385742e-08,
+      "native_material_advantage": false
+    },
+    {
+      "case": "h18-load1.0",
+      "native": {
+        "objective_usd_per_h": 30676561.945501693,
+        "objective_minus_lower_bound_usd_per_h": 3.404107355673358e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 1.4605288194253767e-14,
+          "ub": 5.964552772557969e-16
+        },
+        "demand_gw": 602.91,
+        "unserved_gw": 0.0,
+        "served_gw": 602.91,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 603.26,
+        "wall_s": 0.005028200044762343,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81203200,
+        "solver_iterations": 67
+      },
+      "reference": {
+        "objective_usd_per_h": 30676561.945501707,
+        "objective_minus_lower_bound_usd_per_h": 4.730779461179435e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 1.6989804468156225e-13,
+          "ub": 4.5612796850030286e-14
+        },
+        "demand_gw": 602.91,
+        "unserved_gw": 0.0,
+        "served_gw": 602.91,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 603.2600000000002,
+        "wall_s": 0.003997699997853488,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81362944,
+        "solver_iterations": 193
+      },
+      "lower_bound_usd_per_h": 30676561.94550166,
+      "exact_lower_bound_fraction_usd_per_h": "684110191513573356604147467673986628532160558255875/22300745198530623141535718272648361505980416",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": 1.4901161193847656e-08,
+      "native_material_advantage": false
+    },
+    {
+      "case": "h18-load1.1",
+      "native": {
+        "objective_usd_per_h": 34187440.262644,
+        "objective_minus_lower_bound_usd_per_h": 6.832039074931732e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 0.0,
+          "eq": 1.263581034495282e-14,
+          "ub": 7.764618043066446e-16
+        },
+        "demand_gw": 663.201,
+        "unserved_gw": 0.0,
+        "served_gw": 663.201,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 663.551,
+        "wall_s": 0.004868699994403869,
+        "cpu_s": 0.015625,
+        "job_peak_process_memory_bytes": 81297408,
+        "solver_iterations": 61
+      },
+      "reference": {
+        "objective_usd_per_h": 34187440.262644,
+        "objective_minus_lower_bound_usd_per_h": 6.646942692266226e-08,
+        "audited_feasible_at_tolerance": true,
+        "max_constraint_violations": {
+          "bounds": 1.0658141036401503e-14,
+          "eq": 3.436614221709761e-13,
+          "ub": 1.3042425738810782e-14
+        },
+        "demand_gw": 663.201,
+        "unserved_gw": 0.0,
+        "served_gw": 663.201,
+        "storage_dispatch_gw": 0.0,
+        "generation_gw": 663.551,
+        "wall_s": 0.003672500024549663,
+        "cpu_s": 0.0,
+        "job_peak_process_memory_bytes": 81117184,
+        "solver_iterations": 202
+      },
+      "lower_bound_usd_per_h": 34187440.26264393,
+      "exact_lower_bound_fraction_usd_per_h": "3049621577148836608553290574136753986862564930647625/89202980794122492566142873090593446023921664",
+      "reference_closure_to_cent": true,
+      "native_cost_advantage_usd_per_h": 0.0,
+      "native_material_advantage": false
+    }
+  ],
+  "measured_scope": "Six fixed synthetic first-dispatch LPs. Separate solver work and constraint evidence.",
+  "whole_system_acceptance": false
+}

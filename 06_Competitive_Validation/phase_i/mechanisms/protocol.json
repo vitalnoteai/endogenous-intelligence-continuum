@@ -1,0 +1,33 @@
+{
+  "id": "D01-D04-composition-01",
+  "stage": "Phase I mathematical identification. All 72 inputs are disclosed development data. Never admit or promote a design on this panel.",
+  "input": "../matched_tests/reserve_dispatch/feasibility/traces.json.gz",
+  "payload_sha256": "b5efc843665daf7577c300385f9eda325deeccc210d66df4880fba46a2669959",
+  "demands": "Complete original critical and routine volume, zero waiting and no external reserve. Full stock and at most original allowable burden at each of the last four closes. Identical 36-step trace repeated 5 times with burden and stock carried through. These repetitions are dependence checks and never extra statistical replicates.",
+  "operators": {
+    "access": [
+      0,
+      1
+    ],
+    "wear_prevention": [
+      0,
+      1
+    ],
+    "loss_recovery": [
+      0,
+      1
+    ],
+    "release_multiple": [
+      1,
+      1.5,
+      2
+    ],
+    "recharge_multiple": [
+      1,
+      1.5,
+      2
+    ]
+  },
+  "assumptions": "Access=1 removes source unavailability up to nameplate. Wear prevention=1 erases mobilization burden. Loss recovery=1 makes recharge reversible. Idealized bounds only, with no credit as installed equipment. Flow changes need explicit capacity. Keep storage fixed. Separately estimate smallest uniform multiplicative gain in usable production per source unit (1 to 4, bisection tolerance 1e-7, original absolute wear limit). Never multiply total work or alter initial resources.",
+  "procedure": "Synthesize all 72 compositions per profile and seed with streaming deficit-first service, maximal spare-only recharge. Record first failure at unity, feasible upper and infeasible lower bound, exact original per-period volume lower bound and componentwise undominated requirements. For a complete profile take the maximum gain required across the 24 traces for each common design. Report minimum required gain under original and idealized hardware. Verify minimality on frontiers with exact rational arithmetic and independently reconstruct feasible end balances. No economic equivalence or superiority claims."
+}

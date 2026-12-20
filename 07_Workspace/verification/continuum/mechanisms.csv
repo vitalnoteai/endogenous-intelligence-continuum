@@ -1,0 +1,61 @@
+id,name,contract,original_coverage,implementation,line,calls,test,scope,production
+OP01,Internal representation,Keep observations distinct from estimates,partial local example,engine.System.represent,134,1,test_01_distinct,executed in finite simulator,unverified
+OP02,Self-representation,Unsupported skill stays unavailable,specified only,engine.System.abilities,96,1,test_02_skill,executed in finite simulator,unverified
+OP03,Computational primitives,Invalid input types cannot run,partial local example,engine.System.primitive,232,1,test_03_types,executed in finite simulator,unverified
+OP04,Persistent experiential memory,Revoked records stay excluded,partial local example,engine.System.recall,204,1,test_04_revoke,executed in finite simulator,unverified
+OP05,Discrepancy detection,Detect a delayed deviation,partial local example,engine.System.residual,211,1,test_05_error,executed in finite simulator,unverified
+OP06,Causal attribution,Confounding prevents a causal verdict,partial local example,engine.System.attribute,424,1,test_06_confounding,executed in finite simulator,unverified
+OP07,Abstraction,Preserve the counterexample,specified only,engine.System.abstract,252,1,test_07_exception,executed in finite simulator,unverified
+OP08,Compositional construction,Reject incompatible interfaces,partial local example,engine.System.construct,235,1,test_08_grammar,executed in finite simulator,unverified
+OP09,Hypothesis generation,Include the null alternative,partial local example,engine.System.rivals,249,1,test_09_null,executed in finite simulator,unverified
+OP10,Internal simulation,Mark all outputs as simulated,partial local example,engine.System.simulate,373,1,test_10_simulation,executed in finite simulator,unverified
+OP11,Experimental verification,Keep test cases concealed,partial local example,engine.System.verify,305,1,test_11_reject,executed in finite simulator,unverified
+OP12,Architectural plasticity,Restore the previous graph,specified only,engine.System.stage,293,1,test_12_rollback,executed in finite simulator,unverified
+OP13,Knowledge consolidation,Preserve conflicting records,partial local example,engine.System.consolidate,321,1,test_13_dispute,executed in finite simulator,unverified
+OP14,Cross-domain transfer,Fail outside validated conditions,specified only,engine.System.transfer,311,1,test_14_scope,executed in finite simulator,unverified
+OP15,Recursive self-improvement,Reject gains bought by regressions,specified only,engine.System.propose,332,1,test_15_learn_order,executed in finite simulator,unverified
+OP16,Endogenous motivation,Never expand granted authority,specified only,engine.System.motivate,223,1,test_16_mandate,executed in finite simulator,unverified
+OP17,Goal formation,Flag incompatible objectives,specified only,engine.System.goal,91,1,test_17_objective,executed in finite simulator,unverified
+OP18,Epistemic uncertainty,Missing values remain unknown,partial local example,engine.System.uncertainty,214,1,test_18_unknown,executed in finite simulator,unverified
+OP19,Metacognition,Stop a nonproductive retry,specified only,engine.System.review_search,280,1,test_19_stall,executed in finite simulator,unverified
+OP20,Attention and prioritization,Preserve hard obligations,partial local example,engine.System.prioritize,175,1,test_20_obligation,executed in finite simulator,unverified
+OP21,Active exploration,Skip costly redundant probes,partial local example,engine.System.explore,263,2,test_21_cost,executed in finite simulator,unverified
+OP22,Experimental design,Separate evaluation data,partial local example,engine.System.preregister,274,1,test_22_holdout,executed in finite simulator,unverified
+OP23,Concept formation,Reject renamed duplicates,specified only,engine.System.concept,256,2,test_23_alias,executed in finite simulator,unverified
+OP24,Semantic grounding,Reject an ambiguous unit,partial local example,engine.System.ground,118,1,test_24_unit,executed in finite simulator,unverified
+OP25,Counterfactual reasoning,Keep exogenous inputs matched,partial local example,engine.System.counterfactual,378,1,test_25_world,executed in finite simulator,unverified
+OP26,Temporal reasoning,Reject future information,specified only,engine.System.temporal,125,1,test_26_future,executed in finite simulator,unverified
+OP27,Multiscale reasoning,Detect double counting,specified only,engine.System.aggregate,382,64,test_27_duplicate,executed in finite simulator,unverified
+OP28,Credit assignment,Do not credit correlation alone,specified only,engine.System.credit,430,1,test_28_no_causal_credit,executed in finite simulator,unverified
+OP29,Value determination,Retain separate objective values,specified only,engine.System.value,386,1,test_29_harm,executed in finite simulator,unverified
+OP30,Computational resource regulation,Prevent concurrent overspend,partial local example,engine.System.reserve,397,1,test_30_capacity,executed in finite simulator,unverified
+OP31,Search and hypothesis-space expansion,Count failed searches,partial local example,engine.System.expand,239,1,test_31_exhausted,executed in finite simulator,unverified
+OP32,Representation restructuring,Check round-trip meaning,specified only,engine.System.recode,196,7,test_32_encoding,executed in finite simulator,unverified
+OP33,Homeostatic regulation,Protect the critical reserve,specified only,engine.System.regulate,369,1,test_33_reserve,executed in finite simulator,unverified
+OP34,Conflict resolution,Preserve the minority evidence,partial local example,engine.System.conflicts,128,1,test_34_disagreement,executed in finite simulator,unverified
+OP35,Selective forgetting and revision,Invalidate dependent caches,partial local example,engine.System.withdraw,439,1,test_35_invalidate,executed in finite simulator,unverified
+OP36,Developmental organization,Require observed test results,specified only,engine.System.maturity,315,1,test_36_untested,executed in finite simulator,unverified
+OP37,Stopping and convergence determination,End an uninformative loop,partial local example,engine.System.stop,283,2,test_37_termination,executed in finite simulator,unverified
+OP38,Independent integrity verification,Keep assessor independent,specified only,engine.System.integrity,297,1,test_38_independent,executed in finite simulator,unverified
+OP39,Discovery opportunity recognition,Retain the original objective,partial local example,engine.System.question,218,1,test_39_intent,executed in finite simulator,unverified
+OP40,Learning how to learn,Test on fresh task families,specified only,engine.System.learning_trial,337,1,test_40_overlap,executed in finite simulator,unverified
+OP41,Input interpretation,Preserve the latest instruction,specified only,engine.System.interpret,79,1,test_41_identity,executed in finite simulator,unverified
+OP42,Context construction,Reserve room for output,partial local example,engine.System.context,180,1,test_42_overflow,executed in finite simulator,unverified
+OP43,Dynamic context management,Retain decisive exceptions,partial local example,engine.System.repack,185,1,test_43_preserve,executed in finite simulator,unverified
+OP44,Global state synchronization,Reject an obsolete write,partial local example,engine.System.sync,85,1,test_44_stale,executed in finite simulator,unverified
+OP45,Conditional routing,Bypass unnecessary invention,partial local example,engine.System.route,227,1,test_45_bypass,executed in finite simulator,unverified
+OP46,Dependency resolution,Detect unbounded cycles,partial local example,engine.System.dependencies,145,2,test_46_cycle,executed in finite simulator,unverified
+OP47,Dynamic orchestration,No duplicate execution on retry,specified only,engine.System.schedule,156,4,test_47_retries,executed in finite simulator,unverified
+OP48,Information exchange,Reject a missing source reference,partial local example,engine.System.exchange,169,3,test_48_reference,executed in finite simulator,unverified
+OP49,Knowledge acquisition,Respect source permissions,partial local example,engine.System.acquire,102,1,test_49_expiry,executed in finite simulator,unverified
+OP50,Information validation,Flag stale or dependent data,partial local example,engine.System.inspect,111,1,test_50_tamper,executed in finite simulator,unverified
+OP51,Problem decomposition,Preserve shared constraints,specified only,engine.System.decompose,139,1,test_51_shared,executed in finite simulator,unverified
+OP52,Solution synthesis,Include displaced work,partial local example,engine.System.synthesize,394,1,test_52_displacement,executed in finite simulator,unverified
+OP53,Executable translation,Reject unsupported semantics,specified only,engine.System.compile,288,2,test_53_forbidden,executed in finite simulator,unverified
+OP54,Environmental interaction,Reconcile an uncertain write,partial local example,engine.System.dispatch,402,1,test_54_idempotent,executed in finite simulator,unverified
+OP55,Delayed outcome reconciliation,Handle late and duplicate events,partial local example,engine.System.reconcile,419,2,test_55_late,executed in finite simulator,unverified
+OP56,Failure isolation and recovery,Avoid replaying committed effects,partial local example,engine.System.recover,412,1,test_56_readback,executed in finite simulator,unverified
+OP57,Capability integration,Withdraw if transfer fails,specified only,engine.System.activate,318,1,test_57_failed_transfer,executed in finite simulator,unverified
+OP58,Architectural continuity,Recheck changed permissions,partial local example,engine.System.resume,455,2,test_58_reopen,executed in finite simulator,unverified
+OP59,Output construction,Verify exported output opens,partial local example,engine.System.render,464,1,test_59_export,executed in finite simulator,unverified
+OP60,Developmental continuity,Reenter only on a valid trigger,specified only,engine.System.wake,434,1,test_60_trigger,executed in finite simulator,unverified

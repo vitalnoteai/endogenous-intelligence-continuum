@@ -1,0 +1,14 @@
+{
+  "domain": "D18",
+  "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+  "source_fixture": "native_models/central/records/D18.json",
+  "observation_function": "conditions",
+  "streams": {
+    "hourly_crew_and_environment_conditions": {
+      "samples_per_arm": 48,
+      "positions_differing": 0,
+      "reference_sha256": "5e665bd6725d6584eca4b1481429d1e05a8c368a1a47c2bee63c9f69d0f25733",
+      "probe_sha256": "5e665bd6725d6584eca4b1481429d1e05a8c368a1a47c2bee63c9f69d0f25733"
+    }
+  }
+}

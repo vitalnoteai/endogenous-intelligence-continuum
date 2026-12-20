@@ -1,0 +1,14 @@
+{
+  "domain": "D30",
+  "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+  "source_fixture": "native_models/normal/D30.json",
+  "observation_function": "make_workload",
+  "streams": {
+    "offered_payment_instructions": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "3a0b5f75f2c81f9441f899adc1eeef4fb847d57be3e370a83118e77edb54d11e",
+      "probe_sha256": "3a0b5f75f2c81f9441f899adc1eeef4fb847d57be3e370a83118e77edb54d11e"
+    }
+  }
+}

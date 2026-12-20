@@ -1,0 +1,2818 @@
+{
+  "canonical_payload_sha256": "97a7d2e6c281f72383aee5110b48cb4c1f207703a03b1a3471217f84c1b465f1",
+  "binding_source_sha256_normalized_lf": {
+    "evaluate.py": "7683f701353eedc2aa29c42b8df4260fff084f414b6dfdcb76ff74d09f693d81",
+    "profiles.py": "c7075f79679d5c034140d721ec1892f7d78032e24b063f34593782efda572dfe",
+    "pathways.py": "15101c5198887bd01eb86b1826e92220c7ed324d08db69fa4f4d6e1e05015352"
+  },
+  "boundary_sources": [
+    {
+      "file": "phase_i/ontology/domain_obligations.json",
+      "sha256": "7f06c6ccb097793340e4f5b5d02b0b8f335456f36d8f27b676412892e77c3a2e"
+    },
+    {
+      "file": "phase_i/ontology/native_lineage.json",
+      "sha256": "d954486676c096cf2a1c96bc95146bf3968c56fc39764cb37539c61e158d1a55"
+    }
+  ],
+  "application_profiles": {
+    "authority": "Retrospective engineering analysis of registered synthetic fixtures. Reproduction of this adapter does not authenticate a native ontology decision or grant field authority.",
+    "P006_numeric_reanalysis": "Use is finite recorded-pair arithmetic. Freshness is identity with the recorded protocol revision; scope is these two finite fields. Source registration and protocol digests establish provenance; receipt digests and saved-report replay check integrity. Same-origin arms are explicitly allowed for this arithmetic use. The comparison uses the displayed precision with a declared tolerance; field measurement uncertainty or external causal evidence is outside this profile.",
+    "P013_selected_two_arm_native_replay": "The material result is this bounded two-field normative assessment, under the frozen profiles, analysis authority, schema and logic pinned above. A separate execution must also reproduce both native scalar projections (or an exact two-arm replay must attest the primary receipt digest). An archived reference-arm match alone is insufficient.",
+    "P017_local_differential_reopened": "A recorded failure of either of the two specified directional hypotheses opens the alternative explanation named in the domain row and requests the discriminating observation. With no such failure and complete data this particular trigger is false; all other possible reassessment triggers remain untested.",
+    "BCSOR:024": "Proposition is narrowly that the named intervention caused a detectable difference on the primary recorded scalar in this deterministic fixture under the declared fixed-input construction. Require identical non-null workload digests and independently reproduced arm projections. Null here refers to the recorded numerical response, not absence of all mechanisms."
+  },
+  "interpretation": "Retrospective deterministic evaluations of the published simulator observations. TRUE, FALSE and UNKNOWN belong to the precise claim and profile. A one-case counterexample is sufficient to refute a universal response, but a matched pair alone does not identify a mediator or authorize external transport.",
+  "domain_count": 30,
+  "counts": {
+    "BCSOR:019": {
+      "FALSE": 1,
+      "TRUE": 29
+    },
+    "BCSOR:020_response_on_either_selected_endpoint": {
+      "FALSE": 6,
+      "TRUE": 23,
+      "UNKNOWN": 1
+    },
+    "BCSOR:047": {
+      "FALSE": 8,
+      "TRUE": 21,
+      "UNKNOWN": 1
+    },
+    "BCSOR:049": {
+      "FALSE": 7,
+      "TRUE": 23
+    },
+    "BCSOR:024": {
+      "FALSE": 3,
+      "TRUE": 9,
+      "UNKNOWN": 18
+    },
+    "BCSOR:067": {
+      "TRUE": 17,
+      "UNKNOWN": 13
+    },
+    "P006_numeric_reanalysis": {
+      "TRUE": 30
+    },
+    "P013_selected_two_arm_native_replay": {
+      "TRUE": 28,
+      "UNKNOWN": 2
+    },
+    "P017_local_differential_reopened": {
+      "FALSE": 13,
+      "TRUE": 17
+    }
+  },
+  "domains": [
+    {
+      "domain": "D01",
+      "system": "Ontology-engineered AI agent",
+      "intervention": "Change the offline arithmetic prompt",
+      "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D01.json",
+          "sha256": "30f64830abcaae99b1ad9f86d3686eb93e48e2c0b299af51a2fd30ec13d306d7"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D01.json",
+          "sha256": "93e3b4b3b775256f22185e3c300d33e71f1e398942a2ffdcd5a5541fad82cc48"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "answer_contains_expected_value",
+          "direction": "equal",
+          "unit": "Boolean",
+          "reference": true,
+          "probe": true,
+          "delta": 0,
+          "tolerance": 0,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "expected_value",
+          "direction": "up",
+          "unit": "integer",
+          "reference": 42,
+          "probe": 48,
+          "delta": 6,
+          "tolerance": 0,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired answer_contains_expected_value change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Separate answer correctness from the expected-answer value. Challenge generalization with independent unseen problems.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Budget replenishment, accessibility and exhaustion policy across unseen tasks",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Per-request corrective actions, deadlines and closure",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Bounded authority and independent checks of tool-use outcomes",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D02",
+      "system": "AI service operations",
+      "intervention": "Halve per-step service reserve mobilization",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D02.json",
+          "sha256": "15fe06349ba53951d801c8c159952b6886618028da073d7dcf99438909a88731"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D02.json",
+          "sha256": "e437b06c470b7c5fca3f6acf2d5cd9a63eb18c1383dfa12d2e4ee81118a31d8d"
+        }
+      ],
+      "common_exogenous_input_sha256": "34106978f4ae42442194fb561d1cd9b5c7357a984a8f24a8e357552c79eec759",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "critical_missed",
+          "direction": "up",
+          "unit": "requests",
+          "reference": 0.0,
+          "probe": 0.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "final_reserve",
+          "direction": "equal",
+          "unit": "requests",
+          "reference": 0.0,
+          "probe": 0.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "FALSE",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Missed requests and end reserve can conceal different queue trajectories. Vary incoming demand and record per-step binding constraints.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Accessible service capacity by queue class and restoration interval",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Critical request deadlines, cancellation authority and completion",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Service isolation and acceptable degradation under peak demand",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "shared_kernel_context"
+      ]
+    },
+    {
+      "domain": "D03",
+      "system": "Electrical microgrid",
+      "intervention": "Halve per-step grid reserve mobilization",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D03.json",
+          "sha256": "33add72724095bc0d51e545310a4ad5b12b3f556b8d71da9729173c8596e4ea6"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D03.json",
+          "sha256": "dc9648c119c7e73987e088447b589d276908079a991026cd749a12ca75113995"
+        }
+      ],
+      "common_exogenous_input_sha256": "d615606f1d9fa818cdcde5579ed130b55117bedcefa872431fc5c5bff765c2de",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "critical_missed",
+          "direction": "up",
+          "unit": "MWh",
+          "reference": 3.5687630705407543,
+          "probe": 10.82579345442172,
+          "delta": 7.257030383880966,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "final_reserve",
+          "direction": "equal",
+          "unit": "MWh",
+          "reference": 28.0,
+          "probe": 28.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A terminal stock cannot explain critical load shortfall on its own. Observe dispatchable reserve and unserved energy together over time.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Deliverable electrical reserve by node, dispatch time and recharge horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Unserved critical load, dispatch deadlines and restoration sign-off",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Voltage, frequency and operating-limit observations throughout recovery",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "shared_kernel_context"
+      ]
+    },
+    {
+      "domain": "D04",
+      "system": "Water distribution",
+      "intervention": "Halve per-step water reserve mobilization",
+      "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D04.json",
+          "sha256": "6d5dd7ecb9748dc1f6d65d7aa30bb05c6c14f4ef38b62bd7baf93eaf30be3a12"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D04.json",
+          "sha256": "b88cce4572198c5cb6272bacc6833127db51921c444f01bd9f1778f29f6bed75"
+        }
+      ],
+      "common_exogenous_input_sha256": "94f08327f73e6c702f169bc89e2284deacbe53d6a06c5766ad5038bdf9666eb4",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "critical_missed",
+          "direction": "up",
+          "unit": "m3",
+          "reference": 3.827502363383232,
+          "probe": 34.87110165723283,
+          "delta": 31.043599293849596,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "final_reserve",
+          "direction": "equal",
+          "unit": "m3",
+          "reference": 205.0,
+          "probe": 205.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired critical_missed change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A mobilization limit may bind even with identical ending stocks. Vary its setting while preserving pressure and routing evidence in a calibrated model.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Usable water by location, pressure, routing and replenishment time",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Critical demand shortfalls and verified restoration",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Pressure and potability evidence throughout the service horizon",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "shared_kernel_context"
+      ]
+    },
+    {
+      "domain": "D05",
+      "system": "Aquatic reservoir and water recovery",
+      "intervention": "Reduce the native evaporation factor",
+      "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D05.json",
+          "sha256": "44d98c6177ab80f25451c67e18a4be3e010c99f687a13df5ed05ab18b118a8a2"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D05.json",
+          "sha256": "49f709fa54ccfa6c54d6c33ebe06ee5ed6e23ba6da18d852aa9be23c130a8a17"
+        }
+      ],
+      "common_exogenous_input_sha256": "8f2c7ed4ab5c01152286eb11222ef4278e777a9f142f49feb824f7203b1ca1a5",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "evaporation",
+          "direction": "down",
+          "unit": "1e8 m3",
+          "reference": 51.686333245243134,
+          "probe": 41.398566596194506,
+          "delta": -10.287766649048628,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "total_human_service",
+          "direction": "up",
+          "unit": "1e8 m3",
+          "reference": 5600.0,
+          "probe": 5600.0,
+          "delta": 0.0,
+          "tolerance": 5.6e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired evaporation change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Use the water balance to distinguish higher spill, end storage and useful draw. Check the separate common-stock capacity factorial.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Reachable usable storage under withdrawal and replenishment constraints",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Water delivery commitments and verified clearance",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Monitored downstream service and water-quality limits",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": false,
+      "pathway_evidence_ids": [
+        "storage_moderates_spill"
+      ]
+    },
+    {
+      "domain": "D06",
+      "system": "Advanced materials design",
+      "intervention": "Raise the measured-strength target",
+      "kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D06.json",
+          "sha256": "3ad71682edec61189336b98c160de379a6068cadd33cfb0d391f72e02066458b"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D06.json",
+          "sha256": "3a513a89c0a72c2cc98afde6e9f56e3d4dcbefe6b09d87d9af176318b9831703"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "historic_strength_mpa",
+          "direction": "up",
+          "unit": "MPa",
+          "reference": 39.16,
+          "probe": 49.25,
+          "delta": 10.090000000000003,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "estimated_gwp_proxy_kgco2e_m3",
+          "direction": "down",
+          "unit": "kg CO2e/m3 proxy",
+          "reference": 189.08,
+          "probe": 206.94,
+          "delta": 17.859999999999985,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired historic_strength_mpa change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "The selected row can change even when the achievable resource frontier does not. Exhaustively check eligible measured alternatives and keep field qualification open.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Feasible material and screening capacity under supply uncertainty",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Quality holds, release authority and clearance",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent verification of product-specific physical acceptance criteria",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "measured_candidate_set"
+      ]
+    },
+    {
+      "domain": "D07",
+      "system": "Hospital Nervous System",
+      "intervention": "Enable administrative documentation integrity",
+      "kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D07.json",
+          "sha256": "7de73e2adc9ebbee5e10c1ff533e1848481bbea34c2e11883f93672d738017b0"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D07.json",
+          "sha256": "a0c86c1dbb45c73f9cc7072b3cca968e5ec451c71c7dce9c45f99f8cd0f7b1df"
+        }
+      ],
+      "common_exogenous_input_sha256": "7dbef4a2c29e5fbb8cc6878d5e28ef70afb582eb34b6563d9079c3dcd83b8104",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "net_contribution_usd",
+          "direction": "up",
+          "unit": "USD",
+          "reference": -74368.85,
+          "probe": -50072.12,
+          "delta": 24296.730000000003,
+          "tolerance": 7.436885000000001e-08,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "admissions_count",
+          "direction": "up",
+          "unit": "admissions",
+          "reference": 269.979,
+          "probe": 269.979,
+          "delta": 0.0,
+          "tolerance": 0,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired net_contribution_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Separate recognized revenue, operating expense and admissions. Reconcile the financial identity before attributing a patient-service change.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Usable staff and supplies by ward, travel time and replenishment",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Care handoffs, pending work, deadlines and closure",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Patient-care, staffing and escalation limits during recovery",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "administrative_cash_identity"
+      ]
+    },
+    {
+      "domain": "D08",
+      "system": "Regional emergency medical services",
+      "intervention": "Disable the hospital-state information input on the six-hour routine schedule",
+      "kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D08.json",
+          "sha256": "d88cca7075ba28635f7763d007dc402d6e0a61c891acd3c0b20e3fb3a51329dd"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D08.json",
+          "sha256": "5fa7a5aea7256cc138f5c153d6dba8b0a448bcc0c505c242fa85847f7fcae843"
+        }
+      ],
+      "common_exogenous_input_sha256": "4c432d12f2fe6697738c83943d0c9e65921aebc32a2e7ec40f65d1fd82758a0d",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "hospital_offload_mean_min",
+          "direction": "up",
+          "unit": "min",
+          "reference": 12.045454545454545,
+          "probe": 12.045454545454545,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "five_year_cost_musd",
+          "direction": "equal",
+          "unit": "million USD",
+          "reference": 114.3409362794527,
+          "probe": 114.3409362794527,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "FALSE",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired hospital_offload_mean_min change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "An unchanged aggregate can reflect inactive routing decisions or insufficient demand. Record actual routing choices and independently vary load.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Reachable staffed transport capacity after the modeled shift",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "High-priority handoff evidence and overdue escalations",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Service safety and continuity across all dispatch regions",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D09",
+      "system": "Public-health surveillance",
+      "intervention": "Apply the administrative report-loss flag to ordinary synthetic counts",
+      "kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D09.json",
+          "sha256": "f2d4a31b95b2b2a261f2ca0c44572ae1969e51dabcad56c35360427369eaa60f"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D09.json",
+          "sha256": "c210eaa7aaa5f2271f4f884ca94395ebf0f53f0dc8c83005ca042bda74a7ee76"
+        }
+      ],
+      "common_exogenous_input_sha256": "8e26804e682ff3a505b35d33a6e1d4eb3a1269340be73302266bb9b019397749",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "clinical_reporting_observed_days",
+          "direction": "down",
+          "unit": "days",
+          "reference": 1,
+          "probe": 1,
+          "delta": 0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "measured_operating_cost_usd_day",
+          "direction": "equal",
+          "unit": "modeled USD/day",
+          "reference": 90647.94944553165,
+          "probe": 90647.94944553165,
+          "delta": 0.0,
+          "tolerance": 9.064794944553165e-08,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "FALSE",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired clinical_reporting_observed_days change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A reporting-days summary can be insensitive to missing records. Validate administrative report completeness against an independent service ledger.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Eligible administrative review capacity and scheduling horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Routine reporting backlogs with owners, due dates and dispositions",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent data-quality, privacy and appropriate review evidence",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D10",
+      "system": "Hospital pharmacy",
+      "intervention": "Enable capacity sharing for ordinary fabricated medication orders",
+      "kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D10.json",
+          "sha256": "9b8cf7a5b56a212b3f0092900028cdad40cbad4a071f9301651dd91e395c3f43"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D10.json",
+          "sha256": "153c5c5b06aab8323d23b9379e41ce5c9e38481a08956da6fce1531bdfe55d64"
+        }
+      ],
+      "common_exogenous_input_sha256": "5a40df01d4f2cc8a8ca7656bd721b323eefbb3b73489d1c2796439b2cb165033",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "tech_hours",
+          "direction": "down",
+          "unit": "h",
+          "reference": 3987.34,
+          "probe": 3976.2,
+          "delta": -11.140000000000327,
+          "tolerance": 3.9873400000000004e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "period_operating_cost_usd",
+          "direction": "down",
+          "unit": "USD",
+          "reference": 2898969.76,
+          "probe": 2898969.76,
+          "delta": 0.0,
+          "tolerance": 2.8989697599999997e-06,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired tech_hours change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A change in technician time need not change booked expenditures. Reconcile fixed and variable expense components and ordinary service completion.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available staff and ordinary inventory by location and resupply time",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Order verification queues, deadlines and authorized disposition",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independently observed dispensing quality and review coverage",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D11",
+      "system": "Longitudinal chronic disease management",
+      "intervention": "Reduce the assumed effect scale in the synthetic follow-up model",
+      "kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D11.json",
+          "sha256": "436208421fc1ffc5891906f1516b8d165790730424831e230a875b3b951dd347"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D11.json",
+          "sha256": "2c6cf00a2e5997311b89ff8d68510ff4b03a835708435a596cbf66df2862a04f"
+        }
+      ],
+      "common_exogenous_input_sha256": "8bbaf5b2b0239b923de7d67333e93fac0aa0e44b0f9da22208f2fc33077e5d3d",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "annual_cost_per_patient",
+          "direction": "up",
+          "unit": "native cost/patient-year",
+          "reference": 29235.37466666667,
+          "probe": 29241.02533333334,
+          "delta": 5.650666666668258,
+          "tolerance": 2.9241025333333337e-08,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "rn_utilization_pct",
+          "direction": "up",
+          "unit": "percent",
+          "reference": 7.664930555555557,
+          "probe": 7.738715277777778,
+          "delta": 0.07378472222222054,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired annual_cost_per_patient change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Resource use may respond to assumptions. Independent operating and outcome observations are needed to infer effects in clinical use.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Accessible staff time across patient panels and future shifts",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Due follow-ups and recorded completion or authorized deferral",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent clinical oversight and workload-safety evidence",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D12",
+      "system": "Organ transplantation",
+      "intervention": "Increase the synthetic logistics cost multiplier",
+      "kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D12.json",
+          "sha256": "cdc33bc6bbb2fa2a282cc8f98313791f9683efaae106372473fdb59b463fbc9b"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D12.json",
+          "sha256": "1b300e2ae629fb8299e99e55a4918c4367ce96cc3534851e48e01d41322c536e"
+        }
+      ],
+      "common_exogenous_input_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "total_cost_usd",
+          "direction": "up",
+          "unit": "USD",
+          "reference": 238825.70188002283,
+          "probe": 254604.16247898404,
+          "delta": 15778.460598961217,
+          "tolerance": 2.5460416247898403e-07,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "staff_hours",
+          "direction": "equal",
+          "unit": "h",
+          "reference": 331.962,
+          "probe": 331.962,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired total_cost_usd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Distinguish a change in prices from a change in logistics. Test aggregate ten-percent scaling and the measured expense per completed service.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Reachable logistics and operating staff at the required time",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Allocation and transfer confirmations with provenance",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent evidence of clinical and transport safeguards",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "expense_scaling"
+      ]
+    },
+    {
+      "domain": "D13",
+      "system": "National electrical power grid v2",
+      "intervention": "Increase the grid dispatch load multiplier by five percent",
+      "kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D13.json",
+          "sha256": "73599cddbf5f410914ff93e2317e2093c7537eb66f2b01705e1a868dfb5deda6"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D13.json",
+          "sha256": "bb94d6d8a76866753a37009db46382843390284102d525e95a9b70e5a32b51c3"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "served_GW",
+          "direction": "up",
+          "unit": "GW",
+          "reference": 638.0,
+          "probe": 669.9000000000001,
+          "delta": 31.90000000000009,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "operating_cost_MUSD_h",
+          "direction": "up",
+          "unit": "million USD/h",
+          "reference": 32.80208130139971,
+          "probe": 34.6803715373154,
+          "delta": 1.878290235915692,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired served_GW change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Separate load accounting, generation, losses and unmet demand. Additional dispatch cases are required before identifying a network bottleneck.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available generation and storage at contingently reachable buses",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Unserved critical demand and restoration confirmations",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Voltage, frequency and equipment-limit evidence for the full horizon",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "grid_power_balance"
+      ]
+    },
+    {
+      "domain": "D14",
+      "system": "Data-center infrastructure v1.2",
+      "intervention": "Raise only the dry-bulb temperature on the fixed compute fixture",
+      "kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D14.json",
+          "sha256": "da4291fd06535088d8cace6e143511ff66437c32433d0ba49b95bc2cf274c764"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D14.json",
+          "sha256": "8577406f4c62897a83d39b615ee1eeaf8f85d8ffc4c0cb016e6979d25c4988d3"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "cooling_aux_kWh",
+          "direction": "up",
+          "unit": "kWh",
+          "reference": 80.10050460257187,
+          "probe": 80.10050460257187,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "completed_node_h",
+          "direction": "equal",
+          "unit": "node-hours",
+          "reference": 225.18689871347962,
+          "probe": 225.18689871347962,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired cooling_aux_kWh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Inspect cooling control activation and wet-bulb conditions before attributing unchanged energy to genuine thermal insensitivity.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Deliverable backup power, cooling capacity and replenishment horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Pending maintenance, workload recovery and deadline escalation",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Electrical and thermal margins over the full operating interval",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D15",
+      "system": "Battery energy storage",
+      "intervention": "Raise the protected state-of-charge reserve fraction",
+      "kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D15.json",
+          "sha256": "ef2eab36e518d184dc4f32a50aecc511d9ae44d5193099d2291c0cd207f2d111"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D15.json",
+          "sha256": "05c07cfbc36bd489f4d54c6637f2a912bc6ae65d900c3c2878234d6daf6d1fb1"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "unserved_kwh",
+          "direction": "up",
+          "unit": "kWh",
+          "reference": 0.0,
+          "probe": 28.809609938427776,
+          "delta": 28.809609938427776,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "delivered_kwh",
+          "direction": "down",
+          "unit": "kWh",
+          "reference": 800.0,
+          "probe": 771.1903900615722,
+          "delta": -28.809609938427798,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired unserved_kwh change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Compare the energy service ledger with a fixed request. A larger designated reserve does not itself establish accessible reserve adequacy.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Usable reserve conditional on state of charge, temperature and recharge",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Maintenance and protective-trip disposition records",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Electrical and thermal limits across repeated operating cycles",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "battery_service_ledger"
+      ]
+    },
+    {
+      "domain": "D16",
+      "system": "Semiconductor fabrication",
+      "intervention": "Remove one lithography tool on the normal factory fixture",
+      "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D16.json",
+          "sha256": "d83a74e02c1c0f54d0eace9565e91c915dce20cc25aaead27826cbe42f229bae"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D16.json",
+          "sha256": "73d42a0996cf9cce39d86b964dee6481cd12cefa96a044db3dcfc5818d5e9ab2"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "utilization_pct",
+          "direction": "up",
+          "unit": "percent",
+          "reference": 62.0698807042472,
+          "probe": 63.68801055130026,
+          "delta": 1.618129847053062,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "yield_pct",
+          "direction": "down",
+          "unit": "percent",
+          "reference": 91.17403804439567,
+          "probe": 91.17403804439567,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired utilization_pct change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Utilization can respond without a yield response. Record stage-level queues and compare independent loads to locate a bottleneck.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available bottleneck equipment, spares and service technicians",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Lot holds, equipment exceptions and authorized release",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent evidence of process quality and worker protection",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D17",
+      "system": "Autonomous manufacturing",
+      "intervention": "Reduce routine mobile carriers from three to two",
+      "kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D17.json",
+          "sha256": "5fecd9ebe4965f5a230bc2c61adb4621c0e63bc5ee890d3e57f32c1e5117fe17"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D17.json",
+          "sha256": "006cb3863eea2a89e5f78575bc0ac7f4c46f59072f0207394cf91f50299cd730"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "good_shipped",
+          "direction": "down",
+          "unit": "goods",
+          "reference": 73,
+          "probe": 72,
+          "delta": -1,
+          "tolerance": 0,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "installed_capex_usd",
+          "direction": "down",
+          "unit": "USD",
+          "reference": 1777546.8603769126,
+          "probe": 1692546.8603769126,
+          "delta": -85000.0,
+          "tolerance": 1.7775468603769126e-06,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired good_shipped change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Separate fewer shipments from lower capital. End-of-shift goods alone cannot distinguish delay, cancellation and later completion.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available labor and equipment across shifts and routable work cells",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Repair orders and delayed jobs with signed closure",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Shop-floor personnel protection and independent quality acceptance",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "shift_boundary_vs_completion"
+      ]
+    },
+    {
+      "domain": "D18",
+      "system": "Spacecraft life support",
+      "intervention": "Reduce starting potable water on the two-day habitat fixture",
+      "kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/central/records/D18.json",
+          "sha256": "f9338dfaac3fa24495b45bec0e8774d236b58c202285f99015332f5c7bd818c7"
+        },
+        {
+          "file": "phase_i/native_models/central/protocol.json",
+          "sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9"
+        },
+        {
+          "file": "phase_i/native_models/central/replay/D18.json",
+          "sha256": "a4a53ef80358a8adec99796ccfcf2c64b215bcbafe18e8bfad962a3c7589e1e4"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "published exact two-arm rerun of the named scalar receipt",
+      "profile": {
+        "primary": {
+          "metric": "min_potable_kg",
+          "direction": "down",
+          "unit": "kg",
+          "reference": 349.402,
+          "probe": 314.402,
+          "delta": -35.0,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "final_global_mass_balance_error_kg",
+          "direction": "equal",
+          "unit": "kg",
+          "reference": -0.0,
+          "probe": -0.0,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired min_potable_kg change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Separate initial stock accounting from sustainability. Observe later replenishment and delivery before inferring mission endurance.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Deliverable onboard reserves and replenishment by mission horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Crew-service exceptions with authority, deadlines and disposition",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independently verified habitat limits and critical service margins",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": false,
+      "pathway_evidence_ids": [
+        "finite_water_stock_offset"
+      ]
+    },
+    {
+      "domain": "D19",
+      "system": "Aviation maintenance reliability",
+      "intervention": "Lengthen the civil fleet overhaul duration",
+      "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D19.json",
+          "sha256": "0d1dcc9ef09d2299259afcfd00d3b974e90bc7502132234460fcfb088123c435"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D19.json",
+          "sha256": "b0217b666a24056977a5aafdbff7b02176657e2f33a149a486b510030914bbb8"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "completed_flights",
+          "direction": "down",
+          "unit": "flights",
+          "reference": 11783.0,
+          "probe": 11410.0,
+          "delta": -373.0,
+          "tolerance": 0,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "scheduled_flights",
+          "direction": "equal",
+          "unit": "flights",
+          "reference": 17280,
+          "probe": 17280,
+          "delta": 0,
+          "tolerance": 0,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired completed_flights change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Reduced completion at matched schedule can stem from availability or queueing. Observe the component queues before declaring the causal bottleneck.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available certified staff, spares and reachable shop capacity",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Maintenance deferrals, deadlines and release-to-service records",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent inspection and airworthiness release evidence",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D20",
+      "system": "Urban transportation",
+      "intervention": "Reduce ordinary per-lane capacity",
+      "kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D20.json",
+          "sha256": "1980eef6056b9bff624593d240b27fd729e5f2055891b80cc66b29dce55e24a6"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D20.json",
+          "sha256": "061d2a107e8ebfdf30af2839bd844e5b3311f6f7d84faf38e9bb6421afbc09d4"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "delivered_vph",
+          "direction": "down",
+          "unit": "vehicles/h",
+          "reference": 23901.830933333036,
+          "probe": 23423.98426666637,
+          "delta": -477.84666666666453,
+          "tolerance": 2.3901830933333035e-08,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "average_completed_trip_min",
+          "direction": "up",
+          "unit": "min",
+          "reference": 8.256503883128326,
+          "probe": 8.232366002635052,
+          "delta": -0.024137880493274366,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired delivered_vph change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Averaging only completed trips can change the sampled population. Compare the same trip cohort and outstanding queues.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Usable route capacity by service class, location and time",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Road closures and service restoration commitments",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Multimodal safety and access constraints across recovery",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D21",
+      "system": "National railway freight",
+      "intervention": "Increase native freight demand by ten percent",
+      "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D21.json",
+          "sha256": "fba5dd8256c2c7ad42cb5ca6e713537aac5a0623c242f5953a73e1acf63848c3"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D21.json",
+          "sha256": "9fe0ef0ff89d0dff7479ba6fe85b47d660f73a97d63a7cfe5fc63a456f2fe80a"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "delivered",
+          "direction": "up",
+          "unit": "trains",
+          "reference": 437,
+          "probe": 461,
+          "delta": 24,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "completion_pct",
+          "direction": "up",
+          "unit": "percent",
+          "reference": 86.87872763419483,
+          "probe": 83.81818181818181,
+          "delta": -3.0605458160130183,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired delivered change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A larger delivered count can coincide with a lower completion fraction. Reconcile numerator, denominator and terminal obligations.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available train paths, crews and terminal capacity over the horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Shipment and service restoration obligations with deadlines",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Operational separation and infrastructure-limit verification",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "freight_denominator"
+      ]
+    },
+    {
+      "domain": "D22",
+      "system": "Maritime port logistics",
+      "intervention": "Raise the port electricity tariff by twenty-five percent",
+      "kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D22.json",
+          "sha256": "d7c5af5e14a37fd62407c26ef0159cc1e5412fb3f337a6b2a9c4c901528ae01f"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D22.json",
+          "sha256": "11421b5336c74e008a3efb8de6411fcc4460ddf23662bc3477c752fa469cfa3b"
+        }
+      ],
+      "common_exogenous_input_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "operating_cost_musd",
+          "direction": "up",
+          "unit": "million USD",
+          "reference": 32.509,
+          "probe": 33.277,
+          "delta": 0.7680000000000007,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "throughput_million_teu_annual",
+          "direction": "equal",
+          "unit": "million TEU/year",
+          "reference": 1.463,
+          "probe": 1.463,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired operating_cost_musd change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Test whether a tariff affects accounting while service stays fixed. Verify actual usage and meter/tariff units before using field figures.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Reachable berth, yard, staffing and crane capacity at each interval",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Vessel and container handling commitments with dispositions",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Terminal handling and personnel safety validation",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": false,
+      "pathway_evidence_ids": [
+        "tariff_vs_total_cost"
+      ]
+    },
+    {
+      "domain": "D23",
+      "system": "Global supply chain",
+      "intervention": "Increase the ordinary supply fixture's overload multiplier",
+      "kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D23.json",
+          "sha256": "6b2bf54a70e04d706d45b4670d64a2e304ab6817e5653889d34d5dacec66415a"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D23.json",
+          "sha256": "b352e8752bb47a6bb21f46c161f9029da2f2503a747001b1e2479b687b8cdcbd"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "backlog",
+          "direction": "up",
+          "unit": "native backlog units",
+          "reference": 2368.539653356068,
+          "probe": 2368.539653356068,
+          "delta": 0.0,
+          "tolerance": 2.368539653356068e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "energy_kwh",
+          "direction": "equal",
+          "unit": "kWh",
+          "reference": 621148.3168109639,
+          "probe": 621148.3168109639,
+          "delta": 0.0,
+          "tolerance": 6.211483168109639e-07,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "A parameter may be inactive at this workload. Observe its activation and independently change load before attributing an efficiency mechanism.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Site-specific inventory, substitution and replenishment lead times",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Outstanding critical orders and delivery or authorized cancellation",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent continuity and product-handling safeguards",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D24",
+      "system": "Municipal wastewater treatment",
+      "intervention": "Reduce installed plant blower power in the nominal hydraulics fixture",
+      "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D24.json",
+          "sha256": "583ce2d1dcb4f6cd132b0cf45392efa1954bc87fe54e452cdde9203b05074d9e"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D24.json",
+          "sha256": "6e5c8790e531e44cf71ce1341891cc743192dbe4667bc2b8e7879e3c42f5c594"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "capex_million_usd",
+          "direction": "down",
+          "unit": "million USD",
+          "reference": 99.75366457150325,
+          "probe": 99.41636117033431,
+          "delta": -0.3373034011689384,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "gross_energy_kwh_m3",
+          "direction": "down",
+          "unit": "kWh/m3",
+          "reference": 0.2697257608210636,
+          "probe": 0.2697257608210636,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired capex_million_usd change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Installed rating, actual consumption and hydraulic throughput are distinct. Inspect operating headroom and calibrated metered energy.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Routable peak flow capacity with mobilization and refill constraints",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Unresolved overflow and service corrections with deadlines",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent process safety and effluent-limit compliance over the horizon",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D25",
+      "system": "Agricultural production",
+      "intervention": "Reduce seasonal well allocation with fixed weather",
+      "kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D25.json",
+          "sha256": "bd225828f3950cc659dbe9df0749f68ccf0474be5a9d7bcb208b3f2865f1d2e8"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D25.json",
+          "sha256": "242bb92d47cf90c43e7b47c39822be8279c540e2105da8e6b2b0936594fd9f60"
+        }
+      ],
+      "common_exogenous_input_sha256": "ae5a6a9f2bbb095f5b3124d35fc3dd792a60757324c52c35da65ec28cefb90e6",
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "yield_t_ha",
+          "direction": "down",
+          "unit": "t/ha",
+          "reference": 9.724044262897552,
+          "probe": 9.512410712143094,
+          "delta": -0.211633550754458,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "energy_kwh",
+          "direction": "down",
+          "unit": "kWh",
+          "reference": 46590.76321697379,
+          "probe": 39082.63194796622,
+          "delta": -7508.131269007572,
+          "tolerance": 4.659076321697379e-08,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "TRUE",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired yield_t_ha change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Accounting separates less pumping from reduced output. Matched soil, weather and crop-service validation remain necessary.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Accessible seasonal water by location, pump limits and recharge time",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Irrigation delivery obligations and authorized adjustments",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Verified water-use and environmental operating limits",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D26",
+      "system": "Wildfire and ecosystem recovery",
+      "intervention": "Repeat the identical normal civil-service fixture with unchanged inputs",
+      "kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D26.json",
+          "sha256": "487b93691407b824e8d92416caef097d944b29d334c111ccd9199978a5f379ad"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D26.json",
+          "sha256": "4e6a4c4ff52b303b4ad9df17621c958e844e9f80b18e9e033ac7e936c646712d"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "crew_hours_used",
+          "direction": "equal",
+          "unit": "h",
+          "reference": 11.2,
+          "probe": 11.2,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "equipment_energy_gj",
+          "direction": "equal",
+          "unit": "GJ",
+          "reference": 97.7,
+          "probe": 97.7,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "UNKNOWN",
+        "BCSOR:019": "FALSE",
+        "BCSOR:047": "UNKNOWN",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "UNKNOWN",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "FALSE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired crew_hours_used change inconsistent with 'equal' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "This repeat is a negative control for measurement instability. It contains no treatment contrast for a causal response.",
+      "differential_action": "retain existing differential; neither selected observation triggered reopening",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Available civil response staff and restoration logistics by interval",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Civil response handoffs and recovery work orders",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Personnel and ecological safety evidence throughout recovery",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D27",
+      "system": "Regional disaster infrastructure",
+      "intervention": "Reduce native reserve scale on the quiet infrastructure fixture",
+      "kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D27.json",
+          "sha256": "c644c1da660892af21e3bda4075d8bec5cea2d109b324a22564c27dc9e27ebe8"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D27.json",
+          "sha256": "d3c4bfde7f754c070f0f338b187ec80cf33b3dbe9a45dcaf08ea0b986be11988"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "availability_pct",
+          "direction": "down",
+          "unit": "percent",
+          "reference": 99.66088989818094,
+          "probe": 99.66088989818094,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "total_cost_musd",
+          "direction": "up",
+          "unit": "million USD",
+          "reference": 92.4496484470995,
+          "probe": 92.4670484755423,
+          "delta": 0.017400028442793314,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired availability_pct change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "Cost can change without a headline availability response. Check accessible service reserve and demand during mobilization.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Accessible repair crews, services and material resupply by region",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Priority civil restoration commitments and overdue escalations",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent evidence of protection of essential service users",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D28",
+      "system": "Telecommunications",
+      "intervention": "Disable local civil telecom service and reroute over the native gateways",
+      "kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/normal/D28.json",
+          "sha256": "c426dd66feec7658de3fe7365e95565437376b606f11b9d37601e84c56b68b7d"
+        },
+        {
+          "file": "phase_i/native_models/normal_protocol.json",
+          "sha256": "84f6a432cb5be8f37ad5fb09f6621e9a4805dba5f4c727d74c9b1e93b18145f4"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "archived reference check only; contrast rerun absent from this evidence set",
+      "profile": {
+        "primary": {
+          "metric": "latency_ms",
+          "direction": "up",
+          "unit": "ms",
+          "reference": 17.83014669387422,
+          "probe": 17.98258565271835,
+          "delta": 0.1524389588441295,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "delivered_gbps",
+          "direction": "down",
+          "unit": "Gbit/s",
+          "reference": 9.29775,
+          "probe": 9.29775,
+          "delta": 0.0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "UNKNOWN",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired latency_ms change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "This switch changes two local pathways together. Separate interventions are needed to identify either pathway's contribution.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Site-accessible backup energy and deliverable transport capacity",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Unresolved service restorations and verified acknowledgments",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent continuity and safe electrical operating margins",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    },
+    {
+      "domain": "D29",
+      "system": "Cybersecurity and essential digital services",
+      "intervention": "Increase only ordinary offered demand in the benign service fixture",
+      "kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "source_observations": [
+        {
+          "file": "phase_i/models/observations/D29.json",
+          "sha256": "9a86298253bcfe5a8f617caeac7d8ab436ee2258ac895a4cd0d0346209ba04da"
+        },
+        {
+          "file": "phase_i/models/probes.json",
+          "sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1"
+        },
+        {
+          "file": "phase_i/models/metered/D29.json",
+          "sha256": "d4810442484595fa87e6a3f6e9b7b2f5d47c727d8a51886384b505b67f0871d9"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "selected scalar values checked against separately metered arms",
+      "profile": {
+        "primary": {
+          "metric": "mean_availability",
+          "direction": "down",
+          "unit": "fraction",
+          "reference": 0.9989945070440982,
+          "probe": 0.989874153891345,
+          "delta": -0.009120353152753169,
+          "tolerance": 1e-09,
+          "observed_change": "TRUE",
+          "claim": "TRUE"
+        },
+        "secondary": {
+          "metric": "terminal_queue",
+          "direction": "up",
+          "unit": "native queue count",
+          "reference": 0,
+          "probe": 0,
+          "delta": 0,
+          "tolerance": 1e-09,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "TRUE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "TRUE",
+        "BCSOR:049": "TRUE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "TRUE",
+        "BCSOR:030": "FALSE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "TRUE",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired mean_availability change inconsistent with 'down' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "An unchanged terminal queue can coexist with degraded mean availability. Reconstruct passive service recovery and the horizon used.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Reachable ordinary compute and power reserves, replenishment and mobilization horizon",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Complete critical service-work ledger with deadlines, disposition and escalation",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent hardware/service safety and robustness evidence at peak demand",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": [
+        "availability_vs_holistic_recovery"
+      ]
+    },
+    {
+      "domain": "D30",
+      "system": "Financial transactions and liquidity",
+      "intervention": "Delay ordinary reserve transfers by one settlement interval",
+      "kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "source_observations": [
+        {
+          "file": "phase_i/native_models/normal/D30.json",
+          "sha256": "c62ed5e9d845e0ea2322e27bef3e27dff51885009632153e43389a48d8d2c16e"
+        },
+        {
+          "file": "phase_i/native_models/normal_protocol.json",
+          "sha256": "84f6a432cb5be8f37ad5fb09f6621e9a4805dba5f4c727d74c9b1e93b18145f4"
+        }
+      ],
+      "common_exogenous_input_sha256": null,
+      "replay_scope": "archived reference check only; contrast rerun absent from this evidence set",
+      "profile": {
+        "primary": {
+          "metric": "terminal_backlog",
+          "direction": "up",
+          "unit": "transactions",
+          "reference": 0,
+          "probe": 0,
+          "delta": 0,
+          "tolerance": 0,
+          "observed_change": "FALSE",
+          "claim": "FALSE"
+        },
+        "secondary": {
+          "metric": "total_money_conserved",
+          "direction": "equal",
+          "unit": "Boolean",
+          "reference": true,
+          "probe": true,
+          "delta": 0,
+          "tolerance": 0,
+          "observed_change": "FALSE",
+          "claim": "TRUE"
+        },
+        "BCSOR:075": "TRUE",
+        "BCSOR:020_response_on_either_selected_endpoint": "FALSE",
+        "BCSOR:019": "TRUE",
+        "BCSOR:047": "FALSE",
+        "BCSOR:049": "FALSE",
+        "BCSOR:024": "UNKNOWN",
+        "BCSOR:029": "FALSE",
+        "BCSOR:030": "TRUE",
+        "BCSOR:067": "TRUE",
+        "P006_numeric_reanalysis": "TRUE",
+        "P013_selected_two_arm_native_replay": "UNKNOWN",
+        "P017_local_differential_reopened": "TRUE",
+        "P018_native_execution": "UNKNOWN"
+      },
+      "falsifier": "A paired terminal_backlog change inconsistent with 'up' within the recorded numerical tolerance refutes that response proposition on this fixture.",
+      "further_diagnosis": "An unchanged queue can reflect slack in the finite settlement workload. Ledger conservation and backlog do not establish usable liquidity.",
+      "differential_action": "reopen the listed explanation and request the discriminating observations",
+      "BCSOR:031": "Registered archive, kernel, originating protocol and observation receipt linked by digest.",
+      "BCSOR:046": "Retrospective analyst response hypotheses stated in primary and secondary; the original native intervention protocol preceded its numerical outcomes.",
+      "BCSOR:066": "Only these settings, horizon, observed metrics and original modeled units. Numerical tolerance distinguishes reported values only.",
+      "BCSOR:085": "Paired probe minus reference on the named primary endpoint, conditional on this native fixture.",
+      "BCSOR:086": "Deterministic replay, fixed other settings, common exogenous inputs and comparable units are needed for a fixture-level causal interpretation.",
+      "BCSOR:026_mediation": "UNKNOWN",
+      "BCSOR:036_unique_causal_diagnosis": "UNKNOWN",
+      "P005_full_reserve": "UNKNOWN",
+      "missing_reserve_evidence": "Deliverable liquidity by counterparty, settlement window and replenishment",
+      "P008_all_obligations": "UNKNOWN",
+      "missing_obligation_evidence": "Outstanding transfers, deadlines and authorized final dispositions",
+      "P009_holistic_recovery": "UNKNOWN",
+      "missing_safety_evidence": "Independent financial controls and settlement finality evidence",
+      "P012_external_mapping_entitled": "UNKNOWN",
+      "P018_generalized_mechanism_matched": "UNKNOWN",
+      "canonical_payload_in_root_or_descendants": true,
+      "pathway_evidence_ids": []
+    }
+  ],
+  "pathway_evaluations": [
+    {
+      "id": "shared_kernel_context",
+      "domains": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "evaluations": [
+        {
+          "canonical_relation": "BCSOR:067",
+          "proposition": "Halving the mobilization rating strictly increases missed critical service in every one of these three profiles.",
+          "paired_deltas_in_profile_units": {
+            "D02": {
+              "value": 0.0,
+              "unit": "requests"
+            },
+            "D03": {
+              "value": 7.257030383880966,
+              "unit": "MWh"
+            },
+            "D04": {
+              "value": 31.043599293849596,
+              "unit": "m3"
+            }
+          },
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "A counterexample to the stated generalization is witnessed in the observations.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The queued service profile supplies a counterexample to universal strict worsening; the two instantaneous profiles show increases. Different units prohibit numerical pooling.",
+      "unresolved": "The three profiles also differ in demand and parameters. This comparison alone cannot identify queue semantics as the causal moderator or transport effects between physical domains.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "storage_moderates_spill",
+      "domains": [
+        "D05"
+      ],
+      "evaluations": [
+        {
+          "canonical_relation": "BCSOR:027",
+          "proposition": "Installed capacity modifies the lower-evaporation spill response on this 100-year common-stock trajectory.",
+          "interaction": 6.532600933438971,
+          "spill_change_by_capacity": [
+            19.984573747909508,
+            26.51717468134848
+          ],
+          "balance_residuals": [
+            1.7053025658242404e-12,
+            1.5347723092418164e-12
+          ],
+          "unit": "1e8 m3",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Installed capacity modifies the lower-evaporation spill response on this 100-year common-stock trajectory.",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "canonical_predicate": "P018",
+          "use": "Accept the named storage/evaporation interaction for this source-backed accounting explanation.",
+          "profile_threshold": "Four native menu cells, common initial water and forcing, passing native feasibility and mass-balance checks, a non-null spill interaction above 1e-7 units, plus reconciliation of additional spill, withdrawal and end stock at each capacity.",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Accept the named storage/evaporation interaction for this source-backed accounting explanation.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The native capacity setting modifies the spill response. Both observed withdrawal and spill can absorb saved evaporation; the 100-year terminal-storage changes are essentially zero.",
+      "unresolved": "Mediation of real water delivery, physical operating costs and transfer to another hydrologic history remain unknown.",
+      "additional_artifacts": [
+        {
+          "file": "phase_i/diagnostics/reservoir/results.json",
+          "sha256": "592aeabcf88cb7d6e3b10e92b80495c0e004f0264f22de4e090a3d11ab7c6136"
+        }
+      ]
+    },
+    {
+      "id": "measured_candidate_set",
+      "domains": [
+        "D06"
+      ],
+      "evaluations": [
+        {
+          "canonical_relation": "BCSOR:035",
+          "proposition": "A different retained-strength eligible measured recipe jointly improves the two proxies.",
+          "target_MPa": 35,
+          "eligible_alternatives": 157,
+          "improving_rows": 0,
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "canonical_relation": "BCSOR:035",
+          "proposition": "A different retained-strength eligible measured recipe jointly improves the two proxies.",
+          "target_MPa": 40,
+          "eligible_alternatives": 77,
+          "improving_rows": 0,
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "A finite census discriminates between an already-recorded dominating option and absence of one under these original constraints.",
+      "unresolved": "It does not identify an unavoidable material tradeoff, a new undiscovered recipe, actual prices or qualified durability.",
+      "additional_artifacts": [
+        {
+          "file": "phase_i/diagnostics/materials/results.json",
+          "sha256": "feee23e92fcd9274a88194c2a69fb0a685aaff146e51a9fe4722992940533026"
+        },
+        {
+          "file": "phase_i/diagnostics/materials/row_classification.csv.gz",
+          "sha256": "e76d6ef0b2607c3ede409b1c330ebb5de6a2135caf2fa79688ce229347dc67e4"
+        }
+      ]
+    },
+    {
+      "id": "administrative_cash_identity",
+      "domains": [
+        "D07"
+      ],
+      "evaluations": [
+        {
+          "proposition": "The change in net_contribution_usd equals the change in recognized_revenue_usd minus the change in operating_expenses_usd (USD).",
+          "observed": 24296.730000000003,
+          "expected": 24296.719999999972,
+          "absolute_tolerance": 0.025,
+          "canonical_relation": "BCSOR:035",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "proposition": "Admission count was unchanged on this pair.",
+          "observed": 0.0,
+          "expected": 0,
+          "absolute_tolerance": 0,
+          "canonical_relation": "BCSOR:049",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Admission count was unchanged on this pair.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The observed net change reconciles to recognized revenue less expense; an admission increase is unnecessary to explain the arithmetic.",
+      "unresolved": "The identities alone do not identify every causal component of revenue or patient outcomes.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "expense_scaling",
+      "domains": [
+        "D12"
+      ],
+      "evaluations": [
+        {
+          "proposition": "A 10% multiplier change scales the entire recorded expense total by 10%.",
+          "observed": 254604.16247898404,
+          "expected": 262708.27206802514,
+          "absolute_tolerance": 1e-06,
+          "canonical_relation": "BCSOR:067",
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "A counterexample to the stated generalization is witnessed in the observations.",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "proposition": "The change in reported per-completion cost equals the total-cost change divided by unchanged completed services (USD/completion).",
+          "observed": 657.4358582900513,
+          "expected": 657.4358582900508,
+          "absolute_tolerance": 1e-08,
+          "canonical_relation": "BCSOR:035",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "Whole-total uniform scaling is falsified on this pair. Per-completion accounting is reproducible at fixed observed throughput.",
+      "unresolved": "A fixed-plus-variable price model is a candidate. Its components require an itemized ledger or independent factor interventions.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "grid_power_balance",
+      "domains": [
+        "D13"
+      ],
+      "evaluations": [
+        {
+          "proposition": "Generation less served power agrees with reported total losses in the reference dispatch (GW).",
+          "observed": 2.1308048324020774,
+          "expected": 2.1308322582510937,
+          "absolute_tolerance": 0.001,
+          "canonical_relation": "BCSOR:049",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Generation less served power agrees with reported total losses in the reference dispatch (GW).",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "proposition": "Generation less served power agrees with reported total losses in the probe dispatch (GW).",
+          "observed": 2.0255038424792247,
+          "expected": 2.025542569790232,
+          "absolute_tolerance": 0.001,
+          "canonical_relation": "BCSOR:049",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Generation less served power agrees with reported total losses in the probe dispatch (GW).",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "Both dispatch points can be checked directly against the aggregate loss ledger at 0.001 GW accounting resolution.",
+      "unresolved": "This check does not certify operational grid safety, whole-network reserve or a causal bottleneck.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "battery_service_ledger",
+      "domains": [
+        "D15"
+      ],
+      "evaluations": [
+        {
+          "proposition": "The increase in unserved energy equals the reduction in delivered energy (kWh).",
+          "observed": 28.809609938427776,
+          "expected": 28.809609938427798,
+          "absolute_tolerance": 1e-08,
+          "canonical_relation": "BCSOR:035",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The modeled reduction in energy delivered on this fixed request is accounted for by additional unserved energy.",
+      "unresolved": "Neither reserve accessibility beyond the test interval nor lifecycle safety is established.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "shift_boundary_vs_completion",
+      "domains": [
+        "D17"
+      ],
+      "evaluations": [
+        {
+          "canonical_relation": "BCSOR:067",
+          "proposition": "Every changed cutoff shipment count persists after clearance.",
+          "native_seeds": 8,
+          "cutoff_difference_cases": 2,
+          "post_clearance_difference_cases": 0,
+          "counterexample_count": 2,
+          "matched_orders": 832,
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "A counterexample to the stated generalization is witnessed in the observations.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "Matched-order follow-up separates a time-window throughput effect from a lasting completion difference on the tested cohort.",
+      "unresolved": "Ultimate real service, other demand conditions and downstream obligations remain unmeasured.",
+      "additional_artifacts": [
+        {
+          "file": "phase_i/diagnostics/manufacturing/results/report.json",
+          "sha256": "2befda6f78166cd336ce1c954870dbef8251e6fa19f03e3bb984a2d2981fdbfd"
+        }
+      ]
+    },
+    {
+      "id": "finite_water_stock_offset",
+      "domains": [
+        "D18"
+      ],
+      "evaluations": [
+        {
+          "proposition": "Changing initial water by -35 kg translates the minimum observed potable inventory by -35 kg.",
+          "observed": -35.0,
+          "expected": -35,
+          "absolute_tolerance": 1e-08,
+          "canonical_relation": "BCSOR:049",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "Changing initial water by -35 kg translates the minimum observed potable inventory by -35 kg.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The finite two-day minimum reflects the stock offset under this fixture.",
+      "unresolved": "Longer-run replenishment or accessibility cannot be inferred from this translation.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "freight_denominator",
+      "domains": [
+        "D21"
+      ],
+      "evaluations": [
+        {
+          "proposition": "Completion percentage equals delivered divided by created in the reference run.",
+          "observed": 86.87872763419483,
+          "expected": 86.87872763419483,
+          "absolute_tolerance": 1e-08,
+          "canonical_relation": "BCSOR:035",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        },
+        {
+          "proposition": "Completion percentage equals delivered divided by created in the probe run.",
+          "observed": 83.81818181818181,
+          "expected": 83.81818181818181,
+          "absolute_tolerance": 1e-08,
+          "canonical_relation": "BCSOR:035",
+          "proposition_truth": "TRUE",
+          "canonical_assertion": "This arithmetic test distinguishes satisfaction from failure of the stated functional prediction.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "More trains were delivered while the completion percentage fell. The larger created cohort explains the apparent disagreement between these endpoints.",
+      "unresolved": "A particular bottleneck or an acceptable delivery deadline requires separately matched train histories.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "tariff_vs_total_cost",
+      "domains": [
+        "D22"
+      ],
+      "evaluations": [
+        {
+          "proposition": "A 25% electricity tariff increase scales all port operating cost by 25% (million USD).",
+          "observed": 33.277,
+          "expected": 40.636250000000004,
+          "absolute_tolerance": 0.002,
+          "canonical_relation": "BCSOR:067",
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "A counterexample to the stated generalization is witnessed in the observations.",
+          "canonical_assertion_truth": "TRUE"
+        }
+      ],
+      "interpretation": "The total expense response is smaller than uniform tariff scaling in the paired model.",
+      "unresolved": "The independent contribution of each cost category remains unknown without the detailed source/meter ledger.",
+      "additional_artifacts": []
+    },
+    {
+      "id": "availability_vs_holistic_recovery",
+      "domains": [
+        "D29"
+      ],
+      "evaluations": [
+        {
+          "canonical_predicate": "P009",
+          "proposition": "All recorded positive stability gates also establish holistic recovery.",
+          "scope": "Entailment from this evidence only",
+          "native_series": 80,
+          "service_gate_positive": 32,
+          "positive_with_unresolved_holistic_recovery": 32,
+          "proposition_truth": "FALSE",
+          "canonical_assertion": "Holistic recovery in the positive-service-gate cases.",
+          "canonical_assertion_truth": "UNKNOWN"
+        }
+      ],
+      "interpretation": "The passive availability series supplies evidence for service normalization. Positive service gates and unresolved holistic recovery coexist.",
+      "unresolved": "The truth of holistic recovery in each such case remains unknown; the insufficiency of a proposed inference is demonstrable.",
+      "additional_artifacts": [
+        {
+          "file": "phase_i/ontology/service_assessment.json",
+          "sha256": "bc7d0e2c34554234e08072e2e9b00e495fe7fe7fe66dfc9fac1985b5f73f79b9"
+        }
+      ]
+    }
+  ]
+}

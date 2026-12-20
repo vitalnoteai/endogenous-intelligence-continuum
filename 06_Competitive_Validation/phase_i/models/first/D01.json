@@ -1,0 +1,24 @@
+{
+  "arms": [],
+  "definition": [
+    "Offline arithmetic routing",
+    "Calculate 6*7 and 6*8 with external inference disabled; verify the arithmetic answer."
+  ],
+  "diagnostic_redaction": "Ephemeral host paths omitted. A later run closed collected database connections before cleanup.",
+  "domain": "D01",
+  "failures": [
+    {
+      "arm": "reference",
+      "error": "PermissionError: [WinError 32] The temporary fixture.sqlite file was still in use during removal of the isolated run directory."
+    },
+    {
+      "arm": "probe",
+      "error": "PermissionError: [WinError 32] The temporary fixture.sqlite file was still in use during removal of the isolated run directory."
+    }
+  ],
+  "inner_archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+  "kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+  "probe_minus_reference": {},
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

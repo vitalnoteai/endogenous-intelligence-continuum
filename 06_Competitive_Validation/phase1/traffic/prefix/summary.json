@@ -1,0 +1,70 @@
+{
+  "stock_sha256": "66090958b38b3eb9f94876ed02e12bf2191d7d6fbe0043a16722b3d6960bfa0b",
+  "audit_sha256": "c3477b3deb1c97fbfb2d14b34fff426a55920c79eb91d398353e169b77a85d6d",
+  "scope": "Fresh paired prefix evaluations. Records action parity separately from sensor and physical-state parity.",
+  "parity": {
+    "FIXED": {
+      "seed": 2041,
+      "seconds": 1500,
+      "decisions": 300,
+      "matching_actions": 300,
+      "matching_phase_indices": 300,
+      "matching_observations": 181,
+      "matching_displayed_lamps": 1500,
+      "matching_complete_seconds": 825,
+      "native_action_histogram": {
+        "0": 22,
+        "1": 22,
+        "2": 88,
+        "3": 22,
+        "4": 22,
+        "5": 22,
+        "6": 82,
+        "7": 20
+      },
+      "first_physical_difference": {
+        "time_s": 25637,
+        "native": {
+          "seed": 2041,
+          "arm": "FIXED",
+          "time_s": 25637,
+          "departed": 291,
+          "arrived": 218,
+          "on_road": 73,
+          "halted": 28,
+          "teleport_starts": 0,
+          "teleport_ends": 0,
+          "displayed_state": "GGGGGrrrrrsrrrrrrrrr"
+        },
+        "direct": {
+          "seed": 2041,
+          "arm": "FIXED",
+          "time_s": 25637,
+          "departed": 291,
+          "arrived": 219,
+          "on_road": 72,
+          "halted": 28,
+          "teleport_starts": 0,
+          "teleport_ends": 0,
+          "displayed_state": "GGGGGrrrrrsrrrrrrrrr"
+        }
+      }
+    },
+    "MAXPRESSURE": {
+      "seed": 2041,
+      "seconds": 1500,
+      "decisions": 300,
+      "matching_actions": 300,
+      "matching_phase_indices": 300,
+      "matching_observations": 300,
+      "matching_displayed_lamps": 1500,
+      "matching_complete_seconds": 1500,
+      "native_action_histogram": {
+        "0": 290,
+        "4": 8,
+        "5": 2
+      },
+      "first_physical_difference": null
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "release_url": "https://files.pythonhosted.org/packages/16/8d/767fd03f644ef58781f466c9c2665dd0b4fd92cb9bd122eada927f31a61d/bsm2_python-0.0.16-py3-none-any.whl",
+  "wheel_sha256": "7e1900798caf0d3aed4acfdf81f2d5ea5e696179525e3adc460a82fa5d24f393",
+  "installed_python_sources_verified": 67,
+  "python_inventory_sha256": "1ad429f8742ea8eeb91034b7769b0ec1fb48bc951bd080e28ca14208888a90b1",
+  "other_staged_wheels": {
+    "llvmlite": {
+      "filename": "llvmlite-0.50.0-cp314-cp314-win_amd64.whl",
+      "sha256": "7ae211012c6849528a5f7cd17a78d8b2421a2813c7b4184d6c0b2ffa89a7d296"
+    },
+    "numba": {
+      "filename": "numba-0.68.1-cp314-cp314-win_amd64.whl",
+      "sha256": "5d4bd6ff1923d0b32a2208eaf3e1940f4548a13fdba8bd1ee7893b8f4b8f55f8"
+    },
+    "control": {
+      "filename": "control-0.10.2-py3-none-any.whl",
+      "sha256": "8f7b5c58f5ccd761a6c070e3dedceca4c53c7a9cf105fcc22caba7a67f99025a"
+    },
+    "bsm2-python": {
+      "filename": "bsm2_python-0.0.16-py3-none-any.whl",
+      "sha256": "7e1900798caf0d3aed4acfdf81f2d5ea5e696179525e3adc460a82fa5d24f393"
+    }
+  },
+  "dry_sha256": "1d6c85865f7e2a030c91a546c79458aec7c7e8bb06d9c28cccd8ead329cf26e2",
+  "noise_sha256": "6968e057bbc2e6f71e1fe50d930f574050a234c239cba25a7b48aa4dba9de99b"
+}

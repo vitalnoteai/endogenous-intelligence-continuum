@@ -1,0 +1,52 @@
+{
+  "domain_id": "D24",
+  "scope": "External BSM1 reference execution in its own plant and influent.",
+  "source": "https://pypi.org/project/bsm2-python/0.0.16/",
+  "wheel_sha256": "7e1900798caf0d3aed4acfdf81f2d5ea5e696179525e3adc460a82fa5d24f393",
+  "input_hashes": {
+    "dryinfluent.csv": "1d6c85865f7e2a030c91a546c79458aec7c7e8bb06d9c28cccd8ead329cf26e2",
+    "sensornoise.csv": "6968e057bbc2e6f71e1fe50d930f574050a234c239cba25a7b48aa4dba9de99b"
+  },
+  "initial_conditions": "Packaged defaults, 100 constant-load days without sensor noise, 14 dry-weather days with noise, then 14 dry-weather test days with noise. Continuous plant/controller states.",
+  "evaluation_window_days": [
+    121,
+    128
+  ],
+  "warmup_days": 114,
+  "data_rows_before_padding": 2689,
+  "time_step_minutes": 1,
+  "independent_influent_traces": 1,
+  "scope_peak_sustainable_capacity": false,
+  "workload_matched_to_native_D24": false,
+  "csv_sha256": "b7e39d3d478945f0f86cd34d7ecf460e62923d56266062ab31034f3f830bd85e",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "bsm2-python": "0.0.16",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "control": "0.10.2",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.1"
+  },
+  "sample_interval_minutes": 15,
+  "repeated_dry_weather_trace_rows": 1344,
+  "total_simulated_minutes_per_arm": 184320,
+  "elapsed_wall_seconds": 364.441,
+  "iwa_report": "https://iwa-mia.org/wp-content/uploads/2018/01/BSM_TG_Tech_Report_no_1_BSM1_General_Description.pdf",
+  "deviations": [
+    "Upstream BSM1CL uses one noise column for both sensors. The IWA reference uses distinct columns.",
+    "The upstream sensor and actuator models stay active during noiseless stabilization. The published MATLAB example uses ideal devices and 150 days.",
+    "Daily metrics use upstream post-step outputs on the 15-minute grid."
+  ],
+  "test_days_7_to_14": {
+    "feedback_iwa_aeration": {
+      "mean_eqi_kg_pollution_units_per_day": 6196.763382904125,
+      "total_ammonia_violation_minutes": 2025,
+      "pumping_aeration_mixing_kwh_per_m3_effluent": 0.22932347016271096
+    }
+  },
+  "reactor_3_and_4_feedback_kla_per_day": 240
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Paired finite normal historical software runs. One factor per domain, all original kernels. No optimizer or superiority decision.",
+  "seed": 314159,
+  "D13": {"reference":"Native homeostatic grid, routine dispatch at hour 0, load multiplier 1.00.", "contrast":"Set native load_multiplier to 1.05.", "primary":"Load served GW and unmet energy; report native solver feasibility."},
+  "D14": {"reference":"Native Architecture defaults, seeded 24-step scenario with faults disabled.", "contrast":"Increase only the scenario dry-bulb ambient temperature vector by 2 degrees C; preserve wet-bulb and all demand and event inputs.", "primary":"Service and cooling energy/thermal response at this finite workload."},
+  "D15": {"reference":"Native modern four-rack reference, normal 24-hour cycle at 0.25-hour integration steps.", "contrast":"Increase the nominal protected state-of-charge reserve fraction from 0 to 0.10.", "primary":"Delivered and unmet kWh, minimum state of charge and peak temperature."},
+  "D16": {"reference":"All historical design genes set to 0.5, 120 normal-only days, score from day 45.", "contrast":"Remove exactly one installed EUV process tool with its original per-tool capacity, energy and capital price. Keep recipe and all other classes fixed.", "primary":"Good wafers per scored day, energy per good wafer, WIP and modeled cost."},
+  "D17": {"reference":"First native reference layout and strategy, normal 480-minute shift, existing fleet of three mobile carriers.", "contrast":"Remove one carrier, using two with identical starting state and native dispatch.", "primary":"Good shipments, arrivals, energy and mobile carrier distance."},
+  "D18": {"reference":"Last native architecture, nominal two-day life-support run with the source's 350 kg starting water.", "contrast":"Set the starting water mass to 315 kg for the same architecture, seed and two-day horizon.", "primary":"Water reserve and mass conservation, service and simulated end state."}
+}

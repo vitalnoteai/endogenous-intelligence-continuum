@@ -1,0 +1,31 @@
+{
+  "domain": "D19",
+  "function": "simulate",
+  "kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "count.flight_missed": 5870,
+    "count.mobile_relocations": 123,
+    "fixed_labor": 9918720.0,
+    "operating": 59279186.0,
+    "parts_cost": 9332000.0,
+    "transport_cost": 65726.0
+  },
+  "reference": {
+    "count.flight_missed": 5497,
+    "count.mobile_relocations": 169,
+    "fixed_labor": 9918720.0,
+    "operating": 58531737.0,
+    "parts_cost": 11088000.0,
+    "transport_cost": 81197.0
+  },
+  "units": {
+    "count.flight_missed": "flights",
+    "count.mobile_relocations": "relocations",
+    "fixed_labor": "USD",
+    "operating": "USD",
+    "parts_cost": "USD",
+    "transport_cost": "USD"
+  }
+}

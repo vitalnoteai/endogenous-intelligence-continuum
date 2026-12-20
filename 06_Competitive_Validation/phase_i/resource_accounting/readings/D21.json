@@ -1,0 +1,34 @@
+{
+  "domain": "D21",
+  "function": "simulate",
+  "kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "amortized": 33136219.178082194,
+    "capital": 37796000000.0,
+    "cost_backlog": 18360.0,
+    "cost_fuel": 55783226.32598101,
+    "cost_labor": 2815479.8599999934,
+    "cost_maintenance": 180000.0,
+    "operating": 91933285.3640632
+  },
+  "reference": {
+    "amortized": 33136219.178082194,
+    "capital": 37796000000.0,
+    "cost_backlog": 8670.0,
+    "cost_fuel": 51399362.729719445,
+    "cost_labor": 2588603.199999991,
+    "cost_maintenance": 180000.0,
+    "operating": 87312855.10780163
+  },
+  "units": {
+    "amortized": "USD",
+    "capital": "USD",
+    "cost_backlog": "USD",
+    "cost_fuel": "USD",
+    "cost_labor": "USD",
+    "cost_maintenance": "USD",
+    "operating": "USD"
+  }
+}

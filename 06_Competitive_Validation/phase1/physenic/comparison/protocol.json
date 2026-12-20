@@ -1,0 +1,16 @@
+{
+  "scope": "Phase 1 model-family comparison in the Physenic synthetic structural-discovery fixture. No domain-level superiority claim.",
+  "archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+  "calibration_null_seeds_inclusive": [771041, 771056],
+  "evaluation_seeds_inclusive": [883021, 883052],
+  "evaluation_conditions_per_seed": ["hidden_edge", "no_hidden_edge"],
+  "fixture": "Use the original trial generator and its 12 observations. Record the baseline inferred graph and transcript at the original discovery call, before either estimator acts. Each estimator receives identical observations and known baseline graph. Exclude the physical graph, seed, hidden label, true pair and original decision from reference-estimator inputs.",
+  "incumbent": "Run the unmodified discovery routine under its original decision rule.",
+  "reference": "Enumerate each ordered pair of distinct modeled nodes lacking that directed edge in the baseline inferred graph, with strengths 0.1 through 0.8 at increments of 0.1. Use the released forward predictor with that one additional edge. Minimize the sum of squared residuals across all twelve observations and all observed node margins. Break exact ties by ascending source name, target name and strength.",
+  "score": "Score equals (baseline residual sum of squares minus best candidate residual sum of squares) divided by baseline residual sum of squares. Use zero when the baseline sum equals zero or when the candidate set is empty.",
+  "calibration": "Fit only the abstention threshold. Set it to the larger of zero and the largest score across the 16 calibration null seeds. Predict the winning edge on evaluation cases only if the score strictly exceeds this threshold. Never reset the threshold using evaluation labels or decisions.",
+  "primary": "A hidden-edge case is correct only when the predicted ordered pair equals the generator's labeled pair. A no-hidden-edge case is correct only on abstention. Report accuracy over all 64 cases and reference-minus-incumbent percentage-point difference. Keep all seeds including unidentifiable and mistaken cases.",
+  "secondary": ["exact hidden-pair identification count out of 32", "false promotions out of 32 no-edge cases", "candidates and forward-predictor work for reference", "wrong-pair promotions and missed hidden edges"],
+  "uncertainty": "Descriptive percentile bootstrap over 32 seed clusters, retaining both cases within each cluster. Use 10000 resamples, random.Random(18537), 2.5th and 97.5th percentiles with linear interpolation. No whole-product acceptance test or post-hoc margin.",
+  "evidence": "Preserve per-case decisions, labels separately in the scoring record, transcript digest, calibration outcomes, source identity, runner identity and all failures. Confirm exact deterministic replay in a second process."
+}

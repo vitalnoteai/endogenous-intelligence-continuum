@@ -1,0 +1,31 @@
+{
+  "id": "D05-CARRYOVER-AND-PROCESS-FRONTIER-1",
+  "stage": "Phase I physical feasibility and model cost bounds",
+  "origin": "The publicly recorded matched firm-service diagnosis identified the 1968–1970 terminal cut. This follow-up deliberately uses that finding. It is a known-panel mechanism test, with no blind or population claim.",
+  "inputs_from": "../d05_nile",
+  "prior_sha256": {
+    "prepare.py": "5a0ccfdb6191c2cc6617260c90333c1f8d79aa5493f1b70a0c75ebacdde03f39",
+    "inputs.json": "a8a15c82607a6bdb45cf49f54e7089e5844491748a3bd0f5ffeaff8cc35a9246",
+    "protocol.json": "64b07d1865cd71e76a0f1af10ebd3f6a9d679c3de88a23cfc5b505a0005c362d",
+    "study.py": "414206eae4c95cdd360368b9e4daea4e12342f7fb7fbc06392bd1a8f2f799d3b",
+    "hydrology.py": "0368d75277550058c7661fd7fa9cf018549be901bf9f2d1e2e857605877b9798",
+    "runs.json.gz": "f2d2c7e9de749e9eaf8fb2f4be1d1685943c334a4e41993a89af955d3b85ad7b"
+  },
+  "fixed_conditions": "Same three century-long conditions, yearly inflows, quality schedules, service volumes 700/90/150, zero initial backlog and reclaimed stock, zero reserve setting, mandatory overflow, quality rule and retained terminal inventory as D05-NILE-FIRM-SERVICE-1. Study additions to the installed design. Existing repair, storage, reuse capacity, capture, gravity and quality capabilities are retained or increased. The evaporation and process input factors may decrease. No sale or retirement of installed equipment to fund new spending. Cost ceiling 8 against existing 6.4 normalized units. Larger storage must restore its own initial 75 percent fill.",
+  "questions": [
+    "First test x=0 throughout. Is any qualifying no-extra-water upgrade possible with 1.6 additional normalized capital units under these restrictions?",
+    "How much can timing, instant reuse and reducing raw water per unit of delivered service reduce the remaining requirement? Report the exact minimum annual addition within this bounded design family if tight.",
+    "At what theoretical incremental process price would the model admit a no-extra-water physical witness? Require 100 percent service and the original quality and inventory constraints in all years."
+  ],
+  "preregistered_probe": "Spend 4/3 units reducing the flexible intensity factor to its lower limit 1/2. Put the remaining 4/15 units into the human-service intensity factor, giving 49/50. Keep all other design fields as published. Evaluate through unmodified native simulate at x=0, and at the smallest integral x and its predecessor by the same 0..2048 bracketing algorithm. Keep all annual traces. Threshold probes above zero measure missing water and never qualify as a no-extra-water success.",
+  "comparison": "Use exact rational arithmetic. For each scenario, establish the maximum possible improvement in the original binding 1968–1970 storage cut per incremental model cost, covering process intensity, both repair channels, recovery and capture, storage, cover, gravity and quality. Include changed evaporation acting on enlarged storage. Bound over the enlarged interval of zero through four incremental units to cover the theoretical process-price threshold. This mathematical extension grants no permission to evaluate an over-budget native design. Check the maximizing candidate's actual reuse saturation and all 100 annual inequalities before reporting a tight result. Any unresolved lower/upper gap remains an interval.",
+  "timing_controls": [
+    "For the original process, allow lossless unlimited storage, unrestricted timing before deadlines and original qualified one-year reuse. Compute the minimum annual added water using every prefix and the endpoint constraint. Also report the century-wide missing water accounting for starting and ending stock.",
+    "Keep original 500 storage and bound even free, instantaneous service of the entire flexible obligation combined with zero evaporation. This optimistic relaxation exceeds the original recovery technology and preserves all delivered obligations. It is a lower bound only.",
+    "With the fixed incremental process probe, also test zero evaporation with unlimited storage for the original reuse schedule. Quantify whether a sufficiently large carryover facility could close the remaining water gap and, if possible, derive its minimum total capacity at the original absolute start and end of 375 with zero new source. The facility is a physical relaxation, outside the installed budget and distinct from the native 75 percent initial fill rule."
+  ],
+  "price_threshold": "If supported by the proof, derive the minimum incremental cost of fully closing the 1968–1970 constraint via native process coefficients up to four incremental units. Report the break-even common multiplier on incremental process costs at the 1.6-unit headroom, verify an exact full-horizon physical witness, and retain any unclosed gap. This is an engineering requirement under modeled costs. No implied commercial financing or production implementation.",
+  "qualification": "Only zero added water qualifies as a no-extra-water result. Any positive exact shortfall refutes it. Use the original 1e-7 volume and 1e-6 balance tolerances solely for tracing native floating arithmetic. Report separate actual native service failures, treatment and pumping energy, model cost, leakage, evaporation, spill, inventory, eligible recovery and any residual nominal, permanent-outage or temporary-outage shortfall. An intervention is exploratory if it requires a changed parameter or ideal technology.",
+  "resources": "Same authenticated archive, Windows Python and libraries, one CPU, one thread, 2 GiB process memory, 60 seconds per native condition. The exact offline proof uses Python integer and Fraction arithmetic.",
+  "whole_system_accepted": false
+}

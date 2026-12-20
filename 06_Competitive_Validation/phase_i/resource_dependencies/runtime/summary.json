@@ -1,0 +1,7590 @@
+{
+  "python": "3.14.3",
+  "instruction_payload_sha256": "44306de3de2a93cb3429a1cc719e81f3f4162c7637a31ecb5bf358d5f28415cb",
+  "dependency_payload_sha256": "47391f499998652a8277930a9cdba30f973c72bb0abfffcf8277ecbe88f95f27",
+  "domain_meter_bindings": 194,
+  "bindings_with_indexed_read_spans": 149,
+  "bindings_with_read_span_positions_in_each_arm": 147,
+  "domains_with_distinct_position_sets": [
+    "D09",
+    "D10",
+    "D15",
+    "D28",
+    "D30"
+  ],
+  "domains": [
+    {
+      "domain": "D01",
+      "reference_positions": 153,
+      "probe_positions": 153,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "len:trace.actions": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 314,
+          "slice_spans_with_positions_in_both": 135,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "trace.state_projection.action_budget_initial": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 318,
+          "slice_spans_with_positions_in_both": 139,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "trace.state_projection.remaining_action_budget": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 314,
+          "slice_spans_with_positions_in_both": 135,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D02",
+      "reference_positions": 257,
+      "probe_positions": 257,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "len:demands": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.capacity": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.charge_eff": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.mobilize_cap": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.reserve_cap": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D03",
+      "reference_positions": 271,
+      "probe_positions": 271,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "len:demands": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.capacity": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.charge_eff": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.mobilize_cap": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.reserve_cap": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D04",
+      "reference_positions": 271,
+      "probe_positions": 271,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "len:demands": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.capacity": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.charge_eff": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.mobilize_cap": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "p.reserve_cap": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 44,
+          "slice_spans_with_positions_in_both": 33,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D05",
+      "reference_positions": 139,
+      "probe_positions": 139,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "design.cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 43,
+          "slice_spans_with_positions_in_both": 28,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "design.storage_plus": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 43,
+          "slice_spans_with_positions_in_both": 28,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.K0": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "len:flows": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "sum:flows": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D06",
+      "reference_positions": 155,
+      "probe_positions": 155,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "out.ingredient_inputs_kg_m3.cement_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.coarse_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.fine_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.flyash_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.slag_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.superplasticizer_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.ingredient_inputs_kg_m3.water_kg_m3": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 121,
+          "slice_spans_with_positions_in_both": 96,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D07",
+      "reference_positions": 1147,
+      "probe_positions": 1147,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "out.billed_revenue_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.irrecoverable_denial_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.operating_expenses_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.other_collection_loss_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.overtime_hours": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.recognized_revenue_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.unrealized_supported_documentation_usd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1062,
+          "slice_spans_with_positions_in_both": 987,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D08",
+      "reference_positions": 625,
+      "probe_positions": 625,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "annual": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 116,
+          "slice_spans_with_positions_in_both": 108,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "capital": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 49,
+          "slice_spans_with_positions_in_both": 44,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost.base_dispatch_usd": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 31,
+          "slice_spans_with_positions_in_both": 26,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost.integrated_control_plane_usd": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 31,
+          "slice_spans_with_positions_in_both": 26,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "hours": {
+          "indexed_read_spans": 5,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 21,
+          "slice_spans_with_positions_in_both": 16,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "maint": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 45,
+          "slice_spans_with_positions_in_both": 40,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "motor": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 45,
+          "slice_spans_with_positions_in_both": 40,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "payroll": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 47,
+          "slice_spans_with_positions_in_both": 42,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "spent_km": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 23,
+          "slice_spans_with_positions_in_both": 18,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D09",
+      "reference_positions": 1190,
+      "probe_positions": 1204,
+      "reference_only_positions": 0,
+      "probe_only_positions": 14,
+      "meters": {
+        "T": {
+          "indexed_read_spans": 11,
+          "matching_read_spans_reference": 10,
+          "matching_read_spans_probe": 10,
+          "possible_slice_spans": 694,
+          "slice_spans_with_positions_in_both": 542,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        },
+        "cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 738,
+          "slice_spans_with_positions_in_both": 582,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        },
+        "d.it_daily_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 694,
+          "slice_spans_with_positions_in_both": 542,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        },
+        "out.human_approvals": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 713,
+          "slice_spans_with_positions_in_both": 561,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        },
+        "personnel": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 700,
+          "slice_spans_with_positions_in_both": 544,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        },
+        "tests_processed": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 699,
+          "slice_spans_with_positions_in_both": 547,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              160,
+              27,
+              160,
+              29
+            ],
+            [
+              160,
+              27,
+              160,
+              35
+            ],
+            [
+              160,
+              31,
+              160,
+              32
+            ],
+            [
+              160,
+              33,
+              160,
+              35
+            ],
+            [
+              161,
+              12,
+              161,
+              21
+            ],
+            [
+              161,
+              12,
+              161,
+              24
+            ],
+            [
+              161,
+              12,
+              161,
+              29
+            ],
+            [
+              161,
+              22,
+              161,
+              23
+            ],
+            [
+              161,
+              26,
+              161,
+              29
+            ],
+            [
+              161,
+              30,
+              161,
+              34
+            ],
+            [
+              161,
+              30,
+              161,
+              37
+            ],
+            [
+              161,
+              30,
+              161,
+              42
+            ],
+            [
+              161,
+              35,
+              161,
+              36
+            ],
+            [
+              161,
+              39,
+              161,
+              42
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "D10",
+      "reference_positions": 1654,
+      "probe_positions": 1663,
+      "reference_only_positions": 0,
+      "probe_only_positions": 9,
+      "meters": {
+        "bridge_annual": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 871,
+          "slice_spans_with_positions_in_both": 636,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "carrying": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1197,
+          "slice_spans_with_positions_in_both": 936,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "cost_courier_variable": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 868,
+          "slice_spans_with_positions_in_both": 635,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "courier_minutes": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 864,
+          "slice_spans_with_positions_in_both": 631,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "expired_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 882,
+          "slice_spans_with_positions_in_both": 649,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "labor": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 879,
+          "slice_spans_with_positions_in_both": 634,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "ordered_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1190,
+          "slice_spans_with_positions_in_both": 935,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "period_operating": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1291,
+          "slice_spans_with_positions_in_both": 1006,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        },
+        "regional_facility": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 877,
+          "slice_spans_with_positions_in_both": 634,
+          "reference_only_spans": [],
+          "probe_only_spans": [
+            [
+              431,
+              26,
+              431,
+              30
+            ],
+            [
+              431,
+              31,
+              431,
+              34
+            ],
+            [
+              431,
+              31,
+              431,
+              51
+            ],
+            [
+              431,
+              35,
+              431,
+              38
+            ],
+            [
+              431,
+              35,
+              431,
+              41
+            ],
+            [
+              431,
+              39,
+              431,
+              40
+            ],
+            [
+              431,
+              42,
+              431,
+              46
+            ],
+            [
+              431,
+              42,
+              431,
+              50
+            ],
+            [
+              431,
+              47,
+              431,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "domain": "D11",
+      "reference_positions": 2433,
+      "probe_positions": 2433,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "RESOURCE.patient_minute_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 4,
+          "slice_spans_with_positions_in_both": 2,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annual_acute": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1919,
+          "slice_spans_with_positions_in_both": 1590,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annual_fixed": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 36,
+          "slice_spans_with_positions_in_both": 29,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annual_labor": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 16,
+          "slice_spans_with_positions_in_both": 9,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annual_patient": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1960,
+          "slice_spans_with_positions_in_both": 1628,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annual_total": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 2035,
+          "slice_spans_with_positions_in_both": 1698,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "perf.patient_minutes": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1946,
+          "slice_spans_with_positions_in_both": 1614,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D12",
+      "reference_positions": 1244,
+      "probe_positions": 1244,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "cost_mult": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "stats.OR_occupied_h": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 772,
+          "slice_spans_with_positions_in_both": 668,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "stats.coord_staff_h": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 779,
+          "slice_spans_with_positions_in_both": 673,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "stats.perfuse_machine_h": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 771,
+          "slice_spans_with_positions_in_both": 667,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "stats.prep_staff_h": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 779,
+          "slice_spans_with_positions_in_both": 675,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "stats.proc_occupied_h": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 772,
+          "slice_spans_with_positions_in_both": 668,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D13",
+      "reference_positions": 966,
+      "probe_positions": 966,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "out.AC_resistive_loss_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 525,
+          "slice_spans_with_positions_in_both": 499,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.HVDC_converter_loss_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 571,
+          "slice_spans_with_positions_in_both": 545,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.demand_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 528,
+          "slice_spans_with_positions_in_both": 490,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.generation_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 524,
+          "slice_spans_with_positions_in_both": 498,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.served_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 529,
+          "slice_spans_with_positions_in_both": 502,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.total_loss_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 590,
+          "slice_spans_with_positions_in_both": 564,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.unserved_GW": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 527,
+          "slice_spans_with_positions_in_both": 500,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D14",
+      "reference_positions": 25,
+      "probe_positions": 25,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "out.completed_node_h": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 11,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.cooling_aux_kWh": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 11,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.facility_kWh": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 11,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.it_kWh": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 11,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.work_requested_node_h": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 11,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D15",
+      "reference_positions": 1055,
+      "probe_positions": 1055,
+      "reference_only_positions": 1,
+      "probe_only_positions": 1,
+      "meters": {
+        "ac_charge": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 803,
+          "slice_spans_with_positions_in_both": 692,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "ac_discharge": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 805,
+          "slice_spans_with_positions_in_both": 694,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "aux": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 849,
+          "slice_spans_with_positions_in_both": 734,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cool_kwh": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 821,
+          "slice_spans_with_positions_in_both": 710,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "dt_h": {
+          "indexed_read_spans": 16,
+          "matching_read_spans_reference": 13,
+          "matching_read_spans_probe": 13,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "duration_h": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "electronics_kwh": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 39,
+          "slice_spans_with_positions_in_both": 31,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "energy_in": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 860,
+          "slice_spans_with_positions_in_both": 745,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D16",
+      "reference_positions": 197,
+      "probe_positions": 197,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "capex": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 10,
+          "slice_spans_with_positions_in_both": 8,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "days": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.energy_mwh_day": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 181,
+          "slice_spans_with_positions_in_both": 144,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.good_wpd": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 181,
+          "slice_spans_with_positions_in_both": 144,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.operational_cost_musd_day": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 181,
+          "slice_spans_with_positions_in_both": 144,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "score_start": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D17",
+      "reference_positions": 464,
+      "probe_positions": 464,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "capex": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 154,
+          "slice_spans_with_positions_in_both": 142,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "day_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 203,
+          "slice_spans_with_positions_in_both": 181,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.DAY_COST_CAPEX_FRACTION": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 145,
+          "slice_spans_with_positions_in_both": 133,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.ELECTRIC_USD_PER_KWH": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 145,
+          "slice_spans_with_positions_in_both": 133,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.LABOR_USD_PER_SHIFT": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 145,
+          "slice_spans_with_positions_in_both": 133,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "material_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 149,
+          "slice_spans_with_positions_in_both": 137,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "total_kwh": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 182,
+          "slice_spans_with_positions_in_both": 160,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D18",
+      "reference_positions": 2524,
+      "probe_positions": 2524,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "initial_total": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 37,
+          "slice_spans_with_positions_in_both": 21,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "n": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 6,
+          "slice_spans_with_positions_in_both": 5,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.waste_brine_kg": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 2121,
+          "slice_spans_with_positions_in_both": 1607,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.water_recovered_kg": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 2121,
+          "slice_spans_with_positions_in_both": 1607,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "s.power_kwh": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 2114,
+          "slice_spans_with_positions_in_both": 1600,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "s.vented": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 2114,
+          "slice_spans_with_positions_in_both": 1600,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D19",
+      "reference_positions": 1855,
+      "probe_positions": 1855,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "count.flight_missed": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 1262,
+          "slice_spans_with_positions_in_both": 1113,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "count.mobile_relocations": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1262,
+          "slice_spans_with_positions_in_both": 1113,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "fixed_labor": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 26,
+          "slice_spans_with_positions_in_both": 21,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "operating": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1311,
+          "slice_spans_with_positions_in_both": 1162,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "parts_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1263,
+          "slice_spans_with_positions_in_both": 1114,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "transport_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1263,
+          "slice_spans_with_positions_in_both": 1114,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D20",
+      "reference_positions": 893,
+      "probe_positions": 893,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "CO2": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 483,
+          "slice_spans_with_positions_in_both": 370,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "annualized_civil": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 9,
+          "slice_spans_with_positions_in_both": 9,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost_hour": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 559,
+          "slice_spans_with_positions_in_both": 428,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "infrastructure": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 33,
+          "slice_spans_with_positions_in_both": 15,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "operations": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 21,
+          "slice_spans_with_positions_in_both": 3,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "passenger_minutes": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 452,
+          "slice_spans_with_positions_in_both": 343,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "pending": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 388,
+          "slice_spans_with_positions_in_both": 288,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D21",
+      "reference_positions": 1309,
+      "probe_positions": 1309,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "amortized": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 34,
+          "slice_spans_with_positions_in_both": 28,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "capital": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 25,
+          "slice_spans_with_positions_in_both": 20,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost_backlog": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 81,
+          "slice_spans_with_positions_in_both": 69,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost_fuel": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 766,
+          "slice_spans_with_positions_in_both": 692,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost_labor": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 748,
+          "slice_spans_with_positions_in_both": 674,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "cost_maintenance": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 744,
+          "slice_spans_with_positions_in_both": 670,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "operating": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 830,
+          "slice_spans_with_positions_in_both": 750,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D22",
+      "reference_positions": 1515,
+      "probe_positions": 1515,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "annual_all_in": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1045,
+          "slice_spans_with_positions_in_both": 815,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "discharged": {
+          "indexed_read_spans": 7,
+          "matching_read_spans_reference": 7,
+          "matching_read_spans_probe": 7,
+          "possible_slice_spans": 950,
+          "slice_spans_with_positions_in_both": 744,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "elec_kwh": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 977,
+          "slice_spans_with_positions_in_both": 765,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.KWH_RATE": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 950,
+          "slice_spans_with_positions_in_both": 744,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.LABOR_RATE": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 950,
+          "slice_spans_with_positions_in_both": 744,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "opex": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 1003,
+          "slice_spans_with_positions_in_both": 791,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "road_annual": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 966,
+          "slice_spans_with_positions_in_both": 760,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "shared_annual_capital": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 970,
+          "slice_spans_with_positions_in_both": 746,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "terminal_labor_h": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 965,
+          "slice_spans_with_positions_in_both": 759,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D23",
+      "reference_positions": 1380,
+      "probe_positions": 1380,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "len:daily": {
+          "indexed_read_spans": 5,
+          "matching_read_spans_reference": 5,
+          "matching_read_spans_probe": 5,
+          "possible_slice_spans": 1281,
+          "slice_spans_with_positions_in_both": 1089,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.cash_cost": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1047,
+          "slice_spans_with_positions_in_both": 865,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.energy_kwh": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1047,
+          "slice_spans_with_positions_in_both": 865,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.generalized_cost": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1047,
+          "slice_spans_with_positions_in_both": 865,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.served": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 1047,
+          "slice_spans_with_positions_in_both": 865,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D24",
+      "reference_positions": 291,
+      "probe_positions": 291,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "inp": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 8,
+          "slice_spans_with_positions_in_both": 6,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "sum:df.chp_kwh": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "sum:df.energy_kwh": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "sum:df.net_energy_kwh": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "sum:df.operating_cost_usd": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 2,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "v": {
+          "indexed_read_spans": 6,
+          "matching_read_spans_reference": 6,
+          "matching_read_spans_probe": 6,
+          "possible_slice_spans": 8,
+          "slice_spans_with_positions_in_both": 7,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D25",
+      "reference_positions": 2049,
+      "probe_positions": 2049,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "annualized": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 11,
+          "slice_spans_with_positions_in_both": 10,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "energy_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1445,
+          "slice_spans_with_positions_in_both": 1394,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "fert_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1311,
+          "slice_spans_with_positions_in_both": 1264,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "fixed": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 9,
+          "slice_spans_with_positions_in_both": 5,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "labor_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1317,
+          "slice_spans_with_positions_in_both": 1270,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "other": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1318,
+          "slice_spans_with_positions_in_both": 1271,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "price": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 3,
+          "slice_spans_with_positions_in_both": 3,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "soil_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 9,
+          "slice_spans_with_positions_in_both": 8,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "total_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 1534,
+          "slice_spans_with_positions_in_both": 1479,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "water_fee": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1403,
+          "slice_spans_with_positions_in_both": 1354,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D26",
+      "reference_positions": 1998,
+      "probe_positions": 1998,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "crew_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 13,
+          "slice_spans_with_positions_in_both": 12,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "ecosystem_damage": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1426,
+          "slice_spans_with_positions_in_both": 1178,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "equipment_energy_gj": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1428,
+          "slice_spans_with_positions_in_both": 1181,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "equipment_fuel_gal": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 1424,
+          "slice_spans_with_positions_in_both": 1177,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "recovery_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1387,
+          "slice_spans_with_positions_in_both": 1142,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "road_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 92,
+          "slice_spans_with_positions_in_both": 67,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "total_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1610,
+          "slice_spans_with_positions_in_both": 1358,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D27",
+      "reference_positions": 1922,
+      "probe_positions": 1922,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1541,
+          "slice_spans_with_positions_in_both": 1370,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "energy": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1518,
+          "slice_spans_with_positions_in_both": 1347,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.DT_H": {
+          "indexed_read_spans": 9,
+          "matching_read_spans_reference": 9,
+          "matching_read_spans_probe": 9,
+          "possible_slice_spans": 1,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.STEPS": {
+          "indexed_read_spans": 4,
+          "matching_read_spans_reference": 4,
+          "matching_read_spans_probe": 4,
+          "possible_slice_spans": 1,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "out.crew_use_person_h": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 17,
+          "slice_spans_with_positions_in_both": 14,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D28",
+      "reference_positions": 720,
+      "probe_positions": 592,
+      "reference_only_positions": 128,
+      "probe_only_positions": 0,
+      "meters": {
+        "cash": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 356,
+          "slice_spans_with_positions_in_both": 202,
+          "reference_only_spans": [
+            [
+              232,
+              12,
+              232,
+              19
+            ],
+            [
+              232,
+              12,
+              232,
+              81
+            ],
+            [
+              232,
+              21,
+              232,
+              24
+            ],
+            [
+              232,
+              21,
+              232,
+              81
+            ],
+            [
+              232,
+              25,
+              232,
+              38
+            ],
+            [
+              232,
+              39,
+              232,
+              47
+            ],
+            [
+              232,
+              39,
+              232,
+              54
+            ],
+            [
+              232,
+              39,
+              232,
+              80
+            ],
+            [
+              232,
+              48,
+              232,
+              53
+            ],
+            [
+              232,
+              55,
+              232,
+              67
+            ],
+            [
+              232,
+              55,
+              232,
+              80
+            ],
+            [
+              232,
+              68,
+              232,
+              79
+            ],
+            [
+              236,
+              16,
+              236,
+              21
+            ],
+            [
+              236,
+              25,
+              236,
+              31
+            ],
+            [
+              237,
+              19,
+              237,
+              24
+            ],
+            [
+              237,
+              19,
+              237,
+              43
+            ],
+            [
+              237,
+              28,
+              237,
+              29
+            ],
+            [
+              237,
+              28,
+              237,
+              43
+            ],
+            [
+              237,
+              30,
+              237,
+              42
+            ],
+            [
+              237,
+              48,
+              237,
+              53
+            ],
+            [
+              237,
+              48,
+              237,
+              71
+            ],
+            [
+              237,
+              61,
+              237,
+              71
+            ],
+            [
+              238,
+              20,
+              238,
+              25
+            ],
+            [
+              238,
+              20,
+              238,
+              32
+            ],
+            [
+              238,
+              26,
+              238,
+              31
+            ],
+            [
+              238,
+              33,
+              238,
+              36
+            ],
+            [
+              238,
+              33,
+              238,
+              119
+            ],
+            [
+              238,
+              37,
+              238,
+              38
+            ],
+            [
+              238,
+              39,
+              238,
+              44
+            ],
+            [
+              238,
+              39,
+              238,
+              57
+            ],
+            [
+              238,
+              39,
+              238,
+              118
+            ],
+            [
+              238,
+              49,
+              238,
+              54
+            ],
+            [
+              238,
+              55,
+              238,
+              56
+            ],
+            [
+              238,
+              58,
+              238,
+              61
+            ],
+            [
+              238,
+              58,
+              238,
+              118
+            ],
+            [
+              238,
+              62,
+              238,
+              75
+            ],
+            [
+              238,
+              76,
+              238,
+              84
+            ],
+            [
+              238,
+              76,
+              238,
+              91
+            ],
+            [
+              238,
+              76,
+              238,
+              117
+            ],
+            [
+              238,
+              85,
+              238,
+              90
+            ],
+            [
+              238,
+              92,
+              238,
+              104
+            ],
+            [
+              238,
+              92,
+              238,
+              117
+            ],
+            [
+              238,
+              105,
+              238,
+              116
+            ],
+            [
+              240,
+              12,
+              240,
+              19
+            ],
+            [
+              240,
+              20,
+              240,
+              85
+            ],
+            [
+              240,
+              21,
+              240,
+              22
+            ],
+            [
+              240,
+              23,
+              240,
+              36
+            ],
+            [
+              240,
+              46,
+              240,
+              47
+            ],
+            [
+              240,
+              65,
+              240,
+              66
+            ],
+            [
+              240,
+              74,
+              240,
+              84
+            ],
+            [
+              245,
+              12,
+              245,
+              20
+            ],
+            [
+              245,
+              21,
+              245,
+              74
+            ],
+            [
+              245,
+              24,
+              245,
+              27
+            ],
+            [
+              245,
+              30,
+              245,
+              35
+            ],
+            [
+              245,
+              40,
+              245,
+              41
+            ],
+            [
+              245,
+              45,
+              245,
+              48
+            ],
+            [
+              245,
+              53,
+              245,
+              54
+            ],
+            [
+              245,
+              68,
+              245,
+              73
+            ],
+            [
+              246,
+              16,
+              246,
+              17
+            ],
+            [
+              246,
+              18,
+              246,
+              19
+            ],
+            [
+              246,
+              23,
+              246,
+              27
+            ],
+            [
+              246,
+              23,
+              246,
+              33
+            ],
+            [
+              246,
+              23,
+              246,
+              35
+            ],
+            [
+              246,
+              36,
+              246,
+              42
+            ],
+            [
+              246,
+              36,
+              246,
+              45
+            ],
+            [
+              246,
+              43,
+              246,
+              44
+            ],
+            [
+              246,
+              46,
+              246,
+              49
+            ],
+            [
+              246,
+              46,
+              246,
+              64
+            ],
+            [
+              246,
+              50,
+              246,
+              51
+            ],
+            [
+              246,
+              52,
+              246,
+              58
+            ],
+            [
+              246,
+              52,
+              246,
+              61
+            ],
+            [
+              246,
+              52,
+              246,
+              63
+            ],
+            [
+              246,
+              59,
+              246,
+              60
+            ],
+            [
+              246,
+              62,
+              246,
+              63
+            ],
+            [
+              247,
+              12,
+              247,
+              18
+            ],
+            [
+              247,
+              19,
+              247,
+              24
+            ],
+            [
+              247,
+              37,
+              247,
+              48
+            ],
+            [
+              247,
+              37,
+              247,
+              86
+            ],
+            [
+              247,
+              49,
+              247,
+              54
+            ],
+            [
+              247,
+              55,
+              247,
+              63
+            ],
+            [
+              247,
+              64,
+              247,
+              78
+            ],
+            [
+              247,
+              79,
+              247,
+              85
+            ],
+            [
+              248,
+              16,
+              248,
+              17
+            ],
+            [
+              248,
+              18,
+              248,
+              19
+            ],
+            [
+              248,
+              23,
+              248,
+              27
+            ],
+            [
+              248,
+              23,
+              248,
+              33
+            ],
+            [
+              248,
+              23,
+              248,
+              35
+            ],
+            [
+              248,
+              36,
+              248,
+              42
+            ],
+            [
+              248,
+              36,
+              248,
+              45
+            ],
+            [
+              248,
+              43,
+              248,
+              44
+            ],
+            [
+              248,
+              46,
+              248,
+              52
+            ],
+            [
+              248,
+              46,
+              248,
+              61
+            ],
+            [
+              248,
+              46,
+              248,
+              63
+            ],
+            [
+              248,
+              57,
+              248,
+              58
+            ],
+            [
+              248,
+              59,
+              248,
+              60
+            ],
+            [
+              248,
+              62,
+              248,
+              63
+            ],
+            [
+              249,
+              12,
+              249,
+              17
+            ],
+            [
+              249,
+              12,
+              249,
+              25
+            ],
+            [
+              249,
+              19,
+              249,
+              25
+            ],
+            [
+              250,
+              23,
+              250,
+              28
+            ],
+            [
+              250,
+              23,
+              250,
+              34
+            ],
+            [
+              250,
+              23,
+              250,
+              36
+            ]
+          ],
+          "probe_only_spans": []
+        },
+        "econ": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 439,
+          "slice_spans_with_positions_in_both": 276,
+          "reference_only_spans": [
+            [
+              232,
+              12,
+              232,
+              19
+            ],
+            [
+              232,
+              12,
+              232,
+              81
+            ],
+            [
+              232,
+              21,
+              232,
+              24
+            ],
+            [
+              232,
+              21,
+              232,
+              81
+            ],
+            [
+              232,
+              25,
+              232,
+              38
+            ],
+            [
+              232,
+              39,
+              232,
+              47
+            ],
+            [
+              232,
+              39,
+              232,
+              54
+            ],
+            [
+              232,
+              39,
+              232,
+              80
+            ],
+            [
+              232,
+              48,
+              232,
+              53
+            ],
+            [
+              232,
+              55,
+              232,
+              67
+            ],
+            [
+              232,
+              55,
+              232,
+              80
+            ],
+            [
+              232,
+              68,
+              232,
+              79
+            ],
+            [
+              236,
+              16,
+              236,
+              21
+            ],
+            [
+              236,
+              25,
+              236,
+              31
+            ],
+            [
+              237,
+              19,
+              237,
+              24
+            ],
+            [
+              237,
+              19,
+              237,
+              43
+            ],
+            [
+              237,
+              28,
+              237,
+              29
+            ],
+            [
+              237,
+              28,
+              237,
+              43
+            ],
+            [
+              237,
+              30,
+              237,
+              42
+            ],
+            [
+              237,
+              48,
+              237,
+              53
+            ],
+            [
+              237,
+              48,
+              237,
+              71
+            ],
+            [
+              237,
+              61,
+              237,
+              71
+            ],
+            [
+              238,
+              20,
+              238,
+              25
+            ],
+            [
+              238,
+              20,
+              238,
+              32
+            ],
+            [
+              238,
+              26,
+              238,
+              31
+            ],
+            [
+              238,
+              33,
+              238,
+              36
+            ],
+            [
+              238,
+              33,
+              238,
+              119
+            ],
+            [
+              238,
+              37,
+              238,
+              38
+            ],
+            [
+              238,
+              39,
+              238,
+              44
+            ],
+            [
+              238,
+              39,
+              238,
+              57
+            ],
+            [
+              238,
+              39,
+              238,
+              118
+            ],
+            [
+              238,
+              49,
+              238,
+              54
+            ],
+            [
+              238,
+              55,
+              238,
+              56
+            ],
+            [
+              238,
+              58,
+              238,
+              61
+            ],
+            [
+              238,
+              58,
+              238,
+              118
+            ],
+            [
+              238,
+              62,
+              238,
+              75
+            ],
+            [
+              238,
+              76,
+              238,
+              84
+            ],
+            [
+              238,
+              76,
+              238,
+              91
+            ],
+            [
+              238,
+              76,
+              238,
+              117
+            ],
+            [
+              238,
+              85,
+              238,
+              90
+            ],
+            [
+              238,
+              92,
+              238,
+              104
+            ],
+            [
+              238,
+              92,
+              238,
+              117
+            ],
+            [
+              238,
+              105,
+              238,
+              116
+            ],
+            [
+              240,
+              12,
+              240,
+              19
+            ],
+            [
+              240,
+              20,
+              240,
+              85
+            ],
+            [
+              240,
+              21,
+              240,
+              22
+            ],
+            [
+              240,
+              23,
+              240,
+              36
+            ],
+            [
+              240,
+              46,
+              240,
+              47
+            ],
+            [
+              240,
+              65,
+              240,
+              66
+            ],
+            [
+              240,
+              74,
+              240,
+              84
+            ],
+            [
+              245,
+              12,
+              245,
+              20
+            ],
+            [
+              245,
+              21,
+              245,
+              74
+            ],
+            [
+              245,
+              24,
+              245,
+              27
+            ],
+            [
+              245,
+              30,
+              245,
+              35
+            ],
+            [
+              245,
+              40,
+              245,
+              41
+            ],
+            [
+              245,
+              45,
+              245,
+              48
+            ],
+            [
+              245,
+              53,
+              245,
+              54
+            ],
+            [
+              245,
+              68,
+              245,
+              73
+            ],
+            [
+              246,
+              16,
+              246,
+              17
+            ],
+            [
+              246,
+              18,
+              246,
+              19
+            ],
+            [
+              246,
+              23,
+              246,
+              27
+            ],
+            [
+              246,
+              23,
+              246,
+              33
+            ],
+            [
+              246,
+              23,
+              246,
+              35
+            ],
+            [
+              246,
+              36,
+              246,
+              42
+            ],
+            [
+              246,
+              36,
+              246,
+              45
+            ],
+            [
+              246,
+              43,
+              246,
+              44
+            ],
+            [
+              246,
+              46,
+              246,
+              49
+            ],
+            [
+              246,
+              46,
+              246,
+              64
+            ],
+            [
+              246,
+              50,
+              246,
+              51
+            ],
+            [
+              246,
+              52,
+              246,
+              58
+            ],
+            [
+              246,
+              52,
+              246,
+              61
+            ],
+            [
+              246,
+              52,
+              246,
+              63
+            ],
+            [
+              246,
+              59,
+              246,
+              60
+            ],
+            [
+              246,
+              62,
+              246,
+              63
+            ],
+            [
+              247,
+              12,
+              247,
+              18
+            ],
+            [
+              247,
+              19,
+              247,
+              24
+            ],
+            [
+              247,
+              37,
+              247,
+              48
+            ],
+            [
+              247,
+              37,
+              247,
+              86
+            ],
+            [
+              247,
+              49,
+              247,
+              54
+            ],
+            [
+              247,
+              55,
+              247,
+              63
+            ],
+            [
+              247,
+              64,
+              247,
+              78
+            ],
+            [
+              247,
+              79,
+              247,
+              85
+            ],
+            [
+              248,
+              16,
+              248,
+              17
+            ],
+            [
+              248,
+              18,
+              248,
+              19
+            ],
+            [
+              248,
+              23,
+              248,
+              27
+            ],
+            [
+              248,
+              23,
+              248,
+              33
+            ],
+            [
+              248,
+              23,
+              248,
+              35
+            ],
+            [
+              248,
+              36,
+              248,
+              42
+            ],
+            [
+              248,
+              36,
+              248,
+              45
+            ],
+            [
+              248,
+              43,
+              248,
+              44
+            ],
+            [
+              248,
+              46,
+              248,
+              52
+            ],
+            [
+              248,
+              46,
+              248,
+              61
+            ],
+            [
+              248,
+              46,
+              248,
+              63
+            ],
+            [
+              248,
+              57,
+              248,
+              58
+            ],
+            [
+              248,
+              59,
+              248,
+              60
+            ],
+            [
+              248,
+              62,
+              248,
+              63
+            ],
+            [
+              249,
+              12,
+              249,
+              17
+            ],
+            [
+              249,
+              12,
+              249,
+              25
+            ],
+            [
+              249,
+              19,
+              249,
+              25
+            ],
+            [
+              250,
+              23,
+              250,
+              28
+            ],
+            [
+              250,
+              23,
+              250,
+              34
+            ],
+            [
+              250,
+              23,
+              250,
+              36
+            ]
+          ],
+          "probe_only_spans": []
+        },
+        "energy_kwh": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 335,
+          "slice_spans_with_positions_in_both": 185,
+          "reference_only_spans": [
+            [
+              232,
+              12,
+              232,
+              19
+            ],
+            [
+              232,
+              12,
+              232,
+              81
+            ],
+            [
+              232,
+              21,
+              232,
+              24
+            ],
+            [
+              232,
+              21,
+              232,
+              81
+            ],
+            [
+              232,
+              25,
+              232,
+              38
+            ],
+            [
+              232,
+              39,
+              232,
+              47
+            ],
+            [
+              232,
+              39,
+              232,
+              54
+            ],
+            [
+              232,
+              39,
+              232,
+              80
+            ],
+            [
+              232,
+              48,
+              232,
+              53
+            ],
+            [
+              232,
+              55,
+              232,
+              67
+            ],
+            [
+              232,
+              55,
+              232,
+              80
+            ],
+            [
+              232,
+              68,
+              232,
+              79
+            ],
+            [
+              236,
+              16,
+              236,
+              21
+            ],
+            [
+              236,
+              25,
+              236,
+              31
+            ],
+            [
+              237,
+              19,
+              237,
+              24
+            ],
+            [
+              237,
+              19,
+              237,
+              43
+            ],
+            [
+              237,
+              28,
+              237,
+              29
+            ],
+            [
+              237,
+              28,
+              237,
+              43
+            ],
+            [
+              237,
+              30,
+              237,
+              42
+            ],
+            [
+              237,
+              48,
+              237,
+              53
+            ],
+            [
+              237,
+              48,
+              237,
+              71
+            ],
+            [
+              237,
+              61,
+              237,
+              71
+            ],
+            [
+              238,
+              20,
+              238,
+              25
+            ],
+            [
+              238,
+              20,
+              238,
+              32
+            ],
+            [
+              238,
+              26,
+              238,
+              31
+            ],
+            [
+              238,
+              33,
+              238,
+              36
+            ],
+            [
+              238,
+              33,
+              238,
+              119
+            ],
+            [
+              238,
+              37,
+              238,
+              38
+            ],
+            [
+              238,
+              39,
+              238,
+              44
+            ],
+            [
+              238,
+              39,
+              238,
+              57
+            ],
+            [
+              238,
+              39,
+              238,
+              118
+            ],
+            [
+              238,
+              49,
+              238,
+              54
+            ],
+            [
+              238,
+              55,
+              238,
+              56
+            ],
+            [
+              238,
+              58,
+              238,
+              61
+            ],
+            [
+              238,
+              58,
+              238,
+              118
+            ],
+            [
+              238,
+              62,
+              238,
+              75
+            ],
+            [
+              238,
+              76,
+              238,
+              84
+            ],
+            [
+              238,
+              76,
+              238,
+              91
+            ],
+            [
+              238,
+              76,
+              238,
+              117
+            ],
+            [
+              238,
+              85,
+              238,
+              90
+            ],
+            [
+              238,
+              92,
+              238,
+              104
+            ],
+            [
+              238,
+              92,
+              238,
+              117
+            ],
+            [
+              238,
+              105,
+              238,
+              116
+            ],
+            [
+              240,
+              12,
+              240,
+              19
+            ],
+            [
+              240,
+              20,
+              240,
+              85
+            ],
+            [
+              240,
+              21,
+              240,
+              22
+            ],
+            [
+              240,
+              23,
+              240,
+              36
+            ],
+            [
+              240,
+              46,
+              240,
+              47
+            ],
+            [
+              240,
+              65,
+              240,
+              66
+            ],
+            [
+              240,
+              74,
+              240,
+              84
+            ],
+            [
+              245,
+              12,
+              245,
+              20
+            ],
+            [
+              245,
+              21,
+              245,
+              74
+            ],
+            [
+              245,
+              24,
+              245,
+              27
+            ],
+            [
+              245,
+              30,
+              245,
+              35
+            ],
+            [
+              245,
+              40,
+              245,
+              41
+            ],
+            [
+              245,
+              45,
+              245,
+              48
+            ],
+            [
+              245,
+              53,
+              245,
+              54
+            ],
+            [
+              245,
+              68,
+              245,
+              73
+            ],
+            [
+              246,
+              16,
+              246,
+              17
+            ],
+            [
+              246,
+              18,
+              246,
+              19
+            ],
+            [
+              246,
+              23,
+              246,
+              27
+            ],
+            [
+              246,
+              23,
+              246,
+              33
+            ],
+            [
+              246,
+              23,
+              246,
+              35
+            ],
+            [
+              246,
+              36,
+              246,
+              42
+            ],
+            [
+              246,
+              36,
+              246,
+              45
+            ],
+            [
+              246,
+              43,
+              246,
+              44
+            ],
+            [
+              246,
+              46,
+              246,
+              49
+            ],
+            [
+              246,
+              46,
+              246,
+              64
+            ],
+            [
+              246,
+              50,
+              246,
+              51
+            ],
+            [
+              246,
+              52,
+              246,
+              58
+            ],
+            [
+              246,
+              52,
+              246,
+              61
+            ],
+            [
+              246,
+              52,
+              246,
+              63
+            ],
+            [
+              246,
+              59,
+              246,
+              60
+            ],
+            [
+              246,
+              62,
+              246,
+              63
+            ],
+            [
+              247,
+              12,
+              247,
+              18
+            ],
+            [
+              247,
+              19,
+              247,
+              24
+            ],
+            [
+              247,
+              37,
+              247,
+              48
+            ],
+            [
+              247,
+              37,
+              247,
+              86
+            ],
+            [
+              247,
+              49,
+              247,
+              54
+            ],
+            [
+              247,
+              55,
+              247,
+              63
+            ],
+            [
+              247,
+              64,
+              247,
+              78
+            ],
+            [
+              247,
+              79,
+              247,
+              85
+            ],
+            [
+              248,
+              16,
+              248,
+              17
+            ],
+            [
+              248,
+              18,
+              248,
+              19
+            ],
+            [
+              248,
+              23,
+              248,
+              27
+            ],
+            [
+              248,
+              23,
+              248,
+              33
+            ],
+            [
+              248,
+              23,
+              248,
+              35
+            ],
+            [
+              248,
+              36,
+              248,
+              42
+            ],
+            [
+              248,
+              36,
+              248,
+              45
+            ],
+            [
+              248,
+              43,
+              248,
+              44
+            ],
+            [
+              248,
+              46,
+              248,
+              52
+            ],
+            [
+              248,
+              46,
+              248,
+              61
+            ],
+            [
+              248,
+              46,
+              248,
+              63
+            ],
+            [
+              248,
+              57,
+              248,
+              58
+            ],
+            [
+              248,
+              59,
+              248,
+              60
+            ],
+            [
+              248,
+              62,
+              248,
+              63
+            ],
+            [
+              249,
+              12,
+              249,
+              17
+            ],
+            [
+              249,
+              12,
+              249,
+              25
+            ],
+            [
+              249,
+              19,
+              249,
+              25
+            ],
+            [
+              250,
+              23,
+              250,
+              28
+            ],
+            [
+              250,
+              23,
+              250,
+              34
+            ],
+            [
+              250,
+              23,
+              250,
+              36
+            ]
+          ],
+          "probe_only_spans": []
+        },
+        "fuel_used": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 20,
+          "slice_spans_with_positions_in_both": 12,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "global.ELECTRICITY_RATE": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1,
+          "slice_spans_with_positions_in_both": 1,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "service_loss": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 381,
+          "slice_spans_with_positions_in_both": 228,
+          "reference_only_spans": [
+            [
+              232,
+              12,
+              232,
+              19
+            ],
+            [
+              232,
+              12,
+              232,
+              81
+            ],
+            [
+              232,
+              21,
+              232,
+              24
+            ],
+            [
+              232,
+              21,
+              232,
+              81
+            ],
+            [
+              232,
+              25,
+              232,
+              38
+            ],
+            [
+              232,
+              39,
+              232,
+              47
+            ],
+            [
+              232,
+              39,
+              232,
+              54
+            ],
+            [
+              232,
+              39,
+              232,
+              80
+            ],
+            [
+              232,
+              48,
+              232,
+              53
+            ],
+            [
+              232,
+              55,
+              232,
+              67
+            ],
+            [
+              232,
+              55,
+              232,
+              80
+            ],
+            [
+              232,
+              68,
+              232,
+              79
+            ],
+            [
+              236,
+              16,
+              236,
+              21
+            ],
+            [
+              236,
+              25,
+              236,
+              31
+            ],
+            [
+              237,
+              19,
+              237,
+              24
+            ],
+            [
+              237,
+              19,
+              237,
+              43
+            ],
+            [
+              237,
+              28,
+              237,
+              29
+            ],
+            [
+              237,
+              28,
+              237,
+              43
+            ],
+            [
+              237,
+              30,
+              237,
+              42
+            ],
+            [
+              237,
+              48,
+              237,
+              53
+            ],
+            [
+              237,
+              48,
+              237,
+              71
+            ],
+            [
+              237,
+              61,
+              237,
+              71
+            ],
+            [
+              238,
+              20,
+              238,
+              25
+            ],
+            [
+              238,
+              20,
+              238,
+              32
+            ],
+            [
+              238,
+              26,
+              238,
+              31
+            ],
+            [
+              238,
+              33,
+              238,
+              36
+            ],
+            [
+              238,
+              33,
+              238,
+              119
+            ],
+            [
+              238,
+              37,
+              238,
+              38
+            ],
+            [
+              238,
+              39,
+              238,
+              44
+            ],
+            [
+              238,
+              39,
+              238,
+              57
+            ],
+            [
+              238,
+              39,
+              238,
+              118
+            ],
+            [
+              238,
+              49,
+              238,
+              54
+            ],
+            [
+              238,
+              55,
+              238,
+              56
+            ],
+            [
+              238,
+              58,
+              238,
+              61
+            ],
+            [
+              238,
+              58,
+              238,
+              118
+            ],
+            [
+              238,
+              62,
+              238,
+              75
+            ],
+            [
+              238,
+              76,
+              238,
+              84
+            ],
+            [
+              238,
+              76,
+              238,
+              91
+            ],
+            [
+              238,
+              76,
+              238,
+              117
+            ],
+            [
+              238,
+              85,
+              238,
+              90
+            ],
+            [
+              238,
+              92,
+              238,
+              104
+            ],
+            [
+              238,
+              92,
+              238,
+              117
+            ],
+            [
+              238,
+              105,
+              238,
+              116
+            ],
+            [
+              240,
+              12,
+              240,
+              19
+            ],
+            [
+              240,
+              20,
+              240,
+              85
+            ],
+            [
+              240,
+              21,
+              240,
+              22
+            ],
+            [
+              240,
+              23,
+              240,
+              36
+            ],
+            [
+              240,
+              46,
+              240,
+              47
+            ],
+            [
+              240,
+              65,
+              240,
+              66
+            ],
+            [
+              240,
+              74,
+              240,
+              84
+            ],
+            [
+              245,
+              12,
+              245,
+              20
+            ],
+            [
+              245,
+              21,
+              245,
+              74
+            ],
+            [
+              245,
+              24,
+              245,
+              27
+            ],
+            [
+              245,
+              30,
+              245,
+              35
+            ],
+            [
+              245,
+              40,
+              245,
+              41
+            ],
+            [
+              245,
+              45,
+              245,
+              48
+            ],
+            [
+              245,
+              53,
+              245,
+              54
+            ],
+            [
+              245,
+              68,
+              245,
+              73
+            ],
+            [
+              246,
+              16,
+              246,
+              17
+            ],
+            [
+              246,
+              18,
+              246,
+              19
+            ],
+            [
+              246,
+              23,
+              246,
+              27
+            ],
+            [
+              246,
+              23,
+              246,
+              33
+            ],
+            [
+              246,
+              23,
+              246,
+              35
+            ],
+            [
+              246,
+              36,
+              246,
+              42
+            ],
+            [
+              246,
+              36,
+              246,
+              45
+            ],
+            [
+              246,
+              43,
+              246,
+              44
+            ],
+            [
+              246,
+              46,
+              246,
+              49
+            ],
+            [
+              246,
+              46,
+              246,
+              64
+            ],
+            [
+              246,
+              50,
+              246,
+              51
+            ],
+            [
+              246,
+              52,
+              246,
+              58
+            ],
+            [
+              246,
+              52,
+              246,
+              61
+            ],
+            [
+              246,
+              52,
+              246,
+              63
+            ],
+            [
+              246,
+              59,
+              246,
+              60
+            ],
+            [
+              246,
+              62,
+              246,
+              63
+            ],
+            [
+              247,
+              12,
+              247,
+              18
+            ],
+            [
+              247,
+              19,
+              247,
+              24
+            ],
+            [
+              247,
+              37,
+              247,
+              48
+            ],
+            [
+              247,
+              37,
+              247,
+              86
+            ],
+            [
+              247,
+              49,
+              247,
+              54
+            ],
+            [
+              247,
+              55,
+              247,
+              63
+            ],
+            [
+              247,
+              64,
+              247,
+              78
+            ],
+            [
+              247,
+              79,
+              247,
+              85
+            ],
+            [
+              248,
+              16,
+              248,
+              17
+            ],
+            [
+              248,
+              18,
+              248,
+              19
+            ],
+            [
+              248,
+              23,
+              248,
+              27
+            ],
+            [
+              248,
+              23,
+              248,
+              33
+            ],
+            [
+              248,
+              23,
+              248,
+              35
+            ],
+            [
+              248,
+              36,
+              248,
+              42
+            ],
+            [
+              248,
+              36,
+              248,
+              45
+            ],
+            [
+              248,
+              43,
+              248,
+              44
+            ],
+            [
+              248,
+              46,
+              248,
+              52
+            ],
+            [
+              248,
+              46,
+              248,
+              61
+            ],
+            [
+              248,
+              46,
+              248,
+              63
+            ],
+            [
+              248,
+              57,
+              248,
+              58
+            ],
+            [
+              248,
+              59,
+              248,
+              60
+            ],
+            [
+              248,
+              62,
+              248,
+              63
+            ],
+            [
+              249,
+              12,
+              249,
+              17
+            ],
+            [
+              249,
+              12,
+              249,
+              25
+            ],
+            [
+              249,
+              19,
+              249,
+              25
+            ],
+            [
+              250,
+              23,
+              250,
+              28
+            ],
+            [
+              250,
+              23,
+              250,
+              34
+            ],
+            [
+              250,
+              23,
+              250,
+              36
+            ]
+          ],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D29",
+      "reference_positions": 1206,
+      "probe_positions": 1206,
+      "reference_only_positions": 0,
+      "probe_only_positions": 0,
+      "meters": {
+        "capex": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 19,
+          "slice_spans_with_positions_in_both": 3,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "energy": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 916,
+          "slice_spans_with_positions_in_both": 747,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "false_alert": {
+          "indexed_read_spans": 3,
+          "matching_read_spans_reference": 3,
+          "matching_read_spans_probe": 3,
+          "possible_slice_spans": 99,
+          "slice_spans_with_positions_in_both": 97,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "hours": {
+          "indexed_read_spans": 8,
+          "matching_read_spans_reference": 5,
+          "matching_read_spans_probe": 5,
+          "possible_slice_spans": 8,
+          "slice_spans_with_positions_in_both": 7,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "labor_hours": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 886,
+          "slice_spans_with_positions_in_both": 716,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "life_cost": {
+          "indexed_read_spans": 1,
+          "matching_read_spans_reference": 1,
+          "matching_read_spans_probe": 1,
+          "possible_slice_spans": 1010,
+          "slice_spans_with_positions_in_both": 814,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        },
+        "operating": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 980,
+          "slice_spans_with_positions_in_both": 804,
+          "reference_only_spans": [],
+          "probe_only_spans": []
+        }
+      }
+    },
+    {
+      "domain": "D30",
+      "reference_positions": 1263,
+      "probe_positions": 1306,
+      "reference_only_positions": 20,
+      "probe_only_positions": 63,
+      "meters": {
+        "cfg.central_cost": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 944,
+          "slice_spans_with_positions_in_both": 646,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        },
+        "global.CENT": {
+          "indexed_read_spans": 18,
+          "matching_read_spans_reference": 18,
+          "matching_read_spans_probe": 18,
+          "possible_slice_spans": 944,
+          "slice_spans_with_positions_in_both": 646,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        },
+        "operating_fees": {
+          "indexed_read_spans": 2,
+          "matching_read_spans_reference": 2,
+          "matching_read_spans_probe": 2,
+          "possible_slice_spans": 955,
+          "slice_spans_with_positions_in_both": 657,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        },
+        "out.duplicate_finality": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 956,
+          "slice_spans_with_positions_in_both": 658,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        },
+        "out.negative_balances": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 950,
+          "slice_spans_with_positions_in_both": 650,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        },
+        "out.total_money_conserved": {
+          "indexed_read_spans": 0,
+          "matching_read_spans_reference": 0,
+          "matching_read_spans_probe": 0,
+          "possible_slice_spans": 954,
+          "slice_spans_with_positions_in_both": 656,
+          "reference_only_spans": [
+            [
+              185,
+              20,
+              185,
+              26
+            ],
+            [
+              185,
+              20,
+              185,
+              31
+            ],
+            [
+              185,
+              20,
+              185,
+              110
+            ],
+            [
+              185,
+              32,
+              185,
+              47
+            ],
+            [
+              185,
+              34,
+              185,
+              39
+            ],
+            [
+              185,
+              39,
+              185,
+              42
+            ],
+            [
+              185,
+              40,
+              185,
+              41
+            ],
+            [
+              185,
+              42,
+              185,
+              43
+            ],
+            [
+              185,
+              43,
+              185,
+              46
+            ],
+            [
+              185,
+              44,
+              185,
+              45
+            ],
+            [
+              185,
+              48,
+              185,
+              56
+            ],
+            [
+              185,
+              50,
+              185,
+              52
+            ],
+            [
+              185,
+              52,
+              185,
+              55
+            ],
+            [
+              185,
+              53,
+              185,
+              54
+            ],
+            [
+              185,
+              57,
+              185,
+              65
+            ],
+            [
+              185,
+              59,
+              185,
+              61
+            ],
+            [
+              185,
+              61,
+              185,
+              64
+            ],
+            [
+              185,
+              62,
+              185,
+              63
+            ],
+            [
+              185,
+              66,
+              185,
+              73
+            ],
+            [
+              185,
+              74,
+              185,
+              109
+            ]
+          ],
+          "probe_only_spans": [
+            [
+              149,
+              13,
+              149,
+              14
+            ],
+            [
+              149,
+              44,
+              149,
+              45
+            ],
+            [
+              149,
+              50,
+              149,
+              51
+            ],
+            [
+              150,
+              26,
+              150,
+              27
+            ],
+            [
+              150,
+              57,
+              150,
+              58
+            ],
+            [
+              150,
+              62,
+              150,
+              63
+            ],
+            [
+              151,
+              20,
+              151,
+              24
+            ],
+            [
+              151,
+              25,
+              151,
+              31
+            ],
+            [
+              151,
+              32,
+              151,
+              35
+            ],
+            [
+              152,
+              12,
+              152,
+              18
+            ],
+            [
+              152,
+              19,
+              152,
+              22
+            ],
+            [
+              152,
+              19,
+              152,
+              58
+            ],
+            [
+              152,
+              23,
+              152,
+              29
+            ],
+            [
+              152,
+              30,
+              152,
+              36
+            ],
+            [
+              152,
+              30,
+              152,
+              44
+            ],
+            [
+              152,
+              30,
+              152,
+              57
+            ],
+            [
+              152,
+              45,
+              152,
+              56
+            ],
+            [
+              152,
+              47,
+              152,
+              49
+            ],
+            [
+              152,
+              49,
+              152,
+              55
+            ],
+            [
+              152,
+              50,
+              152,
+              54
+            ],
+            [
+              153,
+              15,
+              153,
+              21
+            ],
+            [
+              153,
+              22,
+              153,
+              28
+            ],
+            [
+              153,
+              22,
+              153,
+              33
+            ],
+            [
+              153,
+              22,
+              153,
+              118
+            ],
+            [
+              153,
+              34,
+              153,
+              50
+            ],
+            [
+              153,
+              36,
+              153,
+              44
+            ],
+            [
+              153,
+              44,
+              153,
+              49
+            ],
+            [
+              153,
+              45,
+              153,
+              48
+            ],
+            [
+              153,
+              51,
+              153,
+              62
+            ],
+            [
+              153,
+              53,
+              153,
+              55
+            ],
+            [
+              153,
+              55,
+              153,
+              61
+            ],
+            [
+              153,
+              56,
+              153,
+              60
+            ],
+            [
+              153,
+              63,
+              153,
+              74
+            ],
+            [
+              153,
+              65,
+              153,
+              67
+            ],
+            [
+              153,
+              67,
+              153,
+              73
+            ],
+            [
+              153,
+              68,
+              153,
+              72
+            ],
+            [
+              153,
+              75,
+              153,
+              81
+            ],
+            [
+              153,
+              82,
+              153,
+              117
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

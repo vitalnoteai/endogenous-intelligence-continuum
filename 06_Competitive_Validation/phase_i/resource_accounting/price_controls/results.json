@@ -1,0 +1,139 @@
+{
+  "D12": [
+    {
+      "days": 6,
+      "multiplier": 1,
+      "workload_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708",
+      "offer_span_days": 5.680042241087904,
+      "accepted_expense": 157784.60598961185,
+      "annual": 246500,
+      "overhead": 81041.09589041096,
+      "total": 238825.70188002283,
+      "nominal_days_sensitivity": 4052.054794520548,
+      "physical": {
+        "authorized_accepted": 27,
+        "transplanted": 24,
+        "courier_km": 16100,
+        "staff_hours": 331.962,
+        "machine_perfusion_hours": 71.651,
+        "mean_transit_h": 4.671398066826385
+      }
+    },
+    {
+      "days": 6,
+      "multiplier": 1.1,
+      "workload_sha256": "23b4bf303957a76449a23eaefa8af5490b7715ad0860601738f0bae8f9fa0708",
+      "offer_span_days": 5.680042241087904,
+      "accepted_expense": 173563.06658857304,
+      "annual": 246500,
+      "overhead": 81041.09589041096,
+      "total": 254604.16247898404,
+      "nominal_days_sensitivity": 4052.054794520548,
+      "physical": {
+        "authorized_accepted": 27,
+        "transplanted": 24,
+        "courier_km": 16100,
+        "staff_hours": 331.962,
+        "machine_perfusion_hours": 71.651,
+        "mean_transit_h": 4.671398066826385
+      }
+    },
+    {
+      "days": 120,
+      "multiplier": 1,
+      "workload_sha256": "23dc05fb0c718519917b255b0b0d094ffb82dbfb7ebd67dcb06f7cde980d7cfd",
+      "offer_span_days": 112.61888255829842,
+      "accepted_expense": 168124.32892866893,
+      "annual": 246500,
+      "overhead": 81041.09589041096,
+      "total": 249165.42481907987,
+      "nominal_days_sensitivity": 81041.09589041096,
+      "physical": {
+        "authorized_accepted": 29,
+        "transplanted": 26,
+        "courier_km": 15315,
+        "staff_hours": 358.059,
+        "machine_perfusion_hours": 75.287,
+        "mean_transit_h": 4.354199842184828
+      }
+    },
+    {
+      "days": 120,
+      "multiplier": 1.1,
+      "workload_sha256": "23dc05fb0c718519917b255b0b0d094ffb82dbfb7ebd67dcb06f7cde980d7cfd",
+      "offer_span_days": 112.61888255829842,
+      "accepted_expense": 184936.76182153582,
+      "annual": 246500,
+      "overhead": 81041.09589041096,
+      "total": 265977.8577119468,
+      "nominal_days_sensitivity": 81041.09589041096,
+      "physical": {
+        "authorized_accepted": 29,
+        "transplanted": 26,
+        "courier_km": 15315,
+        "staff_hours": 358.059,
+        "machine_perfusion_hours": 75.287,
+        "mean_transit_h": 4.354199842184828
+      }
+    }
+  ],
+  "protocol_sha256": "2b3bbf013c1677cfe1703d6760d16e09d00bdfc763c235e0157eaab7eabf66a0",
+  "D22": [
+    {
+      "power_factor": 1,
+      "labor_factor": 1,
+      "workload_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8",
+      "power_price": 0.16,
+      "labor_price": 78.0,
+      "opex": 32509244.665325727,
+      "hours": 327622.58762366243,
+      "kWh": 19182692.69175043,
+      "discharged": 914223.9999999974,
+      "departed": 914224.0,
+      "tail_hours": 400,
+      "arrival_hours": 8760
+    },
+    {
+      "power_factor": 1,
+      "labor_factor": 1.1,
+      "workload_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8",
+      "power_price": 0.16,
+      "labor_price": 85.80000000000001,
+      "opex": 35064700.8487903,
+      "hours": 327622.58762366243,
+      "kWh": 19182692.69175043,
+      "discharged": 914223.9999999974,
+      "departed": 914224.0,
+      "tail_hours": 400,
+      "arrival_hours": 8760
+    },
+    {
+      "power_factor": 1.25,
+      "labor_factor": 1,
+      "workload_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8",
+      "power_price": 0.2,
+      "labor_price": 78.0,
+      "opex": 33276552.372995745,
+      "hours": 327622.58762366243,
+      "kWh": 19182692.69175043,
+      "discharged": 914223.9999999974,
+      "departed": 914224.0,
+      "tail_hours": 400,
+      "arrival_hours": 8760
+    },
+    {
+      "power_factor": 1.25,
+      "labor_factor": 1.1,
+      "workload_sha256": "258617fed26c94e95d1ecf8a0d642c4daa8a5128afe5dfe155fca5737452c0b8",
+      "power_price": 0.2,
+      "labor_price": 85.80000000000001,
+      "opex": 35832008.55646032,
+      "hours": 327622.58762366243,
+      "kWh": 19182692.69175043,
+      "discharged": 914223.9999999974,
+      "departed": 914224.0,
+      "tail_hours": 400,
+      "arrival_hours": 8760
+    }
+  ]
+}

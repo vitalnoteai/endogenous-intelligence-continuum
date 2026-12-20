@@ -1,0 +1,14 @@
+{
+  "domain": "D16",
+  "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+  "source_fixture": "native_models/central/records/D16.json",
+  "observation_function": "simulate_fast",
+  "streams": {
+    "exogenous_scenario_panel": {
+      "samples_per_arm": 1,
+      "positions_differing": 0,
+      "reference_sha256": "c4dceb92e9eb769a7ce9855b790ccac98c86cf8b324f2ec7685f83e9834cbbc0",
+      "probe_sha256": "c4dceb92e9eb769a7ce9855b790ccac98c86cf8b324f2ec7685f83e9834cbbc0"
+    }
+  }
+}

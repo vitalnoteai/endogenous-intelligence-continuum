@@ -1,0 +1,31 @@
+{
+  "domain": "D24",
+  "function": "summarize",
+  "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "inp": 100102.61093070863,
+    "sum:df.chp_kwh": 17567.221689080066,
+    "sum:df.energy_kwh": 27000.252893460296,
+    "sum:df.net_energy_kwh": 9433.031204380228,
+    "sum:df.operating_cost_usd": 21538.925308874826,
+    "v": 100102.61093070862
+  },
+  "reference": {
+    "inp": 100102.61093070863,
+    "sum:df.chp_kwh": 17567.221689080066,
+    "sum:df.energy_kwh": 27000.252893460296,
+    "sum:df.net_energy_kwh": 9433.031204380228,
+    "sum:df.operating_cost_usd": 21538.925308874826,
+    "v": 100102.61093070862
+  },
+  "units": {
+    "inp": "m3",
+    "sum:df.chp_kwh": "kWh",
+    "sum:df.energy_kwh": "kWh",
+    "sum:df.net_energy_kwh": "kWh",
+    "sum:df.operating_cost_usd": "USD",
+    "v": "m3"
+  }
+}

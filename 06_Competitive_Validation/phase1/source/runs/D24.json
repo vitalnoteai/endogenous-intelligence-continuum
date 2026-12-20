@@ -1,0 +1,30 @@
+{
+  "domain_id": "D24",
+  "panel": {
+    "scope": "Uncalibrated wastewater process simulation. Both native reference plants and all five archived selected specifications.",
+    "seeds": [
+      20261210,
+      20261211,
+      20261212
+    ],
+    "days": 14
+  },
+  "source": {
+    "archive_sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056",
+    "envelope_sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056",
+    "members_sha256": {
+      "BCSO_UBSRL_Municipal_Wastewater_Executed_v1/primary_executed_engine/src/wastewater_engine.py": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "BCSO_UBSRL_Municipal_Wastewater_Executed_v1/primary_executed_engine/results/chosen_specifications.csv": "2c7afb587799d522ab8be6f2eb9a6f34a77a71b021321a8dfe05e6262dee410e"
+    }
+  },
+  "row_count": 84,
+  "csv_sha256": "1dd1f7fe79ef09d61319e1d1d8bdd69367e9f0751804dd79c1cf8d7fd8415dff",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1"
+  },
+  "external_competitor_executed": false
+}

@@ -1,0 +1,96 @@
+{
+  "arms": [
+    {
+      "arm": "reference",
+      "common_workload_sha256": "34106978f4ae42442194fb561d1cd9b5c7357a984a8f24a8e357552c79eec759",
+      "metrics": {
+        "burden_area": 86.99767307933551,
+        "critical_area": 23.186076609124314,
+        "critical_missed": 0.0,
+        "critical_served": 224.45697207256813,
+        "final_burden": 0.9981864749209942,
+        "final_critical_queue": 0.0,
+        "final_reserve": 0.0,
+        "final_routine_queue": 42.3640608910184,
+        "mobilized": 20.05863784544465,
+        "recharged": 2.058637845444654,
+        "reserve_below_20pct": 20,
+        "routine_area": 675.0077715773215,
+        "routine_missed": 0.0,
+        "routine_served": 88.08382973394107,
+        "score": 242.2776805804748,
+        "second_hit_critical": 18.669940963733513
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "recovery_step",
+        "trajectory"
+      ],
+      "primary_kernel_scope": {
+        "entered_code_objects": 10,
+        "observed_line_sites": 121,
+        "primary_code_objects": 41,
+        "primary_line_sites": 276
+      }
+    },
+    {
+      "arm": "probe",
+      "common_workload_sha256": "34106978f4ae42442194fb561d1cd9b5c7357a984a8f24a8e357552c79eec759",
+      "metrics": {
+        "burden_area": 85.2740019507195,
+        "critical_area": 24.42907948545509,
+        "critical_missed": 0.0,
+        "critical_served": 224.4569720725682,
+        "final_burden": 1.2454648249271536,
+        "final_critical_queue": 0.0,
+        "final_reserve": 0.0,
+        "final_routine_queue": 41.65219887005037,
+        "mobilized": 20.01455388082782,
+        "recharged": 2.014553880827818,
+        "reserve_below_20pct": 15,
+        "routine_area": 657.2492301514044,
+        "routine_missed": 0.0,
+        "routine_served": 88.7956917549091,
+        "score": 240.8586119680531,
+        "second_hit_critical": 16.567286645572143
+      },
+      "nonscalar_or_nonfinite_fields": [
+        "recovery_step",
+        "trajectory"
+      ],
+      "primary_kernel_scope": {
+        "entered_code_objects": 10,
+        "observed_line_sites": 121,
+        "primary_code_objects": 41,
+        "primary_line_sites": 276
+      }
+    }
+  ],
+  "definition": [
+    "AI service reserve mobilization",
+    "Use one native demand sequence. Halve the profile's per-step reserve mobilization rating."
+  ],
+  "domain": "D02",
+  "failures": [],
+  "inner_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+  "kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+  "probe_minus_reference": {
+    "burden_area": -1.7236711286160187,
+    "critical_area": 1.2430028763307774,
+    "critical_missed": 0.0,
+    "critical_served": 5.684341886080802e-14,
+    "final_burden": 0.2472783500061594,
+    "final_critical_queue": 0.0,
+    "final_reserve": 0.0,
+    "final_routine_queue": -0.7118620209680273,
+    "mobilized": -0.044083964616831395,
+    "recharged": -0.044083964616835836,
+    "reserve_below_20pct": -5,
+    "routine_area": -17.758541425917088,
+    "routine_missed": 0.0,
+    "routine_served": 0.7118620209680273,
+    "score": -1.4190686124216825,
+    "second_hit_critical": -2.1026543181613704
+  },
+  "protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "seed": 314159
+}

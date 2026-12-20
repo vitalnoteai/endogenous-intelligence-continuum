@@ -1,0 +1,31 @@
+{
+  "domain": "D16",
+  "function": "simulate_fast",
+  "kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+  "original_protocol_sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "capex": 13740000000.0,
+    "days": 120,
+    "out.energy_mwh_day": 2167.9795412485387,
+    "out.good_wpd": 781.4112026986212,
+    "out.operational_cost_musd_day": 8.016406316736289,
+    "score_start": 45
+  },
+  "reference": {
+    "capex": 13980000000.0,
+    "days": 120,
+    "out.energy_mwh_day": 2184.1844813394837,
+    "out.good_wpd": 781.4112026986212,
+    "out.operational_cost_musd_day": 8.083699210702465,
+    "score_start": 45
+  },
+  "units": {
+    "capex": "USD",
+    "days": "days",
+    "out.energy_mwh_day": "MWh/day",
+    "out.good_wpd": "wafers/day",
+    "out.operational_cost_musd_day": "million_USD/day",
+    "score_start": "days"
+  }
+}

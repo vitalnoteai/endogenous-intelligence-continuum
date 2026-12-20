@@ -1,0 +1,3552 @@
+{
+  "all_reciprocal_checks_pass": true,
+  "arm_simulations": 144,
+  "competitive_margin": null,
+  "context_details": [
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.871684772861286,
+        "constant_witness": {
+          "hour": 94,
+          "point": "Contemporary_BNR/nominal/314159",
+          "predicted_saving_kWh": 41.871684772861286,
+          "volume_m3": 1466.9772811190398
+        },
+        "flow_only_kWh_per_m3": 0.026949475659111283,
+        "flow_witness": {
+          "hour": 49,
+          "point": "Contemporary_BNR/nominal/314159",
+          "predicted_saving_kWh": 51.87677576110684,
+          "volume_m3": 1924.9641966064726
+        },
+        "segments": [
+          {
+            "a_at_end": 27.70057977140084,
+            "a_at_start": 41.871684772861286,
+            "b_from": 0.0,
+            "b_through": 0.009660071211634882,
+            "binding": {
+              "hour": 94,
+              "point": "Contemporary_BNR/nominal/314159",
+              "predicted_saving_kWh": 41.871684772861286,
+              "volume_m3": 1466.9772811190398
+            }
+          },
+          {
+            "a_at_end": 15.664185170014438,
+            "a_at_start": 27.70057977140084,
+            "b_from": 0.009660071211634882,
+            "b_through": 0.01774926364206177,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR/nominal/314159",
+              "predicted_saving_kWh": 42.074379131566914,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 7.2402731647216,
+            "a_at_start": 15.664185170014438,
+            "b_from": 0.01774926364206177,
+            "b_through": 0.023179518390966627,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR/nominal/314159",
+              "predicted_saving_kWh": 43.19847996707269,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 7.139870563970483,
+            "a_at_start": 7.2402731647216,
+            "b_from": 0.023179518390966627,
+            "b_through": 0.02324038300348819,
+            "binding": {
+              "hour": 46,
+              "point": "Contemporary_BNR/nominal/314159",
+              "predicted_saving_kWh": 45.477334639267774,
+              "volume_m3": 1649.6055193902423
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 7.139870563970483,
+            "b_from": 0.02324038300348819,
+            "b_through": 0.026949475659111283,
+            "binding": {
+              "hour": 49,
+              "point": "Contemporary_BNR/nominal/314159",
+              "predicted_saving_kWh": 51.87677576110684,
+              "volume_m3": 1924.9641966064726
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19979.074894381774,
+        "nameplate_only": 0.0,
+        "reciprocal": 19979.074894381774
+      },
+      "input_sha256": "d5357c44b7914811f5514de208c0f05306d6b1ec21017aeb9b34c649f862a440",
+      "joint_goal_misses": {
+        "efficiency_only": 3,
+        "nameplate_only": 3,
+        "reciprocal": 3,
+        "reference": 3
+      },
+      "maximum_grid_cost_residual_USD": 1.3322676295501878e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/nominal/314159",
+      "reciprocal_OPEX_saving_USD": 2597.2797362696324,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.88576664764017,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR/nominal/42",
+          "predicted_saving_kWh": 42.88576664764017,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.027114064465325438,
+        "flow_witness": {
+          "hour": 146,
+          "point": "Contemporary_BNR/nominal/42",
+          "predicted_saving_kWh": 59.299714413163585,
+          "volume_m3": 2187.0463017080474
+        },
+        "segments": [
+          {
+            "a_at_end": 0.9817245504493215,
+            "a_at_start": 42.88576664764017,
+            "b_from": 0.0,
+            "b_through": 0.026665182999175127,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR/nominal/42",
+              "predicted_saving_kWh": 42.88576664764017,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 0.9817245504493215,
+            "b_from": 0.026665182999175127,
+            "b_through": 0.027114064465325438,
+            "binding": {
+              "hour": 146,
+              "point": "Contemporary_BNR/nominal/42",
+              "predicted_saving_kWh": 59.299714413163585,
+              "volume_m3": 2187.0463017080474
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19919.70600813954,
+        "nameplate_only": 0.0,
+        "reciprocal": 19919.70600813954
+      },
+      "input_sha256": "052d48bc18d494dfedfb052ac3ca8acfc88f266f0bf1279e01593549288658f4",
+      "joint_goal_misses": {
+        "efficiency_only": 2,
+        "nameplate_only": 2,
+        "reciprocal": 2,
+        "reference": 2
+      },
+      "maximum_grid_cost_residual_USD": 1.5631940186722204e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/nominal/42",
+      "reciprocal_OPEX_saving_USD": 2589.56178105814,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.55115508412169,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/nominal/2022",
+          "predicted_saving_kWh": 41.55115508412169,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.026786886676303835,
+        "flow_witness": {
+          "hour": 4,
+          "point": "Contemporary_BNR/nominal/2022",
+          "predicted_saving_kWh": 63.18377541623354,
+          "volume_m3": 2358.7577078200375
+        },
+        "segments": [
+          {
+            "a_at_end": 6.152604136128588,
+            "a_at_start": 41.55115508412169,
+            "b_from": 0.0,
+            "b_through": 0.023593345747500806,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/nominal/2022",
+              "predicted_saving_kWh": 41.55115508412169,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.5948511012277393,
+            "a_at_start": 6.152604136128588,
+            "b_from": 0.023593345747500806,
+            "b_through": 0.026534698374277046,
+            "binding": {
+              "hour": 72,
+              "point": "Contemporary_BNR/nominal/2022",
+              "predicted_saving_kWh": 50.73277032835878,
+              "volume_m3": 1889.5228624771237
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 0.5948511012277393,
+            "b_from": 0.026534698374277046,
+            "b_through": 0.026786886676303835,
+            "binding": {
+              "hour": 4,
+              "point": "Contemporary_BNR/nominal/2022",
+              "predicted_saving_kWh": 63.18377541623354,
+              "volume_m3": 2358.7577078200375
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19922.5178589544,
+        "nameplate_only": 0.0,
+        "reciprocal": 19922.5178589544
+      },
+      "input_sha256": "ccf28a77efee5eaef83045cb9b929445cab4d1dedac0f366b7c600899b1e5aa3",
+      "joint_goal_misses": {
+        "efficiency_only": 3,
+        "nameplate_only": 3,
+        "reciprocal": 3,
+        "reference": 3
+      },
+      "maximum_grid_cost_residual_USD": 1.4033219031261979e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/nominal/2022",
+      "reciprocal_OPEX_saving_USD": 2589.927321664073,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.074379131566914,
+        "constant_witness": {
+          "hour": 261,
+          "point": "Contemporary_BNR/storm/314159",
+          "predicted_saving_kWh": 42.074379131566914,
+          "volume_m3": 1487.959979306761
+        },
+        "flow_only_kWh_per_m3": 0.022659743349177586,
+        "flow_witness": {
+          "hour": 75,
+          "point": "Contemporary_BNR/storm/314159",
+          "predicted_saving_kWh": 77.89286776279795,
+          "volume_m3": 3437.5
+        },
+        "segments": [
+          {
+            "a_at_end": 15.664185170014438,
+            "a_at_start": 42.074379131566914,
+            "b_from": 0.0,
+            "b_through": 0.01774926364206177,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR/storm/314159",
+              "predicted_saving_kWh": 42.074379131566914,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 14.664436611610164,
+            "a_at_start": 15.664185170014438,
+            "b_from": 0.01774926364206177,
+            "b_through": 0.018393725425800082,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR/storm/314159",
+              "predicted_saving_kWh": 43.19847996707269,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 14.664436611610164,
+            "b_from": 0.018393725425800082,
+            "b_through": 0.022659743349177586,
+            "binding": {
+              "hour": 75,
+              "point": "Contemporary_BNR/storm/314159",
+              "predicted_saving_kWh": 77.89286776279795,
+              "volume_m3": 3437.5
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20705.466142483398,
+        "nameplate_only": 0.0,
+        "reciprocal": 20705.466142483398
+      },
+      "input_sha256": "9c1017e8acc4fbd94caa2eb114ef6ee9ea3933fce46102b39ebe01ab1caede76",
+      "joint_goal_misses": {
+        "efficiency_only": 45,
+        "nameplate_only": 45,
+        "reciprocal": 45,
+        "reference": 45
+      },
+      "maximum_grid_cost_residual_USD": 1.5631940186722204e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.2789769243681803e-13,
+      "point": "Contemporary_BNR/storm/314159",
+      "reciprocal_OPEX_saving_USD": 2691.7105985228436,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.88576664764017,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR/storm/42",
+          "predicted_saving_kWh": 42.88576664764017,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.022818252116586394,
+        "flow_witness": {
+          "hour": 75,
+          "point": "Contemporary_BNR/storm/42",
+          "predicted_saving_kWh": 78.43774165076573,
+          "volume_m3": 3437.5
+        },
+        "segments": [
+          {
+            "a_at_end": 12.945140114002779,
+            "a_at_start": 42.88576664764017,
+            "b_from": 0.0,
+            "b_through": 0.01905239317433104,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR/storm/42",
+              "predicted_saving_kWh": 42.88576664764017,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 12.945140114002783,
+            "b_from": 0.01905239317433104,
+            "b_through": 0.022818252116586394,
+            "binding": {
+              "hour": 75,
+              "point": "Contemporary_BNR/storm/42",
+              "predicted_saving_kWh": 78.43774165076573,
+              "volume_m3": 3437.5
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20656.73695756097,
+        "nameplate_only": 0.0,
+        "reciprocal": 20656.73695756097
+      },
+      "input_sha256": "f17cd032f5bce4b9c9f5040fb05a7e6838aec031f4d8b5d82c9397488ab1a381",
+      "joint_goal_misses": {
+        "efficiency_only": 44,
+        "nameplate_only": 44,
+        "reciprocal": 44,
+        "reference": 44
+      },
+      "maximum_grid_cost_residual_USD": 1.5631940186722204e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/storm/42",
+      "reciprocal_OPEX_saving_USD": 2685.3758044829265,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.55115508412169,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/storm/2022",
+          "predicted_saving_kWh": 41.55115508412169,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.022935146876685575,
+        "flow_witness": {
+          "hour": 75,
+          "point": "Contemporary_BNR/storm/2022",
+          "predicted_saving_kWh": 78.83956738860667,
+          "volume_m3": 3437.5
+        },
+        "segments": [
+          {
+            "a_at_end": 12.67035613075895,
+            "a_at_start": 41.55115508412169,
+            "b_from": 0.0,
+            "b_through": 0.019249225093192063,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/storm/2022",
+              "predicted_saving_kWh": 41.55115508412169,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 12.670356130758947,
+            "b_from": 0.019249225093192063,
+            "b_through": 0.022935146876685575,
+            "binding": {
+              "hour": 75,
+              "point": "Contemporary_BNR/storm/2022",
+              "predicted_saving_kWh": 78.83956738860667,
+              "volume_m3": 3437.5
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20655.957679359202,
+        "nameplate_only": 0.0,
+        "reciprocal": 20655.957679359202
+      },
+      "input_sha256": "c5556b41ac59c7dfcf988e0cf84f1a57dd7aa25c3b7eabffc4bb0d8c7300f45f",
+      "joint_goal_misses": {
+        "efficiency_only": 44,
+        "nameplate_only": 44,
+        "reciprocal": 44,
+        "reference": 44
+      },
+      "maximum_grid_cost_residual_USD": 1.4210854715202004e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/storm/2022",
+      "reciprocal_OPEX_saving_USD": 2685.2744983166967,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.871684772861286,
+        "constant_witness": {
+          "hour": 94,
+          "point": "Contemporary_BNR/equipment/314159",
+          "predicted_saving_kWh": 41.871684772861286,
+          "volume_m3": 1466.9772811190398
+        },
+        "flow_only_kWh_per_m3": 0.026949475659111283,
+        "flow_witness": {
+          "hour": 49,
+          "point": "Contemporary_BNR/equipment/314159",
+          "predicted_saving_kWh": 51.87677576110684,
+          "volume_m3": 1924.9641966064726
+        },
+        "segments": [
+          {
+            "a_at_end": 27.91054476237202,
+            "a_at_start": 41.871684772861286,
+            "b_from": 0.0,
+            "b_through": 0.009516943575185722,
+            "binding": {
+              "hour": 94,
+              "point": "Contemporary_BNR/equipment/314159",
+              "predicted_saving_kWh": 41.871684772861286,
+              "volume_m3": 1466.9772811190398
+            }
+          },
+          {
+            "a_at_end": 15.59062317130137,
+            "a_at_start": 27.91054476237202,
+            "b_from": 0.009516943575185722,
+            "b_through": 0.017796683462283015,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR/equipment/314159",
+              "predicted_saving_kWh": 42.07137592756898,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 7.2402731647216,
+            "a_at_start": 15.59062317130137,
+            "b_from": 0.017796683462283015,
+            "b_through": 0.023179518390966627,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR/equipment/314159",
+              "predicted_saving_kWh": 43.19847996707269,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 7.139870563970483,
+            "a_at_start": 7.2402731647216,
+            "b_from": 0.023179518390966627,
+            "b_through": 0.02324038300348819,
+            "binding": {
+              "hour": 46,
+              "point": "Contemporary_BNR/equipment/314159",
+              "predicted_saving_kWh": 45.477334639267774,
+              "volume_m3": 1649.6055193902423
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 7.139870563970483,
+            "b_from": 0.02324038300348819,
+            "b_through": 0.026949475659111283,
+            "binding": {
+              "hour": 49,
+              "point": "Contemporary_BNR/equipment/314159",
+              "predicted_saving_kWh": 51.87677576110684,
+              "volume_m3": 1924.9641966064726
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19839.201032936686,
+        "nameplate_only": 1870.3569309111308,
+        "reciprocal": 19951.274657462043
+      },
+      "input_sha256": "17063ee25ce5ec1f64b11611a6b3ff3811403354b7b3202d1dac00361cbe74d2",
+      "joint_goal_misses": {
+        "efficiency_only": 45,
+        "nameplate_only": 45,
+        "reciprocal": 45,
+        "reference": 45
+      },
+      "maximum_grid_cost_residual_USD": 1.7053025658242404e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.4210854715202004e-13,
+      "point": "Contemporary_BNR/equipment/314159",
+      "reciprocal_OPEX_saving_USD": 2593.6657054700663,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.88381967621205,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR/equipment/42",
+          "predicted_saving_kWh": 42.88381967621205,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.027108862297312408,
+        "flow_witness": {
+          "hour": 146,
+          "point": "Contemporary_BNR/equipment/42",
+          "predicted_saving_kWh": 59.288337030849824,
+          "volume_m3": 2187.0463017080474
+        },
+        "segments": [
+          {
+            "a_at_end": 1.0038529776023921,
+            "a_at_start": 42.88381967621205,
+            "b_from": 0.0,
+            "b_through": 0.026649862880236328,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR/equipment/42",
+              "predicted_saving_kWh": 42.88381967621205,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 1.0038529776023921,
+            "b_from": 0.026649862880236328,
+            "b_through": 0.027108862297312408,
+            "binding": {
+              "hour": 146,
+              "point": "Contemporary_BNR/equipment/42",
+              "predicted_saving_kWh": 59.288337030849824,
+              "volume_m3": 2187.0463017080474
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19784.829107252488,
+        "nameplate_only": 1841.3685801614572,
+        "reciprocal": 19892.90589306304
+      },
+      "input_sha256": "3568ba9ae419743b80b67e182d4cf5006ccfb44feca7caf8d0c29babb7ae9047",
+      "joint_goal_misses": {
+        "efficiency_only": 44,
+        "nameplate_only": 44,
+        "reciprocal": 44,
+        "reference": 44
+      },
+      "maximum_grid_cost_residual_USD": 1.5631940186722204e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/equipment/42",
+      "reciprocal_OPEX_saving_USD": 2586.077766098196,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.55115508412169,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/equipment/2022",
+          "predicted_saving_kWh": 41.55115508412169,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.026786886676303835,
+        "flow_witness": {
+          "hour": 4,
+          "point": "Contemporary_BNR/equipment/2022",
+          "predicted_saving_kWh": 63.18377541623354,
+          "volume_m3": 2358.7577078200375
+        },
+        "segments": [
+          {
+            "a_at_end": 6.152604136128588,
+            "a_at_start": 41.55115508412169,
+            "b_from": 0.0,
+            "b_through": 0.023593345747500806,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/equipment/2022",
+              "predicted_saving_kWh": 41.55115508412169,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.5948511012277393,
+            "a_at_start": 6.152604136128588,
+            "b_from": 0.023593345747500806,
+            "b_through": 0.026534698374277046,
+            "binding": {
+              "hour": 72,
+              "point": "Contemporary_BNR/equipment/2022",
+              "predicted_saving_kWh": 50.73277032835878,
+              "volume_m3": 1889.5228624771237
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 0.5948511012277393,
+            "b_from": 0.026534698374277046,
+            "b_through": 0.026786886676303835,
+            "binding": {
+              "hour": 4,
+              "point": "Contemporary_BNR/equipment/2022",
+              "predicted_saving_kWh": 63.18377541623354,
+              "volume_m3": 2358.7577078200375
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19805.684664586122,
+        "nameplate_only": 1784.1703790890488,
+        "reciprocal": 19899.108662025348
+      },
+      "input_sha256": "46b4ed03c36dc5321df88221a44c6fac81ed76858cbb3b280bc225bc59f2d939",
+      "joint_goal_misses": {
+        "efficiency_only": 45,
+        "nameplate_only": 45,
+        "reciprocal": 45,
+        "reference": 45
+      },
+      "maximum_grid_cost_residual_USD": 1.5987211554602254e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/equipment/2022",
+      "reciprocal_OPEX_saving_USD": 2586.884126063296,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 35.04451588530488,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/load_ramp/314159",
+          "predicted_saving_kWh": 35.04451588530488,
+          "volume_m3": 1337.473892513604
+        },
+        "flow_only_kWh_per_m3": 0.02509838247722271,
+        "flow_witness": {
+          "hour": 27,
+          "point": "Contemporary_BNR/load_ramp/314159",
+          "predicted_saving_kWh": 49.324426993459,
+          "volume_m3": 1965.2432597288655
+        },
+        "segments": [
+          {
+            "a_at_end": 9.921414754687603,
+            "a_at_start": 35.04451588530488,
+            "b_from": 0.0,
+            "b_through": 0.018783993669888956,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/load_ramp/314159",
+              "predicted_saving_kWh": 35.04451588530488,
+              "volume_m3": 1337.473892513604
+            }
+          },
+          {
+            "a_at_end": 3.0366812006223682,
+            "a_at_start": 9.921414754687603,
+            "b_from": 0.018783993669888956,
+            "b_through": 0.023512474683981568,
+            "binding": {
+              "hour": 23,
+              "point": "Contemporary_BNR/load_ramp/314159",
+              "predicted_saving_kWh": 37.271168536716964,
+              "volume_m3": 1456.013788264391
+            }
+          },
+          {
+            "a_at_end": 1.6231811177007955,
+            "a_at_start": 3.0366812006223682,
+            "b_from": 0.023512474683981568,
+            "b_through": 0.0242724383557175,
+            "binding": {
+              "hour": 3,
+              "point": "Contemporary_BNR/load_ramp/314159",
+              "predicted_saving_kWh": 46.76888334600026,
+              "volume_m3": 1859.9574367717019
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 1.6231811177007955,
+            "b_from": 0.0242724383557175,
+            "b_through": 0.02509838247722271,
+            "binding": {
+              "hour": 27,
+              "point": "Contemporary_BNR/load_ramp/314159",
+              "predicted_saving_kWh": 49.324426993459,
+              "volume_m3": 1965.2432597288655
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20197.628364179676,
+        "nameplate_only": 0.0,
+        "reciprocal": 20197.628364179676
+      },
+      "input_sha256": "f4c842a0212a5a17da2edc533a4ab2b7d6c7f85e6e9efe6f1ad5ac9d097a34fa",
+      "joint_goal_misses": {
+        "efficiency_only": 24,
+        "nameplate_only": 24,
+        "reciprocal": 24,
+        "reference": 24
+      },
+      "maximum_grid_cost_residual_USD": 1.8829382497642655e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/load_ramp/314159",
+      "reciprocal_OPEX_saving_USD": 2625.6916873433574,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 35.146178685553615,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/load_ramp/42",
+          "predicted_saving_kWh": 35.146178685553615,
+          "volume_m3": 1325.3260111535067
+        },
+        "flow_only_kWh_per_m3": 0.025451027754166376,
+        "flow_witness": {
+          "hour": 7,
+          "point": "Contemporary_BNR/load_ramp/42",
+          "predicted_saving_kWh": 52.96101117680978,
+          "volume_m3": 2080.8987239479934
+        },
+        "segments": [
+          {
+            "a_at_end": 7.095672121448395,
+            "a_at_start": 35.146178685553615,
+            "b_from": 0.0,
+            "b_through": 0.02116498606987368,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/load_ramp/42",
+              "predicted_saving_kWh": 35.146178685553615,
+              "volume_m3": 1325.3260111535067
+            }
+          },
+          {
+            "a_at_end": 2.1299678884163953,
+            "a_at_start": 7.095672121448395,
+            "b_from": 0.02116498606987368,
+            "b_through": 0.024427446998455542,
+            "binding": {
+              "hour": 18,
+              "point": "Contemporary_BNR/load_ramp/42",
+              "predicted_saving_kWh": 39.31032946752729,
+              "volume_m3": 1522.073165544548
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 2.1299678884163953,
+            "b_from": 0.024427446998455542,
+            "b_through": 0.025451027754166376,
+            "binding": {
+              "hour": 7,
+              "point": "Contemporary_BNR/load_ramp/42",
+              "predicted_saving_kWh": 52.96101117680978,
+              "volume_m3": 2080.8987239479934
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20138.515811823374,
+        "nameplate_only": 0.0,
+        "reciprocal": 20138.515811823374
+      },
+      "input_sha256": "fc3ea6fdebb725b78c907545e2ce74ec62f385343e2ba985b09c3b2cc765da3d",
+      "joint_goal_misses": {
+        "efficiency_only": 22,
+        "nameplate_only": 22,
+        "reciprocal": 22,
+        "reference": 22
+      },
+      "maximum_grid_cost_residual_USD": 1.474376176702208e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/load_ramp/42",
+      "reciprocal_OPEX_saving_USD": 2618.0070555370394,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 33.12953719083916,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR/load_ramp/2022",
+          "predicted_saving_kWh": 33.12953719083916,
+          "volume_m3": 1301.5637237731266
+        },
+        "flow_only_kWh_per_m3": 0.024470962880513387,
+        "flow_witness": {
+          "hour": 4,
+          "point": "Contemporary_BNR/load_ramp/2022",
+          "predicted_saving_kWh": 49.255315039734604,
+          "volume_m3": 2012.8065773397657
+        },
+        "segments": [
+          {
+            "a_at_end": 3.619606285389235,
+            "a_at_start": 33.12953719083916,
+            "b_from": 0.0,
+            "b_through": 0.02267267469617473,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR/load_ramp/2022",
+              "predicted_saving_kWh": 33.12953719083916,
+              "volume_m3": 1301.5637237731266
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 3.6196062853892386,
+            "b_from": 0.02267267469617473,
+            "b_through": 0.024470962880513387,
+            "binding": {
+              "hour": 4,
+              "point": "Contemporary_BNR/load_ramp/2022",
+              "predicted_saving_kWh": 49.255315039734604,
+              "volume_m3": 2012.8065773397657
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20156.097778869324,
+        "nameplate_only": 0.0,
+        "reciprocal": 20156.097778869324
+      },
+      "input_sha256": "88bc5a485134941d3eb1aa7898aa3f02b8b623536d90173f9073aaa0d943ddb8",
+      "joint_goal_misses": {
+        "efficiency_only": 17,
+        "nameplate_only": 17,
+        "reciprocal": 17,
+        "reference": 17
+      },
+      "maximum_grid_cost_residual_USD": 1.509903313490213e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 1.5631940186722204e-13,
+      "point": "Contemporary_BNR/load_ramp/2022",
+      "reciprocal_OPEX_saving_USD": 2620.2927112530124,
+      "separate_capital_surrogate_difference_USD": 311500.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.897897765826606,
+        "constant_witness": {
+          "hour": 94,
+          "point": "Contemporary_BNR_MBR/nominal/314159",
+          "predicted_saving_kWh": 41.897897765826606,
+          "volume_m3": 1466.9772811190398
+        },
+        "flow_only_kWh_per_m3": 0.026962967833374412,
+        "flow_witness": {
+          "hour": 49,
+          "point": "Contemporary_BNR_MBR/nominal/314159",
+          "predicted_saving_kWh": 51.90274771349774,
+          "volume_m3": 1924.9641966064726
+        },
+        "segments": [
+          {
+            "a_at_end": 27.703986876537826,
+            "a_at_start": 41.897897765826606,
+            "b_from": 0.0,
+            "b_through": 0.009675617388199345,
+            "binding": {
+              "hour": 94,
+              "point": "Contemporary_BNR_MBR/nominal/314159",
+              "predicted_saving_kWh": 41.897897765826606,
+              "volume_m3": 1466.9772811190398
+            }
+          },
+          {
+            "a_at_end": 15.704863531253554,
+            "a_at_start": 27.703986876537826,
+            "b_from": 0.009675617388199345,
+            "b_through": 0.01773976125776407,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR_MBR/nominal/314159",
+              "predicted_saving_kWh": 42.10091832526306,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 7.26598729472839,
+            "a_at_start": 15.704863531253554,
+            "b_from": 0.01773976125776407,
+            "b_through": 0.023179662307302406,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR_MBR/nominal/314159",
+              "predicted_saving_kWh": 43.22441735337312,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 7.165699784765749,
+            "a_at_start": 7.26598729472839,
+            "b_from": 0.023179662307302406,
+            "b_through": 0.023240457151150716,
+            "binding": {
+              "hour": 46,
+              "point": "Contemporary_BNR_MBR/nominal/314159",
+              "predicted_saving_kWh": 45.5032861744564,
+              "volume_m3": 1649.6055193902423
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 7.165699784765749,
+            "b_from": 0.023240457151150716,
+            "b_through": 0.026962967833374412,
+            "binding": {
+              "hour": 49,
+              "point": "Contemporary_BNR_MBR/nominal/314159",
+              "predicted_saving_kWh": 51.90274771349774,
+              "volume_m3": 1924.9641966064726
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20026.139756024,
+        "nameplate_only": 0.0,
+        "reciprocal": 20026.139756024
+      },
+      "input_sha256": "d5357c44b7914811f5514de208c0f05306d6b1ec21017aeb9b34c649f862a440",
+      "joint_goal_misses": {
+        "efficiency_only": 2,
+        "nameplate_only": 2,
+        "reciprocal": 2,
+        "reference": 2
+      },
+      "maximum_grid_cost_residual_USD": 1.7763568394002505e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 4.263256414560601e-13,
+      "point": "Contemporary_BNR_MBR/nominal/314159",
+      "reciprocal_OPEX_saving_USD": 2603.398168283121,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.91234435249572,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR_MBR/nominal/42",
+          "predicted_saving_kWh": 42.91234435249572,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.027147339989819146,
+        "flow_witness": {
+          "hour": 146,
+          "point": "Contemporary_BNR_MBR/nominal/42",
+          "predicted_saving_kWh": 59.37248952594494,
+          "volume_m3": 2187.0463017080474
+        },
+        "segments": [
+          {
+            "a_at_end": 0.8903624303366158,
+            "a_at_start": 42.91234435249572,
+            "b_from": 0.0,
+            "b_through": 0.026740232728467952,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR_MBR/nominal/42",
+              "predicted_saving_kWh": 42.91234435249572,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 0.8903624303366158,
+            "b_from": 0.026740232728467952,
+            "b_through": 0.027147339989819146,
+            "binding": {
+              "hour": 146,
+              "point": "Contemporary_BNR_MBR/nominal/42",
+              "predicted_saving_kWh": 59.37248952594494,
+              "volume_m3": 2187.0463017080474
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19965.117597509136,
+        "nameplate_only": 0.0,
+        "reciprocal": 19965.117597509136
+      },
+      "input_sha256": "052d48bc18d494dfedfb052ac3ca8acfc88f266f0bf1279e01593549288658f4",
+      "joint_goal_misses": {
+        "efficiency_only": 2,
+        "nameplate_only": 2,
+        "reciprocal": 2,
+        "reference": 2
+      },
+      "maximum_grid_cost_residual_USD": 1.865174681370263e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.552713678800501e-13,
+      "point": "Contemporary_BNR_MBR/nominal/42",
+      "reciprocal_OPEX_saving_USD": 2595.465287676188,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.57690919762412,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/nominal/2022",
+          "predicted_saving_kWh": 41.57690919762412,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.02686333173068218,
+        "flow_witness": {
+          "hour": 72,
+          "point": "Contemporary_BNR_MBR/nominal/2022",
+          "predicted_saving_kWh": 50.758879467431136,
+          "volume_m3": 1889.5228624771237
+        },
+        "segments": [
+          {
+            "a_at_end": 6.176989493656116,
+            "a_at_start": 41.57690919762412,
+            "b_from": 0.0,
+            "b_through": 0.02359425803153772,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/nominal/2022",
+              "predicted_saving_kWh": 41.57690919762412,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 6.176989493656116,
+            "b_from": 0.02359425803153772,
+            "b_through": 0.02686333173068218,
+            "binding": {
+              "hour": 72,
+              "point": "Contemporary_BNR_MBR/nominal/2022",
+              "predicted_saving_kWh": 50.758879467431136,
+              "volume_m3": 1889.5228624771237
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19967.135221032127,
+        "nameplate_only": 0.0,
+        "reciprocal": 19967.135221032127
+      },
+      "input_sha256": "ccf28a77efee5eaef83045cb9b929445cab4d1dedac0f366b7c600899b1e5aa3",
+      "joint_goal_misses": {
+        "efficiency_only": 3,
+        "nameplate_only": 3,
+        "reciprocal": 3,
+        "reference": 3
+      },
+      "maximum_grid_cost_residual_USD": 1.8207657603852567e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.907985046680551e-13,
+      "point": "Contemporary_BNR_MBR/nominal/2022",
+      "reciprocal_OPEX_saving_USD": 2595.7275787341773,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.10091832526306,
+        "constant_witness": {
+          "hour": 261,
+          "point": "Contemporary_BNR_MBR/storm/314159",
+          "predicted_saving_kWh": 42.10091832526306,
+          "volume_m3": 1487.959979306761
+        },
+        "flow_only_kWh_per_m3": 0.02412672962056349,
+        "flow_witness": {
+          "hour": 75,
+          "point": "Contemporary_BNR_MBR/storm/314159",
+          "predicted_saving_kWh": 77.20553478580317,
+          "volume_m3": 3200.0
+        },
+        "segments": [
+          {
+            "a_at_end": 15.704863531253554,
+            "a_at_start": 42.10091832526306,
+            "b_from": 0.0,
+            "b_through": 0.01773976125776407,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR_MBR/storm/314159",
+              "predicted_saving_kWh": 42.10091832526306,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 11.251108028014606,
+            "a_at_start": 15.704863531253554,
+            "b_from": 0.01773976125776407,
+            "b_through": 0.020610758361808926,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR_MBR/storm/314159",
+              "predicted_saving_kWh": 43.22441735337312,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 11.251108028014599,
+            "b_from": 0.020610758361808926,
+            "b_through": 0.02412672962056349,
+            "binding": {
+              "hour": 75,
+              "point": "Contemporary_BNR_MBR/storm/314159",
+              "predicted_saving_kWh": 77.20553478580317,
+              "volume_m3": 3200.0
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20762.59763934988,
+        "nameplate_only": 0.0,
+        "reciprocal": 20762.59763934988
+      },
+      "input_sha256": "9c1017e8acc4fbd94caa2eb114ef6ee9ea3933fce46102b39ebe01ab1caede76",
+      "joint_goal_misses": {
+        "efficiency_only": 41,
+        "nameplate_only": 41,
+        "reciprocal": 41,
+        "reference": 41
+      },
+      "maximum_grid_cost_residual_USD": 1.8118839761882555e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 4.831690603168681e-13,
+      "point": "Contemporary_BNR_MBR/storm/314159",
+      "reciprocal_OPEX_saving_USD": 2699.1376931154855,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.91234435249572,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR_MBR/storm/42",
+          "predicted_saving_kWh": 42.91234435249572,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.024324294661109483,
+        "flow_witness": {
+          "hour": 75,
+          "point": "Contemporary_BNR_MBR/storm/42",
+          "predicted_saving_kWh": 77.83774291555035,
+          "volume_m3": 3200.0
+        },
+        "segments": [
+          {
+            "a_at_end": 9.209851391534713,
+            "a_at_start": 42.91234435249572,
+            "b_from": 0.0,
+            "b_through": 0.021446216101254887,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR_MBR/storm/42",
+              "predicted_saving_kWh": 42.91234435249572,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 9.209851391534713,
+            "b_from": 0.021446216101254887,
+            "b_through": 0.024324294661109483,
+            "binding": {
+              "hour": 75,
+              "point": "Contemporary_BNR_MBR/storm/42",
+              "predicted_saving_kWh": 77.83774291555035,
+              "volume_m3": 3200.0
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20712.572405455707,
+        "nameplate_only": 0.0,
+        "reciprocal": 20712.572405455707
+      },
+      "input_sha256": "f17cd032f5bce4b9c9f5040fb05a7e6838aec031f4d8b5d82c9397488ab1a381",
+      "joint_goal_misses": {
+        "efficiency_only": 41,
+        "nameplate_only": 41,
+        "reciprocal": 41,
+        "reference": 41
+      },
+      "maximum_grid_cost_residual_USD": 1.687538997430238e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 4.405364961712621e-13,
+      "point": "Contemporary_BNR_MBR/storm/42",
+      "reciprocal_OPEX_saving_USD": 2692.6344127092407,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.57690919762412,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/storm/2022",
+          "predicted_saving_kWh": 41.57690919762412,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.024407228792323033,
+        "flow_witness": {
+          "hour": 97,
+          "point": "Contemporary_BNR_MBR/storm/2022",
+          "predicted_saving_kWh": 78.05368644075872,
+          "volume_m3": 3197.9741372895833
+        },
+        "segments": [
+          {
+            "a_at_end": 9.338481700885772,
+            "a_at_start": 41.57690919762412,
+            "b_from": 0.0,
+            "b_through": 0.021487104582437917,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/storm/2022",
+              "predicted_saving_kWh": 41.57690919762412,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 9.33848170088578,
+            "b_from": 0.021487104582437917,
+            "b_through": 0.024407228792323033,
+            "binding": {
+              "hour": 97,
+              "point": "Contemporary_BNR_MBR/storm/2022",
+              "predicted_saving_kWh": 78.05368644075872,
+              "volume_m3": 3197.9741372895833
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20710.785109537574,
+        "nameplate_only": 0.0,
+        "reciprocal": 20710.785109537574
+      },
+      "input_sha256": "c5556b41ac59c7dfcf988e0cf84f1a57dd7aa25c3b7eabffc4bb0d8c7300f45f",
+      "joint_goal_misses": {
+        "efficiency_only": 42,
+        "nameplate_only": 42,
+        "reciprocal": 42,
+        "reference": 42
+      },
+      "maximum_grid_cost_residual_USD": 1.936228954946273e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.765876499528531e-13,
+      "point": "Contemporary_BNR_MBR/storm/2022",
+      "reciprocal_OPEX_saving_USD": 2692.4020642398837,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.897897765826606,
+        "constant_witness": {
+          "hour": 94,
+          "point": "Contemporary_BNR_MBR/equipment/314159",
+          "predicted_saving_kWh": 41.897897765826606,
+          "volume_m3": 1466.9772811190398
+        },
+        "flow_only_kWh_per_m3": 0.026962967833374412,
+        "flow_witness": {
+          "hour": 49,
+          "point": "Contemporary_BNR_MBR/equipment/314159",
+          "predicted_saving_kWh": 51.90274771349774,
+          "volume_m3": 1924.9641966064726
+        },
+        "segments": [
+          {
+            "a_at_end": 27.704817537376226,
+            "a_at_start": 41.897897765826606,
+            "b_from": 0.0,
+            "b_through": 0.009675051148456513,
+            "binding": {
+              "hour": 94,
+              "point": "Contemporary_BNR_MBR/equipment/314159",
+              "predicted_saving_kWh": 41.897897765826606,
+              "volume_m3": 1466.9772811190398
+            }
+          },
+          {
+            "a_at_end": 15.704572506205789,
+            "a_at_start": 27.704817537376226,
+            "b_from": 0.009675051148456513,
+            "b_through": 0.017739948859456334,
+            "binding": {
+              "hour": 261,
+              "point": "Contemporary_BNR_MBR/equipment/314159",
+              "predicted_saving_kWh": 42.10090644402543,
+              "volume_m3": 1487.959979306761
+            }
+          },
+          {
+            "a_at_end": 7.26598729472839,
+            "a_at_start": 15.704572506205789,
+            "b_from": 0.017739948859456334,
+            "b_through": 0.023179662307302406,
+            "binding": {
+              "hour": 44,
+              "point": "Contemporary_BNR_MBR/equipment/314159",
+              "predicted_saving_kWh": 43.22441735337312,
+              "volume_m3": 1551.2922311778702
+            }
+          },
+          {
+            "a_at_end": 7.165699784765749,
+            "a_at_start": 7.26598729472839,
+            "b_from": 0.023179662307302406,
+            "b_through": 0.023240457151150716,
+            "binding": {
+              "hour": 46,
+              "point": "Contemporary_BNR_MBR/equipment/314159",
+              "predicted_saving_kWh": 45.5032861744564,
+              "volume_m3": 1649.6055193902423
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 7.165699784765749,
+            "b_from": 0.023240457151150716,
+            "b_through": 0.026962967833374412,
+            "binding": {
+              "hour": 49,
+              "point": "Contemporary_BNR_MBR/equipment/314159",
+              "predicted_saving_kWh": 51.90274771349774,
+              "volume_m3": 1924.9641966064726
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20026.433913476976,
+        "nameplate_only": 1234.738306507168,
+        "reciprocal": 20026.497776666864
+      },
+      "input_sha256": "17063ee25ce5ec1f64b11611a6b3ff3811403354b7b3202d1dac00361cbe74d2",
+      "joint_goal_misses": {
+        "efficiency_only": 2,
+        "nameplate_only": 26,
+        "reciprocal": 2,
+        "reference": 2
+      },
+      "maximum_grid_cost_residual_USD": 2.042810365310288e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 4.334310688136611e-13,
+      "point": "Contemporary_BNR_MBR/equipment/314159",
+      "reciprocal_OPEX_saving_USD": 2603.444710966693,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.91234435249574,
+        "constant_witness": {
+          "hour": 334,
+          "point": "Contemporary_BNR_MBR/equipment/42",
+          "predicted_saving_kWh": 42.91234435249574,
+          "volume_m3": 1571.4890124131953
+        },
+        "flow_only_kWh_per_m3": 0.02714733996502597,
+        "flow_witness": {
+          "hour": 146,
+          "point": "Contemporary_BNR_MBR/equipment/42",
+          "predicted_saving_kWh": 59.37248947172112,
+          "volume_m3": 2187.0463017080474
+        },
+        "segments": [
+          {
+            "a_at_end": 0.8903625687675643,
+            "a_at_start": 42.91234435249574,
+            "b_from": 0.0,
+            "b_through": 0.02674023264037893,
+            "binding": {
+              "hour": 334,
+              "point": "Contemporary_BNR_MBR/equipment/42",
+              "predicted_saving_kWh": 42.91234435249574,
+              "volume_m3": 1571.4890124131953
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 0.8903625687675643,
+            "b_from": 0.02674023264037893,
+            "b_through": 0.02714733996502597,
+            "binding": {
+              "hour": 146,
+              "point": "Contemporary_BNR_MBR/equipment/42",
+              "predicted_saving_kWh": 59.37248947172112,
+              "volume_m3": 2187.0463017080474
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19965.743845816112,
+        "nameplate_only": 1227.4619109089608,
+        "reciprocal": 19965.743845816112
+      },
+      "input_sha256": "3568ba9ae419743b80b67e182d4cf5006ccfb44feca7caf8d0c29babb7ae9047",
+      "joint_goal_misses": {
+        "efficiency_only": 2,
+        "nameplate_only": 27,
+        "reciprocal": 2,
+        "reference": 2
+      },
+      "maximum_grid_cost_residual_USD": 1.900701818158268e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.907985046680551e-13,
+      "point": "Contemporary_BNR_MBR/equipment/42",
+      "reciprocal_OPEX_saving_USD": 2595.5466999560967,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.57690919762412,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/equipment/2022",
+          "predicted_saving_kWh": 41.57690919762412,
+          "volume_m3": 1500.3616412370338
+        },
+        "flow_only_kWh_per_m3": 0.02686333173068218,
+        "flow_witness": {
+          "hour": 72,
+          "point": "Contemporary_BNR_MBR/equipment/2022",
+          "predicted_saving_kWh": 50.758879467431136,
+          "volume_m3": 1889.5228624771237
+        },
+        "segments": [
+          {
+            "a_at_end": 6.176989493656116,
+            "a_at_start": 41.57690919762412,
+            "b_from": 0.0,
+            "b_through": 0.02359425803153772,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/equipment/2022",
+              "predicted_saving_kWh": 41.57690919762412,
+              "volume_m3": 1500.3616412370338
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 6.176989493656116,
+            "b_from": 0.02359425803153772,
+            "b_through": 0.02686333173068218,
+            "binding": {
+              "hour": 72,
+              "point": "Contemporary_BNR_MBR/equipment/2022",
+              "predicted_saving_kWh": 50.758879467431136,
+              "volume_m3": 1889.5228624771237
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 19967.304648572223,
+        "nameplate_only": 1162.084747657026,
+        "reciprocal": 19967.304648572223
+      },
+      "input_sha256": "46b4ed03c36dc5321df88221a44c6fac81ed76858cbb3b280bc225bc59f2d939",
+      "joint_goal_misses": {
+        "efficiency_only": 3,
+        "nameplate_only": 26,
+        "reciprocal": 3,
+        "reference": 3
+      },
+      "maximum_grid_cost_residual_USD": 1.7319479184152442e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 4.121147867408581e-13,
+      "point": "Contemporary_BNR_MBR/equipment/2022",
+      "reciprocal_OPEX_saving_USD": 2595.7496043143897,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 35.07027109156131,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/load_ramp/314159",
+          "predicted_saving_kWh": 35.07027109156131,
+          "volume_m3": 1337.473892513604
+        },
+        "flow_only_kWh_per_m3": 0.025111514177650476,
+        "flow_witness": {
+          "hour": 27,
+          "point": "Contemporary_BNR_MBR/load_ramp/314159",
+          "predicted_saving_kWh": 49.35023397921344,
+          "volume_m3": 1965.2432597288655
+        },
+        "segments": [
+          {
+            "a_at_end": 9.946971253025634,
+            "a_at_start": 35.07027109156131,
+            "b_from": 0.0,
+            "b_through": 0.018784142239456937,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/load_ramp/314159",
+              "predicted_saving_kWh": 35.07027109156131,
+              "volume_m3": 1337.473892513604
+            }
+          },
+          {
+            "a_at_end": 3.063150596233676,
+            "a_at_start": 9.946971253025634,
+            "b_from": 0.018784142239456937,
+            "b_through": 0.023511996269601574,
+            "binding": {
+              "hour": 23,
+              "point": "Contemporary_BNR_MBR/load_ramp/314159",
+              "predicted_saving_kWh": 37.29694135439449,
+              "volume_m3": 1456.013788264391
+            }
+          },
+          {
+            "a_at_end": 1.6447431192266748,
+            "a_at_start": 3.063150596233676,
+            "b_from": 0.023511996269601574,
+            "b_through": 0.024274598385631126,
+            "binding": {
+              "hour": 3,
+              "point": "Contemporary_BNR_MBR/load_ramp/314159",
+              "predicted_saving_kWh": 46.79446291122763,
+              "volume_m3": 1859.9574367717019
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 1.6447431192266748,
+            "b_from": 0.024274598385631126,
+            "b_through": 0.025111514177650476,
+            "binding": {
+              "hour": 27,
+              "point": "Contemporary_BNR_MBR/load_ramp/314159",
+              "predicted_saving_kWh": 49.35023397921344,
+              "volume_m3": 1965.2432597288655
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20274.095978345882,
+        "nameplate_only": 0.0,
+        "reciprocal": 20274.095978345882
+      },
+      "input_sha256": "f4c842a0212a5a17da2edc533a4ab2b7d6c7f85e6e9efe6f1ad5ac9d097a34fa",
+      "joint_goal_misses": {
+        "efficiency_only": 16,
+        "nameplate_only": 16,
+        "reciprocal": 16,
+        "reference": 16
+      },
+      "maximum_grid_cost_residual_USD": 1.8118839761882555e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.623767952376511e-13,
+      "point": "Contemporary_BNR_MBR/load_ramp/314159",
+      "reciprocal_OPEX_saving_USD": 2635.632477184964,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 35.17193389181003,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/load_ramp/42",
+          "predicted_saving_kWh": 35.17193389181003,
+          "volume_m3": 1325.3260111535067
+        },
+        "flow_only_kWh_per_m3": 0.02546975111274482,
+        "flow_witness": {
+          "hour": 7,
+          "point": "Contemporary_BNR_MBR/load_ramp/42",
+          "predicted_saving_kWh": 52.99997258978368,
+          "volume_m3": 2080.8987239479934
+        },
+        "segments": [
+          {
+            "a_at_end": 7.121609852735407,
+            "a_at_start": 35.17193389181003,
+            "b_from": 0.0,
+            "b_through": 0.021164848349019293,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/load_ramp/42",
+              "predicted_saving_kWh": 35.17193389181003,
+              "volume_m3": 1325.3260111535067
+            }
+          },
+          {
+            "a_at_end": 2.119652451554394,
+            "a_at_start": 7.121609852735411,
+            "b_from": 0.021164848349019293,
+            "b_through": 0.024451127559776863,
+            "binding": {
+              "hour": 18,
+              "point": "Contemporary_BNR_MBR/load_ramp/42",
+              "predicted_saving_kWh": 39.3360575775975,
+              "volume_m3": 1522.073165544548
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 2.119652451554394,
+            "b_from": 0.024451127559776863,
+            "b_through": 0.02546975111274482,
+            "binding": {
+              "hour": 7,
+              "point": "Contemporary_BNR_MBR/load_ramp/42",
+              "predicted_saving_kWh": 52.99997258978368,
+              "volume_m3": 2080.8987239479934
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20218.70228284865,
+        "nameplate_only": 0.0,
+        "reciprocal": 20218.70228284865
+      },
+      "input_sha256": "fc3ea6fdebb725b78c907545e2ce74ec62f385343e2ba985b09c3b2cc765da3d",
+      "joint_goal_misses": {
+        "efficiency_only": 13,
+        "nameplate_only": 13,
+        "reciprocal": 13,
+        "reference": 13
+      },
+      "maximum_grid_cost_residual_USD": 2.0605739337042905e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.836930773104541e-13,
+      "point": "Contemporary_BNR_MBR/load_ramp/42",
+      "reciprocal_OPEX_saving_USD": 2628.4312967703254,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 33.15529239709557,
+        "constant_witness": {
+          "hour": 21,
+          "point": "Contemporary_BNR_MBR/load_ramp/2022",
+          "predicted_saving_kWh": 33.15529239709557,
+          "volume_m3": 1301.5637237731266
+        },
+        "flow_only_kWh_per_m3": 0.024484834949657502,
+        "flow_witness": {
+          "hour": 4,
+          "point": "Contemporary_BNR_MBR/load_ramp/2022",
+          "predicted_saving_kWh": 49.28323683174919,
+          "volume_m3": 2012.8065773397657
+        },
+        "segments": [
+          {
+            "a_at_end": 3.641396672297173,
+            "a_at_start": 33.15529239709557,
+            "b_from": 0.0,
+            "b_through": 0.022675720893050116,
+            "binding": {
+              "hour": 21,
+              "point": "Contemporary_BNR_MBR/load_ramp/2022",
+              "predicted_saving_kWh": 33.15529239709557,
+              "volume_m3": 1301.5637237731266
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 3.6413966722971765,
+            "b_from": 0.022675720893050116,
+            "b_through": 0.024484834949657502,
+            "binding": {
+              "hour": 4,
+              "point": "Contemporary_BNR_MBR/load_ramp/2022",
+              "predicted_saving_kWh": 49.28323683174919,
+              "volume_m3": 2012.8065773397657
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 20227.933422518843,
+        "nameplate_only": 0.0,
+        "reciprocal": 20227.933422518843
+      },
+      "input_sha256": "88bc5a485134941d3eb1aa7898aa3f02b8b623536d90173f9073aaa0d943ddb8",
+      "joint_goal_misses": {
+        "efficiency_only": 12,
+        "nameplate_only": 12,
+        "reciprocal": 12,
+        "reference": 12
+      },
+      "maximum_grid_cost_residual_USD": 1.829647544582258e-13,
+      "maximum_protected_mismatch": 0.0,
+      "maximum_reciprocal_energy_residual_kWh": 3.836930773104541e-13,
+      "point": "Contemporary_BNR_MBR/load_ramp/2022",
+      "reciprocal_OPEX_saving_USD": 2629.6313449274485,
+      "separate_capital_surrogate_difference_USD": 336000.0
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.646289006186095,
+        "constant_witness": {
+          "hour": 94,
+          "point": "G2_vascular_002/nominal/314159",
+          "predicted_saving_kWh": 41.646289006186095,
+          "volume_m3": 1494.0699702867576
+        },
+        "flow_only_kWh_per_m3": 0.021014344248363532,
+        "flow_witness": {
+          "hour": 36,
+          "point": "G2_vascular_002/nominal/314159",
+          "predicted_saving_kWh": 47.056506059152554,
+          "volume_m3": 2239.256457541711
+        },
+        "segments": [
+          {
+            "a_at_end": 30.807851070057758,
+            "a_at_start": 41.646289006186095,
+            "b_from": 0.0,
+            "b_through": 0.00725430411672628,
+            "binding": {
+              "hour": 94,
+              "point": "G2_vascular_002/nominal/314159",
+              "predicted_saving_kWh": 41.646289006186095,
+              "volume_m3": 1494.0699702867576
+            }
+          },
+          {
+            "a_at_end": 30.763584933570375,
+            "a_at_start": 30.807851070057758,
+            "b_from": 0.00725430411672628,
+            "b_through": 0.007276040701237406,
+            "binding": {
+              "hour": 27,
+              "point": "G2_vascular_002/nominal/314159",
+              "predicted_saving_kWh": 45.581101945218684,
+              "volume_m3": 2036.48077575052
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 30.763584933570375,
+            "b_from": 0.007276040701237406,
+            "b_through": 0.021014344248363532,
+            "binding": {
+              "hour": 36,
+              "point": "G2_vascular_002/nominal/314159",
+              "predicted_saving_kWh": 47.056506059152554,
+              "volume_m3": 2239.256457541711
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15897.205432940398,
+        "nameplate_only": 0.0,
+        "reciprocal": 15897.205432940398
+      },
+      "input_sha256": "d5357c44b7914811f5514de208c0f05306d6b1ec21017aeb9b34c649f862a440",
+      "joint_goal_misses": {
+        "efficiency_only": 324,
+        "nameplate_only": 324,
+        "reciprocal": 324,
+        "reference": 324
+      },
+      "maximum_grid_cost_residual_USD": 1.0746958878371515e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.4921397450962104e-13,
+      "point": "G2_vascular_002/nominal/314159",
+      "reciprocal_OPEX_saving_USD": 2066.6367062822515,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.04403175469887,
+        "constant_witness": {
+          "hour": 118,
+          "point": "G2_vascular_002/nominal/42",
+          "predicted_saving_kWh": 42.04403175469887,
+          "volume_m3": 1506.819046681579
+        },
+        "flow_only_kWh_per_m3": 0.02088468893188676,
+        "flow_witness": {
+          "hour": 15,
+          "point": "G2_vascular_002/nominal/42",
+          "predicted_saving_kWh": 47.218860089227846,
+          "volume_m3": 2260.9319316762267
+        },
+        "segments": [
+          {
+            "a_at_end": 38.56021281030259,
+            "a_at_start": 42.04403175469887,
+            "b_from": 0.0,
+            "b_through": 0.0023120353781488166,
+            "binding": {
+              "hour": 118,
+              "point": "G2_vascular_002/nominal/42",
+              "predicted_saving_kWh": 42.04403175469887,
+              "volume_m3": 1506.819046681579
+            }
+          },
+          {
+            "a_at_end": 30.484218871533816,
+            "a_at_start": 38.56021281030259,
+            "b_from": 0.0023120353781488166,
+            "b_through": 0.007373214715961879,
+            "binding": {
+              "hour": 334,
+              "point": "G2_vascular_002/nominal/42",
+              "predicted_saving_kWh": 42.24946830864993,
+              "volume_m3": 1595.674328003246
+            }
+          },
+          {
+            "a_at_end": 20.056700507843413,
+            "a_at_start": 30.484218871533816,
+            "b_from": 0.007373214715961879,
+            "b_through": 0.012013700722624917,
+            "binding": {
+              "hour": 12,
+              "point": "G2_vascular_002/nominal/42",
+              "predicted_saving_kWh": 47.05238258105271,
+              "volume_m3": 2247.074627251986
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 20.056700507843413,
+            "b_from": 0.012013700722624917,
+            "b_through": 0.02088468893188676,
+            "binding": {
+              "hour": 15,
+              "point": "G2_vascular_002/nominal/42",
+              "predicted_saving_kWh": 47.218860089227846,
+              "volume_m3": 2260.9319316762267
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15882.886934155864,
+        "nameplate_only": 0.0,
+        "reciprocal": 15882.886934155864
+      },
+      "input_sha256": "052d48bc18d494dfedfb052ac3ca8acfc88f266f0bf1279e01593549288658f4",
+      "joint_goal_misses": {
+        "efficiency_only": 326,
+        "nameplate_only": 326,
+        "reciprocal": 326,
+        "reference": 326
+      },
+      "maximum_grid_cost_residual_USD": 9.237055564881302e-14,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.8474111129762605e-13,
+      "point": "G2_vascular_002/nominal/42",
+      "reciprocal_OPEX_saving_USD": 2064.7753014402624,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 43.37309681133976,
+        "constant_witness": {
+          "hour": 119,
+          "point": "G2_vascular_002/nominal/2022",
+          "predicted_saving_kWh": 43.37309681133976,
+          "volume_m3": 1613.8152343457032
+        },
+        "flow_only_kWh_per_m3": 0.021008585387032763,
+        "flow_witness": {
+          "hour": 13,
+          "point": "G2_vascular_002/nominal/2022",
+          "predicted_saving_kWh": 46.95992704128117,
+          "volume_m3": 2235.273159813344
+        },
+        "segments": [
+          {
+            "a_at_end": 36.54398730053527,
+            "a_at_start": 43.37309681133976,
+            "b_from": 0.0,
+            "b_through": 0.004231655127219843,
+            "binding": {
+              "hour": 119,
+              "point": "G2_vascular_002/nominal/2022",
+              "predicted_saving_kWh": 43.37309681133976,
+              "volume_m3": 1613.8152343457032
+            }
+          },
+          {
+            "a_at_end": 33.231141361769694,
+            "a_at_start": 36.54398730053527,
+            "b_from": 0.004231655127219843,
+            "b_through": 0.005984926286068119,
+            "binding": {
+              "hour": 72,
+              "point": "G2_vascular_002/nominal/2022",
+              "predicted_saving_kWh": 44.539796409535704,
+              "volume_m3": 1889.5228624771237
+            }
+          },
+          {
+            "a_at_end": 29.20634914040851,
+            "a_at_start": 33.231141361769694,
+            "b_from": 0.005984926286068119,
+            "b_through": 0.007942464581087336,
+            "binding": {
+              "hour": 4,
+              "point": "G2_vascular_002/nominal/2022",
+              "predicted_saving_kWh": 45.536435630023355,
+              "volume_m3": 2056.047757329656
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 29.20634914040851,
+            "b_from": 0.007942464581087336,
+            "b_through": 0.021008585387032763,
+            "binding": {
+              "hour": 13,
+              "point": "G2_vascular_002/nominal/2022",
+              "predicted_saving_kWh": 46.95992704128117,
+              "volume_m3": 2235.273159813344
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15889.465673149869,
+        "nameplate_only": 0.0,
+        "reciprocal": 15889.465673149869
+      },
+      "input_sha256": "ccf28a77efee5eaef83045cb9b929445cab4d1dedac0f366b7c600899b1e5aa3",
+      "joint_goal_misses": {
+        "efficiency_only": 324,
+        "nameplate_only": 324,
+        "reciprocal": 324,
+        "reference": 324
+      },
+      "maximum_grid_cost_residual_USD": 8.526512829121202e-14,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.6342482922482304e-13,
+      "point": "G2_vascular_002/nominal/2022",
+      "reciprocal_OPEX_saving_USD": 2065.6305375094826,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.77408746203733,
+        "constant_witness": {
+          "hour": 239,
+          "point": "G2_vascular_002/storm/314159",
+          "predicted_saving_kWh": 42.77408746203733,
+          "volume_m3": 1614.068377889978
+        },
+        "flow_only_kWh_per_m3": 0.015773551686116837,
+        "flow_witness": {
+          "hour": 80,
+          "point": "G2_vascular_002/storm/314159",
+          "predicted_saving_kWh": 49.72372016104581,
+          "volume_m3": 3152.347749607361
+        },
+        "segments": [
+          {
+            "a_at_end": 35.48823045875875,
+            "a_at_start": 42.77408746203733,
+            "b_from": 0.0,
+            "b_through": 0.004513970475527906,
+            "binding": {
+              "hour": 239,
+              "point": "G2_vascular_002/storm/314159",
+              "predicted_saving_kWh": 42.77408746203733,
+              "volume_m3": 1614.068377889978
+            }
+          },
+          {
+            "a_at_end": 31.414603361272437,
+            "a_at_start": 35.48823045875875,
+            "b_from": 0.004513970475527906,
+            "b_through": 0.00580808916213443,
+            "binding": {
+              "hour": 85,
+              "point": "G2_vascular_002/storm/314159",
+              "predicted_saving_kWh": 49.6973077533474,
+              "volume_m3": 3147.8002285619536
+            }
+          },
+          {
+            "a_at_end": 7.105427357601002e-15,
+            "a_at_start": 31.414603361272437,
+            "b_from": 0.00580808916213443,
+            "b_through": 0.015773551686116837,
+            "binding": {
+              "hour": 80,
+              "point": "G2_vascular_002/storm/314159",
+              "predicted_saving_kWh": 49.72372016104581,
+              "volume_m3": 3152.347749607361
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 16020.806022472247,
+        "nameplate_only": 0.0,
+        "reciprocal": 16020.806022472247
+      },
+      "input_sha256": "9c1017e8acc4fbd94caa2eb114ef6ee9ea3933fce46102b39ebe01ab1caede76",
+      "joint_goal_misses": {
+        "efficiency_only": 326,
+        "nameplate_only": 326,
+        "reciprocal": 326,
+        "reference": 326
+      },
+      "maximum_grid_cost_residual_USD": 1.376676550535194e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.9184653865522705e-13,
+      "point": "G2_vascular_002/storm/314159",
+      "reciprocal_OPEX_saving_USD": 2082.704782921392,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.24946830864993,
+        "constant_witness": {
+          "hour": 334,
+          "point": "G2_vascular_002/storm/42",
+          "predicted_saving_kWh": 42.24946830864993,
+          "volume_m3": 1595.674328003246
+        },
+        "flow_only_kWh_per_m3": 0.015668432092068193,
+        "flow_witness": {
+          "hour": 81,
+          "point": "G2_vascular_002/storm/42",
+          "predicted_saving_kWh": 49.62919261794366,
+          "volume_m3": 3167.46387426138
+        },
+        "segments": [
+          {
+            "a_at_end": 34.757602329444865,
+            "a_at_start": 42.24946830864993,
+            "b_from": 0.0,
+            "b_through": 0.0046951096772861215,
+            "binding": {
+              "hour": 334,
+              "point": "G2_vascular_002/storm/42",
+              "predicted_saving_kWh": 42.24946830864993,
+              "volume_m3": 1595.674328003246
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 34.757602329444865,
+            "b_from": 0.0046951096772861215,
+            "b_through": 0.015668432092068193,
+            "binding": {
+              "hour": 81,
+              "point": "G2_vascular_002/storm/42",
+              "predicted_saving_kWh": 49.62919261794366,
+              "volume_m3": 3167.46387426138
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 16008.110503380834,
+        "nameplate_only": 0.0,
+        "reciprocal": 16008.110503380834
+      },
+      "input_sha256": "f17cd032f5bce4b9c9f5040fb05a7e6838aec031f4d8b5d82c9397488ab1a381",
+      "joint_goal_misses": {
+        "efficiency_only": 327,
+        "nameplate_only": 327,
+        "reciprocal": 327,
+        "reference": 327
+      },
+      "maximum_grid_cost_residual_USD": 1.1812772982011666e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.8474111129762605e-13,
+      "point": "G2_vascular_002/storm/42",
+      "reciprocal_OPEX_saving_USD": 2081.0543654395087,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 43.8807297772903,
+        "constant_witness": {
+          "hour": 22,
+          "point": "G2_vascular_002/storm/2022",
+          "predicted_saving_kWh": 43.8807297772903,
+          "volume_m3": 1675.4174082931434
+        },
+        "flow_only_kWh_per_m3": 0.01577493031657714,
+        "flow_witness": {
+          "hour": 82,
+          "point": "G2_vascular_002/storm/2022",
+          "predicted_saving_kWh": 49.74307147755509,
+          "volume_m3": 3153.2989673673815
+        },
+        "segments": [
+          {
+            "a_at_end": 37.25415070434897,
+            "a_at_start": 43.8807297772903,
+            "b_from": 0.0,
+            "b_through": 0.003955180983640518,
+            "binding": {
+              "hour": 22,
+              "point": "G2_vascular_002/storm/2022",
+              "predicted_saving_kWh": 43.8807297772903,
+              "volume_m3": 1675.4174082931434
+            }
+          },
+          {
+            "a_at_end": 33.63280145213205,
+            "a_at_start": 37.25415070434897,
+            "b_from": 0.003955180983640518,
+            "b_through": 0.005109020803971893,
+            "binding": {
+              "hour": 81,
+              "point": "G2_vascular_002/storm/2022",
+              "predicted_saving_kWh": 49.667564979976675,
+              "volume_m3": 3138.5199127352853
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 33.63280145213205,
+            "b_from": 0.005109020803971893,
+            "b_through": 0.01577493031657714,
+            "binding": {
+              "hour": 82,
+              "point": "G2_vascular_002/storm/2022",
+              "predicted_saving_kWh": 49.74307147755509,
+              "volume_m3": 3153.2989673673815
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 16012.43939873396,
+        "nameplate_only": 0.0,
+        "reciprocal": 16012.43939873396
+      },
+      "input_sha256": "c5556b41ac59c7dfcf988e0cf84f1a57dd7aa25c3b7eabffc4bb0d8c7300f45f",
+      "joint_goal_misses": {
+        "efficiency_only": 326,
+        "nameplate_only": 326,
+        "reciprocal": 326,
+        "reference": 326
+      },
+      "maximum_grid_cost_residual_USD": 1.900701818158268e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.8474111129762605e-13,
+      "point": "G2_vascular_002/storm/2022",
+      "reciprocal_OPEX_saving_USD": 2081.617121835414,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 41.646289006186095,
+        "constant_witness": {
+          "hour": 94,
+          "point": "G2_vascular_002/equipment/314159",
+          "predicted_saving_kWh": 41.646289006186095,
+          "volume_m3": 1494.0699702867576
+        },
+        "flow_only_kWh_per_m3": 0.021014344248363532,
+        "flow_witness": {
+          "hour": 36,
+          "point": "G2_vascular_002/equipment/314159",
+          "predicted_saving_kWh": 47.056506059152554,
+          "volume_m3": 2239.256457541711
+        },
+        "segments": [
+          {
+            "a_at_end": 30.807851070057758,
+            "a_at_start": 41.646289006186095,
+            "b_from": 0.0,
+            "b_through": 0.00725430411672628,
+            "binding": {
+              "hour": 94,
+              "point": "G2_vascular_002/equipment/314159",
+              "predicted_saving_kWh": 41.646289006186095,
+              "volume_m3": 1494.0699702867576
+            }
+          },
+          {
+            "a_at_end": 30.763584933570375,
+            "a_at_start": 30.807851070057758,
+            "b_from": 0.00725430411672628,
+            "b_through": 0.007276040701237406,
+            "binding": {
+              "hour": 27,
+              "point": "G2_vascular_002/equipment/314159",
+              "predicted_saving_kWh": 45.581101945218684,
+              "volume_m3": 2036.48077575052
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 30.763584933570375,
+            "b_from": 0.007276040701237406,
+            "b_through": 0.021014344248363532,
+            "binding": {
+              "hour": 36,
+              "point": "G2_vascular_002/equipment/314159",
+              "predicted_saving_kWh": 47.056506059152554,
+              "volume_m3": 2239.256457541711
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15897.205432940398,
+        "nameplate_only": 181.21478174568375,
+        "reciprocal": 15897.205432940398
+      },
+      "input_sha256": "17063ee25ce5ec1f64b11611a6b3ff3811403354b7b3202d1dac00361cbe74d2",
+      "joint_goal_misses": {
+        "efficiency_only": 324,
+        "nameplate_only": 325,
+        "reciprocal": 324,
+        "reference": 324
+      },
+      "maximum_grid_cost_residual_USD": 1.0746958878371515e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.4921397450962104e-13,
+      "point": "G2_vascular_002/equipment/314159",
+      "reciprocal_OPEX_saving_USD": 2066.6367062822515,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 42.04403175469887,
+        "constant_witness": {
+          "hour": 118,
+          "point": "G2_vascular_002/equipment/42",
+          "predicted_saving_kWh": 42.04403175469887,
+          "volume_m3": 1506.819046681579
+        },
+        "flow_only_kWh_per_m3": 0.02088468893188676,
+        "flow_witness": {
+          "hour": 15,
+          "point": "G2_vascular_002/equipment/42",
+          "predicted_saving_kWh": 47.218860089227846,
+          "volume_m3": 2260.9319316762267
+        },
+        "segments": [
+          {
+            "a_at_end": 38.56021281030259,
+            "a_at_start": 42.04403175469887,
+            "b_from": 0.0,
+            "b_through": 0.0023120353781488166,
+            "binding": {
+              "hour": 118,
+              "point": "G2_vascular_002/equipment/42",
+              "predicted_saving_kWh": 42.04403175469887,
+              "volume_m3": 1506.819046681579
+            }
+          },
+          {
+            "a_at_end": 30.484218871533816,
+            "a_at_start": 38.56021281030259,
+            "b_from": 0.0023120353781488166,
+            "b_through": 0.007373214715961879,
+            "binding": {
+              "hour": 334,
+              "point": "G2_vascular_002/equipment/42",
+              "predicted_saving_kWh": 42.24946830864993,
+              "volume_m3": 1595.674328003246
+            }
+          },
+          {
+            "a_at_end": 20.056700507843413,
+            "a_at_start": 30.484218871533816,
+            "b_from": 0.007373214715961879,
+            "b_through": 0.012013700722624917,
+            "binding": {
+              "hour": 12,
+              "point": "G2_vascular_002/equipment/42",
+              "predicted_saving_kWh": 47.05238258105271,
+              "volume_m3": 2247.074627251986
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 20.056700507843413,
+            "b_from": 0.012013700722624917,
+            "b_through": 0.02088468893188676,
+            "binding": {
+              "hour": 15,
+              "point": "G2_vascular_002/equipment/42",
+              "predicted_saving_kWh": 47.218860089227846,
+              "volume_m3": 2260.9319316762267
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15882.886934155864,
+        "nameplate_only": 195.3281164904222,
+        "reciprocal": 15882.886934155864
+      },
+      "input_sha256": "3568ba9ae419743b80b67e182d4cf5006ccfb44feca7caf8d0c29babb7ae9047",
+      "joint_goal_misses": {
+        "efficiency_only": 326,
+        "nameplate_only": 327,
+        "reciprocal": 326,
+        "reference": 326
+      },
+      "maximum_grid_cost_residual_USD": 9.237055564881302e-14,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.8474111129762605e-13,
+      "point": "G2_vascular_002/equipment/42",
+      "reciprocal_OPEX_saving_USD": 2064.7753014402624,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 43.37309681133976,
+        "constant_witness": {
+          "hour": 119,
+          "point": "G2_vascular_002/equipment/2022",
+          "predicted_saving_kWh": 43.37309681133976,
+          "volume_m3": 1613.8152343457032
+        },
+        "flow_only_kWh_per_m3": 0.021008585387032763,
+        "flow_witness": {
+          "hour": 13,
+          "point": "G2_vascular_002/equipment/2022",
+          "predicted_saving_kWh": 46.95992704128117,
+          "volume_m3": 2235.273159813344
+        },
+        "segments": [
+          {
+            "a_at_end": 36.54398730053527,
+            "a_at_start": 43.37309681133976,
+            "b_from": 0.0,
+            "b_through": 0.004231655127219843,
+            "binding": {
+              "hour": 119,
+              "point": "G2_vascular_002/equipment/2022",
+              "predicted_saving_kWh": 43.37309681133976,
+              "volume_m3": 1613.8152343457032
+            }
+          },
+          {
+            "a_at_end": 33.231141361769694,
+            "a_at_start": 36.54398730053527,
+            "b_from": 0.004231655127219843,
+            "b_through": 0.005984926286068119,
+            "binding": {
+              "hour": 72,
+              "point": "G2_vascular_002/equipment/2022",
+              "predicted_saving_kWh": 44.539796409535704,
+              "volume_m3": 1889.5228624771237
+            }
+          },
+          {
+            "a_at_end": 29.20634914040851,
+            "a_at_start": 33.231141361769694,
+            "b_from": 0.005984926286068119,
+            "b_through": 0.007942464581087336,
+            "binding": {
+              "hour": 4,
+              "point": "G2_vascular_002/equipment/2022",
+              "predicted_saving_kWh": 45.536435630023355,
+              "volume_m3": 2056.047757329656
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 29.20634914040851,
+            "b_from": 0.007942464581087336,
+            "b_through": 0.021008585387032763,
+            "binding": {
+              "hour": 13,
+              "point": "G2_vascular_002/equipment/2022",
+              "predicted_saving_kWh": 46.95992704128117,
+              "volume_m3": 2235.273159813344
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15889.465673149869,
+        "nameplate_only": 159.07457625549392,
+        "reciprocal": 15889.465673149869
+      },
+      "input_sha256": "46b4ed03c36dc5321df88221a44c6fac81ed76858cbb3b280bc225bc59f2d939",
+      "joint_goal_misses": {
+        "efficiency_only": 324,
+        "nameplate_only": 326,
+        "reciprocal": 324,
+        "reference": 324
+      },
+      "maximum_grid_cost_residual_USD": 8.526512829121202e-14,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.6342482922482304e-13,
+      "point": "G2_vascular_002/equipment/2022",
+      "reciprocal_OPEX_saving_USD": 2065.6305375094826,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 33.814203066671105,
+        "constant_witness": {
+          "hour": 22,
+          "point": "G2_vascular_002/load_ramp/314159",
+          "predicted_saving_kWh": 33.814203066671105,
+          "volume_m3": 1310.106877772719
+        },
+        "flow_only_kWh_per_m3": 0.020716876247186516,
+        "flow_witness": {
+          "hour": 326,
+          "point": "G2_vascular_002/load_ramp/314159",
+          "predicted_saving_kWh": 51.327627286596474,
+          "volume_m3": 2477.5756090915056
+        },
+        "segments": [
+          {
+            "a_at_end": 33.77560249309772,
+            "a_at_start": 33.814203066671105,
+            "b_from": 0.0,
+            "b_through": 2.9463682870672835e-05,
+            "binding": {
+              "hour": 22,
+              "point": "G2_vascular_002/load_ramp/314159",
+              "predicted_saving_kWh": 33.814203066671105,
+              "volume_m3": 1310.106877772719
+            }
+          },
+          {
+            "a_at_end": 13.931909340055828,
+            "a_at_start": 33.77560249309772,
+            "b_from": 2.9463682870672835e-05,
+            "b_through": 0.014866159385205706,
+            "binding": {
+              "hour": 21,
+              "point": "G2_vascular_002/load_ramp/314159",
+              "predicted_saving_kWh": 33.81500939971455,
+              "volume_m3": 1337.473892513604
+            }
+          },
+          {
+            "a_at_end": 11.576089370210092,
+            "a_at_start": 13.931909340055828,
+            "b_from": 0.014866159385205706,
+            "b_through": 0.01604453069787959,
+            "binding": {
+              "hour": 4,
+              "point": "G2_vascular_002/load_ramp/314159",
+              "predicted_saving_kWh": 43.652588024186024,
+              "volume_m3": 1999.2170078377608
+            }
+          },
+          {
+            "a_at_end": -7.105427357601002e-15,
+            "a_at_start": 11.576089370210092,
+            "b_from": 0.01604453069787959,
+            "b_through": 0.020716876247186516,
+            "binding": {
+              "hour": 326,
+              "point": "G2_vascular_002/load_ramp/314159",
+              "predicted_saving_kWh": 51.327627286596474,
+              "volume_m3": 2477.5756090915056
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15825.790012453494,
+        "nameplate_only": 0.0,
+        "reciprocal": 15825.790012453494
+      },
+      "input_sha256": "f4c842a0212a5a17da2edc533a4ab2b7d6c7f85e6e9efe6f1ad5ac9d097a34fa",
+      "joint_goal_misses": {
+        "efficiency_only": 297,
+        "nameplate_only": 297,
+        "reciprocal": 297,
+        "reference": 297
+      },
+      "maximum_grid_cost_residual_USD": 1.1457501614131615e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.6342482922482304e-13,
+      "point": "G2_vascular_002/load_ramp/314159",
+      "reciprocal_OPEX_saving_USD": 2057.3527016189546,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 33.92624970151085,
+        "constant_witness": {
+          "hour": 21,
+          "point": "G2_vascular_002/load_ramp/42",
+          "predicted_saving_kWh": 33.92624970151085,
+          "volume_m3": 1325.3260111535067
+        },
+        "flow_only_kWh_per_m3": 0.02037303586183919,
+        "flow_witness": {
+          "hour": 326,
+          "point": "G2_vascular_002/load_ramp/42",
+          "predicted_saving_kWh": 51.02439993196388,
+          "volume_m3": 2504.5064603031437
+        },
+        "segments": [
+          {
+            "a_at_end": 14.708984643078633,
+            "a_at_start": 33.92624970151085,
+            "b_from": 0.0,
+            "b_through": 0.014500028594252319,
+            "binding": {
+              "hour": 21,
+              "point": "G2_vascular_002/load_ramp/42",
+              "predicted_saving_kWh": 33.92624970151085,
+              "volume_m3": 1325.3260111535067
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 14.70898464307863,
+            "b_from": 0.014500028594252319,
+            "b_through": 0.02037303586183919,
+            "binding": {
+              "hour": 326,
+              "point": "G2_vascular_002/load_ramp/42",
+              "predicted_saving_kWh": 51.02439993196388,
+              "volume_m3": 2504.5064603031437
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15813.859083882087,
+        "nameplate_only": 0.0,
+        "reciprocal": 15813.859083882087
+      },
+      "input_sha256": "fc3ea6fdebb725b78c907545e2ce74ec62f385343e2ba985b09c3b2cc765da3d",
+      "joint_goal_misses": {
+        "efficiency_only": 298,
+        "nameplate_only": 298,
+        "reciprocal": 298,
+        "reference": 298
+      },
+      "maximum_grid_cost_residual_USD": 1.0480505352461478e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.7053025658242404e-13,
+      "point": "G2_vascular_002/load_ramp/42",
+      "reciprocal_OPEX_saving_USD": 2055.801680904672,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    },
+    {
+      "conditional_bounds": {
+        "constant_only_kWh_per_hour": 31.95159382535724,
+        "constant_witness": {
+          "hour": 21,
+          "point": "G2_vascular_002/load_ramp/2022",
+          "predicted_saving_kWh": 31.95159382535724,
+          "volume_m3": 1301.5637237731266
+        },
+        "flow_only_kWh_per_m3": 0.0206201367290192,
+        "flow_witness": {
+          "hour": 325,
+          "point": "G2_vascular_002/load_ramp/2022",
+          "predicted_saving_kWh": 51.06884242920097,
+          "volume_m3": 2476.6490688362214
+        },
+        "segments": [
+          {
+            "a_at_end": 11.483361048579372,
+            "a_at_start": 31.95159382535724,
+            "b_from": 0.0,
+            "b_through": 0.015725878343814115,
+            "binding": {
+              "hour": 21,
+              "point": "G2_vascular_002/load_ramp/2022",
+              "predicted_saving_kWh": 31.95159382535724,
+              "volume_m3": 1301.5637237731266
+            }
+          },
+          {
+            "a_at_end": 8.81953404815124,
+            "a_at_start": 11.483361048579372,
+            "b_from": 0.015725878343814115,
+            "b_through": 0.017059061339240403,
+            "binding": {
+              "hour": 4,
+              "point": "G2_vascular_002/load_ramp/2022",
+              "predicted_saving_kWh": 42.90516846842671,
+              "volume_m3": 1998.0955424475433
+            }
+          },
+          {
+            "a_at_end": 0.0,
+            "a_at_start": 8.81953404815124,
+            "b_from": 0.017059061339240403,
+            "b_through": 0.0206201367290192,
+            "binding": {
+              "hour": 325,
+              "point": "G2_vascular_002/load_ramp/2022",
+              "predicted_saving_kWh": 51.06884242920097,
+              "volume_m3": 2476.6490688362214
+            }
+          }
+        ]
+      },
+      "flags": [],
+      "gross_savings_kWh": {
+        "efficiency_only": 15817.758751867115,
+        "nameplate_only": 0.0,
+        "reciprocal": 15817.758751867115
+      },
+      "input_sha256": "88bc5a485134941d3eb1aa7898aa3f02b8b623536d90173f9073aaa0d943ddb8",
+      "joint_goal_misses": {
+        "efficiency_only": 294,
+        "nameplate_only": 294,
+        "reciprocal": 294,
+        "reference": 294
+      },
+      "maximum_grid_cost_residual_USD": 1.5898393712632242e-13,
+      "maximum_protected_mismatch": 4.547473508864641e-13,
+      "maximum_reciprocal_energy_residual_kWh": 1.9184653865522705e-13,
+      "point": "G2_vascular_002/load_ramp/2022",
+      "reciprocal_OPEX_saving_USD": 2056.3086377427253,
+      "separate_capital_surrogate_difference_USD": 337303.40116894245
+    }
+  ],
+  "contexts": 36,
+  "failed_contexts": [],
+  "global_conditional_bounds": {
+    "average_only_falsifier": {
+      "a_kWh_per_hour": 43.908067756150054,
+      "b_kWh_per_m3": 0,
+      "hours_with_increased_use": 514,
+      "net_saving_kWh": 144625.50866686992,
+      "worst_excess_kWh": 11.956473930792814
+    },
+    "constant_only_kWh_per_hour": 31.95159382535724,
+    "constant_witness": {
+      "hour": 21,
+      "point": "G2_vascular_002/load_ramp/2022",
+      "predicted_saving_kWh": 31.95159382535724,
+      "volume_m3": 1301.5637237731266
+    },
+    "feasible_joint_control": {
+      "a_kWh_per_hour": 7.98789845633931,
+      "b_kWh_per_m3": 0.003917108023017048,
+      "hours_with_increased_use": 0,
+      "net_saving_kWh": 479118.5411432372,
+      "worst_excess_kWh": 0.0
+    },
+    "flow_only_kWh_per_m3": 0.015668432092068193,
+    "flow_witness": {
+      "hour": 81,
+      "point": "G2_vascular_002/storm/42",
+      "predicted_saving_kWh": 49.62919261794366,
+      "volume_m3": 3167.46387426138
+    },
+    "independent_intercepts_combined": {
+      "a_kWh_per_hour": 31.95159382535724,
+      "b_kWh_per_m3": 0.015668432092068193,
+      "hours_with_increased_use": 11258,
+      "net_saving_kWh": -110738.32416283422,
+      "worst_excess_kWh": 31.95159382535724
+    },
+    "segments": [
+      {
+        "a_at_end": 19.620536718241716,
+        "a_at_start": 31.95159382535724,
+        "b_from": 0.0,
+        "b_through": 0.009474032567048504,
+        "binding": {
+          "hour": 21,
+          "point": "G2_vascular_002/load_ramp/2022",
+          "predicted_saving_kWh": 31.95159382535724,
+          "volume_m3": 1301.5637237731266
+        }
+      },
+      {
+        "a_at_end": 0.0,
+        "a_at_start": 19.620536718241716,
+        "b_from": 0.009474032567048504,
+        "b_through": 0.015668432092068193,
+        "binding": {
+          "hour": 81,
+          "point": "G2_vascular_002/storm/42",
+          "predicted_saving_kWh": 49.62919261794366,
+          "volume_m3": 3167.46387426138
+        }
+      }
+    ],
+    "total_only_constant_allowance_kWh_per_hour": 55.86454168694287
+  },
+  "hardware_efficiency_feasible": "UNKNOWN",
+  "native_uncompressed_sha256": "cd12251b79666247bace8d6ce4af9b28a13c839ee6f7cdbf1c4f0785f50aa630",
+  "paired_hours": 12096,
+  "protocol_sha256_LF": "00a208c517b737f3f30a5fce3258d7c57356b9d456717310e869378d9e825ff3",
+  "scope": "Unpriced model coefficient symmetry and conditional overhead bounds under matched forcing.",
+  "summaries": {
+    "all_contexts": {
+      "efficiency_only": {
+        "arm_goal_misses": 4333,
+        "contexts": 36,
+        "grid_purchase_saving_kWh": 675557.8691842823,
+        "gross_saving_kWh": 675423.8579742961,
+        "gross_saving_percent_of_pooled_reference": 6.46210175967856,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 9.746012663588322,
+          "BOD_removal_pct": 3.8887892393319277,
+          "CH4_m3": 1.8870847574278855,
+          "COD_mg_l": 14.436832835511549,
+          "COD_sludge_kg": 10.211497605129125,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 2.315042722725371,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 1.2515843790827184,
+          "TP_mg_l": 0.03235536834949981,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 481.86200166991966,
+          "chp_kwh": 6.384007734378542,
+          "day": 0.0,
+          "effluent_kg_BOD": 23.531747576234004,
+          "effluent_kg_TN": 2.939029703437896,
+          "effluent_kg_TP": 0.07812203687986741,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.009717524533213284,
+          "microbial_burden": 0.011749430823074627,
+          "nitrifier_activity": 0.013119330811505514,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 47.7437027261102,
+          "oxygen_stress": 0.2159762887713187,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 87797.0922802075,
+        "paired_hours": 12096,
+        "reference_goal_misses": 4333,
+        "reference_gross_kWh": 10452077.096475393,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "nameplate_only": {
+        "arm_goal_misses": 4409,
+        "contexts": 36,
+        "grid_purchase_saving_kWh": 6806.965765826998,
+        "gross_saving_kWh": 9655.79832972639,
+        "gross_saving_percent_of_pooled_reference": 0.09238162176379737,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 34.48671774878498,
+          "BOD_removal_pct": 14.279056236989845,
+          "CH4_m3": 5.48619100832434,
+          "COD_mg_l": 53.64301043994154,
+          "COD_sludge_kg": 29.687180780975837,
+          "DO_mg_l": 0.7173382274164621,
+          "NH4_N_mg_l": 6.713924196913106,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 5.313200437534023,
+          "TP_mg_l": 0.15319953030390288,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 385.48960133593573,
+          "chp_kwh": 18.559784181161262,
+          "day": 0.0,
+          "effluent_kg_BOD": 80.23079811913702,
+          "effluent_kg_TN": 12.716625228839991,
+          "effluent_kg_TP": 0.3647776566242369,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.08498537283596841,
+          "microbial_burden": 0.10936961450005443,
+          "nitrifier_activity": 0.06923616267905064,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 131.72000000000003,
+          "oxygen_stress": 0.2688760508386372,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 76,
+        "operating_saving_USD": 1420.368373581672,
+        "paired_hours": 12096,
+        "reference_goal_misses": 4333,
+        "reference_gross_kWh": 10452077.096475393,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 27
+      },
+      "reciprocal": {
+        "arm_goal_misses": 4333,
+        "contexts": 36,
+        "grid_purchase_saving_kWh": 675737.496245261,
+        "gross_saving_kWh": 675737.496245261,
+        "gross_saving_percent_of_pooled_reference": 6.465102486405601,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 4.547473508864641e-13,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 2.220446049250313e-16,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 87845.87451188396,
+        "paired_hours": 12096,
+        "reference_goal_misses": 4333,
+        "reference_gross_kWh": 10452077.096475393,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      }
+    },
+    "equipment": {
+      "efficiency_only": {
+        "arm_goal_misses": 1115,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 167192.76646287297,
+        "gross_saving_kWh": 167058.75525288674,
+        "gross_saving_percent_of_pooled_reference": 6.469711398318298,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 9.746012663588322,
+          "BOD_removal_pct": 3.8887892393319277,
+          "CH4_m3": 1.8870847574278855,
+          "COD_mg_l": 14.436832835511549,
+          "COD_sludge_kg": 10.211497605129125,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 2.315042722725371,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 1.2515843790827184,
+          "TP_mg_l": 0.03235536834949981,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 481.86200166991966,
+          "chp_kwh": 6.384007734378542,
+          "day": 0.0,
+          "effluent_kg_BOD": 23.531747576234004,
+          "effluent_kg_TN": 2.939029703437896,
+          "effluent_kg_TP": 0.07812203687986741,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.009717524533213284,
+          "microbial_burden": 0.011749430823074627,
+          "nitrifier_activity": 0.013119330811505514,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 47.7437027261102,
+          "oxygen_stress": 0.2159762887713187,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21709.628926424273,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1115,
+        "reference_gross_kWh": 2582167.03910952,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "nameplate_only": {
+        "arm_goal_misses": 1191,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 6806.965765826998,
+        "gross_saving_kWh": 9655.79832972639,
+        "gross_saving_percent_of_pooled_reference": 0.373941661537755,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 34.48671774878498,
+          "BOD_removal_pct": 14.279056236989845,
+          "CH4_m3": 5.48619100832434,
+          "COD_mg_l": 53.64301043994154,
+          "COD_sludge_kg": 29.687180780975837,
+          "DO_mg_l": 0.7173382274164621,
+          "NH4_N_mg_l": 6.713924196913106,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 5.313200437534023,
+          "TP_mg_l": 0.15319953030390288,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 385.48960133593573,
+          "chp_kwh": 18.559784181161262,
+          "day": 0.0,
+          "effluent_kg_BOD": 80.23079811913702,
+          "effluent_kg_TN": 12.716625228839991,
+          "effluent_kg_TP": 0.3647776566242369,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.08498537283596841,
+          "microbial_burden": 0.10936961450005443,
+          "nitrifier_activity": 0.06923616267905064,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 131.72000000000003,
+          "oxygen_stress": 0.2688760508386372,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 76,
+        "operating_saving_USD": 1420.368373581672,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1115,
+        "reference_gross_kWh": 2582167.03910952,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "reciprocal": {
+        "arm_goal_misses": 1115,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 167372.39352385176,
+        "gross_saving_kWh": 167372.39352385176,
+        "gross_saving_percent_of_pooled_reference": 6.4818577182973955,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 4.547473508864641e-13,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 2.220446049250313e-16,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21758.411158100735,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1115,
+        "reference_gross_kWh": 2582167.03910952,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      }
+    },
+    "load_ramp": {
+      "efficiency_only": {
+        "arm_goal_misses": 993,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 168670.38148678845,
+        "gross_saving_kWh": 168670.38148678845,
+        "gross_saving_percent_of_pooled_reference": 6.568459286623041,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 481.86200166991966,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.1024625418221572,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21927.1495932825,
+        "paired_hours": 3024,
+        "reference_goal_misses": 993,
+        "reference_gross_kWh": 2567883.4887550143,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "nameplate_only": {
+        "arm_goal_misses": 993,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 0.0,
+        "gross_saving_kWh": 0.0,
+        "gross_saving_percent_of_pooled_reference": 0.0,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 385.48960133593573,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.12807817727769644,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 0.0,
+        "paired_hours": 3024,
+        "reference_goal_misses": 993,
+        "reference_gross_kWh": 2567883.4887550143,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 9
+      },
+      "reciprocal": {
+        "arm_goal_misses": 993,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 168670.38148678845,
+        "gross_saving_kWh": 168670.38148678845,
+        "gross_saving_percent_of_pooled_reference": 6.568459286623041,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 4.547473508864641e-13,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 5.551115123125783e-17,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21927.1495932825,
+        "paired_hours": 3024,
+        "reference_goal_misses": 993,
+        "reference_gross_kWh": 2567883.4887550143,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      }
+    },
+    "nominal": {
+      "efficiency_only": {
+        "arm_goal_misses": 989,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 167449.2493762871,
+        "gross_saving_kWh": 167449.2493762871,
+        "gross_saving_percent_of_pooled_reference": 6.483868791541397,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 481.86200166991966,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.0833025995541406,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21768.40241891733,
+        "paired_hours": 3024,
+        "reference_goal_misses": 989,
+        "reference_gross_kWh": 2582551.479060386,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "nameplate_only": {
+        "arm_goal_misses": 989,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 0.0,
+        "gross_saving_kWh": 0.0,
+        "gross_saving_percent_of_pooled_reference": 0.0,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 385.48960133593573,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.10412824944267579,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 0.0,
+        "paired_hours": 3024,
+        "reference_goal_misses": 989,
+        "reference_gross_kWh": 2582551.479060386,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 9
+      },
+      "reciprocal": {
+        "arm_goal_misses": 989,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 167449.2493762871,
+        "gross_saving_kWh": 167449.2493762871,
+        "gross_saving_percent_of_pooled_reference": 6.483868791541397,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 4.547473508864641e-13,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 5.551115123125783e-17,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 21768.40241891733,
+        "paired_hours": 3024,
+        "reference_goal_misses": 989,
+        "reference_gross_kWh": 2582551.479060386,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      }
+    },
+    "storm": {
+      "efficiency_only": {
+        "arm_goal_misses": 1236,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 172245.47185833377,
+        "gross_saving_kWh": 172245.47185833377,
+        "gross_saving_percent_of_pooled_reference": 6.333776415904063,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 481.86200166991966,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.11433030704441566,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 22391.911341583393,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1236,
+        "reference_gross_kWh": 2719475.0895504733,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      },
+      "nameplate_only": {
+        "arm_goal_misses": 1236,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 0.0,
+        "gross_saving_kWh": 0.0,
+        "gross_saving_percent_of_pooled_reference": 0.0,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 385.48960133593573,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 0.14291288380551948,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 0.0,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1236,
+        "reference_gross_kWh": 2719475.0895504733,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 9
+      },
+      "reciprocal": {
+        "arm_goal_misses": 1236,
+        "contexts": 9,
+        "grid_purchase_saving_kWh": 172245.47185833377,
+        "gross_saving_kWh": 172245.47185833377,
+        "gross_saving_percent_of_pooled_reference": 6.333776415904063,
+        "larger_gross_energy_contexts": 0,
+        "max_difference_by_protected_field": {
+          "BOD5_mg_l": 0.0,
+          "BOD_removal_pct": 0.0,
+          "CH4_m3": 0.0,
+          "COD_mg_l": 0.0,
+          "COD_sludge_kg": 0.0,
+          "DO_mg_l": 0.0,
+          "NH4_N_mg_l": 0.0,
+          "P_recovered_kg": 0.0,
+          "TN_mg_l": 0.0,
+          "TP_mg_l": 0.0,
+          "TSS_mg_l": 0.0,
+          "TSS_removal_pct": 0.0,
+          "accessible_hydraulic_reserve_m3": 0.0,
+          "accessible_oxygen_reserve_kg_h": 4.547473508864641e-13,
+          "chp_kwh": 0.0,
+          "day": 0.0,
+          "effluent_kg_BOD": 0.0,
+          "effluent_kg_TN": 0.0,
+          "effluent_kg_TP": 0.0,
+          "equipment_loss": 0.0,
+          "fouling": 0.0,
+          "hour": 0.0,
+          "input_m3": 0.0,
+          "microbial_activity": 0.0,
+          "microbial_burden": 0.0,
+          "nitrifier_activity": 0.0,
+          "overflow_m3": 0.0,
+          "oxygen_kg": 0.0,
+          "oxygen_stress": 5.551115123125783e-17,
+          "refuge_activity": 0.0,
+          "temperature_C": 0.0,
+          "toxic_input": 0.0,
+          "treated_m3": 0.0
+        },
+        "new_misses": 0,
+        "operating_saving_USD": 22391.911341583393,
+        "paired_hours": 3024,
+        "reference_goal_misses": 1236,
+        "reference_gross_kWh": 2719475.0895504733,
+        "removed_misses": 0,
+        "zero_gross_change_contexts": 0
+      }
+    }
+  }
+}

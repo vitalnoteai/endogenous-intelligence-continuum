@@ -1,0 +1,16 @@
+{
+  "comparison": "exact",
+  "reference_and_contrast": [
+    {
+      "nonfinite_or_null_summary_values": {},
+      "trace_length": 24,
+      "trace_sha256": "769591a381b3a8a9b755cbe9632c0526697c6ed98be19c3dc2cf316104bd65b5"
+    },
+    {
+      "nonfinite_or_null_summary_values": {},
+      "trace_length": 24,
+      "trace_sha256": "6995fb60649974639f252233be8d7ae278ae4263ee8823d25fbc12922f3378d6"
+    }
+  ],
+  "scalar_record_sha256": "ef2eab36e518d184dc4f32a50aecc511d9ae44d5193099d2291c0cd207f2d111"
+}

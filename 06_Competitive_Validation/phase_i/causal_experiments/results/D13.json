@@ -1,0 +1,550 @@
+{
+  "anchor_checks": [
+    {
+      "exact_numeric_fields": [
+        "AC_resistive_loss_GW",
+        "HVDC_converter_loss_GW",
+        "battery_GW",
+        "demand_GW",
+        "energy_balance_error_GW",
+        "feasible",
+        "fuel_cost_MUSD_h",
+        "generation_GW",
+        "hvdc_loss_GW",
+        "operating_cost_MUSD_h",
+        "served_GW",
+        "total_loss_GW",
+        "unserved_GW"
+      ],
+      "factors": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "exact_numeric_fields": [
+        "AC_resistive_loss_GW",
+        "HVDC_converter_loss_GW",
+        "battery_GW",
+        "demand_GW",
+        "energy_balance_error_GW",
+        "feasible",
+        "fuel_cost_MUSD_h",
+        "generation_GW",
+        "hvdc_loss_GW",
+        "operating_cost_MUSD_h",
+        "served_GW",
+        "total_loss_GW",
+        "unserved_GW"
+      ],
+      "factors": [
+        1.05,
+        1
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "factors": [
+        1.0,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6797321334097572,
+        "HVDC_converter_loss_GW": 0.04695586395025313,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 7.193849013531484e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.6798040718998923,
+        "final_flow_total_loss_GW": 1.7267944734270624,
+        "fuel_cost_MUSD_h": 33.260652303526754,
+        "generation_GW": 639.7267225349369,
+        "hvdc_loss_GW": 0.046990401527170045,
+        "operating_cost_MUSD_h": 33.260652303526754,
+        "served_GW": 638.0,
+        "total_loss_GW": 1.7266879973600104,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.8646819701443222,
+        "HVDC_converter_loss_GW": 0.26615028810677127,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 4.16623639667435e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8647236325082894,
+        "final_flow_total_loss_GW": 2.1308464947660344,
+        "fuel_cost_MUSD_h": 32.80208130139971,
+        "generation_GW": 640.1308048324021,
+        "hvdc_loss_GW": 0.2661228622577448,
+        "operating_cost_MUSD_h": 32.80208130139971,
+        "served_GW": 638.0,
+        "total_loss_GW": 2.1308322582510937,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.025,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6486064228728632,
+        "HVDC_converter_loss_GW": 0.09941797145157259,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 0.00031576880556261067,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.648922191678426,
+        "final_flow_total_loss_GW": 1.7483783695488069,
+        "fuel_cost_MUSD_h": 34.196690416078155,
+        "generation_GW": 655.6980626007434,
+        "hvdc_loss_GW": 0.09945617787038097,
+        "operating_cost_MUSD_h": 34.196690416078155,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 1.7480243943244358,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.025,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.869521826036033,
+        "HVDC_converter_loss_GW": 0.21085112335266898,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 5.590649855058416e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8695777325345835,
+        "final_flow_total_loss_GW": 2.080395830506607,
+        "fuel_cost_MUSD_h": 33.74015906540078,
+        "generation_GW": 656.0303399240081,
+        "hvdc_loss_GW": 0.21081809797202355,
+        "operating_cost_MUSD_h": 33.74015906540078,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 2.080372949388702,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.05,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.5422670890188694,
+        "HVDC_converter_loss_GW": 0.1519035961706259,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 0.00013566573974710394,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.5424027547586165,
+        "final_flow_total_loss_GW": 1.6943485372958311,
+        "fuel_cost_MUSD_h": 35.13118222138533,
+        "generation_GW": 671.5942128715565,
+        "hvdc_loss_GW": 0.15194578253721452,
+        "operating_cost_MUSD_h": 35.13118222138533,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 1.6941706851894953,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.870022721434898,
+        "HVDC_converter_loss_GW": 0.15551984835533414,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 6.562009508837008e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.870088341529986,
+        "final_flow_total_loss_GW": 2.02556946257445,
+        "fuel_cost_MUSD_h": 34.6803715373154,
+        "generation_GW": 671.9255038424793,
+        "hvdc_loss_GW": 0.1554811210444636,
+        "operating_cost_MUSD_h": 34.6803715373154,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 2.025542569790232,
+        "unserved_GW": 0.0
+      },
+      "seed": 314159,
+      "trace_rows": 166,
+      "workload_sha256": "f0ef77ee6eb35d965080195e88854f4ae99af1c3ded68a711d3aff98876e274e"
+    },
+    {
+      "factors": [
+        1.0,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6797321334097572,
+        "HVDC_converter_loss_GW": 0.04695586395025313,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 7.193849013531484e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.6798040718998923,
+        "final_flow_total_loss_GW": 1.7267944734270624,
+        "fuel_cost_MUSD_h": 33.260652303526754,
+        "generation_GW": 639.7267225349369,
+        "hvdc_loss_GW": 0.046990401527170045,
+        "operating_cost_MUSD_h": 33.260652303526754,
+        "served_GW": 638.0,
+        "total_loss_GW": 1.7266879973600104,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.8646819701443222,
+        "HVDC_converter_loss_GW": 0.26615028810677127,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 4.16623639667435e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8647236325082894,
+        "final_flow_total_loss_GW": 2.1308464947660344,
+        "fuel_cost_MUSD_h": 32.80208130139971,
+        "generation_GW": 640.1308048324021,
+        "hvdc_loss_GW": 0.2661228622577448,
+        "operating_cost_MUSD_h": 32.80208130139971,
+        "served_GW": 638.0,
+        "total_loss_GW": 2.1308322582510937,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.025,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6486064228728632,
+        "HVDC_converter_loss_GW": 0.09941797145157259,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 0.00031576880556261067,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.648922191678426,
+        "final_flow_total_loss_GW": 1.7483783695488069,
+        "fuel_cost_MUSD_h": 34.196690416078155,
+        "generation_GW": 655.6980626007434,
+        "hvdc_loss_GW": 0.09945617787038097,
+        "operating_cost_MUSD_h": 34.196690416078155,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 1.7480243943244358,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.025,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.869521826036033,
+        "HVDC_converter_loss_GW": 0.21085112335266898,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 5.590649855058416e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8695777325345835,
+        "final_flow_total_loss_GW": 2.080395830506607,
+        "fuel_cost_MUSD_h": 33.74015906540078,
+        "generation_GW": 656.0303399240081,
+        "hvdc_loss_GW": 0.21081809797202355,
+        "operating_cost_MUSD_h": 33.74015906540078,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 2.080372949388702,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.05,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.5422670890188694,
+        "HVDC_converter_loss_GW": 0.1519035961706259,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 0.00013566573974710394,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.5424027547586165,
+        "final_flow_total_loss_GW": 1.6943485372958311,
+        "fuel_cost_MUSD_h": 35.13118222138533,
+        "generation_GW": 671.5942128715565,
+        "hvdc_loss_GW": 0.15194578253721452,
+        "operating_cost_MUSD_h": 35.13118222138533,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 1.6941706851894953,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.870022721434898,
+        "HVDC_converter_loss_GW": 0.15551984835533414,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 6.562009508837008e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.870088341529986,
+        "final_flow_total_loss_GW": 2.02556946257445,
+        "fuel_cost_MUSD_h": 34.6803715373154,
+        "generation_GW": 671.9255038424793,
+        "hvdc_loss_GW": 0.1554811210444636,
+        "operating_cost_MUSD_h": 34.6803715373154,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 2.025542569790232,
+        "unserved_GW": 0.0
+      },
+      "seed": 314160,
+      "trace_rows": 166,
+      "workload_sha256": "f49cb78025e57382e9ad0d80a65aa52a96c541fc15dd85cd850ad80a1587d929"
+    },
+    {
+      "factors": [
+        1.0,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6797321334097572,
+        "HVDC_converter_loss_GW": 0.04695586395025313,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 7.193849013531484e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.6798040718998923,
+        "final_flow_total_loss_GW": 1.7267944734270624,
+        "fuel_cost_MUSD_h": 33.260652303526754,
+        "generation_GW": 639.7267225349369,
+        "hvdc_loss_GW": 0.046990401527170045,
+        "operating_cost_MUSD_h": 33.260652303526754,
+        "served_GW": 638.0,
+        "total_loss_GW": 1.7266879973600104,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    },
+    {
+      "factors": [
+        1.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.8646819701443222,
+        "HVDC_converter_loss_GW": 0.26615028810677127,
+        "battery_GW": 0.0,
+        "demand_GW": 638.0,
+        "energy_balance_error_GW": 4.16623639667435e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8647236325082894,
+        "final_flow_total_loss_GW": 2.1308464947660344,
+        "fuel_cost_MUSD_h": 32.80208130139971,
+        "generation_GW": 640.1308048324021,
+        "hvdc_loss_GW": 0.2661228622577448,
+        "operating_cost_MUSD_h": 32.80208130139971,
+        "served_GW": 638.0,
+        "total_loss_GW": 2.1308322582510937,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    },
+    {
+      "factors": [
+        1.025,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.6486064228728632,
+        "HVDC_converter_loss_GW": 0.09941797145157259,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 0.00031576880556261067,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.648922191678426,
+        "final_flow_total_loss_GW": 1.7483783695488069,
+        "fuel_cost_MUSD_h": 34.196690416078155,
+        "generation_GW": 655.6980626007434,
+        "hvdc_loss_GW": 0.09945617787038097,
+        "operating_cost_MUSD_h": 34.196690416078155,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 1.7480243943244358,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    },
+    {
+      "factors": [
+        1.025,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.869521826036033,
+        "HVDC_converter_loss_GW": 0.21085112335266898,
+        "battery_GW": 0.0,
+        "demand_GW": 653.9499999999999,
+        "energy_balance_error_GW": 5.590649855058416e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.8695777325345835,
+        "final_flow_total_loss_GW": 2.080395830506607,
+        "fuel_cost_MUSD_h": 33.74015906540078,
+        "generation_GW": 656.0303399240081,
+        "hvdc_loss_GW": 0.21081809797202355,
+        "operating_cost_MUSD_h": 33.74015906540078,
+        "served_GW": 653.9499999999999,
+        "total_loss_GW": 2.080372949388702,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    },
+    {
+      "factors": [
+        1.05,
+        0.9
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.5422670890188694,
+        "HVDC_converter_loss_GW": 0.1519035961706259,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 0.00013566573974710394,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.5424027547586165,
+        "final_flow_total_loss_GW": 1.6943485372958311,
+        "fuel_cost_MUSD_h": 35.13118222138533,
+        "generation_GW": 671.5942128715565,
+        "hvdc_loss_GW": 0.15194578253721452,
+        "operating_cost_MUSD_h": 35.13118222138533,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 1.6941706851894953,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    },
+    {
+      "factors": [
+        1.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "64d148072b80dcc3a9df99643d70505641b47a7b3fef9b25423fbb02748f8f17",
+      "metrics": {
+        "AC_resistive_loss_GW": 1.870022721434898,
+        "HVDC_converter_loss_GW": 0.15551984835533414,
+        "battery_GW": 0.0,
+        "demand_GW": 669.9000000000001,
+        "energy_balance_error_GW": 6.562009508837008e-05,
+        "feasible": true,
+        "final_flow_ac_loss_GW": 1.870088341529986,
+        "final_flow_total_loss_GW": 2.02556946257445,
+        "fuel_cost_MUSD_h": 34.6803715373154,
+        "generation_GW": 671.9255038424793,
+        "hvdc_loss_GW": 0.1554811210444636,
+        "operating_cost_MUSD_h": 34.6803715373154,
+        "served_GW": 669.9000000000001,
+        "total_loss_GW": 2.025542569790232,
+        "unserved_GW": 0.0
+      },
+      "seed": 314161,
+      "trace_rows": 166,
+      "workload_sha256": "7dffb2bc86069e97c8e1f0a95842d92b5e43590ae82365f826841f115dabf4b2"
+    }
+  ],
+  "domain": "D13",
+  "historical_anchor_sha256": "73599cddbf5f410914ff93e2317e2093c7537eb66f2b01705e1a868dfb5deda6",
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e",
+  "python": "3.14.3",
+  "reference_factors": [
+    1.0,
+    1.0
+  ],
+  "seeds": [
+    314159,
+    314160,
+    314161
+  ],
+  "source_archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+  "source_kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+  "trace_payload_sha256": "dec0c3b1eb7c15d898724ef0a776693deac4ec009521c397af06777af383232e"
+}

@@ -1,0 +1,30 @@
+{
+  "research_source": "OCRIR structural invention component",
+  "historical_protocol": "../../results/recursive/upgrade/protocol.json",
+  "historical_protocol_sha256": "7f88796e449197c24aff8bd8fb7751d02ccfdaf9f6abb919db0dcda5e62c51d1",
+  "archive": "OCRIR_Frontier_Evaluation_Ready_v1.2.zip",
+  "archive_sha256": "6bc8bfab63d7d9bddb2dbed78f93962ea8f3a66700efc6fa141558e359b913c3",
+  "archive_registered_source_count": 24,
+  "archive_exact_matches": 24,
+  "working_copy_registered_source_count": 24,
+  "working_copy_exact_matches": 20,
+  "working_copy_differences": {
+    "src/frontier_agent.py": {
+      "working_copy_sha256": "ab3bb741a125a3683233c9cf4c9dc9cb2024f82f95d9839723f72d5e859504d5",
+      "historical_sha256": "bd75c8549d1b164a6bdcd11fca221420841235db51bb2901ca185b60c595be89"
+    },
+    "src/frontier_app.py": {
+      "working_copy_sha256": "a5d549839c76e1012012a33ebb3ffb6b0775f62c239fc8fdb72fdc5d2e675eb1",
+      "historical_sha256": "fc7cdf2d29dfc03a1aba4cf502fa9036cbd31bfd38ca188918485aa8e1ceca56"
+    },
+    "src/frontier_responses.py": {
+      "working_copy_sha256": "a080a920e78d50926661608089ef77b2fd67ad35c12054598da3287b48634ad6",
+      "historical_sha256": "055c9653737959b86b0a8700175512fc81b6dc326df62c555469a083ee37000e"
+    },
+    "src/ocrir_v10.py": {
+      "working_copy_sha256": "76a0617549ac671f4ad86e60d941a9966c1e441e69b3b09562448c9a549f489e",
+      "historical_sha256": "66224181c908990aee3247e7ba8e525f1d11ffe469dd07640880d2a9bb717ee1"
+    }
+  },
+  "lineage_scope": "The public D01 Standard AI Agent and Physenic v0.3 have separate provenance. Only the archived OCRIR structural invention component is evaluated."
+}

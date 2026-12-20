@@ -1,0 +1,55 @@
+{
+  "comparison": {
+    "equal_trial_cells_by_field": {
+      "counterfactual_transitions": 15,
+      "course_response_mae": 15,
+      "decompensation_ticks": 15,
+      "failed_learning": 15,
+      "integrated_deficit": 15,
+      "intervention_cost": 15,
+      "interventions": 15,
+      "learning_work": 15,
+      "verified_new_skills": 15
+    },
+    "exact_replay": true,
+    "expected_trials": 15,
+    "extra_trials": [],
+    "full_document_equal": true,
+    "max_abs_difference_by_field": {
+      "counterfactual_transitions": 0,
+      "course_response_mae": 0,
+      "decompensation_ticks": 0,
+      "failed_learning": 0,
+      "integrated_deficit": 0,
+      "intervention_cost": 0,
+      "interventions": 0,
+      "learning_work": 0,
+      "verified_new_skills": 0
+    },
+    "missing_trials": [],
+    "observed_trials": 15,
+    "summary_equal": true,
+    "summary_rows": 5,
+    "unequal_trial_cells": []
+  },
+  "configuration": {
+    "comparison": "same stressor, verified learner, action library, observation contract, software resources",
+    "profiles": [
+      "severe"
+    ],
+    "seeds": [
+      1024,
+      31415,
+      20261112
+    ],
+    "ticks": 30
+  },
+  "native_bytes_identical_to_reference": false,
+  "native_lf_normalized_sha256": "d3d8d5f8c115fd6ae9c705f04406a3580316c57f3b083d514a9e903d07829fcd",
+  "native_output_sha256": "d65aa0b4281fb49aa3c51d2f00936099c49f0010f1a0fe5c5a80f2e7d9baf638",
+  "os": "Windows",
+  "public_reference_sha256": "d3d8d5f8c115fd6ae9c705f04406a3580316c57f3b083d514a9e903d07829fcd",
+  "python": "3.14.3",
+  "source_archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+  "wall_seconds": 253.264961
+}

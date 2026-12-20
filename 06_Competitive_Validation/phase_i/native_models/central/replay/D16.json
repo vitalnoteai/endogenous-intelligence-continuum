@@ -1,0 +1,12 @@
+{
+  "comparison": "exact",
+  "reference_and_contrast": [
+    {
+      "nonfinite_or_null_summary_values": {}
+    },
+    {
+      "nonfinite_or_null_summary_values": {}
+    }
+  ],
+  "scalar_record_sha256": "d83a74e02c1c0f54d0eace9565e91c915dce20cc25aaead27826cbe42f229bae"
+}

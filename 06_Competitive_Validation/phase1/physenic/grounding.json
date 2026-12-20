@@ -1,0 +1,406 @@
+{
+  "scope": "Native local deterministic text and state consistency on synthetic profiles",
+  "archive_sha256": "f6677cdbe9b520a5828c759f2d3e72ca09763085e74ded238b2ecc052b849be6",
+  "published_audit_bytes_sha256": "eb78c25a1df1fcb302ad7d206b3cdbac32b973ba5ee4914f4be28fb55156664b",
+  "runner_sha256": "8922f4ba63e151ed9742a7631fddefa6c6bc85a264f9b91f950b88b797725b6a",
+  "release": "0.3.0",
+  "verified_manifest_files": 80,
+  "python": "3.14.3",
+  "httpx_version": "0.28.1",
+  "fields_excluded_from_comparison": [
+    "created_utc"
+  ],
+  "actual_canonical_sha256": "6382729fb5c68a735a74e07b284a18a50c8ff0d2c565e17354d0ae3ab76c8ef6",
+  "archived_canonical_sha256": "6382729fb5c68a735a74e07b284a18a50c8ff0d2c565e17354d0ae3ab76c8ef6",
+  "complete_equality_excluding_timestamp": true,
+  "native_passed": 48,
+  "native_failed": 0,
+  "case_count": 48,
+  "results": [
+    {
+      "profile": "stable",
+      "seed": 20771,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20771,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20771,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20771,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20808,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20808,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20808,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "stable",
+      "seed": 20808,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21042,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21042,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21042,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21042,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21079,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21079,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21079,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "gradual",
+      "seed": 21079,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21313,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21313,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21313,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21313,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21350,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21350,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21350,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "shock",
+      "seed": 21350,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21584,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21584,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21584,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21584,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21621,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21621,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21621,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "coupled",
+      "seed": 21621,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21855,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21855,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21855,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21855,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21892,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21892,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21892,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "mixed",
+      "seed": 21892,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22126,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22126,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22126,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22126,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22163,
+      "tick": 2,
+      "contract": "state",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22163,
+      "tick": 2,
+      "contract": "role",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22163,
+      "tick": 2,
+      "contract": "processes",
+      "pass": true,
+      "source_count": 2
+    },
+    {
+      "profile": "recovery",
+      "seed": 22163,
+      "tick": 2,
+      "contract": "scientific_boundary",
+      "pass": true,
+      "source_count": 2
+    }
+  ],
+  "differing_observations": []
+}

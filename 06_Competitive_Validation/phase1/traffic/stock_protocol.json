@@ -1,0 +1,12 @@
+{
+  "parent": "protocol.json",
+  "scope": "Public RESCO Cologne1 reference, corrected for the default 1.0x reset-time route preprocessing. Earlier results/ run the distributed route XML without preprocessing.",
+  "additional_pinned_sources": {
+    "utils/add_flow.py": "4ec0b013f9dfe7bb48637c5d60c5e192f37d957b3ba19690e8a12783b176020c",
+    "mdp_options/rewards.py": "78c2b55e492def4163bdca52b3f8483f83131defb082c5e07fd6dd1981179a5d",
+    "config/agent.yaml": "0ec438c9bb648e86bd18f722a4ef7a74eb9be1fd6dfda99e40413f42dbc13c26"
+  },
+  "changes_from_default_launcher": "Use explicit paired SUMO seeds, enable per-vehicle emissions, observe the published hour and continue through the same 1,800-second drain limit. Record all physical lanes every second. No incident or priority traffic is added.",
+  "experiment": "Use the pinned MultiSignal constructor, reset, build_sumo_cmd, sumo_start, uncontrolled_acts, step and close. Use the declared observation function for each agent, original static policy, Signal subscription, switch_phase and yellow/clearance logic. Preserve and compare every trip ID, source, destination, type and scheduled departure between distributed and generated route files.",
+  "parity": "On the first seed, replay the first 1,500 seconds of each native run with a separate five-second control loop using the same preprocessed routes. Compare all requested actions, observed state vectors and all per-second physically applied signal-state strings. Compare every second of on-road, queued, inserted and arrived observations."
+}

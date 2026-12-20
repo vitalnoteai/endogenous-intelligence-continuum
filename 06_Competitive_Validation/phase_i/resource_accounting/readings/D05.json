@@ -1,0 +1,28 @@
+{
+  "domain": "D05",
+  "function": "simulate",
+  "kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+  "original_protocol_sha256": "a46b4de199c52ce5cc5ed6762e75147d62d5de6cef283b3828f4fbaab48133e1",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "design.cost": 0.3999999999999999,
+    "design.storage_plus": 0.0,
+    "global.K0": 500.0,
+    "len:flows": 8,
+    "sum:flows": 8816.0
+  },
+  "reference": {
+    "design.cost": 0.0,
+    "design.storage_plus": 0.0,
+    "global.K0": 500.0,
+    "len:flows": 8,
+    "sum:flows": 8816.0
+  },
+  "units": {
+    "design.cost": "native_budget_units",
+    "design.storage_plus": "native_water_units",
+    "global.K0": "native_water_units",
+    "len:flows": "years",
+    "sum:flows": "native_water_units"
+  }
+}

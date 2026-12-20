@@ -1,0 +1,411 @@
+{
+  "registry_sha256": "552e6d4c958d1032262ccf7c31dc3d03d8bf2afa81f4511f979b2ac55463d942",
+  "atlas_crosswalk_sha256": "69db1d3470c117996c78c8345a6e540c71db18a3a51ceb95adb1476ff8d1edb5",
+  "scope": "An empty location list means none of the supplied files matched. A source match verifies bytes only.",
+  "mapped_domain_count": 30,
+  "locally_verified_domain_count": 7,
+  "unmatched_inputs": [],
+  "rows": [
+    {
+      "domain_id": "D01",
+      "domain": "Ontology-engineered AI agent",
+      "atlas_source": "BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "registered_archive": "BCSO_UBSRL_Standard_AI_Agent_v1.0.zip",
+      "registered_archive_sha256": "c898d88ef4ef3a93dccf2cc187ba5d530c2d38cbeb6c98e400164992f2cb6c9e",
+      "registered_kernel": "BCSO_UBSRL_Standard_AI_Agent/bcso_agent/agent.py",
+      "registered_kernel_sha256": "c014dc0cb4a9ca702b411fef5d61bbeafefab2a6b6eb4d54a07440b8ce67c672",
+      "historical_smoke_invocation": "Agent(..., model=None).ask: ontology definition and arithmetic; no external model",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D02",
+      "domain": "AI service operations",
+      "atlas_source": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "registered_archive": "BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "registered_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "historical_smoke_invocation": "simulate(PROFILES[0], sample_demands(profile, 314159), 'ontology_mpc', record=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D03",
+      "domain": "Electrical microgrid",
+      "atlas_source": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "registered_archive": "BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "registered_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "historical_smoke_invocation": "simulate(PROFILES[1], sample_demands(profile, 314159), 'ontology_mpc', record=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D04",
+      "domain": "Water distribution",
+      "atlas_source": "BCSO_UBSRL_30_System_Master_Decompensation_Synthesis_2026-11-05.pdf",
+      "registered_archive": "BCSO_UBSRL_Systems_Research_v3_Executed.zip",
+      "registered_archive_sha256": "a4ed749b8e23411cc8ee5da1ba1c160a2e3f7e8eb3922da8a756cd2e9bb85731",
+      "registered_kernel": "BCSO_UBSRL_Systems_Experiment_v3/systems_experiment.py",
+      "registered_kernel_sha256": "75eff59652defa48c5a57ecd660583b1338915af3d97096839c11035fb2a6452",
+      "historical_smoke_invocation": "simulate(PROFILES[2], sample_demands(profile, 314159), 'ontology_mpc', record=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D05",
+      "domain": "Aquatic reservoir and water recovery",
+      "atlas_source": "BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "registered_archive": "BCSO_UBSRL_Aquatic_Architecture_v6_Executed.zip",
+      "registered_archive_sha256": "e81dede38a1ad7aff218e9db6f425dc8c5eb124697fbd2b477ebda59627f5416",
+      "registered_kernel": "BCSO_UBSRL_Aquatic_Architecture_v6/aquatic_engine.py",
+      "registered_kernel_sha256": "010555a76cb198bf9aac75c62b51db73a394b62a31e3f119176bf48b493ed42a",
+      "historical_smoke_invocation": "simulate(first 8 archived annual inflows, native test design, seeded quality, rows=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D06",
+      "domain": "Advanced materials design",
+      "atlas_source": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "registered_archive": "BCSO_UBSRL_Materials_Design_v7_Executed.zip",
+      "registered_archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+      "registered_kernel": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py",
+      "registered_kernel_sha256": "eea212618ee0da03752e040f3e42701542ce4d7261e845a9f957f6dc77daca17",
+      "historical_smoke_invocation": "dataset(); recommend(35 MPa) from archived qualified measured bank",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "BCSO_UBSRL_Materials_Design_v7_Executed.zip"
+          ],
+          "container_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+          "verified_archive_sha256": "93e5472992ef86f6fbebbe5182092d4b40ed87931ece50c6f713637ba18b5c27",
+          "verified_kernel_member": "BCSO_UBSRL_Materials_Design_v7/materials_engine.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D07",
+      "domain": "Hospital Nervous System",
+      "atlas_source": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "registered_archive": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip",
+      "registered_archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+      "registered_kernel": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py",
+      "registered_kernel_sha256": "2cf56458f2f6516e4a8518847a47c8a88bc5e56f20bf4ad782de96416e57e752",
+      "historical_smoke_invocation": "simulate(Design({'clinical_documentation_integrity'}), environmental_sequence(seed,30,'surge'), return_trace=True)",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "Cody_Burgamy_BCSO_UBSRL_Prospective_Hospital_Research_v4.zip",
+            "Hospital_Operating_Model_v4/history/original_source_artifacts/BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI_Executed.zip"
+          ],
+          "container_sha256": "e9e5ce5663d98b0599712ff2368e995267f6c1e560b0b9a8c4cd656545cc2c4a",
+          "verified_archive_sha256": "aeaac85a80df1eb54f055cedeac5ebf25817bc33d016222733c950e0d4957bb6",
+          "verified_kernel_member": "BCSO_UBSRL_Hospital_Nervous_System_v1_1_CDI/hospital_ns/model.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D08",
+      "domain": "Regional emergency medical services",
+      "atlas_source": "BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "registered_archive": "BCSO_UBSRL_Regional_EMS_DEV0042_Executed_v2_1.zip",
+      "registered_archive_sha256": "d31e29a90a819796fd95a7041b6a14c161da6fd72547a2f802c58a5baf1725aa",
+      "registered_kernel": "BCSO_UBSRL_Emergency_Response_DEV0042/src/engine_v2.py",
+      "registered_kernel_sha256": "7380eefc610009261aee76e8b19b1a3234f627008ff06ba4da69f3a2f391ef50",
+      "historical_smoke_invocation": "simulate(archived FINAL_SELECTED_TOPOLOGY, seed, mode='normal', hours=6, detail=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D09",
+      "domain": "Public-health surveillance",
+      "atlas_source": "BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Public_Health_Engineering_v1_EXECUTED.zip",
+      "registered_archive_sha256": "ed40a04ec28f744639df9a826a7f099648988fdb4f1788d783a1c798213baa5a",
+      "registered_kernel": "BCSO_UBSRL_Public_Health_Engineering_v1/src/engine.py",
+      "registered_kernel_sha256": "fc3eed57f951d47bb1b951f6f52976a790a88d4a24edcef18b79a45c8844fd53",
+      "historical_smoke_invocation": "sim(GEN1[-1], synthetic_truth(seed,T=40), seed, 'emerging', onset)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D10",
+      "domain": "Hospital pharmacy",
+      "atlas_source": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "registered_archive": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1.zip",
+      "registered_archive_sha256": "f758b8d3c4402c3e5c47c5facdd653fe6199fec67e7e497fc5562660eadc406c",
+      "registered_kernel": "BCSO_UBSRL_Hospital_Pharmacy_Architecture_Executed_v1/execute.py",
+      "registered_kernel_sha256": "bd7fd6813beacd5e4c46a27df172d60a56fc2b5d19459540924ce32dc389a715",
+      "historical_smoke_invocation": "compile_ontology(); eval_run(last native synthesized design, 'normal', seed, generated demand)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D11",
+      "domain": "Longitudinal chronic disease management",
+      "atlas_source": "BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "registered_archive": "BCSO_UBSRL_Longitudinal_Care_DEV0043_Executed_v3.zip",
+      "registered_archive_sha256": "88c42cbd49ae9ea9d5b66530f02a05158e8f36f97373813f26a66de215cd967f",
+      "registered_kernel": "BCSO_UBSRL_Chronic_DEV0043/src/longitudinal_engine.py",
+      "registered_kernel_sha256": "7539c23bda373f700d6be89603b8a0162aac277fdd5896d0f311cc8e76259353",
+      "historical_smoke_invocation": "simulate(BASELINES[-1], seed, n=120, weeks=6, include_trace=True); bounded kernel coverage, not champion selection",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D12",
+      "domain": "Organ transplantation",
+      "atlas_source": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "registered_archive": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2.zip",
+      "registered_archive_sha256": "4bd5ba869427eb4e6f88c88e44e9617b6763c11e4f06f4e9e2ce8936542908c7",
+      "registered_kernel": "BCSO_UBSRL_Organ_Transplant_Executed_Integrated_v2/src/transplant_engine.py",
+      "registered_kernel_sha256": "468e732e692ac632e14befdc74fc10c8332cd0d60b05b63e1a83aa55022d014f",
+      "historical_smoke_invocation": "simulate(last generated_designs(), generate_organs(seed,n=40,days=6), enable_trace=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D13",
+      "domain": "National electrical power grid v2",
+      "atlas_source": "BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_National_Grid_Science_v2_EXECUTED.zip",
+      "registered_archive_sha256": "10f38e27848c648b312626f9de3564bd4bb37b580f81aee39fa74f71fd544953",
+      "registered_kernel": "BCSO_UBSRL_National_Grid_Science_v2/code/grid_engine.py",
+      "registered_kernel_sha256": "5a727756e2210bac04d8f6e1b4de05d80f4a61555b3fee341d0e7bcbadab5cf4",
+      "historical_smoke_invocation": "build_grid(node_data(),'homeostatic',seed); dispatch(grid,{'type':'routine'},seed)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D14",
+      "domain": "Data-center infrastructure v1.2",
+      "atlas_source": "BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "registered_archive": "BCSO_UBSRL_DataCenter_DEV0041_Executable_v1_2.zip",
+      "registered_archive_sha256": "0b077d491ea33b5c3be11b72d207494078b5f3a0c779181035aed14100c57bb2",
+      "registered_kernel": "BCSO_UBSRL_DataCenter_DEV0041_v1_2/datacenter_engine.py",
+      "registered_kernel_sha256": "222d2239f7739f764f8ae3c1c0f4c418b4d646d5a35a4889001d748bbc351b00",
+      "historical_smoke_invocation": "evaluate(Architecture(native defaults), scenario(seed,steps=24,faults=False)); bounded default kernel",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D15",
+      "domain": "Battery energy storage",
+      "atlas_source": "BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "registered_archive": "BCSO_UBSRL_Battery_Architecture_Executed_v1.zip",
+      "registered_archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+      "registered_kernel": "BCSO_UBSRL_Battery_Architecture_Executed_v1/execute.py",
+      "registered_kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+      "historical_smoke_invocation": "read_source(); simulate(last native generator(operators),seed,duration_h=2,dt_h=.25)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D16",
+      "domain": "Semiconductor fabrication",
+      "atlas_source": "BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Semiconductor_Fab_Engineering_v1_EXECUTED.zip",
+      "registered_archive_sha256": "38d51a9c3148b4c68c59c640d509abd5b63ce40b332d3601e5db1912d044c3db",
+      "registered_kernel": "build_semiconductor.py",
+      "registered_kernel_sha256": "2fee0991b369278d3475c067c31c240644c3410e571aecf92cd81c548dcb14c9",
+      "historical_smoke_invocation": "simulate(design(all source operator genes=.5),seed,days=20,score_start=5); smoke configuration only",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D17",
+      "domain": "Autonomous manufacturing",
+      "atlas_source": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "registered_archive": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed.zip",
+      "registered_archive_sha256": "e0b5c8fc2aa3f9a613199e66e4355740338448c4f3d7e8ec2a9126f042ff34fa",
+      "registered_kernel": "BCSO_UBSRL_Autonomous_Manufacturing_v1_Executed/manufacturing_engine.py",
+      "registered_kernel_sha256": "398cf73cf14e4edf78ece369b5bb5c6d9d15053a7fe76f591eb0382da538d1a5",
+      "historical_smoke_invocation": "Plant(designs()[-1], seed, 'normal').run(); one native 480-minute shift",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D18",
+      "domain": "Spacecraft life support",
+      "atlas_source": "BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "registered_archive": "BCSO_UBSRL_Spacecraft_Life_Support_Executed_DEV0042.zip",
+      "registered_archive_sha256": "62cd2b6613d6f7895e8de37c975c8fe5850a14ecf1967170c54fc5d0f0a40f30",
+      "registered_kernel": "spacecraft_engine.py",
+      "registered_kernel_sha256": "2d84ad49e8cdbfad4d62ab7d06a74d4966bcde6a87d56ca7ff6cc5a25e886cb6",
+      "historical_smoke_invocation": "run(ARCHITECTURES[-1],'NOMINAL',days=2,seed,save_trace=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D19",
+      "domain": "Aviation maintenance reliability",
+      "atlas_source": "BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "registered_archive": "BCSO_UBSRL_Aviation_Reliability_Executed_v1.zip",
+      "registered_archive_sha256": "8f1f2f65b99f30f9ebdc94650dabf3a5d5c5d7058798c620cca95a56d6926855",
+      "registered_kernel": "BCSO_UBSRL_Aviation_Reliability_Executed_v1/code/aviation_engine.py",
+      "registered_kernel_sha256": "8fc6b1dd9853e124abc27a185b5e3bf1c179085c4e02a03bd76756eadfbedd47",
+      "historical_smoke_invocation": "simulate(generate_designs()[-1],'normal',seed); one native scenario",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D20",
+      "domain": "Urban transportation",
+      "atlas_source": "BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Urban_Transportation_Nervous_System_v1_EXECUTED.zip",
+      "registered_archive_sha256": "e9b285d99299f183ed42208fc9309394cf5d9136cb580c5cdb1a71107e33ea90",
+      "registered_kernel": "BCSO_UBSRL_Urban_Transportation_v1/source/urban_engine.py",
+      "registered_kernel_sha256": "f6c53e7992d103a39b5f5f6c03d0a4f5345e64e67b18b4691057aa7548c315e6",
+      "historical_smoke_invocation": "run_scenario(build_seed('perfusion',seed),'routine',seed,detail=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D21",
+      "domain": "National railway freight",
+      "atlas_source": "BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "registered_archive": "BCSO_UBSRL_National_Railway_Decompensation_Executed_v1.zip",
+      "registered_archive_sha256": "29be1bd35fc06d22a453f95b1bcd2b50fa4f5a3bd4883ac9017949d252eb160b",
+      "registered_kernel": "BCSO_UBSRL_National_Railway_Executed_v1/code/rail_engine.py",
+      "registered_kernel_sha256": "ed3471a7aab88acbc630ea4db3266976df658fed01b0816692bb3c5cef0669d7",
+      "historical_smoke_invocation": "simulate(generate_design(*design_candidates()[-1]),seed,'normal',days=8,flush=4,save_trace=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D22",
+      "domain": "Maritime port logistics",
+      "atlas_source": "BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "registered_archive": "BCSO_UBSRL_Port_Engineering_Executed_DEV0041.zip",
+      "registered_archive_sha256": "c58d3febf5501ce440c3e4e1e477efc475a8d62ec204da795000de2abda35dd1",
+      "registered_kernel": "BCSO_UBSRL_Port_Engineering_DEV0041/port_engine.py",
+      "registered_kernel_sha256": "257207400aca1d84c3f51e94b0782a65ffe90d21a4939df9e943b6b03c68c718",
+      "historical_smoke_invocation": "simulate(generate(*CONFIGS[-1]),manifests(seed)[0],disturbance=False,detail=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D23",
+      "domain": "Global supply chain",
+      "atlas_source": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1_EXECUTED.zip",
+      "registered_archive_sha256": "a03d02ceec04ee523171daf2f157c1212ff1d9545f2cc39a7c6f0f0ba55faeff",
+      "registered_kernel": "BCSO_UBSRL_Global_Supply_Chain_Decompensation_v1/code/engine.py",
+      "registered_kernel_sha256": "fc53d2eed53f86f96eced08e2e6ba847784a7a26677e88ee833bfc0a60c2eee3",
+      "historical_smoke_invocation": "run(build_config('repair',seed),'routine',seed,days=18,warmup=5,record=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D24",
+      "domain": "Municipal wastewater treatment",
+      "atlas_source": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1_EXECUTED.zip",
+      "registered_archive_sha256": "f616d6a75a8634981981de1bd269284a0383ad8c0971c43ac6571d2d48bfb9e3",
+      "registered_kernel": "BCSO_UBSRL_Municipal_Wastewater_WRRF_v1/src/wastewater_engine.py",
+      "registered_kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+      "historical_smoke_invocation": "simulate(generated_candidates(seed,n=3)[-1],'nominal',seed,days=2); summarize",
+      "verified_source_locations": [
+        {
+          "status": "kernel_verified_in_identified_repack",
+          "container": [
+            "BCSO_UBSRL_Municipal_Wastewater_Executed_v1.zip"
+          ],
+          "container_sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056",
+          "verified_archive_sha256": "df541b99e05dc66fca2cb5f521c72d196daa9268803f678611a489a4e2f08056",
+          "verified_kernel_member": "BCSO_UBSRL_Municipal_Wastewater_Executed_v1/primary_executed_engine/src/wastewater_engine.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D25",
+      "domain": "Agricultural production",
+      "atlas_source": "BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip",
+      "registered_archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+      "registered_kernel": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py",
+      "registered_kernel_sha256": "27c2d796b10035599449e65f7ef28662cf3e7c47323600849e7fd8920f22b1e7",
+      "historical_smoke_invocation": "run(ARCH[-1],weather(seed,'normal'),log=True); one native growing season",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "BCSO_UBSRL_Agricultural_Production_Ecological_Recovery_v1_EXECUTED.zip"
+          ],
+          "container_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+          "verified_archive_sha256": "96c062d9a6b62d44fa2df03e424dd2471660609cd2d6f8664d679547d85b39bc",
+          "verified_kernel_member": "BCSO_UBSRL_Agriculture_v1/code/agriculture_engine.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D26",
+      "domain": "Wildfire and ecosystem recovery",
+      "atlas_source": "BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "registered_archive": "BCSO_UBSRL_Wildfire_Ecosystem_Decompensation_Executed_v1.zip",
+      "registered_archive_sha256": "e6e9f339dca68a90963cff6329ae5e166dc4510233e0bd266c19f7992dcee2db",
+      "registered_kernel": "bcso_wildfire_v1/code/wildfire_engine.py",
+      "registered_kernel_sha256": "c0d7a5e5e5f25fa4360e88ea77cd3d4db0e2c1e50b938c4dc40fd25fad32a05b",
+      "historical_smoke_invocation": "simulate(design_catalog()[-1],'normal',seed,days=1,traces=True)",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D27",
+      "domain": "Regional disaster infrastructure",
+      "atlas_source": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED.zip",
+      "registered_archive_sha256": "2b351d41e5ab2b33e805857cbc158a0966e250d54c203dfa5fe8cdd5981d244a",
+      "registered_kernel": "BCSO_UBSRL_Regional_Disaster_Resilience_Decompensation_v1_EXECUTED/code/engine.py",
+      "registered_kernel_sha256": "5c9595f9f3799731564c128a51120e7deb012852c161e6261c5e96153e218d0e",
+      "historical_smoke_invocation": "run(search.make_all()[-1],'quiet',seed,return_time=True); one native scenario",
+      "verified_source_locations": []
+    },
+    {
+      "domain_id": "D28",
+      "domain": "Telecommunications",
+      "atlas_source": "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "registered_archive": "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip",
+      "registered_archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+      "registered_kernel": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py",
+      "registered_kernel_sha256": "9b387e0adb9bd0547d7523963883b9885c0af54ee16d1158f32c5d9d6ca41dc6",
+      "historical_smoke_invocation": "evaluate(generate('bioclinical',1),'normal',seed); one operating point",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "BCSO_UBSRL_Telecommunications_Science_v2_EXECUTED.zip"
+          ],
+          "container_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+          "verified_archive_sha256": "d55538adb276ac3f8b2ac41675e4b0bf7c55757c06c0190ee78c6784fa0a111e",
+          "verified_kernel_member": "BCSO_UBSRL_Telecom_Science_v2/code/multilayer_engine.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D29",
+      "domain": "Cybersecurity and essential digital services",
+      "atlas_source": "BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "registered_archive": "BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip",
+      "registered_archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+      "registered_kernel": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py",
+      "registered_kernel_sha256": "943742d701279283d3ca9a7be9d43daacc5b6162da0a95431000eca9c7201e2e",
+      "historical_smoke_invocation": "simulate(generate_designs()[-1],environment(seed,'normal',hours=24),trace=True)",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "BCSO_UBSRL_Cybersecurity_Executed_C1_0_Revalidated_v2.zip"
+          ],
+          "container_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+          "verified_archive_sha256": "86bd13da501a323aefa70f03399fcda2c9a57e60bfd4119f1aa9d07e8cc40dc0",
+          "verified_kernel_member": "BCSO_UBSRL_Cybersecurity_C1_0_Revalidation_v2/code/cyber_engine.py"
+        }
+      ]
+    },
+    {
+      "domain_id": "D30",
+      "domain": "Financial transactions and liquidity",
+      "atlas_source": "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "registered_archive": "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip",
+      "registered_archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+      "registered_kernel": "code/financial_engine.py",
+      "registered_kernel_sha256": "958b5a9d968347256c22fa079df333b52f27166c4790e2460f58224ac0788b5f",
+      "historical_smoke_invocation": "simulate(last DESIGNS key,'normal',seed,retain_events=True); native settlement workload",
+      "verified_source_locations": [
+        {
+          "status": "archive_and_kernel_verified",
+          "container": [
+            "BCSO_UBSRL_Financial_System_Executed_v1_COMPLETE.zip"
+          ],
+          "container_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+          "verified_archive_sha256": "6b75542cbbb4cb070b8691d87a1f433fd07942570be8bff086f4d54151d4c170",
+          "verified_kernel_member": "code/financial_engine.py"
+        }
+      ]
+    }
+  ]
+}

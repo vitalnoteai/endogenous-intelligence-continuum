@@ -1,0 +1,17 @@
+{
+  "protocol_sha256": "26039cb027a63c8bf1ef74f3878181795bed95ae243fbc1d340e08144047d877",
+  "runner_sha256": "2affeae01e86151a61a427484363a2490606486fe51ce1ca57e2fb9d6fb3a21a",
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "emission_classes": [
+    "HBEFA4/PC_petrol_Euro-4"
+  ],
+  "packages": {
+    "libsumo": "1.29.0",
+    "traci": "1.29.0",
+    "sumolib": "1.29.0",
+    "sumo-data": "1.29.0",
+    "numpy": "2.5.4",
+    "PyYAML": "6.0.3"
+  }
+}

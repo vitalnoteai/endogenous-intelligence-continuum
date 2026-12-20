@@ -1,0 +1,37 @@
+{
+  "domain": "D15",
+  "function": "simulate",
+  "kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+  "original_protocol_sha256": "bc6c5d6d4128c1739170e981035539f77ee092ee79a18c824da00f3d694d29a9",
+  "original_scalar_endpoints_reproduced": true,
+  "probe": {
+    "ac_charge": 828.5426410637775,
+    "ac_discharge": 771.1903900615722,
+    "aux": 12.623058388190422,
+    "cool_kwh": 7.103058388190415,
+    "dt_h": 0.25,
+    "duration_h": 24,
+    "electronics_kwh": 5.5200000000000085,
+    "energy_in": 841.165699451968
+  },
+  "reference": {
+    "ac_charge": 859.125798823069,
+    "ac_discharge": 800.0,
+    "aux": 12.75679369151243,
+    "cool_kwh": 7.236793691512421,
+    "dt_h": 0.25,
+    "duration_h": 24,
+    "electronics_kwh": 5.5200000000000085,
+    "energy_in": 871.8825925145815
+  },
+  "units": {
+    "ac_charge": "kWh",
+    "ac_discharge": "kWh",
+    "aux": "kWh",
+    "cool_kwh": "kWh",
+    "dt_h": "h",
+    "duration_h": "h",
+    "electronics_kwh": "kWh",
+    "energy_in": "kWh"
+  }
+}

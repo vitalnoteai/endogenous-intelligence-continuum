@@ -1,0 +1,14 @@
+{
+  "domain": "D24",
+  "kernel_sha256": "c23830430b89149d4e81ada55bd053d4a678f0b6801d78956d1747ff015926fa",
+  "source_fixture": "models/observations/D24.json",
+  "observation_function": "synthetic_influent",
+  "streams": {
+    "hourly_influent_flow_quality_and_conditions": {
+      "samples_per_arm": 48,
+      "positions_differing": 0,
+      "reference_sha256": "5a9f6d69edd0cfa4e6258deb24812c95dff40049e385e5c387199f148c4409a1",
+      "probe_sha256": "5a9f6d69edd0cfa4e6258deb24812c95dff40049e385e5c387199f148c4409a1"
+    }
+  }
+}

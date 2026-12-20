@@ -1,0 +1,490 @@
+{
+  "anchor_checks": [
+    {
+      "exact_numeric_fields": [
+        "aux_kwh",
+        "charge_ac_kwh",
+        "cool_kwh",
+        "delivered_kwh",
+        "demand_kwh",
+        "electronics_kwh",
+        "peak_temp_C",
+        "safety_limit_violations",
+        "unserved_kwh",
+        "usable_energy_kwh"
+      ],
+      "factors": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "exact_numeric_fields": [
+        "aux_kwh",
+        "charge_ac_kwh",
+        "cool_kwh",
+        "delivered_kwh",
+        "demand_kwh",
+        "electronics_kwh",
+        "peak_temp_C",
+        "safety_limit_violations",
+        "unserved_kwh",
+        "usable_energy_kwh"
+      ],
+      "factors": [
+        0.1,
+        1
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "factors": [
+        0.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 11.666592184178851,
+        "aux_kwh_per_delivered_kwh": 0.019444320306964753,
+        "charge_ac_kwh": 642.3341454561873,
+        "cool_kwh": 6.146592184178843,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03927553666505,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.898764976922328,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "163c6c41c29e258545b5ca6f5c30791cdf158aadb5dda3c970e80b89429ba6c9"
+    },
+    {
+      "factors": [
+        0.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 12.75679369151243,
+        "aux_kwh_per_delivered_kwh": 0.015945992114390538,
+        "charge_ac_kwh": 859.125798823069,
+        "cool_kwh": 7.236793691512421,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97924963906634,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8988632740357674,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "e077ab0c920ef0c1a6f76513ee5d1d28971f8ad50bfea51132e2aee51798c13e"
+    },
+    {
+      "factors": [
+        0.05,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 11.666592184178851,
+        "aux_kwh_per_delivered_kwh": 0.019444320306964753,
+        "charge_ac_kwh": 642.3341454561873,
+        "cool_kwh": 6.146592184178843,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03927553666505,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.898764976922328,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "163c6c41c29e258545b5ca6f5c30791cdf158aadb5dda3c970e80b89429ba6c9"
+    },
+    {
+      "factors": [
+        0.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 12.75679369151243,
+        "aux_kwh_per_delivered_kwh": 0.015945992114390538,
+        "charge_ac_kwh": 859.125798823069,
+        "cool_kwh": 7.236793691512421,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97924963906634,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8988632740357674,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "e077ab0c920ef0c1a6f76513ee5d1d28971f8ad50bfea51132e2aee51798c13e"
+    },
+    {
+      "factors": [
+        0.1,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 11.666592184178851,
+        "aux_kwh_per_delivered_kwh": 0.019444320306964753,
+        "charge_ac_kwh": 642.3341454561873,
+        "cool_kwh": 6.146592184178843,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03927553666505,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.898764976922328,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "163c6c41c29e258545b5ca6f5c30791cdf158aadb5dda3c970e80b89429ba6c9"
+    },
+    {
+      "factors": [
+        0.1,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "543b08bd84adea0a171e557e620516362e7d4e116ffbe8f77bd8a40b2069957f",
+      "metrics": {
+        "aux_kwh": 12.623058388190422,
+        "aux_kwh_per_delivered_kwh": 0.016368277601569427,
+        "charge_ac_kwh": 828.5426410637775,
+        "cool_kwh": 7.103058388190415,
+        "delivered_kwh": 771.1903900615722,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.8033957028944,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8992607545041686,
+        "unserved_kwh": 28.809609938427776,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314159,
+      "trace_rows": 96,
+      "workload_sha256": "e077ab0c920ef0c1a6f76513ee5d1d28971f8ad50bfea51132e2aee51798c13e"
+    },
+    {
+      "factors": [
+        0.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 11.666634002658576,
+        "aux_kwh_per_delivered_kwh": 0.019444390004430958,
+        "charge_ac_kwh": 642.3363904810435,
+        "cool_kwh": 6.146634002658567,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.0393034061995,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8985044713013257,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "d024348196f14b33b5511440f7f4feb970233cbed6e579d87c405bc22bde11ed"
+    },
+    {
+      "factors": [
+        0.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 12.756904076958866,
+        "aux_kwh_per_delivered_kwh": 0.015946130096198583,
+        "charge_ac_kwh": 859.1304776942949,
+        "cool_kwh": 7.236904076958858,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97929919921376,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8986047589689529,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "7ce63c69f31abc4f9d5ff058285864e97c8cdc4172e3de91fbd010381427f74d"
+    },
+    {
+      "factors": [
+        0.05,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 11.666634002658576,
+        "aux_kwh_per_delivered_kwh": 0.019444390004430958,
+        "charge_ac_kwh": 642.3363904810435,
+        "cool_kwh": 6.146634002658567,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.0393034061995,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8985044713013257,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "d024348196f14b33b5511440f7f4feb970233cbed6e579d87c405bc22bde11ed"
+    },
+    {
+      "factors": [
+        0.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 12.756904076958866,
+        "aux_kwh_per_delivered_kwh": 0.015946130096198583,
+        "charge_ac_kwh": 859.1304776942949,
+        "cool_kwh": 7.236904076958858,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97929919921376,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8986047589689529,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "7ce63c69f31abc4f9d5ff058285864e97c8cdc4172e3de91fbd010381427f74d"
+    },
+    {
+      "factors": [
+        0.1,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 11.666634002658576,
+        "aux_kwh_per_delivered_kwh": 0.019444390004430958,
+        "charge_ac_kwh": 642.3363904810435,
+        "cool_kwh": 6.146634002658567,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.0393034061995,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8985044713013257,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "d024348196f14b33b5511440f7f4feb970233cbed6e579d87c405bc22bde11ed"
+    },
+    {
+      "factors": [
+        0.1,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "908071829a233864c63f593ecd9a69360de1ed32c2ec8af0a14fc10261b12e20",
+      "metrics": {
+        "aux_kwh": 12.628437420780045,
+        "aux_kwh_per_delivered_kwh": 0.016344572272642934,
+        "charge_ac_kwh": 830.1510361176514,
+        "cool_kwh": 7.108437420780037,
+        "delivered_kwh": 772.6379871021253,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.80021478988058,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8990416072052871,
+        "unserved_kwh": 27.362012897874713,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314160,
+      "trace_rows": 96,
+      "workload_sha256": "7ce63c69f31abc4f9d5ff058285864e97c8cdc4172e3de91fbd010381427f74d"
+    },
+    {
+      "factors": [
+        0.0,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 11.666583996365308,
+        "aux_kwh_per_delivered_kwh": 0.019444306660608847,
+        "charge_ac_kwh": 642.347464898469,
+        "cool_kwh": 6.146583996365298,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03924459477777,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8988916889062283,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "773c1c604308496144350cfca72071f9b0dd04318ee6ea5f83f6b4777b2e652a"
+    },
+    {
+      "factors": [
+        0.0,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 12.756782955359572,
+        "aux_kwh_per_delivered_kwh": 0.015945978694199465,
+        "charge_ac_kwh": 859.150200978949,
+        "cool_kwh": 7.236782955359564,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97920012382306,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.898999223367188,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 890.0054876160001
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "b3345fa67bc402c4303abfc3505762e39b4797cf40e6e0ce1a5c770370912f91"
+    },
+    {
+      "factors": [
+        0.05,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 11.666583996365308,
+        "aux_kwh_per_delivered_kwh": 0.019444306660608847,
+        "charge_ac_kwh": 642.347464898469,
+        "cool_kwh": 6.146583996365298,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03924459477777,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8988916889062283,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "773c1c604308496144350cfca72071f9b0dd04318ee6ea5f83f6b4777b2e652a"
+    },
+    {
+      "factors": [
+        0.05,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 12.756782955359572,
+        "aux_kwh_per_delivered_kwh": 0.015945978694199465,
+        "charge_ac_kwh": 859.150200978949,
+        "cool_kwh": 7.236782955359564,
+        "delivered_kwh": 800.0,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.97920012382306,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.898999223367188,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 834.38014464
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "b3345fa67bc402c4303abfc3505762e39b4797cf40e6e0ce1a5c770370912f91"
+    },
+    {
+      "factors": [
+        0.1,
+        0.75
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 11.666583996365308,
+        "aux_kwh_per_delivered_kwh": 0.019444306660608847,
+        "charge_ac_kwh": 642.347464898469,
+        "cool_kwh": 6.146583996365298,
+        "delivered_kwh": 600.0,
+        "demand_kwh": 600.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.03924459477777,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8988916889062283,
+        "unserved_kwh": 0.0,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "773c1c604308496144350cfca72071f9b0dd04318ee6ea5f83f6b4777b2e652a"
+    },
+    {
+      "factors": [
+        0.1,
+        1.0
+      ],
+      "initial_state_or_fixture_sha256": "0c51e07c576a8323d3aa0763d5b3e9bec8b0baa56184308cf3723ac0b69ad27d",
+      "metrics": {
+        "aux_kwh": 12.63515261897891,
+        "aux_kwh_per_delivered_kwh": 0.01631747878843177,
+        "charge_ac_kwh": 832.0733667880525,
+        "cool_kwh": 7.115152618978901,
+        "delivered_kwh": 774.3324065441142,
+        "demand_kwh": 800.0,
+        "electronics_kwh": 5.5200000000000085,
+        "peak_temp_C": 32.814840918081025,
+        "safety_limit_violations": 0,
+        "terminal_mean_soc": 0.8995011868518359,
+        "unserved_kwh": 25.667593455885793,
+        "usable_energy_kwh": 778.7548016640001
+      },
+      "seed": 314161,
+      "trace_rows": 96,
+      "workload_sha256": "b3345fa67bc402c4303abfc3505762e39b4797cf40e6e0ce1a5c770370912f91"
+    }
+  ],
+  "domain": "D15",
+  "historical_anchor_sha256": "ef2eab36e518d184dc4f32a50aecc511d9ae44d5193099d2291c0cd207f2d111",
+  "protocol_sha256": "dbe6d1e29f2a75677600403636ecdb164f8d7265454de3122f33b71dd337632e",
+  "python": "3.14.3",
+  "reference_factors": [
+    0.0,
+    1.0
+  ],
+  "seeds": [
+    314159,
+    314160,
+    314161
+  ],
+  "source_archive_sha256": "c784743830fe961199e59f2a7dfad1aeda07fb1f4fefb76f04dd3bcaba8fb51c",
+  "source_kernel_sha256": "770ad6d521dadebd93d01839ea9327488d3292184a9518b6c6c1e40f1cae3aa7",
+  "trace_payload_sha256": "4e9cc5bf16a138e2fd6b4a7a847965efce914942706fcc21c90502f2ef9148e2"
+}

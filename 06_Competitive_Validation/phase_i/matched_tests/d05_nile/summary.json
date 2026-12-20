@@ -1,0 +1,141 @@
+{
+  "id": "D05-NILE-FIRM-SERVICE-1",
+  "cases": [
+    {
+      "condition": "nominal",
+      "zero_addition_eligible": false,
+      "zero_lp_status": 2,
+      "zero_shortage_years_human_or_ecological": 67,
+      "zero_human_deficit": 6357.4129218645885,
+      "zero_ecological_deficit": 127.4377904543563,
+      "zero_ending_backlog": 406.61007596335645,
+      "zero_ending_storage": 0.0,
+      "zero_annual_service_or_terminal_failure": {
+        "year": 1902,
+        "failure": "annual_service",
+        "short_by": 149.91955500619792
+      },
+      "minimum_continuous_addition": 194.10139522522073,
+      "highs_value": 194.10139522522076,
+      "maximum_lp_balance_residual": 1.7053025658242404e-13,
+      "binding_years": [
+        1968,
+        1970
+      ],
+      "required_blocks_reference": 195,
+      "required_blocks_native": 195,
+      "native_excess_blocks": 0,
+      "predecessor_failure": {
+        "year": 1970,
+        "failure": "terminal_storage",
+        "short_by": 0.3010029048913043
+      },
+      "native_trials": 13,
+      "minimum_integer_annual_supplement_m3": 19500000000,
+      "terminal_reclaimed": 25,
+      "certified_boundary_accounts": {
+        "model_cost": 6.4,
+        "gross_fresh_draw": 95639.49275362318,
+        "distribution_loss": 4014.492753623189,
+        "energy_gwh": 584178.6587235229,
+        "evaporation": 500.6617111385098,
+        "spill": 15292.177927893192,
+        "ending_storage": 377.6676073451087,
+        "reuse_delivered": 2375,
+        "qualified_reuse_generated": 2400
+      },
+      "bounded_result": "tie"
+    },
+    {
+      "condition": "reuse_outage",
+      "zero_addition_eligible": false,
+      "zero_lp_status": 2,
+      "zero_shortage_years_human_or_ecological": 69,
+      "zero_human_deficit": 8008.653196402504,
+      "zero_ecological_deficit": 160.53779743559843,
+      "zero_ending_backlog": 486.0545664719263,
+      "zero_ending_storage": 0.0,
+      "zero_annual_service_or_terminal_failure": {
+        "year": 1902,
+        "failure": "annual_service",
+        "short_by": 256.9152028968229
+      },
+      "minimum_continuous_addition": 221.27530826869898,
+      "highs_value": 221.275308268699,
+      "maximum_lp_balance_residual": 1.7053025658242404e-13,
+      "binding_years": [
+        1968,
+        1970
+      ],
+      "required_blocks_reference": 222,
+      "required_blocks_native": 222,
+      "native_excess_blocks": 0,
+      "predecessor_failure": {
+        "year": 1970,
+        "failure": "terminal_storage",
+        "short_by": 0.8172829483695652
+      },
+      "native_trials": 13,
+      "minimum_integer_annual_supplement_m3": 22200000000,
+      "terminal_reclaimed": 0,
+      "certified_boundary_accounts": {
+        "model_cost": 6.4,
+        "gross_fresh_draw": 98221.01449275362,
+        "distribution_loss": 4221.014492753623,
+        "energy_gwh": 585404.1248606467,
+        "evaporation": 500.58043039268705,
+        "spill": 15411.25374955206,
+        "ending_storage": 377.15132730163043,
+        "reuse_delivered": 0,
+        "qualified_reuse_generated": 0
+      },
+      "bounded_result": "tie"
+    },
+    {
+      "condition": "outage_and_return",
+      "zero_addition_eligible": false,
+      "zero_lp_status": 2,
+      "zero_shortage_years_human_or_ecological": 67,
+      "zero_human_deficit": 6843.704201751519,
+      "zero_ecological_deficit": 137.1857629374518,
+      "zero_ending_backlog": 406.61007596335645,
+      "zero_ending_storage": 0.0,
+      "zero_annual_service_or_terminal_failure": {
+        "year": 1902,
+        "failure": "annual_service",
+        "short_by": 149.91955500619792
+      },
+      "minimum_continuous_addition": 194.10139522522073,
+      "highs_value": 194.10139522522076,
+      "maximum_lp_balance_residual": 1.7053025658242404e-13,
+      "binding_years": [
+        1968,
+        1970
+      ],
+      "required_blocks_reference": 195,
+      "required_blocks_native": 195,
+      "native_excess_blocks": 0,
+      "predecessor_failure": {
+        "year": 1970,
+        "failure": "terminal_storage",
+        "short_by": 0.3010029048913043
+      },
+      "native_trials": 13,
+      "minimum_integer_annual_supplement_m3": 19500000000,
+      "terminal_reclaimed": 25,
+      "certified_boundary_accounts": {
+        "model_cost": 6.4,
+        "gross_fresh_draw": 96155.79710144928,
+        "distribution_loss": 4055.797101449276,
+        "energy_gwh": 584432.7519509477,
+        "evaporation": 493.0025603027436,
+        "spill": 14783.532730902873,
+        "ending_storage": 377.6676073451087,
+        "reuse_delivered": 1900,
+        "qualified_reuse_generated": 1925
+      },
+      "bounded_result": "tie"
+    }
+  ],
+  "whole_system_accepted": false
+}
