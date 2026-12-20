@@ -1,5 +1,7 @@
 # Transfer results on three new task sets
 
+**P5 passed for these offline models on the corrected release `362aabb`.** The [custodian](author/WITNESS.md) verified all 66 workers. The independent grader passed all 156 comparisons, 220 mapping controls and 19 withdrawal controls after the repair. The supplemental 512 duplicate-library tests passed. The original preparation meter was elapsed time. The [replay measurements](preparation-replay.json) distinguish later CPU measurements from the unknown original CPU charge. Each arm was charged for the same full preparation.
+
 [Design](README.md) · [A service equations](author/A/protocol.md) · [B service equations](author/B/README.md) · [C service equations](author/C/protocol.md) · [Family outcomes](assessment.json)
 
 The twelve source programs came from P4. Each new group required two different programs. EIC had to identify which program selected an instrument bank and which could interpret the chosen reading. Both calibrations could be reversed. A trusted mapping required agreement with every calibration observation, including four validation readings at each stage. These conditions let the examiner disprove a proposed match. They also make the test easier than open-world transfer.
@@ -18,4 +20,10 @@ All arms were charged for the same earlier learning. Each transfer stage tested 
 
 The original grading check flagged a repeated candidate in the fresh search control. In 228 groups that control independently guessed the same body twice. The [precommitted design](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/530d74d576a3181dbbeaaa6957083b2b0dfd8307/07_Workspace/verification/p5/README.md) allowed tentative empirical guesses only in that arm. All 228 were marked untrusted. No repeated body was accepted as a transfer. The original decisions remain in the record. Even giving that control perfect predictions on every flagged group leaves at least 71 of 96 wins per family, above the threshold of 68.
 
-To replay each deployment from the original P4 sources, run `python -IB 07_Workspace/verification/p5/replay.py` in the workspace environment. To inspect a mapping, open **Combine learned methods** and run the example. The workspace keeps test predictions separate from measured scores.
+### What failed and what changed
+
+The initial T51 check found a duplicate program in a deliberately malformed source library. The duplicate did not match the target. The original code filtered for matches before checking for a duplicate, so the bad input went unnoticed. [The repair](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/362aabb0eda6a0c43d9cc77b6d6f6450f3071a12) validates the entire pool first. This issue is distinct from a fresh-search guess using one candidate twice. The library for all official cases already had twelve distinct entries. Replaying the original observations checks equivalence and does not count as another blind trial.
+
+The independent conventional solver also made zero errors. It needed at most 106 calibration program runs per group, compared with EIC's 384. The experiment shows that a learned library can help at the same budget. It establishes no efficiency advantage over a specialized solver with the same library.
+
+To replay each deployment from the original P4 sources, run `python -IB 07_Workspace/verification/p5/replay.py` in the workspace environment with the registered Git revision available locally. To inspect a mapping, open **Combine learned methods** and run the example. The workspace keeps test predictions separate from measured scores.

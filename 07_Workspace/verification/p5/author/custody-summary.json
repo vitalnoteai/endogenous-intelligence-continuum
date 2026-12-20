@@ -1,0 +1,119 @@
+{
+  "A": {
+    "acquisition_elapsed_us": 1095176,
+    "calibration_evaluations": {
+      "direct": 147456,
+      "fresh": 147456,
+      "full": 147456,
+      "no_promotion": 147456,
+      "no_reader": 73728,
+      "no_retrieval": 147456,
+      "no_selector": 73728,
+      "prior": 0,
+      "reset": 147456,
+      "restored": 147456,
+      "substitute": 147456
+    },
+    "decisions": "aed1c857a41b3a6344ac446176adfde398bbc175d2184ff79591ac9c7d3def2c",
+    "errors": {
+      "direct": 1148,
+      "fresh": 1517,
+      "full": 0,
+      "no_promotion": 1536,
+      "no_reader": 1536,
+      "no_retrieval": 1536,
+      "no_selector": 1536,
+      "prior": 1536,
+      "reset": 1536,
+      "restored": 0,
+      "substitute": 1536
+    },
+    "input": "7acfe25fc3ddbe6a6083558ef271e4a3a13f60857806420106b2e3d0f5f6f943",
+    "worker_maxima": {
+      "cpu_us": 1512036,
+      "host_us": 2460311,
+      "received": 2597017,
+      "rss_kib": 51008,
+      "sent": 2519921
+    },
+    "workers": 22
+  },
+  "B": {
+    "acquisition_elapsed_us": 1083548,
+    "calibration_evaluations": {
+      "direct": 147456,
+      "fresh": 147456,
+      "full": 147456,
+      "no_promotion": 147456,
+      "no_reader": 73728,
+      "no_retrieval": 147456,
+      "no_selector": 73728,
+      "prior": 0,
+      "reset": 147456,
+      "restored": 147456,
+      "substitute": 147456
+    },
+    "decisions": "7255e8e35a6883b739d10fd6ee9ca32442ddc800e8e15bb32a6b9cc5583de4a3",
+    "errors": {
+      "direct": 1164,
+      "fresh": 1469,
+      "full": 0,
+      "no_promotion": 1536,
+      "no_reader": 1536,
+      "no_retrieval": 1536,
+      "no_selector": 1536,
+      "prior": 1536,
+      "reset": 1536,
+      "restored": 0,
+      "substitute": 1536
+    },
+    "input": "cff93cd268b55f1fa2c2cc3410111a1a7da008d17523801a2fc34a9aa230cd99",
+    "worker_maxima": {
+      "cpu_us": 1630891,
+      "host_us": 2570370,
+      "received": 2598629,
+      "rss_kib": 54212,
+      "sent": 2871045
+    },
+    "workers": 22
+  },
+  "C": {
+    "acquisition_elapsed_us": 1052066,
+    "calibration_evaluations": {
+      "direct": 147456,
+      "fresh": 147456,
+      "full": 147456,
+      "no_promotion": 147456,
+      "no_reader": 73728,
+      "no_retrieval": 147456,
+      "no_selector": 73728,
+      "prior": 0,
+      "reset": 147456,
+      "restored": 147456,
+      "substitute": 147456
+    },
+    "decisions": "0e3e02a5ae8375db63f77fe5ae20fa556b5f8cc925a987c47a9ec44d1eef3c37",
+    "errors": {
+      "direct": 1172,
+      "fresh": 1551,
+      "full": 0,
+      "no_promotion": 1536,
+      "no_reader": 1536,
+      "no_retrieval": 1536,
+      "no_selector": 1536,
+      "prior": 1536,
+      "reset": 1536,
+      "restored": 0,
+      "substitute": 1536
+    },
+    "input": "3635b33bc3aca92408e498ce43fcac1a34b1e5bb22c7424a038851b6e356c0fb",
+    "worker_maxima": {
+      "cpu_us": 1531290,
+      "host_us": 2348207,
+      "received": 2604030,
+      "rss_kib": 51012,
+      "sent": 2520676
+    },
+    "workers": 22
+  }
+}

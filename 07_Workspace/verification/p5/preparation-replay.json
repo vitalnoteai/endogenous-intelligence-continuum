@@ -1,0 +1,23 @@
+{
+  "A": {
+    "original_cpu_us": null,
+    "original_elapsed_us": 1095176,
+    "replay_cpu_us": 718750,
+    "replay_elapsed_us": 719509,
+    "replay_process_peak_bytes": 201785344
+  },
+  "B": {
+    "original_cpu_us": null,
+    "original_elapsed_us": 1083548,
+    "replay_cpu_us": 578125,
+    "replay_elapsed_us": 578985,
+    "replay_process_peak_bytes": 202080256
+  },
+  "C": {
+    "original_cpu_us": null,
+    "original_elapsed_us": 1052066,
+    "replay_cpu_us": 656250,
+    "replay_elapsed_us": 658848,
+    "replay_process_peak_bytes": 202125312
+  }
+}
