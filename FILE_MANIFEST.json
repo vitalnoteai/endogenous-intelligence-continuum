@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2114,
+  "file_count": 2123,
   "files": [
     {
       "path": ".gitattributes",
@@ -5169,6 +5169,31 @@
       "bytes": 7504
     },
     {
+      "path": "07_Workspace/bridge/continuum/invention/__init__.py",
+      "sha256": "8be306f2d82b6f089dab8c837731a5aa85e5c95feb131ebba4e1f767d5796f6a",
+      "bytes": 654
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/candidate.json",
+      "sha256": "27421a612660a6debfca875cb83d0cc72edf518186ea1a110a6f5479069fbf95",
+      "bytes": 12404
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/learner.py",
+      "sha256": "1fb3f3a13f0afea0b35e2bef2ef9a462aa3572d429b7b580ac57103eb3042f09",
+      "bytes": 3980
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/synthesis.py",
+      "sha256": "9e1687011a45f665611c3ff373609f286b1608256efddebaa237b59d6b2781ee",
+      "bytes": 3700
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/terms.py",
+      "sha256": "afe9907c99dc59ed033fb7b06d0c8ae13f94d9aa60b52f4b7d7f62375daad200",
+      "bytes": 7766
+    },
+    {
       "path": "07_Workspace/bridge/continuum/journal.py",
       "sha256": "dc35e3cb5f6fee3ffb799c9d0e2714250e8825041f83856b8a366b0d68a7010b",
       "bytes": 5730
@@ -5544,6 +5569,11 @@
       "bytes": 13246
     },
     {
+      "path": "07_Workspace/tests/test_invention.py",
+      "sha256": "e458a64a675833a3f5f605c0b3d615f0eac528611faa30cfa9f0e8875e0da67d",
+      "bytes": 3078
+    },
+    {
       "path": "07_Workspace/tests/test_language.py",
       "sha256": "44fcbeebd167c8fbdb01d3a4b8d3047a77fabbb3a46bce682f302dd03821c806",
       "bytes": 8029
@@ -5729,6 +5759,11 @@
       "bytes": 78658
     },
     {
+      "path": "07_Workspace/verification/examiners/CANDIDATE.md",
+      "sha256": "5e71a8d932886430bd9c2b458c643dca871b6e166d11b33d9026326e7653340d",
+      "bytes": 2058
+    },
+    {
       "path": "07_Workspace/verification/examiners/REGISTRATION.md",
       "sha256": "ef49325fe71d155165e765f5ab1180b1551b909be5d6e4594a4695e261a79630",
       "bytes": 3773
@@ -5762,6 +5797,16 @@
       "path": "07_Workspace/verification/examiners/audit/qualification_probes.py",
       "sha256": "560bf93d1c1d8640cbfa4373db466c1cab5a9345b9f6e05e40277dca06d95cca",
       "bytes": 3135
+    },
+    {
+      "path": "07_Workspace/verification/examiners/development.json.gz",
+      "sha256": "4a95d5e1dd0cafab23cc16c7a38ccb097f4b8f52b886739ae75172d28f757a62",
+      "bytes": 174091
+    },
+    {
+      "path": "07_Workspace/verification/examiners/rebuild.py",
+      "sha256": "7690f4021629975fddc293e50e22b75cf3ad3a04a8f34e0790ffcec71d3cabcc",
+      "bytes": 1528
     },
     {
       "path": "07_Workspace/verification/frozen_study.py",
