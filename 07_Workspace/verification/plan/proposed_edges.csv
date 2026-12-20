@@ -1,0 +1,15 @@
+subject,relation,object,required_witness,negative_case
+BCSO:0100,BCSOR:034,BCSO:0114,An admissible item changes the recorded assessment of a mechanism hypothesis,A duplicated receipt changes the assessment twice
+BCSO:0100,BCSOR:035,BCSO:0114,The item distinguishes two mechanisms with different registered predictions,Both models predicted exactly the same result
+BCSO:0115,BCSOR:118,BCSO:0114,A scoped differential includes a mechanism hypothesis,An eliminated hypothesis silently remains eligible
+BCSO:0133,BCSOR:047,BCSO:0148,An executed intervention has a separately measured response,A forecast is copied into the observed response
+BCSO:0211,BCSOR:115,BCSO:0133,A named validation obligation controls permission for the intervention,An unresolved obligation is ignored
+BCSO:0212,BCSOR:119,BCSO:0213,A witnessed counterexample has a tested boundary that explains it,A boundary invented after the failure is accepted without new evidence
+BCSO:0813,BCSOR:075,BCSO:0826,A permitted knowledge update produces a new reconstructable version,An in-place mutation overwrites the earlier version
+BCSO:0820,BCSOR:112,BCSO:0114,An assigned experimental contrast tests a mechanism hypothesis,Passive associations are reported as assigned interventions
+BCSO:0821,BCSOR:112,BCSO:0114,A falsification test can refute a mechanism hypothesis,No possible observation would change the claim
+BCSO:0821,BCSOR:112,BCSO:0205,A test could reject the mapping in the target profile,A source-only replay is taken as a target test
+BCSO:0842,BCSOR:031,BCSO:0109,A forecast points to its author and frozen derivation,The origin was created after observing the answer
+BCSO:0842,BCSOR:101,BCSO:0114,A testable prediction is derived from a mechanism hypothesis,The prediction cites an outcome unavailable when it was made
+BCSO:0851,BCSOR:055,BCSO:0172,A distinct authorized reviewer signs the decision,The proposing agent signs its own acceptance
+BCSO:0855,BCSOR:031,BCSO:0109,An algorithm retains its derivation and authorship,An engineer-written step is attributed to EIC

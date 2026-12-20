@@ -85,19 +85,27 @@ Each row specifies a prerequisite, an engineering change, an observable result a
 | P11 · Surpass expert performance broadly. Requires P9 and P10. | Outside evaluation lead assembles real expert teams, eligible competing systems, blind challenges and an independent adjudication panel. | Both expert and system comparisons clear useful margins in every declared area on two independent suites under both resource comparisons. | State the actual scope achieved. Missing competitors, weak statistical evidence and lost comparisons each remain visible. |
 | P12 · Operate and reproduce independently. Requires P0–P11. | Release engineering supplies a clean installer, documented property and data rights, isolated workspaces, resource controls, backup, rollback, independent verifier and incident exercises. | Two unaffiliated groups install without help, reproduce, deliver a fresh project, reject a bad upgrade, recover and restore. Reconfirm the evidence against the release identity. | Fix the failed installation, reproducibility or operational control. Repeat the affected qualification on a clean installation. |
 
-### How EIC must expand its language
+### Implementation sequence for P4 through P7
 
-1. **Find a limitation.** Collect failures that persist after checking data and search budget. Ask EIC to describe a distinction the current language cannot express within its limits. Record the old language, best old program, resource limit and counterexamples.
-2. **Propose a representation.** Allow EIC to construct typed structures, relations, state transitions and evaluation rules in a small checked language. Require explicit input and output contracts, stopping conditions, bounds and a predicted benefit. Keep the trusted interpreter separate from learned definitions.
-3. **Check what changed.** Expand equivalent expressions and test renaming, rescaling, reordered equivalent inputs, unfamiliar values and counterexamples. A shorter spelling of an existing program earns a compression claim. A faster equivalent earns an efficiency claim. A claim of added expressiveness requires a separating example under the declared language and resource bounds.
-4. **Test the consequence.** Train from identical evidence with the extension enabled, removed and replaced by equal-cost old-language search. Hide entirely new task lineages until freeze. Measure the actual task result and the cost of invention. Reject a solution that depends on labels, keyed constants or access to scoring internals.
-5. **Reuse or retire.** Make a validated operation available to later programs. Require a later EIC-generated program to compose it with another learned method on a new task. Track failed uses and retract downstream conclusions when a prerequisite fails.
+Use the [invention and learning specification](INVENTION.md), [independent acceptance protocol](verification/plan/ACCEPTANCE.md) and [versioned work item bindings](verification/plan/bindings.csv) together. The specifications below govern implementation and review. Each row produces an input to the next capability.
 
-### How to distinguish self-improvement from engineering assistance
+| Work item | Owning engineering function | Required handoff | Independent test |
+| --- | --- | --- | --- |
+| P4.1 | Reasoning | A minimal contrast and a question EIC generated from conflicting outcomes | T41 |
+| P4.2 | Research | Predicted distinctions, probe cost, sealed outcome expectation and reason to stop | T42 |
+| P4.3 | Representation | Local type, constructor, state update, invariants, conversion losses and distinguishing pair | T43 |
+| P4.4 | Language | Executable inference procedure, rule for constructing later programs and independent replay | T44 |
+| P5.1 | Translation | Typed target mapping, maturity, permitted use, lost meaning and disqualifying counterexample | T51 |
+| P5.2 | Learning | Verified cross-task composition and matched comparison of reuse, adaptation, reset and removal | T52 |
+| P6.1 | Reliability | Earliest reproducible divergence and competing causes with distinct predictions | T61 |
+| P6.2 | Reliability | Reversible repair, unaffected controls and downstream invalidation record | T62 |
+| P7.1 | Systems | Versioned graph of learning decisions, protected boundaries and baseline replay | T71 |
+| P7.2 | Learning | EIC-authored edit derived from alternative acquisition trajectories and its predicted effect | T72 |
+| P7.3 | Independent evaluation | Three-generation evidence, memory controls, cost curves, regression tests and signed disposition | T73 |
 
-Freeze the learner, starting knowledge, permitted change surface, training opportunities and budgets. Give EIC a failure record and a goal. It must choose whether to change representation, experimental design, search or memory, implement the candidate, predict what will improve and submit one version. The parent receives the same observations and total resources, including the cost of generating and discarding candidates. Use fresh tasks for each successor. Outside reviewers control scoring and promotion.
+**First end-to-end exercise** — Begin with the original stream encoding and a separately preserved raw observation graph. Have the examiner produce both an ambiguous pair and a no-signal control. Carry one reproducible unmet need through all eleven work items. Run each component under development conditions first. Only fresh, independently held material can support the corresponding claims. The exercise itself supplies integration evidence.
 
-For each generation, publish two comparisons. First, measure quality under the same total cost. Second, measure total cost or observations to reach the same externally chosen quality. Repeat with the candidate change disabled. A score that disappears under equal resources fails. A gain that survives removal cannot be attributed to that change. If an engineer supplies the missing reasoning, credit the engineering change and start a new EIC-authored sequence from that version.
+**Stop conditions** — Do not promote on a guessed diagnosis, unsupported translation, one large gain masking another failure, incomplete cost account or contaminated holdout. Preserve the previous qualified version and record the next question for the responsible component.
 
 ### Evidence required to close a capability
 

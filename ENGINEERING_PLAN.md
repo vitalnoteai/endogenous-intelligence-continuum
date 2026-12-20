@@ -12,11 +12,13 @@
 | --- | --- | --- |
 | Can we trust a reported win? | P0–P1. Independent scoring, equal budgets, reproducible results and rejection of deliberately bad comparisons. | [First work orders](07_Workspace/ENGINEERING_BACKLOG.md#prerequisites-for-a-trustworthy-comparison) and [registered exams](07_Workspace/verification/examiners/REGISTRATION.md) |
 | Can EIC do research? | P2–P4. A checked solution that depended on an experiment and a method EIC devised. | [Integrated build](07_Workspace/ENGINEERING_BACKLOG.md#one-system-from-goal-to-evidence) |
-| Does it get better at learning? | P5–P7. Transfer, diagnosis and three successive improvements designed by EIC itself. | [Responsibilities and dependencies](07_Workspace/ENGINEERING_BACKLOG.md#work-orders-through-release) |
+| Does it get better at learning? | P5–P7. Transfer, diagnosis and three successive improvements designed by EIC itself. | [How the learner changes](07_Workspace/INVENTION.md) and [independent tests](07_Workspace/verification/plan/ACCEPTANCE.md) |
 | Does that work broadly? | P8–P9. Repeated gains in all 30 domains and accepted work in five unfamiliar families. | [Thirty domain assignments](07_Workspace/DOMAIN_PLAN.md) |
 | Has it earned the larger claim? | P10–P12. Original work, superiority to experts and leading systems, and independent operation. | [Final decisions](#success) |
 
 **Working rule** — Program the means to investigate, test, remember and revise. EIC has to supply the explanation, experiment choice, reasoning procedure and solution. The examiner controls the answer key, budgets and acceptance test. An engineer-written improvement counts as platform engineering. Only a change proposed, built and tested by EIC with a traceable history can count toward self-improvement.
+
+**How to audit the plan** — The [100-point review](07_Workspace/verification/plan/REVIEW.md) ties each design criterion to evidence an examiner could demand. The [work orders](07_Workspace/ENGINEERING_BACKLOG.md#implementation-sequence-for-p4-through-p7) connect the ontology, proposed modules and tests. The engineering plan can be reviewed before any capabilities are certified.
 
 ## What the finished platform must do
 
@@ -64,31 +66,46 @@ The selected operation gave observations from the requested setting double weigh
 
 **Pass** — Against random experiments, a fixed schedule and the strongest available conventional experimental design, reach the same solution quality with at least 20% fewer simulator calls on each pilot, or achieve a preregistered improvement at equal cost. Choose which test applies before each campaign. Keep unproductive questions and failed experiments in the record.
 
-### P4 · Let EIC invent methods and representations
+### P4 · Invent a reasoning method
 
-**Build** — Language engineering extends the [current interpreter](07_Workspace/bridge/continuum/language/runtime.py) with typed collections, relations, conditional procedures, bounded iteration and composition. EIC proposes new representations and executable procedures from recurring failures. It must state the assumptions, estimated cost and a test that could disprove each proposal. Check generated methods in isolated, disposable workers with independent execution and resource limits.
+**Capability** — EIC discovers a distinction its current reasoning misses, constructs a way to represent it and uses that representation to derive a better decision. [Engineering specification](07_Workspace/INVENTION.md) · [P4 tests](07_Workspace/verification/plan/ACCEPTANCE.md#p4)
 
-**Pass** — A learned operation improves an actual task outcome on at least three unrelated non-battery families. Removing that operation removes the gain. Compare with the [original eligible reference](07_Workspace/DOMAIN_PLAN.md#counting-progress), equal-history search without reusable definitions, matched voting where applicable and the strongest task-specific solver. Reject aliases, answer tables and improvements explained by extra compute.
+**Build** — Use [BCSO–UBSRL RC-3.0](08_BCSO_Class_Baseline/release/RC-3.0/RELEASE_NOTES.md) to distinguish the unmet need, hypothesis, testable prediction, experiment, algorithm and evidence of usefulness. Supply a checked language for building and testing methods. EIC supplies the method.
+
+1. **P4.1** — Find two cases the current representation treats alike where verified consequences differ. Check data quality and ordinary search first. Generate the question that could change the decision.
+2. **P4.2** — Build rival explanations including measurement error and no effect. Predict where they disagree. Select a permitted probe by its expected reduction in decision loss after cost. Seal the prediction before observing the result. Stop if further information cannot justify its cost.
+3. **P4.3** — Compare the histories. Generate typed distinctions, state updates and relations. Find a compact representation that separates genuine differences while ignoring irrelevant changes. Identify which information was unavailable to the old language.
+4. **P4.4** — Construct a procedure by filling typed gaps from the desired output back to the evidence. Test counterexamples, generalize repeated derivations into rules for producing later programs and verify them with an independent interpreter.
+
+**Pass** — Demonstrate a limitation of the old interface or a certified finite search bound. Show a new executable procedure improves a meaningful outcome on at least three unrelated non-D15 families. Require equal-information controls, removal and restoration tests, and later reuse of the construction rule. Report extra information, faster search, shorter expressions and increased expressiveness separately. Preserve an unsolved problem when no admissible observation can separate the alternatives.
 
 ## P5–P8 · Make learning cumulative
 
-### P5 · Prove transfer
+### P5 · Transfer a method and discover its limits
 
-**Build** — Learning engineering stores each verified method with its prerequisites, units, dependencies, failure cases and cost. EIC decides when to reuse, adapt or reject it. Train on source families and freeze a library before revealing target families. Hold out entire mechanisms and source lineages. D02–D04 share a kernel and count together.
+**Capability** — EIC determines what can be carried into a different problem and when reuse would be wrong. [P5 tests](07_Workspace/verification/plan/ACCEPTANCE.md#p5)
 
-**Pass** — Run three independently authored target sets, each with at least four unrelated non-D15 families. In each, show gains on at least three such families after removing the largest contributor. Compare against reset memory, retrieval disabled, promotion disabled and a fresh solver with the same evidence. Require gains to survive the [transfer controls](06_Competitive_Validation/phase_i/protocols/transfer/README.md). Failures to transfer must change the recorded conditions of use.
+**Build** — P5.1 matches typed roles, directed dependencies, units, order and boundary conditions. It proposes a BCSO:0205 translation mapping and searches for cases that would disprove it. UBSRL P012 checks whether the target evidence entitles the requested use. P5.2 compares direct reuse and metered adaptation, composes two independently learned methods, tests each contribution and withdraws failed mappings.
 
-### P6 · Make EIC diagnose its own mistakes
+**Pass** — Freeze the library before revealing targets. Use three independently authored sets of at least four unrelated non-D15 families each. After removing the strongest contributor from each set, at least three remaining families must still show useful gains over reset, retrieval disabled, promotion disabled and equal-cost fresh search. A deceptive structural match must trigger a test or refusal. Keep D02–D04 together. Preserve negative transfer in the report.
 
-**Build** — Reliability engineering records decisions and alternative paths. EIC replays failures, changes one assumption or component at a time, predicts what a repair should fix and checks the repair on fresh cases. Distinguish errors in observations, models, search, memory and execution.
+### P6 · Find the cause of a failure and repair it
 
-**Pass** — On 100 blinded, deliberately introduced faults spanning those five sources, localize at least 80, repair at least 60 and introduce zero new critical violations. Include clean cases to detect unnecessary repairs. A separate evaluator must confirm the repairs also help on naturally occurring failures.
+**Capability** — EIC identifies a cause, predicts what changing it will fix, performs the repair in isolation and checks for damage elsewhere. [P6 tests](07_Workspace/verification/plan/ACCEPTANCE.md#p6)
 
-### P7 · Improve the learning process itself
+**Build** — P6.1 traces a failed outcome back through evidence, representation, search, memory and execution. Compare divergent steps under controlled replay. P6.2 changes the suspected cause, compares a sham change, reverses the edit and tests fresh cases. On conflicting evidence, reopen competing explanations under P017. If the cause remains unknown, contain the failure and preserve the uncertainty.
 
-**Build** — Systems engineering gives EIC a research copy of its own search, representation, memory and experiment-selection components. It proposes a change, predicts the effect, builds a candidate and trains parent and candidate from matched starting conditions. Keep the evaluator, budgets, credentials, authority and release mechanism outside the candidate's control.
+**Pass** — Localize at least 80 of 100 hidden faults and verify at least 60 repairs with minimums in all five categories. Permit at most five unnecessary changes on 100 clean cases and zero new critical violations. Require gains on independent natural failures. Demonstrate that withdrawal invalidates affected descendants, leaves unrelated work intact and prevents a stale worker from restoring revoked evidence.
 
-**Pass** — Three successive EIC-authored generations each beat their immediate parent and the original eligible reference on independently refreshed tasks at equal lifetime cost. Each generation must also reach a fixed quality target with fewer observations or less compute than its parent. Disable the changed component and repeat to attribute the gain. Any failed generation stays recorded. Roll back and restart the consecutive-success count.
+### P7 · Improve the process that learns
+
+**Capability** — EIC independently changes how it acquires a method, then its improved descendant repeats that accomplishment. [P7 tests](07_Workspace/verification/plan/ACCEPTANCE.md#p7)
+
+**Build** — P7.1 represents the learner’s decisions as an editable graph in an isolated copy. P7.2 forks earlier development decisions at equal cost, measures which alternatives lead to better subsequent learning and uses P4 to synthesize a new selection rule or graph structure. P7.3 tests the frozen successor against its parent and original eligible ancestor. Cross the old and new learning rules with old and new memory, then repeat with task memory empty.
+
+**Pass** — Three consecutive EIC-authored generations must each deliver better verified outcomes at equal lifetime cost and reach the same quality with a lower confidence limit above 10% cost savings against both references. Require fresh unrelated task families, preserved earlier abilities, removal and restoration evidence and the benefit after resetting task-specific memory. Charge all failed proposals. A human-supplied repair starts a new engineering baseline.
+
+**Limits** — EIC may propose representations and changes to its learning rules. The examiner controls the objective, benchmark, acceptance thresholds, costs, permissions and release. A child that needs an operation outside the checked kernel must produce a falsifiable capability request. That is a documented limit on autonomous progress.
 
 ### P8 · Sustain improvement across all 30 domains
 

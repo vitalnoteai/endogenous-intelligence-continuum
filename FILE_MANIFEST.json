@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2101,
+  "file_count": 2107,
   "files": [
     {
       "path": ".gitattributes",
@@ -5035,8 +5035,8 @@
     },
     {
       "path": "07_Workspace/ENGINEERING_BACKLOG.md",
-      "sha256": "5430e79e1154106980c7842bef8f72882f9f81c8e4ee38247a9b3a18846d9c5b",
-      "bytes": 21073
+      "sha256": "1a219688bbe2ee01bd00649863f9c70aa4bdedecd472bb7a89d12329a65ce6d8",
+      "bytes": 20909
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
@@ -5047,6 +5047,11 @@
       "path": "07_Workspace/INTEGRATION.md",
       "sha256": "d9515de021972d631f630ef1e94c62a7d63e13189ff61c36d1fbe6fa8a5b41b9",
       "bytes": 7766
+    },
+    {
+      "path": "07_Workspace/INVENTION.md",
+      "sha256": "c28a55ddad8f0145f945c283c70936960f6b207535c94cbd82e65d2d392f9a75",
+      "bytes": 41006
     },
     {
       "path": "07_Workspace/LEARNING.md",
@@ -5742,6 +5747,31 @@
       "path": "07_Workspace/verification/native_sources.py",
       "sha256": "19c2d45d109c25f3735557489094df5dad4471e22e7afd46e9e439da67ca4230",
       "bytes": 2331
+    },
+    {
+      "path": "07_Workspace/verification/plan/ACCEPTANCE.md",
+      "sha256": "a2b941b6200188af358060ff839941af0a2456b39e11d25fab90bdcc6e9d1979",
+      "bytes": 20957
+    },
+    {
+      "path": "07_Workspace/verification/plan/REVIEW.md",
+      "sha256": "5c8adab1cdc68c1e6c19e19bac48a833bbb02dd089743d88e503b1757618e08f",
+      "bytes": 8821
+    },
+    {
+      "path": "07_Workspace/verification/plan/bindings.csv",
+      "sha256": "4b2784263314a6e16ef9d33ed7e6839f2fcac197ca26022844b2196767ac7557",
+      "bytes": 4949
+    },
+    {
+      "path": "07_Workspace/verification/plan/check_plan.py",
+      "sha256": "e238742906bc74ed9f1e7a21a04c9c81499fab189cfb0048ed4ca76cc0a630db",
+      "bytes": 7013
+    },
+    {
+      "path": "07_Workspace/verification/plan/proposed_edges.csv",
+      "sha256": "4e39527019de248c248399bab144ed3b37726765ee9a6a2a049a2d10e4d861df",
+      "bytes": 2045
     },
     {
       "path": "07_Workspace/verification/practice.py",
@@ -10500,13 +10530,13 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "42ddae75d1af1e63e132b3207784f46170b7571e05087b8ee996515f740a29e8",
-      "bytes": 23323
+      "sha256": "3cc49487c9b4eee1f987124e48fae5e16dd88831d2b4b1ea626b9cdb9e5428ea",
+      "bytes": 26179
     },
     {
       "path": "README.md",
-      "sha256": "3c3682ad4c5043a2ccf618f9aaad44ed0a60b6933b0b13a9ac50274f3a0caa25",
-      "bytes": 10829
+      "sha256": "8be8ad342063b3b09b7cd0812942fe31b20aad7270bc5b48dc2bbb9fb3af44b1",
+      "bytes": 11016
     }
   ]
 }
