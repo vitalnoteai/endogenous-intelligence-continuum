@@ -1,0 +1,9 @@
+{
+  "nodes": ["home", "park", "fork", "river", "tunnel", "gate", "bridge"],
+  "facts": {"closed": ["gate", "park", "bridge"]},
+  "links": {"leads": [
+    ["home", "fork"], ["fork", "tunnel"], ["tunnel", "gate"], ["gate", "bridge"],
+    ["fork", "river"], ["river", "park"], ["park", "bridge"], ["river", "home"]
+  ]},
+  "start": ["home"]
+}

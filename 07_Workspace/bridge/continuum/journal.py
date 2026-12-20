@@ -70,7 +70,8 @@ class Journal(System):
         return self.record(row[0])[1] if row else None
 
     def library(self):
-        rows = self.db.db.execute("SELECT run FROM bindings ORDER BY rowid DESC LIMIT 12")
+        rows = self.db.db.execute("""SELECT b.run FROM bindings b JOIN episodes e USING(run)
+                                      WHERE e.kind='learn' ORDER BY b.rowid DESC LIMIT 12""")
         return [self.record(r[0])[1] for r in rows]
 
     def claim(self, scope, points):

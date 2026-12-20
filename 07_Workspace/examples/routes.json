@@ -1,0 +1,19 @@
+{
+  "fields": ["closed"],
+  "relations": ["leads"],
+  "goals": ["barrier"],
+  "examples": [
+    {"group":"route1","nodes":["A","B","C","D","E"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"]]},"facts":{"closed":["C","E"]},"answers":{"barrier":["C"]}},
+    {"group":"route2","nodes":["A","B","C","D","E","F"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["B","A"]]},"facts":{"closed":["D","F"]},"answers":{"barrier":["D"]}},
+    {"group":"route3","nodes":["A","B","C","D","E","F","G"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"]]},"facts":{"closed":["D","G"]},"answers":{"barrier":["D"]}},
+    {"group":"route4","nodes":["A","B","C","D","E","F","G","H"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["B","A"]]},"facts":{"closed":["E","H"]},"answers":{"barrier":["E"]}},
+    {"group":"route5","nodes":["A","B","C","D","E","F","G","H","I"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"]]},"facts":{"closed":["E","I"]},"answers":{"barrier":["E"]}},
+    {"group":"route6","nodes":["A","B","C","D","E","F","G","H","I","J"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["B","A"]]},"facts":{"closed":["F","J"]},"answers":{"barrier":["F"]}},
+    {"group":"route7","nodes":["A","B","C","D","E","F","G","H","I","J","K"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"]]},"facts":{"closed":["F","K"]},"answers":{"barrier":["F"]}},
+    {"group":"route8","nodes":["A","B","C","D","E","F","G","H","I","J","K","L"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"],["K","L"],["B","A"]]},"facts":{"closed":["G","L"]},"answers":{"barrier":["G"]}},
+    {"group":"route9","nodes":["A","B","C","D","E","F","G","H","I","J","K","L","M"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"],["K","L"],["L","M"]]},"facts":{"closed":["G","M"]},"answers":{"barrier":["G"]}},
+    {"group":"route10","nodes":["A","B","C","D","E","F","G","H","I","J","K","L","M","N"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"],["K","L"],["L","M"],["M","N"],["B","A"]]},"facts":{"closed":["H","N"]},"answers":{"barrier":["H"]}},
+    {"group":"route11","nodes":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"],["K","L"],["L","M"],["M","N"],["N","O"]]},"facts":{"closed":["H","O"]},"answers":{"barrier":["H"]}},
+    {"group":"route12","nodes":["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P"],"start":["A"],"links":{"leads":[["A","B"],["B","C"],["C","D"],["D","E"],["E","F"],["F","G"],["G","H"],["H","I"],["I","J"],["J","K"],["K","L"],["L","M"],["M","N"],["N","O"],["O","P"],["B","A"]]},"facts":{"closed":["I","P"]},"answers":{"barrier":["I"]}}
+  ]
+}

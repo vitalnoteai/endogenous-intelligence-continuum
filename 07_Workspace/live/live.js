@@ -70,6 +70,7 @@ function chrome() {
   el('side').innerHTML =
     btn('new', 'New task', 'Plus', 'primary') +
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
+    btn('choose', 'Across 30 domains', 'Compass', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
     btn('connections', 'Connected apps', 'Plug') +
@@ -365,7 +366,7 @@ async function run(args) {
   record = null;
   tab = 'Skills';
   const headers = { 'Content-Type': 'application/json' };
-  if (['eic.develop', 'eic.experiment', 'eic.learn'].includes(selected.name)) {
+  if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason'].includes(selected.name)) {
     const key = crypto.randomUUID().replaceAll('-', '');
     headers['X-EIC-Practice'] = key;
     controller.practice = '/api/practice/' + key;
@@ -457,6 +458,8 @@ document.addEventListener('click', (event) => {
       choose(skills.find((s) => s.name === value));
       break;
     case 'apply':
+    case 'reasonCase':
+    case 'replayDomain':
     case 'inspect':
     case 'measure':
     case 'revise':

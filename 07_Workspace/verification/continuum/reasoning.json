@@ -1,0 +1,917 @@
+{
+  "domain_checks": [
+    {
+      "domain": "D01",
+      "fold": 2,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 9,
+      "meter_tests": 9,
+      "meters": 3,
+      "name": "Ontology-engineered AI agent",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": false
+    },
+    {
+      "domain": "D02",
+      "fold": 3,
+      "gains": 2,
+      "losses": 0,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "AI service operations",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": false
+    },
+    {
+      "domain": "D03",
+      "fold": 3,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Electrical microgrid",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": true
+    },
+    {
+      "domain": "D04",
+      "fold": 3,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Water distribution",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": true
+    },
+    {
+      "domain": "D05",
+      "fold": 3,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Aquatic reservoir and water recovery",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": true
+    },
+    {
+      "domain": "D06",
+      "fold": 2,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Advanced materials design",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": true
+    },
+    {
+      "domain": "D07",
+      "fold": 2,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Hospital Nervous System",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": true
+    },
+    {
+      "domain": "D08",
+      "fold": 3,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 27,
+      "meter_tests": 27,
+      "meters": 9,
+      "name": "Regional emergency medical services",
+      "pair_matches": 4,
+      "ties": 4,
+      "tradeoff": false
+    },
+    {
+      "domain": "D09",
+      "fold": 1,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Public-health surveillance",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D10",
+      "fold": 4,
+      "gains": 2,
+      "losses": 0,
+      "meter_matches": 27,
+      "meter_tests": 27,
+      "meters": 9,
+      "name": "Hospital pharmacy",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": false
+    },
+    {
+      "domain": "D11",
+      "fold": 4,
+      "gains": 0,
+      "losses": 2,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Longitudinal chronic disease management",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": false
+    },
+    {
+      "domain": "D12",
+      "fold": 1,
+      "gains": 0,
+      "losses": 1,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Organ transplantation",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D13",
+      "fold": 1,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "National electrical power grid v2",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": true
+    },
+    {
+      "domain": "D14",
+      "fold": 1,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Data-center infrastructure v1.2",
+      "pair_matches": 4,
+      "ties": 4,
+      "tradeoff": false
+    },
+    {
+      "domain": "D15",
+      "fold": 2,
+      "gains": 1,
+      "losses": 1,
+      "meter_matches": 24,
+      "meter_tests": 24,
+      "meters": 8,
+      "name": "Battery energy storage",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": true
+    },
+    {
+      "domain": "D16",
+      "fold": 4,
+      "gains": 1,
+      "losses": 0,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Semiconductor fabrication",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D17",
+      "fold": 3,
+      "gains": 1,
+      "losses": 3,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Autonomous manufacturing",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": true
+    },
+    {
+      "domain": "D18",
+      "fold": 2,
+      "gains": 0,
+      "losses": 1,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Spacecraft life support",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": false
+    },
+    {
+      "domain": "D19",
+      "fold": 4,
+      "gains": 1,
+      "losses": 2,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Aviation maintenance reliability",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": true
+    },
+    {
+      "domain": "D20",
+      "fold": 4,
+      "gains": 0,
+      "losses": 3,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Urban transportation",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": false
+    },
+    {
+      "domain": "D21",
+      "fold": 1,
+      "gains": 0,
+      "losses": 2,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "National railway freight",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": false
+    },
+    {
+      "domain": "D22",
+      "fold": 2,
+      "gains": 0,
+      "losses": 1,
+      "meter_matches": 27,
+      "meter_tests": 27,
+      "meters": 9,
+      "name": "Maritime port logistics",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": false
+    },
+    {
+      "domain": "D23",
+      "fold": 1,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Global supply chain",
+      "pair_matches": 4,
+      "ties": 4,
+      "tradeoff": false
+    },
+    {
+      "domain": "D24",
+      "fold": 4,
+      "gains": 1,
+      "losses": 0,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Municipal wastewater treatment",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D25",
+      "fold": 3,
+      "gains": 3,
+      "losses": 1,
+      "meter_matches": 30,
+      "meter_tests": 30,
+      "meters": 10,
+      "name": "Agricultural production",
+      "pair_matches": 4,
+      "ties": 0,
+      "tradeoff": true
+    },
+    {
+      "domain": "D26",
+      "fold": 4,
+      "gains": 0,
+      "losses": 0,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Wildfire and ecosystem recovery",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D27",
+      "fold": 3,
+      "gains": 0,
+      "losses": 1,
+      "meter_matches": 15,
+      "meter_tests": 15,
+      "meters": 5,
+      "name": "Regional disaster infrastructure",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    },
+    {
+      "domain": "D28",
+      "fold": 1,
+      "gains": 0,
+      "losses": 2,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Telecommunications",
+      "pair_matches": 4,
+      "ties": 2,
+      "tradeoff": false
+    },
+    {
+      "domain": "D29",
+      "fold": 3,
+      "gains": 0,
+      "losses": 3,
+      "meter_matches": 21,
+      "meter_tests": 21,
+      "meters": 7,
+      "name": "Cybersecurity and essential digital services",
+      "pair_matches": 4,
+      "ties": 1,
+      "tradeoff": false
+    },
+    {
+      "domain": "D30",
+      "fold": 2,
+      "gains": 0,
+      "losses": 1,
+      "meter_matches": 18,
+      "meter_tests": 18,
+      "meters": 6,
+      "name": "Financial transactions and liquidity",
+      "pair_matches": 4,
+      "ties": 3,
+      "tradeoff": false
+    }
+  ],
+  "domains": 30,
+  "engine_hash": "e3a14f91b8a6890999172b770115fde728277ab38ff0556f28bd51803d1902a4",
+  "folds": [
+    {
+      "experiments": {
+        "lineage": {
+          "goals": [
+            {
+              "final": 42,
+              "goal": "dependencies",
+              "initial": 42,
+              "method": "repeat(start, step[control + data](current))",
+              "order": 1,
+              "search": "cold",
+              "total": 42,
+              "visits": 62,
+              "without_reuse": 42
+            },
+            {
+              "final": 42,
+              "goal": "first reads",
+              "initial": 28,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(mapping-get, read-attribute), union(read-index, read-name))))), union(union(mapping-get, read-attribute), union(read-index, read-name)))",
+              "order": 2,
+              "search": "cold",
+              "total": 42,
+              "visits": 70,
+              "without_reuse": 42
+            },
+            {
+              "final": 42,
+              "goal": "first definitions",
+              "initial": 34,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call)))))), union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call))))",
+              "order": 3,
+              "search": "cold",
+              "total": 42,
+              "visits": 70,
+              "without_reuse": 42
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 14,
+              "input_hash": "0f127b8d963dcad109ad261bf3de6a38bc1c66a60590a49d40f548fc19c48dbb",
+              "misses": 57,
+              "tested": 152,
+              "visits": 340
+            },
+            {
+              "examples": 71,
+              "input_hash": "07b7324fb62eb63b7b18b62b4f2a5eaa88948354343712b0f6e694f7f30b7018",
+              "misses": 0,
+              "tested": 152,
+              "visits": 345
+            }
+          ]
+        },
+        "outcomes": {
+          "goals": [
+            {
+              "final": 7,
+              "goal": "gains",
+              "initial": 6,
+              "method": "union(intersect(rose, prefer higher), except(fell, prefer higher))",
+              "order": 2,
+              "search": "cold",
+              "total": 7,
+              "visits": 93,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "losses",
+              "initial": 6,
+              "method": "union(except(rose, prefer higher), except(fell, prefer lower))",
+              "order": 3,
+              "search": "cold",
+              "total": 7,
+              "visits": 97,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "ties",
+              "initial": 7,
+              "method": "stable",
+              "order": 1,
+              "search": "cold",
+              "total": 7,
+              "visits": 6,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "tradeoff",
+              "initial": 6,
+              "method": "exists(when(union(intersect(rose, prefer higher), except(fell, prefer higher)), union(except(rose, prefer higher), except(fell, prefer lower))))",
+              "order": 4,
+              "search": "warm",
+              "total": 7,
+              "visits": 278,
+              "without_reuse": 7
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 2,
+              "input_hash": "203c3f0d487d67fc8631fbf70ff580090ab79d63ddec54f454134c038a0a2955",
+              "misses": 13,
+              "tested": 23,
+              "visits": 30
+            },
+            {
+              "examples": 15,
+              "input_hash": "911d134f5fcd61f891131adfe3a8b9f39d9f9bf9473eb7615974278082a096e3",
+              "misses": 0,
+              "tested": 23,
+              "visits": 2236
+            }
+          ]
+        }
+      },
+      "fold": 1,
+      "graph_hash": "7dc5b718ef2ec45ea7f0878f46ef61c899abb2480a01bb4649c3e17120111a5d"
+    },
+    {
+      "experiments": {
+        "lineage": {
+          "goals": [
+            {
+              "final": 46,
+              "goal": "dependencies",
+              "initial": 46,
+              "method": "repeat(start, step[control + data](current))",
+              "order": 1,
+              "search": "cold",
+              "total": 46,
+              "visits": 59,
+              "without_reuse": 46
+            },
+            {
+              "final": 46,
+              "goal": "first reads",
+              "initial": 46,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(mapping-get, read-attribute), union(read-index, read-name))))), union(union(mapping-get, read-attribute), union(read-index, read-name)))",
+              "order": 2,
+              "search": "cold",
+              "total": 46,
+              "visits": 70,
+              "without_reuse": 46
+            },
+            {
+              "final": 46,
+              "goal": "first definitions",
+              "initial": 32,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call)))))), union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call))))",
+              "order": 3,
+              "search": "cold",
+              "total": 46,
+              "visits": 70,
+              "without_reuse": 46
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 11,
+              "input_hash": "c64f32148bdf7cb76b20b558e1010f640610dc0ef01e34929118dfdc7d0866aa",
+              "misses": 37,
+              "tested": 148,
+              "visits": 337
+            },
+            {
+              "examples": 48,
+              "input_hash": "4b8ceedf92afbb6908bacc171ecc7bbedff10f6445e65c9d75bb236048cf4c80",
+              "misses": 0,
+              "tested": 148,
+              "visits": 342
+            }
+          ]
+        },
+        "outcomes": {
+          "goals": [
+            {
+              "final": 7,
+              "goal": "gains",
+              "initial": 4,
+              "method": "union(intersect(rose, prefer higher), except(fell, prefer higher))",
+              "order": 2,
+              "search": "cold",
+              "total": 7,
+              "visits": 93,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "losses",
+              "initial": 4,
+              "method": "union(except(rose, prefer higher), except(fell, prefer lower))",
+              "order": 3,
+              "search": "cold",
+              "total": 7,
+              "visits": 97,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "ties",
+              "initial": 7,
+              "method": "stable",
+              "order": 1,
+              "search": "cold",
+              "total": 7,
+              "visits": 6,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "tradeoff",
+              "initial": 4,
+              "method": "exists(when(union(intersect(rose, prefer higher), except(fell, prefer higher)), union(except(rose, prefer higher), except(fell, prefer lower))))",
+              "order": 4,
+              "search": "warm",
+              "total": 7,
+              "visits": 278,
+              "without_reuse": 4
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 2,
+              "input_hash": "2785350b0a2ad974eb3cb1e10d78a59ecb12547af3e646e4ca4680ffeb8d84c3",
+              "misses": 11,
+              "tested": 23,
+              "visits": 30
+            },
+            {
+              "examples": 13,
+              "input_hash": "d6d7b859602d4a1ad92daa18426db1ab3aae68333169d3c60a6187af550f3a1f",
+              "misses": 0,
+              "tested": 23,
+              "visits": 2236
+            }
+          ]
+        }
+      },
+      "fold": 2,
+      "graph_hash": "7dc5b718ef2ec45ea7f0878f46ef61c899abb2480a01bb4649c3e17120111a5d"
+    },
+    {
+      "experiments": {
+        "lineage": {
+          "goals": [
+            {
+              "final": 58,
+              "goal": "dependencies",
+              "initial": 58,
+              "method": "repeat(start, step[control + data](current))",
+              "order": 1,
+              "search": "cold",
+              "total": 58,
+              "visits": 63,
+              "without_reuse": 58
+            },
+            {
+              "final": 58,
+              "goal": "first reads",
+              "initial": 58,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(mapping-get, read-attribute), union(read-index, read-name))))), union(union(mapping-get, read-attribute), union(read-index, read-name)))",
+              "order": 2,
+              "search": "cold",
+              "total": 58,
+              "visits": 70,
+              "without_reuse": 58
+            },
+            {
+              "final": 58,
+              "goal": "first definitions",
+              "initial": 36,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call)))))), union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call))))",
+              "order": 3,
+              "search": "cold",
+              "total": 58,
+              "visits": 70,
+              "without_reuse": 58
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 15,
+              "input_hash": "6c0c116af38c8eff03d4f405dd2555f92798734c0b0aa9fda959d6439c707b94",
+              "misses": 60,
+              "tested": 136,
+              "visits": 304
+            },
+            {
+              "examples": 75,
+              "input_hash": "6eb780a1c55213562ce8d78013b1ad9d9450a52d9c6f2c21f7fbfa3d47a3847a",
+              "misses": 0,
+              "tested": 136,
+              "visits": 346
+            }
+          ]
+        },
+        "outcomes": {
+          "goals": [
+            {
+              "final": 9,
+              "goal": "gains",
+              "initial": 3,
+              "method": "union(except(rose, prefer lower), except(fell, prefer higher))",
+              "order": 2,
+              "search": "cold",
+              "total": 9,
+              "visits": 89,
+              "without_reuse": 9
+            },
+            {
+              "final": 9,
+              "goal": "losses",
+              "initial": 3,
+              "method": "union(except(rose, prefer higher), except(fell, prefer lower))",
+              "order": 3,
+              "search": "cold",
+              "total": 9,
+              "visits": 93,
+              "without_reuse": 9
+            },
+            {
+              "final": 9,
+              "goal": "ties",
+              "initial": 9,
+              "method": "stable",
+              "order": 1,
+              "search": "cold",
+              "total": 9,
+              "visits": 6,
+              "without_reuse": 9
+            },
+            {
+              "final": 9,
+              "goal": "tradeoff",
+              "initial": 4,
+              "method": "exists(when(union(except(rose, prefer lower), except(fell, prefer higher)), union(except(rose, prefer higher), except(fell, prefer lower))))",
+              "order": 4,
+              "search": "warm",
+              "total": 9,
+              "visits": 279,
+              "without_reuse": 7
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 2,
+              "input_hash": "9fdafe1d5bea385b4124054e28146f5c23169f51a152721390ed036ce2545fed",
+              "misses": 8,
+              "tested": 21,
+              "visits": 30
+            },
+            {
+              "examples": 10,
+              "input_hash": "48d8246117a60c477ff934c39ac3b7c9cb2c92d3586416c7890757179ec7b149",
+              "misses": 0,
+              "tested": 21,
+              "visits": 2227
+            }
+          ]
+        }
+      },
+      "fold": 3,
+      "graph_hash": "3b902bf1d618bb0387a82f7b78e4c6cdefa024db82786fbbbd0b82896b5041e5"
+    },
+    {
+      "experiments": {
+        "lineage": {
+          "goals": [
+            {
+              "final": 48,
+              "goal": "dependencies",
+              "initial": 48,
+              "method": "repeat(start, step[control + data](current))",
+              "order": 1,
+              "search": "cold",
+              "total": 48,
+              "visits": 61,
+              "without_reuse": 48
+            },
+            {
+              "final": 48,
+              "goal": "first reads",
+              "initial": 48,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(mapping-get, read-attribute), union(read-index, read-name))))), union(union(mapping-get, read-attribute), union(read-index, read-name)))",
+              "order": 2,
+              "search": "cold",
+              "total": 48,
+              "visits": 70,
+              "without_reuse": 48
+            },
+            {
+              "final": 48,
+              "goal": "first definitions",
+              "initial": 37,
+              "method": "intersect(repeat(start, step[data](except(current, union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call)))))), union(union(assign, union(field-definition, field-write)), union(formal-input, union(global-definition, opaque.cross-call))))",
+              "order": 3,
+              "search": "cold",
+              "total": 48,
+              "visits": 70,
+              "without_reuse": 48
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 15,
+              "input_hash": "6c0c116af38c8eff03d4f405dd2555f92798734c0b0aa9fda959d6439c707b94",
+              "misses": 71,
+              "tested": 146,
+              "visits": 304
+            },
+            {
+              "examples": 86,
+              "input_hash": "4136aaba537425a88ef55b5b838f6767716866638cb5db7a5a5462b96e01cdc3",
+              "misses": 0,
+              "tested": 146,
+              "visits": 344
+            }
+          ]
+        },
+        "outcomes": {
+          "goals": [
+            {
+              "final": 7,
+              "goal": "gains",
+              "initial": 3,
+              "method": "union(intersect(rose, prefer higher), except(fell, prefer higher))",
+              "order": 2,
+              "search": "cold",
+              "total": 7,
+              "visits": 93,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "losses",
+              "initial": 3,
+              "method": "union(except(rose, prefer higher), except(fell, prefer lower))",
+              "order": 3,
+              "search": "cold",
+              "total": 7,
+              "visits": 97,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "ties",
+              "initial": 7,
+              "method": "stable",
+              "order": 1,
+              "search": "cold",
+              "total": 7,
+              "visits": 6,
+              "without_reuse": 7
+            },
+            {
+              "final": 7,
+              "goal": "tradeoff",
+              "initial": 6,
+              "method": "exists(when(union(intersect(rose, prefer higher), except(fell, prefer higher)), union(except(rose, prefer higher), except(fell, prefer lower))))",
+              "order": 4,
+              "search": "warm",
+              "total": 7,
+              "visits": 278,
+              "without_reuse": 4
+            }
+          ],
+          "rounds": [
+            {
+              "examples": 2,
+              "input_hash": "9fdafe1d5bea385b4124054e28146f5c23169f51a152721390ed036ce2545fed",
+              "misses": 10,
+              "tested": 23,
+              "visits": 30
+            },
+            {
+              "examples": 12,
+              "input_hash": "9b51e791815339870d4c4fbc5af160e85f3d1d71f83ff37e26316965212e4126",
+              "misses": 0,
+              "tested": 23,
+              "visits": 1134
+            }
+          ]
+        }
+      },
+      "fold": 4,
+      "graph_hash": "7dc5b718ef2ec45ea7f0878f46ef61c899abb2480a01bb4649c3e17120111a5d"
+    }
+  ],
+  "full_development_without_reuse": {
+    "1500": 698,
+    "3000": 696
+  },
+  "kernels": 28,
+  "meters": 194,
+  "relabeled_matches": 702,
+  "schema": 1,
+  "score": {
+    "cold_matches": 694,
+    "composed": 4,
+    "initial_matches": 595,
+    "matches": 702,
+    "n": 702,
+    "procedures": 28,
+    "visits": 10615
+  },
+  "shuffled_outcomes": {
+    "attempts": 4,
+    "exact_development_fits": 0
+  },
+  "sources_hash": "082c80995b4182133a0c018d443d9307fb69b6ce49fc9b871ad3dc34e3e009b7",
+  "state": "trial",
+  "synthetic_comparisons": {
+    "all_folds_correct": 1554,
+    "panels": 1554
+  }
+}

@@ -44,7 +44,15 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.program) {
+  if (item.type === 'reasoning') {
+    const active = item.state === 'trial' && data.active !== false;
+    if (active) controls += next('Try a new case', 'reasonCase', item.run);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw study', 'revise', item.run);
+    result = studyPanel(item, active, data.metadata);
+  } else if (item.type === 'inference') {
+    controls += next('Study', 'inspect', item.method);
+    result = inferencePanel(item, data.metadata);
+  } else if (item.program) {
     if (item.state === 'trial' && data.active !== false) controls += next('Apply method', 'apply', item.run);
     if (!data.metadata || data.metadata.valid) controls += next('Revise evidence', 'revise', item.run);
     const scores = [item.baseline, item.score].map((score, i) => ({
@@ -75,10 +83,23 @@ function followLearning(action, value) {
   const data = record.result.data;
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
-  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise'}[action];
+  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise',
+    reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'inspect') {
+  if (action === 'replayDomain') {
+    el('field-method').value = method.run;
+    el('field-domain').value = value;
+    el('inputs').requestSubmit();
+  } else if (action === 'reasonCase') {
+    el('field-method').value = method.run;
+    const form = method.schemas.custom;
+    const empty = (names) => Object.fromEntries(names.map(name => [name, []]));
+    const sample = form ? {nodes: [], facts: empty(form.fields), links: empty(form.relations), start: []}
+      : {measures: [{endpoint: '', reference: null, probe: null, direction: 'higher'}]};
+    el('field-case').value = JSON.stringify(sample, null, 2);
+    notice('Fill in your observations before running.');
+  } else if (action === 'inspect') {
     el('field-run').value = value;
     el('inputs').requestSubmit();
   } else if (action === 'measure') el('field-forecast').value = value;

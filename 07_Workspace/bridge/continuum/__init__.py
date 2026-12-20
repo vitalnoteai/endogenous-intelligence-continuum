@@ -4,7 +4,7 @@ from contextlib import closing
 from pydantic import Field
 
 from ..contracts import Result, Skill
-from . import decisions, development, sources
+from . import decisions, development, reasoning, sources
 from .journal import Journal
 from .learning import acquire
 
@@ -20,13 +20,14 @@ def memory(args):
             stored = record["result"]
             if "program" in stored:
                 record["formula"] = describe(stored["program"], stored["schema"]["features"])
+            if "program" in stored or stored.get("type") == "reasoning":
                 record["active"] = s.active(stored["scope"]) == stored
             return Result(summary=f"Recorded {record['metadata']['kind']} with {len(record['events'])} events.",
                           data=record, sources=[args.run], limitations=["Historical records include withdrawn claims."])
         rows = [dict(row) for row in s.db.db.execute("""
             SELECT e.run,kind,stamp,
                 CASE WHEN valid=0 THEN 'withdrawn' WHEN b.run IS NOT NULL THEN 'active'
-                     WHEN kind='learn' AND json_extract(body,'$.state')='trial' THEN 'superseded'
+                     WHEN kind IN ('learn','reason') AND json_extract(body,'$.state')='trial' THEN 'superseded'
                      ELSE json_extract(body,'$.state') END AS state,
                 coalesce(json_extract(body,'$.schema.target'), json_extract(body,'$.target')) AS outcome
             FROM episodes e JOIN results USING(run) LEFT JOIN bindings b USING(run)
@@ -68,6 +69,7 @@ def learn(args):
 
 
 SKILLS = [
+    *reasoning.SKILLS,
     Skill("eic.develop", "Autonomous practice", "Choose an objective, test new methods and revisit them "
           "on fresh inputs. Stop at the round limit or when all objectives pass.",
           ["Invent", "Discover", "Automate"], development.Practice, development.practice, persistent=True),

@@ -24,6 +24,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
 | [EIC workspace · 01 Vector Cut](07_Workspace/README.md) | Working local skills, public data connections, offline reference, browser checks and open integration decisions |
 | [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
+| [Cross-domain reasoning](07_Workspace/REASONING.md) | Learn procedures from recorded evidence across 30 domains, test them on withheld source groups and teach new relational tasks |
 
 ## Evidence at a glance
 

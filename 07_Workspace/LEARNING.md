@@ -1,5 +1,7 @@
 # EIC local learning runtime
 
+For reasoning over sets, observations and relationships, open **Discover** and follow the [30-domain study](REASONING.md). Both learning paths share project memory, withdrawal, local controls and the skill registry.
+
 Open the [workspace](http://127.0.0.1:8714/) and choose **Invent → Autonomous practice → Run skill**. See [startup and client configuration](CONNECTIONS.md) if the server is stopped. No model key or network access is needed for learning.
 
 ## Follow a method through the system
