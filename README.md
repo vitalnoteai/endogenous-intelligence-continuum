@@ -20,6 +20,8 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Source crosswalk](03_Data/Domain_Source_Crosswalk.csv) | Provenance of the domain studies |
 | [Competitive validation and peak capacity](06_Competitive_Validation/README.md) | December 2026 public-source comparison, executed engineering revisions, sustained-load checks and remaining gaps |
 | [Phase I checkpoint for all 30 systems](06_Competitive_Validation/phase_i/README.md) | Native causal experiments, verified resource accounts, matched component tests and the remaining whole-system qualification evidence |
+| [EIC workspace · 01 Vector Cut](07_Workspace/README.md) | Working local skills, public data connections, offline reference, browser checks and open integration decisions |
+| [Local learning runtime](07_Workspace/LEARNING.md) | Autonomous simulator practice, numeric program construction, held-out checks, reuse, constrained planning and withdrawal |
 
 ## Evidence at a glance
 
@@ -76,6 +78,7 @@ See the [reproduction guide](04_Reproduction/README.md) for expected outputs and
 05_Deposit_Metadata/ Methods, rights, and provenance
   legacy/           Historical deposit metadata (reference only)
 06_Competitive_Validation/ Public comparison, new evaluations and peak-capacity evidence
+07_Workspace/        Local learning runtime, workspace, verification and offline reference
 CITATION.cff        Machine-readable citation
 FILE_MANIFEST.json  Current release inventory
 SHA256SUMS.txt      Current release checksums

@@ -1,0 +1,241 @@
+.origin {
+  margin-top: 6px !important;
+}
+.limits {
+  margin-top: 15px;
+  border-top: 1px solid var(--edge);
+}
+.limits summary {
+  color: var(--mint);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.nextSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.equation {
+  font: 15px/1.55 monospace;
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.catalog .copy {
+  overflow-wrap: anywhere;
+}
+#thread .draft {
+  margin: 20px 0;
+}
+.entry + .entry {
+  margin-top: 15px;
+}
+.entry label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.entry small {
+  display: block;
+  margin: 3px 0 7px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.entry input,
+.entry select,
+.entry textarea {
+  display: block;
+  background: var(--bg);
+  padding: 10px 12px;
+  font: inherit;
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  margin: 0;
+}
+.entry textarea {
+  resize: vertical;
+  height: 115px;
+}
+.entry textarea:focus {
+  border-color: var(--mint);
+}
+.entry .upload {
+  color: var(--mint);
+  position: relative;
+  font-size: 13px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.upload input[type='file'] {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.upload:focus-within {
+  outline: 2px solid var(--mint);
+}
+.empty {
+  padding: 4px 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+aside button {
+  white-space: normal;
+  text-align: left;
+}
+#matches {
+  margin-top: 12px;
+}
+.catalog {
+  margin: 12px 0 22px;
+  display: grid;
+  gap: 8px;
+}
+.choiceCard {
+  display: flex;
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 14px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+}
+.choiceCard.picked {
+  border-color: var(--mint);
+  background: var(--wash);
+}
+.choiceCard .copy {
+  flex: 1;
+  min-width: 0;
+}
+.choiceCard b,
+.choiceCard small {
+  display: block;
+  line-height: 1.48;
+}
+.choiceCard b {
+  font-family: var(--font), Inter, sans-serif;
+  font-size: 16px;
+}
+.choiceCard small {
+  margin-top: 3px;
+}
+.symbol {
+  background: var(--wash);
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  flex: none;
+}
+dialog .choiceCard {
+  margin: 6px 0;
+}
+a {
+  color: var(--mint);
+  overflow-wrap: anywhere;
+}
+.source {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  margin-top: 13px;
+}
+pre,
+dl {
+  font-size: 14px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 14px;
+}
+dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+dd {
+  margin: 3px 0 12px;
+}
+.tableWrap,
+.fileLine {
+  margin-top: 12px;
+}
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  max-width: 360px;
+  min-width: 80px;
+  overflow-wrap: anywhere;
+}
+th {
+  color: var(--mint);
+  background: var(--bg);
+}
+.artifact,
+iframe {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+}
+iframe {
+  height: 46dvh;
+}
+#response p,
+.canvasBody p {
+  overflow-wrap: anywhere;
+}
+#response button {
+  margin: 0 5px 6px 0;
+}
+#response .line svg {
+  animation: spin 1.4s linear infinite;
+}
+#modal .source {
+  align-items: flex-start;
+}
+@media (max-width: 800px) {
+  .choiceCard {
+    padding: 11px;
+    gap: 9px;
+  }
+  .entry textarea {
+    height: 96px;
+  }
+  .entry label {
+    font-size: 14px;
+  }
+  .draft .primary {
+    padding: 10px;
+  }
+  .origin {
+    font-size: 12px;
+  }
+  #thread .draft {
+    margin: 12px 0;
+  }
+  .choiceCard b {
+    font-size: 15px;
+  }
+  .choiceCard small {
+    font-size: 12px;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+}

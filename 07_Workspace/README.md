@@ -1,0 +1,42 @@
+# EIC workspace · 01 Vector Cut
+
+**[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
+
+The working interface runs 25 registered skills through the local server. Open **Invent → Autonomous practice** to start the [local learning runtime](LEARNING.md). Inspect committed trials in **Project memory**. The two offline files below preserve the initial appearance and example behavior for comparison.
+
+**Approved visual and interaction reference** · [Original handoff](reference/EIC-Reference.html) · [Interactive preview](preview/index.html) · [Verification](verification/README.md) · [Integration review](INTEGRATION.md)
+
+Open either HTML file locally in a browser. The original is self-contained. Keep the preview beside the [brand directory](brand/) so its relative asset paths resolve. Both run offline without a build or credentials. Use a fresh browser profile to compare first visits. With the sample prompt, select **Working** to follow the demonstration, pause and resume, or select **Result** to inspect the editable model immediately.
+
+**Use Vector Cut as the starting point.** Any part of the design or interaction can move or change as the product develops. Adapt the layout, controls, styling and flows when the work calls for it. Use comparisons to understand the impact. Bring consequential conflicts involving the architecture, scientific mechanisms or intended experience to the owner before deciding them.
+
+The preview separates the [layout](preview/index.html), [styles](preview/workspace.css), [icons](preview/icons.js) and [example](preview/demo/) for reversible interface work. The live application uses the [112-page design register](verification/continuum/traceability.csv) and the [engineering kit runtime](bridge/kit/engine.py) for local experiments. Production commissioning remains open.
+
+## Initial reference measurements
+
+| Area | As supplied |
+| --- | --- |
+| Identity | The [outlined signature](brand/eic-vector-cut.svg) renders at 3:1 and the [symbol](brand/vector.svg) serves as the favicon. The mark and custom lettering each span the full gradient, from (0%, 90%) to (100%, 10%) through `#2675FF`, `#43EFE3`, `#BCFF74` at 0%, 50%, 100%. |
+| Type and color | Space Grotesk display, Inter body. The [tokens](brand/tokens.json) specify background `#050F21`, surface `#0C1D33`, text `#ECF6FF`, action `#53EDDC`, secondary `#338CFF`, highlight `#B6FF78` and 10 px base radius. The stylesheet derives focus, hover, warning and selected states. |
+| Signatures and icons | Header height for the signature is 38 px or 33 px at heights up to 820 px. Widths up to 800, 420 and 374 px override it with 30, 27 and 24 px. Replies use 27 px. Research, Discover, Invent and Validate use custom paths, with Lucide for the remaining actions. |
+| Layout | At typical desktop widths the sidebar is 218 px and the conversation takes 40% with a 380 px minimum. At 1680 px the sidebar grows to 250 px. At 1230 px and below it becomes 190 px and the conversation minimum is 355 px. The header, capability strip and run controls stay available as the conversation and output scroll independently. |
+| Compact navigation | At 1100 px and below the sidebar becomes a 236 px drawer. At 960 px search collapses to an icon. At 800 px conversation and output share one pane with tabs. The ribbon scrolls horizontally. Spacing tightens on narrow phones. |
+| Work and feedback | Prompt, Working, paused work and Result share a request, context, sources, output, edits, evidence, exports and history. The workspace supports keyboard and pointer controls, manual view selection and automatic following. |
+| Motion | Button colors 160 ms, drawer transform 180 ms, progress width 280 ms, spinner 1.4 s per rotation, toast opacity 200 ms. Reduced motion disables CSS animation and transitions. The demo turntable starts on explicit interaction. |
+
+## Boundaries of the preview
+
+The [station renderer](preview/demo/station.js) and [demo handlers](preview/demo/workspace.js) reproduce one local simulation. The prompt filter, settings, 30-second playback, sample projects, filenames, battery arithmetic and eight saved results belong only to that example. They must never determine the available tasks, execution steps, learned knowledge or answers of EIC.
+
+The preview deliberately differs in two implementation details. Its file and suggestion handlers call `byId` because inline event handlers resolve `id` to the button's own property in Chromium. Its browser storage keys are separate so a preview session cannot replace the handoff's saved example. The original remains unmodified.
+
+## Provenance
+
+The owner supplied `EIC-Vector-Cut-Handoff.zip`. The HTML and all ten brand files were extracted byte for byte. The preview's three font files and site image were decoded from the HTML. The original carries the same signature, symbol and four custom paths. Preserve the [Inter](brand/OFL.txt), [Space Grotesk](brand/SpaceGrotesk-OFL.txt) and [Lucide](brand/lucide-LICENSE.txt) notices.
+
+| Source | SHA-256 |
+| --- | --- |
+| Supplied ZIP | `9f4d106c6b67a9668d5b8a88125b7a62696e3e939ef2199b6ea6eb12ca2ddab9` |
+| Approved HTML | `67745235fcea7dcc69eb8fad207ab1b320f5c65bc3e3901ca2cd6630bd82e95a` |
+
+The HTML checksum identifies the original comparison source. The default visual test reports differences for review. Its optional `--exact` mode checks whether a build reproduces this particular handoff.

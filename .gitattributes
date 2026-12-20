@@ -11,3 +11,12 @@
 
 # Unified diff context lines must retain their patch markers.
 06_Competitive_Validation/construction/service_systems/d14_engine.patch -whitespace
+
+# Keep the approved single-file workspace intact, including its inline fonts and image.
+07_Workspace/reference/EIC-Reference.html -diff -whitespace
+# Preserve the original spacing and line endings of the accompanying license notices.
+07_Workspace/brand/*.txt -whitespace
+
+# The original kit registers have hash-sensitive CRLF records.
+07_Workspace/bridge/kit/*.csv -text whitespace=cr-at-eol
+07_Workspace/verification/continuum/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,2873 @@
+{
+  "protocol": {
+    "seed": 719815569922,
+    "families": {
+      "offset": 20,
+      "interaction": 8,
+      "lag": 8,
+      "noise": 8,
+      "null": 8,
+      "shuffled": 8,
+      "unrepresented": 8
+    },
+    "external_per_task": 32,
+    "primary": "all 32 external predictions within tolerance on a qualified method",
+    "controls": "identity on identical inputs, shuffled labels, outside-language sine"
+  },
+  "summary": {
+    "offset": {
+      "count": 20,
+      "held": 0,
+      "passed": 20,
+      "identity_passed": 0
+    },
+    "interaction": {
+      "count": 8,
+      "held": 0,
+      "passed": 8,
+      "identity_passed": 0
+    },
+    "lag": {
+      "count": 8,
+      "held": 0,
+      "passed": 8,
+      "identity_passed": 0
+    },
+    "noise": {
+      "count": 8,
+      "held": 0,
+      "passed": 8,
+      "identity_passed": 0
+    },
+    "null": {
+      "count": 8,
+      "held": 0,
+      "passed": 8,
+      "identity_passed": 8
+    },
+    "shuffled": {
+      "count": 8,
+      "held": 8,
+      "passed": 0,
+      "identity_passed": 0
+    },
+    "unrepresented": {
+      "count": 8,
+      "held": 8,
+      "passed": 0,
+      "identity_passed": 0
+    }
+  },
+  "trials": [
+    {
+      "seed": 719815569922,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.9999999999999998,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              2
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.5543122344752192e-15,
+        "mean_error": 4.810966440042345e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569923,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0,
+            [
+              1
+            ]
+          ],
+          [
+            1.0,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569924,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000004,
+            [
+              0
+            ]
+          ],
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.6645352591003757e-15,
+        "mean_error": 1.0855514018557087e-15,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569925,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0000000000000002,
+        "terms": [
+          [
+            1.0,
+            [
+              2
+            ]
+          ],
+          [
+            1.0,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.220446049250313e-16,
+        "mean_error": 1.2335811384723962e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569926,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.9999999999999998,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.1102230246251565e-15,
+        "mean_error": 5.797831350820262e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569927,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 3.20731096002823e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569928,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              2
+            ]
+          ],
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 3.552713678800501e-15,
+        "mean_error": 8.696747026230393e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569929,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0,
+            [
+              2
+            ]
+          ],
+          [
+            1.0,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569930,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.3322676295501878e-15,
+        "mean_error": 5.982868521591122e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569931,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.3322676295501878e-15,
+        "mean_error": 5.057682667736824e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569932,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.9999999999999999,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 3.1456319031046104e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569933,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0,
+            [
+              2
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 3.3306690738754696e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569934,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ],
+          [
+            0.9999999999999999,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 2.3438041630975528e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569935,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000004,
+            [
+              2
+            ]
+          ],
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.7763568394002505e-15,
+        "mean_error": 1.0362081563168128e-15,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569936,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0,
+            [
+              2
+            ]
+          ],
+          [
+            1.0000000000000002,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 4.934324553889585e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569937,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            1.0,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 3.4540271877227093e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569938,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0000000000000002,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              1
+            ]
+          ],
+          [
+            1.0,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.1102230246251565e-15,
+        "mean_error": 2.0354088784794536e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569939,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0000000000000004,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              0
+            ]
+          ],
+          [
+            0.9999999999999997,
+            [
+              1
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.6645352591003757e-15,
+        "mean_error": 8.264993627765054e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569940,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.9999999999999999,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ],
+          [
+            1.0000000000000002,
+            [
+              2
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 3.885780586188048e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569941,
+      "family": "offset",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.0000000000000002,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              2
+            ]
+          ],
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 3,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.1102230246251565e-15,
+        "mean_error": 4.440892098500626e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569942,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -109.55574567775439,
+        "terms": [
+          [
+            4.385471931986731,
+            [
+              0,
+              1,
+              "max",
+              2,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 424,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.842170943040401e-14,
+        "mean_error": 1.342136278657967e-14,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569943,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -102.03663857996052,
+        "terms": [
+          [
+            -0.7070808106186303,
+            [
+              0,
+              2,
+              "max",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 426,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569944,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -107.20551722952135,
+        "terms": [
+          [
+            2.216711135558405,
+            [
+              0,
+              2,
+              "max",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 426,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.842170943040401e-14,
+        "mean_error": 1.4210854715202004e-14,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569945,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -80.23213974619622,
+        "terms": [
+          [
+            0.6649844185588555,
+            [
+              0,
+              2,
+              "max",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 426,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 1.4210854715202004e-14,
+        "mean_error": 7.894919286223335e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569946,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -103.13623827907395,
+        "terms": [
+          [
+            -3.8848607002242943,
+            [
+              0,
+              1,
+              "max",
+              2,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 424,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 2.842170943040401e-14,
+        "mean_error": 1.578983857244667e-14,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569947,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -111.4898881781299,
+        "terms": [
+          [
+            2.755625367966137,
+            [
+              0,
+              1,
+              "max",
+              2,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 424,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569948,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -75.50836116185678,
+        "terms": [
+          [
+            -0.26129066460733713,
+            [
+              0,
+              1,
+              "max",
+              2,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 424,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569949,
+      "family": "interaction",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -85.82633833366398,
+        "terms": [
+          [
+            -1.795718526609566,
+            [
+              0,
+              2,
+              "max",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 426,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569950,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 75.3959976675947,
+        "terms": [
+          [
+            -2.407301858574781,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 2.842170943040401e-14,
+        "mean_error": 1.4210854715202004e-14,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569951,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 95.71143677612206,
+        "terms": [
+          [
+            -1.445779684551932,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569952,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 66.47006231004347,
+        "terms": [
+          [
+            4.018480031954931,
+            [
+              3
+            ]
+          ]
+        ]
+      },
+      "visits": 4,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569953,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 97.25411106477567,
+        "terms": [
+          [
+            1.3543335603393565,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569954,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 49.50246484792362,
+        "terms": [
+          [
+            -1.9803737003441682,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 7.105427357601002e-15,
+        "mean_error": 6.687461042448002e-15,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569955,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 42.94772172152584,
+        "terms": [
+          [
+            -0.2677470394081846,
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      "visits": 5,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 7.105427357601002e-15,
+        "mean_error": 8.359326303060002e-16,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569956,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 67.17917782338253,
+        "terms": [
+          [
+            0.33969107835027773,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569957,
+      "family": "lag",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 6,
+        "bias": 108.37217498037333,
+        "terms": [
+          [
+            -4.304489916154334,
+            [
+              5
+            ]
+          ]
+        ]
+      },
+      "visits": 6,
+      "observations": 37,
+      "withheld": {
+        "n": 17,
+        "matches": 17,
+        "max_error": 1.4210854715202004e-14,
+        "mean_error": 1.6718652606120004e-15,
+        "transfer_n": 17,
+        "transfer_hits": 17
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569958,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 22.1662664554706,
+        "terms": [
+          [
+            4.479308200334169,
+            [
+              0,
+              1,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 26,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.002308111995972695,
+        "mean_error": 0.0013462459857532928,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569959,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 60.348666747022,
+        "terms": [
+          [
+            -1.1715073408694623,
+            [
+              1,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 29,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0023810641799428822,
+        "mean_error": 0.0008065259407731654,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569960,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 26.88413581562038,
+        "terms": [
+          [
+            -0.20497527479475539,
+            [
+              0,
+              1,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 26,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.002393856688058804,
+        "mean_error": 0.001168042292011901,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569961,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 67.13385933804489,
+        "terms": [
+          [
+            1.1214133052963575,
+            [
+              1,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 29,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.002252848862895007,
+        "mean_error": 0.001039058519501405,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569962,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 108.95234018461909,
+        "terms": [
+          [
+            -2.630766667714292,
+            [
+              1,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 29,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0018825627989116356,
+        "mean_error": 0.0008640406551007926,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569963,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 107.58327701053338,
+        "terms": [
+          [
+            -4.9097766114871275,
+            [
+              0,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 27,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.002097310647812378,
+        "mean_error": 0.0011734384063741585,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569964,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 111.42876081517096,
+        "terms": [
+          [
+            -3.270876544727718,
+            [
+              1,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 29,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0019644520351675965,
+        "mean_error": 0.0012029130642048358,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569965,
+      "family": "noise",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 67.64532628175768,
+        "terms": [
+          [
+            -0.7863951143813309,
+            [
+              0,
+              2,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 27,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.002162657449218841,
+        "mean_error": 0.000997260085600576,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 0.01
+    },
+    {
+      "seed": 719815569966,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -2.7755575615628914e-17,
+        "terms": [
+          [
+            0.9999999999999999,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 4.440892098500626e-16,
+        "mean_error": 3.2381504884900397e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569967,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 1.1102230246251565e-16,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 4.745432442060999e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569968,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569969,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -2.220446049250313e-16,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 5.186823193170653e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569970,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 5.551115123125783e-17,
+        "terms": [
+          [
+            1.0000000000000002,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 8.881784197001252e-16,
+        "mean_error": 6.41462192005646e-16,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569971,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569972,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569973,
+      "family": "null",
+      "status": "trial",
+      "outside_hits": 32,
+      "identity_hits": 32,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0,
+        "terms": [
+          [
+            1.0,
+            [
+              0
+            ]
+          ]
+        ]
+      },
+      "visits": 1,
+      "observations": 37,
+      "withheld": {
+        "n": 18,
+        "matches": 18,
+        "max_error": 0.0,
+        "mean_error": 0.0,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569974,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.5268197686456223,
+        "terms": [
+          [
+            -0.05983406380375955,
+            [
+              0,
+              1,
+              "min",
+              2,
+              "max"
+            ]
+          ],
+          [
+            0.044139054778254715,
+            [
+              0,
+              2,
+              "*",
+              1,
+              "min"
+            ]
+          ],
+          [
+            0.048992840163541926,
+            [
+              1,
+              2,
+              "min",
+              1,
+              "*"
+            ]
+          ],
+          [
+            -0.02334948242920184,
+            [
+              0,
+              1,
+              "*",
+              2,
+              "max"
+            ]
+          ],
+          [
+            -0.03856889116082897,
+            [
+              1,
+              1,
+              "*",
+              2,
+              "max"
+            ]
+          ],
+          [
+            0.07488214105444575,
+            [
+              1,
+              2,
+              "-",
+              2,
+              "max"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 1.341747734569266,
+        "mean_error": 0.4337418259161274,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569975,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.4917364023746753,
+        "terms": [
+          [
+            0.004669112840815531,
+            [
+              0,
+              2,
+              2,
+              "*",
+              "-"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.45965473776305843,
+        "mean_error": 0.24116336722065648,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569976,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.4771798143543003,
+        "terms": [
+          [
+            0.007897280474440159,
+            [
+              0,
+              1,
+              "max",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.45825122738506674,
+        "mean_error": 0.2420634619130917,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569977,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.44315682438029813,
+        "terms": [
+          [
+            -0.008418567847592836,
+            [
+              0,
+              1,
+              2,
+              "min",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.5246660130868726,
+        "mean_error": 0.16778806521334405,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569978,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.6396745593191588,
+        "terms": [
+          [
+            0.012118940357375796,
+            [
+              1
+            ]
+          ],
+          [
+            -0.01849310244277967,
+            [
+              0
+            ]
+          ],
+          [
+            -0.007445560026201617,
+            [
+              2
+            ]
+          ],
+          [
+            0.028433306267697852,
+            [
+              0,
+              2,
+              "*",
+              0,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.6811614486384203,
+        "mean_error": 0.31839310763622375,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569979,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.4915841412823251,
+        "terms": [
+          [
+            0.1657630262163987,
+            [
+              1,
+              2,
+              2,
+              "-",
+              "max"
+            ]
+          ],
+          [
+            0.007937802195059355,
+            [
+              2,
+              0,
+              0,
+              "*",
+              "-"
+            ]
+          ],
+          [
+            0.04866610577140262,
+            [
+              1,
+              2,
+              1,
+              "-",
+              "min"
+            ]
+          ],
+          [
+            -0.050488361963100505,
+            [
+              0,
+              1,
+              "min",
+              2,
+              "max"
+            ]
+          ],
+          [
+            0.003898301636388431,
+            [
+              0,
+              1,
+              1,
+              "*",
+              "*"
+            ]
+          ],
+          [
+            -0.004367387508049397,
+            [
+              0,
+              0,
+              "*",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.5186660601323814,
+        "mean_error": 0.2490139735090777,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569980,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.23892832113058105,
+        "terms": [
+          [
+            0.01899556503160122,
+            [
+              1,
+              2,
+              "+",
+              1,
+              "*"
+            ]
+          ],
+          [
+            0.011438245204379886,
+            [
+              0,
+              2,
+              2,
+              "*",
+              "*"
+            ]
+          ],
+          [
+            0.0086315628468061,
+            [
+              1,
+              1,
+              "*",
+              2,
+              "*"
+            ]
+          ],
+          [
+            0.02446521942088896,
+            [
+              0,
+              2,
+              "*",
+              1,
+              "max"
+            ]
+          ],
+          [
+            -0.08553590915982923,
+            [
+              0,
+              2,
+              "max",
+              1,
+              "min"
+            ]
+          ],
+          [
+            -0.02356411599782545,
+            [
+              0,
+              2,
+              "min",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.7564658125895654,
+        "mean_error": 0.26821694802819035,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569981,
+      "family": "shuffled",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.44549087832676665,
+        "terms": [
+          [
+            -0.08703376341474017,
+            [
+              1
+            ]
+          ],
+          [
+            0.017463460770584485,
+            [
+              2
+            ]
+          ],
+          [
+            -0.005475415594133962,
+            [
+              0
+            ]
+          ],
+          [
+            -0.007984340852132088,
+            [
+              0,
+              1,
+              2,
+              "*",
+              "*"
+            ]
+          ],
+          [
+            0.03557589349842997,
+            [
+              0,
+              1,
+              "max",
+              1,
+              "*"
+            ]
+          ],
+          [
+            -0.009436153748501945,
+            [
+              0,
+              1,
+              2,
+              "-",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.7850701960239601,
+        "mean_error": 0.2689943311547101,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569982,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -0.09134312282760039,
+        "terms": [
+          [
+            0.6736414804538184,
+            [
+              1
+            ]
+          ],
+          [
+            0.009207328805100914,
+            [
+              0
+            ]
+          ],
+          [
+            -0.003686410644901739,
+            [
+              2
+            ]
+          ],
+          [
+            -0.004509408739275401,
+            [
+              2,
+              2,
+              2,
+              "*",
+              "-"
+            ]
+          ],
+          [
+            -0.06013023645938514,
+            [
+              1,
+              1,
+              "*",
+              1,
+              "*"
+            ]
+          ],
+          [
+            0.014814046907186173,
+            [
+              1,
+              1,
+              "*",
+              2,
+              "max"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.23323762382635066,
+        "mean_error": 0.09930818518536826,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569983,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.10317348613088073,
+        "terms": [
+          [
+            0.67479330975394,
+            [
+              2
+            ]
+          ],
+          [
+            0.0008593469528316423,
+            [
+              1
+            ]
+          ],
+          [
+            -0.007287613288830711,
+            [
+              0
+            ]
+          ],
+          [
+            -0.0603014580654781,
+            [
+              2,
+              2,
+              "*",
+              2,
+              "*"
+            ]
+          ],
+          [
+            -0.012229298257369054,
+            [
+              0,
+              1,
+              "+",
+              1,
+              "*"
+            ]
+          ],
+          [
+            0.038116124513416796,
+            [
+              0,
+              2,
+              0,
+              "-",
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.47668011132971455,
+        "mean_error": 0.17180765565349496,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569984,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0178820946574966,
+        "terms": [
+          [
+            -0.008894376024481607,
+            [
+              0
+            ]
+          ],
+          [
+            0.6561328185479711,
+            [
+              1
+            ]
+          ],
+          [
+            0.010282421002648551,
+            [
+              2
+            ]
+          ],
+          [
+            -0.05895563397357548,
+            [
+              1,
+              1,
+              "*",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.2584536046294629,
+        "mean_error": 0.15503575956909615,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569985,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.0018401089207906243,
+        "terms": [
+          [
+            0.6539820653679955,
+            [
+              0
+            ]
+          ],
+          [
+            0.014656948484069982,
+            [
+              2
+            ]
+          ],
+          [
+            -0.016998722697479735,
+            [
+              1
+            ]
+          ],
+          [
+            -0.061313034865133086,
+            [
+              0,
+              0,
+              "*",
+              0,
+              "*"
+            ]
+          ],
+          [
+            0.01841104559056557,
+            [
+              0,
+              2,
+              "*",
+              2,
+              "min"
+            ]
+          ],
+          [
+            -0.006558895250006923,
+            [
+              0,
+              0,
+              "*",
+              2,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.38021179882975137,
+        "mean_error": 0.1585118772111093,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569986,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.04714153107558737,
+        "terms": [
+          [
+            0.7327895560232656,
+            [
+              0
+            ]
+          ],
+          [
+            -0.011947544125274235,
+            [
+              2
+            ]
+          ],
+          [
+            -0.00514343769408623,
+            [
+              1
+            ]
+          ],
+          [
+            -0.06599979900995734,
+            [
+              0,
+              0,
+              "*",
+              0,
+              "*"
+            ]
+          ],
+          [
+            0.013550636087390117,
+            [
+              0,
+              2,
+              0,
+              "-",
+              "*"
+            ]
+          ],
+          [
+            -0.00418879899409024,
+            [
+              0,
+              1,
+              2,
+              "*",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.3583056769098414,
+        "mean_error": 0.10704447079456195,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569987,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": 0.08917302367526501,
+        "terms": [
+          [
+            0.721936694984256,
+            [
+              2
+            ]
+          ],
+          [
+            -0.0037758699391696815,
+            [
+              1
+            ]
+          ],
+          [
+            -0.020844797101173276,
+            [
+              0
+            ]
+          ],
+          [
+            -0.06790143389194767,
+            [
+              2,
+              2,
+              "*",
+              2,
+              "*"
+            ]
+          ],
+          [
+            0.033542577205355084,
+            [
+              0,
+              2,
+              "*",
+              0,
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.28146271113443977,
+        "mean_error": 0.1586570714335351,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569988,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -0.0008425429420470115,
+        "terms": [
+          [
+            0.7127243028855894,
+            [
+              1
+            ]
+          ],
+          [
+            -0.027838682663127414,
+            [
+              2
+            ]
+          ],
+          [
+            0.0034459146508083443,
+            [
+              0
+            ]
+          ],
+          [
+            -0.06635337767826618,
+            [
+              1,
+              1,
+              "*",
+              1,
+              "*"
+            ]
+          ],
+          [
+            0.02997912321920193,
+            [
+              1,
+              2,
+              "*",
+              2,
+              "min"
+            ]
+          ],
+          [
+            0.005111190932253265,
+            [
+              0,
+              0,
+              "*",
+              1,
+              "*"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.37652237937972444,
+        "mean_error": 0.08850892230860649,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    },
+    {
+      "seed": 719815569989,
+      "family": "unrepresented",
+      "status": "held",
+      "outside_hits": 0,
+      "identity_hits": 0,
+      "program": {
+        "version": 1,
+        "width": 3,
+        "bias": -0.1522631664148959,
+        "terms": [
+          [
+            0.031785874361719486,
+            [
+              1
+            ]
+          ],
+          [
+            0.011584338086956318,
+            [
+              0
+            ]
+          ],
+          [
+            0.6891951013957607,
+            [
+              2
+            ]
+          ],
+          [
+            -0.06203360941373,
+            [
+              2,
+              2,
+              "*",
+              2,
+              "*"
+            ]
+          ],
+          [
+            -0.06624421676261481,
+            [
+              0,
+              1,
+              0,
+              "-",
+              "min"
+            ]
+          ]
+        ]
+      },
+      "visits": 1890,
+      "observations": 38,
+      "withheld": {
+        "n": 18,
+        "matches": 0,
+        "max_error": 0.3459542651654498,
+        "mean_error": 0.15381695606739323,
+        "transfer_n": 18,
+        "transfer_hits": 18
+      },
+      "tolerance": 1e-06
+    }
+  ]
+}

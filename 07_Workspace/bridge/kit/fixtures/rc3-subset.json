@@ -1,0 +1,343 @@
+{
+  "BCSO:0050": {
+    "id": "BCSO:0050",
+    "label": "Reserve capacity",
+    "parent": "Quality",
+    "definition": "Accessible capability beyond current demand that can be mobilized within the relevant time horizon without violating stated constraints.",
+    "module": "M04",
+    "module_name": "Resource, Capacity & Reserve",
+    "tier": "0"
+  },
+  "BCSO:0053": {
+    "id": "BCSO:0053",
+    "label": "Load",
+    "parent": "Quality",
+    "definition": "Realized burden imposed at a given time by demand, disturbance, or internal process on a system component or function, as distinct from burden accumulated over sustained or repeated adaptation.",
+    "module": "M04",
+    "module_name": "Resource, Capacity & Reserve",
+    "tier": "0"
+  },
+  "BCSO:0096": {
+    "id": "BCSO:0096",
+    "label": "Observation record",
+    "parent": "Information content entity",
+    "definition": "An information artifact recording or asserting the result, context, provenance, and interpretation of an observation act.",
+    "module": "M07",
+    "module_name": "Observation & Evidence",
+    "tier": "0"
+  },
+  "BCSO:0097": {
+    "id": "BCSO:0097",
+    "label": "Measurement record",
+    "parent": "Observation record",
+    "definition": "An observation record that reports a quantity value or category obtained by a declared measurement procedure, unit or scale, context, and uncertainty where applicable.",
+    "module": "M07",
+    "module_name": "Observation & Evidence",
+    "tier": "0"
+  },
+  "BCSO:0133": {
+    "id": "BCSO:0133",
+    "label": "Intervention",
+    "parent": "Process",
+    "definition": "A deliberate action intended to change system state, mechanism, risk, function, or future trajectory.",
+    "module": "M09",
+    "module_name": "Intervention & Treatment Logic",
+    "tier": "0"
+  },
+  "BCSO:0147": {
+    "id": "BCSO:0147",
+    "label": "Expected response",
+    "parent": "Information content entity",
+    "definition": "Predicted measurable change that should follow an intervention if the hypothesized mechanism and implementation are sufficiently correct.",
+    "module": "M10",
+    "module_name": "Response, Recovery & Prevention",
+    "tier": "0"
+  },
+  "BCSO:0148": {
+    "id": "BCSO:0148",
+    "label": "Observed response",
+    "parent": "BCSO:0096",
+    "definition": "Measured or otherwise observed change following intervention, interpreted with timing, confounding, and uncertainty.",
+    "module": "M10",
+    "module_name": "Response, Recovery & Prevention",
+    "tier": "0"
+  },
+  "BCSO:0234": {
+    "id": "BCSO:0234",
+    "label": "Outcome assessment",
+    "parent": "Information content entity",
+    "definition": "An evaluative assertion comparing an outcome realization or trajectory with one or more outcome criteria.",
+    "module": "M02",
+    "module_name": "Function & State",
+    "tier": "0"
+  },
+  "BCSO:0240": {
+    "id": "BCSO:0240",
+    "label": "Quantity kind",
+    "parent": "Information content entity",
+    "definition": "A kind of measurable quantity that determines dimensional meaning and compatible units.",
+    "module": "M15",
+    "module_name": "Measurement, Quantity & Data Semantics",
+    "tier": "0"
+  },
+  "BCSO:0241": {
+    "id": "BCSO:0241",
+    "label": "Quantity value",
+    "parent": "Information content entity",
+    "definition": "A numerical or categorical value associated with a quantity kind, unit or scale, uncertainty, and context.",
+    "module": "M15",
+    "module_name": "Measurement, Quantity & Data Semantics",
+    "tier": "0"
+  },
+  "BCSO:0242": {
+    "id": "BCSO:0242",
+    "label": "Unit of measure",
+    "parent": "Information content entity",
+    "definition": "A standardized unit used to express a quantity value, preferably reused from an external unit vocabulary.",
+    "module": "M15",
+    "module_name": "Measurement, Quantity & Data Semantics",
+    "tier": "0"
+  },
+  "BCSO:0446": {
+    "id": "BCSO:0446",
+    "label": "Obligation",
+    "parent": "BCSO:0180",
+    "definition": "A triggered duty assigned to an agent or role, with a deadline or condition for completion, cancellation or supersession.",
+    "module": "M11",
+    "module_name": "Governance & Workflow",
+    "tier": "1"
+  },
+  "BCSO:0852": {
+    "id": "BCSO:0852",
+    "label": "Balance relation",
+    "parent": "Information content entity",
+    "definition": "A relation stating that accumulation of a quantity in a bounded system equals inflow minus outflow plus internal generation minus consumption.",
+    "module": "M28",
+    "module_name": "Physical, Chemical & Information Foundations",
+    "tier": "1"
+  },
+  "BCSOR:046": {
+    "id": "BCSOR:046",
+    "label": "expected to produce",
+    "family": "Response",
+    "domain_range": "Intervention or response -> Response or outcome",
+    "semantics": "Relates intervention to expected response."
+  },
+  "BCSOR:047": {
+    "id": "BCSOR:047",
+    "label": "produced observed response",
+    "family": "Response",
+    "domain_range": "Intervention or response -> Response or outcome",
+    "semantics": "Relates an intervention to a temporally associated observed response; causal attribution requires separate causal evidence or a declared causal model."
+  },
+  "BCSOR:077": {
+    "id": "BCSOR:077",
+    "label": "has quantity kind",
+    "family": "Measurement",
+    "domain_range": "Measurement record, state variable, or observable property -> Quantity kind",
+    "semantics": "Declares the dimensional or semantic quantity kind of a measurable variable or result."
+  },
+  "BCSOR:078": {
+    "id": "BCSOR:078",
+    "label": "has quantity value",
+    "family": "Measurement",
+    "domain_range": "Measurement record -> Quantity value",
+    "semantics": "Links a measurement record to a value representation."
+  },
+  "BCSOR:079": {
+    "id": "BCSOR:079",
+    "label": "has unit",
+    "family": "Measurement",
+    "domain_range": "Quantity value, state variable, quantity kind, or measurement record -> Unit of measure",
+    "semantics": "Associates a value or variable with a unit."
+  },
+  "A02": {
+    "id": "A02",
+    "label": "State-time binding",
+    "statement": "A system state SHALL be indexed to time or an interval; a state assertion without temporal scope is incomplete."
+  },
+  "A03": {
+    "id": "A03",
+    "label": "Observation-state separation",
+    "statement": "An observation SHALL NOT be treated as identical to the underlying state it is intended to measure."
+  },
+  "A05": {
+    "id": "A05",
+    "label": "Action is not success",
+    "statement": "Existence of control action SHALL NOT entail successful regulation."
+  },
+  "A42": {
+    "id": "A42",
+    "label": "Measurement determinacy",
+    "statement": "A quantitative measurement record SHALL identify or inherit quantity kind, value, unit or declared unitless status, procedure, time, and relevant context."
+  },
+  "A43": {
+    "id": "A43",
+    "label": "Unit compatibility",
+    "statement": "Quantitative comparisons, thresholds, and arithmetic SHALL require compatible quantity kinds and units or an explicit validated conversion."
+  },
+  "A44": {
+    "id": "A44",
+    "label": "Procedure dependence",
+    "statement": "Measurement interpretation SHOULD preserve the measurement or observation procedure when procedure choice can materially change the result."
+  },
+  "A46": {
+    "id": "A46",
+    "label": "Outcome realization distinction",
+    "statement": "An outcome specification, an outcome realization, and an outcome assessment SHALL be distinct objects; satisfaction of one criterion SHALL NOT imply global recovery."
+  },
+  "A50": {
+    "id": "A50",
+    "label": "Transportability burden",
+    "statement": "Transport of causal or mechanistic evidence across populations or domains SHALL declare transport assumptions and SHALL NOT be inferred from structural similarity alone."
+  },
+  "A55": {
+    "id": "A55",
+    "label": "Network reserve semantics",
+    "statement": "Reserve represented in networked systems SHALL account for accessibility, topology, routing, dependency, and time-to-mobilization when these materially constrain use."
+  },
+  "P001": {
+    "id": "P001",
+    "name": "Viable",
+    "signature": "Viable(Z_t, Profile)",
+    "definition": "WithinViabilityEnvelope(X_t,Profile) AND HardInvariantsSatisfied(Z_t) AND CriticalResourcesAboveFloor(Z_t,Profile) AND NOT UncontainedCriticalFailure(Z_t).",
+    "source_basis": "BCSO:0020; BCSO:0181; BCSO:0209",
+    "runtime_crossref": "RT05; RT09; RT11"
+  },
+  "P002": {
+    "id": "P002",
+    "name": "Compensated",
+    "signature": "Compensated(Z_t, Profile)",
+    "definition": "FunctionWithinTarget(Z_t,Profile) AND DeficitPersists(Z_t) AND CompensationActive(Z_t). DeficitPersists(Z_t): a declared Dysfunction (BCSO:0078) or Resource deficit (BCSO:0057) that the compensation offsets is still present; the profile states which. CompensationActive(Z_t): internal compensation (BCSO:0065) is active; external support (BCSO:0136) does not count as compensation unless the profile says so.",
+    "source_basis": "BCSO:0065; BCSO:0066; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P003": {
+    "id": "P003",
+    "name": "StrainedCompensation",
+    "signature": "StrainedCompensation(Z_t, Profile)",
+    "definition": "Compensated(Z_t,Profile) AND ControlEffortAboveBaseline(Z_t) AND (ReserveBelowFloor(Z_t) OR BurdenAboveCeiling(Z_t) OR AdverseSustainabilityTrend(Z_t)). ControlEffortAboveBaseline is assessed on profile-named channels, not a single proxy. A fall in an effort proxy at a step where Decompensated(Z_t-1, Z_t, Profile) is TRUE SHALL NOT be read as strain resolving.",
+    "source_basis": "BCSO:0050; BCSO:0069; BCSO:0072; BCSO:0073; BCSO:0042; BCSO:0223; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P004": {
+    "id": "P004",
+    "name": "Decompensated",
+    "signature": "Decompensated(Z_t-1, Z_t, Profile)",
+    "definition": "A transition from viable/compensated operation to loss of viability or required function where compensation is insufficient, saturated, exhausted, or failed.",
+    "source_basis": "BCSO:0074; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P005": {
+    "id": "P005",
+    "name": "ReserveAdequate",
+    "signature": "ReserveAdequate(Z_t, H, Profile)",
+    "definition": "The profile-defined accessible reserve function meets required magnitude, topology/accessibility, mobilization-time, replenishment, and horizon constraints. No universal scalar reserve equation is implied.",
+    "source_basis": "BCSO:0050; BCSO:0051; BCSO:0068; BCSO:0283; BCSO:0231; BCSO:0209",
+    "runtime_crossref": "RT04; RT05; RT11"
+  },
+  "P006": {
+    "id": "P006",
+    "name": "EvidenceSufficient",
+    "signature": "EvidenceSufficient(E, Use, Profile)",
+    "definition": "Required evidence exists and satisfies profile-defined freshness, scope, provenance, integrity, independence/dependence, and uncertainty policy for the proposed use.",
+    "source_basis": "BCSO:0101; BCSO:0103; BCSO:0109; BCSO:0110; BCSO:0209",
+    "runtime_crossref": "RT05; RT09"
+  },
+  "P007": {
+    "id": "P007",
+    "name": "ActionAdmissible",
+    "signature": "ActionAdmissible(a, Z_t)",
+    "definition": "Safety(a,Z_t) AND Authority(a,G_t) AND Preconditions(a,Z_t) AND Resources(a,Z_t) AND NOT HardContraindication(a,Z_t). UNKNOWN does not authorize consequence-bearing action unless an explicit safe exception exists.",
+    "source_basis": "BCSO:0133; BCSO:0174; BCSO:0181; BCSO:0144; BCSO:0145; BCSO:0183",
+    "runtime_crossref": "RT09; RT10"
+  },
+  "P008": {
+    "id": "P008",
+    "name": "ObligationsResolved",
+    "signature": "ObligationsResolved(O_t, Profile)",
+    "definition": "All critical triggered obligations are completed, cancelled by authorized policy, or superseded with preserved provenance; deadline violations create explicit escalation events.",
+    "source_basis": "BCSO:0211; BCSO:0446; BCSO:0209",
+    "runtime_crossref": "RT11; RT12"
+  },
+  "P009": {
+    "id": "P009",
+    "name": "Recovered",
+    "signature": "Recovered(Z_[t:t+H], Profile)",
+    "definition": "Viable throughout the declared persistence horizon AND RecoveryCriteriaMet AND ReserveAdequate AND CompensationWithinSustainableBand AND BurdenAcceptable AND ResidualDeficitAcceptable AND ObligationsResolved AND Safety AND Robustness.",
+    "source_basis": "BCSO:0165; BCSO:0235; BCSO:0044; BCSO:0161; BCSO:0226; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P010": {
+    "id": "P010",
+    "name": "ApparentRecovery",
+    "signature": "ApparentRecovery(Z_t, Profile)",
+    "definition": "The visible manifestation or headline function has normalized, but Recovered(...) is FALSE or UNKNOWN because sustainability, reserve, burden, residual deficit, obligations, safety, or robustness criteria remain unmet or unresolved.",
+    "source_basis": "BCSO:0235; BCSO:0171; BCSO:0094; BCSO:0095; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P011": {
+    "id": "P011",
+    "name": "Recurrence",
+    "signature": "Recurrence(event, prior_state, H, Profile)",
+    "definition": "A defined dysfunction or failure reappears after a period meeting declared recovery/remission criteria within the profile-defined surveillance horizon.",
+    "source_basis": "BCSO:0162; BCSO:0209",
+    "runtime_crossref": "RT05; RT11"
+  },
+  "P012": {
+    "id": "P012",
+    "name": "MappingEntitled",
+    "signature": "MappingEntitled(mapping, use, Profile)",
+    "definition": "The mapping kind, TM level, validation vector, boundary conditions, evidence, counterexamples, governance state, and consequence class meet the minimum profile contract for the proposed use.",
+    "source_basis": "BCSO:0205; BCSO:0211; BCSO:0212; BCSO:0213; BCSO:0217; BCSO:0209",
+    "runtime_crossref": "RT03; RT05; RT09"
+  },
+  "P013": {
+    "id": "P013",
+    "name": "ReplayValid",
+    "signature": "ReplayValid(trace, tolerance)",
+    "definition": "Pinned versioned inputs, mappings, rules, policies, authorities, and deterministic adapters reproduce the material normative output within declared tolerance.",
+    "source_basis": "BCSO:0182; BCSO:0109; BCSO:0204; BCSO:0218; BCSO:0298",
+    "runtime_crossref": "RT12; RT14"
+  },
+  "P014": {
+    "id": "P014",
+    "name": "VersionClosed",
+    "signature": "VersionClosed(decision_context)",
+    "definition": "The ontology, profile, program, policy, model, adapter, evidence transformations, and dataset versions material to the decision are resolvable and reconstructable.",
+    "source_basis": "BCSO:0182; BCSO:0109; BCSO:0204; BCSO:0218; BCSO:0298",
+    "runtime_crossref": "RT03; RT06; RT12"
+  },
+  "P015": {
+    "id": "P015",
+    "name": "NoSilentSemanticLoss",
+    "signature": "NoSilentSemanticLoss(compilation)",
+    "definition": "A compiler or adapter may mark a construct preserved only when target semantics support it; weakened, external, or unsupported constructs must be declared and cannot silently inherit source authority.",
+    "source_basis": "BCSO:0205; BCSO:0214",
+    "runtime_crossref": "RT05; RT13; RT14"
+  },
+  "P016": {
+    "id": "P016",
+    "name": "SafeAbstentionRequired",
+    "signature": "SafeAbstentionRequired(Z_t, action, Profile)",
+    "definition": "A consequence-bearing action must abstain or escalate when required evidence, integrity, authority, monitoring, or mapping entitlement is UNKNOWN or insufficient and no explicit safe exception is defined.",
+    "source_basis": "BCSO:0174; BCSO:0181; BCSO:0183; BCSO:0209",
+    "runtime_crossref": "RT09; RT10; RT11"
+  },
+  "P017": {
+    "id": "P017",
+    "name": "ReassessmentRequired",
+    "signature": "ReassessmentRequired(response, window, Profile)",
+    "definition": "Nonresponse, adverse response, paradoxical response, response outside the expected temporal window, implementation failure, or material new evidence reopens the maintained differential according to profile rules.",
+    "source_basis": "BCSO:0150; BCSO:0114; BCSO:0437; BCSO:0115; BCSO:0132; BCSO:0147; BCSO:0227; BCSO:0209",
+    "runtime_crossref": "RT05; RT07; RT11"
+  },
+  "P018": {
+    "id": "P018",
+    "name": "MechanismMatched",
+    "signature": "MechanismMatched(intervention, hypothesis, Profile)",
+    "definition": "The intervention target and rationale are explicitly linked to a maintained mechanism or policy relation whose evidence and decision threshold (BCSO:0130) satisfy the profile; proxy improvement alone is insufficient.",
+    "source_basis": "BCSO:0133; BCSO:0114; BCSO:0130; BCSO:0139; BCSO:0140; BCSO:0209",
+    "runtime_crossref": "RT05; RT08; RT09"
+  }
+}

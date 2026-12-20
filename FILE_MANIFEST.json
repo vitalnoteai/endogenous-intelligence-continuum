@@ -1,12 +1,12 @@
 {
   "release": "1.1.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 902,
+  "file_count": 987,
   "files": [
     {
       "path": ".gitattributes",
-      "sha256": "1f713f7a69c9cf77ffde8d036bfe7911adbcefc749031d7becc7848d380d2cf1",
-      "bytes": 641
+      "sha256": "0fa652e976c2e2a80deb437ecacefe9cbcb6f39163b97e2d90473c61c9abaa16",
+      "bytes": 1103
     },
     {
       "path": ".gitignore",
@@ -4494,6 +4494,431 @@
       "bytes": 9171
     },
     {
+      "path": "07_Workspace/CONNECTIONS.md",
+      "sha256": "c307fd3907a103de53fad1615f1835f32b8131488144fbf1f4e8691cd7ab2912",
+      "bytes": 5683
+    },
+    {
+      "path": "07_Workspace/INTEGRATION.md",
+      "sha256": "d9515de021972d631f630ef1e94c62a7d63e13189ff61c36d1fbe6fa8a5b41b9",
+      "bytes": 7766
+    },
+    {
+      "path": "07_Workspace/LEARNING.md",
+      "sha256": "0d8355eb65c630653795b60822873a840763886fb162b34bbd24c7710fa65ef5",
+      "bytes": 11586
+    },
+    {
+      "path": "07_Workspace/README.md",
+      "sha256": "3e7d94f579face17c6fe01d4812b87f0e8489968fe60594559952b31e1cd1d0e",
+      "bytes": 5497
+    },
+    {
+      "path": "07_Workspace/brand/Discover.svg",
+      "sha256": "e334c960425009e7e13bd4fbf6725e43fc78e1f33167dae8d88188ba5821c44d",
+      "bytes": 247
+    },
+    {
+      "path": "07_Workspace/brand/Invent.svg",
+      "sha256": "737f891b56cbd3702312a610c0ebda69150182482b010534ff81ed52d59cb18a",
+      "bytes": 247
+    },
+    {
+      "path": "07_Workspace/brand/OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "bytes": 4377
+    },
+    {
+      "path": "07_Workspace/brand/Research.svg",
+      "sha256": "115c2f8e7a326b5279273db1d38fa21b1bcb05ebfc4e070a701b7b00950b755f",
+      "bytes": 244
+    },
+    {
+      "path": "07_Workspace/brand/SpaceGrotesk-OFL.txt",
+      "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+      "bytes": 4495
+    },
+    {
+      "path": "07_Workspace/brand/Validate.svg",
+      "sha256": "3cca0664b3e8bb6418e4074a5f9cce6f5cc94d13228e1d6a5690f63f46bef827",
+      "bytes": 235
+    },
+    {
+      "path": "07_Workspace/brand/eic-vector-cut.svg",
+      "sha256": "91a4cc9bab7ddc3dd86c06f77e183522b921688c5c1f726b171af9d95ba11004",
+      "bytes": 743
+    },
+    {
+      "path": "07_Workspace/brand/lucide-LICENSE.txt",
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+      "bytes": 3208
+    },
+    {
+      "path": "07_Workspace/brand/tokens.json",
+      "sha256": "6076ba846b8801e4825ee2dffe598af11aae9e09d6832b74aa8e80c18a155eb5",
+      "bytes": 832
+    },
+    {
+      "path": "07_Workspace/brand/vector.svg",
+      "sha256": "5815b26d902cbe7e10cec45420170d4b76b9b3809f5b769c75455858ac3d99e0",
+      "bytes": 496
+    },
+    {
+      "path": "07_Workspace/bridge/__init__.py",
+      "sha256": "863340a022b7516c8fe051bd2c08191acb84643c10dd21bd3f735fcafb2eda20",
+      "bytes": 86
+    },
+    {
+      "path": "07_Workspace/bridge/artifacts.py",
+      "sha256": "bea9631656b2a6371dc13064dcafdde4f33713d3e31d7013dc8625c85c1c1aec",
+      "bytes": 8749
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/__init__.py",
+      "sha256": "5667fb4516999978f60086d4f44afa50462670abc067b1b348443ce0b2402a21",
+      "bytes": 5430
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/control.py",
+      "sha256": "8bd2905ec266dccc7cf9374ec6f4197c5ab7ebcc1842b859292bc7c440611750",
+      "bytes": 1396
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/decisions.py",
+      "sha256": "e76750e2a9c77b6cac88cc71c46eccedeb69112512a197ef4bd0eb48f7f29163",
+      "bytes": 10224
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/development.py",
+      "sha256": "5844e1f2112b72d31738a7487faff5eb0610c58187f2a7f8c90324bb86d7a343",
+      "bytes": 4790
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/journal.py",
+      "sha256": "4b9956ec60196d90b60bfa6f7a31cd4e6f29c8270309c92cf9ca7615f5cdd8f1",
+      "bytes": 5634
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/learning.py",
+      "sha256": "99ed8999d69d12c7601cf9055ef8a9f5201979426377bf22506b7a40f9d91046",
+      "bytes": 13605
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/sources.py",
+      "sha256": "b1c14db8bcdcff74e3f1c532a0b45d9e11fab5627c3e7bfdd0e743a947a1c710",
+      "bytes": 6729
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/synthesis.py",
+      "sha256": "44177396218a5e3f342e4e0bdb921f7b28159103cc80813b21658d77a984951c",
+      "bytes": 7188
+    },
+    {
+      "path": "07_Workspace/bridge/contracts.py",
+      "sha256": "efd042612d3b47578669cb6a864bc8625f436c843d0ce246cb06f022c2b0569a",
+      "bytes": 818
+    },
+    {
+      "path": "07_Workspace/bridge/kit/connections.py",
+      "sha256": "8bd4b792712bc70c99afbb5f5fe67ec5d41ebf3477efbf8f9c87a14cf740c027",
+      "bytes": 9349
+    },
+    {
+      "path": "07_Workspace/bridge/kit/connectors.json",
+      "sha256": "cfd707635a0b4dbe634fabb981a26f83f03715da5fa8db3fbfc9a4087c4f64db",
+      "bytes": 9864
+    },
+    {
+      "path": "07_Workspace/bridge/kit/engine.py",
+      "sha256": "e6d445ed035041912aa7b030f231229c76e75ff1a852f0f9c1b385da1a151672",
+      "bytes": 33885
+    },
+    {
+      "path": "07_Workspace/bridge/kit/fixtures/integrity.json",
+      "sha256": "c61596b1bc5d834c1513b1b08d9e960e20fa9590f1124492239e357bcd6d5245",
+      "bytes": 188
+    },
+    {
+      "path": "07_Workspace/bridge/kit/fixtures/rc3-manifest.txt",
+      "sha256": "ed36d2c6d677f5cc623b5a14abe4cebb414de6e1bcf104d2282f4ccafab2b75e",
+      "bytes": 797
+    },
+    {
+      "path": "07_Workspace/bridge/kit/fixtures/rc3-subset.json",
+      "sha256": "ee487b5444e8a1173b9e130a953d39576ce0b32a55a0b7ecfa24eefef4640ccd",
+      "bytes": 16437
+    },
+    {
+      "path": "07_Workspace/bridge/kit/logic.py",
+      "sha256": "aa1e63696d4d1bbe04574ee5c649f619fadf15ba0e6ae629484177a8f0864793",
+      "bytes": 8642
+    },
+    {
+      "path": "07_Workspace/bridge/kit/operations.csv",
+      "sha256": "20ace0f491a363dd052d60ef0dfa405c499852cc36bb64adaea39911673547fe",
+      "bytes": 12841
+    },
+    {
+      "path": "07_Workspace/bridge/kit/runtime.py",
+      "sha256": "009eda9969907b4fece210bf57f6024b9081b8e6846d3004e8978f7221fd3487",
+      "bytes": 9993
+    },
+    {
+      "path": "07_Workspace/bridge/kit/state.sql",
+      "sha256": "c05994072d4649bcec63dbafc61f78b9dc0b484abf2a432d88f0b0433b62e464",
+      "bytes": 1405
+    },
+    {
+      "path": "07_Workspace/bridge/local.py",
+      "sha256": "d7feea22f27b7621fe997d1746a7b3d733d924299385447dc096b366053ffc30",
+      "bytes": 12307
+    },
+    {
+      "path": "07_Workspace/bridge/mcp_server.py",
+      "sha256": "4864f81742f5046afd35f996b65945a9c8b5a460080d318fbf114ce89f51151e",
+      "bytes": 2977
+    },
+    {
+      "path": "07_Workspace/bridge/media.py",
+      "sha256": "c7c0d6dfbc0e0c4eead7578621ac685f30cc0cae57af1fbaa8f1b7b3a3addf9b",
+      "bytes": 6609
+    },
+    {
+      "path": "07_Workspace/bridge/public.py",
+      "sha256": "e66753beeba9076e5603682d98ac6540bb580c6cec47e682dff7620ff2d1b0bb",
+      "bytes": 7098
+    },
+    {
+      "path": "07_Workspace/bridge/registry.py",
+      "sha256": "1cedf7e7e89e670116f7e306c7d45107c2b760479776278d43582f70bd0aab88",
+      "bytes": 2560
+    },
+    {
+      "path": "07_Workspace/bridge/research.py",
+      "sha256": "d89ced9381427109a3b97d81da34116503bca3d3ac7808727787d6a2feb4818b",
+      "bytes": 10256
+    },
+    {
+      "path": "07_Workspace/bridge/server.py",
+      "sha256": "a4ee4d1d1a5768018d954826e9831f164367edc3d76bf48f186ae8b84a39bdb2",
+      "bytes": 3974
+    },
+    {
+      "path": "07_Workspace/bridge/workflow.py",
+      "sha256": "eec0adcd04ce8d58940a3fc180d5b58085703d84ce9d78cf88653b351e41aa66",
+      "bytes": 5470
+    },
+    {
+      "path": "07_Workspace/live/index.html",
+      "sha256": "bed5a01732cf005b6ea06d238a08384da3dc92bd7ec3073526df69dd962ad81b",
+      "bytes": 1319
+    },
+    {
+      "path": "07_Workspace/live/learning.js",
+      "sha256": "0d396f420f32eb1513d42be8385c060ada641eb26b6fb61afc90af068bcc52f1",
+      "bytes": 4962
+    },
+    {
+      "path": "07_Workspace/live/live.css",
+      "sha256": "0cd08eb13ea764fbc7cd96d1f29fa4e514fb6a388f14c33748fd036ee1760feb",
+      "bytes": 3696
+    },
+    {
+      "path": "07_Workspace/live/live.js",
+      "sha256": "fa8c538841c9230fe8e888ad5b0cff70edeab80f075c2242c68bce15faa55245",
+      "bytes": 21956
+    },
+    {
+      "path": "07_Workspace/preview/demo/site.png",
+      "sha256": "0215d951a3e6d0a90097abe1bc219d160751156964fa194f8776adb8a685bc10",
+      "bytes": 2071665
+    },
+    {
+      "path": "07_Workspace/preview/demo/station.js",
+      "sha256": "c078c155892161ba3cf4150299ccf474f1d1a26ebde888e143d7a265645e6bb1",
+      "bytes": 7471
+    },
+    {
+      "path": "07_Workspace/preview/demo/workspace.js",
+      "sha256": "9ef2ab156867ec3b12d388220f84c2186bdd01a2c47af47e8ad648fbf1bfe8a8",
+      "bytes": 45921
+    },
+    {
+      "path": "07_Workspace/preview/fonts/inter-regular.ttf",
+      "sha256": "a414b48aa577ef2c62ebb135341ddeef33ee26a4f5dc9f787f93c1aab08ebb50",
+      "bytes": 342408
+    },
+    {
+      "path": "07_Workspace/preview/fonts/inter-semibold.ttf",
+      "sha256": "fbe825cbfc749317f57a1433d3905aa9d3f388732fd29b8e8a36f34845e3bc3e",
+      "bytes": 344072
+    },
+    {
+      "path": "07_Workspace/preview/fonts/space-grotesk.ttf",
+      "sha256": "8fb63865c6afd083723dc1775548306b7751f20397bebcb79646032c598c81b9",
+      "bytes": 86516
+    },
+    {
+      "path": "07_Workspace/preview/icons.js",
+      "sha256": "61c0dca4a29ca9aa1813339c028d39112f23c9096f2d3e4f4579ed1b54663f69",
+      "bytes": 24204
+    },
+    {
+      "path": "07_Workspace/preview/index.html",
+      "sha256": "1eb1d172a3031e5b643f3b2dab7f4f3873e74b944f5b8f5dfb2d0cb4aba8a3df",
+      "bytes": 1313
+    },
+    {
+      "path": "07_Workspace/preview/workspace.css",
+      "sha256": "bafd5c4874fd077645349cfcbdcf1ef734bbd37c54e2dab897473d79df5a7001",
+      "bytes": 25854
+    },
+    {
+      "path": "07_Workspace/reference/EIC-Reference.html",
+      "sha256": "67745235fcea7dcc69eb8fad207ab1b320f5c65bc3e3901ca2cd6630bd82e95a",
+      "bytes": 3882140
+    },
+    {
+      "path": "07_Workspace/requirements.txt",
+      "sha256": "7381f852354688d26c7e0a9c5871853be478759dadae0e086c7c065f26efc349",
+      "bytes": 75
+    },
+    {
+      "path": "07_Workspace/tests/interactions.py",
+      "sha256": "67cdb51544fdc503312eded30759a40d69155813723e8d07dcd8e0951896915b",
+      "bytes": 11912
+    },
+    {
+      "path": "07_Workspace/tests/practice_browser.py",
+      "sha256": "acbbaedc3ec9b69de45a5436e775636ac8dd6990421e70777e6dfd971c7d61b4",
+      "bytes": 4390
+    },
+    {
+      "path": "07_Workspace/tests/test_artifacts.py",
+      "sha256": "481b7d3d13f9807b690c9c5522ee76808e5c3a23f62eda85df437dfef0f35045",
+      "bytes": 2561
+    },
+    {
+      "path": "07_Workspace/tests/test_continuum.py",
+      "sha256": "a3e1805c7bb19ccf2c664013ca4ca93aba4a7b264e67f1ecec1d346251afbbe7",
+      "bytes": 11195
+    },
+    {
+      "path": "07_Workspace/tests/test_local.py",
+      "sha256": "dcd6957344fde0515d8d389bf5b2163c3b09824fd89b8716affa8623d871a4ea",
+      "bytes": 5190
+    },
+    {
+      "path": "07_Workspace/tests/test_mcp.py",
+      "sha256": "75edc92f5f3c3e86e865460206376715b0c773ca27357f28b82e8ce173a1a230",
+      "bytes": 2478
+    },
+    {
+      "path": "07_Workspace/tests/test_media.py",
+      "sha256": "3239bc47a2fe13c80e9ea9786073081e79ba5fb08c3dbd6cdc3b85ec864d12c8",
+      "bytes": 4409
+    },
+    {
+      "path": "07_Workspace/tests/test_public.py",
+      "sha256": "8a8797323d287af7e0211cf47f1a8adab4c5a29e79e8085faea51d99bcc68ca8",
+      "bytes": 1906
+    },
+    {
+      "path": "07_Workspace/tests/test_research.py",
+      "sha256": "ccb83d39d03b27341dc947305a98b5700755d25c2fda9821c1ddbf612f213692",
+      "bytes": 3530
+    },
+    {
+      "path": "07_Workspace/tests/test_workflow.py",
+      "sha256": "b9e7e5f04fe86e286e4740dc9a0b873654fe608d6224f63c87c2def9b1aca751",
+      "bytes": 4517
+    },
+    {
+      "path": "07_Workspace/tests/visual.py",
+      "sha256": "9fa227bc559df5657119959552dc5d186e835c1e38d342997b0950e388df91e3",
+      "bytes": 8834
+    },
+    {
+      "path": "07_Workspace/tests/workspace.py",
+      "sha256": "fde01e93823cc48b5aeaf158397c0994b0a46143162f9b0ec2b5708c5b795d44",
+      "bytes": 3319
+    },
+    {
+      "path": "07_Workspace/verification/1024x768-prompt.png",
+      "sha256": "9384aea230eda59f6bbeaef18919345a9362bb6348566a74191c8c597d5e0d03",
+      "bytes": 409933
+    },
+    {
+      "path": "07_Workspace/verification/1440x900-result.png",
+      "sha256": "cc22d736974cf874bd02b48ce5f21f0b9a130de790c1c1c9f328b0552cebdf21",
+      "bytes": 483446
+    },
+    {
+      "path": "07_Workspace/verification/320x690-validation.png",
+      "sha256": "64f6ce4171863ff17467bd06fe9a987522b8e8350095d9cd1f539dfb97e4e451",
+      "bytes": 79100
+    },
+    {
+      "path": "07_Workspace/verification/390x844-paused.png",
+      "sha256": "6567de09179c9ac1c4ac5b2d9a951783ae6eee618235e4b3f96aabb2a4317ab1",
+      "bytes": 95299
+    },
+    {
+      "path": "07_Workspace/verification/README.md",
+      "sha256": "75fac15bb453d940b3782bf33f74f13752b92b6b965cc28c609853e3d71700a8",
+      "bytes": 4724
+    },
+    {
+      "path": "07_Workspace/verification/challenge.py",
+      "sha256": "39a790465ea58cb8321d41f233a2557e74f3612661d473a447ffb25603909f09",
+      "bytes": 3969
+    },
+    {
+      "path": "07_Workspace/verification/comparisons.csv",
+      "sha256": "2511a7d214e35851c2df8a4879a32b384f09390768d2b420483e3f9779beb8f2",
+      "bytes": 15231
+    },
+    {
+      "path": "07_Workspace/verification/continuum/baseline.json",
+      "sha256": "7639a3e00273ffa636b987707f971b8e60c235cf5d04b1a27fc82bee01b1fa07",
+      "bytes": 3012
+    },
+    {
+      "path": "07_Workspace/verification/continuum/challenge.json",
+      "sha256": "45867d18211e986f16fabf01228325a1a0805928a450d30852864621003cf9c1",
+      "bytes": 57462
+    },
+    {
+      "path": "07_Workspace/verification/continuum/mechanisms.csv",
+      "sha256": "85419007a3fc420aabe5d3f48871ba6ee8e758e62b3901178d8ee000d2a840e6",
+      "bytes": 9896
+    },
+    {
+      "path": "07_Workspace/verification/continuum/practice-1440.png",
+      "sha256": "bfb148df9e0fd4f4b38a1f570474b9c81c8fffb44b4d8973c2094a73400b79e0",
+      "bytes": 253240
+    },
+    {
+      "path": "07_Workspace/verification/continuum/practice-390.png",
+      "sha256": "7a697c36f6b0f537b9702b59b2cf41877e82f8ed31b25d2ea0ab3d59d19f2902",
+      "bytes": 75642
+    },
+    {
+      "path": "07_Workspace/verification/continuum/strategy.json",
+      "sha256": "6bf47a77a7b8610d81736b06166cffa6c28c931aef597bc63a12c5dc4326d1ed",
+      "bytes": 10498
+    },
+    {
+      "path": "07_Workspace/verification/continuum/traceability.csv",
+      "sha256": "a22a6b19d33de6fa918c651474c5be68fef29caeb649547fab6287eef8c5c4ab",
+      "bytes": 78658
+    },
+    {
+      "path": "07_Workspace/verification/verify_package.py",
+      "sha256": "5b856aae9ba43c0e62baf467f6c666c15052674e4f1ae43b1de7c625e677d741",
+      "bytes": 5671
+    },
+    {
       "path": "CHANGELOG.md",
       "sha256": "58fa91caad2c7bee9484b58ce6a83b463b805d67231b2347558a960f8efff442",
       "bytes": 2088
@@ -4510,8 +4935,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "8cddbadc3d4eabca08eeb276eda0cd8794164c01f7c69983e7ce15a2311265ab",
-      "bytes": 8398
+      "sha256": "d93aa892fe6079b2bbbc91359243ffdb39cf61dce16999c1b2579d12b69e0c2b",
+      "bytes": 8842
     }
   ]
 }
