@@ -62,7 +62,17 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'reassessment') {
+  if (item.type === 'problem') {
+    result = '<h3>Service decisions</h3>' + table(item.rows_checked.map((r,i) => ({
+      revision:i+1, service:r.scope, result:r.result.status, cost:r.result.cost ?? '—',
+      checks:r.result.visits, retracted:r.result.invalidated.length,
+      current:item.retired.includes(r.result.id) ? 'No' : 'Yes'
+    }))) + item.rows_checked.map((row,i) => expandStudy('Revision ' + (i+1) + ' · ' + row.scope,
+      '<p>' + esc(row.do_nothing.reason) + '</p>' +
+      (row.chosen.trace ? table(row.chosen.trace) : '<p>' + esc(row.result.field || 'Infeasible') + '</p>') +
+      expandStudy('Supporting observations', table(Object.values(row.result.dependencies).map(id =>
+        item.graph[id].value))))).join('');
+  } else if (item.type === 'reassessment') {
     controls += next('Source rounds', 'inspect', item.method);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
     result = item.complete ? '<h3>Cost inversions</h3>' +

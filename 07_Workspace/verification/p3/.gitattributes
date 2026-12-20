@@ -1,0 +1,4 @@
+author/** -text whitespace=cr-at-eol
+review/** -text whitespace=cr-at-eol
+commitment.json -text whitespace=cr-at-eol
+results/** -text whitespace=cr-at-eol

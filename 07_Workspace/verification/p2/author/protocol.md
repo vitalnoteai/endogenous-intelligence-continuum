@@ -1,0 +1,9 @@
+# P2 synthetic intervention set
+
+This draw contains 12 groups per service with four records per group. The closed service-1 schema and original independent P1 author are unchanged. A single fresh synthetic entropy record determines the ordered program seeds. Select the first eligible draw at each slot and retain the rejection log. Exclude duplicates under the public workload family comparison against training, public control, both retired P1 exams and the current draw. No candidate or policy is consulted.
+
+Each base and tightened workload shares the same arrivals, demand, rates and other quantities apart from the public tightening operation. Each must retain at least four feasible plans. Require a strictly higher exact minimum cost under tightening according to the original exhaustive public judge. Thus every base-optimal plan must either fail feasibility or incur additional cost if applied without revision. This is a deliberate intervention-enriched sample. It does not estimate how often tightening has an effect in an unselected population. The unchanged-state control is intended to use exactly the same base state and plan.
+
+There are 36 matched interventions, 36 separate lower-bound impossible cases, and 36 separate missing-measurement cases. Only a missing record carries a measurement. Operating units are the frozen service-1 units. Keep all 144 rows in original order. No extra intervention field, reference plan or optimal cost is included in the worker-facing task schema.
+
+The trusted gate owns measurements and group metadata. A one-use blind trial is permitted after the candidate and decision rules are frozen. The custodian authorizes no deployment or subsequent blind use of these cases after exposure. This is a local AI engineering exercise on shared infrastructure.
