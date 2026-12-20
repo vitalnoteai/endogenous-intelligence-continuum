@@ -41,6 +41,20 @@ def exercise(browser, origin, project, width):
     expect(panel).to_contain_text("Procedure traces")
     panel.get_by_role("button", name="Study", exact=True).click()
     expect(panel).to_contain_text("Evidence log")
+    if width == 1440:
+        page.locator('#ribbon [data-value="Invent"]').click()
+        assert page.locator("#field-project").input_value() == project
+        page.locator("#field-rounds").fill("1")
+        page.locator("#submit").click()
+        expect(panel.locator('.choiceCard[data-action="inspect"]')).to_have_count(1, timeout=30000)
+        panel.locator('.choiceCard[data-action="inspect"]').click()
+        expect(panel).to_contain_text("Reasoning at the time of the trial")
+        panel.get_by_role("button", name="Review procedure").click()
+        expect(panel.locator("[data-action=replayDomain]")).to_have_count(30)
+    page.goto("about:blank")
+    page.goto(origin + "/#memory/" + project + "/" + replay["method"])
+    expect(panel.locator("[data-action=replayDomain]")).to_have_count(30)
+    assert page.locator("#field-project").input_value() == project
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors, errors
     page.close()

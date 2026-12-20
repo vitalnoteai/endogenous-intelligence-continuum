@@ -21,6 +21,12 @@ EIC constructs executable procedures for answering questions about collections a
 
 Each procedure returns a set. A panel-wide flag returns the entire set when true and an empty set when false. All four folds must agree to report a new prediction. Agreement is fallible. Replaying a recorded domain or reopening the same study adds no new validation evidence.
 
+## Review EIC's own learning
+
+Run **Invent → Autonomous practice** or **Learn from observations** in the same project as an active 30-domain study. EIC [applies the learned procedures](bridge/continuum/reflection.py) to compare the new numeric trial with its prior on match count, mean error and worst error. Open a numeric trial in **Project memory** to inspect the review.
+
+When two search orders compete, the review also compares training error and search work, measured as visits plus projections. A faster search can still lose accuracy. Any loss, disagreement or absence of a gain blocks priority in the next trial. The existing numeric checks still determine whether a method qualifies. A trial that actually uses a reviewed search preference records the study as a dependency. Withdrawing the study withdraws such dependent trials. A review displayed alongside independently obtained measurements remains a historical annotation.
+
 ## Teach an unrelated task
 
 Use a new project. In **Reason across 30 domains**, attach [routes.json](examples/routes.json) under **Optional teaching examples**. Run the skill, choose **Try a new case**, and attach [junction.json](examples/junction.json). The second case has a fork and a cycle. The learned procedure predicted `park` and `gate` in the local test. Neither file is loaded by the recorded study.

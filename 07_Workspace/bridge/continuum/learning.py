@@ -9,7 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from ..kit.engine import digest, js, need, op
-from . import control, synthesis as language
+from . import control, reflection, synthesis as language
 
 WORKER = Path(language.__file__)
 DEFAULT = list(language.OPS)
@@ -45,7 +45,14 @@ def strategy(system, width):
         if decision and report["program"]["width"] == width:
             if decision["decision"] == "prefer learned order" and all(
                     system.record(key, history=True)[0]["valid"] for key in decision["sources"]):
-                return decision["order"], decision["fragments"], True, [report["run"], *decision["sources"]]
+                review = report.get("review")
+                study = reflection.active_study(system)
+                if (review and review["method"]) != (study and study["run"]):
+                    break  # Repeat the paired assessment under the current reviewer.
+                parents = [report["run"], *decision["sources"]]
+                if study:
+                    parents.append(study["run"])
+                return decision["order"], decision["fragments"], True, list(dict.fromkeys(parents))
             break
     library = [r for r in system.library() if r["program"]["width"] == width]
     codes = [code for r in library for _, code in r["program"]["terms"] if len(code) > 1]
@@ -109,6 +116,10 @@ def audit(program, x):
         values.append(multiplier * evaluate(tokens))
         need(next(tokens, None) is None, "Unconsumed graph.")
     prediction = program["bias"] + math.fsum(values)
+    for op, edge in program.get("readout", ()):
+        need(op in ("min", "max"), "Invalid output transformation.")
+        if (op == "min" and prediction > edge) or (op == "max" and prediction < edge):
+            prediction = edge
     need(prediction == language.predict(program, x), "Independent interpreter mismatch.")
     return prediction
 
@@ -241,13 +252,19 @@ def acquire(system, schema, points, measure, source, limits, probes, selection=N
                   revision_source=revision, observations=len(rows),
                   probes=acquired, attempts=attempts, comparison=comparison, score=score,
                   baseline=baseline, training_error=language.loss(program, rows),
+                  observed_span=max(y for _, y in withheld) - min(y for _, y in withheld),
                   question=question, context_pages=len(pages), selection=selection,
                   envelope=[[min(c), max(c)] for c in zip(*(x for x, y in rows + withheld))])
+    review = reflection.review(system, baseline, score, comparison)
+    if review:
+        result["review"] = review
     system.event("evaluation", rows=[dict(id=i, x=x, y=y) for i, (x, y) in zip(test, withheld)],
                  score=score, baseline=baseline)
     # Results refer to every method that contributed to the proposed graph.
     # A certificate for a rejected graph never confers execution rights.
     parents = ([prior["run"] if prior else revision] if reuse else influences if guided else [])
+    if selection and selection.get("pilot"):
+        parents = [*parents, selection["pilot"]]
     with system.commit(result, parents) as q:
         control.checkpoint("Saving the evidence")
         system.claim(scope, points)

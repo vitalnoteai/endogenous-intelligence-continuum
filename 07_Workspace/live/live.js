@@ -33,7 +33,8 @@ const ib = (action, label, symbol) =>
 const historyRuns = [];
 let skills = [],
   selected,
-  category = 'Research',
+  category = 'Invent',
+  currentProject = 'local',
   record = null,
   tab = 'Skills',
   pending,
@@ -141,6 +142,7 @@ function choose(skill, previous) {
     ${fields(skill)}
     <div class="between split">${btn('context', 'Context', 'Layers', 'tiny')}<button class="primary" id="submit" type="submit">${icon('Send', 16)}Run skill</button></div></form>
     <div class="reply" aria-live="polite"><h2 class="assistant-brand">${mark}</h2><div id="response"></div></div>`;
+  if (skill.persistent && el('field-project')) el('field-project').value = currentProject;
   if (record)
     for (const [key, val] of Object.entries(record.args)) {
       const input = el('field-' + key);
@@ -361,6 +363,8 @@ async function prepare(event) {
   }
 }
 async function run(args) {
+  if (selected.persistent && /^[A-Za-z0-9_-]{1,48}$/.test(args.project || ''))
+    currentProject = args.project;
   const controller = new AbortController();
   pending = controller;
   record = null;
@@ -439,8 +443,8 @@ document.addEventListener('click', (event) => {
       break;
     case 'new':
       if (pending) return;
-      category = 'Research';
-      choose(skills[0]);
+      category = 'Invent';
+      choose(skills.find((s) => s.name === 'eic.develop'));
       break;
     case 'category':
       if (pending) return;
@@ -548,11 +552,21 @@ document.addEventListener('keydown', (event) => {
     output();
   }
 });
+function openMemory() {
+  const path = /^#memory\/([A-Za-z0-9_-]{1,48})(?:\/([a-f0-9]{32}))?$/.exec(location.hash);
+  if (!path || pending || !skills.length) return false;
+  currentProject = path[1];
+  choose(skills.find((s) => s.name === 'eic.memory'));
+  el('field-run').value = path[2] || '';
+  el('inputs').requestSubmit();
+  return true;
+}
+window.addEventListener('hashchange', openMemory);
 fetch('/api/skills')
   .then((r) => r.json())
   .then((catalog) => {
     skills = catalog;
-    choose(skills[0]);
+    if (!openMemory()) choose(skills.find((s) => s.name === 'eic.develop'));
   })
   .catch(() => {
     el('thread').textContent =

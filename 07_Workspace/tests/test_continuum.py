@@ -165,8 +165,24 @@ class ContinuumTests(unittest.TestCase):
         response = client.post("/api/skills/eic.develop", json={"rounds": 1})
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["result"]["data"]["state"], "budget reached")
-        self.assertEqual(call("develop")["remaining"], [])
-        self.assertEqual(call("develop")["rows"], [])
+        practice = response.json()["result"]["data"]
+        self.assertFalse(practice["study"]["recalled"])
+        self.assertEqual(practice["study"]["domains"], 30)
+        self.assertEqual(practice["rows"][0]["review"]["method"], practice["study"]["run"])
+        self.assertEqual(len(practice["remaining"]), 6)
+        self.assertGreater(practice["pilot"]["probes"], 0)
+        self.assertFalse(practice["reused_pilot"])
+        follow = call("develop", objectives="available,closing_wear")
+        self.assertTrue(follow["study"]["recalled"])
+        self.assertTrue(follow["reused_pilot"])
+        self.assertEqual(follow["remaining"], [])
+        self.assertEqual(call("develop", objectives="available,closing_wear")["rows"], [])
+        call("revise", method=practice["study"]["run"])
+        self.assertEqual(call("develop", rounds=1)["study"]["state"], "withdrawn")
+        constant = call("develop", settings='{"source":[0.1,1],"wear":[0,1]}', objectives="release")
+        self.assertEqual(constant["constant"], ["release"])
+        self.assertEqual(constant["state"], "awaiting variation")
+        self.assertIsNone(constant["pilot"])
         steps = '[{"skill":"eic.memory","arguments":{}}]'
         with self.assertRaises(ValueError):
             execute("workflow.run", {"steps":steps})
@@ -199,6 +215,21 @@ class ContinuumTests(unittest.TestCase):
             outcome = call("outcome", forecast=record["run"], observed=20)
         self.assertEqual(outcome["replacement"]["state"], "search failed")
         self.assertFalse(call("memory", run=method["run"])["active"])
+
+    def test_discovers_output_limits_from_data_and_rechecks_both_edges(self):
+        for seed, (lo, hi) in enumerate([(-3.41, 4.72), (-1.875, 3.08)]):
+            def target(x, y):
+                return min(hi, max(lo, -2.31 * x + 0.77 * y + 0.12))
+            project = f"limits-{seed}"
+            trained = call("learn", project=project, csv_text=sample(target, seed, n=192), budget=250)
+            self.assertEqual(trained["state"], "trial")
+            self.assertEqual(dict(trained["program"]["readout"]), {"min": hi, "max": lo})
+            self.assertTrue(all(t["visits"] <= 250 for t in trained["attempts"]))
+            for a, b in ((1.33, 2.11), (-4.2, 0.18), (3.9, 2.3)):
+                self.assertAlmostEqual(learning.audit(trained["program"], [a, b]), target(a, b))
+            repeat = call("learn", project=project, csv_text=sample(target, seed + 201, n=192))
+            self.assertEqual(repeat["route"], "reuse")
+            self.assertEqual(repeat["score"]["matches"], repeat["score"]["n"])
 
     def test_energy_and_power_separate(self):
         rows = "hour,load_W\n" + "\n".join(f"{i},500" for i in range(24))

@@ -41,7 +41,7 @@ Public sources receive only their own request parameters. Provider results are e
 - Each completed call returns its ID, skill, destination, UTC timestamp, duration, input and result hashes, summary, data, sources and limitations. These hashes support comparison. They provide no independent authenticity guarantee.
 - To add a skill, define a bounded `Inputs` model and a handler returning `Result` using [contracts.py](bridge/contracts.py). Register the module's `SKILLS` list in [registry.py](bridge/registry.py), add tests, then restart. The current form renderer supports flat strings, enums, dates, numbers and file inputs. Treat credentials, write actions and external authorization separately before adding any service with side effects.
 
-Project memory persists outside the checkout. Use non-sensitive inputs. External writes, authenticated multiuser workspaces and production deployment remain open. See the [architecture review](INTEGRATION.md).
+Project memory persists outside the checkout. A tab remembers the last project used for learning. Open `http://127.0.0.1:8714/#memory/PROJECT` for its recent records, or append `/RUN` with a 32-character run ID. These links only open existing observations on the same computer. Use non-sensitive inputs. External writes, authenticated multiuser workspaces and production deployment remain open. See the [architecture review](INTEGRATION.md).
 
 ## Verification
 

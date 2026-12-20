@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from bridge.continuum import control
+from bridge.continuum import control, reflection
 from bridge.continuum.journal import Journal
 from bridge.continuum.reasoning import engine, infer_new
 from bridge.continuum.reasoning.collection import collection
@@ -191,6 +191,37 @@ class ReasoningTests(unittest.TestCase):
             result = call("infer", project=project, method=report["run"], case=json.dumps(unseen))
             self.assertEqual(result["results"]["blocker"]["members"], ["part32"])
             self.assertGreater(max(step["rounds"] for step in result["results"]["blocker"]["trace"]), 30)
+
+    def test_review_uses_the_study_and_vetoes_faster_but_less_accurate_search(self):
+        project = "practice"
+        study = call("reason", project=project)
+        with closing(Journal(project)) as journal:
+            journal.begin("review-test")
+            default = dict(matches=12, max_error=0, mean_error=0, train_error=0, visits=11, projections=3)
+            alternative = dict(default, mean_error=0.002, max_error=0.003, visits=3)
+            decision = dict(learned=alternative, unguided=default, decision="prefer learned order")
+            review = reflection.review(journal, default, alternative, decision)
+            self.assertTrue(review["strategy"]["tradeoff"])
+            self.assertTrue(review["veto"])
+            self.assertEqual(decision["decision"], "restore default")
+            self.assertEqual(review["strategy"]["gains"], ["search_work"])
+        trials = []
+        for seed in range(3):
+            rng = random.Random(seed)
+            data = [f"p,q,result{seed}"]
+            for _ in range(48):
+                x, y = rng.uniform(-4, 4), rng.uniform(-4, 4)
+                data.append(f"{x},{y},{x*y*3+1}")
+            trial = call("learn", project=project, csv_text="\n".join(data), probes=0)
+            self.assertEqual(trial["review"]["method"], study["run"])
+            trials.append(trial)
+        self.assertEqual(trials[1]["comparison"]["decision"], "prefer learned order")
+        self.assertTrue(trials[2]["comparison"]["used_history"])
+        parents = call("memory", project=project, run=trials[2]["run"])["dependencies"]
+        self.assertIn(study["run"], parents)
+        removal = call("revise", project=project, method=study["run"])
+        self.assertIn(trials[2]["run"], removal["withdrawn"])
+        self.assertNotIn(trials[0]["run"], removal["withdrawn"])
 
     def test_isomorphic_overlap_invalid_data_and_cancellation(self):
         data = batch()

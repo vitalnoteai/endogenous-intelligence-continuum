@@ -18,11 +18,14 @@ async function monitorPractice(controller) {
 }
 function fields(skill) {
   const options = ['budget', 'depth', 'probes', 'tolerance'];
-  let main = '', limits = '';
+  let main = '', limits = '', instrument = '';
   for (const [name, info] of Object.entries(skill.inputSchema.properties)) {
-    if (skill.persistent && options.includes(name)) limits += field(name, info);
+    if (skill.name === 'eic.develop' && ['domain', 'objectives', 'settings'].includes(name))
+      instrument += field(name, info);
+    else if (skill.persistent && options.includes(name)) limits += field(name, info);
     else main += field(name, info);
   }
+  if (instrument) main += expandStudy('Simulator and objectives', instrument);
   return main + (limits ? '<details class="limits"><summary>Search limits and tolerance</summary>' + limits + '</details>' : '');
 }
 
@@ -32,6 +35,18 @@ function learningPanel(data, summary) {
   const next = (label, action, value = '') => btn(action, label, '', 'stroke tiny', value);
   const memory = next('Project memory', 'inspect');
   if (data.rows) {
+    const study = data.study?.run ? '<h3>Reasoning across ' + data.study.domains + ' domains</h3>' +
+      table([{stage: 'First attempt', matched: data.study.score.initial_matches, tested: data.study.score.n},
+             {stage: 'After feedback', matched: data.study.score.matches, tested: data.study.score.n}]) +
+      '<div class="nextSteps">' + next('Inspect domain study', 'inspect', data.study.run) + memory + '</div>' +
+      '<h3>Simulator trials</h3>' + (data.remaining.length ?
+        '<p class="hint">Awaiting a fresh pass · ' + esc(data.remaining.join(', ')) + '</p>' : '') : '';
+    const pilot = data.pilot ? expandStudy((data.reused_pilot ? 'Reused' : 'Selected') +
+      ' ranges from ' + data.pilot.probes.toLocaleString() + ' simulator probes',
+      table(Object.entries(data.pilot.choices).map(([measurement, test]) =>
+        ({measurement, settings: test.settings, distinct_values: test.rank[3]})))) : '';
+    const flat = data.constant?.length ? '<p>Constant within tolerance. Try different ranges for ' +
+      esc(data.constant.join(', ')) + '.</p>' : '';
     const cards = data.rows.map((row) => {
       const desc = row.kind ? new Date(row.stamp).toLocaleString() : row.matches + '/' + row.tested + ' within tolerance · ' + row.visits + ' visits';
       return '<button class="choiceCard" data-action="inspect" data-value="' + esc(row.run) +
@@ -39,7 +54,8 @@ function learningPanel(data, summary) {
         esc(row.route || row.kind) + '</b><small>' + esc(desc) + '</small></span><span class="mint">' +
         esc(row.state || 'recorded') + '</span>' + icon('ChevronRight', 15) + '</button>';
     });
-    return header + '<div class="catalog">' + cards.join('') + '</div>' + (data.remaining ? memory : '');
+    return header + study + pilot + flat + '<div class="catalog">' + cards.join('') + '</div>' +
+      (data.remaining && !study ? memory : '');
   }
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
@@ -69,6 +85,14 @@ function learningPanel(data, summary) {
       }) + '<h3>Observed ranges</h3>' + table(item.schema.features.map((name, i) => ({
         input: name, low: item.envelope[i][0], high: item.envelope[i][1],
       })));
+    if (item.review) {
+      const review = item.review;
+      controls += next('Review procedure', 'inspect', review.method);
+      const findings = [{comparison: 'Candidate vs prior', ...review.prediction}];
+      if (review.strategy) findings.push({comparison: 'Learned vs default search', ...review.strategy});
+      result += '<h3>Reasoning at the time of the trial</h3>' + table(findings);
+      if (review.veto) result += '<p>The review blocked search priority for the next trial.</p>';
+    }
   } else {
     if (item.selected && (!data.metadata || data.metadata.valid)) controls += next('Record outcome', 'measure', item.run);
     result = facts(item);

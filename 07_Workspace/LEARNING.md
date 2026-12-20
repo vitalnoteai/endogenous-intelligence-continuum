@@ -2,17 +2,39 @@
 
 For reasoning over sets, observations and relationships, open **Discover** and follow the [30-domain study](REASONING.md). Both learning paths share project memory, withdrawal, local controls and the skill registry.
 
+An active study in the same project [reviews numeric trials](REASONING.md#review-eics-own-learning). It can block priority for a search order that sacrifices accuracy to reduce work. Numeric promotion still requires the original validation checks.
+
 Open the [workspace](http://127.0.0.1:8714/) and choose **Invent → Autonomous practice → Run skill**. See [startup and client configuration](CONNECTIONS.md) if the server is stopped. No model key or network access is needed for learning.
 
 ## Follow a method through the system
 
-1. Choose a project name. The default practice session uses the repository's D02 service simulator. It varies two inputs, tries two measurements and allows four rounds. You can change the profiles, range, objectives, tolerance and search limits. A second run in the same project resumes from eligible experience. When all requested methods have passed a fresh recheck, the system stays idle.
+1. Choose a project name and run **Autonomous practice**. EIC first learns or reopens the procedures from all 30 recorded domains. A withdrawn study stays withdrawn. Fresh trials then use the D02 service simulator by default. The learner prioritizes all six available measurements and allows 16 simulator trials after a pilot. Expand **Simulator and objectives** to change the profile, ranges or measurement list. A second run resumes from eligible experience. A fresh check needs both accuracy and variation above tolerance. After all requested methods pass, the system stays idle.
 2. Open a trial to inspect its equation, prior and candidate errors, observed ranges and event log. **Project memory** survives a browser refresh or server restart. A learning run ID identifies its method. The outer HTTP receipt has a separate ID.
 3. Select a current trial and **Apply method**. The form starts at each input's midpoint. Edit the inputs and optionally supply named changes, their costs, harm limits, capacity, protected reserve and incumbent. An empty object requests a forecast alone. EIC maximizes the predicted response over all feasible subsets, including doing nothing. It excludes combinations outside observed input ranges. The planner accepts at most twelve *offered* changes and has no two-action limit. No external actions are issued.
 4. **Record outcome** links a later measurement to the selected inputs and prediction. A miss outside tolerance retires the method and dependent results. A new program can be built in shadow from exploration data and the new reading. A fresh, disjoint batch must pass before it can be used. Duplicate readings preserve the first receipt. Conflicting readings create a dispute. For an incorrect training fact, use **Revise evidence**, select **correct** and supply the zero-based sample ID and value. **Withdraw** retires the evidence without fitting a correction.
 5. **Stop learning** requests a stop at the next checkpoint. The current isolated search can finish before the stop takes effect. Previously committed trials remain in memory. The ordinary **Stop waiting** button on other skills only dismisses the client request.
 
 [Desktop practice result](verification/continuum/practice-1440.png) · [Phone result](verification/continuum/practice-390.png) · [Skill catalog](http://127.0.0.1:8714/api/skills)
+
+## Choosing experiments
+
+With **Settings** blank, EIC runs a [local pilot](bridge/continuum/design.py) to find simulator inputs that produce observable variation. It varies every pair of the five controls at three levels over eleven intervals within 0–1, keeping the other three at each combination of 0, 0.5 and 1. Shared measurements reduce 2,970 grids to 11,308 distinct simulator calls per profile. The pilot is separate from the simulator trial limit.
+
+Each objective gets its own grid. The ranking favors changes along both axes, a larger minimum change relative to the observed spread, more distinct outputs and wider intervals. The ledger records each winning grid, its measurements and a digest of all probes. The same project can reuse the design with the same instrument. Pilot observations do not enter the fit or its test. EIC draws new continuous inputs inside the selected ranges. These local checks do not establish accuracy outside those ranges.
+
+To bypass the pilot, supply explicit settings such as `{"source":[0.1,1],"wear":[0,1]}`. An output that stays constant on a fresh recheck is listed separately. Change the input ranges to investigate it. The linked screenshots show an explicit two-objective run.
+
+## Reproduce the integrated run
+
+From `07_Workspace`, run `python -B verification/practice.py` in the workspace environment. The [replay](verification/practice.py) supplies the [saved sampling seeds](verification/continuum/practice.json) to the simulator in temporary project memory. It verifies the regenerated ranges, measurement digests, methods, reviews, variation and scores. A second call with unchanged inputs must perform no new trials.
+
+| Simulator | Pilot probes | Construction trials | Fresh rechecks with varying outputs | Withheld predictions on rechecks |
+| --- | ---: | ---: | ---: | ---: |
+| D02 service | 11,308 | 6 | 6 | 84 / 84 |
+| D03 grid | 11,308 | 6 | 6 | 84 / 84 |
+| D04 water | 11,308 | 6 | 6 | 84 / 84 |
+
+The 36 trials used one active reasoning study. The search fitted each measurement within its selected ranges. No paired search-order comparison occurred in these runs. The [review test](tests/test_reasoning.py) separately exercises priority, veto and withdrawal. The profiles share an implementation. They provide three simulator settings and no independent field replications.
 
 ## Supply a new problem
 
@@ -44,7 +66,9 @@ For a single simulator trial use `eic.experiment`. For a CSV use `eic.learn`. Th
 | Search policy | Equal final observation sets and equal per-search visit limits | Operator frequency and retained fragments propose a new order. A shadow comparison can earn priority on later tasks. Regression or a tie restores the default. A losing primary submission cannot use the shadow score to switch answers. |
 | Continuity | [SQLite journal](bridge/continuum/journal.py) and [decision code](bridge/continuum/decisions.py) | Reuse, delayed errors, dependencies, dispute, withdrawal and replacement. A stale completion cannot overwrite a newer project commit. |
 
-The solver uses bounded data expressions. It cannot write application code, modify the evaluator, grant itself authority or train foundation-model weights. Feature depth limits one feature, while the budget limits visits per search. Up to six features can be combined. The ledger meters repeated attempts, projections and search time separately. A complete practice session may run multiple searches per round and up to eight rounds per request. There is no unattended daemon.
+The solver uses bounded data expressions. It cannot write application code, modify the evaluator, grant itself authority or train foundation-model weights. Feature depth limits one feature, while the budget limits visits per search. Up to six features can be combined. A repeated minimum or maximum can suggest a limit on the output. EIC estimates that bound from discovery cases, fits the remaining observations and compares the resulting program against an ordinary fit on all development cases. Both searches share the visit budget. A failed objective receives a larger measurement pool on its next attempt.
+
+The ledger meters repeated attempts, projections and search time separately. A practice session may run multiple searches per round and up to 24 simulator trials per request. There is no unattended daemon.
 
 The learner gets an initial subset, then optional additional measurements from a separate pool. A quarter of inputs, rounded down, are withheld. Time series reserve the last quarter. Other tasks partition by a digest of inputs only. The controller seals the graph and forecasts before scoring. It checks all measured training and withheld errors against the tolerance, reinterprets the graph independently and checks consistent results under reversed column order. A trial is local evidence. A good fit does not establish causation, safe extrapolation or accuracy on another population.
 

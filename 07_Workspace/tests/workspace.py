@@ -13,6 +13,8 @@ def check(page, live):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(20000)
     page.goto(ORIGIN)
+    expect(page.locator("h1")).to_have_text("Autonomous practice")
+    page.locator('#ribbon [data-value="Research"]').click()
     page.locator("#field-query").fill("coastal erosion satellite imagery")
     page.locator("#submit").click()
     expect(page.get_by_role("dialog")).to_contain_text("api.crossref.org")

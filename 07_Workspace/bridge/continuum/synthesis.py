@@ -36,6 +36,10 @@ def predict(program, x):
         weight * feature(code, x) for weight, code in program["terms"])
     if not math.isfinite(value):
         raise ValueError("Forecast outside the numerical envelope.")
+    for name, limit in program.get("readout", ()):
+        if name not in ("min", "max") or not math.isfinite(limit):
+            raise ValueError("Unknown output transformation.")
+        value = OPS[name](value, limit)
     return value
 
 
@@ -72,6 +76,33 @@ def subtract(a, b, scale):
 
 
 def fit(rows, budget, depth, tolerance, order, macros):
+    """Propose a second fit when repeated observations suggest censored outputs.
+
+    Estimate candidate limits from discovery data only. A repeated extremum
+    might be a coincidence, so test all proposed transformations on *all*
+    discovery rows and charge both searches to the same visit budget.
+    """
+    values = [y for _, y in rows]
+    readout = [(op, extremum) for op, extremum in (("max", min(values)), ("min", max(values)))
+               if values.count(extremum) >= 3]
+    usable = [(x, y) for x, y in rows if all(y != edge for _, edge in readout)]
+    if (not readout or depth < len(readout) or len(usable) < max(6, len(rows[0][0]) + 2)
+            or budget < 2 * (len(readout) + len(rows[0][0]))):
+        return regress(rows, budget, depth, tolerance, order, macros)
+    regional = regress(usable, budget // 2 - len(readout), depth - len(readout), tolerance, order, macros)
+    regional["program"] = dict(regional["program"], readout=readout)
+    regional["visits"] += len(readout)
+    regional["train_error"] = loss(regional["program"], rows)
+    plain = regress(rows, budget - regional["visits"], depth, tolerance, order, macros)
+    best, other = sorted([plain, regional], key=lambda r: (r["train_error"] > tolerance, r["train_error"]))
+    return dict(program=best["program"], train_error=best["train_error"],
+                visits=plain["visits"] + regional["visits"],
+                projections=plain["projections"] + regional["projections"],
+                unique=plain["unique"] + regional["unique"],
+                rivals=[other["program"], *best["rivals"][:2]])
+
+
+def regress(rows, budget, depth, tolerance, order, macros):
     """Induce quantities, fit an affine readout, then combine residual predictors.
 
     A modified Gram-Schmidt basis represents each selected column in terms

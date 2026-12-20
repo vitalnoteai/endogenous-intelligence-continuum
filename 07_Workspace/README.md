@@ -2,7 +2,7 @@
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The working interface runs 27 registered skills through the local server. Open **Discover → Reason across 30 domains** to [develop and test reasoning procedures](REASONING.md) or **Invent → Autonomous practice** to start [numeric simulator experiments](LEARNING.md). Inspect committed trials in **Project memory**. The two offline files below preserve the initial appearance and example behavior for comparison.
+The working interface runs 27 registered skills through the local server. **Autonomous practice** opens by default. Run it to [learn procedures across 30 recorded domains](REASONING.md) and [use them to review fresh simulator trials](LEARNING.md). Open **Discover** to teach an unrelated task or inspect a particular domain. Inspect committed trials in **Project memory**.
 
 **Approved visual and interaction reference** · [Original handoff](reference/EIC-Reference.html) · [Interactive preview](preview/index.html) · [Verification](verification/README.md) · [Integration review](INTEGRATION.md)
 

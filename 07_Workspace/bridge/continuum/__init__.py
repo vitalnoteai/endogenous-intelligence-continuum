@@ -22,7 +22,8 @@ def memory(args):
                 record["formula"] = describe(stored["program"], stored["schema"]["features"])
             if "program" in stored or stored.get("type") == "reasoning":
                 record["active"] = s.active(stored["scope"]) == stored
-            return Result(summary=f"Recorded {record['metadata']['kind']} with {len(record['events'])} events.",
+            heading = stored.get("target") or stored.get("schema", {}).get("target") or record["metadata"]["kind"]
+            return Result(summary=f"{heading} · {len(record['events'])} recorded events.",
                           data=record, sources=[args.run], limitations=["Historical records include withdrawn claims."])
         rows = [dict(row) for row in s.db.db.execute("""
             SELECT e.run,kind,stamp,
@@ -47,7 +48,10 @@ def describe(program, names):
                 parts.append(f"{tok}({a}, {b})" if tok in ("min", "max") else f"({a} {tok} {b})")
         return parts[0]
     parts = [f"{v:.8g} × {pretty(c)}" for v, c in program["terms"]]
-    return " + ".join(parts + [f"{program['bias']:.8g}"]).replace("+ -", "− ")
+    value = " + ".join(parts + [f"{program['bias']:.8g}"]).replace("+ -", "− ")
+    for op, edge in program.get("readout", ()):
+        value = f"{op}({value}, {edge:.8g})"
+    return value
 
 
 def learn(args):
@@ -70,8 +74,8 @@ def learn(args):
 
 SKILLS = [
     *reasoning.SKILLS,
-    Skill("eic.develop", "Autonomous practice", "Choose an objective, test new methods and revisit them "
-          "on fresh inputs. Stop at the round limit or when all objectives pass.",
+    Skill("eic.develop", "Autonomous practice", "Learn and test procedures across 30 recorded domains, "
+          "then use them to review search methods during fresh simulator trials.",
           ["Invent", "Discover", "Automate"], development.Practice, development.practice, persistent=True),
     Skill("eic.experiment", "Run a learning experiment", "Let EIC choose measurements in a repository simulator, "
           "construct a method and test it against withheld measurements. Saves locally.",
