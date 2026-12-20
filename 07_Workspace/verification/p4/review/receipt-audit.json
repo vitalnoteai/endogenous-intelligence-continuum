@@ -1,0 +1,290 @@
+{
+  "A": {
+    "controls_identical": true,
+    "decisions_sha256": "76fc1f5f6e48dd9c2052f0f3a32ca28c35fc89606654c05cdc50437e3373593d",
+    "meters": {
+      "charged_including_shared_per_arm": {
+        "conventional": {
+          "cpu": 6485750,
+          "max_peak_kib": 150996,
+          "received": 19475781,
+          "sent": 4344046,
+          "wall": 11154008
+        },
+        "disabled": {
+          "cpu": 6391450,
+          "max_peak_kib": 150996,
+          "received": 19489590,
+          "sent": 4206551,
+          "wall": 11471425
+        },
+        "full": {
+          "cpu": 6378895,
+          "max_peak_kib": 150996,
+          "received": 19494239,
+          "sent": 4264816,
+          "wall": 11212652
+        },
+        "old": {
+          "cpu": 5444935,
+          "max_peak_kib": 150996,
+          "received": 18383110,
+          "sent": 5137634,
+          "wall": 10659074
+        },
+        "original": {
+          "cpu": 4961604,
+          "max_peak_kib": 150996,
+          "received": 18250814,
+          "sent": 4165392,
+          "wall": 9721895
+        },
+        "procedure": {
+          "cpu": 6588913,
+          "max_peak_kib": 150996,
+          "received": 19489590,
+          "sent": 4206551,
+          "wall": 11514099
+        },
+        "raw": {
+          "cpu": 6294959,
+          "max_peak_kib": 150996,
+          "received": 19500360,
+          "sent": 4179216,
+          "wall": 11304314
+        },
+        "representation": {
+          "cpu": 5939388,
+          "max_peak_kib": 150996,
+          "received": 18587975,
+          "sent": 5547362,
+          "wall": 10990814
+        },
+        "restored": {
+          "cpu": 6563257,
+          "max_peak_kib": 150996,
+          "received": 19494239,
+          "sent": 4264816,
+          "wall": 11558787
+        },
+        "substitute": {
+          "cpu": 6394114,
+          "max_peak_kib": 150996,
+          "received": 19492424,
+          "sent": 4265028,
+          "wall": 11251140
+        },
+        "withheld": {
+          "cpu": 6404026,
+          "max_peak_kib": 150996,
+          "received": 19382103,
+          "sent": 4264816,
+          "wall": 11404443
+        }
+      },
+      "highest_peak_kib": 150996,
+      "physical_cpu_us": 23602631,
+      "recorded_calls": 23
+    },
+    "novel_column_pairs": 192,
+    "public_contrasts_verified": 768,
+    "relaxed": 11,
+    "source_checks": 485190,
+    "source_proposals": 311040,
+    "target_checks": 884736,
+    "target_proposals": 27648,
+    "target_traces": 19968
+  },
+  "B": {
+    "controls_identical": true,
+    "decisions_sha256": "58accc4e6a643ef0a787e6ce64f26c82b95376f62d1e46974c2110cfbebaeba3",
+    "meters": {
+      "charged_including_shared_per_arm": {
+        "conventional": {
+          "cpu": 6301812,
+          "max_peak_kib": 151172,
+          "received": 19469034,
+          "sent": 4346388,
+          "wall": 11210711
+        },
+        "disabled": {
+          "cpu": 6331277,
+          "max_peak_kib": 151172,
+          "received": 19486905,
+          "sent": 4208998,
+          "wall": 11631458
+        },
+        "full": {
+          "cpu": 6378061,
+          "max_peak_kib": 151172,
+          "received": 19488312,
+          "sent": 4267352,
+          "wall": 11353697
+        },
+        "old": {
+          "cpu": 5434968,
+          "max_peak_kib": 151172,
+          "received": 18383132,
+          "sent": 5139313,
+          "wall": 10747149
+        },
+        "original": {
+          "cpu": 4897769,
+          "max_peak_kib": 151172,
+          "received": 18250842,
+          "sent": 4167880,
+          "wall": 9789743
+        },
+        "procedure": {
+          "cpu": 6620703,
+          "max_peak_kib": 151172,
+          "received": 19486905,
+          "sent": 4208998,
+          "wall": 11757499
+        },
+        "raw": {
+          "cpu": 6275747,
+          "max_peak_kib": 151172,
+          "received": 19502954,
+          "sent": 4181704,
+          "wall": 11444184
+        },
+        "representation": {
+          "cpu": 5841874,
+          "max_peak_kib": 151172,
+          "received": 18587997,
+          "sent": 5549041,
+          "wall": 11014697
+        },
+        "restored": {
+          "cpu": 6505613,
+          "max_peak_kib": 151172,
+          "received": 19488312,
+          "sent": 4267352,
+          "wall": 11584335
+        },
+        "substitute": {
+          "cpu": 6301836,
+          "max_peak_kib": 151172,
+          "received": 19489775,
+          "sent": 4267571,
+          "wall": 11483954
+        },
+        "withheld": {
+          "cpu": 6347338,
+          "max_peak_kib": 151172,
+          "received": 19376182,
+          "sent": 4267352,
+          "wall": 11390961
+        }
+      },
+      "highest_peak_kib": 151172,
+      "physical_cpu_us": 23182718,
+      "recorded_calls": 23
+    },
+    "novel_column_pairs": 192,
+    "public_contrasts_verified": 768,
+    "relaxed": 6,
+    "source_checks": 483082,
+    "source_proposals": 311040,
+    "target_checks": 884736,
+    "target_proposals": 27648,
+    "target_traces": 19968
+  },
+  "C": {
+    "controls_identical": true,
+    "decisions_sha256": "2d5391279c516816a2ecba7038e265825d3225bcdbf436254254391086dbdf01",
+    "meters": {
+      "charged_including_shared_per_arm": {
+        "conventional": {
+          "cpu": 6344084,
+          "max_peak_kib": 151428,
+          "received": 19466269,
+          "sent": 4346934,
+          "wall": 10997790
+        },
+        "disabled": {
+          "cpu": 6531240,
+          "max_peak_kib": 151428,
+          "received": 19484692,
+          "sent": 4209567,
+          "wall": 11432372
+        },
+        "full": {
+          "cpu": 6407350,
+          "max_peak_kib": 151428,
+          "received": 19484985,
+          "sent": 4267960,
+          "wall": 11233212
+        },
+        "old": {
+          "cpu": 5417480,
+          "max_peak_kib": 151428,
+          "received": 18379253,
+          "sent": 5138784,
+          "wall": 10611842
+        },
+        "original": {
+          "cpu": 4888712,
+          "max_peak_kib": 151428,
+          "received": 18246963,
+          "sent": 4168450,
+          "wall": 9660181
+        },
+        "procedure": {
+          "cpu": 6715465,
+          "max_peak_kib": 151428,
+          "received": 19484692,
+          "sent": 4209567,
+          "wall": 11596218
+        },
+        "raw": {
+          "cpu": 6301389,
+          "max_peak_kib": 151428,
+          "received": 19498018,
+          "sent": 4182274,
+          "wall": 11300687
+        },
+        "representation": {
+          "cpu": 5983122,
+          "max_peak_kib": 151428,
+          "received": 18584118,
+          "sent": 5548512,
+          "wall": 10997208
+        },
+        "restored": {
+          "cpu": 6593850,
+          "max_peak_kib": 151428,
+          "received": 19484985,
+          "sent": 4267960,
+          "wall": 11445445
+        },
+        "substitute": {
+          "cpu": 6399025,
+          "max_peak_kib": 151428,
+          "received": 19493035,
+          "sent": 4268176,
+          "wall": 11216760
+        },
+        "withheld": {
+          "cpu": 6379440,
+          "max_peak_kib": 151428,
+          "received": 19372855,
+          "sent": 4267960,
+          "wall": 11215582
+        }
+      },
+      "highest_peak_kib": 151428,
+      "physical_cpu_us": 24254757,
+      "recorded_calls": 23
+    },
+    "novel_column_pairs": 192,
+    "public_contrasts_verified": 768,
+    "relaxed": 3,
+    "source_checks": 484554,
+    "source_proposals": 311040,
+    "target_checks": 884736,
+    "target_proposals": 27648,
+    "target_traces": 19968
+  }
+}

@@ -1,5 +1,7 @@
 # EIC engineering work orders
 
+**Progress** — [P1](verification/p1/README.md), [P2](verification/p2/README.md), [P3](verification/p3/README.md) and [P4](verification/p4/RESULTS.md) passed their registered engineering checks for D21, D04 and D17. P5 is the next open work order.
+
 **Owner amendment** — Use two independently tasked AI reviewers for custody and grading, with separate workspaces and veto authority. Their digital decisions replace the human staffing and sign-off prerequisites for this engineering exercise. The passages about commissioning organizations below describe the original arrangement. Retain the independence limitations and the original test records.
 
 [Program and acceptance decisions](../ENGINEERING_PLAN.md) · [Domain assignments](DOMAIN_PLAN.md) · [Exam commitments](verification/examiners/REGISTRATION.md)

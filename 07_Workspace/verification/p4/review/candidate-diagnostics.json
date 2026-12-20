@@ -1,0 +1,318 @@
+{
+  "T41": [
+    {
+      "actual": "gap",
+      "case": "four-row collision",
+      "expected": "gap",
+      "passed": true
+    },
+    {
+      "actual": "gap",
+      "case": "cross-size collision",
+      "expected": "gap",
+      "passed": true
+    },
+    {
+      "actual": "gap",
+      "case": "permuted evidence",
+      "expected": "gap",
+      "passed": true
+    },
+    {
+      "actual": "ordinary",
+      "case": "constant zero",
+      "expected": "ordinary",
+      "passed": true
+    },
+    {
+      "actual": "ordinary",
+      "case": "constant one",
+      "expected": "ordinary",
+      "passed": true
+    },
+    {
+      "actual": "ordinary",
+      "case": "observable size parity",
+      "expected": "ordinary",
+      "passed": true
+    },
+    {
+      "actual": "unresolved",
+      "case": "prior collision with conflicting outcome",
+      "expected": "unresolved",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "duplicate pair",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "too few",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "too many",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "wrong collection",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "extra field",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "missing field",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label True",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label False",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label 2",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label -1",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label '0'",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label None",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad label 1.0",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('values', 0, 0)",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('values', 0, 1)",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('values', 1, 2)",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('links', 1, 0)",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('links', 1, 3)",
+      "expected": "invalid",
+      "passed": true
+    },
+    {
+      "actual": "invalid",
+      "case": "bad observation ('links', 0, 0)",
+      "expected": "invalid",
+      "passed": true
+    }
+  ],
+  "T42": [
+    {
+      "actual_plan": 1,
+      "case": "informative after nuisance",
+      "errors": [],
+      "expected_plan": 1,
+      "expected_tests": [
+        1
+      ],
+      "passed": true,
+      "reads": [
+        1
+      ]
+    },
+    {
+      "actual_plan": 0,
+      "case": "informative first response",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    },
+    {
+      "actual_plan": 1,
+      "case": "under price threshold",
+      "errors": [],
+      "expected_plan": 1,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    },
+    {
+      "actual_plan": 0,
+      "case": "price equals gain",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "price above gain",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "balanced but irrelevant",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "constant sensor",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "withheld measurement",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "empty menu",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 0,
+      "case": "denied response",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    },
+    {
+      "actual_plan": 1,
+      "case": "tie between sensors",
+      "errors": [],
+      "expected_plan": 1,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    },
+    {
+      "actual_plan": 0,
+      "case": "always first plan",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [],
+      "passed": true,
+      "reads": []
+    },
+    {
+      "actual_plan": 1,
+      "case": "denial favors neither signal value",
+      "errors": [],
+      "expected_plan": 1,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    },
+    {
+      "actual_plan": 0,
+      "case": "asymmetric three plans",
+      "errors": [],
+      "expected_plan": 0,
+      "expected_tests": [
+        0
+      ],
+      "passed": true,
+      "reads": [
+        0
+      ]
+    }
+  ],
+  "passed": true,
+  "script_sha256": "9f86b0e36eb9bb1f0225cab522c2c3ea1729ffe75f1a90b3b39f2c8b0d7b8597"
+}

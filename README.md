@@ -10,6 +10,8 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
+**[P1 through P4 engineering results](ENGINEERING_PLAN.md)** cover checked service plans, measurement choice and [a learned rule for building new programs](07_Workspace/verification/p4/RESULTS.md). The evidence covers three services. The two AI reviewers worked separately on shared infrastructure. To repeat their checks with local Git history and the [workspace environment](07_Workspace/CONNECTIONS.md), run `python -IB 07_Workspace/verification/verify_milestones.py`.
+
 [Engineering plan](ENGINEERING_PLAN.md) · [Research loop and 30-profile tests](07_Workspace/RESEARCH_LOOP.md) · [Service pilots](07_Workspace/verification/pilots/README.md) · [Three successive learning trials and counterexample retest](07_Workspace/verification/pilots/SUCCESSORS.md)
 
 | Resource | Purpose |

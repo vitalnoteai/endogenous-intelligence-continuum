@@ -1,5 +1,7 @@
 # P4 preregistration · a learned rule for producing later procedures
 
+**Completed.** [Results and replay instructions](RESULTS.md) · [Custody](author/WITNESS.md) · [Grading](review/P4_DECISION.md). The text below records the registered design.
+
 **Question.** Does a program derived from service evidence help EIC build a different working program within the same search allowance? The task is to identify which of two service worlds applies from anonymous instruments, then choose the cheaper of two valid five-step plans. The three services are rail, water and manufacturing. The examiner varies network topology, graph size, schedule and constraints. All three have the same instrument vocabulary. Success is scoped to these generated tasks and these interventions.
 
 ## Before the outcome

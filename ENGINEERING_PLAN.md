@@ -1,14 +1,23 @@
 # EIC engineering plan from P0 to success
 
-**Current review rule** — The owner designated two AI reviewers working outside the builder's checkout to provide the digital equivalent of the evaluation and custody roles. Each can veto the engineering milestone. All other tests, resource limits and evidence requirements remain in effect. This replaces the human appointment requirement for the present engineering work. It confers no human or institutional certification. The status entries below are historical.
+**Current engineering decision** — P1 through P4 passed the registered three-service tests. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
 
-**Public operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) now produce checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. External custody and the P1 qualification remain open.
+| Milestone | Evidence and scope |
+| --- | --- |
+| [P1 · trustworthy tests](07_Workspace/verification/p1/README.md) | Fixed a failed reference planner and reproduced 3,240 submissions, including the failed run. All 76 reliability tests passed. |
+| [P2 · revise a decision](07_Workspace/verification/p2/README.md) | Correctly predicted all 36 material changes. Seventeen made the old plan infeasible. |
+| [P3 · choose a measurement](07_Workspace/verification/p3/README.md) | Matched the exact three-question optimum in 96 groups. Beat six practical alternatives in each service on mean decision cost. |
+| [P4 · construct a method](07_Workspace/verification/p4/RESULTS.md) | In 576 fresh groups EIC used three previous programs to construct a different one for a later task. It made 0 wrong choices in 13,824 paired decisions. Disabling the learned construction rule produced 6,058 errors. |
+
+**Next open question** — P5 tests whether methods help on different mechanisms when the learner has to decide which methods apply. The P4 graph language and common training structure limit what its result can show. Repeated self-improvement, coverage of all 30 domains and the later expert comparisons remain open. [Replay the evidence](07_Workspace/verification/verify_milestones.py) or [open the workspace](07_Workspace/README.md).
+
+**Earlier operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) produced checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. These earlier results remain part of the record.
 
 **Execution update** — [All eleven reliability checks](07_Workspace/verification/examiners/audit/README.md) now pass on the revised scorer. The [internal exams](07_Workspace/verification/examiners/README.md) and [two prospective transfer trials](07_Workspace/RESEARCH_LOOP.md) are recorded. The repair failed to beat the incumbent. The sections below retain the historical starting point and qualification criteria.
 
 **Purpose** — Build a platform that can take an unfamiliar problem, decide what it needs to learn, invent and test a method, and leave the next generation better able to solve other problems. The long-term ambition is independently verified, broadly superhuman research and engineering performance.
 
-**Starting build** — [`d70e8e1`](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d70e8e14ab050c483cdae46daaf9c58056285e39). P0 is the reference system. Its historical results have been replayed. P1 has early examiner findings. No later phase has qualified. The acceptance thresholds are engineering proposals. Review them for practical significance and freeze them before each trial. They do not define superintelligence.
+**Starting build** — [`d70e8e1`](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d70e8e14ab050c483cdae46daaf9c58056285e39). P0 is the reference system. Its historical results have been replayed. Review the acceptance thresholds for practical significance and freeze them before each trial. They do not define superintelligence.
 
 **Progress rule** — EIC advances when it demonstrates a new ability under independent testing. Passing a test on a familiar example is insufficient. The examiner must be able to reproduce the improvement on fresh work, explain which change caused it and identify what remains unproven.
 

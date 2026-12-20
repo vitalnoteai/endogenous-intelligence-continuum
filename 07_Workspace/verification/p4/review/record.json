@@ -1,0 +1,24 @@
+{
+  "decision": "PASS",
+  "scope": "P4 synthetic service-1 grading review",
+  "revision": "f9e634f2e8034fe12019e2c08f8f2e5a77a86f17",
+  "sha256": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    "candidate-diagnostics.json": "5ae2d65e7a47d54ccace0d2eaf3df661fee25202d1502b6169a0ffed675aeb20",
+    "candidate-interpreter.json": "7c4a9e01a8845158a7cf24a7601e781b3c7a0ad51542e58d660e3e1b2b7577f7",
+    "diagnostic_checks.py": "9f86b0e36eb9bb1f0225cab522c2c3ea1729ffe75f1a90b3b39f2c8b0d7b8597",
+    "GRADING_PLAN.md": "613c9e2e11f6e26b073c6d88648fb8b51eff0c712e3ea4cafde16158f11c16cd",
+    "P4_DECISION.md": "a336dc3d7fec4caee88e71a0ff2549a1d0bc6af70455cfa87ddaaeb95963b4da",
+    "p4_grade.py": "62d521649564ca184ec0e486fa1701612f9c68afbbe18025742a5c04b4596cd5",
+    "p4_interpreter.py": "9b278e371f1c96024d7176328818cbdeecf9092a6f0657cfe6cfc86f03325131",
+    "pooled.json": "c85227640a5703d19fb4aece202dd469c861274a72758fef22016f6463deb7dd",
+    "README.md": "9d4f85daac712a0947976467a6c99f8d6dac2c58d8b7fbab6f0de39de0f0d631",
+    "receipt-audit.json": "9620c5cf92a4f6cce10e6ad691b6ff56a78b4035bb7b6503e11e6c26b6e5b198",
+    "receipt_checks.py": "b63556cabc8a50aacfee14b5b9fb840578ec64703e24f682fd949d943cb03644",
+    "reference-self-check.json": "ae8da0904efa2b0b2ff1afc2a52cbb6df335dc830912e0344a6e284e256e25c7",
+    "regrade.py": "4e54eb84afde80edefe4d75c141200b9ef34dd18518120d914fa144d4d57bd91",
+    "test_grading.py": "2f1090d6486067c8f750ffa560f4134472796e4013a9919f77758de64ac24748",
+    "test_interpreter.py": "7a547ad698d128b5c3450c1d98c84247bf1a6d6421b79489870ef0e8c3338afd",
+    "verify_controls.py": "e9ea3918dc27e2218b5281d33bc1bf4cb4991823265c9ed78318163fe8b26060"
+  }
+}

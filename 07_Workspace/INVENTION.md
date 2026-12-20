@@ -4,7 +4,7 @@
 
 [Program](../ENGINEERING_PLAN.md) · [Build assignments](ENGINEERING_BACKLOG.md) · [Independent tests](verification/plan/ACCEPTANCE.md) · [Ontology bindings](verification/plan/bindings.csv)
 
-**Status** — Engineering specification. P4–P7 are open. All examples in this document are public development material. Neither these examples nor variations of them can certify the capability.
+**Status** — [P4 passed the registered service tests](verification/p4/RESULTS.md). The generated procedures use a bounded instrument language. P5–P7 remain open. The examples in this specification are development material.
 
 The decisive demonstration is to give EIC a goal and permitted observations, then watch it find a missing distinction, invent a procedure that uses it, reuse that procedure on a different problem, discover where it fails and change how the next procedure is learned. An examiner must be able to remove any claimed contribution and measure the difference.
 

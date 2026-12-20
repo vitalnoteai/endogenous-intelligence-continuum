@@ -2,7 +2,7 @@
 
 [Engineering specification](../../INVENTION.md) · [Program](../../../ENGINEERING_PLAN.md) · [Work item bindings](bindings.csv) · [Original transfer protocol](../../../06_Competitive_Validation/phase_i/protocols/transfer/README.md)
 
-**All tests below are proposed. No P4–P7 result is awarded.** These are qualification requirements for the integrated system. The [registered prediction exams](../examiners/REGISTRATION.md) are useful early diagnostics with their own locked rules. They cannot certify these capabilities. Use offline fictional environments with independent checkers.
+**Decision record** — [P4 passed its bounded three-service trial](../p4/RESULTS.md) under the owner's two-AI review rule. P5 through P7 remain open. The [registered prediction exams](../examiners/REGISTRATION.md) are earlier diagnostics with their own locked rules. Use offline fictional environments with independent checkers.
 
 ## What the outside team controls
 
@@ -14,7 +14,7 @@
 | Statistician and domain reviewers | Bind useful margins, protected limits, competence, resource prices, sample size and comparisons. Verify the task cannot be solved using IDs or human hints. | Receive blinded submissions and all attempted blocks. Check original units, uncertainty, failures and practical impact. Sign separate validity and capability verdicts. |
 | Replicator | Reimplement critical semantics from the published specification independently of candidate code. | Repeat on disjoint problems in a separate environment. Publish disagreements and limitations. |
 
-The three current AI examiners share infrastructure and can rehearse this protocol. Independent qualification requires reviewers with separate custody and authority. A builder who supplies a missing concept, prompt hint, working rule or repair is credited as a contributor. The run loses autonomous status.
+The owner assigned the digital custody and grading decisions to two separate AI reviewers with veto authority on shared infrastructure. Human or institutional qualification would require a separate review. A builder who supplies a missing concept, prompt hint, working rule or repair is credited as a contributor. The run loses autonomous status.
 
 ## Before any score counts
 
