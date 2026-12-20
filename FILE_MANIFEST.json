@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2738,
+  "file_count": 2749,
   "files": [
     {
       "path": ".gitattributes",
@@ -5204,6 +5204,11 @@
       "bytes": 2526
     },
     {
+      "path": "07_Workspace/bridge/continuum/generations.py",
+      "sha256": "febb47fa87e8c956109838dfd3a3ca653c598994f0a8d8bbec3a09003761ad29",
+      "bytes": 11240
+    },
+    {
       "path": "07_Workspace/bridge/continuum/invention/__init__.py",
       "sha256": "8be306f2d82b6f089dab8c837731a5aa85e5c95feb131ebba4e1f767d5796f6a",
       "bytes": 654
@@ -5727,6 +5732,11 @@
       "path": "07_Workspace/tests/test_diagnosis.py",
       "sha256": "9a1cb844f4070f792e0226f99e582b98282f04faf44bc9af5cb97e4687695812",
       "bytes": 3832
+    },
+    {
+      "path": "07_Workspace/tests/test_generations.py",
+      "sha256": "8efe5a364e3951247c6e06be0e5059b7b5dd7bf3ac96b8e21d4c76f234915f0b",
+      "bytes": 5581
     },
     {
       "path": "07_Workspace/tests/test_invention.py",
@@ -8862,6 +8872,51 @@
       "path": "07_Workspace/verification/p6/trial.py",
       "sha256": "4f239c27a3a4ffdcf4917603c882404ba06a15fa5502b70a34cc9a4b10135681",
       "bytes": 4280
+    },
+    {
+      "path": "07_Workspace/verification/p7/.gitattributes",
+      "sha256": "370df74e792eed5e640150319e7fe4c336d6a9858f6b717230e4d93e47873526",
+      "bytes": 259
+    },
+    {
+      "path": "07_Workspace/verification/p7/README.md",
+      "sha256": "f077125bcbf1a98b9527bc87e04f15bcdc06266b86cab5b68352f81e259c81da",
+      "bytes": 11242
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/pilot-charged.json",
+      "sha256": "4ecdd856a5d6b3c91c3408c4df587adb6f06224be63a820fe91fa78ac2c52aef",
+      "bytes": 16670
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/pilot.json",
+      "sha256": "301231bd278b8a3723031c68f861f17a742b3c8eda2c834e1b6d107ca4359b48",
+      "bytes": 16639
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/power-secondary.json",
+      "sha256": "94e4a101e03a5ef84650668c00f0a4721822787d2d0132b6e852e266ee72ca48",
+      "bytes": 686
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/power.json",
+      "sha256": "228342fafbdc458c486db9eb0cb6e16091a38205e990b0ac877b087021019800",
+      "bytes": 870
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/retention-commitments.json",
+      "sha256": "c39c5d2da2af28d8a4bf2db9b1337bdfdd05d8536bcc0143006e1a3b583deb2c",
+      "bytes": 528
+    },
+    {
+      "path": "07_Workspace/verification/p7/planning/seed-lock.json",
+      "sha256": "9938450e69f9eb2a14412be0eb9df2cf40c321c356b2425b0657ba93e05a65e2",
+      "bytes": 2252
+    },
+    {
+      "path": "07_Workspace/verification/p7/trial.py",
+      "sha256": "3882437fe0308c89eb0048e664e99ce29ac89b5e59ab7f6a302c80b3cbbc9ed7",
+      "bytes": 8682
     },
     {
       "path": "07_Workspace/verification/paired.py",
