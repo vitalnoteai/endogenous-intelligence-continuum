@@ -1,0 +1,23 @@
+{
+  "domains": [
+    "D09",
+    "D13",
+    "D23",
+    "D25"
+  ],
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "author.py": "05e160b7f8a2a1a1766c31a2b63b8752e60e207e7c8543393886e618a7a51c47",
+    "bodies.json": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+    "entropy.hex": "53c902979ba1a8bda92a4699f53c21acf5e956a095e0fe84e7f92ec766ab413a",
+    "input.json": "3635b33bc3aca92408e498ce43fcac1a34b1e5bb22c7424a038851b6e356c0fb",
+    "key.json": "0a378555de3ff1b19c95f4a80b5de4b14b89e383eb88a5c6dda3209f57c5ec2d",
+    "protocol.md": "62956276d3dd376391938b8218945ef36f8a6b82c0b6e26ddc9322cdc1f537b9",
+    "service.json": "91879ed7a688611c9a11ae7d1663c04e2c5a3fb1c4299096b28a325aa0fe087e",
+    "validate.py": "7d57c9da1ee237ce906095f9d7c96955d03e6663e678e4c824e7e64fe94d40ac"
+  },
+  "groups_per_domain": 96,
+  "protocol": "P5",
+  "sample": "official",
+  "set": "C"
+}

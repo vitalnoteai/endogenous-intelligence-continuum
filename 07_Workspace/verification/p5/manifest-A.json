@@ -1,0 +1,24 @@
+{
+  "domains": [
+    "D05",
+    "D14",
+    "D22",
+    "D29"
+  ],
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "author.py": "8edaf092a251b1c7f75aae5d5ac80e34a5983c483964efc978ce5164c852fad1",
+    "bodies.json": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+    "entropy.hex": "6700c006c1cd078a8503edfc85d266eef9ab9903360fd0a22bbdef71af4c5b54",
+    "input.json": "7acfe25fc3ddbe6a6083558ef271e4a3a13f60857806420106b2e3d0f5f6f943",
+    "key.json": "e51a5b4247819329ac914e9c74dcf2d1eab41363d6f4f2d6db6876ede5b83602",
+    "protocol.md": "4a39e7a3914fe4b49ea9efdf089e3b4b6797fffc87c277ed7926a2d99c2001a8",
+    "service.json": "4e3393dbeb5ca2351260e7e01a4045bff3ae063e64e3d8702b082d42e6e9dff4",
+    "services.py": "3b8b497c1e04954de9906788049cd62a2333a37770558246d4a18a091900de20",
+    "validate.py": "86bc934147bfbc587a886851e3f06593583e6293f81ecb63c67ed4b85eb4dad0"
+  },
+  "groups_per_domain": 96,
+  "protocol": "P5",
+  "sample": "official",
+  "set": "A"
+}
