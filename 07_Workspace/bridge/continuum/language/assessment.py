@@ -53,20 +53,26 @@ def predictions(history, anchors, split, growth, first, incumbent):
     return forecasts
 
 
-def validate(values, catalog, actual=False):
-    need(values.keys() == catalog.keys() and len(values) == 30, "Incomplete profile coverage.")
+def validate(values, catalog, actual=False, *, width=PAIRS):
+    need(isinstance(values, dict) and values.keys() == catalog.keys() and len(values) == 30,
+         "Incomplete profile coverage.")
     for d, endpoints in values.items():
-        need(endpoints.keys() == catalog[d]["goals"].keys(), "Incomplete endpoint coverage.")
+        need(isinstance(endpoints, dict) and endpoints and endpoints.keys() == catalog[d]["goals"].keys(),
+             "Incomplete endpoint coverage.")
         for seq in endpoints.values():
-            need(len(seq) == PAIRS and all(x in LABELS or (x is None and not actual) for x in seq),
+            need(type(seq) is list and len(seq) == width and all(x in LABELS or (x is None and not actual) for x in seq),
                  "Incomplete or invalid observation vector.")
 
 
 def assess(forecasts, actual, catalog):
     validate(actual, catalog, actual=True)
+    required = {"evolved", "frozen", "no_library", "repeat_last", "pooled", "matched", "previous_eic"}
+    need(isinstance(forecasts, dict) and set(forecasts) in (required, required | {"incumbent"}),
+         "Missing or unknown study control.")
     scores, by_profile = {}, {d: {} for d in actual}
     for name, values in forecasts.items():
-        validate(values, catalog)
+        # Only the prior EIC interface supports an explicit abstention.
+        validate(values, catalog, actual=name != "previous_eic")
         by_kernel = defaultdict(list)
         hits = skipped = total = 0
         for d, targets in actual.items():

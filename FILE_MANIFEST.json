@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2107,
+  "file_count": 2114,
   "files": [
     {
       "path": ".gitattributes",
@@ -5040,8 +5040,8 @@
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
-      "sha256": "0baeacbdad38c3aa30e5a6d750f1e574794e76fc78ac606227eb2d9b5340fe34",
-      "bytes": 13487
+      "sha256": "640bd7733d895be663db7694fa70493e0b2909330976d0ba583d07d838b47477",
+      "bytes": 14272
     },
     {
       "path": "07_Workspace/INTEGRATION.md",
@@ -5180,18 +5180,18 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/language/application.py",
-      "sha256": "bb7776e74b706c971c0d7cc1cb35861dd1640199e8faa9753c6650e4b16ec2f7",
-      "bytes": 4012
+      "sha256": "b0ecb8743912e50b4e12c30c355cd1141f1dfd21af06e607e6739e24afa4b094",
+      "bytes": 4687
     },
     {
       "path": "07_Workspace/bridge/continuum/language/assessment.py",
-      "sha256": "230d6011dd95ceaff67e1bd3b0079eae07f5e4223bce744fee8ae27731f2c97a",
-      "bytes": 5074
+      "sha256": "e7888a54d193720bfedd4b4c1d3ddaeb9ec48897a2dc792438e0eed08363ec9e",
+      "bytes": 5558
     },
     {
       "path": "07_Workspace/bridge/continuum/language/challenge.py",
-      "sha256": "0c81d048ffac1ddc100c84963187299594356812d47df193f5a0c5b5ce6227a4",
-      "bytes": 7246
+      "sha256": "9cb647266c06c10fd250f24e17dd03fbe6883af71fba5776bd0f9ba596c12ebc",
+      "bytes": 7536
     },
     {
       "path": "07_Workspace/bridge/continuum/language/discover.py",
@@ -5545,13 +5545,18 @@
     },
     {
       "path": "07_Workspace/tests/test_language.py",
-      "sha256": "d04c980a672ca19a5cb4045fc67c022275e93cef166e45957ff64f8acfa788ed",
-      "bytes": 7338
+      "sha256": "44fcbeebd167c8fbdb01d3a4b8d3047a77fabbb3a46bce682f302dd03821c806",
+      "bytes": 8029
     },
     {
       "path": "07_Workspace/tests/test_language_audit.py",
       "sha256": "8bf58370bae970c0350e537789c7d3a69772e652e4cc870efc18e55a64161b90",
       "bytes": 5217
+    },
+    {
+      "path": "07_Workspace/tests/test_language_reliability.py",
+      "sha256": "b3b97e5ec32d6033b20af831a93c95457d0b99e26324fd55de5195f270fe4236",
+      "bytes": 9463
     },
     {
       "path": "07_Workspace/tests/test_local.py",
@@ -5729,14 +5734,44 @@
       "bytes": 3773
     },
     {
+      "path": "07_Workspace/verification/examiners/audit/README.md",
+      "sha256": "a74cfa9588e1d22fa083f5f6f52ab0811cd04e032f6d959c75a282c8c52ea616",
+      "bytes": 1079
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/after.json",
+      "sha256": "55a21f3991fefaea26cf472e6c3e87ef74e933a06214b1e3b42c7b995f6e8794",
+      "bytes": 6684
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/baseline.json",
+      "sha256": "eaf4c2bb647624ee09297b8f162cb29bfb5833466481e4cb77867b8d9d6d10e9",
+      "bytes": 5687
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/qualification_final.json",
+      "sha256": "23120b5fe2aa9cd245d863fb7937b344761561a3e15ca8e8fc88660092e31db5",
+      "bytes": 2585
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/qualification_initial.json",
+      "sha256": "11fa6b8fc6410a423ed49b532edf221034399a763efc42691d8a6b5e648a0b47",
+      "bytes": 2480
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/qualification_probes.py",
+      "sha256": "560bf93d1c1d8640cbfa4373db466c1cab5a9345b9f6e05e40277dca06d95cca",
+      "bytes": 3135
+    },
+    {
       "path": "07_Workspace/verification/frozen_study.py",
-      "sha256": "293ec99eb7c3acb76d208d04d13999cb1f6c28d6f8a56b2674ef2c4c6ca09d4c",
-      "bytes": 6318
+      "sha256": "2a752dd3877dc9c5039cfb2ec43e36dd44b26a32b80b4f750c53e4a190ad3eb4",
+      "bytes": 6504
     },
     {
       "path": "07_Workspace/verification/language_study.py",
-      "sha256": "3505a53a5ecbfeacc54d27d1086f17ce6a1d47ac8d88c8f7eb3c0cb9746e1b95",
-      "bytes": 10303
+      "sha256": "ce0df5ab843e5b306ed116f2b395acd37257f931c640606cdfe3d59b3d1faf2c",
+      "bytes": 12184
     },
     {
       "path": "07_Workspace/verification/native_learning.py",

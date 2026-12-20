@@ -16,6 +16,10 @@ A pass establishes a repeated advantage under this particular protocol. It does 
 
 ## Decision and audit
 
+Direct use of a learned program abstains when only one symbol was observed or several symbols share the largest weight. The recorded weights express relative support over the observed alphabet. Numeric operation calls reject out-of-range intermediate values. Historical forecast competitions retain their predeclared tie rule.
+
+The evaluator now rejects malformed controls before comparing scores. Only the prior EIC interface may explicitly abstain in the original study. Its abstentions count as misses. The replay checks fold assignments, program lineage and the final decision. The earlier scope and the stricter input-validation scope are compatible for these archived comparisons. New studies use a separate scope. [Reliability evidence](verification/examiners/audit/README.md)
+
 Only a fully qualified run may publish a library in project memory. On later runs the saved program must also be beaten in aggregate before replacement. The saved library carries definitions and a program. It carries no measured response table. Withdrawal invalidates dependent uses. Project history retains the original records, measurements, controls, seed assignments and evidence of forecast order.
 
 ## Run the study

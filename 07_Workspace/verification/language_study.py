@@ -18,9 +18,10 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bridge import research
 from bridge.continuum.journal import Journal
-from bridge.continuum.language import assessment, experiment
+from bridge.continuum.language import assessment, challenge, experiment, runtime
 from bridge.continuum.native.instruments import FACTORS, SWITCHES
 from bridge.continuum.native.panel import BUNDLE, Panel
+from bridge.continuum.reasoning.evidence import folds
 from bridge.kit.engine import digest, need
 from bridge.registry import execute
 
@@ -47,6 +48,9 @@ def snapshot(project, run):
 
 def check(saved):
     data = saved["result"]
+    need(data["type"] == "evolution" and data["complete"] is True and data["incumbent"] is None
+         and data["starting_library"] == [] and data["starting_program"] is None,
+         "Expected a complete first study.")
     events = iter(saved["events"])
     catalog = data["catalog"]
     groups = json.loads(research._read(research.PHASE + "/checkpoint.json"))
@@ -58,11 +62,16 @@ def check(saved):
         need(catalog[d] == dict(name=meta["name"], factor=FACTORS[d], kernel=meta["kernel_sha256"],
                                  archive=meta["archive_sha256"],
                                  goals={g["endpoint"]: g["direction"] for g in goals}), "Changed profile.")
+    expected = folds(catalog)
+    need(data["split"] == {d: expected[v["kernel"]] for d, v in catalog.items()}
+         and all(type(fold) is int for fold in data["split"].values()), "Invalid kernel partition.")
+    current = experiment.identity(SimpleNamespace(fingerprint=digest(catalog)))
+    need(challenge.compatible(data["scope"], current), "Unrecognized study version.")
     plans, used = [], set()
 
     def take(kind):
-        event = next(events)
-        need(event["kind"] == kind, "Unsealed or misordered evidence.")
+        event = next(events, None)
+        need(isinstance(event, dict) and event.get("kind") == kind, "Unsealed or misordered evidence.")
         return event
 
     def batch(rows, count, paired=None):
@@ -91,10 +100,18 @@ def check(saved):
 
     batch(data["pilot"], assessment.PILOT)
     need(len(data["blocks"]) == assessment.BLOCKS, "Incomplete study.")
+    records, selected = [], None
     for n, b in enumerate(data["blocks"], 1):
         growth = take("language-growth")
         need(n == b["number"] == growth["number"] and growth["fingerprint"] == digest(b["growth"]),
              "Changed growth record.")
+        step = b["growth"]
+        need(step["incumbent"] == selected and step["records"][:len(records)] == records
+             and step["selected"] == growth["selected"] and step["tried"] == growth["tried"]
+             and step["additions"] == growth["additions"] == [r["name"] for r in step["records"][len(records):]],
+             "Inconsistent program lineage.")
+        records, selected = step["records"], step["selected"]
+        runtime.compile_steps(selected, runtime.definitions(records))
         batch(b["anchors"], assessment.PAIRS)
         sealed = take("sealed-language")
         need(sealed["number"] == n and sealed["forecasts"] == digest(b["forecasts"])
@@ -107,7 +124,11 @@ def check(saved):
         need(scored["number"] == n and results == b["scores"] == scored["scores"] and profiles == b["profiles"],
              "Score mismatch.")
     need(next(events, None) is None and len(used) * 2 == data["executions"] == 5400, "Unexpected exposure count.")
-    need(assessment.verdict(data["blocks"]) == data["decision"], "Decision mismatch.")
+    decision = assessment.verdict(data["blocks"])
+    need(decision == data["decision"], "Decision mismatch.")
+    eligible = decision["sustained"] and decision["replaces"] and bool(records)
+    need(data["library"] == records and data["selected"] == selected
+         and data["state"] == ("trial" if eligible else "held"), "Qualification differs from the sealed study.")
     return plans
 
 
@@ -143,6 +164,11 @@ def replay(saved, native):
         report = execute("eic.evolve", dict(project="verification"))["result"]
         print(report["summary"])
         actual = snapshot("verification", report["data"]["run"])
+        previous, current = saved["result"]["scope"], actual["result"]["scope"]
+        need(challenge.compatible(previous, current), "Incompatible study implementation.")
+        if previous != current:
+            print("Replaying the original scope with stricter validation.", previous, current)
+            actual["result"]["scope"] = previous
         differences = [k for k in actual["result"] if actual["result"][k] != saved["result"].get(k)]
         need(not differences and actual == saved, "Replay mismatch. Inspect " + ", ".join(differences))
         print("All operator definitions, measurements, forecasts and decisions reproduced.")

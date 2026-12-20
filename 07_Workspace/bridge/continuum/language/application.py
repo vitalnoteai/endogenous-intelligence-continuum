@@ -35,10 +35,18 @@ def apply_case(model, data):
             memory[:len(raw)] = [number(x) for x in values]
             for dst, fn, a, b in code:
                 value = memory[a] if fn is None else fn(memory[a], memory[b])
-                memory[dst] = min(runtime.LIMIT, max(-runtime.LIMIT, value))
+                need(abs(value) <= runtime.LIMIT, "Operation exceeded the arithmetic limit. Rescale the inputs.")
+                memory[dst] = value
             outputs.append(memory[root])
         return dict(state="applied", operation=name, output=outputs)
-    need(set(data) == {"events", "query"} and type(data["events"]) is list
+    query, symbols, rows = event_rows(data)
+    code = runtime.compile_steps(model["selected"], library)
+    answer, weights = runtime.predict(code, rows, query, len(symbols))
+    return decision(symbols, answer, weights)
+
+
+def event_rows(data):
+    need(type(data) is dict and set(data) == {"events", "query"} and type(data["events"]) is list
          and 1 <= len(data["events"]) <= 4096, "Supply a query and 1–4,096 events.")
     query, symbols, rows = number(data["query"]), [], []
     for event in data["events"]:
@@ -48,9 +56,16 @@ def apply_case(model, data):
             symbols.append(event[0])
         need(len(symbols) <= 32, "Use at most 32 different symbols.")
         rows.append([symbols.index(event[0]), number(event[1]), number(event[2])])
-    code = runtime.compile_steps(model["selected"], library)
-    answer, weights = runtime.predict(code, rows, query, len(symbols))
-    return dict(state="prediction", output=symbols[answer], weights=dict(zip(symbols, weights)))
+    return query, symbols, rows
+
+
+def decision(symbols, answer, weights):
+    tied = weights.count(max(weights)) > 1
+    result = dict(weights=dict(zip(symbols, weights)), tied=tied)
+    if len(symbols) == 1 or tied:
+        reason = "Only one symbol observed." if len(symbols) == 1 else "Multiple symbols share the highest score."
+        return dict(result, state="abstained", output=None, reason=reason)
+    return dict(result, state="prediction", output=symbols[answer])
 
 
 def apply(args):
@@ -65,6 +80,7 @@ def apply(args):
         with s.commit(result, [args.method]):
             pass
     summary = (f"Applied {result['operation']} to {len(result['output'])} steps." if result["state"] == "applied"
+               else "Abstained. " + result["reason"] if result["state"] == "abstained"
                else f"Predicted the next symbol as {result['output']}.")
     return Result(summary=summary, data=result, sources=[args.method],
                   limitations=["Weights are relative scores over observed symbols. Transfer to a different task "

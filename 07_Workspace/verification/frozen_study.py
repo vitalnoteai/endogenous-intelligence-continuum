@@ -45,13 +45,13 @@ def verify(saved, original, study):
     need(digest([history, parent["library"]]) == data["context"], "Changed reference context.")
 
     def validate(stage, rows):
-        event = next(events)
-        need(event["kind"] == "language-plan" and event["stage"] == stage
+        event = next(events, {})
+        need(event.get("kind") == "language-plan" and event["stage"] == stage
              and event["plan"].keys() == rows.keys() == history.keys(), "Unexpected event or coverage.")
         seen = set()
         for _ in history:
-            stamp = next(events)
-            need(stamp["kind"] == "language-measurement" and stamp["stage"] == stage, "Wrong event order.")
+            stamp = next(events, {})
+            need(stamp.get("kind") == "language-measurement" and stamp["stage"] == stage, "Wrong event order.")
             d = stamp["domain"]
             pairs = rows[d]
             need(d not in seen and len(pairs) == challenge.N and digest(pairs) == stamp["fingerprint"],
@@ -62,7 +62,8 @@ def verify(saved, original, study):
                 settings = sorted(p["dose"] for p in pairs[i:i + challenge.WIDTH])
                 need(settings == ([1] * 6 if d in SWITCHES else [.5, .5, 1, 1, 1.5, 1.5]), "Unbalanced setting.")
             for p in pairs:
-                need(p["seed"] not in used and p["reference"]["workload_hash"] == p["probe"]["workload_hash"]
+                need(type(p["seed"]) is int and 1_000_000 <= p["seed"] < 90_000_000
+                     and p["seed"] not in used and p["reference"]["workload_hash"] == p["probe"]["workload_hash"]
                      and p["reference"]["setting"] != p["probe"]["setting"], "Invalid pair.")
                 used.add(p["seed"])
                 need(methods.classify(study, parent["catalog"][d], p) == p["events"], "Changed label.")
@@ -70,16 +71,17 @@ def verify(saved, original, study):
     validate("New anchors", data["anchors"])
     predictions = challenge.forecasts(history, programs, parent["library"], data["anchors"])
     seal = digest([data["context"], programs, data["anchors"], predictions])
-    need(next(events) == dict(kind="sealed-follow-up", seal=seal) and seal == data["seal"]
+    need(next(events, None) == dict(kind="sealed-follow-up", seal=seal) and seal == data["seal"]
          and predictions == data["forecasts"], "Invalid prediction or seal.")
     validate("New replications", data["replications"])
     for d in history:
         need([p["dose"] for p in data["anchors"][d]] == [p["dose"] for p in data["replications"][d]],
              "Unmatched settings.")
     decision = challenge.score_all(predictions, assessment.observed(data["replications"]))
-    need(next(events) == dict(kind="checked-follow-up", decision=digest(decision)) and next(events, None) is None,
+    need(next(events, None) == dict(kind="checked-follow-up", decision=digest(decision)) and next(events, None) is None,
          "Incorrect scoring order.")
-    need(data["decision"] == decision and data["executions"] == 2160 and len(used) == 3780
+    need(data["type"] == "challenge" and data["complete"] is True
+         and data["decision"] == decision and data["executions"] == 2160 and len(used) == 3780
          and data["state"] == ("passed" if decision["sustained"] else "missed"), "Changed result.")
     return decision
 

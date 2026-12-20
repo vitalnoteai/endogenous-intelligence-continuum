@@ -16,6 +16,14 @@ BLOCKS, WIDTH = 3, 6
 N = BLOCKS * WIDTH
 
 
+def compatible(saved, current):
+    """Allow just the recorded transition to stricter vector validation for frozen comparisons."""
+    return saved == current or (saved, current) == (
+        "c8eade7fe6dbe5f20436936e79968192cc167d6d2e88e0dc64b40dffa397cd2e",
+        "94660e4effc10d22e52846dd4411d32170ba1300380710918c22c4ce2fb5bde6",
+    )
+
+
 class Challenge(Project):
     method: str = Field(pattern=ID, description="Active language study in this project.")
     workers: int = Field(4, ge=1, le=4, description="Run 2,160 native executions with frozen methods. "
@@ -47,22 +55,23 @@ def forecasts(history, programs, library, anchors):
 
 
 def score_all(predictions, observations):
-    need(len(observations) == 30 and sum(map(len, observations.values())) == 101,
+    need(isinstance(observations, dict) and len(observations) == 30
+         and all(isinstance(v, dict) and v for v in observations.values())
+         and sum(map(len, observations.values())) == 101,
          "Incomplete challenge observations.")
-    need(all(len(seq) == N and all(x in induction.LABELS for x in seq)
-             for d in observations.values() for seq in d.values()), "Invalid challenge outcomes.")
-    need(set(predictions) == {"evolved", "frozen", "no_library", "repeat_last", "pooled", "matched"},
+    need(isinstance(predictions, dict)
+         and set(predictions) == {"evolved", "frozen", "no_library", "repeat_last", "pooled", "matched"},
          "Missing challenge control.")
+    catalog = {d: dict(goals=rows) for d, rows in observations.items()}
+    for outcomes in (observations, *predictions.values()):
+        assessment.validate(outcomes, catalog, actual=True, width=N)
     profiles = {d: dict(n=N * len(v)) for d, v in observations.items()}
     blocks, passed = [], []
     for i in range(BLOCKS):
         scores = {}
         for key, estimates in predictions.items():
-            need(estimates.keys() == observations.keys(), "Missing forecast profile.")
             hits = []
             for d, endpoints in sorted(observations.items()):
-                need(estimates[d].keys() == endpoints.keys() and all(len(seq) == N for seq in estimates[d].values()),
-                     "Invalid forecast coverage.")
                 n = WIDTH * len(endpoints)
                 count = sum(estimates[d][k][j] == values[j] for k, values in endpoints.items()
                             for j in range(i * WIDTH, (i + 1) * WIDTH))
@@ -86,7 +95,7 @@ def challenge(args):
         study = s.record(parent["study"])[1]
         history, programs = freeze(parent)
         panel = Panel()
-        need(experiment.identity(panel) == parent["scope"], "Use a study from this version of the instruments.")
+        need(compatible(parent["scope"], experiment.identity(panel)), "Use a study from this version of the instruments.")
         s.begin("challenge", method=args.method)
         report = dict(type="challenge", target="Frozen follow-up", complete=False, method=args.method,
                       programs=programs, context=digest([history, parent["library"]]), anchors={}, replications={})

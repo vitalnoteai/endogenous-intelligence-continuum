@@ -1,0 +1,273 @@
+{
+  "revision": "926e2f540eb63dbc5db152621f68847089254f21",
+  "files": {
+    "language-study.json.gz": "735c5a0b57308b6ba54d0722a9b9d02b723fa5465cf4afff4d7dd4d69be3c9bd",
+    "frozen-study.json.gz": "f0a796f0a6b3e8f66955b56baedc4b2790c8444bd9265ccf38cc00ae69f312eb",
+    "test_language_reliability.py": "b3b97e5ec32d6033b20af831a93c95457d0b99e26324fd55de5195f270fe4236"
+  },
+  "python": "3.14.3",
+  "tests": {
+    "methods": 11,
+    "passed": 11,
+    "affected": 0,
+    "failed_assertions": 0,
+    "errors": 0,
+    "by_method": {
+      "test_abstention_is_a_dependent_receipt": "ok",
+      "test_bad_control_label_cannot_manufacture_a_frozen_win": "ok",
+      "test_both_strict_comparisons_are_required": "ok",
+      "test_equal_history_gain_is_confined_to_one_profile": "ok",
+      "test_malformed_vectors_are_rejected": "ok",
+      "test_numeric_calls_preserve_bounds_and_reject_saturation": "ok",
+      "test_one_symbol_never_implies_certainty": "ok",
+      "test_prior_eic_abstention_counts_as_a_miss": "ok",
+      "test_qualification_matches_the_final_sealed_program": "ok",
+      "test_tie_among_leaders_is_order_independent": "ok",
+      "test_unique_leader_still_predicts": "ok"
+    }
+  },
+  "operator": [
+    {
+      "case": {
+        "query": 200,
+        "events": [
+          [
+            "alpha",
+            1,
+            0.2
+          ]
+        ]
+      },
+      "outcome": {
+        "weights": {
+          "alpha": 1.0
+        },
+        "tied": false,
+        "state": "abstained",
+        "output": null,
+        "reason": "Only one symbol observed."
+      }
+    },
+    {
+      "case": {
+        "query": 1,
+        "events": [
+          [
+            "alpha",
+            1,
+            0.2
+          ],
+          [
+            "beta",
+            1,
+            0.2
+          ]
+        ]
+      },
+      "outcome": {
+        "weights": {
+          "alpha": 0.5,
+          "beta": 0.5
+        },
+        "tied": true,
+        "state": "abstained",
+        "output": null,
+        "reason": "Multiple symbols share the highest score."
+      }
+    },
+    {
+      "case": {
+        "query": 1,
+        "events": [
+          [
+            "alpha",
+            1,
+            0.2
+          ],
+          [
+            "beta",
+            0.5,
+            0.2
+          ]
+        ]
+      },
+      "outcome": {
+        "weights": {
+          "alpha": 0.6428571428571429,
+          "beta": 0.35714285714285715
+        },
+        "tied": false,
+        "state": "prediction",
+        "output": "alpha"
+      }
+    },
+    {
+      "case": {
+        "call": "F8ff763ac7cc4",
+        "inputs": [
+          [
+            800000,
+            800000,
+            -800000
+          ]
+        ]
+      },
+      "outcome": {
+        "error": "ValueError",
+        "message": "Operation exceeded the arithmetic limit. Rescale the inputs."
+      }
+    },
+    {
+      "case": {
+        "call": "F8ff763ac7cc4",
+        "inputs": [
+          [
+            300000,
+            300000
+          ]
+        ]
+      },
+      "outcome": {
+        "error": "ValueError",
+        "message": "Operation exceeded the arithmetic limit. Rescale the inputs."
+      }
+    },
+    {
+      "case": {
+        "call": "F8ff763ac7cc4",
+        "inputs": [
+          [
+            500000,
+            -500000,
+            -500000
+          ]
+        ]
+      },
+      "outcome": {
+        "state": "applied",
+        "operation": "F8ff763ac7cc4",
+        "output": [
+          1000000.0,
+          0.0,
+          -1000000.0
+        ]
+      }
+    }
+  ],
+  "frozen_control_probe": {
+    "design": "All labels are ties. Change one D01 forecast in each of frozen and no_library per block to 'invalid'.",
+    "clean": {
+      "passed": [
+        false,
+        false,
+        false
+      ],
+      "sustained": false
+    },
+    "invalid": {
+      "error": "ValueError",
+      "message": "Incomplete or invalid observation vector."
+    }
+  },
+  "original_check_with_one_changed_field": {
+    "state": {
+      "error": "ValueError",
+      "message": "Qualification differs from the sealed study."
+    },
+    "complete": {
+      "error": "ValueError",
+      "message": "Expected a complete first study."
+    },
+    "selected": {
+      "error": "ValueError",
+      "message": "Qualification differs from the sealed study."
+    },
+    "library": {
+      "error": "ValueError",
+      "message": "Qualification differs from the sealed study."
+    }
+  },
+  "recorded_pairs": {
+    "language-study.json.gz": {
+      "no_library": {
+        "n": 3636,
+        "evolved_only": 8,
+        "control_only": 0,
+        "neither": 0,
+        "changed": {
+          "D15": {
+            "evolved_only": 8,
+            "control_only": 0,
+            "neither": 0
+          }
+        }
+      },
+      "matched": {
+        "n": 3636,
+        "evolved_only": 19,
+        "control_only": 26,
+        "neither": 0,
+        "changed": {
+          "D03": {
+            "evolved_only": 5,
+            "control_only": 4,
+            "neither": 0
+          },
+          "D05": {
+            "evolved_only": 2,
+            "control_only": 0,
+            "neither": 0
+          },
+          "D06": {
+            "evolved_only": 12,
+            "control_only": 6,
+            "neither": 0
+          },
+          "D15": {
+            "evolved_only": 0,
+            "control_only": 16,
+            "neither": 0
+          }
+        }
+      }
+    },
+    "frozen-study.json.gz": {
+      "no_library": {
+        "n": 1818,
+        "evolved_only": 12,
+        "control_only": 0,
+        "neither": 0,
+        "changed": {
+          "D15": {
+            "evolved_only": 12,
+            "control_only": 0,
+            "neither": 0
+          }
+        }
+      },
+      "matched": {
+        "n": 1818,
+        "evolved_only": 2,
+        "control_only": 1,
+        "neither": 0,
+        "changed": {
+          "D03": {
+            "evolved_only": 2,
+            "control_only": 1,
+            "neither": 0
+          }
+        }
+      }
+    }
+  },
+  "working_tree": {
+    "note": "Local modifications on the recorded base revision. Paths are relative to 07_Workspace.",
+    "sha256": {
+      "bridge/continuum/language/application.py": "b0ecb8743912e50b4e12c30c355cd1141f1dfd21af06e607e6739e24afa4b094",
+      "bridge/continuum/language/assessment.py": "e7888a54d193720bfedd4b4c1d3ddaeb9ec48897a2dc792438e0eed08363ec9e",
+      "bridge/continuum/language/challenge.py": "9cb647266c06c10fd250f24e17dd03fbe6883af71fba5776bd0f9ba596c12ebc",
+      "verification/language_study.py": "60c8d19bc03f4ab4511bf37048e8cc0ae4a4f4ef1343e3b36e2bf4a796bd8dfb",
+      "verification/frozen_study.py": "47a5aecce5766a26e0f3120b3c6412055ebef89720df2fed4d44cd0504772fa7"
+    }
+  }
+}
