@@ -11,12 +11,14 @@ from ..journal import Journal
 from ..language import challenge, experiment, induction, assessment
 from ..native.panel import Panel, BUNDLE
 from ..sources import Project
-from . import FINGERPRINT, frozen
+from . import FINGERPRINT, frozen, repair
 from .learner import apply_model, examples, fit
 
 
 class Transfer(Project):
     method: str = Field(pattern=ID, description="Run ID of the active language expansion study.")
+    previous: str = Field("", pattern=r"^([a-f0-9]{32})?$",
+                          description="Optional prior transfer run. Learn from its errors and retest on new pairs.")
     workers: int = Field(4, ge=1, le=4, description="Run 720 native executions on 30 profiles.")
 
 
@@ -79,22 +81,23 @@ def forecast(parent, refit, anchors):
     return estimates, abstained
 
 
-def compare(estimates, observed, catalog):
-    need(isinstance(estimates, dict) and set(estimates) == set(ARMS), "Invalid transfer arms.")
+def compare(estimates, observed, catalog, *, repaired=False):
+    arms = ARMS + (repair.EXTRA if repaired else ())
+    need(isinstance(estimates, dict) and set(estimates) == set(arms), "Invalid transfer arms.")
     for values in (observed, *estimates.values()):
         assessment.validate(values, catalog, actual=True, width=WIDTH)
     report = {}
     for d, targets in sorted(observed.items()):
         report[d] = {"n": len(targets)*WIDTH}
-        for arm in ARMS:
+        for arm in arms:
             hits = sum(pred == actual for key, seq in targets.items()
                        for pred, actual in zip(estimates[arm][d][key], seq, strict=True))
             report[d][arm] = hits
-    totals = {a: sum(r[a] for r in report.values()) for a in ("n", *ARMS)}
+    totals = {a: sum(r[a] for r in report.values()) for a in ("n", *arms)}
     need(totals["n"] == 101*WIDTH, "Incomplete transfer study.")
-    macro = {a: sum(r[a]/r["n"] for r in report.values())/len(report) for a in ARMS}
+    macro = {a: sum(r[a]/r["n"] for r in report.values())/len(report) for a in arms}
     changes = {a: dict(improved=sum(r[a] > r["incumbent"] for r in report.values()),
-                       declined=sum(r[a] < r["incumbent"] for r in report.values())) for a in ARMS[2:]}
+                       declined=sum(r[a] < r["incumbent"] for r in report.values())) for a in arms[2:]}
     return dict(profiles=report, totals=totals, macro=macro, changes=changes)
 
 
@@ -106,40 +109,57 @@ def transfer(args):
         study = journal.record(parent["study"])[1]
         panel = Panel()
         need(challenge.compatible(parent["scope"], experiment.identity(panel)), "Different instrument version.")
-        journal.begin("transfer", method=args.method)
+        parents = [args.method]
+        if args.previous:
+            prior, previous = journal.record(args.previous)
+            need(prior["kind"] == "transfer" and previous["complete"] and previous["method"] == args.method
+                 and "repair" not in previous, "Choose a completed original transfer test of this language study.")
+            parents.append(args.previous)
+        journal.begin("transfer", method=args.method, previous=args.previous)
         used = set()
         report = dict(type="transfer", method=args.method, target="Procedure transfer", complete=False,
                       state="incomplete", anchors={}, replications={})
         try:
             refit, registered = prepare(parent)
+            if args.previous:
+                need(previous["registration"] == registered, "The original procedures have changed.")
+                report["previous"] = args.previous
+                report["repair"] = repair.fit(parent, previous, case)
+                registered["repair"] = digest(report["repair"])
             report.update(registration=registered, learner=refit)
             journal.event("transfer-registered", **registered)
             settings = experiment.design(panel.entries, WIDTH)
             experiment.collect(journal, panel, study, args.workers, used, settings,
                                "Transfer anchors", report["anchors"])
             estimates, abstained = forecast(parent, refit, report["anchors"])
+            if args.previous:
+                report["choices"] = repair.apply(parent, report["repair"], report["anchors"], estimates, case)
             seal = digest([registered, report["anchors"], estimates, abstained])
             report.update(forecasts=estimates, fallback=abstained, seal=seal)
             journal.event("sealed-transfer", seal=seal)
             experiment.collect(journal, panel, study, args.workers, used, settings,
                                "Transfer replications", report["replications"])
             need(seal == digest([registered, report["anchors"], estimates, abstained]), "Forecast changed.")
-            decision = compare(estimates, assessment.observed(report["replications"]), panel.entries)
+            decision = compare(estimates, assessment.observed(report["replications"]), panel.entries,
+                               repaired=bool(args.previous))
             report.update(complete=True, state="measured", decision=decision)
             journal.event("checked-transfer", decision=digest(decision))
         except (ValueError, OSError, ImportError) as exc:
             report.update(state="stopped" if isinstance(exc, control.Stopped) else "incomplete", error=str(exc))
         report["executions"] = sum(len(v)*2 for name in ("anchors", "replications") for v in report[name].values())
-        with journal.commit(report, [args.method]):
+        with journal.commit(report, parents):
             journal.claim("native-"+BUNDLE, sorted(used))
     if report["complete"]:
         totals = report["decision"]["totals"]
         summary = (f"Across 30 profiles, the imported learner scored {totals['imported']} of {totals['n']}. "
                    f"Refitting scored {totals['refit']}, the incumbent {totals['incumbent']} "
                    f"and matched voting {totals['matched']}.")
+        if args.previous:
+            summary += (f" The learned repair scored {totals['repair']}, versus {totals['rotated']} "
+                        f"with choices rotated and {totals['other_kernels']} excluding the target kernel from repair fitting.")
     else:
         summary = f"Transfer {report['state']}. {report['error']}"
-    return Result(summary=summary, data=report, sources=[args.method, FINGERPRINT],
+    return Result(summary=summary, data=report, sources=[*parents, FINGERPRINT],
                   limitations=["Exploratory simulator study. No automatic replacement.",
                                "Both new arms use the incumbent for single-symbol histories."])
 

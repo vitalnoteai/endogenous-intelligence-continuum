@@ -13,7 +13,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from bridge.continuum.development import prepare_study
-from bridge.continuum.invention import transfer
+from bridge.continuum.invention import transfer, repair
 from bridge.continuum.journal import Journal
 from bridge.continuum.language import assessment
 from bridge.continuum.native import methods
@@ -25,12 +25,15 @@ TRIAL = SAVED.with_name("transfer-study.json.gz")
 PROFILES = SAVED.with_name("transfer-profiles.csv")
 
 
-def snapshot(project, run):
+def snapshot(project, run, repaired=False):
     with closing(Journal(project)) as journal:
         entry = journal.explain(run)
     data = entry["result"]
     need(entry["metadata"]["valid"] and data["type"] == "transfer" and data["complete"], "Invalid transfer.")
-    need(entry["dependencies"] == [data["method"]], "Incorrect parent.")
+    parents = [data["method"]]
+    if repaired:
+        parents.append(data.pop("previous"))
+    need(sorted(entry["dependencies"]) == sorted(parents), "Incorrect parent.")
     for key in ("method", "run", "revision", "project", "operations"):
         data.pop(key)
     events = [{k: v for k, v in e.items() if k not in ("at", "seq")} for e in entry["events"]
@@ -38,12 +41,19 @@ def snapshot(project, run):
     return dict(result=data, events=events)
 
 
-def replay(saved, original, study):
+def replay(saved, original, study, prior=None):
     used = {p["seed"] for _, batch in check(original) for rows in batch.values() for p in rows}
     parent = original["result"]
     catalog, result = parent["catalog"], saved["result"]
     events = iter(saved["events"])
     model, registered = transfer.prepare(parent)
+    if prior:
+        need(prior["registration"] == registered, "Changed original learner.")
+        for key in ("anchors", "replications"):
+            used.update(p["seed"] for rows in prior[key].values() for p in rows)
+        learned = repair.fit(parent, prior, transfer.case)
+        need(learned == result["repair"], "Repair changed.")
+        registered["repair"] = digest(learned)
     need(result["complete"] is True and result["type"] == "transfer" and result["state"] == "measured"
          and result["learner"] == model and result["registration"] == registered
          and next(events, None) == dict(kind="transfer-registered", **registered), "Unverified model.")
@@ -76,19 +86,23 @@ def replay(saved, original, study):
 
     anchors = batch("anchors")
     estimates, fallback = transfer.forecast(parent, model, anchors)
+    if prior:
+        choices = repair.apply(parent, learned, anchors, estimates, transfer.case)
+        need(choices == result["choices"], "Choice counts changed.")
     seal = digest([registered, anchors, estimates, fallback])
     need(estimates == result["forecasts"] and fallback == result["fallback"] and seal == result["seal"]
          and next(events, None) == dict(kind="sealed-transfer", seal=seal), "Changed forecast.")
     outcome = assessment.observed(batch("replications"))
-    decision = transfer.compare(estimates, outcome, catalog)
+    decision = transfer.compare(estimates, outcome, catalog, repaired=bool(prior))
     need(result["executions"] == 720 and result["decision"] == decision
          and next(events, None) == dict(kind="checked-transfer", decision=digest(decision))
          and next(events, None) is None, "Unverified result.")
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
-    writer.writerow(["profile", "name", "n", *transfer.ARMS])
+    arms = transfer.ARMS + (repair.EXTRA if prior else ())
+    writer.writerow(["profile", "name", "n", *arms])
     for d, counts in decision["profiles"].items():
-        writer.writerow([d, catalog[d]["name"], counts["n"], *(counts[a] for a in transfer.ARMS)])
+        writer.writerow([d, catalog[d]["name"], counts["n"], *(counts[a] for a in arms)])
     return output.getvalue()
 
 
@@ -96,14 +110,23 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", default="local")
     parser.add_argument("--export")
+    parser.add_argument("--repair", action="store_true", help="Replay both the initial and the repair trial.")
     args = parser.parse_args()
     original = json.loads(gzip.decompress(SAVED.read_bytes()))
-    evidence = snapshot(args.project, args.export) if args.export else json.loads(gzip.decompress(TRIAL.read_bytes()))
+    prior = None
+    if args.repair:
+        prior = json.loads(gzip.decompress(TRIAL.read_bytes()))
+        TRIAL = TRIAL.with_name("repair-study.json.gz")
+        PROFILES = PROFILES.with_name("repair-profiles.csv")
+    evidence = (snapshot(args.project, args.export, args.repair) if args.export else
+                json.loads(gzip.decompress(TRIAL.read_bytes())))
     with TemporaryDirectory() as folder, patch.dict(os.environ, EIC_STATE_DIR=folder):
         study = prepare_study("check")
         with closing(Journal("check")) as journal:
             _, comparison = journal.record(study["run"])
-        text = replay(evidence, original, comparison)
+        if prior:
+            replay(prior, original, comparison)
+        text = replay(evidence, original, comparison, prior["result"] if prior else None)
     if args.export:
         payload = json.dumps(evidence, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         with TRIAL.open("xb") as file:

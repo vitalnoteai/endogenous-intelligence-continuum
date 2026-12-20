@@ -1,0 +1,46 @@
+"""Exercise actual search, application and withdrawal on desktop and narrow touch layouts."""
+import json
+from uuid import uuid4
+from playwright.sync_api import expect, sync_playwright
+from practice_browser import isolated_server
+
+
+def run(browser, url, width):
+    from verification.examiners.rebuild import load
+    project = uuid4().hex
+    page = browser.new_page(viewport={"width": width, "height": 850})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.invent")
+    page.locator('dialog [data-value="eic.invent"]').click()
+    expect(page.locator("h1")).to_have_text("Learn how to search")
+    page.locator("#field-project").fill(project)
+    page.locator("#field-examples").fill(json.dumps(dict(rows=load()[:180])))
+    page.locator("#submit").click()
+    panel = page.locator(".canvasBody")
+    expect(panel).to_contain_text("After resetting task memory", timeout=35000)
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    panel.get_by_role("button", name="Try a history").click()
+    run_id = page.locator("#field-method").input_value()
+    assert len(run_id) == 32
+    page.locator("#submit").click()
+    expect(panel).to_contain_text("Votes")
+    panel.get_by_role("button", name="Source study").click()
+    expect(panel).to_contain_text("Review and ontology")
+    panel.get_by_role("button", name="Withdraw study").click()
+    expect(page.locator("#field-method")).to_have_value(run_id)
+    page.locator("#submit").click()
+    expect(panel).to_contain_text("Withdrew 2 linked records")
+    assert not errors, errors
+    page.close()
+    print(width, "verified learning, prediction, inspection, withdrawal")
+
+
+if __name__ == "__main__":
+    with isolated_server() as origin, sync_playwright() as p:
+        browser = p.chromium.launch()
+        for width in (1440, 390, 320):
+            run(browser, origin, width)
+        browser.close()

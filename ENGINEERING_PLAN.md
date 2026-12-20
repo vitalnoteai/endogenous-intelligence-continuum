@@ -1,5 +1,7 @@
 # EIC engineering plan from P0 to success
 
+**Execution update** — [All eleven reliability checks](07_Workspace/verification/examiners/audit/README.md) now pass on the revised scorer. The [internal exams](07_Workspace/verification/examiners/README.md) and [two prospective transfer trials](07_Workspace/RESEARCH_LOOP.md) are recorded. The repair failed to beat the incumbent. The sections below retain the historical starting point and qualification criteria.
+
 **Purpose** — Build a platform that can take an unfamiliar problem, decide what it needs to learn, invent and test a method, and leave the next generation better able to solve other problems. The long-term ambition is independently verified, broadly superhuman research and engineering performance.
 
 **Starting build** — [`d70e8e1`](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/d70e8e14ab050c483cdae46daaf9c58056285e39). P0 is the reference system. Its historical results have been replayed. P1 has early examiner findings. No later phase has qualified. The acceptance thresholds are engineering proposals. Review them for practical significance and freeze them before each trial. They do not define superintelligence.

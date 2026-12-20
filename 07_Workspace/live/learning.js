@@ -62,12 +62,48 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'transfer') {
+  if (item.type === 'invention') {
+    if (!data.metadata || data.metadata.valid) {
+      controls += next('Try a history', 'tryMethod', item.run) + next('Withdraw study', 'revise', item.run);
+    }
+    const rule = (r) => Array.isArray(r) ? r[0] + '(' + r.slice(1).join(', ') + ')' : r;
+    const p = item.proposal, scores = item.results;
+    const labels = {parent:'Parent rule', child:'Proposed rule', primitive:'Single expression',
+      memory:'Earlier committee', active:'With chosen probes', fixed:'With fixed probes'};
+    result = '<h3>Question from the evidence</h3><p>' + esc(item.question.question) + '</p>' +
+      '<h3>Proposed ranking rule</h3><p class="equation">' + esc(rule(p.rule)) + '</p>' +
+      '<p class="hint">' + esc(p.attempts.length) + ' rules compared · ' + esc(p.width) +
+      ' procedure slots · ' + esc(item.verdict.authority) + '</p>' +
+      '<h3>After resetting task memory</h3>' +
+      table(['parent','child','primitive'].map(k => ({method:labels[k], correct:scores[k], tested:scores.n}))) +
+      '<h3>Observation experiment</h3>' +
+      table(['memory','active','fixed'].filter(k => k in scores).map(k => ({method:labels[k], correct:scores[k], tested:scores.n}))) +
+      expandStudy('Chosen observations', table(item.probes.map(p => ({index:p.index, expected_gain:p.value.toFixed(4),
+        observation:p.outcome, hypotheses_left:p.remaining})))) +
+      expandStudy('Rules on development examples', table(p.attempts.map(t =>
+        ({rule:rule(t.rule), correct:t.correct, tested:p.n})))) +
+      expandStudy('Learned expressions', table(item.controls.child.map(([scope, tail, axis, count, reduction]) =>
+        ({scope, history:tail === 1 ? 'Full' : 'Last third', axis, neighbors:count || 'Nearest set', reduction})))) +
+      expandStudy('Review and ontology', facts(item.verdict) + facts(item.ontology.terms));
+  } else if (item.type === 'procedure') {
+    if (item.method) controls += next('Source study', 'inspect', item.method);
+    result = item.state === 'abstained' ? '<p>' + esc(item.reason) + '</p>' :
+      '<h3>Votes</h3>' + facts(item.votes) + item.paths.map((p, i) =>
+        expandStudy('Procedure ' + (i+1) + ' · ' + p.forecast,
+          '<p class="equation">' + esc(p.procedure.join(' · ')) + '</p>' + table(p.path))).join('');
+  } else if (item.type === 'transfer') {
     controls += next('Language study', 'inspect', item.method);
+    if (item.previous) controls += next('Original test', 'inspect', item.previous);
+    else if (item.complete && (!data.metadata || data.metadata.valid))
+      controls += next('Learn from errors and retest', 'repair', item.run);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
     result = item.complete
       ? '<h3>Fresh transfer test</h3>' + table([item.decision.totals]) +
         '<p class="hint">Both candidates deferred to the incumbent on ' + esc(item.fallback) +
         ' single-symbol histories. No method was replaced.</p>' +
+        (item.repair ? '<h3>Choosing a procedure</h3>' + facts(item.choices) +
+          '<p>Other kernels excludes the target simulator family when learning the repair. Rotated shifts the same choices to other cases.</p>' +
+          expandStudy('Learned rule', '<pre>' + esc(JSON.stringify(item.repair.tree, null, 2)) + '</pre>') : '') +
         '<h3>Correct forecasts by profile</h3>' +
         table(Object.entries(item.decision.profiles).map(([profile, row]) => ({profile, ...row})))
       : '<p>' + esc(item.error) + '</p>';
@@ -140,11 +176,19 @@ function followLearning(action, value) {
   const data = record.result.data;
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
-  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise',
-    challenge: 'challenge', transfer: 'transfer', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
+  const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
+    challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'useLanguage') {
+  if (action === 'repair') {
+    el('field-method').value = method.method;
+    el('field-previous').value = value;
+    notice('Learn from this test and freeze the repair before 720 new simulator executions.');
+  } else if (action === 'tryMethod') {
+    el('field-method').value = value;
+    el('field-case').value = JSON.stringify({query:2, events:[['a',1,3],['b',2,2],['a',1,5],['b',2,4]]}, null, 2);
+    notice('Enter a query and 4 to 128 chronological observations.');
+  } else if (action === 'useLanguage') {
     el('field-method').value = method.run;
     const count = value ? method.library.find((e) => e.name === value).arity : 0;
     const sample = count ? {call:value, inputs:Array.from({length:count}, () => [])} :

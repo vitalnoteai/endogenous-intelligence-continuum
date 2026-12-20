@@ -1,0 +1,20 @@
+{
+  "frozen_revision": "14daf4154094e43ead1feed91bcb4b6ef02a6b88",
+  "sha256": {
+    "reference_interpreter.py": "dc3176cce674a3af4152617912d0fad4651981110ba958ef69f2a42779bb4a99",
+    "development.json.gz": "4a95d5e1dd0cafab23cc16c7a38ccb097f4b8f52b886739ae75172d28f757a62",
+    "candidate.json": "27421a612660a6debfca875cb83d0cc72edf518186ea1a110a6f5479069fbf95"
+  },
+  "n": 1000,
+  "matches": 1000,
+  "different_indices": [],
+  "correct": 971,
+  "single_symbol_abstained": true,
+  "reference_python": "3.14.3",
+  "reference_flags": [
+    "-I",
+    "-S",
+    "-B"
+  ],
+  "comparison": "bridge.continuum.invention.predict_many in a separate process"
+}

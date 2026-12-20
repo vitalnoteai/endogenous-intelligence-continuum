@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2157,
+  "file_count": 2170,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,8 +5025,8 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "7e20de5b2edb67cfbb09b7dc79fece222c87a210c3b12a6ecb1395643ca95fef",
-      "bytes": 7033
+      "sha256": "0afe555a72f205d9e9104f1e15a1d738ad0103bf171f651796602b5c497cfe5e",
+      "bytes": 7146
     },
     {
       "path": "07_Workspace/DOMAIN_PLAN.md",
@@ -5050,8 +5050,8 @@
     },
     {
       "path": "07_Workspace/INVENTION.md",
-      "sha256": "c28a55ddad8f0145f945c283c70936960f6b207535c94cbd82e65d2d392f9a75",
-      "bytes": 41006
+      "sha256": "3d2ae6de5090a81f57a871fb8772dcc7a5735c10ef5ba3a72409f040aee6c1a9",
+      "bytes": 41073
     },
     {
       "path": "07_Workspace/LEARNING.md",
@@ -5065,13 +5065,18 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "396f48cfaf37d49864741963aab8fa0d0f813d4526e830fc046f27ed88fda673",
-      "bytes": 6149
+      "sha256": "2a58db2de019481467cd2689b59e16949d6e7f1dba439d6a750cb5609ec6597d",
+      "bytes": 6382
     },
     {
       "path": "07_Workspace/REASONING.md",
       "sha256": "0c7ce70121570b042c89697f20d07450fe3f9aef61318b891f09fa6389e51e1f",
       "bytes": 10404
+    },
+    {
+      "path": "07_Workspace/RESEARCH_LOOP.md",
+      "sha256": "56f791ac72ce00b64caf3e07a34452fbd16c07cc06424c0182709a39b25302d4",
+      "bytes": 7139
     },
     {
       "path": "07_Workspace/STREAMS.md",
@@ -5140,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "8dc56246fbc7295b141c74e4f0de14e64ea51140f24179fcff68ead3a105efbf",
-      "bytes": 5964
+      "sha256": "dcde75795a08cc2d59a44f134f1741c99805869ed0577432f01692eb9d046262",
+      "bytes": 5986
     },
     {
       "path": "07_Workspace/bridge/continuum/automata.py",
@@ -5155,8 +5160,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/decisions.py",
-      "sha256": "dcf391e424600b72144353935da86007f20480c60a410aad13000522bd4496ef",
-      "bytes": 10375
+      "sha256": "f0fd5a7a26c779fbfd03cd442d306a4ab071fb6bb7652b46f52597ba53669948",
+      "bytes": 10413
     },
     {
       "path": "07_Workspace/bridge/continuum/design.py",
@@ -5179,9 +5184,34 @@
       "bytes": 12404
     },
     {
+      "path": "07_Workspace/bridge/continuum/invention/lab.py",
+      "sha256": "f1c8c57c63fe8873c3f0687ed2ad1850ed6ba4adacca413bdfcab7a554115592",
+      "bytes": 10550
+    },
+    {
       "path": "07_Workspace/bridge/continuum/invention/learner.py",
       "sha256": "1fb3f3a13f0afea0b35e2bef2ef9a462aa3572d429b7b580ac57103eb3042f09",
       "bytes": 3980
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/meaning.py",
+      "sha256": "7d6e214e4df87a90fc95e957e8d83d0d69e41db071d3f05df8a4ae167fae2619",
+      "bytes": 2992
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/policy.py",
+      "sha256": "b056eb7527ca9e7a9de35c7fc1d256cbc7e22db078f293992ad47e997edd7776",
+      "bytes": 4834
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/reference_interpreter.py",
+      "sha256": "dc3176cce674a3af4152617912d0fad4651981110ba958ef69f2a42779bb4a99",
+      "bytes": 8617
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/invention/repair.py",
+      "sha256": "9c90104929aa5ae8729b7ee573c7366af5e98354099efe262f0eb34b4a33a843",
+      "bytes": 3922
     },
     {
       "path": "07_Workspace/bridge/continuum/invention/synthesis.py",
@@ -5195,8 +5225,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/invention/transfer.py",
-      "sha256": "07ce6ce3dada447f3792c0f7492beb3c6deac04ed19ee46ed36dd1fd1aecf42a",
-      "bytes": 7786
+      "sha256": "3eaa0c0ab5ca227e6e0766382ed614ff8430725d61c7a25c323f750ea5bced65",
+      "bytes": 9217
     },
     {
       "path": "07_Workspace/bridge/continuum/journal.py",
@@ -5415,8 +5445,8 @@
     },
     {
       "path": "07_Workspace/bridge/server.py",
-      "sha256": "3b6e24938800774320b8ca0d2821166e3df7be6beffcb7012d036042b10b031e",
-      "bytes": 4079
+      "sha256": "020189995f22bfc72ce38326d8ad267edde68ef6be84f6eb0946a44d751f887d",
+      "bytes": 4093
     },
     {
       "path": "07_Workspace/bridge/workflow.py",
@@ -5455,8 +5485,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "92e35bc607ab4a88bc6f64ecbae6bb11088533c993aaa0ae4df023f24f2d0709",
-      "bytes": 10793
+      "sha256": "2cf4fcba0a83e10efee7abd168e0a7b10384f1e0c074deac67b0135ebda20472",
+      "bytes": 14294
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5465,8 +5495,8 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "7ace205cde84f16e99ed0ef710e33eaede35753da8e48e4f6b5063f2114c1c54",
-      "bytes": 23109
+      "sha256": "dcf109194f121578866e5183d64129777061a871aa0ac329955ebda8543d3a14",
+      "bytes": 23217
     },
     {
       "path": "07_Workspace/live/native.js",
@@ -5542,6 +5572,11 @@
       "path": "07_Workspace/tests/interactions.py",
       "sha256": "67cdb51544fdc503312eded30759a40d69155813723e8d07dcd8e0951896915b",
       "bytes": 11912
+    },
+    {
+      "path": "07_Workspace/tests/invention_browser.py",
+      "sha256": "c38a33bf067aa01e4bb05b89cf116b2afb6448735f75e762095ee994f6b88215",
+      "bytes": 2031
     },
     {
       "path": "07_Workspace/tests/language_browser.py",
@@ -5629,6 +5664,11 @@
       "bytes": 3530
     },
     {
+      "path": "07_Workspace/tests/test_research_loop.py",
+      "sha256": "1ff36458fec1b82da0d49063e0e1d17f09eed0748fbb7a9dbe297f1258c41c92",
+      "bytes": 6579
+    },
+    {
       "path": "07_Workspace/tests/test_streams.py",
       "sha256": "2fcc01ad3906c346f46f81ddbc83e315af6e498bcaa4636f59135fbd0194c353",
       "bytes": 5363
@@ -5704,6 +5744,11 @@
       "bytes": 204960
     },
     {
+      "path": "07_Workspace/verification/continuum/invention-study.json",
+      "sha256": "508c4aa425f0c5dd4e43967de74daa175ed4224afd24f60b6912e50e1969b3eb",
+      "bytes": 15951
+    },
+    {
       "path": "07_Workspace/verification/continuum/language-profiles.csv",
       "sha256": "7196572da97ae4a9188f4eb912c8b2675f50f6ddfd6aceb655437b7b21936603",
       "bytes": 2230
@@ -5752,6 +5797,16 @@
       "path": "07_Workspace/verification/continuum/reasoning.json",
       "sha256": "b167d48937a573aef1728ed1ab9fbef6adcac9aeda82fb1ce22a08dead2da931",
       "bytes": 25566
+    },
+    {
+      "path": "07_Workspace/verification/continuum/repair-profiles.csv",
+      "sha256": "9b4de7ffcfff894dbbe36b04d2d3aee8f29ce86e00ff5c3e32ebe287d0c5ba53",
+      "bytes": 1728
+    },
+    {
+      "path": "07_Workspace/verification/continuum/repair-study.json.gz",
+      "sha256": "4f09506b25160780d1765a6020e23c8068282cec2d5634cc5557decacf75fca7",
+      "bytes": 80485
     },
     {
       "path": "07_Workspace/verification/continuum/strategy.json",
@@ -5822,6 +5877,11 @@
       "path": "07_Workspace/verification/examiners/audit/qualification_probes.py",
       "sha256": "560bf93d1c1d8640cbfa4373db466c1cab5a9345b9f6e05e40277dca06d95cca",
       "bytes": 3135
+    },
+    {
+      "path": "07_Workspace/verification/examiners/audit/reference_development.json",
+      "sha256": "31161d8fa52365e33f5b878f6ae1b256f9791144afc7fe4193810e8689045030",
+      "bytes": 653
     },
     {
       "path": "07_Workspace/verification/examiners/development.json.gz",
@@ -5979,6 +6039,11 @@
       "bytes": 6504
     },
     {
+      "path": "07_Workspace/verification/invention_study.py",
+      "sha256": "a317415ee862c50a702abe1111822bd2b9724120595c92e6a338a1ab047dd4e4",
+      "bytes": 2012
+    },
+    {
       "path": "07_Workspace/verification/language_study.py",
       "sha256": "ce0df5ab843e5b306ed116f2b395acd37257f931c640606cdfe3d59b3d1faf2c",
       "bytes": 12184
@@ -6030,8 +6095,8 @@
     },
     {
       "path": "07_Workspace/verification/transfer_study.py",
-      "sha256": "5ef13d6dafe5192d8506594df155d390f245eb0a70d1f3b1a4335316a6b6e553",
-      "bytes": 5775
+      "sha256": "59afabad5895bf2b4f8d8b410e0be72c7138a10831aecf546f93bf944e23400f",
+      "bytes": 6991
     },
     {
       "path": "07_Workspace/verification/verify_package.py",
@@ -10780,8 +10845,8 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "1e86cce3cce6310896a0cd8580ccd21edca30216ac1f7427e0ffa56a69fc3e8f",
-      "bytes": 26332
+      "sha256": "308a1cb98bee44ca7e3802836be5a987462607bfa46220a85b53f18ca2d731f9",
+      "bytes": 26751
     },
     {
       "path": "README.md",

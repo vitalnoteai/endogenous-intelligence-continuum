@@ -1,10 +1,12 @@
 # EIC workspace · 01 Vector Cut
 
+**[Learn how to search](RESEARCH_LOOP.md)** develops a procedure, tests a change to the learning rule and checks the result after a memory reset. Try the new method on your own history or inspect a repair against competing methods.
+
 **Test procedure transfer** on a qualified language study runs 720 fresh simulator executions across all 30 profiles. [Examiner results and transfer evidence](verification/examiners/README.md)
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The local server exposes 34 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
+The local server exposes 36 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
 
 **Discover** also offers [stream procedure discovery](STREAMS.md) and [reasoning over recorded evidence](REASONING.md). Use **Invent → Autonomous practice** to [learn numeric procedures in the dispatch simulator](LEARNING.md). These options work without the ZIP.
 

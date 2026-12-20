@@ -1,5 +1,7 @@
 # How EIC could invent a method and improve its own learning
 
+[Implemented research loop and measured limits](RESEARCH_LOOP.md)
+
 [Program](../ENGINEERING_PLAN.md) · [Build assignments](ENGINEERING_BACKLOG.md) · [Independent tests](verification/plan/ACCEPTANCE.md) · [Ontology bindings](verification/plan/bindings.csv)
 
 **Status** — Engineering specification. P4–P7 are open. All examples in this document are public development material. Neither these examples nor variations of them can certify the capability.

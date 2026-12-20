@@ -73,6 +73,7 @@ function chrome() {
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
     btn('choose', 'Native research', 'Compass', '', 'eic.native') +
     btn('choose', 'Expand language', 'Lightbulb', '', 'eic.evolve') +
+    btn('choose', 'Learn how to search', 'Compass', '', 'eic.invent') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
@@ -373,7 +374,7 @@ async function run(args) {
   tab = 'Skills';
   const headers = { 'Content-Type': 'application/json' };
   if (['eic.develop', 'eic.experiment', 'eic.learn', 'eic.reason', 'eic.native', 'eic.induce',
-       'eic.evolve', 'eic.challenge', 'eic.transfer'].includes(selected.name)) {
+       'eic.evolve', 'eic.challenge', 'eic.transfer', 'eic.invent'].includes(selected.name)) {
     const key = crypto.randomUUID().replaceAll('-', '');
     headers['X-EIC-Practice'] = key;
     controller.practice = '/api/practice/' + key;
@@ -467,6 +468,7 @@ document.addEventListener('click', (event) => {
     case 'apply':
     case 'useStream':
     case 'useLanguage':
+    case 'tryMethod':
     case 'transfer':
     case 'challenge':
     case 'reasonCase':
