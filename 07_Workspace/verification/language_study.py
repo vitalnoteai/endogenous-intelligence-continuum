@@ -2,9 +2,12 @@
 import argparse
 from contextlib import closing
 from copy import deepcopy
+import csv
 import gzip
+import io
 from itertools import groupby
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -145,12 +148,48 @@ def replay(saved, native):
         print("All operator definitions, measurements, forecasts and decisions reproduced.")
 
 
+def reverse_sample(saved):
+    """Re-execute the first pair per profile and stage, reversing stage and arm order."""
+    plans = check(saved)
+    panel = Panel()
+    originals = {d: [rows[d][0] for _, rows in reversed(plans)] for d in sorted(panel.entries)}
+    requests = {d: [[p["seed"], p["dose"]] for p in pairs] for d, pairs in originals.items()}
+    observed = panel.run(requests, "Order control", reverse=True)
+    comparisons = 0
+    for d, pairs in originals.items():
+        for expected, actual in zip(pairs, observed[d], strict=True):
+            for arm in ("reference", "probe"):
+                a, b = expected[arm], actual[arm]
+                need(a["setting"] == b["setting"] and a["workload_hash"] == b["workload_hash"],
+                     f"{d} changed inputs.")
+                for key, value in a["values"].items():
+                    need(math.isclose(value, b["values"][key], rel_tol=1e-9, abs_tol=1e-9),
+                         f"{d} changed endpoint {key}.")
+                    comparisons += 1
+    print("Reversed stage and arm order.", comparisons, "endpoint values reproduced.")
+
+
+def profile_table(saved):
+    data = saved["result"]
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    methods = ["evolved", "previous_eic", "repeat_last", "pooled", "matched", "no_library", "frozen"]
+    writer.writerow(["profile", "name", "predictions", *methods, "block_1", "block_2", "block_3"])
+    for d, counts in sorted(data["decision"]["profiles"].items()):
+        writer.writerow([d, data["catalog"][d]["name"], counts["n"], *(counts[k] for k in methods),
+                         *(b["profiles"][d]["evolved"]["correct"] for b in data["blocks"])])
+    return stream.getvalue()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, default=SAVED)
-    parser.add_argument("--export")
     parser.add_argument("--project", default="local")
-    parser.add_argument("--native", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--export")
+    mode.add_argument("--native", action="store_true")
+    mode.add_argument("--reverse-sample", action="store_true")
+    mode.add_argument("--csv", type=Path, help="Write correct counts for each profile.")
     args = parser.parse_args()
     if args.export:
         evidence = snapshot(args.project, args.export)
@@ -159,4 +198,12 @@ if __name__ == "__main__":
         with args.file.open("xb") as stream:
             stream.write(gzip.compress(payload, mtime=0))
     else:
-        replay(json.loads(gzip.decompress(args.file.read_bytes())), args.native)
+        saved = json.loads(gzip.decompress(args.file.read_bytes()))
+        if args.csv:
+            check(saved)
+            with args.csv.open("x", encoding="utf-8", newline="") as out:
+                out.write(profile_table(saved))
+        elif args.reverse_sample:
+            reverse_sample(saved)
+        else:
+            replay(saved, args.native)

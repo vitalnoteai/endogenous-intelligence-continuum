@@ -50,3 +50,28 @@ Each generation can add four definitions. Later searches can substitute new argu
 ### Tests
 
 From `07_Workspace`, run `python -B -m unittest discover -s tests -p test_language.py`. With Playwright and Chromium installed, `python -B tests/language_browser.py` checks the interface against an isolated synthetic project. The live study uses the original ZIP and local project storage. The [verification tool](verification/language_study.py) can export the first completed study in a project with `--project NAME --export RUN --file PATH`, and replay it with `--file PATH` in temporary memory. Add `--native` to re-execute the original kernels.
+
+## First prospective study
+
+The [protocol](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/24ead2a1a46ace5d8b4f8475feae55f9e4faa5dd) preceded the measurements. On 20 December 2026, the new program passed all three primary comparisons. Each block tested 1,212 predictions. Each percentage in the first three columns is the unweighted mean of 30 profile accuracies.
+
+| Block | Evolved | Prior EIC | Repeat anchor | Base language | Matched vote |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,127 · 92.78% | 1,112 · 91.55% | 1,099 · 90.69% | 1,127 | 1,136 |
+| 2 | 1,135 · 93.43% | 1,051 · 86.78% | 1,093 · 89.93% | 1,135 | 1,138 |
+| 3 | 1,145 · 94.49% | 1,102 · 90.72% | 1,112 · 91.83% | 1,137 | 1,140 |
+| Total · profile mean | 3,407 · 93.56% | 3,265 · 89.68% | 3,304 · 90.82% | 3,399 | 3,414 |
+
+The 28-kernel mean accuracies were 93.55% for the evolved method, 89.85% for prior EIC and 90.80% for repeating the anchor. Prior EIC abstained 27 times. The evolved method made a prediction on every case. It improved on prior EIC in 19 profiles, tied in 10 and lost one correct prediction in D15, battery energy storage. Prior EIC already had perfect scores in nine profiles. See [all 30 profile counts](verification/continuum/language-profiles.csv).
+
+**What changed**. EIC introduced four definitions in each generation. The first selected program counted each matching response twice. The second called that operation on a doubled input. This affected the relative weights but left every winning class unchanged. The third program used a previously discovered two-argument operation and a comparison of the earlier and requested settings. Its effective rule gave a matching setting twice the weight of a different setting. The definitions and their dependencies appear in the [study record](verification/continuum/language-study.json.gz).
+
+**Limits of attribution**. A pooled vote, the first frozen program and a fresh search without a library all scored 3,399. The evolved program changed eight predictions relative to the base search, all correct, all in D15 in block three. Matched voting beat EIC by seven predictions overall. The primary gain over prior EIC includes the benefit of additional history. Only the comparison using equal history isolates the incremental change from operator reuse.
+
+Running `python -B verification/language_study.py` against the saved measurements reproduced the operator definitions, forecasts, scores and decisions. Running the same command with `--reverse-sample` re-executed the first pair per profile from each of the seven stages, reversing stage order and arm order. All 1,414 selected scalar values matched with relative and absolute tolerance 1e−9. The remaining native pairs were checked through recorded inputs. The archive remains local.
+
+## Follow-up protocol for the frozen program
+
+This separate follow-up was specified after the first study and before drawing follow-up observations. Freeze the final program, first program and final base-language comparator. Give all three the same 54 eligible observations per profile from the first study, excluding its replications. Use three consecutive blocks of six new anchors and six new replications per profile, balanced within each block. Each forecast also sees its own anchor. Seal the entire follow-up forecast before drawing any replication seed. Do not update the library or train on this follow-up.
+
+Require strictly more correct predictions and a higher mean profile accuracy than both equal-history program controls in every block. Also report repeating the anchor, pooled and matched voting. Report all 30 profiles regardless of the outcome. This check measures whether the selected rule's advantage repeats when the available history is held equal. Its outcome cannot change the first study's verdict.

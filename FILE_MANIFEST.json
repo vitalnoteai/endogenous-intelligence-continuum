@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2090,
+  "file_count": 2093,
   "files": [
     {
       "path": ".gitattributes",
@@ -5030,8 +5030,8 @@
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
-      "sha256": "5310d3652e157e58b02e9478e5ed977306ccfdf5bd57d988260f53e4a918e6b8",
-      "bytes": 7571
+      "sha256": "effe838775ffb7e26e688aba71cb1289ae3bf1ec1a8f9d4b7c1b6655302ae9d1",
+      "bytes": 11422
     },
     {
       "path": "07_Workspace/INTEGRATION.md",
@@ -5529,6 +5529,11 @@
       "bytes": 7338
     },
     {
+      "path": "07_Workspace/tests/test_language_audit.py",
+      "sha256": "9abf908b13b1f322e0fe4cbf424d268091454b08f8c1a11becb170275b377518",
+      "bytes": 3610
+    },
+    {
       "path": "07_Workspace/tests/test_local.py",
       "sha256": "dcd6957344fde0515d8d389bf5b2163c3b09824fd89b8716affa8623d871a4ea",
       "bytes": 5190
@@ -5629,6 +5634,16 @@
       "bytes": 57462
     },
     {
+      "path": "07_Workspace/verification/continuum/language-profiles.csv",
+      "sha256": "7196572da97ae4a9188f4eb912c8b2675f50f6ddfd6aceb655437b7b21936603",
+      "bytes": 2230
+    },
+    {
+      "path": "07_Workspace/verification/continuum/language-study.json.gz",
+      "sha256": "735c5a0b57308b6ba54d0722a9b9d02b723fa5465cf4afff4d7dd4d69be3c9bd",
+      "bytes": 533663
+    },
+    {
       "path": "07_Workspace/verification/continuum/mechanisms.csv",
       "sha256": "85419007a3fc420aabe5d3f48871ba6ee8e758e62b3901178d8ee000d2a840e6",
       "bytes": 9896
@@ -5680,8 +5695,8 @@
     },
     {
       "path": "07_Workspace/verification/language_study.py",
-      "sha256": "ce850917e3284654e3627fbdefb83c3d2c097835a53b185f7c5e79aae2faa754",
-      "bytes": 8057
+      "sha256": "3505a53a5ecbfeacc54d27d1086f17ce6a1d47ac8d88c8f7eb3c0cb9746e1b95",
+      "bytes": 10303
     },
     {
       "path": "07_Workspace/verification/native_learning.py",
