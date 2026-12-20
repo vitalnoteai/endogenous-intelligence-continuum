@@ -2,6 +2,8 @@
 
 [Program](../ENGINEERING_PLAN.md) · [Implementation work](ENGINEERING_BACKLOG.md) · [Source catalog](../06_Competitive_Validation/phase_i/protocols/domains.json) · [Current instruments](bridge/continuum/native/instruments.py)
 
+**P8 decision** — [All 90 comparisons](verification/p8/MATRIX.md) passed in the [registered service models](verification/p8/README.md#contracts-and-eligibility). The [report](verification/p8/RESULTS.md) explains the fixed installations, matched workloads, independent checks and cases in which the savings disappear. The original assignments and comparison rules follow.
+
 These assignments define **proposed offline engineering tests**. The archive supplies models and historical evidence. Each new assignment needs a runnable task, an independently implemented checker and a credible reference method. Simulation success supports only the precise tested scope. Use fictional inputs for administrative, health, infrastructure and financial examples. No clinical decisions, control of live systems or transactions are included.
 
 ## Counting progress

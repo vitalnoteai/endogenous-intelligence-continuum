@@ -1,6 +1,6 @@
 # EIC engineering plan from P0 to success
 
-**Current engineering decision** — P1 through P7 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
+**Current engineering decision** — P1 through P8 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
 
 | Milestone | Evidence and scope |
 | --- | --- |
@@ -11,8 +11,9 @@
 | [P5 · use earlier methods together](07_Workspace/verification/p5/RESULTS.md) | EIC combined two learned programs on 12 service models. It made no errors in 9,216 decisions. An independent program with the same library tied using less work. The corrected release also rejects duplicate sources. |
 | [P6 · find and repair errors](07_Workspace/verification/p6/RESULTS.md) | EIC repaired 100 single faults and left 100 clean cases unchanged. After a correction, it repaired all 20 fresh fault pairs. When asked about partial repairs, it answered 24 correctly and withheld 16. |
 | [P7 · improve how EIC learns](07_Workspace/verification/p7/RESULTS.md) | Three consecutive generations each improved on their parent on fresh port, procurement and computing tasks. The last generation reached the same learning target with 74.86–76.63% fewer credits than the original, by service median. All three services used recurring contexts and a shared measurement format. |
+| [P8 · sustain improvements across 30 domains](07_Workspace/verification/p8/RESULTS.md) | [All 90 decisions](07_Workspace/verification/p8/MATRIX.md) passed. EIC learned measurement schedules for one more installation in each domain per campaign. At equal optimal service the final planner used 45.93–45.96% fewer credits than the original, including preparation spread over 128 workloads. At 16 workloads all gains reversed. |
 
-**Next open question** — P8 asks whether sustained improvements hold across all 30 domains, with a meaningful service outcome and protected limits in each. Later expert comparisons remain open. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P7](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
+**Next open question** — [P9](#p9--solve-unfamiliar-work-from-a-goal) asks whether EIC can deliver usable work from written goals in five unfamiliar task families without custom adapters or solution hints. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P8](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
 
 **Earlier operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) produced checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. These earlier results remain part of the record.
 
@@ -24,7 +25,7 @@
 
 **Progress rule** — EIC advances when it demonstrates a new ability under independent testing. Passing a test on a familiar example is insufficient. The examiner must be able to reproduce the improvement on fresh work, explain which change caused it and identify what remains unproven.
 
-**Current position** — EIC learns procedures and predicts the direction of changes. The first useful product is a researcher that can take a goal, find a missing fact, test an explanation, deliver a checked plan and reuse what it learned. At P7, EIC must repeatedly improve how it learns. The program continues through broad application, original discoveries, expert comparisons and independent operation.
+**Current position** — EIC can learn procedures and reuse them on fresh jobs in the tested environments. P8 used a common problem format and stable controls. Solving unfamiliar work directly from goals, original discoveries, expert comparisons and independent operation remain open.
 
 | Decision | Evidence required | Where to start |
 | --- | --- | --- |

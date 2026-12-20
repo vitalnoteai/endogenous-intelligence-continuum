@@ -5025,18 +5025,18 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "caab2e979233c696ea328bdc42990e4f78a56419bc0ebe86331e9c6960edbd80",
+      "sha256": "930f5bc475728652da986a7bafa284a62088107ac35e91bb04c464242aae2091",
       "bytes": 7146
     },
     {
       "path": "07_Workspace/DOMAIN_PLAN.md",
-      "sha256": "324bc4a9c23e93d8c2fa0d145e27e696b91b17ac3c2b6b985c0982ca02b52d8e",
-      "bytes": 9852
+      "sha256": "d0bef100d418aec5330a2b93d10c54dac6ccce6db7196a1b9746b718ce07beb9",
+      "bytes": 10226
     },
     {
       "path": "07_Workspace/ENGINEERING_BACKLOG.md",
-      "sha256": "5e318f7a035a8054065a64509869bad4f4dad7310bbbd0356ffbfa0ab8b6472f",
-      "bytes": 21775
+      "sha256": "f4c7a2f8b41d4d74b7cba631fee7b3fba7ed8682bd6c0ade297d40a171dec4d4",
+      "bytes": 21900
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "7035dc642d3fe9a36eb39f35d94fd2334cb342731ec275408460475f8658a142",
-      "bytes": 8696
+      "sha256": "4843761b0f83c5713f6e8fcef26b7fcd0f1521b4db9d4d242ec1f55650f993b4",
+      "bytes": 9074
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -15135,13 +15135,13 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "1338f56274539049d160f30baf3cb36f64447bb6ddd44ca2fc625ee0ae232ef5",
-      "bytes": 29612
+      "sha256": "e424ab30edf63a4d0a5b84703b010c282a1fcca131bffc256e24990ccecd9e3c",
+      "bytes": 29932
     },
     {
       "path": "README.md",
-      "sha256": "37cc9d2b59e64fec6e113d3c5011e3ff1a7c45d4edf79d96f24e846dd903a92e",
-      "bytes": 12268
+      "sha256": "7c689bb602305fe376d9cd12ad689a585238214a488bbfe272c18e70a83f8513",
+      "bytes": 12756
     }
   ]
 }
