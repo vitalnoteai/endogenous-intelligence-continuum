@@ -13,7 +13,7 @@ Set-Location 07_Workspace
 & "$env:LOCALAPPDATA\EIC\workspace-venv\Scripts\python.exe" -B -m bridge.server
 ```
 
-On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 33 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md), [language expansion and its follow-up](EVOLUTION.md) also need the registered ZIP. The other skills need only `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
+On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 34 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md), [language expansion and its follow-up](EVOLUTION.md) also need the registered ZIP. The other skills need only `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
 
 ## Use a source
 

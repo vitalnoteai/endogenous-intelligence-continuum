@@ -1,0 +1,2 @@
+# Preserve the original byte-level commitments, including seed line endings.
+* -text

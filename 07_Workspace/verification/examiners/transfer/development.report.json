@@ -1,0 +1,89 @@
+{
+  "baseline": "d70e8e14ab050c483cdae46daaf9c58056285e39",
+  "split": "development",
+  "commit_sha256": "18fd76e7e19124a99e379d2ef30fdb1511ab0bd15f07cb4ab924166761583cc9",
+  "predictions_sha256": "2ecbb966eb72346ded8c06bf42e9e8accf34dcc9c5d7a609fb5413d696a80c80",
+  "invalid_predictions": {
+    "d70e8e1": 0,
+    "plurality": 0,
+    "exact": 0,
+    "last": 0
+  },
+  "scores": {
+    "all": {
+      "n": 400,
+      "correct": {
+        "d70e8e1": 162,
+        "plurality": 156,
+        "exact": 164,
+        "last": 145
+      },
+      "accuracy": {
+        "d70e8e1": 0.405,
+        "plurality": 0.39,
+        "exact": 0.41,
+        "last": 0.3625
+      }
+    },
+    "demand": {
+      "n": 100,
+      "correct": {
+        "d70e8e1": 41,
+        "plurality": 41,
+        "exact": 41,
+        "last": 32
+      },
+      "accuracy": {
+        "d70e8e1": 0.41,
+        "plurality": 0.41,
+        "exact": 0.41,
+        "last": 0.32
+      }
+    },
+    "grants": {
+      "n": 100,
+      "correct": {
+        "d70e8e1": 31,
+        "plurality": 33,
+        "exact": 36,
+        "last": 43
+      },
+      "accuracy": {
+        "d70e8e1": 0.31,
+        "plurality": 0.33,
+        "exact": 0.36,
+        "last": 0.43
+      }
+    },
+    "rotation": {
+      "n": 100,
+      "correct": {
+        "d70e8e1": 49,
+        "plurality": 41,
+        "exact": 46,
+        "last": 32
+      },
+      "accuracy": {
+        "d70e8e1": 0.49,
+        "plurality": 0.41,
+        "exact": 0.46,
+        "last": 0.32
+      }
+    },
+    "zones": {
+      "n": 100,
+      "correct": {
+        "d70e8e1": 41,
+        "plurality": 41,
+        "exact": 41,
+        "last": 38
+      },
+      "accuracy": {
+        "d70e8e1": 0.41,
+        "plurality": 0.41,
+        "exact": 0.41,
+        "last": 0.38
+      }
+    }
+  }
+}

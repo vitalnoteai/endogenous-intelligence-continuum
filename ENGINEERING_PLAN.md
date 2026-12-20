@@ -151,7 +151,7 @@ The selected operation gave observations from the requested setting double weigh
 
 Three AI examiners have started the first three roles in a shared environment. They provide adversarial engineering feedback. Institutional independence requires separate people, infrastructure, custody and authority. The [external replication kit](08_External_Replication/README.md) is a useful model for registrations, deviation logs and witnessed runs. Its existing results cover different questions. The [staffing plan](07_Workspace/ENGINEERING_BACKLOG.md#who-does-the-work) assigns responsibility for putting that outside team in place.
 
-The first [registered diagnostic trials](07_Workspace/verification/examiners/REGISTRATION.md) cover transfer and adaptation. Original EIC answered 162 of 400 and 283 of 600 development questions correctly. Exact-setting voting scored 164 and 300 respectively. The 400 and 800 reserved cases remain unscored. These are synthetic prediction tasks. Even a pass on both leaves the three operational pilots and subsequent phases open.
+The first [registered diagnostic trials](07_Workspace/verification/examiners/REGISTRATION.md) cover transfer and adaptation. Original EIC answered 162 of 400 and 283 of 600 development questions correctly. Exact-setting voting scored 164 and 300 respectively. The [frozen learner passed both internal exams](07_Workspace/verification/examiners/README.md). In fresh native experiments the imported method then lost 21 of 606 forecasts relative to the incumbent. These are synthetic prediction tasks. Even a pass on both leaves the three operational pilots and subsequent phases open.
 
 ### One improvement cycle
 
