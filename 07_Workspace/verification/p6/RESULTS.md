@@ -34,3 +34,5 @@ The separate test used input instruments outside the active P5 library. No fault
 The repair improved the result in 109 of 128 matched groups against retry. The remaining 19 tied. All eight registered directions passed. These are real coverage failures on a deliberately selected class of offline tasks. This finding is about retrieving an earlier method that fits, with no claim of universal fault repair.
 
 Run `python -IB 07_Workspace/verification/p6/replay.py` in the workspace environment with local Git history. The replay uses the original frozen worker to check the original receipt, re-executes the retired intervention laws and tests the updated forecast policy separately. **Diagnose a failure** in the workspace shows an incident and a proposed change. The preview has no installation authority.
+
+See the [original custody report](custody/WITNESS.md), [fresh confirmation](supplemental/custody/) and [independent review](review/). Run `python -IB 07_Workspace/verification/p6/review/verify.py 07_Workspace/verification/p6` to regenerate the independent checks, including the original failures.
