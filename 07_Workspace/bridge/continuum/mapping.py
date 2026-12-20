@@ -27,7 +27,11 @@ def align(spec):
 
 
 def match_stage(rows, pool, adapt):
-    need(type(rows) is list and len(rows)==16 and len(pool)<=12,"Invalid target or library size.")
+    need(type(rows) is list and len(rows)==16 and type(pool) is list and len(pool)<=12,
+         "Invalid target or library size.")
+    for body in pool:
+        syntax(body)
+    need(len({digest(body) for body in pool})==len(pool),"Duplicate source method.")
     observed = set()
     for r in rows:
         need(type(r) is dict and set(r)=={"graph","label"} and type(r["label"]) is int and
@@ -40,7 +44,6 @@ def match_stage(rows, pool, adapt):
          "Positive and negative controls required.")
     log, compatible, ranked = [], [], []
     for body in pool:
-        syntax(body)
         answers = [evaluate(body,r["graph"]) for r in rows]
         for polarity in range(1+int(adapt)):
             failed = [i for i,(answer,r) in enumerate(zip(answers,rows))

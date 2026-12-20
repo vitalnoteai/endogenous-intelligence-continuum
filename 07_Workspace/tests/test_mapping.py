@@ -59,3 +59,12 @@ class TestReuse(TestCase):
                 with self.assertRaises(ValueError):
                     db.restore(db.version(),restored,dict(record=restored,evidence=digest(m),replay=True))
                 self.assertTrue(db.get(ids[1])["active"])
+
+    def test_duplicated_unused_source(self):
+        result=bind(profile(),self.rows,self.library)
+        spare=[p for p in self.library if p not in result["programs"]]
+        for duplicate in (spare[0],result["programs"][0]):
+            altered=list(self.library)
+            altered[altered.index(spare[-1])]=dict(reversed(list(duplicate.items())))
+            with self.assertRaisesRegex(ValueError,"Duplicate source"):
+                bind(profile(),self.rows,altered)

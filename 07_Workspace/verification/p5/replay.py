@@ -1,5 +1,8 @@
 """Recompute all mappings and all branch choices against the retired P5 evidence."""
 from pathlib import Path
+import ast
+from functools import lru_cache
+import subprocess
 import sys
 import json
 
@@ -7,11 +10,21 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from trial import ARMS,library,policy,application,fitting,transfer_fit,transfer_apply,digest,require,read,sha,encode
 from assess import assess
-from verification.controlled import kernel,IMAGE
+from verification.controlled import source,IMAGE
+
+
+@lru_cache(None)
+def registered_kernel():
+    # Regenerate historical wire bytes, but execute today's binding checks below.
+    path="530d74d576a3181dbbeaaa6957083b2b0dfd8307:07_Workspace/bridge/continuum/mapping.py"
+    old=subprocess.check_output(["git","-C",str(HERE),"show",path])
+    parts=[source()]+[ast.unparse(n) for n in ast.parse(old).body
+                      if not isinstance(n,ast.ImportFrom) or not n.level]
+    return "\n".join(parts)
 
 
 def validate(stage,jobs,answers,meter):
-    code=kernel(["mapping"])
+    code=registered_kernel()
     require(meter["stage"]==stage and meter["wire"]==sha(encode(dict(code=code,entry=stage,jobs=jobs)))
             and meter["response"]==digest(answers) and meter["kernel"]==sha(code.encode())
             and meter["memory"]==384*1024**2 and meter["cores"]=="100000 100000" and meter["uid"]==65534
