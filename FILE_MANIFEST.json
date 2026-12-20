@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2637,
+  "file_count": 2644,
   "files": [
     {
       "path": ".gitattributes",
@@ -8352,6 +8352,41 @@
       "path": "07_Workspace/verification/p6/.gitattributes",
       "sha256": "9c73c0edd141de80daa7f4249f4624d01756de12a067af66b181875c5577029c",
       "bytes": 234
+    },
+    {
+      "path": "07_Workspace/verification/p6/README.md",
+      "sha256": "e91376b5797a15d0f1398ddcdf6e6d8154c37a6acb0cdf67a16801295f902cc8",
+      "bytes": 4868
+    },
+    {
+      "path": "07_Workspace/verification/p6/assess.py",
+      "sha256": "5c5d9800cf39156d8e7390b62087e49632e38bcb950122ecbfa8803ab1f90e39",
+      "bytes": 1684
+    },
+    {
+      "path": "07_Workspace/verification/p6/commitments.json",
+      "sha256": "24dbc145014573a044cb0241d4cf8e02aa057478e7b3a4627ad0f718ba2d7d9f",
+      "bytes": 159
+    },
+    {
+      "path": "07_Workspace/verification/p6/pilot-choices.json",
+      "sha256": "b4b8f03e2265b4008836fe034f9b581e3673f880fa0ddf5fe33c2e1c14ea0420",
+      "bytes": 1776
+    },
+    {
+      "path": "07_Workspace/verification/p6/pilot-mechanical.hex",
+      "sha256": "5833c01eb4979fe4b280ea7df7a1587ce84c1540c2d30075cec5fb40acb0c589",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p6/pilot-natural.hex",
+      "sha256": "2502244d4ffad381c7e9f488bb1ef5ac53a35518efbbae5acdab954b3505d622",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p6/pilot.json",
+      "sha256": "f8de2b4aadd6da01696c3dd446b3e3aa1f9c30c828d7c26e95fb81707fcaf160",
+      "bytes": 1393
     },
     {
       "path": "07_Workspace/verification/p6/trial.py",
