@@ -7,7 +7,7 @@ from ..contracts import Result, Skill
 from . import decisions, development, language, pilots, reasoning, series, sources, streams
 from .invention import lab, transfer
 from .pilots import successors, reassessment
-from . import problem, investigation, construct_skill
+from . import problem, investigation, construct_skill, applied
 from .journal import Journal
 from .learning import acquire
 
@@ -21,6 +21,9 @@ def memory(args):
         if args.run:
             record = s.explain(args.run)
             stored = record["result"]
+            if stored.get("type")=="composition" and stored.get("mapping"):
+                with closing(applied.Ledger(applied.directory(args.project)/"methods.sqlite")) as db:
+                    record["active"] = db.get(stored["mapping"],True)["active"]
             if "program" in stored:
                 record["formula"] = describe(stored["program"], stored["schema"]["features"])
             if "program" in stored or stored.get("type") in ("reasoning", "stream", "native", "evolution"):
@@ -109,4 +112,5 @@ SKILLS = [
     *problem.SKILLS,
     *investigation.SKILLS,
     *construct_skill.SKILLS,
+    *applied.SKILLS,
 ]

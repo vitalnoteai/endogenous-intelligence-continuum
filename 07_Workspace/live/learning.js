@@ -62,7 +62,18 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'construction') {
+  if (item.type === 'composition') {
+    const m = item.match;
+    const a = item.decisions;
+    result = '<h3>Transfer checks</h3>' + facts({
+      result:data.active === false ? 'Withdrawn' : item.state, mapping:item.mapping || 'No eligible pair'
+    });
+    if (m) result += table(m.stages.map((s,i) => ({role:m.roles[i], matches:s.exact,
+      tests:s.tests, polarity:m.flip[i] == null ? 'Unknown' : m.flip[i] ? 'Reversed' : 'Aligned'}))) +
+      '<h3>Recorded choices</h3>' + table(a.actions.map((action,i) => ({case:i+1,
+        bank:a.banks[i] ?? 'Unknown', world:a.worlds[i] ?? 'Unknown', plan:action+1}))) +
+      expandStudy('Mapping and rejected alternatives','<pre>' + esc(JSON.stringify(m,null,2)) + '</pre>');
+  } else if (item.type === 'construction') {
     const c = item.candidate;
     const method = c.method;
     const graph = (program,task) => ({task, hops:program.hop, first:program.a+1,
