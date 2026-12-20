@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2229,
+  "file_count": 2233,
   "files": [
     {
       "path": ".gitattributes",
@@ -5309,6 +5309,11 @@
       "bytes": 8450
     },
     {
+      "path": "07_Workspace/bridge/continuum/pilots/feasible.py",
+      "sha256": "08164dee776870b9caa978fe4b9aadde1dc64730c0de83f69a2bc6e4f6ef1a37",
+      "bytes": 1318
+    },
+    {
       "path": "07_Workspace/bridge/continuum/pilots/problems.py",
       "sha256": "10f4d899703da641198bf9dc6845e6cd6a3193e8fd47616605183951238813b3",
       "bytes": 3015
@@ -6304,6 +6309,16 @@
       "bytes": 16062
     },
     {
+      "path": "07_Workspace/verification/p1/repeat.md",
+      "sha256": "aabc54edffa7c47dbb9e8e0e8e9007227759ce95981bae7757fda549ca53f73f",
+      "bytes": 1355
+    },
+    {
+      "path": "07_Workspace/verification/p1/repeat.py",
+      "sha256": "196ad31236edb64ed0ae4d54cbe098dc102d94128603a68c544d944d156da918",
+      "bytes": 2542
+    },
+    {
       "path": "07_Workspace/verification/p1/sandbox.py",
       "sha256": "ef38c59611f76d92938a6c7f09c7330ea1ab66ac62a20cc31fc447d83819c31f",
       "bytes": 5063
@@ -6312,6 +6327,11 @@
       "path": "07_Workspace/verification/p1/second-commitment.json",
       "sha256": "9b08416cc81301428ea838454eff5b4978f07eb0502798c57249c7aa95201a41",
       "bytes": 1254
+    },
+    {
+      "path": "07_Workspace/verification/p1/second-freeze.json",
+      "sha256": "d0805c48e235d3af2e867c2646910bf9ebdfa05b7807e6dbe564e3970b9bdf44",
+      "bytes": 1877
     },
     {
       "path": "07_Workspace/verification/p1/supervisor.py",
