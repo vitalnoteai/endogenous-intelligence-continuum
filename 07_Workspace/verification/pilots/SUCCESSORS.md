@@ -1,5 +1,21 @@
 # Three successive experiments in learning how to plan
 
+## Recorded result
+
+[Frozen protocol and code](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/23d454b72905d33117c825a67d5c055bb3bc7432) · [Complete evidence](../continuum/successor-study.json.gz)
+
+**P7 failed this rehearsal.** Across 216 workloads EIC evaluated 57 learning expressions counting repeats. No successor qualified. There was no deployment.
+
+| Round | Development rank loss, lower is better | Proposed learning statistic | Better / tied / worse versus parent | Unresolved |
+| --- | ---: | --- | ---: | ---: |
+| 1 | 139 → 139 | Keep rank | 0 / 71 / 0 | 1 |
+| 2 | 73 → 73 | Keep rank | 0 / 72 / 0 | 0 |
+| 3 | 1,394 → 66 | Minimum of rank and count of tied alternatives | 5 / 36 / 31 | 0 |
+
+The first round left a manufacturing order set unresolved despite 24 feasible schedules. All three learners exhausted the search allowance on it. In the third round the original and immediate parent were still the same. The edit won four rail workloads and lost four. It won one water workload and lost 22. It lost five manufacturing workloads with no wins. Mean costs increased in all three services. The selection loss includes a large penalty for unresolved cases, so the apparent development improvement cannot be interpreted as a percentage reduction in cost.
+
+Each round consumed 176,256 training transition checks and 20,736 evaluation checks including repeated controls. From `07_Workspace` run `python -B verification/successor_study.py` to rebuild the original rehearsal and every attempted edit, plan, replay control and verdict.
+
 [Initial service experiment](README.md) · [Program generator](../../bridge/continuum/pilots/successors.py) · [Full P7 criteria](../plan/ACCEPTANCE.md#p7)
 
 On a completed service rehearsal choose **Evolve learning rules** (`eic.successors`). Each run uses a fresh random key. The rehearsal investigates why a rule that wins during development can perform worse than a simpler rule. It tests a change to how EIC learns a planning procedure. The plan checker, service objective and budget are fixed.

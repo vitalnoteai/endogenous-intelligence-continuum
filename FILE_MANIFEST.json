@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2182,
+  "file_count": 2183,
   "files": [
     {
       "path": ".gitattributes",
@@ -5849,6 +5849,11 @@
       "bytes": 10498
     },
     {
+      "path": "07_Workspace/verification/continuum/successor-study.json.gz",
+      "sha256": "1b89cf047de2f488000e2ecdcd37e8af9514a43d91f1d9a91e2d8eaca23014bf",
+      "bytes": 28852
+    },
+    {
       "path": "07_Workspace/verification/continuum/traceability.csv",
       "sha256": "a22a6b19d33de6fa918c651474c5be68fef29caeb649547fab6287eef8c5c4ab",
       "bytes": 78658
@@ -6100,13 +6105,13 @@
     },
     {
       "path": "07_Workspace/verification/pilots/README.md",
-      "sha256": "9ad92f64e6e7a21ea72623fabb96492f4ccc24882e7784da3ea451a6868b135b",
-      "bytes": 5532
+      "sha256": "c206e4ffa72c83b60ffcb019326992e7ecc7a9df181c7f55a8f79387ddd7dd42",
+      "bytes": 5606
     },
     {
       "path": "07_Workspace/verification/pilots/SUCCESSORS.md",
-      "sha256": "afccfa93dd186ea2269bf408d7f8f47188e83e3be88d4d86a8a5c341540c13fa",
-      "bytes": 2781
+      "sha256": "efc5fdb97fac3e32b38a20a9a5e32f902d451ad82c7a07dfa871e9777f95582d",
+      "bytes": 4355
     },
     {
       "path": "07_Workspace/verification/pilots/judge.py",
@@ -10905,8 +10910,8 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "308a1cb98bee44ca7e3802836be5a987462607bfa46220a85b53f18ca2d731f9",
-      "bytes": 26751
+      "sha256": "52efe8f833d6c58f99cd31bfbb609b80de999b6dd69c71df85289760f068de30",
+      "bytes": 27121
     },
     {
       "path": "README.md",

@@ -1,5 +1,7 @@
 # EIC engineering plan from P0 to success
 
+**Public operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) now produce checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. External custody and the P1 qualification remain open.
+
 **Execution update** — [All eleven reliability checks](07_Workspace/verification/examiners/audit/README.md) now pass on the revised scorer. The [internal exams](07_Workspace/verification/examiners/README.md) and [two prospective transfer trials](07_Workspace/RESEARCH_LOOP.md) are recorded. The repair failed to beat the incumbent. The sections below retain the historical starting point and qualification criteria.
 
 **Purpose** — Build a platform that can take an unfamiliar problem, decide what it needs to learn, invent and test a method, and leave the next generation better able to solve other problems. The long-term ambition is independently verified, broadly superhuman research and engineering performance.

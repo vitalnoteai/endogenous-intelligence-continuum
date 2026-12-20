@@ -1,5 +1,7 @@
 # Service pilot protocol
 
+[Three subsequent trials of changes to the learning rule](SUCCESSORS.md)
+
 ## First recorded rehearsal
 
 [Frozen software and protocol](https://github.com/vitalnoteai/endogenous-intelligence-continuum/commit/08c0d1cba7696cd2744263138aff82adf0b616bc) · [Full record](../continuum/pilot-study.json.gz)
