@@ -1,0 +1,456 @@
+{
+  "agreement": true,
+  "evidence_sha256": "498c4530c5bd9b869aebc9b99c95ea96bc6f89170fcbe396d26d375053b5c95e",
+  "external_qualified": false,
+  "findings": [
+    "Both journals reproduce the embedded events and hash chains. Frozen policies, records, visit counts and every reported grade, effect and native-unit summary agree.",
+    "The same public groups were replayed. Count the 36 groups once. Each run contained 540 submissions.",
+    "No reported invocation exceeded a measured limit. Child payloads and lengths agree. Full response envelopes varied slightly while CPU, timing and resident memory varied.",
+    "Conditional ordering cleared all descriptive margins against original order. It missed the no-harm criterion against the single rule on rail and manufacturing."
+  ],
+  "grader_sha256": "4e54eb84afde80edefe4d75c141200b9ef34dd18518120d914fa144d4d57bd91",
+  "group_contrasts": {
+    "D04": {
+      "default": {
+        "groups": [
+          14.444444,
+          5.151515,
+          10.47619,
+          2.307692,
+          -1.111112,
+          10.666667,
+          10.909091,
+          0.0,
+          4.722222,
+          3.787879,
+          4.545454,
+          -5.454546
+        ],
+        "high": 14.444444,
+        "low": -5.454546,
+        "mean": 5.037125,
+        "meets_margin": true
+      },
+      "global": {
+        "groups": [
+          14.444444,
+          5.151515,
+          10.47619,
+          2.307692,
+          -1.111112,
+          10.666667,
+          10.909091,
+          0.0,
+          4.722222,
+          3.787879,
+          4.545454,
+          -5.454546
+        ],
+        "high": 14.444444,
+        "low": -5.454546,
+        "mean": 5.037125,
+        "meets_margin": false
+      },
+      "margin": 1.0
+    },
+    "D17": {
+      "default": {
+        "groups": [
+          3.866667,
+          1.2,
+          1.066667,
+          1.8,
+          0.866667,
+          3.466667,
+          2.6,
+          1.6,
+          1.866667,
+          2.8,
+          4.0,
+          2.0
+        ],
+        "high": 4.0,
+        "low": 0.866667,
+        "mean": 2.261111,
+        "meets_margin": true
+      },
+      "global": {
+        "groups": [
+          -0.2,
+          0.0,
+          0.933333,
+          -0.4,
+          0.0,
+          0.133333,
+          -0.466667,
+          -0.066667,
+          -0.133333,
+          0.133333,
+          0.0,
+          0.0
+        ],
+        "high": 0.933333,
+        "low": -0.466667,
+        "mean": -0.005556,
+        "meets_margin": false
+      },
+      "margin": 0.2
+    },
+    "D21": {
+      "default": {
+        "groups": [
+          1.6,
+          1.466667,
+          6.0,
+          0.266667,
+          2.933333,
+          0.6,
+          1.533333,
+          0.0,
+          1.266667,
+          3.266667,
+          4.133333,
+          2.2
+        ],
+        "high": 6.0,
+        "low": 0.0,
+        "mean": 2.105556,
+        "meets_margin": true
+      },
+      "global": {
+        "groups": [
+          -0.533333,
+          0.4,
+          0.0,
+          -2.333333,
+          -0.066667,
+          0.0,
+          -0.666667,
+          0.2,
+          -0.133333,
+          0.533333,
+          0.266667,
+          -1.533333
+        ],
+        "high": 0.533333,
+        "low": -2.333333,
+        "mean": -0.322222,
+        "meets_margin": false
+      },
+      "margin": 0.2
+    }
+  },
+  "independently_regraded_per_run": {
+    "agreement": true,
+    "complete_tasks": 144,
+    "enumerated": 161520,
+    "feasible_orders": 16732,
+    "full_service": true,
+    "groups_per_service": 12,
+    "impossible_tasks": 36,
+    "records_sha256": "89a354860c076f4fbeec55e4f60aa514a5418746f169c26c26caae3381c826b6",
+    "rows": 180,
+    "submissions": 540,
+    "summary": {
+      "D04": {
+        "better": 19,
+        "default": {
+          "mean": 53.77,
+          "optimal": 5,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global": {
+          "mean": 53.77,
+          "optimal": 5,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global_losses": 3,
+        "global_paired": 36,
+        "global_wins": 19,
+        "learned": {
+          "mean": 48.7328,
+          "optimal": 12,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "paired": 36,
+        "tied": 14,
+        "unit": "kWh/1000 m3",
+        "worse": 3
+      },
+      "D17": {
+        "better": 27,
+        "default": {
+          "mean": 4.6722,
+          "optimal": 8,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global": {
+          "mean": 2.4056,
+          "optimal": 26,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global_losses": 8,
+        "global_paired": 36,
+        "global_wins": 5,
+        "learned": {
+          "mean": 2.4111,
+          "optimal": 24,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "paired": 36,
+        "tied": 7,
+        "unit": "late min/part",
+        "worse": 2
+      },
+      "D21": {
+        "better": 26,
+        "default": {
+          "mean": 7.0722,
+          "optimal": 5,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global": {
+          "mean": 4.6444,
+          "optimal": 27,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "global_losses": 13,
+        "global_paired": 36,
+        "global_wins": 6,
+        "learned": {
+          "mean": 4.9667,
+          "optimal": 19,
+          "plans": 36,
+          "proved": 12,
+          "requests": 12,
+          "unresolved": 0
+        },
+        "paired": 36,
+        "tied": 9,
+        "unit": "late min/train",
+        "worse": 1
+      }
+    },
+    "totals": {
+      "default": {
+        "declared_visits": 5184,
+        "optimal": 18,
+        "plans": 108,
+        "proved": 36,
+        "requests": 36,
+        "unresolved": 0
+      },
+      "global": {
+        "declared_visits": 5184,
+        "optimal": 58,
+        "plans": 108,
+        "proved": 36,
+        "requests": 36,
+        "unresolved": 0
+      },
+      "learned": {
+        "declared_visits": 5184,
+        "optimal": 55,
+        "plans": 108,
+        "proved": 36,
+        "requests": 36,
+        "unresolved": 0
+      }
+    }
+  },
+  "limits": [
+    "These receipts identify a frozen digest. They do not independently bind that digest to a Git tree, prove independent host custody or demonstrate denial of unauthorized access.",
+    "Container peak memory and child RSS do not attest the 96 MiB child address-space limit. Container identity, launcher settings and distinct isolation boundaries require separate evidence.",
+    "Visit receipts agree with every submission and training trial. They cannot detect unreported work. Raw training inputs and all serialized input envelopes were not supplied for separate reconstruction.",
+    "Only the registered public controls were reviewed. This receipt review alone cannot qualify the testing system."
+  ],
+  "receipt_freeze_sha256": "d46878bf59ab4c9afea3c9db02b7b1034ce48ee08cd85d51acf3cbef1d4b9d66",
+  "recorded_variation": [
+    "container_cpu_us",
+    "container_peak_bytes",
+    "host_us",
+    "peak_rss_kib",
+    "response_bytes",
+    "system_us",
+    "user_us",
+    "wall_us"
+  ],
+  "revision_supplied_by_builder": "59d7516",
+  "runs": [
+    {
+      "events": 28,
+      "file_sha256": "935efe35ce3b88056350c6f87802de416b96f4c02c319e54f138bde77076bd78",
+      "journal_sha256": "ee0699e96d0420520965c90eed1f83efc68029bb078575a3b2f44c1d88f04287",
+      "largest_single_invocation": {
+        "child_bytes": 130454,
+        "container_cpu_us": 870578,
+        "container_peak_bytes": 23642112,
+        "host_us": 1347951,
+        "response_bytes": 130759,
+        "wall_us": 697528
+      },
+      "observed_totals": {
+        "default": {
+          "calls": 2,
+          "child_bytes": 16078,
+          "container_cpu_us": 648811,
+          "host_us": 1496047,
+          "input_bytes": 91613,
+          "max_child_rss_kib": 14660,
+          "max_container_peak_bytes": 22601728,
+          "response_bytes": 16685,
+          "wall_us": 234256
+        },
+        "examiner": {
+          "calls": 2,
+          "child_bytes": 189936,
+          "container_cpu_us": 1277348,
+          "host_us": 2233548,
+          "input_bytes": 131080,
+          "max_child_rss_kib": 14976,
+          "max_container_peak_bytes": 23642112,
+          "response_bytes": 190545,
+          "wall_us": 914846
+        },
+        "global": {
+          "calls": 3,
+          "child_bytes": 32730,
+          "container_cpu_us": 1354332,
+          "host_us": 2622423,
+          "input_bytes": 113998,
+          "max_child_rss_kib": 15340,
+          "max_container_peak_bytes": 23048192,
+          "response_bytes": 33642,
+          "wall_us": 752940
+        },
+        "learned": {
+          "calls": 3,
+          "child_bytes": 32707,
+          "container_cpu_us": 1380239,
+          "host_us": 2699730,
+          "input_bytes": 114114,
+          "max_child_rss_kib": 15248,
+          "max_container_peak_bytes": 23191552,
+          "response_bytes": 33617,
+          "wall_us": 799903
+        }
+      },
+      "split": "public1",
+      "trial": "5a159f594be346c8ad7d2a46137835c3",
+      "visits_by_method": {
+        "default": {
+          "evaluation": 5184,
+          "training": 0
+        },
+        "global": {
+          "evaluation": 5184,
+          "training": 58752
+        },
+        "learned": {
+          "evaluation": 5184,
+          "training": 58752
+        }
+      }
+    },
+    {
+      "events": 28,
+      "file_sha256": "3ceb555d46cb7b55722900c5ef9758d1471ae5eca9cb0380035cc5e458a95389",
+      "journal_sha256": "903d4745c45b074b0f79d0b1eea2e629eccff259bd0e15867c70d0b7a623ee52",
+      "largest_single_invocation": {
+        "child_bytes": 130454,
+        "container_cpu_us": 757957,
+        "container_peak_bytes": 23162880,
+        "host_us": 1207173,
+        "response_bytes": 130760,
+        "wall_us": 568168
+      },
+      "observed_totals": {
+        "default": {
+          "calls": 2,
+          "child_bytes": 16078,
+          "container_cpu_us": 772670,
+          "host_us": 1692540,
+          "input_bytes": 91613,
+          "max_child_rss_kib": 14768,
+          "max_container_peak_bytes": 22646784,
+          "response_bytes": 16684,
+          "wall_us": 234146
+        },
+        "examiner": {
+          "calls": 2,
+          "child_bytes": 189936,
+          "container_cpu_us": 988428,
+          "host_us": 1859591,
+          "input_bytes": 131080,
+          "max_child_rss_kib": 15120,
+          "max_container_peak_bytes": 22843392,
+          "response_bytes": 190547,
+          "wall_us": 590548
+        },
+        "global": {
+          "calls": 3,
+          "child_bytes": 32730,
+          "container_cpu_us": 1417556,
+          "host_us": 2685846,
+          "input_bytes": 113998,
+          "max_child_rss_kib": 15340,
+          "max_container_peak_bytes": 23130112,
+          "response_bytes": 33641,
+          "wall_us": 751872
+        },
+        "learned": {
+          "calls": 3,
+          "child_bytes": 32707,
+          "container_cpu_us": 1400134,
+          "host_us": 2760144,
+          "input_bytes": 114114,
+          "max_child_rss_kib": 15288,
+          "max_container_peak_bytes": 23162880,
+          "response_bytes": 33615,
+          "wall_us": 802054
+        }
+      },
+      "split": "public2",
+      "trial": "f79c41f175a541338824957d0a172a86",
+      "visits_by_method": {
+        "default": {
+          "evaluation": 5184,
+          "training": 0
+        },
+        "global": {
+          "evaluation": 5184,
+          "training": 58752
+        },
+        "learned": {
+          "evaluation": 5184,
+          "training": 58752
+        }
+      }
+    }
+  ],
+  "scope": "Internal AI review of two P1 public receipts on a shared host. No human certification."
+}

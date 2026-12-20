@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2201,
+  "file_count": 2229,
   "files": [
     {
       "path": ".gitattributes",
@@ -6119,6 +6119,11 @@
       "bytes": 2331
     },
     {
+      "path": "07_Workspace/verification/p1/.gitattributes",
+      "sha256": "ab7a6f6879abd09161695aadee8e6f7bdb0a445626525530f82fbc531df7126e",
+      "bytes": 176
+    },
+    {
       "path": "07_Workspace/verification/p1/P1_PROTOCOL.md",
       "sha256": "1cc548de8980ecb47a5bbbe93684af312c91c4588195a476ced7f51db19e4d2b",
       "bytes": 4213
@@ -6169,6 +6174,131 @@
       "bytes": 2999
     },
     {
+      "path": "07_Workspace/verification/p1/receipts/author/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/SHA256SUMS",
+      "sha256": "4bb9c45297a96f2f13f64f28c9882c66b9d97d3a3cf85f2a029633eb4e1aec5f",
+      "bytes": 791
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/WITNESS.md",
+      "sha256": "6420ff4c254b7c0caa0c20d0c15797e05ebf9287df9c80662bce17f648a0194f",
+      "bytes": 4235
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/author.py",
+      "sha256": "46799209c5f4042cfc1d87c097d07120417328aad7d905bf2a230557dcdc9c0f",
+      "bytes": 9167
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/authoring_judge.py",
+      "sha256": "7dac876049d6ae26358d8f5c7c592a8147b3435685d8117b4917ba9920670e6e",
+      "bytes": 5294
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/custody.py",
+      "sha256": "7a16ae29b3c4318831dd87cd31036e8ffe0a5bc48ba18fd3bb4cefdc5caff50e",
+      "bytes": 2763
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/input.json",
+      "sha256": "9a90327fe936dc32cff92115fcaabc3998e9fcfb9705890e500bb6e9702b1190",
+      "bytes": 63377
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/keys.json",
+      "sha256": "c6e7566652e403ed633d95127dbe77e975a70cf7fa2d181e634e5250f3270019",
+      "bytes": 6455
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/manifest.json",
+      "sha256": "94e48fb90726388f397edcbe6bfad7ef5fccccca14501fcbb4f18803e8494fb7",
+      "bytes": 725
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/protocol.md",
+      "sha256": "dddde8ffb09e65e8d22a8ac3d7049e28824a8b0f3f25677e4cd4292cbf1dd1f2",
+      "bytes": 3335
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/author/verify_receipt.py",
+      "sha256": "ade9525efcb7e284d8dff6e62233a2e415a4e496efc989a8f384628c73212a5f",
+      "bytes": 2639
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/exam-witness-59d7516-grades.json",
+      "sha256": "f55c9842fb2b1feda14eeb924f3be7d553670ff74ca78c02de56715adced1f3b",
+      "bytes": 3000
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/exam-witness-59d7516.json",
+      "sha256": "3d6c7c63782a76259be1ab8de63809b23cf807eeffadee5da4f5bc8e4233d358",
+      "bytes": 11867
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/exam.json.gz",
+      "sha256": "37cc655dd95520774c1fcdf838ce334669e4bf7c08421604b5f14868a21f448f",
+      "bytes": 32172
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/exam.jsonl",
+      "sha256": "a323d8e6c01b808ae4bc827f2902df39b13e2aaffcb2e5c2e66e06739d297e4c",
+      "bytes": 11740
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/exam_witness.py",
+      "sha256": "fdbb3f7aa7d50a292ab4616a70747c1dfbe91911384dfb1b4434294d952575c2",
+      "bytes": 7489
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public-witness-59d7516-grades.json",
+      "sha256": "fbdf0e7f7a6847ea49421be2434b04ea9e28d26099fcc383e381f3aaebd5186a",
+      "bytes": 3091
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public-witness-59d7516.json",
+      "sha256": "9dc8667ddb268441adf8d3c76fe1c1f20528ae846d413c0da1bcc79b31c3a06b",
+      "bytes": 12169
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public1.json.gz",
+      "sha256": "935efe35ce3b88056350c6f87802de416b96f4c02c319e54f138bde77076bd78",
+      "bytes": 31151
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public1.jsonl",
+      "sha256": "ee0699e96d0420520965c90eed1f83efc68029bb078575a3b2f44c1d88f04287",
+      "bytes": 11745
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public2.json.gz",
+      "sha256": "3ceb555d46cb7b55722900c5ef9758d1471ae5eca9cb0380035cc5e458a95389",
+      "bytes": 31154
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public2.jsonl",
+      "sha256": "903d4745c45b074b0f79d0b1eea2e629eccff259bd0e15867c70d0b7a623ee52",
+      "bytes": 11743
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/public_witness.py",
+      "sha256": "e9f83082e21bf4b8a6c4a718b53911b155e15f667fa29b750633506f179f0da2",
+      "bytes": 12680
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/retired.json",
+      "sha256": "9a90327fe936dc32cff92115fcaabc3998e9fcfb9705890e500bb6e9702b1190",
+      "bytes": 63377
+    },
+    {
+      "path": "07_Workspace/verification/p1/receipts/summary.json",
+      "sha256": "06c9cc6529398de3a784ce3c7d5f6c3db9cb343bb908ef55c103782cf612e095",
+      "bytes": 14944
+    },
+    {
       "path": "07_Workspace/verification/p1/regrade.py",
       "sha256": "4e54eb84afde80edefe4d75c141200b9ef34dd18518120d914fa144d4d57bd91",
       "bytes": 16062
@@ -6179,6 +6309,11 @@
       "bytes": 5063
     },
     {
+      "path": "07_Workspace/verification/p1/second-commitment.json",
+      "sha256": "9b08416cc81301428ea838454eff5b4978f07eb0502798c57249c7aa95201a41",
+      "bytes": 1254
+    },
+    {
       "path": "07_Workspace/verification/p1/supervisor.py",
       "sha256": "1333aaf99b8c568cf829db7667f417f68f5fe7bd1cfb5d50e362e336a93dfea8",
       "bytes": 2267
@@ -6187,6 +6322,11 @@
       "path": "07_Workspace/verification/p1/trial.py",
       "sha256": "6a91360a27edff53b739bcf8400d71c5d82e35ba17fdfa27d6f05237fcb777ce",
       "bytes": 11612
+    },
+    {
+      "path": "07_Workspace/verification/p1/verify.py",
+      "sha256": "4eb9bac32991043d9905e8984d8592f3ea982ca7fec7f217bb679535558af289",
+      "bytes": 8559
     },
     {
       "path": "07_Workspace/verification/pilot_study.py",
