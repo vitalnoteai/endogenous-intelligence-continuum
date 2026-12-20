@@ -62,7 +62,16 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'problem') {
+  if (item.type === 'investigation') {
+    const e = item.evidence;
+    result = '<h3>Measurement decisions</h3>' + facts({plan:e.plan+1, cost:item.cost,
+      measurements:e.calls, stopped:e.reason, actions:item.selected.join(' → ')}) +
+      (e.history.length ? table(e.history.map(row => ({
+        question:row.question.question, gain:row.question.net_gain.toFixed(2),
+        answer:row.observed ?? 'Unavailable', remaining:row.remaining.length
+      }))) : '<p>No measurement was needed.</p>') +
+      expandStudy('Policy and evidence', '<pre>' + esc(JSON.stringify(e, null, 2)) + '</pre>');
+  } else if (item.type === 'problem') {
     result = '<h3>Service decisions</h3>' + table(item.rows_checked.map((r,i) => ({
       revision:i+1, service:r.scope, result:r.result.status, cost:r.result.cost ?? '—',
       checks:r.result.visits, retracted:r.result.invalidated.length,

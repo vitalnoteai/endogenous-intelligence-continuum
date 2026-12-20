@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2309,
+  "file_count": 2334,
   "files": [
     {
       "path": ".gitattributes",
@@ -5145,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "1395ca2d3c7aaa3a73758df795d72a96629e21902c02280a136bc62b2934a25a",
-      "bytes": 6152
+      "sha256": "b36dd6107064abe3d01d777e300ea80279f17f184a8ec29136a630d1949cf2ed",
+      "bytes": 6194
     },
     {
       "path": "07_Workspace/bridge/continuum/automata.py",
@@ -5525,8 +5525,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "9cbf60a6f73f1d626e64ad4413f2d57b5efa80105f2d3f5787afb29f45d137e4",
-      "bytes": 20503
+      "sha256": "3ab7f4ed94e61df51ac327a69fb24ad6fb5c54417249c3a45dfddb40dd03e90f",
+      "bytes": 21110
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5657,6 +5657,11 @@
       "path": "07_Workspace/tests/test_invention.py",
       "sha256": "e458a64a675833a3f5f605c0b3d615f0eac528611faa30cfa9f0e8875e0da67d",
       "bytes": 3078
+    },
+    {
+      "path": "07_Workspace/tests/test_investigation.py",
+      "sha256": "86caf397f5324f5aab1733158a6be8e65c2f7b052513461e5b908da4d3f77b8e",
+      "bytes": 2373
     },
     {
       "path": "07_Workspace/tests/test_language.py",
@@ -6715,13 +6720,133 @@
     },
     {
       "path": "07_Workspace/verification/p3/README.md",
-      "sha256": "ffbb380e0e0c177da4e645e633618a82ee08dab472e679ba9c1123949c599c6b",
-      "bytes": 2121
+      "sha256": "ed7621e8b28f5b12fb8988590cf1c77eb8d0105bcf713da310e8d6f6231b49ca",
+      "bytes": 2954
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/SHA256SUMS",
+      "sha256": "209ad20cac656e84dd062f92270ed367bd08239578071e5e83abb6938bc69a85",
+      "bytes": 798
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/WITNESS.md",
+      "sha256": "90dd3064a76760b809dfa1ab2a59ae1bef191ded7d3b40446df3dfa0182939b7",
+      "bytes": 3842
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/author.py",
+      "sha256": "3f695d56743dccdf3a11feb78f264fb97a0b38b9cbdcf4a9d12e8b6ff68bbb57",
+      "bytes": 4916
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/entropy.hex",
+      "sha256": "ff3fde02ba64ba72bf889cbdd31a9cf69694ced6700d97516baeef6d235ab393",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/input.json",
+      "sha256": "2396e6222189b47b5ba6fdd182af49b63d8be9b7bbd42172b6a733faf9bc7f9f",
+      "bytes": 536561
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/manifest.json",
+      "sha256": "69f4cd3b69f58081d0453ffc8a9fcac1057e2b0054bba4850c3ed522428da305",
+      "bytes": 849
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/pilot_contract.py",
+      "sha256": "b001168397b2da80ca48a96b42cd68f93e0e52f139d025167ba2c1d38b34113a",
+      "bytes": 4902
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/protocol.md",
+      "sha256": "b350dbc249c14d84da1dae30dacfc8b322b695336853716c70d9911a22616ddf",
+      "bytes": 2332
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/service_judge.py",
+      "sha256": "203904bf1427b91246dd0bd99f08c7f2dd1a230117d0ba97de6db71b245fb21a",
+      "bytes": 5783
+    },
+    {
+      "path": "07_Workspace/verification/p3/author/verify_receipt.py",
+      "sha256": "a673f6bd6a9100619535ea9e26b324c74a5572b4fc4c976a264ec3820ea5badd",
+      "bytes": 6649
     },
     {
       "path": "07_Workspace/verification/p3/commitment.json",
       "sha256": "69f4cd3b69f58081d0453ffc8a9fcac1057e2b0054bba4850c3ed522428da305",
       "bytes": 849
+    },
+    {
+      "path": "07_Workspace/verification/p3/example.json",
+      "sha256": "c9a645b56603c62db974ef277f1fff03be9bafbd2843616ae66cbbea0da9da0e",
+      "bytes": 5947
+    },
+    {
+      "path": "07_Workspace/verification/p3/results/decisions.json",
+      "sha256": "710eb215d764f250531c6b5b986c1f91bde4f3a4a98c55a2191162114ea35191",
+      "bytes": 35221
+    },
+    {
+      "path": "07_Workspace/verification/p3/results/policies.seal",
+      "sha256": "864502686cce860e0ef152ab763c7815ac0bdf3c437bef07a019eeb4d6579c9a",
+      "bytes": 64
+    },
+    {
+      "path": "07_Workspace/verification/p3/results/policies.zlib",
+      "sha256": "6d987241b856a47d7e3e26906e85cc5513beb5764b262207e158c609052d6868",
+      "bytes": 47821
+    },
+    {
+      "path": "07_Workspace/verification/p3/results/scores.json",
+      "sha256": "9488a3099df8f82902c3eabb88bb731035d1bb6ac4b53df814192b8de5e10003",
+      "bytes": 23838
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "bytes": 8
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/P3_DECISION.md",
+      "sha256": "a13a0e07aa6f4836ddcbe77184c17863ca5d79388400ef34374b93ebc360ac7b",
+      "bytes": 2811
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/P3_REGISTRATION.md",
+      "sha256": "9f3f615159e8c4ddaa42f7c6ded053f11d0de324307cc2351f28272a77f012c4",
+      "bytes": 4239
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/README.md",
+      "sha256": "2f71f37a51d69d5f888f9076b5e1213348e52a6448c805841959ddabf2408dec",
+      "bytes": 1823
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/p3_grade.py",
+      "sha256": "b15718f644cfb4c6ed6a020cbc504e3f8230622611804cb0271971970eb52b05",
+      "bytes": 13757
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/regrade.py",
+      "sha256": "4e54eb84afde80edefe4d75c141200b9ef34dd18518120d914fa144d4d57bd91",
+      "bytes": 16062
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/report.json",
+      "sha256": "0b76c0d182de7f9e0ffc33485455000793b04a802b043dcc333fa93589f5fd5c",
+      "bytes": 172847
+    },
+    {
+      "path": "07_Workspace/verification/p3/review/test_p3.py",
+      "sha256": "1c8572a42fd907e0a9ca84721f354216ced2b391f2681ae41699ed4d3cd5c74e",
+      "bytes": 8064
     },
     {
       "path": "07_Workspace/verification/p3/trial.py",

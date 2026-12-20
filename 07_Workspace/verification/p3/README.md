@@ -2,6 +2,10 @@
 
 The funding decision for an experiment depends on which service plan EIC would choose after receiving the answer. The performance test uses the equal-cost option in the engineering plan. No percentage saving is claimed.
 
+**Passed at b9d8a06.** [Custodian](author/WITNESS.md) and [independent grader](review/P3_DECISION.md) checked 96 groups, 1,152 paths and 13,824 forecast costs. EIC matched the exhaustive optimum in each group and improved on all six practical designs in each service. It used 3,424 of 3,456 allowed readings. With free measurements, tied optimal policies can use different numbers of readings. The algorithm minimizes expected decision loss, with sensor order breaking such ties. Full information still does better overall.
+
+Run `python -IB 07_Workspace/verification/p3/trial.py` in the workspace environment. From this directory run `python -IB author/verify_receipt.py results` and `python -IB review/p3_grade.py author/input.json results/decisions.json --out <new-report.json>`. The workspace example is the first retired group.
+
 **Before the draw** the custodian committed fresh entropy `ff3fde02ba64ba72bf889cbdd31a9cf69694ced6700d97516baeef6d235ab393`. There are 32 groups per service. In each, 12 rival worlds are equally likely, 12 legal action sequences are offered and eight binary measurements are possible. At least four different plans must be uniquely preferred in some world. The custodian draws sensor partitions independently of which strategy wins. The evaluator enumerates every true world once. Count each group as a single unit.
 
 For each arm expose the same plans, hypotheses and sensor predictions. The true state stays with the evaluator. All branches of the policy must be fixed before delivering a measurement. Allow at most three paid observations without replacement, with zero additional price in the performance study. Stop on resolution, refusal without alternatives, insufficient expected gain or exhaustion. Repeated calls, attempted queries and foregone experiments stay visible. Forecast calculations over the stated alternatives are metered separately from actual measurement calls.
