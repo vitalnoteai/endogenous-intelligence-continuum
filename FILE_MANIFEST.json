@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2879,
+  "file_count": 2890,
   "files": [
     {
       "path": ".gitattributes",
@@ -5164,6 +5164,16 @@
       "bytes": 4512
     },
     {
+      "path": "07_Workspace/bridge/continuum/campaign_store.py",
+      "sha256": "5a80c9a21b09c1a957e6feb80bb0c8166aa0314c92e9ba0115d88817c9373f9d",
+      "bytes": 6162
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/campaigns.py",
+      "sha256": "0855e10ff1b8fb3a3f328df44ee44665f5677bda4fc1aba4f6b80d5e0064915e",
+      "bytes": 8865
+    },
+    {
       "path": "07_Workspace/bridge/continuum/clinic.py",
       "sha256": "15984f62d1aafe3b7183131a9b5126c3f8621810a33ddd262608d53bf2cbd715",
       "bytes": 4076
@@ -5722,6 +5732,11 @@
       "path": "07_Workspace/tests/test_artifacts.py",
       "sha256": "481b7d3d13f9807b690c9c5522ee76808e5c3a23f62eda85df437dfef0f35045",
       "bytes": 2561
+    },
+    {
+      "path": "07_Workspace/tests/test_campaigns.py",
+      "sha256": "50f75ee3c791234d7a20fe410c8e0c27f70c7ef2d9bfb8987dafb2d44421f2e3",
+      "bytes": 5683
     },
     {
       "path": "07_Workspace/tests/test_construction.py",
@@ -9562,6 +9577,46 @@
       "path": "07_Workspace/verification/p7/trial.py",
       "sha256": "3882437fe0308c89eb0048e664e99ce29ac89b5e59ab7f6a302c80b3cbbc9ed7",
       "bytes": 8682
+    },
+    {
+      "path": "07_Workspace/verification/p8/.gitattributes",
+      "sha256": "370df74e792eed5e640150319e7fe4c336d6a9858f6b717230e4d93e47873526",
+      "bytes": 259
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/contracts-01-10.md",
+      "sha256": "103ca21ccfdb5268a59d80fa2dc6964b47dea77ba9c21c17c1b06153b4d6fdcf",
+      "bytes": 5830
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/contracts-11-20.md",
+      "sha256": "02b0d18f2d72b267391454e8d863569cac943ce6ab575caa9ff3fda86b05993a",
+      "bytes": 5378
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/contracts-21-30.md",
+      "sha256": "83a9dc533ab0ffb4b98fac30bb97a992afada2a076475366c54b16492ba0bd87",
+      "bytes": 5658
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/seed-lock.json",
+      "sha256": "3787d257d9a9cebf12a5484be93c5edc91495a43136db43b7ef9537811475c07",
+      "bytes": 2419
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/separation.md",
+      "sha256": "c1bbff79e8c00520cf19f5cef8030736df1198d7b006e697d2c543683985a72c",
+      "bytes": 4654
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/units.json",
+      "sha256": "fa34ed141c08ea70689f526dd551995edb2901d9d1d255c1a0fb41f23d679633",
+      "bytes": 837
+    },
+    {
+      "path": "07_Workspace/verification/p8/trial.py",
+      "sha256": "6ccb13bcfd9927295d4134da4ca0c39ef83d1e5b65dc0b8379d3ede2362158f7",
+      "bytes": 10186
     },
     {
       "path": "07_Workspace/verification/paired.py",
