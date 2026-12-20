@@ -5025,7 +5025,7 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "311daf43c19b71162b8c8655b99b270688a9ea747229a3543321232df3721917",
+      "sha256": "a25051cff51de187173364fb432e0c732763374b084d67da55460db69b3a5cec",
       "bytes": 7146
     },
     {
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "c3b9c8ed453933661ff01aadf2bdbfa057ffab4e334dcecd55ced57a769d36e3",
-      "bytes": 7653
+      "sha256": "87e83cfe2239a0e9ecc7640cd6f8d88a9e0504093537901ff6f84303f232ea0e",
+      "bytes": 8070
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -5565,8 +5565,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "b04e1372c22447308e902deec87119b6ecaf3e266bbbb9c1fa8bf44fa58100e0",
-      "bytes": 23270
+      "sha256": "ae282927d6282a85c4b993c6f35dc9a179fef0ec667af5c92b621b3c8b69106f",
+      "bytes": 23617
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5575,8 +5575,8 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "eade507f9c267b4e12a40db4d593d15bda985a73dce6c66c09d533960b67872d",
-      "bytes": 23639
+      "sha256": "c4d9e45709f65ecd794798109b282921263cd2791087813cdb1bc97a0ac542b7",
+      "bytes": 23741
     },
     {
       "path": "07_Workspace/live/native.js",
@@ -5675,8 +5675,8 @@
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "45353ab0b667280f27b782e65591b4f9760efd1b77e616a4139dfcc1d754ca51",
-      "bytes": 1575
+      "sha256": "8da0b96d78c39ac1e04cdc040b471d589e112368b787dae86520ed11b95b93c1",
+      "bytes": 2058
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",

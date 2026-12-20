@@ -1,4 +1,4 @@
-"""Run all three additions on temporary projects and reopen the program in the live interface."""
+"""Run the research skills on temporary projects and reopen the program in the live interface."""
 from playwright.sync_api import sync_playwright, expect
 from practice_browser import isolated_server
 
@@ -21,6 +21,15 @@ def run(browser, origin, width):
     expect(canvas).to_contain_text("Service predictions")
     canvas.get_by_role("button",name="Evidence log").click()
     expect(canvas).to_contain_text("Building a new program")
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.compose")
+    page.locator('dialog [data-value="eic.compose"]').click()
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Transfer checks")
+    canvas.get_by_role("button",name="Review withdrawal").click()
+    assert len(page.locator("#field-withdraw").input_value())==64
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Withdrew 2 records")
     assert not errors,errors
     print("Checked service decisions, questions, construction and memory at",width)
     page.close()

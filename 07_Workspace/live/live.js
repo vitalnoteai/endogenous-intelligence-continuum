@@ -78,6 +78,7 @@ function chrome() {
     btn('choose', 'Check service evidence', 'Layers', '', 'eic.problem') +
     btn('choose', 'Choose measurements', 'Compass', '', 'eic.investigate') +
     btn('choose', 'Build a reasoning method', 'Lightbulb', '', 'eic.construct') +
+    btn('choose', 'Combine learned methods', 'Layers', '', 'eic.compose') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
@@ -481,6 +482,7 @@ document.addEventListener('click', (event) => {
     case 'challenge':
     case 'reasonCase':
     case 'replayDomain':
+    case 'removeMapping':
     case 'inspect':
     case 'measure':
     case 'revise':

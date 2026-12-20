@@ -65,6 +65,8 @@ function learningPanel(data, summary) {
   if (item.type === 'composition') {
     const m = item.match;
     const a = item.decisions;
+    if (m && item.mapping && data.active !== false)
+      controls += next('Review withdrawal', 'removeMapping', item.mapping);
     result = '<h3>Transfer checks</h3>' + facts({
       result:data.active === false ? 'Withdrawn' : item.state, mapping:item.mapping || 'No eligible pair'
     });
@@ -304,11 +306,14 @@ function followLearning(action, value) {
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
-    successors: 'successors', reassess: 'reassess',
+    successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'repair') {
+  if (action === 'removeMapping') {
+    el('field-withdraw').value = value;
+    notice('Run to withdraw this mapping and its dependent choices. Earlier source methods stay available.');
+  } else if (action === 'repair') {
     el('field-method').value = method.method;
     el('field-previous').value = value;
     notice('Learn from this test and freeze the repair before 720 new simulator executions.');
