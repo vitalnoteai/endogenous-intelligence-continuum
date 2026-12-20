@@ -1,0 +1,22 @@
+{
+  "duplicate_checks_basis": "59d7516cf1fea015b3d55e31f026e7b2fa5c7bde",
+  "files": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "author.py": "46799209c5f4042cfc1d87c097d07120417328aad7d905bf2a230557dcdc9c0f",
+    "custody.py": "7a16ae29b3c4318831dd87cd31036e8ffe0a5bc48ba18fd3bb4cefdc5caff50e",
+    "draw.json": "9a132549112aa4c95e223309b3080bf9f731aaa0a456a7125173e37c509b6c26",
+    "draw.py": "f9b94ec5bece8cf15bcacdb7083ce84a5e687b6f574294ad692b006a5b6ea6d1",
+    "entropy.hex": "41c6f7ed02714a37d3e43ec0e6887703190345192172c704d9d3172b8c50b54e",
+    "input.json": "6bb2ee0582e259eb8b14fd1194414add93409c964f77044d8ab11f567811b2ed",
+    "keys.json": "ff7820f9393bf0d8365d11d2e2ee96b1b5e39b3294410bb897d9c0c69c0bfc0e",
+    "protocol.md": "bc6fa9fa439e09457ec0468d9cfe924e878883087938f7a3f8ca90c157c44a3b"
+  },
+  "prior_manifest_sha256": [
+    "94e48fb90726388f397edcbe6bfad7ef5fccccca14501fcbb4f18803e8494fb7",
+    "9b08416cc81301428ea838454eff5b4978f07eb0502798c57249c7aa95201a41"
+  ],
+  "protocol": "P2 service-1",
+  "public_commit": "efc8cda6e1228ba0ef246a00e2ae038323d99eb1",
+  "public_judge_sha256": "7dac876049d6ae26358d8f5c7c592a8147b3435685d8117b4917ba9920670e6e",
+  "sample": 1
+}

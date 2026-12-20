@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2269,
+  "file_count": 2273,
   "files": [
     {
       "path": ".gitattributes",
@@ -5145,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "3f118a2a61e74187f8c695ae1a0dfda855fb3cf542746e6addb47fe13af6fc38",
-      "bytes": 6109
+      "sha256": "1395ca2d3c7aaa3a73758df795d72a96629e21902c02280a136bc62b2934a25a",
+      "bytes": 6152
     },
     {
       "path": "07_Workspace/bridge/continuum/automata.py",
@@ -5332,6 +5332,11 @@
       "path": "07_Workspace/bridge/continuum/pilots/worker.py",
       "sha256": "90f23645bc7c26a209be79e9e125a0f24038cfeb9e6f467306c405dcdc16acb5",
       "bytes": 8072
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/problem.py",
+      "sha256": "b35ee6caf6bc93dc44d123ad7aa00424d74b7493eceba7ccea7e9df31ea0c058",
+      "bytes": 10246
     },
     {
       "path": "07_Workspace/bridge/continuum/reasoning/__init__.py",
@@ -6527,6 +6532,21 @@
       "path": "07_Workspace/verification/p1/verify.py",
       "sha256": "4eb9bac32991043d9905e8984d8592f3ea982ca7fec7f217bb679535558af289",
       "bytes": 8559
+    },
+    {
+      "path": "07_Workspace/verification/p2/README.md",
+      "sha256": "fc99853062b12cd5ee720c03b58d9fb84fc9395ec1623f85a8c619c04611d029",
+      "bytes": 1121
+    },
+    {
+      "path": "07_Workspace/verification/p2/commitment.json",
+      "sha256": "f28bf4a5b694636e6e96d904d0acaaf5e00e58a64546578f0a6c5a35b8018ffd",
+      "bytes": 1244
+    },
+    {
+      "path": "07_Workspace/verification/p2/trial.py",
+      "sha256": "c22678524e49f7b138e478e25093ca25dde5e58286eb93ea9ddefff3804f56a0",
+      "bytes": 5001
     },
     {
       "path": "07_Workspace/verification/pilot_study.py",
