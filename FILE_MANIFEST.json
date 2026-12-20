@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2890,
+  "file_count": 2896,
   "files": [
     {
       "path": ".gitattributes",
@@ -9584,6 +9584,16 @@
       "bytes": 259
     },
     {
+      "path": "07_Workspace/verification/p8/README.md",
+      "sha256": "97243acd0c8ef5e10475206473ffeb72131af20f260faec2fa52f43f55559a99",
+      "bytes": 12256
+    },
+    {
+      "path": "07_Workspace/verification/p8/pilot.py",
+      "sha256": "bd4bb8ecebc29940bd23d6c4a59efbe7ad2e845a6127aeb14eef225cf4f5d3e1",
+      "bytes": 3120
+    },
+    {
       "path": "07_Workspace/verification/p8/planning/contracts-01-10.md",
       "sha256": "103ca21ccfdb5268a59d80fa2dc6964b47dea77ba9c21c17c1b06153b4d6fdcf",
       "bytes": 5830
@@ -9599,6 +9609,21 @@
       "bytes": 5658
     },
     {
+      "path": "07_Workspace/verification/p8/planning/grade-lock.json",
+      "sha256": "9bf466ee0a0e806b44058041cf59ba6c02a4912ef6d67a29f11820533a305f37",
+      "bytes": 721
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/independent-pilot.json",
+      "sha256": "e5b9b10e4d13b6fe8e6a050750e9bd5bfba401527f1f686acf0058cd2064e189",
+      "bytes": 71466
+    },
+    {
+      "path": "07_Workspace/verification/p8/planning/pilot.json",
+      "sha256": "4c82e419c8e4b0b3cc0aff39581084fcfed519f795045ef7630e30dcf5ac87cf",
+      "bytes": 21602
+    },
+    {
       "path": "07_Workspace/verification/p8/planning/seed-lock.json",
       "sha256": "3787d257d9a9cebf12a5484be93c5edc91495a43136db43b7ef9537811475c07",
       "bytes": 2419
@@ -9612,6 +9637,11 @@
       "path": "07_Workspace/verification/p8/planning/units.json",
       "sha256": "fa34ed141c08ea70689f526dd551995edb2901d9d1d255c1a0fb41f23d679633",
       "bytes": 837
+    },
+    {
+      "path": "07_Workspace/verification/p8/promotion.py",
+      "sha256": "6e4aeaebb0472c76dba0ce897a983eba1fbc153e5e19080f5b4242b3a9b54c98",
+      "bytes": 4363
     },
     {
       "path": "07_Workspace/verification/p8/trial.py",
