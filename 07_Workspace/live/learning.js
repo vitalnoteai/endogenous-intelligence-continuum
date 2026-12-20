@@ -10,7 +10,8 @@ async function monitorPractice(controller) {
       const state = await response.json();
       if (pending !== controller || !state.active) continue;
       el('progressText').textContent = state.stop ? 'Stopping at the next checkpoint…' :
-        state.stage + (state.completed ? ' · ' + state.completed + ' trials recorded' : '');
+        state.stage + (state.completed ? ' · ' + state.completed +
+          (selected.name === 'eic.native' ? ' cycles recorded' : ' trials recorded') : '');
     } catch {
       if (pending === controller) el('progressText').textContent = 'Status unavailable. Retrying…';
     }
@@ -60,7 +61,9 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'native') {
+  if (item.type === 'series') {
+    result = seriesPanel(item, data);
+  } else if (item.type === 'native') {
     controls += next('Comparison study', 'inspect', item.study);
     if (item.previous) controls += next('Previous cycle', 'inspect', item.previous);
     if (!data.metadata || data.metadata.valid) controls += next('Withdraw run', 'revise', item.run);

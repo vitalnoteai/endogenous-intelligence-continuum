@@ -38,4 +38,6 @@ Search is finite. A worker can consider up to 1,024 observed prefixes and 2,200 
 
 ## Verify
 
+An additional [regression test](tests/test_streams.py) generates seven finite-state processes with shuffled symbols, transitions and emissions. For each, the worker receives 70 traces of length 12. Only after learning does the test generate 40 traces of length 80. All 280 longer traces matched exactly in this fixed-seed check. These examples have deterministic, distinguishable outputs and cover a narrow class of processes.
+
 From `07_Workspace`, run `python -B -m unittest discover -s tests -p test_streams.py`. The tests include a 960-event application, inconsistent examples, group overlap and withdrawal. With Playwright and Chromium, `python -B tests/native_browser.py` checks both example uploads, reuse and application in temporary projects at widths 1440, 390 and 320.

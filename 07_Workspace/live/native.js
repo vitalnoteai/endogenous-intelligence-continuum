@@ -1,5 +1,27 @@
 'use strict';
 
+function seriesPanel(item, data) {
+  const cards = item.cycles.map((row, i) => {
+    const score = row.scores.candidate;
+    const decision = row.state === 'trial' ? 'Retained' : titleCase(row.state);
+    const detail = score ? score.matches + ' of ' + score.n + ' correct · ' +
+      row.states + (row.states === 1 ? ' state' : ' states') : row.executions + ' native executions';
+    const baseline = score ? 'Repeat last ' + row.scores.last_observation.matches +
+      (row.scores.incumbent ? ' · Prior method ' + row.scores.incumbent.matches : '') : '';
+    return '<button class="choiceCard" data-action="inspect" data-value="' + esc(row.run) +
+      '"><span class="copy"><b>Open cycle ' + (i + 1) + '</b><small>' + esc(detail) + '</small>' +
+      (baseline ? '<small>' + esc(baseline) + '</small>' : '') + '</span><span class="mint">' +
+      esc(decision) + '</span>' + icon('ChevronRight', 15) + '</button>';
+  });
+  const status = data.metadata && !data.metadata.valid ? 'Withdrawn' : titleCase(item.state);
+  return '<h3>' + esc(status) + '</h3><p>' + esc(item.completed + ' of ' + item.requested +
+    ' cycles · ' + item.executions + ' native executions') + '</p>' +
+    (item.error ? '<p class="amber">' + esc(item.error) + '</p>' : '') +
+    '<div class="catalog">' + cards.join('') + '</div>' +
+    '<p class="hint">Each decision describes what happened at the end of that cycle. ' +
+    'Later cycles can learn from earlier measurements.</p>';
+}
+
 function streamMachine(machine) {
   const rows = machine.edges.map(([from, token, response, to, support]) =>
     ({from, event:machine.inputs[token], emit:machine.outputs[response], to, support}));

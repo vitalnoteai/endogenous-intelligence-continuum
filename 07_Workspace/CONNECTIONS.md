@@ -48,4 +48,6 @@ Project memory persists outside the checkout. A tab remembers the last project u
 
 From `07_Workspace` run `python -B -m unittest discover -s tests -p "test_*.py"` with the server dependencies installed. From a Python environment with Playwright and Chromium, run `python -B tests/workspace.py` against the running server. Add `--live` for the public Crossref check.
 
+On 20 December 2026, 68 automated tests passed with the scientific dependencies and registered ZIP installed. The local archive check is skipped when the ZIP is absent. The [native experiments](NATIVE.md) have separate reproducibility checks. The browser checks in `tests/native_browser.py` use temporary projects, real stream discovery and recorded fixtures for the multi-cycle interface.
+
 On 19 December 2026, 34 automated tests passed, including a separate MCP client process. Live reads succeeded against the three public providers. The desktop browser fetched eight Crossref records and verified the source links, export and reopened receipt. At 390 × 844 and 320 × 690 the same checks passed using a chart generated from a new CSV. These are connection and interface checks. They do not evaluate autonomous intelligence.

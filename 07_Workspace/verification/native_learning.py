@@ -58,11 +58,14 @@ def audit(project, run):
                 state=data["state"], domain_scores=data["domain_scores"])
 
 
-def repeat(expected):
+def repeat(expected, *, series=False):
     """Only supply the sequence of seed draws. The controller must rediscover all decisions."""
     used = set()
-    for index, experiment in enumerate(expected, 1):
-        seeds = [s for row in experiment["seeds"] for s in row]
+    need(expected, "No cycles to repeat.")
+    requests = [expected] if series else [[experiment] for experiment in expected]
+    for index, group in enumerate(requests, 1):
+        rounds, = {experiment["rounds"] for experiment in group}
+        seeds = [s for experiment in group for row in experiment["seeds"] for s in row]
         need(not used.intersection(seeds) and len(set(seeds)) == len(seeds), "Reused seed.")
         used.update(seeds)
         draws = iter(seeds)
@@ -72,14 +75,16 @@ def repeat(expected):
             need(0 <= value < upper, "Invalid seed.")
             return value
 
-        print("Repeating cycle", index, "with", experiment["executions"], "executions", flush=True)
+        print("Repeating request", index, "with", len(seeds) * 2, "executions", flush=True)
         with patch.object(cycle, "secrets", SimpleNamespace(randbelow=draw)):
-            result = execute("eic.native", dict(project="replication", rounds=experiment["rounds"]))["result"]
+            result = execute("eic.native", dict(project="replication", rounds=rounds, cycles=len(group)))["result"]
         print(result["summary"], flush=True)
-        actual = audit("replication", result["data"]["run"])
+        records = result["data"]["cycles"] if len(group) > 1 else [result["data"]]
         need(next(draws, None) is None, "Fewer experiments than expected.")
-        errors = [k for k in actual if actual[k] != experiment.get(k)]
-        need(not errors and actual == experiment, "Nonidentical replay. Check " + ", ".join(errors))
+        for record, experiment in zip(records, group, strict=True):
+            actual = audit("replication", record["run"])
+            errors = [k for k in actual if actual[k] != experiment.get(k)]
+            need(not errors and actual == experiment, "Nonidentical replay. Check " + ", ".join(errors))
 
 
 if __name__ == "__main__":
@@ -87,6 +92,7 @@ if __name__ == "__main__":
     parser.add_argument("--file", type=Path, default=SAVED)
     parser.add_argument("--export", nargs="+", metavar="RUN")
     parser.add_argument("--project", default="local")
+    parser.add_argument("--series", action="store_true", help="Replay all cycles in one request.")
     args = parser.parse_args()
     if args.export:
         records = [audit(args.project, run) for run in args.export]
@@ -95,5 +101,5 @@ if __name__ == "__main__":
             out.write("\n")
     else:
         with TemporaryDirectory() as tmp, patch.dict(os.environ, EIC_STATE_DIR=tmp):
-            repeat(json.loads(args.file.read_text(encoding="utf-8")))
+            repeat(json.loads(args.file.read_text(encoding="utf-8")), series=args.series)
         print("Reproduced measurements, methods, forecasts, scores and retention decisions.")

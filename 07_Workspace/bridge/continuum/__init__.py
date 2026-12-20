@@ -4,10 +4,9 @@ from contextlib import closing
 from pydantic import Field
 
 from ..contracts import Result, Skill
-from . import decisions, development, reasoning, sources, streams
+from . import decisions, development, reasoning, series, sources, streams
 from .journal import Journal
 from .learning import acquire
-from .native import cycle
 
 
 class Memory(sources.Project):
@@ -74,7 +73,7 @@ def learn(args):
 
 
 SKILLS = [
-    *cycle.SKILLS,
+    *series.SKILLS,
     *reasoning.SKILLS,
     *streams.SKILLS,
     Skill("eic.develop", "Autonomous practice", "Learn and test procedures across 30 recorded domains, "

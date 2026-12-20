@@ -6,12 +6,14 @@ The [runner](bridge/continuum/native/panel.py) executes original software from t
 
 After [setup](CONNECTIONS.md), open [Autonomous research](http://127.0.0.1:8714/), choose a project and select **Run skill**. Default settings run three discovery rounds followed by a separate confirmation. Each round executes both arms in all 30 profiles, for 240 individual model executions by default. Select three to five discovery rounds and one to four simultaneous workers. Four or more discovery rounds allow a prediction error to trigger a repeat before confirmation even on a first run.
 
+Set **Research cycles** to 2–5 to run a [series](bridge/continuum/series.py) from one request. Each cycle commits independently before the next starts. Its measurements become available for development, and any retained procedure can guide later tests. The summary links each cycle and compares its decisions. A failed or stopped cycle ends the series. The server does not schedule more work after the selected count.
+
 The same skill is available from Python in `07_Workspace`.
 
 ~~~python
 from bridge.registry import execute
 
-result = execute("eic.native", {"project": "native-series", "rounds": 4})
+result = execute("eic.native", {"project": "native-series", "rounds": 4, "cycles": 2})
 print(result["result"]["summary"])
 print(result["result"]["data"]["run"])
 ~~~
@@ -38,6 +40,10 @@ An early prototype scored 29 of 101 directions with 25 abstentions against 96 fo
 In the second cycle, both changes from the baseline correctly predicted a tie, on the D08 response-time percentile and D09 measured operating cost. The advantage did not repeat in the third cycle. Many observations are deterministic or correlated. These are predictions for another replication of the chosen contrasts within these same profiles. They do not establish a sustained advantage or general intelligence.
 
 The [verification file](verification/continuum/native-learning.json) records the seed draws, learned transition graphs, forecast seals, measurement digests and scores. With the source ZIP installed, run `python -B verification/native_learning.py` to repeat the three cycles in temporary memory. Only the seed draws and run lengths enter the controller. The check requires identical measured values and settings, learned procedures, predictions, scores and retention decisions. The deployed skill never reads this file.
+
+### Separate two-cycle browser test
+
+A [second project](verification/continuum/native-series.json) ran two cycles automatically in one request, using the default three discovery rounds. Across 480 executions, both candidates fell short of repeating the last observation. The first scored 85 of 101 with one abstention against 94, and the second scored 89 of 101 against 90. EIC used the earlier observations in the second cycle and held both procedures out of use. These five cycles across two projects include examples of improvement, ties and regressions. Replay this second project with `python -B verification/native_learning.py --series --file verification/continuum/native-series.json`.
 
 ## Run the source check
 

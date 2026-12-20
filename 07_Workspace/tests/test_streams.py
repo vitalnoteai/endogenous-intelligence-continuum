@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import random
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -86,7 +87,7 @@ class StreamTests(unittest.TestCase):
         self.assertEqual(len(other["candidates"]), 1)
 
     def test_contradictions_and_malformed_transitions(self):
-        machine, = streams.invent([[ (["z"], ["first"]), (["z"], ["last"]) ]])
+        machine, = streams.invent([[(["z"], ["first"]), (["z"], ["last"])]])
         self.assertEqual(machine["conflicts"], 1)
         machine["edges"].append(machine["edges"][0])
         with self.assertRaisesRegex(ValueError, "Ambiguous"):
@@ -96,3 +97,24 @@ class StreamTests(unittest.TestCase):
             data["examples"][0][key] = value
             with self.assertRaises(ValueError):
                 call("induce", examples=json.dumps(data))
+
+    def test_randomly_generated_procedures_on_future_longer_sequences(self):
+        # The unknown transition tables and future examples stay in the test.
+        # The learner sees 70 traces of length 12 and no state IDs.
+        for size in range(2, 9):
+            rng = random.Random(300 + size)
+            symbols = ["v" + str(i) for i in rng.sample(range(100), 3)]
+            labels = ["w" + str(i) for i in rng.sample(range(100), size)]
+            table = {ch: list(zip(rng.sample(range(size), size), rng.sample(labels, size))) for ch in symbols}
+
+            def trace(length):
+                tokens = rng.choices(symbols, k=length)
+                output, state = [], 0
+                for token in tokens:
+                    state, reply = table[token][state]
+                    output.append(reply)
+                return tokens, output
+
+            rule, = streams.invent([[trace(12) for _ in range(70)]])
+            tested = streams.evaluate([rule], [trace(80) for _ in range(40)])
+            self.assertEqual(tested, dict(matches=40, n=40, errors=0, abstained=0))

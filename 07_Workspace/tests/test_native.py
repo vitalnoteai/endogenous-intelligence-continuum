@@ -117,6 +117,34 @@ class NativeTests(unittest.TestCase):
         self.assertEqual(methods.next_dose("D05", [row], 1)[0], 1)
         self.assertEqual(methods.next_dose("D08", [row], 0)[0], 1)
 
+    def test_series_commits_individually_stops_and_links_summary(self):
+        with TemporaryDirectory() as folder, patch.dict(os.environ, EIC_STATE_DIR=folder), \
+                patch.object(cycle, "Panel", return_value=FixturePanel()) as source:
+            for invalid in (0, 6):
+                with self.assertRaises(ValueError):
+                    call("native", cycles=invalid)
+            self.assertFalse(source.called)
+            series = call("native", cycles=2)
+            first, second = series["cycles"]
+            self.assertEqual(series["state"], "complete")
+            self.assertEqual(series["executions"], 480)
+            self.assertEqual(series["completed"], 2)
+            self.assertEqual(second["previous"], first["run"])
+            self.assertEqual(second["incumbent"], first["run"])
+            self.assertEqual(second["state"], "held")
+            memory = call("memory", run=series["run"])
+            self.assertEqual(set(memory["dependencies"]), {first["run"], second["run"]})
+            self.assertEqual(memory["result"], series)
+            source.side_effect = [FixturePanel(), control.Stopped("test stop")]
+            stopped = call("native", cycles=3)
+            self.assertEqual(stopped["completed"], 1)
+            self.assertEqual(stopped["state"], "stopped")
+            self.assertEqual(stopped["cycles"][0]["previous"], second["run"])
+            self.assertTrue(call("memory", run=first["run"])["active"])
+            withdrawn = call("revise", method=first["run"])["withdrawn"]
+            self.assertIn(stopped["run"], withdrawn)
+            self.assertIn(series["run"], withdrawn)
+
     def test_failure_on_missing_or_wrong_source_never_returns_a_replay(self):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "source.zip"
