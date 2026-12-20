@@ -171,7 +171,7 @@ def revise(args):
     with closing(Journal(args.project)) as s:
         meta, method = s.record(args.method)
         need(meta["kind"] == "learn" or (meta["kind"] in ("reason", "stream", "native", "evolution",
-             "invention", "transfer") and args.action == "withdraw"),
+             "invention", "transfer", "pilots") and args.action == "withdraw"),
              "Expected a learning run. Reasoning studies support withdrawal only.")
         s.begin("revision", request=args.model_dump())
         result = dict(method=args.method, action=args.action, state="withdrawn")

@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2170,
+  "file_count": 2177,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,7 +5025,7 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "0afe555a72f205d9e9104f1e15a1d738ad0103bf171f651796602b5c497cfe5e",
+      "sha256": "6ff89a501f8bd93b7d152137fff936348ab2cfd0b31734ccffb0ac897decabf5",
       "bytes": 7146
     },
     {
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "2a58db2de019481467cd2689b59e16949d6e7f1dba439d6a750cb5609ec6597d",
-      "bytes": 6382
+      "sha256": "f58c2cb6e78b426156df431923dd90f482ea2ff925a00a88daad20bbd1ceca5f",
+      "bytes": 6620
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -5145,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "dcde75795a08cc2d59a44f134f1741c99805869ed0577432f01692eb9d046262",
-      "bytes": 5986
+      "sha256": "b77706b60aab697bdcd5aabe00ff1bd6235af43ca8e9684d6ea1b4e7f7ed0f00",
+      "bytes": 6014
     },
     {
       "path": "07_Workspace/bridge/continuum/automata.py",
@@ -5160,8 +5160,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/decisions.py",
-      "sha256": "f0fd5a7a26c779fbfd03cd442d306a4ab071fb6bb7652b46f52597ba53669948",
-      "bytes": 10413
+      "sha256": "961314ab82682ef5c535ddf2ccbab862d85a70e845ffe046b37e8959fff637c8",
+      "bytes": 10423
     },
     {
       "path": "07_Workspace/bridge/continuum/design.py",
@@ -5302,6 +5302,21 @@
       "path": "07_Workspace/bridge/continuum/native/panel.py",
       "sha256": "71de0f1ff5876050141579e66e599ce5c690d5fdfd1ea701ee4b56c33f96eb65",
       "bytes": 6469
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/pilots/__init__.py",
+      "sha256": "37ef784d229f2399f2023294ddeca66d9ba84ddb759a8fd2a510a9084e704de0",
+      "bytes": 8061
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/pilots/problems.py",
+      "sha256": "10f4d899703da641198bf9dc6845e6cd6a3193e8fd47616605183951238813b3",
+      "bytes": 3015
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/pilots/worker.py",
+      "sha256": "b2d8ad5162c9d04a4c473dc5a6444fe0ee1f645942bdf37bbc2dd889f2e41ce3",
+      "bytes": 8414
     },
     {
       "path": "07_Workspace/bridge/continuum/reasoning/__init__.py",
@@ -5445,8 +5460,8 @@
     },
     {
       "path": "07_Workspace/bridge/server.py",
-      "sha256": "020189995f22bfc72ce38326d8ad267edde68ef6be84f6eb0946a44d751f887d",
-      "bytes": 4093
+      "sha256": "3ee3f20d435eb0e9779de2b97ddb16bfcc7e5f94f96ff3e870441237e67d388b",
+      "bytes": 4107
     },
     {
       "path": "07_Workspace/bridge/workflow.py",
@@ -5485,8 +5500,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "2cf4fcba0a83e10efee7abd168e0a7b10384f1e0c074deac67b0135ebda20472",
-      "bytes": 14294
+      "sha256": "bcba8427b44843f18d00149fabfcdd90f12b1344531c433477e7a6b7e0d52022",
+      "bytes": 16592
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5495,8 +5510,8 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "dcf109194f121578866e5183d64129777061a871aa0ac329955ebda8543d3a14",
-      "bytes": 23217
+      "sha256": "abaa189990199e25ae6e0807d6552f5f67c1a5bc5ecdcb34134f9fe7ae27605c",
+      "bytes": 23301
     },
     {
       "path": "07_Workspace/live/native.js",
@@ -5575,8 +5590,8 @@
     },
     {
       "path": "07_Workspace/tests/invention_browser.py",
-      "sha256": "c38a33bf067aa01e4bb05b89cf116b2afb6448735f75e762095ee994f6b88215",
-      "bytes": 2031
+      "sha256": "40be57e3020309680fec68bae776d506829614c583f45f11b220b2e8859f2278",
+      "bytes": 2695
     },
     {
       "path": "07_Workspace/tests/language_browser.py",
@@ -5667,6 +5682,11 @@
       "path": "07_Workspace/tests/test_research_loop.py",
       "sha256": "1ff36458fec1b82da0d49063e0e1d17f09eed0748fbb7a9dbe297f1258c41c92",
       "bytes": 6579
+    },
+    {
+      "path": "07_Workspace/tests/test_service_pilots.py",
+      "sha256": "58ecfbff5fd46df006ca5644478aee85af17812ae51a0d5c5779d2d1caf5904e",
+      "bytes": 5671
     },
     {
       "path": "07_Workspace/tests/test_streams.py",
@@ -6057,6 +6077,21 @@
       "path": "07_Workspace/verification/native_sources.py",
       "sha256": "19c2d45d109c25f3735557489094df5dad4471e22e7afd46e9e439da67ca4230",
       "bytes": 2331
+    },
+    {
+      "path": "07_Workspace/verification/pilot_study.py",
+      "sha256": "18291675ceeaaeae36dbbbba66c930afbeb2b2efca1c8ddc2582e81cb7682ccc",
+      "bytes": 2722
+    },
+    {
+      "path": "07_Workspace/verification/pilots/README.md",
+      "sha256": "8e6d9711d57f7d1e917e7d9b2830aa539e42e0d449dc199464dccf03ec88a3d8",
+      "bytes": 3653
+    },
+    {
+      "path": "07_Workspace/verification/pilots/judge.py",
+      "sha256": "7dac876049d6ae26358d8f5c7c592a8147b3435685d8117b4917ba9920670e6e",
+      "bytes": 5294
     },
     {
       "path": "07_Workspace/verification/plan/ACCEPTANCE.md",

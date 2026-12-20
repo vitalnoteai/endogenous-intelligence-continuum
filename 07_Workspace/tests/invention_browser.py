@@ -33,9 +33,20 @@ def run(browser, url, width):
     expect(page.locator("#field-method")).to_have_value(run_id)
     page.locator("#submit").click()
     expect(panel).to_contain_text("Withdrew 2 linked records")
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.pilots")
+    page.locator('dialog [data-value="eic.pilots"]').click()
+    page.locator("#field-project").fill(project)
+    page.locator("#field-cohorts").fill("1")
+    page.locator("#submit").click()
+    expect(panel).to_contain_text("What EIC learned", timeout=15000)
+    panel.get_by_text("Rail freight · inspect plans", exact=True).click()
+    panel.get_by_text("Group 1 · base · valid", exact=True).first.click()
+    expect(panel).to_contain_text("Original order")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors, errors
     page.close()
-    print(width, "verified learning, prediction, inspection, withdrawal")
+    print(width, "verified learning, prediction, inspection, withdrawal and pilot plans")
 
 
 if __name__ == "__main__":

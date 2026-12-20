@@ -4,7 +4,7 @@ from contextlib import closing
 from pydantic import Field
 
 from ..contracts import Result, Skill
-from . import decisions, development, language, reasoning, series, sources, streams
+from . import decisions, development, language, pilots, reasoning, series, sources, streams
 from .invention import lab, transfer
 from .journal import Journal
 from .learning import acquire
@@ -77,6 +77,7 @@ SKILLS = [
     *series.SKILLS,
     *transfer.SKILLS,
     *lab.SKILLS,
+    *pilots.SKILLS,
     *language.SKILLS,
     *reasoning.SKILLS,
     *streams.SKILLS,

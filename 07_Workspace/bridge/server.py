@@ -66,7 +66,7 @@ def endpoint(skill):
             allowed = request.headers.get("X-EIC-Destination") == skill.destination
             key = request.headers.get("X-EIC-Practice") if skill.name in {
                 "eic.learn", "eic.experiment", "eic.develop", "eic.reason", "eic.induce", "eic.native",
-                "eic.evolve", "eic.challenge", "eic.transfer", "eic.invent"} else None
+                "eic.evolve", "eic.challenge", "eic.transfer", "eic.invent", "eic.pilots"} else None
             with control.session(key):
                 return execute(skill.name, payload.model_dump(), allow_public=allowed)
         except PermissionError as err:

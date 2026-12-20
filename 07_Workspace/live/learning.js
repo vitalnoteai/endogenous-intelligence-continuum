@@ -62,7 +62,10 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'invention') {
+  if (item.type === 'pilots') {
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw test', 'revise', item.run);
+    result = item.complete ? servicePanel(item) : '<p>' + esc(item.error) + '</p>';
+  } else if (item.type === 'invention') {
     if (!data.metadata || data.metadata.valid) {
       controls += next('Try a history', 'tryMethod', item.run) + next('Withdraw study', 'revise', item.run);
     }
@@ -170,6 +173,37 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function servicePanel(item) {
+  const names = {D21:'Rail freight', D04:'Water', D17:'Manufacturing'};
+  const arms = ['default', 'global', 'learned'];
+  const labels = ['Original order', 'Single rule', 'Conditional rule'];
+  const stats = Object.entries(item.summary).flatMap(([id, s]) => arms.map((arm, i) => ({
+    service:names[id], search:labels[i], mean:s[arm].mean ?? '—', unit:s.unit,
+    plans:s[arm].plans, optimal:s[arm].optimal, unresolved:s[arm].unresolved,
+    proved:s[arm].proved, requests:s[arm].requests
+  })));
+  const rule = expression => expression.map(k => (k < 0 ? '− ' : '+ ') +
+    item.training.features[Math.abs(k)-1]).join(' ').replace(/^\+ /,'') || 'original order';
+  const c = item.training.conditional;
+  const learned = Array.isArray(c) ? rule(c) :
+    'If ' + c.field.replaceAll('_',' ') + ' ≤ ' + c.cut + ', use ' + rule(c.left) + '. Otherwise use ' + rule(c.right);
+  const panels = Object.entries(names).map(([d, name]) => {
+    const rows = item.records.filter(r => r.domain === d);
+    return expandStudy(name + ' · inspect plans', rows.map(r => {
+      const selected = r.score.assessments[2];
+      const details = r.score.assessments.map((a,i) => ({search:labels[i], outcome:a.verdict, cost:a.value ?? '—',
+        optimum:a.best_value ?? '—', checks:r.pair[i].visits}));
+      return expandStudy('Group ' + (r.cohort+1) + ' · ' + r.variant + ' · ' + selected.verdict,
+        table(details) + (selected.trace ? table(selected.trace) : '') +
+        expandStudy('Observations and submissions', '<pre>' + esc(JSON.stringify({task:r.task, attempts:r.pair},null,2)) + '</pre>'));
+    }).join(''));
+  }).join('');
+  return '<h3>Service plans</h3><p>Lower cost is better. Means cover valid plans. Each plan gets ' +
+    esc(item.limit) + ' transition checks. These are public simulations.</p>' + table(stats) +
+    '<h3>What EIC learned</h3>' + facts({single:rule(item.training.rule), conditional:learned,
+      rules_tested:item.training.trials.length}) + panels + expandStudy('Process measurements',table(item.meter));
 }
 
 function followLearning(action, value) {
