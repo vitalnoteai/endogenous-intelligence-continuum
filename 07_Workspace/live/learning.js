@@ -11,7 +11,8 @@ async function monitorPractice(controller) {
       if (pending !== controller || !state.active) continue;
       el('progressText').textContent = state.stop ? 'Stopping at the next checkpoint…' :
         state.stage + (state.completed ? ' · ' + state.completed +
-          (selected.name === 'eic.native' ? ' cycles recorded' : ' trials recorded') : '');
+          (selected.name === 'eic.evolve' ? ' blocks scored' :
+            selected.name === 'eic.native' ? ' cycles recorded' : ' trials recorded') : '');
     } catch {
       if (pending === controller) el('progressText').textContent = 'Status unavailable. Retrying…';
     }
@@ -61,7 +62,13 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'series') {
+  if (item.type === 'evolution') {
+    const active = item.state === 'trial' && data.active !== false;
+    if (active) controls += next('Predict a symbol', 'useLanguage');
+    if (item.incumbent) controls += next('Prior library', 'inspect', item.incumbent);
+    if (!data.metadata || data.metadata.valid) controls += next('Withdraw study', 'revise', item.run);
+    result = evolutionPanel(item, data, active);
+  } else if (item.type === 'series') {
     result = seriesPanel(item, data);
   } else if (item.type === 'native') {
     controls += next('Comparison study', 'inspect', item.study);
@@ -121,10 +128,17 @@ function followLearning(action, value) {
   const method = data.metadata ? data.result : data;
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise',
-    useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
+    useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'replayDomain') {
+  if (action === 'useLanguage') {
+    el('field-method').value = method.run;
+    const count = value ? method.library.find((e) => e.name === value).arity : 0;
+    const sample = count ? {call:value, inputs:Array.from({length:count}, () => [])} :
+      {query:1, events:[['', 1, 0]]};
+    el('field-case').value = JSON.stringify(sample, null, 2);
+    notice(count ? 'Supply equal-length arrays of numbers.' : 'Supply observed symbols, settings and sizes.');
+  } else if (action === 'replayDomain') {
     el('field-method').value = method.run;
     el('field-domain').value = value;
     el('inputs').requestSubmit();

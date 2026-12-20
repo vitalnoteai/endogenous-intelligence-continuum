@@ -4,7 +4,7 @@ from contextlib import closing
 from pydantic import Field
 
 from ..contracts import Result, Skill
-from . import decisions, development, reasoning, series, sources, streams
+from . import decisions, development, language, reasoning, series, sources, streams
 from .journal import Journal
 from .learning import acquire
 
@@ -20,7 +20,7 @@ def memory(args):
             stored = record["result"]
             if "program" in stored:
                 record["formula"] = describe(stored["program"], stored["schema"]["features"])
-            if "program" in stored or stored.get("type") in ("reasoning", "stream", "native"):
+            if "program" in stored or stored.get("type") in ("reasoning", "stream", "native", "evolution"):
                 record["active"] = s.active(stored["scope"]) == stored
             heading = stored.get("target") or stored.get("schema", {}).get("target") or record["metadata"]["kind"]
             return Result(summary=f"{heading} · {len(record['events'])} recorded events.",
@@ -28,7 +28,7 @@ def memory(args):
         rows = [dict(row) for row in s.db.db.execute("""
             SELECT e.run,kind,stamp,
                 CASE WHEN valid=0 THEN 'withdrawn' WHEN b.run IS NOT NULL THEN 'active'
-                     WHEN kind IN ('learn','reason','stream','native') AND json_extract(body,'$.state')='trial' THEN 'superseded'
+                     WHEN kind IN ('learn','reason','stream','native','evolution') AND json_extract(body,'$.state')='trial' THEN 'superseded'
                      ELSE json_extract(body,'$.state') END AS state,
                 coalesce(json_extract(body,'$.schema.target'), json_extract(body,'$.target')) AS outcome
             FROM episodes e JOIN results USING(run) LEFT JOIN bindings b USING(run)
@@ -74,6 +74,7 @@ def learn(args):
 
 SKILLS = [
     *series.SKILLS,
+    *language.SKILLS,
     *reasoning.SKILLS,
     *streams.SKILLS,
     Skill("eic.develop", "Autonomous practice", "Learn and test procedures across 30 recorded domains, "

@@ -27,6 +27,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Cross-domain reasoning](07_Workspace/REASONING.md) | Learn procedures from recorded evidence across 30 domains, test them on withheld source groups and teach new relational tasks |
 | [Fresh native experiments](07_Workspace/NATIVE.md) | Run all 30 original profiles, choose follow-up tests, predict a fresh replication and compare learned procedures with earlier methods |
 | [Learning from ordered observations](07_Workspace/STREAMS.md) | Discover reusable procedures with memory, inspect their transitions and test them on unseen sequences |
+| [Expanding the reasoning language](07_Workspace/EVOLUTION.md) | Learn parameterized operations, compose them in later programs and evaluate three consecutive blocks of fresh replications |
 
 ## Evidence at a glance
 
