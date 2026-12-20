@@ -1,0 +1,21 @@
+{
+  "mechanical/.gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+  "mechanical/author.py": "f3ee018c5484d70cee4387713a2a33c54cc931c6362e079f79687ff67f81e5d9",
+  "mechanical/bodies.json": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+  "mechanical/entropy.hex": "55b88759ff5f055c63f74f1be41b6c4b0dc68e028fabae98926667b081d201c8",
+  "mechanical/graphs.py": "6f8cce0e0239bf126876bcce064ef030111ae6a441cb4d578aa20ea3e3f41bdc",
+  "mechanical/interventions.py": "1794748e1523ccc34eded4bf2c93ebaaf6225e1c8f1b1cdf449b1e570a5cee20",
+  "mechanical/mech-key.json": "ffb485b04853e37d64a791448f3c3ebab7e363a8e34e18597a435507a91006b0",
+  "mechanical/mech.json": "7240570ff74761b9a0b16b193fc4fc40f9afd2d5a9075a1eadcbcfc5baeb1af3",
+  "natural/.gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+  "natural/README.md": "159b89e8ba5adb17be595865b104bdc2d853ff463f7ff44b3bdcb013d876d469",
+  "natural/author.py": "69668ce184567b84e6e0cbde6e98567a8e8211ffc5946ea0b1b2aa14091728b3",
+  "natural/bodies.json": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+  "natural/eligible.json": "c2d7f098c3eb384d00e766797ab83ac9ff43a7aa0e4a0dbae6cd1a03d7520e81",
+  "natural/entropy.hex": "7e5af01ae714dbe776263f0130caf762a7d6d84b4b47d13fcba64ba5de5680bd",
+  "natural/input.json": "92a4b9998baf4c35cf7d39e1475fce35959ba3cc8265cec2729baeb5212bcc73",
+  "natural/key.json": "bd0b546f4cca00b64c0202d6021750e72e63cc799b219eb508b5edbf326d7211",
+  "natural/p4_interpreter.py": "9b278e371f1c96024d7176328818cbdeecf9092a6f0657cfe6cfc86f03325131",
+  "natural/service.json": "5fdc4bceecd020f0c9d87cccb5297cc2643c7b6b276e09fef6caf5fc0297ae02",
+  "natural/validate.py": "cda7889332db8dedc2fdc44a6ce681518c86c602d56221bc626ed6e0505ccc05"
+}

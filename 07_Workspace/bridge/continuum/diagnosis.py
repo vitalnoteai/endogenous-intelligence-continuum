@@ -100,6 +100,14 @@ def investigate_failure(job):
     for size in range(min(len(bad),2)+1):
         for subset in combinations(bad,size):
             fork=intervene(s,p,subset)
+            # A recorded defect describes only its original inputs. Recomputing it as a
+            # healthy operation on different inputs would silently repair another fault.
+            held=next((stage for stage in bad if stage not in subset and
+                       any(fork[x]!=s["trace"][x] for x in DEPENDENCIES[stage])),None)
+            if held:
+                attempts.append(dict(edit=list(subset),prediction=None,held=held,
+                                     remaining=[d for d in differences if d["stage"] not in subset]))
+                continue
             errors=divergence(dict(s,trace=fork),p)
             attempts.append(dict(edit=list(subset),prediction=fork["execution"],remaining=errors))
             if not errors and set(subset)==set(bad):

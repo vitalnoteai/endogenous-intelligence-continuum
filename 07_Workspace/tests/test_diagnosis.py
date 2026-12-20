@@ -51,6 +51,11 @@ class DiagnosisTest(TestCase):
                             untouched=True,independent=True)
                 with self.assertRaises(ValueError):
                     db.install(prior,original,proposed,dict(checks,independent=False))
+                for x,y in [(True,1),(0,False),(1.0,1),("1","1"),(2,2),([1],[1]),(None,None)]:
+                    bad=dict(proposed,predicted=x)
+                    with self.assertRaises(ValueError):
+                        db.install(prior,original,bad,dict(checks,after=y,proposal=digest(bad)))
+                    self.assertEqual(db.version(),prior)
                 patch,invalid=db.install(prior,original,proposed,checks)
                 self.assertEqual(set(invalid),{original,result})
                 with self.assertRaises(ValueError):

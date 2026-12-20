@@ -23,10 +23,12 @@ class Repairs(Ledger):
 
     def install(self,version,uid,proposal,proof):
         previous=self.get(uid)
-        need(previous["kind"] in {"method","patch"} and type(proof) is dict and
+        need(previous["kind"] in {"method","patch"} and type(proof) is dict and type(proposal) is dict and
              set(proof)=={"proposal","before","after","siblings","reversed","untouched","independent"}
              and proof["proposal"]==digest(proposal) and proof["before"]==uid
-             and proposal["status"]=="repair" and proposal["predicted"]==proof["after"]
+             and proposal.get("status")=="repair" and type(proposal.get("predicted")) is int
+             and type(proof["after"]) is int and proof["after"] in (0,1)
+             and proposal["predicted"]==proof["after"]
              and type(proof["siblings"]) is int and proof["siblings"]>=2 and
              all(proof[k] is True for k in ("reversed","untouched","independent")),
              "Incomplete receipt or failed obligation.")

@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2647,
+  "file_count": 2680,
   "files": [
     {
       "path": ".gitattributes",
@@ -5195,8 +5195,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/diagnosis.py",
-      "sha256": "43798fb7d50011285f5206745d2b8514106b62ad748fe8a1c0837e8995592193",
-      "bytes": 6187
+      "sha256": "486ebe2f57026df6ebd7f4c0a69ed204e57cb31200feaf7cca318ebc851beb12",
+      "bytes": 6754
     },
     {
       "path": "07_Workspace/bridge/continuum/gaps.py",
@@ -5430,8 +5430,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/repair_log.py",
-      "sha256": "fb2b8c9c426e6f97e7f84f6e6c7bfbafc356322ef07527c9f8ebc755e7a99d7e",
-      "bytes": 3258
+      "sha256": "c7d78a51e3295238cd5670188081267e0edd88fd6b0e5f290f856f7646df0b47",
+      "bytes": 3418
     },
     {
       "path": "07_Workspace/bridge/continuum/representations.py",
@@ -5725,8 +5725,8 @@
     },
     {
       "path": "07_Workspace/tests/test_diagnosis.py",
-      "sha256": "9ed0053ffe0748a41ac6875fee1390fb4d859ee86da0963ccc018056196798e1",
-      "bytes": 3476
+      "sha256": "9a1cb844f4070f792e0226f99e582b98282f04faf44bc9af5cb97e4687695812",
+      "bytes": 3832
     },
     {
       "path": "07_Workspace/tests/test_invention.py",
@@ -8369,6 +8369,111 @@
       "bytes": 1684
     },
     {
+      "path": "07_Workspace/verification/p6/assessment.json",
+      "sha256": "32cb357b4c58ef00487e1119199942001f5d3323d06d790252157315dc39404e",
+      "bytes": 1743
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/manifest.json",
+      "sha256": "433da39159c5c7359dae9110bafe622868f32f89e46ad9d350614055fef85fd6",
+      "bytes": 1802
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/author.py",
+      "sha256": "f3ee018c5484d70cee4387713a2a33c54cc931c6362e079f79687ff67f81e5d9",
+      "bytes": 4742
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/bodies.json",
+      "sha256": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+      "bytes": 1009
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/entropy.hex",
+      "sha256": "55b88759ff5f055c63f74f1be41b6c4b0dc68e028fabae98926667b081d201c8",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/graphs.py",
+      "sha256": "6f8cce0e0239bf126876bcce064ef030111ae6a441cb4d578aa20ea3e3f41bdc",
+      "bytes": 1532
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/interventions.py",
+      "sha256": "1794748e1523ccc34eded4bf2c93ebaaf6225e1c8f1b1cdf449b1e570a5cee20",
+      "bytes": 5770
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/mech-key.json",
+      "sha256": "ffb485b04853e37d64a791448f3c3ebab7e363a8e34e18597a435507a91006b0",
+      "bytes": 208176
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/mechanical/mech.json",
+      "sha256": "7240570ff74761b9a0b16b193fc4fc40f9afd2d5a9075a1eadcbcfc5baeb1af3",
+      "bytes": 499216
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+      "bytes": 8
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/README.md",
+      "sha256": "159b89e8ba5adb17be595865b104bdc2d853ff463f7ff44b3bdcb013d876d469",
+      "bytes": 2398
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/author.py",
+      "sha256": "69668ce184567b84e6e0cbde6e98567a8e8211ffc5946ea0b1b2aa14091728b3",
+      "bytes": 11403
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/bodies.json",
+      "sha256": "511dfa85ae8b592288ecceaf5e880d215a4707085f530d84997b0c2bec1d121b",
+      "bytes": 1009
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/eligible.json",
+      "sha256": "c2d7f098c3eb384d00e766797ab83ac9ff43a7aa0e4a0dbae6cd1a03d7520e81",
+      "bytes": 10285
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/entropy.hex",
+      "sha256": "7e5af01ae714dbe776263f0130caf762a7d6d84b4b47d13fcba64ba5de5680bd",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/input.json",
+      "sha256": "92a4b9998baf4c35cf7d39e1475fce35959ba3cc8265cec2729baeb5212bcc73",
+      "bytes": 1299987
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/key.json",
+      "sha256": "bd0b546f4cca00b64c0202d6021750e72e63cc799b219eb508b5edbf326d7211",
+      "bytes": 10976
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/p4_interpreter.py",
+      "sha256": "9b278e371f1c96024d7176328818cbdeecf9092a6f0657cfe6cfc86f03325131",
+      "bytes": 2783
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/service.json",
+      "sha256": "5fdc4bceecd020f0c9d87cccb5297cc2643c7b6b276e09fef6caf5fc0297ae02",
+      "bytes": 53684
+    },
+    {
+      "path": "07_Workspace/verification/p6/author/natural/validate.py",
+      "sha256": "cda7889332db8dedc2fdc44a6ce681518c86c602d56221bc626ed6e0505ccc05",
+      "bytes": 9937
+    },
+    {
       "path": "07_Workspace/verification/p6/commitments.json",
       "sha256": "24dbc145014573a044cb0241d4cf8e02aa057478e7b3a4627ad0f718ba2d7d9f",
       "bytes": 159
@@ -8377,6 +8482,16 @@
       "path": "07_Workspace/verification/p6/example.json",
       "sha256": "feef92799d62a84c7d035ba9e1dd549150450bf1895b0af1f06840d0c4c276ed",
       "bytes": 2291
+    },
+    {
+      "path": "07_Workspace/verification/p6/pair-lock.json",
+      "sha256": "b46e6f71fc2a0e2ae3b723d534780824c52c3db6b79eff8d7645b5a979d7d93f",
+      "bytes": 456
+    },
+    {
+      "path": "07_Workspace/verification/p6/pairs.py",
+      "sha256": "7232b6ed45f11ca37e8eea7c575d14202a13f04bb866c6c857ed062e930f84cb",
+      "bytes": 2517
     },
     {
       "path": "07_Workspace/verification/p6/pilot-choices.json",
@@ -8397,6 +8512,56 @@
       "path": "07_Workspace/verification/p6/pilot.json",
       "sha256": "f8de2b4aadd6da01696c3dd446b3e3aa1f9c30c828d7c26e95fb81707fcaf160",
       "bytes": 1393
+    },
+    {
+      "path": "07_Workspace/verification/p6/replay.py",
+      "sha256": "2eb60defc67cc82aa4dbe6c26f3180a871b96172da2291e054d80bde62892a29",
+      "bytes": 5624
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/baseline-proposals.json.gz",
+      "sha256": "efc85caaf7f02e3ec9355f83f00a2554f12f0d311b588c673f121f2b71f2591c",
+      "bytes": 18542
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/decisions.json",
+      "sha256": "7956324106d634602046bce022b83c5721be5ea5702a5cceeb2a7ceecddeb32d",
+      "bytes": 128546
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/ledger.json",
+      "sha256": "a2e8fe82e07eec387e56f51742de54fa37475f1c835cdc2d532d7e360cd2bf0c",
+      "bytes": 6935
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/mechanical-decisions.json",
+      "sha256": "8243f2380d778db3f5e4dda056012e0498fce536ac013e6b77ea12069fada2c3",
+      "bytes": 51677
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/proposals.json.gz",
+      "sha256": "97a89c8a0ee37c492f121d01ed1cd7b6b0c2a476af73c13a4ed02f03ed5af00d",
+      "bytes": 21257
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/repair-proposals.json.gz",
+      "sha256": "19c857595a21e3fe6e2c44c8903134e11fa1d35f3059dd3c551eae834667a094",
+      "bytes": 60274
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/retry-proposals.json.gz",
+      "sha256": "053bbf8f3de525de6671a7ffbd5198a2b5859a0742ed027c859747357e01a677",
+      "bytes": 53541
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/reversed-proposals.json.gz",
+      "sha256": "efc85caaf7f02e3ec9355f83f00a2554f12f0d311b588c673f121f2b71f2591c",
+      "bytes": 18542
+    },
+    {
+      "path": "07_Workspace/verification/p6/results/sham-proposals.json.gz",
+      "sha256": "96e78968feae483a890da22ce11939f00caead97f3355f36f9ffb0e2353fa711",
+      "bytes": 18647
     },
     {
       "path": "07_Workspace/verification/p6/retrieval.json",
