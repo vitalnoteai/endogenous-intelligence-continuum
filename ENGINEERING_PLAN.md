@@ -1,5 +1,7 @@
 # EIC engineering plan from P0 to success
 
+**Current review rule** — The owner designated two AI reviewers working outside the builder's checkout to provide the digital equivalent of the evaluation and custody roles. Each can veto the engineering milestone. All other tests, resource limits and evidence requirements remain in effect. This replaces the human appointment requirement for the present engineering work. It confers no human or institutional certification. The status entries below are historical.
+
 **Public operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) now produce checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. External custody and the P1 qualification remain open.
 
 **Execution update** — [All eleven reliability checks](07_Workspace/verification/examiners/audit/README.md) now pass on the revised scorer. The [internal exams](07_Workspace/verification/examiners/README.md) and [two prospective transfer trials](07_Workspace/RESEARCH_LOOP.md) are recorded. The repair failed to beat the incumbent. The sections below retain the historical starting point and qualification criteria.

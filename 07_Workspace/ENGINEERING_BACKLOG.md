@@ -1,5 +1,7 @@
 # EIC engineering work orders
 
+**Owner amendment** — Use two independently tasked AI reviewers for custody and grading, with separate workspaces and veto authority. Their digital decisions replace the human staffing and sign-off prerequisites for this engineering exercise. The passages about commissioning organizations below describe the original arrangement. Retain the independence limitations and the original test records.
+
 [Program and acceptance decisions](../ENGINEERING_PLAN.md) · [Domain assignments](DOMAIN_PLAN.md) · [Exam commitments](verification/examiners/REGISTRATION.md)
 
 These are proposed implementation tickets. A ticket is complete when its named reviewer can reproduce the acceptance check from the submitted evidence. A phase can fail even when all of its software has been delivered. No feature is credited for an unrun trial.

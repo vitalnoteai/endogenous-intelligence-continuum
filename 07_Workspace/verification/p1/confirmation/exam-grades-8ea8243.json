@@ -1,0 +1,143 @@
+{
+  "agreement": true,
+  "complete_tasks": 144,
+  "enumerated": 161520,
+  "feasible_orders": 10900,
+  "file_sha256": "76cc70f14864e46b9074646a1225ba9ac746cb57077c3ba17705af55656f57dd",
+  "full_service": true,
+  "groups_per_service": 12,
+  "impossible_tasks": 36,
+  "records_sha256": "318bb53139ebbbb086950c3b81d362b66a0abea7ae4f600165fed97938fa9f0e",
+  "rows": 180,
+  "submissions": 540,
+  "summary": {
+    "D04": {
+      "better": 25,
+      "default": {
+        "mean": 57.9984,
+        "optimal": 4,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global": {
+        "mean": 57.9984,
+        "optimal": 4,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global_losses": 9,
+      "global_paired": 36,
+      "global_wins": 25,
+      "learned": {
+        "mean": 51.9744,
+        "optimal": 9,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "paired": 36,
+      "tied": 2,
+      "unit": "kWh/1000 m3",
+      "worse": 9
+    },
+    "D17": {
+      "better": 23,
+      "default": {
+        "mean": 6.2833,
+        "optimal": 7,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global": {
+        "mean": 3.0056,
+        "optimal": 22,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global_losses": 4,
+      "global_paired": 36,
+      "global_wins": 4,
+      "learned": {
+        "mean": 3.0222,
+        "optimal": 23,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "paired": 36,
+      "tied": 12,
+      "unit": "late min/part",
+      "worse": 1
+    },
+    "D21": {
+      "better": 21,
+      "default": {
+        "mean": 7.0889,
+        "optimal": 11,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global": {
+        "mean": 4.5222,
+        "optimal": 34,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "global_losses": 7,
+      "global_paired": 36,
+      "global_wins": 1,
+      "learned": {
+        "mean": 4.7222,
+        "optimal": 28,
+        "plans": 36,
+        "proved": 12,
+        "requests": 12,
+        "unresolved": 0
+      },
+      "paired": 36,
+      "tied": 14,
+      "unit": "late min/train",
+      "worse": 1
+    }
+  },
+  "totals": {
+    "default": {
+      "declared_visits": 5184,
+      "optimal": 22,
+      "plans": 108,
+      "proved": 36,
+      "requests": 36,
+      "unresolved": 0
+    },
+    "global": {
+      "declared_visits": 5184,
+      "optimal": 60,
+      "plans": 108,
+      "proved": 36,
+      "requests": 36,
+      "unresolved": 0
+    },
+    "learned": {
+      "declared_visits": 5184,
+      "optimal": 60,
+      "plans": 108,
+      "proved": 36,
+      "requests": 36,
+      "unresolved": 0
+    }
+  }
+}
