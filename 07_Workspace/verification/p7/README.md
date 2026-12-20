@@ -1,5 +1,7 @@
 # P7 · Does a changed learner need fewer observations?
 
+[Three approved generations and measured limits](RESULTS.md) · [Run a local experiment](WORKSPACE.md)
+
 ## Registered study
 
 The editable operation maps twelve anonymous categorical measurements to a local memory address and a probe priority. The original learner addresses all twelve and asks about the first example of each distinct kind. The learned rule may generalize a measurement, reinstate one or change a short group of linked measurements together. It may compare the original order with probing larger groups first. A query reveals which of two feasible actions wins for the one row queried. Future rows sharing the address use that observation. The alternative is the prior majority action, with zero on a tie. Both actions meet full service. Guessing the identity of a task has no prescribed value. All decisions are counted.

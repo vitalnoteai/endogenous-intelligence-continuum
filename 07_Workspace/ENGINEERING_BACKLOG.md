@@ -1,6 +1,6 @@
 # EIC engineering work orders
 
-**Progress** — [P1](verification/p1/README.md), [P2](verification/p2/README.md), [P3](verification/p3/README.md) and [P4](verification/p4/RESULTS.md) passed their registered engineering checks for D21, D04 and D17. [P5](verification/p5/RESULTS.md) and [P6](verification/p6/RESULTS.md) passed their bounded transfer and repair studies. [P7](verification/p7/README.md) is registered.
+**Progress** — [P1](verification/p1/README.md), [P2](verification/p2/README.md), [P3](verification/p3/README.md) and [P4](verification/p4/RESULTS.md) passed their registered engineering checks for D21, D04 and D17. [P5](verification/p5/RESULTS.md) and [P6](verification/p6/RESULTS.md) passed their bounded transfer and repair studies. [P7](verification/p7/RESULTS.md) passed three consecutive generations within the anonymous measurement study. P8 remains open.
 
 **Owner amendment** — Use two independently tasked AI reviewers for custody and grading, with separate workspaces and veto authority. Their digital decisions replace the human staffing and sign-off prerequisites for this engineering exercise. The passages about commissioning organizations below describe the original arrangement. Retain the independence limitations and the original test records.
 

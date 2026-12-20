@@ -10,7 +10,9 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[P1 through P4 engineering results](ENGINEERING_PLAN.md)** cover checked service plans, measurement choice and [a learned rule for building new programs](07_Workspace/verification/p4/RESULTS.md). The evidence covers three services. The two AI reviewers worked separately on shared infrastructure. To repeat their checks with local Git history and the [workspace environment](07_Workspace/CONNECTIONS.md), run `python -IB 07_Workspace/verification/verify_milestones.py`.
+**[P1 through P7 engineering results](ENGINEERING_PLAN.md)** cover checked service plans, measurement choice, [building programs](07_Workspace/verification/p4/RESULTS.md), [combining learned methods](07_Workspace/verification/p5/RESULTS.md), [repairing failures](07_Workspace/verification/p6/RESULTS.md) and [changing how EIC learns](07_Workspace/verification/p7/RESULTS.md). Three successive changes reduced the cost of learning in three offline service models with recurring cases. Improvement across all thirty domains remains open.
+
+Two AI reviewers worked separately on shared infrastructure. To repeat the checks with local Git history and the [workspace environment](07_Workspace/CONNECTIONS.md), run `python -IB 07_Workspace/verification/verify_milestones.py` for P1–P4 and `python -IB 07_Workspace/verification/verify_learning.py` for P5–P7. You can also [inspect the learning rules and try new histories](07_Workspace/verification/p7/WORKSPACE.md).
 
 [Engineering plan](ENGINEERING_PLAN.md) · [Research loop and 30-profile tests](07_Workspace/RESEARCH_LOOP.md) · [Service pilots](07_Workspace/verification/pilots/README.md) · [Three successive learning trials and counterexample retest](07_Workspace/verification/pilots/SUCCESSORS.md)
 

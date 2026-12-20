@@ -2,7 +2,7 @@
 
 [Engineering specification](../../INVENTION.md) · [Program](../../../ENGINEERING_PLAN.md) · [Work item bindings](bindings.csv) · [Original transfer protocol](../../../06_Competitive_Validation/phase_i/protocols/transfer/README.md)
 
-**Decision record** — [P4 passed its bounded three-service trial](../p4/RESULTS.md) under the owner's two-AI review rule. [P5 transfer](../p5/RESULTS.md) and [P6 repair](../p6/RESULTS.md) passed with the documented corrections. [P7](../p7/README.md) is registered. The [registered prediction exams](../examiners/REGISTRATION.md) are earlier diagnostics with their own locked rules. Use offline fictional environments with independent checkers.
+**Decision record** — [P4 passed its bounded three-service trial](../p4/RESULTS.md) under the owner's two-AI review rule. [P5 transfer](../p5/RESULTS.md) and [P6 repair](../p6/RESULTS.md) passed with the documented corrections. [P7](../p7/RESULTS.md) passed after three consecutive approvals under the registered credits and shared group structure. The [registered prediction exams](../examiners/REGISTRATION.md) are earlier diagnostics with their own locked rules. Use offline fictional environments with independent checkers.
 
 ## What the outside team controls
 

@@ -1,6 +1,6 @@
 # EIC engineering plan from P0 to success
 
-**Current engineering decision** — P1 through P6 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
+**Current engineering decision** — P1 through P7 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
 
 | Milestone | Evidence and scope |
 | --- | --- |
@@ -8,10 +8,11 @@
 | [P2 · revise a decision](07_Workspace/verification/p2/README.md) | Correctly predicted all 36 material changes. Seventeen made the old plan infeasible. |
 | [P3 · choose a measurement](07_Workspace/verification/p3/README.md) | Matched the exact three-question optimum in 96 groups. Beat six practical alternatives in each service on mean decision cost. |
 | [P4 · construct a method](07_Workspace/verification/p4/RESULTS.md) | In 576 fresh groups EIC used three previous programs to construct a different one for a later task. It made 0 wrong choices in 13,824 paired decisions. Disabling the learned construction rule produced 6,058 errors. |
-| [P5 · use earlier methods together](07_Workspace/verification/p5/RESULTS.md) | EIC combined two learned programs on 12 service models. It made no errors in 9,216 decisions. An independent program with the same library tied using less work. A review found a duplicate-source check to fix. |
+| [P5 · use earlier methods together](07_Workspace/verification/p5/RESULTS.md) | EIC combined two learned programs on 12 service models. It made no errors in 9,216 decisions. An independent program with the same library tied using less work. The corrected release also rejects duplicate sources. |
 | [P6 · find and repair errors](07_Workspace/verification/p6/RESULTS.md) | EIC repaired 100 single faults and left 100 clean cases unchanged. After a correction, it repaired all 20 fresh fault pairs. When asked about partial repairs, it answered 24 correctly and withheld 16. |
+| [P7 · improve how EIC learns](07_Workspace/verification/p7/RESULTS.md) | Three consecutive generations each improved on their parent on fresh port, procurement and computing tasks. The last generation reached the same learning target with 74.86–76.63% fewer credits than the original, by service median. All three services used recurring contexts and a shared measurement format. |
 
-**Next open question** — [P7](07_Workspace/verification/p7/README.md) tests whether three successive changes to an editable learning rule help on fresh tasks. Coverage of all 30 domains and later expert comparisons remain open. [Replay P1–P4](07_Workspace/verification/verify_milestones.py) or [open the workspace](07_Workspace/README.md).
+**Next open question** — P8 asks whether sustained improvements hold across all 30 domains, with a meaningful service outcome and protected limits in each. Later expert comparisons remain open. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P7](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
 
 **Earlier operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) produced checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. These earlier results remain part of the record.
 

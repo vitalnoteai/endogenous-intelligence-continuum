@@ -4,7 +4,7 @@
 
 [Program](../ENGINEERING_PLAN.md) · [Build assignments](ENGINEERING_BACKLOG.md) · [Independent tests](verification/plan/ACCEPTANCE.md) · [Ontology bindings](verification/plan/bindings.csv)
 
-**Status** — [P4 passed the registered service tests](verification/p4/RESULTS.md). The generated procedures use a bounded instrument language. [P5](verification/p5/RESULTS.md) passed the transfer study and [P6](verification/p6/RESULTS.md) passed the corrected incident study. [P7](verification/p7/README.md) tests whether successive changes to the learning rule are beneficial. The examples in this specification are development material.
+**Status** — [P4 passed the registered service tests](verification/p4/RESULTS.md). The generated procedures use a bounded instrument language. [P5](verification/p5/RESULTS.md) passed the transfer study and [P6](verification/p6/RESULTS.md) passed the corrected incident study. [P7](verification/p7/RESULTS.md) demonstrated three successive improvements to a grouping rule on three service models sharing the same measurement structure. The examples in this specification are development material.
 
 The decisive demonstration is to give EIC a goal and permitted observations, then watch it find a missing distinction, invent a procedure that uses it, reuse that procedure on a different problem, discover where it fails and change how the next procedure is learned. An examiner must be able to remove any claimed contribution and measure the difference.
 

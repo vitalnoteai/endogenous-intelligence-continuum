@@ -1,6 +1,6 @@
 # EIC workspace · 01 Vector Cut
 
-**[Test a learning rule](verification/p7/README.md)** replays an attempt to change how observations are shared between cases. Inspect the parent and candidate rules, switch attempts, or provide [six new histories](verification/p7/WORKSPACE.md). The recorded charts show how much each rule learned at the same budget.
+**[Test a learning rule](verification/p7/RESULTS.md)** replays an attempt to change how observations are shared between cases. Inspect the parent and candidate rules, switch attempts, or provide [six new histories](verification/p7/WORKSPACE.md). The recorded charts show how much each rule learned at the same budget.
 
 **[Diagnose a failure](verification/p6/README.md)** compares recorded steps with their inputs. [Try an incident](verification/p6/example.json) or enable **Missing method** to [reopen a mapping](verification/p6/retrieval.json). The result is a proposed correction. Only an independent check can approve it.
 
