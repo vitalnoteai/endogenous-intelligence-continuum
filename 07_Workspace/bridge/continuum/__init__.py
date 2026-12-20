@@ -7,7 +7,7 @@ from ..contracts import Result, Skill
 from . import decisions, development, language, pilots, reasoning, series, sources, streams
 from .invention import lab, transfer
 from .pilots import successors, reassessment
-from . import problem, investigation, construct_skill, applied
+from . import problem, investigation, construct_skill, applied, clinic
 from .journal import Journal
 from .learning import acquire
 
@@ -113,4 +113,5 @@ SKILLS = [
     *investigation.SKILLS,
     *construct_skill.SKILLS,
     *applied.SKILLS,
+    *clinic.SKILLS,
 ]

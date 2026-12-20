@@ -30,6 +30,12 @@ def run(browser, origin, width):
     assert len(page.locator("#field-withdraw").input_value())==64
     page.locator("#submit").click()
     expect(canvas).to_contain_text("Withdrew 2 records")
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.diagnose")
+    page.locator('dialog [data-value="eic.diagnose"]').click()
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Failure analysis")
+    expect(canvas).to_contain_text("Sibling 2")
     assert not errors,errors
     print("Checked service decisions, questions, construction and memory at",width)
     page.close()

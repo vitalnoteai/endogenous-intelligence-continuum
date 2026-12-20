@@ -62,7 +62,16 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'composition') {
+  if (item.type === 'diagnosis') {
+    const p = item.proposal, outcomes = item.trials;
+    result = '<h3>Failure analysis</h3><p>' + esc(p.reason || item.state) + '</p>' +
+      (item.changed_scope ? facts({new_tests:p.tests, usable:p.trusted, plans:outcomes.actions.map(k=>k+1).join(', ')}) :
+        (p.findings.length ? table(p.findings.map(f=>({step:f.stage, location:f.path.join('.') || 'output',
+          expected:f.expected, recorded:f.observed}))) : '') +
+        table(outcomes.baseline.map((v,i)=>({case:['Incident','Sibling 1','Sibling 2','Unaffected'][i],
+          original:v ?? 'Tie', proposed:outcomes.repaired[i] ?? 'Held', reversed:outcomes.reversed[i] ?? 'Tie'})))) +
+      expandStudy('Proposed change and verification','<pre>'+esc(JSON.stringify(p,null,2))+'</pre>');
+  } else if (item.type === 'composition') {
     const m = item.match;
     const a = item.decisions;
     if (m && item.mapping && data.active !== false)
