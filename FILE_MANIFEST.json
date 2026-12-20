@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 2097,
+  "file_count": 2099,
   "files": [
     {
       "path": ".gitattributes",
@@ -5709,6 +5709,11 @@
       "bytes": 78658
     },
     {
+      "path": "07_Workspace/verification/examiners/REGISTRATION.md",
+      "sha256": "ef49325fe71d155165e765f5ab1180b1551b909be5d6e4594a4695e261a79630",
+      "bytes": 3773
+    },
+    {
       "path": "07_Workspace/verification/frozen_study.py",
       "sha256": "293ec99eb7c3acb76d208d04d13999cb1f6c28d6f8a56b2674ef2c4c6ca09d4c",
       "bytes": 6318
@@ -10484,9 +10489,14 @@
       "bytes": 869
     },
     {
+      "path": "ENGINEERING_PLAN.md",
+      "sha256": "3f6a3531bb75a7242db458cf7c078c033783fea14293b58cbb9bb08cefbd5fd8",
+      "bytes": 19648
+    },
+    {
       "path": "README.md",
-      "sha256": "1b90fadd4f7e3b742523dca0578be43acd4e7a16ddea0d12389192a722e8966a",
-      "bytes": 10661
+      "sha256": "3c3682ad4c5043a2ccf618f9aaad44ed0a60b6933b0b13a9ac50274f3a0caa25",
+      "bytes": 10829
     }
   ]
 }

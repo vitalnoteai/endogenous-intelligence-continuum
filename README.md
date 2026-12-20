@@ -28,6 +28,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 | [Fresh native experiments](07_Workspace/NATIVE.md) | Run all 30 original profiles, choose follow-up tests, predict a fresh replication and compare learned procedures with earlier methods |
 | [Learning from ordered observations](07_Workspace/STREAMS.md) | Discover reusable procedures with memory, inspect their transitions and test them on unseen sequences |
 | [Expanding the reasoning language](07_Workspace/EVOLUTION.md) | Learn parameterized operations, compose them in later programs and evaluate three consecutive blocks of fresh replications |
+| [Engineering plan from P0 to success](ENGINEERING_PLAN.md) | Build, challenge and independently qualify progressively more capable research and engineering systems |
 
 ## Evidence at a glance
 
