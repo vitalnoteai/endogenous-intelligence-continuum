@@ -30,7 +30,12 @@ def readable(answer):
 def decide(text,prior):
     from .finite.solver import Reasoner
     policy=json.loads((EVIDENCE/"validate.json").read_bytes())
-    engine=Reasoner(policy["active"])
+    engine_type=Reasoner
+    acceptance=EVIDENCE/"capacity_result.json"
+    if acceptance.is_file() and json.loads(acceptance.read_bytes())["retained"] is True:
+        from .finite.sparse import Adaptive
+        engine_type=Adaptive
+    engine=engine_type(policy["active"])
     supplied=parse_object(text)
     before=None
     if prior is None:
@@ -42,8 +47,9 @@ def decide(text,prior):
         need(readable(before)==prior["answer"],"Original calculation changed. Submit a new project.")
     answer,trace=engine.solve(problem,change)
     names=list(problem["domains"])
-    trace["sequence"]=[names[i] for i in trace["plan"]["order"]]
-    trace["plan"]["estimates"]=[str(v) for v in trace["plan"]["estimates"]]
+    if "plan" in trace:
+        trace["sequence"]=[names[i] for i in trace["plan"]["order"]]
+        trace["plan"]["estimates"]=[str(v) for v in trace["plan"]["estimates"]]
     return dict(type="finite_decision",request=text,target=problem["context"][:100],
                 state="optimal" if answer["choice"] else "infeasible",
                 context=problem["context"],goal=problem["goal"],domains=problem["domains"],

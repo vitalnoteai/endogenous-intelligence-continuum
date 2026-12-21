@@ -287,15 +287,20 @@ function finitePanel(item) {
     ...(item.previous ? {earlier:item.previous.choice?.[k] ?? 'None'} : {}),
     chosen:answer.choice?.[k] ?? 'None'
   }));
+  const trace=item.trace;
+  const method = trace.strategy==='sparse'
+    ? '<h4>Recovery after reaching a table limit</h4><p>EIC combined compatible partial choices in batches.</p>' +
+      table([{probed:trace.probed,materialized:trace.materialized,inputEntries:trace.source_entries}]) +
+      expandStudy('Join sequence',table(trace.steps))
+    : '<h4>Calculation order</h4><p>' + esc(trace.sequence.join(' → ')) + '</p>' +
+      table([{computed:trace.computed,reused:trace.reused,total:trace.plan.cells}]) +
+      '<p>Counts measure table entries. Reuse applies when both the inputs and the earlier calculations match.</p>';
   return '<h3>' + (item.initial ? 'Revised decision' : 'Decision and alternatives') + '</h3><p>' +
     esc(item.context) + '</p>' + table(stats) +
     (answer.choice ? '' : '<p>No assignment satisfies every requirement.</p>') +
     '<h4>Choices</h4>' + table(choices) + '<h4>Written goal</h4><pre>' + esc(item.goal) + '</pre>' +
     (item.change ? '<h4>New evidence</h4><p>' + esc(item.change.context) + '</p><pre>' +
-      esc(item.change.goal) + '</pre>' : '') +
-    '<h4>Calculation order</h4><p>' + esc(item.trace.sequence.join(' → ')) + '</p>' +
-    table([{computed:item.trace.computed,reused:item.trace.reused,total:item.trace.plan.cells}]) +
-    '<p>Counts measure table entries. Reuse applies when both the inputs and the earlier calculations match.</p>';
+      esc(item.change.goal) + '</pre>' : '') + method;
 }
 
 function repairStudyPanel(item) {
