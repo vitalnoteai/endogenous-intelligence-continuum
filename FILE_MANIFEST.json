@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3690,
+  "file_count": 3691,
   "files": [
     {
       "path": ".gitattributes",
@@ -8877,6 +8877,11 @@
       "path": "07_Workspace/verification/p11/decisions/common.py",
       "sha256": "885716c943282b8ea3ee3ae8076a0f02288b080f0038fab57bca661d09eb9674",
       "bytes": 748
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/learn.json",
+      "sha256": "c531c8c4d2a39b33fc9f03e197791311971fe0de848182dd730ed1703bf2f0f8",
+      "bytes": 7631
     },
     {
       "path": "07_Workspace/verification/p11/decisions/seeds.json",
