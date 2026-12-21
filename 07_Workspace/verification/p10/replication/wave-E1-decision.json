@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "basis": "Approve this binary64 dispersion approximation within the registered cost and domain. The observed peak relative wavenumber error is 2.7215969532e-8 against 1.5209346363e-7 for the strongest eligible conventional control, prior_E_Hunt_3_6. The guarded ratio is 5.5881. At fixed depth and frequency these maxima imply 0.00980 and 0.05475 degrees of phase discrepancy after 1,000 exact wavelengths. E1 spends 23 operations and 10 constants, the fitted control 22 and 10.",
+    "draw": "The precommitted blind sample of 2,048 log-uniform points gave a maximum 2.7215814733e-8. Across 198,766 binary64 inputs the largest witness was at x = 2.49541559498. The independent high-precision root check disagreed with the screening oracle by at most 3.20e-16 in relative terms on checked points. The maximum is empirical.",
+    "examiner": "replication_lab",
+    "files": {
+      "wave-E1-freeze.json": "7c1fd6995e09a8417ec85405d3831ba47e7af29fc2a2bce45e2742e4be4e9047",
+      "wave-E1-paired.csv.gz": "207e521b06d56ecc399d82d3478be013ad71281ca2ec0d40eff6e738663f0ed5",
+      "wave-E1-results.json": "915936631c42379f01a80b639dd91a586ac7eba7733980e960d30cde153b0de6"
+    },
+    "limitations": "The best fitted control outperforms E1 in binary32 on this run, 2.7048702e-7 versus 3.7484250e-7. Limit use of the comparison to binary64. No global minimax, hardware speed, field prediction, derivative accuracy or physical theory claim follows. The phase diagnostic assumes exact depth, no current and linear waves. Both independent AI reviewers share an AI platform and computer.",
+    "originality": "The Hunt residual y\u00b2/x - x, rational functions and repeated squaring are established. The specific powered residual (P3/Q6)^4 is structurally different from a fresh fit in the unpowered control family. Exact rational polynomial division of the frozen binary64 coefficients gives gcd degree zero. The reduced residual therefore has degrees 12 and 24. It cannot equal a 3/6 rational, Hunt's reciprocal polynomial or the squared 5/5 catalogue approximant after normalization. Its positive numerator root near 13.57 lies outside the domain. I checked the comparison catalogue and targeted sources on wave dispersion, powered Hunt corrections, rational approximations and inversion of y tanh(y). I found no equivalent compact wave expression. Approval covers the specific computational construction and measured advantage against the registered and screened alternatives. Search cannot prove universal priority.",
+    "originality_confirmed": true,
+    "references": [
+      "https://github.com/ricbencar/wave-dispersion-equation",
+      "https://kennisbank-waterbouw.tudelft.nl/DesignCodes/rockmanual/chapter%204.pdf#page=50",
+      "https://doi.org/10.1016/j.coastaleng.2012.10.002",
+      "https://doi.org/10.3390/sym17030441",
+      "https://www.sciencedirect.com/science/article/pii/S037838390200039X"
+    ],
+    "seed": "6275734dbf89309e7dba46489ed283ba2fdd83c992580f7a21a3d3863ff410a7",
+    "shape": "For H(x) = sqrt(x (x + (P3(x)/Q6(x))^4)), the quadratic part of Q6 is strictly negative with discriminant about -6636. Its higher terms are negative on the domain. Interval differentiation closed the full registered interval in 181 boxes, establishing positive H(x) - x and positive derivative. The proof is for the real expression. Rounding adjacent inputs may give ties.",
+    "shape_confirmed": true,
+    "stage": "decision",
+    "started": "2026-12-21T01:03:31.060181+00:00",
+    "task": "wave-E1",
+    "utc": "2026-12-21T01:05:50.648416+00:00",
+    "verdict": "approve"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "516427e3d1f2eaa2c04a97f6545904855727995936fc5cd97062d980bbe9b41faf556b0148879e53d9654c6a58a40e21642747c217f9d7758daf90800b5c1100"
+}

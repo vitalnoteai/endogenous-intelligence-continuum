@@ -1,3 +1,2 @@
 -r requirements-native.txt
 mpmath==1.4.1
-cryptography==51.0.1

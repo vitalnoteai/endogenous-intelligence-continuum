@@ -276,16 +276,18 @@ function discoveryPanel(item) {
   if (history) {
     html += '<p>Two AI reviewers checked competing methods and independently repeated the numerical tests. ' +
       'Each formula applies only within its measured range and computation budget.</p>' +
-      table(item.studies.map(s => ({trial:s.id, application:s.title, review:s.status})));
+      table(item.studies.map(s => ({trial:s.id, application:s.title, review:s.status}))) +
+      '<p>Hydrology stopped before submission. The existing method left too little room to pass the fixed error margin.</p>';
   }
   for (const s of item.studies) {
     const h = s.hypothesis, b = h.development.budget;
     html += '<h3>' + esc((s.id ? s.id + ' · ' : '') + s.title) + '</h3>' +
       '<p><b>' + esc(titleCase(s.status)) + '</b> · ' + esc(s.reason) + '</p>';
+    if (s.probe) html += '<h4>Your test input</h4>' + table([s.probe]);
     if (s.metrics?.length) {
       html += table(s.metrics.map(m => ({measure:m.measure, 'EIC error':precision(m.peak),
         'best rival':precision(m.best), 'error ratio':m.factor.toFixed(2) + '×'}))) +
-        '<p>The ratio divides the rival’s error by EIC’s. Larger is better.</p>';
+        '<p>The ratio includes a conservative rounding margin. Larger is better.</p>';
     }
     if (s.witness) {
       html += '<h4>Largest withheld error</h4>' + table([{input:s.witness.input,

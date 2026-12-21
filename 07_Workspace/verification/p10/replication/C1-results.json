@@ -1,0 +1,369 @@
+{
+  "binary32": {
+    "AS_7128": {
+      "absolute": {
+        "error": 7.059134858877769e-07,
+        "predicted": 4.000971794128418,
+        "reference": 4.000972500041904,
+        "x": 4.0010986328125
+      }
+    },
+    "Wiesenekker": {
+      "absolute": {
+        "error": 0.0639156685188711,
+        "predicted": 0.7500699758529663,
+        "reference": 0.6861543073340952,
+        "x": 0.854009747505188
+      }
+    },
+    "candidate": {
+      "absolute": {
+        "error": 3.81174358743408e-07,
+        "predicted": 4.004147529602051,
+        "reference": 4.0041479107764095,
+        "x": 4.0042724609375
+      }
+    },
+    "prior_C_Hastings_4_6": {
+      "absolute": {
+        "error": 4.900930121731761e-07,
+        "predicted": 0.8368501663208008,
+        "reference": 0.836850656413813,
+        "x": 0.995849609375
+      }
+    },
+    "prior_C_Hastings_5_5": {
+      "absolute": {
+        "error": 6.286503759778128e-07,
+        "predicted": 0.5631384253501892,
+        "reference": 0.5631377966998132,
+        "x": 0.7330322265625
+      }
+    }
+  },
+  "binary64": {
+    "AS_7128": {
+      "absolute": {
+        "error": 4.944249449856386e-07,
+        "predicted": 3.8490745012273866,
+        "reference": 3.8490749956523316,
+        "x": 3.849302979121988
+      }
+    },
+    "Wiesenekker": {
+      "absolute": {
+        "error": 0.06391566425084105,
+        "predicted": 0.7500699700734085,
+        "reference": 0.6861543058225674,
+        "x": 0.8540097460518552
+      }
+    },
+    "candidate": {
+      "absolute": {
+        "error": 5.6093329994788554e-08,
+        "predicted": -0.09412315705919316,
+        "reference": -0.09412321315252316,
+        "x": -1.548099129047043
+      }
+    },
+    "prior_C_Hastings_4_6": {
+      "absolute": {
+        "error": 2.503854631269453e-07,
+        "predicted": -0.08436030667772844,
+        "reference": -0.08436005629226531,
+        "x": -0.2006193445304983
+      }
+    },
+    "prior_C_Hastings_5_5": {
+      "absolute": {
+        "error": 1.4573702486475604e-07,
+        "predicted": 0.1674228976099804,
+        "reference": 0.16742304334700525,
+        "x": 0.27518069698217534
+      }
+    }
+  },
+  "cases": {
+    "challenges": 11,
+    "combined32": 135269,
+    "combined64": 135277,
+    "draw": 2048,
+    "mesh": 131073,
+    "refined": 52
+  },
+  "context32": {
+    "AS_7128": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "Wiesenekker": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "candidate": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "prior_C_Hastings_4_6": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "prior_C_Hastings_5_5": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    }
+  },
+  "context64": {
+    "AS_7128": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "Wiesenekker": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "candidate": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "prior_C_Hastings_4_6": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    },
+    "prior_C_Hastings_5_5": {
+      "largest_overshoot": 0.0,
+      "largest_wrong_positive": 0.0,
+      "outputs_above_positive_input": 0,
+      "positive_negative_tail_outputs": 0
+    }
+  },
+  "coverage_95_simultaneous": 0.9973274843211911,
+  "criteria": {
+    "absolute": {
+      "candidate": 5.6093329994788554e-08,
+      "cap": 1e-06,
+      "conservative_gain": 2.5980526887173023,
+      "passes": true,
+      "rival": "prior_C_Hastings_5_5",
+      "rival_max": 1.4573702486475604e-07
+    },
+    "binary32": {
+      "allowance": 9.5367431640625e-07,
+      "candidate": 3.81174358743408e-07,
+      "passes": true,
+      "raw_regression": -1.0891865342976814e-07,
+      "rival": "prior_C_Hastings_4_6",
+      "rival_max": 4.900930121731761e-07
+    }
+  },
+  "high_precision": {
+    "max_screen_disagreement": 8.320118708209036e-16,
+    "random_maxima_error_and_x": {
+      "AS_7128": {
+        "absolute": [
+          4.944188915985685e-07,
+          3.8516177200387123
+        ]
+      },
+      "Wiesenekker": {
+        "absolute": [
+          0.06391565292286508,
+          0.8537342607245559
+        ]
+      },
+      "candidate": {
+        "absolute": [
+          5.6093329571251587e-08,
+          -1.5480875762872035
+        ]
+      },
+      "prior_C_Hastings_4_6": {
+        "absolute": [
+          2.503824062704252e-07,
+          4.022748579914884
+        ]
+      },
+      "prior_C_Hastings_5_5": {
+        "absolute": [
+          1.457267638098255e-07,
+          0.2767693784490586
+        ]
+      }
+    },
+    "rows": 2121,
+    "unique": 2117
+  },
+  "independent_interval_check": true,
+  "inventory": {
+    "AS_7128": {
+      "constants": 8,
+      "histogram": {
+        "*": 12,
+        "+": 7,
+        "-": 1,
+        "/": 1,
+        "c": 8,
+        "sqrt": 1,
+        "x": 1
+      },
+      "operations": 22
+    },
+    "Wiesenekker": {
+      "constants": 2,
+      "histogram": {
+        "*": 2,
+        "+": 2,
+        "/": 1,
+        "c": 2,
+        "sqrt": 1,
+        "x": 1
+      },
+      "operations": 6
+    },
+    "candidate": {
+      "constants": 9,
+      "histogram": {
+        "*": 12,
+        "+": 7,
+        "-": 1,
+        "/": 1,
+        "c": 9,
+        "sqrt": 1,
+        "x": 1
+      },
+      "operations": 22
+    },
+    "prior_C_Hastings_4_6": {
+      "constants": 8,
+      "histogram": {
+        "*": 12,
+        "+": 7,
+        "-": 1,
+        "/": 1,
+        "c": 8,
+        "sqrt": 1,
+        "x": 1
+      },
+      "operations": 22
+    },
+    "prior_C_Hastings_5_5": {
+      "constants": 7,
+      "histogram": {
+        "*": 12,
+        "+": 6,
+        "-": 1,
+        "/": 1,
+        "c": 7,
+        "sqrt": 1,
+        "x": 1
+      },
+      "operations": 21
+    }
+  },
+  "numerical_pass": true,
+  "shape": {
+    "exact_zero": true,
+    "intervals": {
+      "bounds": [
+        -8.0,
+        8.0
+      ],
+      "boxes": 1,
+      "closed": true,
+      "depth": 0,
+      "positive_derivative": false
+    },
+    "sample_pass": true,
+    "symmetry": true,
+    "symmetry_residual": 0.0
+  },
+  "task": "C1",
+  "timings": {
+    "AS_7128": {
+      "elapsed_ns": [
+        4423200,
+        4781000,
+        3725200,
+        4041000,
+        4280100,
+        3953600,
+        3895600
+      ],
+      "median_ns_per_input": 30.83014808541805
+    },
+    "Wiesenekker": {
+      "elapsed_ns": [
+        1316800,
+        1175800,
+        1053100,
+        1012600,
+        986900,
+        956100,
+        1118500
+      ],
+      "median_ns_per_input": 8.034454082839334
+    },
+    "candidate": {
+      "elapsed_ns": [
+        3880800,
+        3799600,
+        3946300,
+        4635800,
+        3700900,
+        3965700,
+        3716800
+      ],
+      "median_ns_per_input": 29.607928406307934
+    },
+    "prior_C_Hastings_4_6": {
+      "elapsed_ns": [
+        4762100,
+        3925400,
+        3640000,
+        3760800,
+        3756700,
+        4201100,
+        3828400
+      ],
+      "median_ns_per_input": 29.208151182928596
+    },
+    "prior_C_Hastings_5_5": {
+      "elapsed_ns": [
+        4541400,
+        4199900,
+        3717300,
+        3551100,
+        3502300,
+        3711900,
+        3892600
+      ],
+      "median_ns_per_input": 28.36053191732851
+    }
+  },
+  "versions": {
+    "mpmath": "1.4.1",
+    "numpy": "2.5.4",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
+    "scipy": "1.18.1"
+  },
+  "wall_seconds_excluding_benchmark": 0.4663385001476854
+}

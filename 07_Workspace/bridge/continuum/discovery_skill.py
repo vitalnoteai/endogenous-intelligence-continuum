@@ -17,6 +17,9 @@ STUDY = Path(__file__).resolve().parents[2]/"verification"/"p10"
 
 
 class Discovery(Project):
+    probe: str = Field("",max_length=48,title="Optional test input",
+                       description="Enter a number to evaluate each approved formula in its range. "
+                                   "Try 1 for all three. Leave blank for a CSV study.")
     csv_text: str = Field("", max_length=65536, title="Optional measurements",
                           description="Leave blank for the reviewed formulas. To start a new investigation, "
                                       "supply 72–512 rows with header x,y or x,y,w and positive weights. "
@@ -76,8 +79,14 @@ def empirical(text):
 
 def published(folder=STUDY):
     from .discovery.graph import cost
+    from verification.p10.report import compute
+    from cryptography.exceptions import InvalidSignature
     need((folder/"report.json").is_file(),"Review bundle unavailable. Supply a CSV to run a local study.")
     report = json.loads((folder/"report.json").read_bytes())
+    try:
+        need(compute(folder)==report,"The review summary changed. Reproduce the study.")
+    except (InvalidSignature,KeyError,OSError) as exc:
+        raise ValueError("The review evidence failed verification.") from exc
     nominations = json.loads((folder/"nominations.json").read_bytes())
     need(len(nominations)==len(report["trials"]), "Incomplete trial report.")
     items = []
@@ -92,9 +101,55 @@ def published(folder=STUDY):
     return items
 
 
+def kernels():
+    """Build binary64 callables from the verified graphs, once per study load."""
+    return _kernels(published())
+
+
+def _kernels(items):
+    import numpy as np
+    from .discovery.graph import evaluate
+    limits = {"A":(.1,10.),"C":(-8.,8.),"E":(1e-4,2*math.pi)}
+    def compile_graph(study):
+        lo,hi = limits[study["id"][0]]
+        graph = study["hypothesis"]["nodes"]
+        def predict(x):
+            data = np.asarray(x,dtype=np.float64)
+            need(np.all((lo<=data)&(data<=hi)),f"Input outside [{lo}, {hi}].")
+            return evaluate(graph,data)
+        return predict
+    return {s["id"]:compile_graph(s) for s in items if s["status"]=="accepted"}
+
+
+def probe_items(items, value):
+    from scipy.optimize import brentq
+    from scipy.special import gammaincinv,ndtr
+    x = float(value)
+    need(math.isfinite(x),"Use a finite test input.")
+    reference = {"A":lambda: gammaincinv(2*x,.5),"C":lambda: x*ndtr(x),
+                 "E":lambda: brentq(lambda y:y*math.tanh(y)-x,x,x+2,xtol=1e-20)}
+    available = _kernels(items)
+    hits = 0
+    for item in items:
+        name = item["id"]
+        if name not in available:
+            continue
+        try:
+            approx = float(available[name](x))
+        except ValueError:
+            continue
+        exact = float(reference[name[0]]())
+        item["probe"] = dict(input=x,estimate=approx,reference=exact,absolute_error=abs(exact-approx))
+        hits += 1
+    need(hits,"The input is outside every approved range.")
+
+
 def investigate(args):
+    need(not (args.probe.strip() and args.csv_text.strip()),"Choose either a test input or measurements.")
     try:
         studies = [empirical(args.csv_text)] if args.csv_text.strip() else published()
+        if args.probe.strip():
+            probe_items(studies,args.probe)
     except ModuleNotFoundError:
         raise ValueError("Install the scientific dependencies from requirements-native.txt.") from None
     for s in studies:
@@ -106,7 +161,8 @@ def investigate(args):
         state = s["status"]
     else:
         accepted = sum(s["status"]=="accepted" for s in studies)
-        summary = f"Two AI reviewers accepted {accepted} of {len(studies)} submitted formulas. The record includes every veto."
+        summary = (f"Two AI reviewers accepted {accepted} of {len(studies)} submitted formulas. "
+                   "One further application stopped before submission.")
         state = "reviewed"
     with closing(Journal(args.project)) as journal:
         journal.begin("discovery",sources=[s["source"] for s in studies])

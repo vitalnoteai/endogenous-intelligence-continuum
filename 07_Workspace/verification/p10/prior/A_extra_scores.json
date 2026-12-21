@@ -1,0 +1,34 @@
+{
+  "A_Lyon_A_residual_radius_5_5": {
+    "at_radius32": 9.92114543914795,
+    "at_radius64": 0.10727435045998622,
+    "at_rel32": 0.11902908235788345,
+    "at_rel64": 0.1062624449379736,
+    "constants": 12,
+    "cost_ok": true,
+    "divisions": 3,
+    "grid_shape_ok": true,
+    "ops": 25,
+    "radius32": 2.0301536078432217e-06,
+    "radius64": 1.7975032773514948e-09,
+    "rel32": 4.1660244020656245e-07,
+    "rel64": 1.6838066073455084e-08,
+    "unary": 1
+  },
+  "A_Lyon_A_residual_rel_5_5": {
+    "at_radius32": 9.743799209594727,
+    "at_radius64": 10.0,
+    "at_rel32": 0.10112354904413223,
+    "at_rel64": 0.11867823285849728,
+    "constants": 12,
+    "cost_ok": true,
+    "divisions": 3,
+    "grid_shape_ok": true,
+    "ops": 25,
+    "radius32": 2.1719522513444415e-06,
+    "radius64": 1.4409627841871047e-08,
+    "rel32": 3.674653208889971e-07,
+    "rel64": 8.88312910097425e-09,
+    "unary": 1
+  }
+}

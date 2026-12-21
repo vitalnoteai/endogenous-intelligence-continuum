@@ -1,0 +1,15 @@
+# Additional preregistration for linear surface gravity waves
+
+Registered 2026-12-21 UTC after a private feasibility calibration of known methods and ordinary refits, before EIC E search, nomination, and untouched observations. Field E is the final extra application. Preserve A through D and the D feasibility veto. Report the prescreened selection of E and the resulting limitation on any generalization.
+
+## Scope
+
+Invert x = y tanh(y), where x = ω²h/g and y = kh. Use 10⁻⁴ through 2π inclusive, matching [Carvalho's public implementation and comparison](https://github.com/ricbencar/wave-dispersion-equation). The assumptions are linear gravity waves at constant positive depth, no surface tension and no current. Relative error in y is also relative wavenumber error at a fixed depth. Include diagnostics for phase speed and absolute phase drift over 1,000 exact wavelengths with fixed frequency and uniform depth. These are propagation calculations for the idealized model.
+
+## Frozen eligibility and decision
+
+The shared graph rule permits +, −, ×, ÷ and sqrt only, at most 23 weighted-as-one operation nodes including one division and one square root, with at most 12 distinct binary64 literals. This admits the ninth-degree Hunt polynomial and the public fractional rational #4 implementation after ordinary Horner evaluation. Require a finite, continuous, strictly increasing y_fit > x over the domain. Maximum absolute fractional error in binary64 must be ≤10⁻⁶ and at most half every qualifying rival's error. Add 10⁻¹² to the submission peak and subtract it from each rival peak for the comparison. Binary32, phase speed and accumulated phase are diagnostics. A refit, degree change, reversible variable scaling or recovery of an established formula fails originality. No extension of the domain or claim of simulation accuracy follows.
+
+The pre-nomination E_controls.json SHA-256 is 5b8a7df69894b9973aec2bf8f857f7f0f0009d4e251b32072d9396bdeed8715e. It includes three public algebraic rivals and independently fitted conventional controls in four families. The calibration ledger retains all attempted configurations even where a graph exceeds budget. Beji and Vatankhah are evaluated as context because their exponential, hyperbolic or noninteger powers exceed this arithmetic class. A later stronger eligible comparator can only tighten the challenge. No withdrawal of an admitted leader or threshold relaxation after submission.
+
+The replication examiner owns the hidden measurement plan. This reviewer separately checks deterministic linear and geometric meshes of at least 65,537 points each, endpoints, local peak searches, shape and high-precision decimal inversion at critical witnesses. Record all attempts up to three, including vetoed submissions as additional future rivals when numerically and structurally eligible. Search for equivalent published methods and document limits. A positive numerical result cannot overrule structural equivalence or an unresolved material comparator.

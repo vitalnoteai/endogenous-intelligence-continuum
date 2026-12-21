@@ -1,0 +1,28 @@
+{
+  "C_Hastings_4_6": {
+    "abs32": 4.900930121731761e-07,
+    "abs64": 2.503854631408231e-07,
+    "at_abs32": 0.995849609375,
+    "at_abs64": -0.20061776625689562,
+    "constants": 8,
+    "cost_ok": true,
+    "divisions": 1,
+    "grid_shape_ok": true,
+    "ops": 22,
+    "symmetry": 1.1102230246251565e-16,
+    "unary": 1
+  },
+  "C_Hastings_5_5": {
+    "abs32": 6.278846701734953e-07,
+    "abs64": 1.457370246843448e-07,
+    "at_abs32": -0.6865307092666626,
+    "at_abs64": -0.2751809921440039,
+    "constants": 7,
+    "cost_ok": true,
+    "divisions": 1,
+    "grid_shape_ok": true,
+    "ops": 21,
+    "symmetry": 1.1102230246251565e-16,
+    "unary": 1
+  }
+}

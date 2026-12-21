@@ -1,4 +1,4 @@
-"""Reproduce the offline P5–P9 experiments and the two AI reviews using local Git history."""
+"""Reproduce the offline P5–P10 experiments and independent AI reviews using local Git history."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -59,10 +59,12 @@ def main(phases):
             run("p9/custody/replay.py","--generation",generation)
         run("p9/review/verify.py",HERE/"p9")
         run("p9/report.py")
+    if 10 in phases:
+        run("p10/replay.py")
     print("Reproduced the requested experiments",sorted(set(phases)))
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phases",nargs="+",type=int,choices=(5,6,7,8,9),default=[5,6,7,8,9])
+    parser.add_argument("--phases",nargs="+",type=int,choices=range(5,11),default=list(range(5,11)))
     main(parser.parse_args().phases)

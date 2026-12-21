@@ -1,0 +1,16 @@
+{
+  "B_odd_2_6": {
+    "at_rel32": 0.9998277425765991,
+    "at_rel64": 0.23471580392215535,
+    "constants": 10,
+    "cost_ok": true,
+    "divisions": 1,
+    "grid_shape_ok": true,
+    "ops": 21,
+    "pole_check": 0.9999999999999993,
+    "rel32": 8.619821164753782e-05,
+    "rel64": 8.371119943939743e-06,
+    "slope_check": 3.0,
+    "unary": 0
+  }
+}

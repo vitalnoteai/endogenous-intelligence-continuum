@@ -1,0 +1,29 @@
+{
+  "payload": {
+    "basis": "The force error, endpoint limits and monotonicity pass. The numerical gain against the pre-draw fitted controls is 9.146-fold. Originality fails independently. With z=x^2, the formula uses x times [2/(1-z)+P4(z)/Q4(z)]. The additive decomposition and even residual are Rickaby and Scott equations 3.5-3.7. Combining terms yields x[2Q4+(1-z)P4]/[(1-z)Q4], an admissible constrained odd rational of the established class. A quartic-over-quartic residual refit is insufficient evidence of a new discovery.",
+    "draw": "The independent maximum relative error is 9.1523207351e-7 near x=0.9623267628, with 9.1521457514e-7 on the random subset. At binary32 the maximum grows to 8.3811581135e-5 near x=0.999832. No binary32 superiority is inferred.",
+    "examiner": "replication_lab",
+    "files": {
+      "B1-freeze.json": "fb902a148a50e1e1a866d7721a6752da64e54abd662e0b52f5c3c11f587b604c",
+      "B1-paired.csv.gz": "c75d3691e111518e243c9fea95183a86e913fa997a7c09707531a0a9af3fda41",
+      "B1-results.json": "fb6b0f690c4b45b77dfc9b2ed9b002f44aad04f6f87256509f1352275cf90039"
+    },
+    "originality_confirmed": false,
+    "references": [
+      "https://arxiv.org/pdf/2005.06538#page=5",
+      "https://www.research-collection.ethz.ch/server/api/core/bitstreams/7a405937-37f7-4a26-9092-ec9e5adcfb18/content#page=4",
+      "https://doi.org/10.1177/1081286517754131"
+    ],
+    "retirement": "Keep B1 and repeat its numerical challenge as an extra veto in any later attempt. A newly fitted additive control belongs to later attempts only.",
+    "seed": "948d4e9bdd077d5859cb1a02946a6f9aa11a2212f48e5952900e60600c25989b",
+    "shape": "P4(0)=Q4(0)=1 implies f(0)=0 and right derivative 3. Q4(1) is positive, so (1-x)f(x) tends to 1. Interval differentiation gave positive slopes through the largest binary64 input below 1. The pole contribution has positive divergent slope and the rational remainder has bounded derivative at the pole.",
+    "shape_confirmed": true,
+    "stage": "decision",
+    "started": "2026-12-21T00:47:36.721114+00:00",
+    "task": "B1",
+    "utc": "2026-12-21T00:49:14.540133+00:00",
+    "verdict": "veto"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "f90a7dd7eb7a92658dabbf89a066dbc2037ec21068648f0555167c3c3b8140e55878f772464b9c197a88864bc02c2fa1069b64e22984454dfbabf1ff11c78b01"
+}

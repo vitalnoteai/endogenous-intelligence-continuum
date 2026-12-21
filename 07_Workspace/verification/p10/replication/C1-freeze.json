@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "candidate_sha256": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce",
+    "examiner": "replication_lab",
+    "files": {
+      "C-controls.json": "76e94e775155667cedebc8719ba3d97bffc4cf8c24c6feff82df76f1b5972dfd",
+      "C1-candidate.json": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce",
+      "P10-registration.json": "d7f4e4fc0fe7e61a8ae3a3a15f4f33bd0ba7d61833431282c33495a1e59bbd67",
+      "SEARCH.md": "84514e9f159f2b567b7340f9a53e7ff771b661b4a505ca6d36e3f972b1fb66fd",
+      "circuit.py": "ca7d859fa7444de975699eabe0288aeaa794a907f99a2da7753c984baed072c2",
+      "oracles.py": "6f2f6f4942f89f3eee35a771425f5ac9acd6d2a8fb212713f31347ebe30a31b4",
+      "published.py": "a91354efa451fbeed261ad4186358e1accdb7c4565fc339fa871c9664f0105c8",
+      "replicate.py": "f3e551f2a8b41fa5d2ee976571eb7db2b0499a1919db54a90eb8bba72286bf61",
+      "requirements.txt": "924218059412baf2703bd93cce97c6e2b1d1fcf7caece43599982808b83f9b4d",
+      "verify.py": "450ca812f7ff468ea654d0a2d97d328ba0de295620d0a4fdfeea6d44f246feaa"
+    },
+    "stage": "freeze",
+    "task": "C1",
+    "utc": "2026-12-21T00:47:23.184283+00:00"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "316b52f2bf11bad0636a9da6eac6ad06c8509613703aa5b7bf4857f4a4783c1beefa86cb871a30278a38946bbb899db893912e663b369b212a787e59d89e6d0d"
+}

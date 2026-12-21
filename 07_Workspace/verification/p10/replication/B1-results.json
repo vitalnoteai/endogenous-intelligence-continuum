@@ -1,0 +1,339 @@
+{
+  "binary32": {
+    "Jedynak_92": {
+      "relative": {
+        "error": 0.0007695072563352011,
+        "predicted": 19.694908142089844,
+        "reference": 19.7100751879699,
+        "x": 0.9492645263671875
+      }
+    },
+    "Kroeger_011": {
+      "relative": {
+        "error": 0.012641163113671845,
+        "predicted": 7.104180335998535,
+        "reference": 7.015496302910087,
+        "x": 0.8574600219726562
+      }
+    },
+    "Kroeger_301": {
+      "relative": {
+        "error": 0.0027532088356439235,
+        "predicted": 4.551642894744873,
+        "reference": 4.5391456787558475,
+        "x": 0.7799224853515625
+      }
+    },
+    "candidate": {
+      "relative": {
+        "error": 8.38115811348239e-05,
+        "predicted": 5957.31884765625,
+        "reference": 5957.818181818182,
+        "x": 0.9998321533203125
+      }
+    },
+    "prior_B_odd_2_6": {
+      "relative": {
+        "error": 8.438527584078703e-05,
+        "predicted": 5957.3154296875,
+        "reference": 5957.818181818182,
+        "x": 0.9998321533203125
+      }
+    }
+  },
+  "binary64": {
+    "Jedynak_92": {
+      "relative": {
+        "error": 0.0007694225918864958,
+        "predicted": 19.60429788775948,
+        "reference": 19.619393492351605,
+        "x": 0.9490300247869621
+      }
+    },
+    "Kroeger_011": {
+      "relative": {
+        "error": 0.01264098206614243,
+        "predicted": 7.098869552701913,
+        "reference": 7.010253069372851,
+        "x": 0.8573534267198746
+      }
+    },
+    "Kroeger_301": {
+      "relative": {
+        "error": 0.0027530522407914434,
+        "predicted": 4.556497957414,
+        "reference": 4.543988120736078,
+        "x": 0.7801550607980567
+      }
+    },
+    "candidate": {
+      "relative": {
+        "error": 9.152320735116417e-07,
+        "predicted": 26.544017978251876,
+        "reference": 26.544042272210724,
+        "x": 0.9623267628289264
+      }
+    },
+    "prior_B_odd_2_6": {
+      "relative": {
+        "error": 8.371119944588777e-06,
+        "predicted": 0.7287148521739006,
+        "reference": 0.7287087520655324,
+        "x": 0.23471684913466362
+      }
+    }
+  },
+  "cases": {
+    "challenges": 105,
+    "combined32": 133186,
+    "combined64": 133228,
+    "draw": 2048,
+    "mesh": 131072,
+    "refined": 37
+  },
+  "context32": {
+    "Jedynak_92": {
+      "max_relative_above_099": 0.00028014671988785267,
+      "max_relative_below_09": 0.0007679374183134913
+    },
+    "Kroeger_011": {
+      "max_relative_above_099": 0.001618452719412744,
+      "max_relative_below_09": 0.012641163113671805
+    },
+    "Kroeger_301": {
+      "max_relative_above_099": 0.0008697221055626869,
+      "max_relative_below_09": 0.0027532088356438944
+    },
+    "candidate": {
+      "max_relative_above_099": 8.381158113479614e-05,
+      "max_relative_below_09": 1.3389301064536951e-06
+    },
+    "prior_B_odd_2_6": {
+      "max_relative_above_099": 8.438527584075928e-05,
+      "max_relative_below_09": 8.914479354138471e-06
+    }
+  },
+  "context64": {
+    "Jedynak_92": {
+      "max_relative_above_099": 0.000280260293324619,
+      "max_relative_below_09": 0.0007677668185908093
+    },
+    "Kroeger_011": {
+      "max_relative_above_099": 0.0016180838777846152,
+      "max_relative_below_09": 0.012640982066142392
+    },
+    "Kroeger_301": {
+      "max_relative_above_099": 0.0008692750940254568,
+      "max_relative_below_09": 0.002753052240791476
+    },
+    "candidate": {
+      "max_relative_above_099": 9.147424313571406e-07,
+      "max_relative_below_09": 9.149238001660009e-07
+    },
+    "prior_B_odd_2_6": {
+      "max_relative_above_099": 7.995297800045265e-06,
+      "max_relative_below_09": 8.3711199445613e-06
+    }
+  },
+  "coverage_95_simultaneous": 0.9973274843211911,
+  "criteria": {
+    "relative": {
+      "candidate": 9.152320735116417e-07,
+      "cap": 0.0001,
+      "conservative_gain": 9.146434047088986,
+      "passes": true,
+      "rival": "prior_B_odd_2_6",
+      "rival_max": 8.371119944588777e-06
+    }
+  },
+  "high_precision": {
+    "max_screen_disagreement": 5.530519351720108e-14,
+    "random_maxima_error_and_x": {
+      "Jedynak_92": {
+        "relative": [
+          0.0007693580554340314,
+          0.9485322416051146
+        ]
+      },
+      "Kroeger_011": {
+        "relative": [
+          0.012640620995078728,
+          0.85808594861026
+        ]
+      },
+      "Kroeger_301": {
+        "relative": [
+          0.0027530222634098,
+          0.7798016748989701
+        ]
+      },
+      "candidate": {
+        "relative": [
+          9.152145751362191e-07,
+          0.9622557343545289
+        ]
+      },
+      "prior_B_odd_2_6": {
+        "relative": [
+          8.371100085743578e-06,
+          0.23491750611681617
+        ]
+      }
+    },
+    "rows": 2199,
+    "unique": 2194
+  },
+  "independent_interval_check": true,
+  "inventory": {
+    "Jedynak_92": {
+      "constants": 7,
+      "histogram": {
+        "*": 8,
+        "+": 5,
+        "-": 1,
+        "/": 1,
+        "c": 7,
+        "x": 1
+      },
+      "operations": 15
+    },
+    "Kroeger_011": {
+      "constants": 3,
+      "histogram": {
+        "*": 4,
+        "+": 1,
+        "-": 1,
+        "/": 1,
+        "c": 3,
+        "x": 1
+      },
+      "operations": 7
+    },
+    "Kroeger_301": {
+      "constants": 5,
+      "histogram": {
+        "*": 5,
+        "+": 3,
+        "-": 1,
+        "/": 1,
+        "c": 5,
+        "x": 1
+      },
+      "operations": 10
+    },
+    "candidate": {
+      "constants": 10,
+      "histogram": {
+        "*": 10,
+        "+": 9,
+        "-": 1,
+        "/": 2,
+        "c": 10,
+        "x": 1
+      },
+      "operations": 22
+    },
+    "prior_B_odd_2_6": {
+      "constants": 10,
+      "histogram": {
+        "*": 11,
+        "+": 8,
+        "-": 1,
+        "/": 1,
+        "c": 10,
+        "x": 1
+      },
+      "operations": 21
+    }
+  },
+  "numerical_pass": true,
+  "shape": {
+    "endpoint_check": true,
+    "exact_zero": true,
+    "intervals": {
+      "bounds": [
+        0.0,
+        0.9999999999999999
+      ],
+      "boxes": 97,
+      "closed": true,
+      "depth": 7,
+      "positive_derivative": true
+    },
+    "monotone": true,
+    "pole": 1.0,
+    "sample_pass": true,
+    "slope": 3.0
+  },
+  "task": "B1",
+  "timings": {
+    "Jedynak_92": {
+      "elapsed_ns": [
+        2341000,
+        2768700,
+        2392000,
+        2290000,
+        3158900,
+        3052600,
+        2978300
+      ],
+      "median_ns_per_input": 21.123504638671875
+    },
+    "Kroeger_011": {
+      "elapsed_ns": [
+        1092600,
+        1149100,
+        1142400,
+        1796600,
+        1347200,
+        1266900,
+        1725300
+      ],
+      "median_ns_per_input": 9.665679931640625
+    },
+    "Kroeger_301": {
+      "elapsed_ns": [
+        1508700,
+        1851100,
+        1517400,
+        2292500,
+        2159500,
+        1932700,
+        2053000
+      ],
+      "median_ns_per_input": 14.745330810546875
+    },
+    "candidate": {
+      "elapsed_ns": [
+        3688200,
+        3663400,
+        3761600,
+        3776800,
+        4860700,
+        4664600,
+        4444900
+      ],
+      "median_ns_per_input": 28.814697265625
+    },
+    "prior_B_odd_2_6": {
+      "elapsed_ns": [
+        3523300,
+        3504400,
+        3809600,
+        3461700,
+        4389200,
+        4757900,
+        4551100
+      ],
+      "median_ns_per_input": 29.06494140625
+    }
+  },
+  "versions": {
+    "mpmath": "1.4.1",
+    "numpy": "2.5.4",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
+    "scipy": "1.18.1"
+  },
+  "wall_seconds_excluding_benchmark": 1.8420139998197556
+}

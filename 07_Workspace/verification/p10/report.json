@@ -1,0 +1,118 @@
+{
+  "trials": [
+    {
+      "id": "A1",
+      "source": "086ddf4a96c507ef8f3fae905e7e46a69701f30843b6f1f36c2ac9debabc45c1",
+      "title": "Galaxy photometry",
+      "status": "rejected",
+      "metrics": [
+        {
+          "measure": "Sérsic constant",
+          "peak": 5.253670564370041e-09,
+          "best": 8.88312910097425e-09,
+          "rival": "prior_A_Lyon_A_residual_rel_5_5",
+          "factor": 1.6903303436757104
+        },
+        {
+          "measure": "Half-light radius",
+          "peak": 4.995309192692835e-09,
+          "best": 1.797503277275553e-09,
+          "rival": "prior_A_Lyon_A_residual_radius_5_5",
+          "factor": 0.3595660732732397
+        }
+      ],
+      "prediction_held": true,
+      "reason": "Insufficient improvement against the strongest eligible comparison.",
+      "points": 198813
+    },
+    {
+      "id": "B1",
+      "source": "413b5b17bc769ee2de53af42854675586ea01e12feb288c9832843b410dfc3b2",
+      "title": "Polymer mechanics",
+      "status": "rejected",
+      "metrics": [
+        {
+          "measure": "Relative force",
+          "peak": 9.152320735116417e-07,
+          "best": 8.371119944588777e-06,
+          "rival": "prior_B_odd_2_6",
+          "factor": 9.146434047088986
+        }
+      ],
+      "prediction_held": true,
+      "reason": "Numerical improvement recovers the known two-pole residual and a conventional constrained rational fit. Originality veto.",
+      "points": 133228
+    },
+    {
+      "id": "C1",
+      "source": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce",
+      "title": "GELU inference",
+      "status": "accepted",
+      "metrics": [
+        {
+          "measure": "Absolute output",
+          "peak": 5.6093329994788554e-08,
+          "best": 1.4573702486475604e-07,
+          "rival": "prior_C_Hastings_5_5",
+          "factor": 2.5980526887173023
+        }
+      ],
+      "prediction_held": true,
+      "reason": "GELU from −8 to 8. Absolute forward error only. Relative accuracy degrades in the negative tail.",
+      "points": 135277
+    },
+    {
+      "id": "A2",
+      "source": "8cb02c39ec17b24bdf906bb1c5dfc63bbb8dc76a23534d0af5f4b19ed78d72a4",
+      "title": "Galaxy photometry",
+      "status": "accepted",
+      "metrics": [
+        {
+          "measure": "Sérsic constant",
+          "peak": 3.8512067998548426e-10,
+          "best": 5.253670564370041e-09,
+          "rival": "prior_retired_A1",
+          "factor": 13.603701735342195
+        },
+        {
+          "measure": "Half-light radius",
+          "peak": 3.89943374190042e-10,
+          "best": 1.797503277275553e-09,
+          "rival": "prior_A_Lyon_A_residual_radius_5_5",
+          "factor": 4.595303043561118
+        }
+      ],
+      "prediction_held": true,
+      "reason": "Sérsic index from 0.1 to 10. Use double precision. Single-precision radius error increased.",
+      "points": 198837
+    },
+    {
+      "id": "E1",
+      "source": "3999405640a5e4c5dd411e6b7e05011835d8aea7a0ea5bec6ff0fc4fd23f0bf6",
+      "title": "Coastal waves",
+      "status": "accepted",
+      "metrics": [
+        {
+          "measure": "Relative wavenumber",
+          "peak": 2.7215969531914192e-08,
+          "best": 1.520934636305628e-07,
+          "rival": "prior_E_Hunt_3_6",
+          "factor": 5.588148359141217
+        }
+      ],
+      "prediction_held": true,
+      "reason": "Dimensionless frequency from 0.0001 to 2π. Use double precision. Single-precision error increased.",
+      "points": 198766
+    }
+  ],
+  "accepted_fields": [
+    "A",
+    "C",
+    "E"
+  ],
+  "feasibility_stops": [
+    "D"
+  ],
+  "applications": 5,
+  "qualified": true
+}
