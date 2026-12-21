@@ -119,8 +119,11 @@ def build(phi, z, degree, p, q, coeff):
     fixed = phi.fixed
     split = len(p)-int(fixed is not None)
     top = ([fixed] if fixed is not None else [])+list(coeff[:split])
-    num = polynomial(z,p,top)
-    den = polynomial(z,q,[1]+list(coeff[split:]))
+    # The fraction is unchanged if both polynomials are scaled by
+    # the same nonzero constant. Reuse an existing coordinate literal.
+    normal = phi.scale[2][1] if phi.label == "translated" else 1.
+    num = polynomial(z,p,[v*normal for v in top])
+    den = polynomial(z,q,[normal]+[v*normal for v in coeff[split:]])
     val = div(num,den)
     if degree == "exp":
         r = ("exp",val)

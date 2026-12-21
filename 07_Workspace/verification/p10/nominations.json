@@ -16,5 +16,11 @@
     "attempt": 1,
     "proposal": "development/C/proposal.json",
     "sha256": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce"
+  },
+  {
+    "field": "A",
+    "attempt": 2,
+    "proposal": "development/A2/proposal.json",
+    "sha256": "8cb02c39ec17b24bdf906bb1c5dfc63bbb8dc76a23534d0af5f4b19ed78d72a4"
   }
 ]

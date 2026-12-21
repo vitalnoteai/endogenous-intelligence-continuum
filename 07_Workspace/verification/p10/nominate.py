@@ -30,7 +30,9 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("field",choices=tuple("ABC"))
     parser.add_argument("--out",required=True,type=Path)
+    parser.add_argument("--expand",action="store_true",help="Search mutations around the strongest structures.")
     args=parser.parse_args()
-    proposal,ledger = nominate(args.field)
+    from bridge.continuum.discovery.mutations import expand
+    proposal,ledger = nominate(args.field,extra=expand if args.expand else None)
     persist(args.out,proposal,ledger)
     print(args.field,len(ledger["search"]),identity(proposal),proposal["development"])
