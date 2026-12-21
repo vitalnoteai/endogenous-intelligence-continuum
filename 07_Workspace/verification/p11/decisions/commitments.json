@@ -1,0 +1,12 @@
+{
+  "A": {
+    "reviewer": "alpha",
+    "case_manifest": "3738d948ace5af4937bada06b6c89d56a96c6558d341da755a9290b0af549d53",
+    "initial": "170b526d3142866ed59c8d19e62a1697d33fdcdf641c9dd480c4ddb0552dea0c"
+  },
+  "B": {
+    "reviewer": "beta",
+    "case_manifest": "504439b72cb81749ee20e2d8ac75a7b1717d755b68b3f942cc3614cab985860b",
+    "initial": "9a8515b5a62b164e057f92eb4a70601f68ff26c2b480bea4b51e2787eb004a5f"
+  }
+}
