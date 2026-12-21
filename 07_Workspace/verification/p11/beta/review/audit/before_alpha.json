@@ -1,0 +1,9 @@
+{
+  "note": "Independent reconstruction of Alpha public objectives before inspecting assessor or submissions.",
+  "role": "P11 Beta",
+  "sha256": {
+    "alpha_reference.json": "70ce7a68195eb51d6bb89dd145c2a33e678ac46c40b30ff13d2868c4ef556e0d",
+    "alpha_reference.py": "122c1e33e7d6f7523b2d2f94a2d78f370f14f00708fab8ab40b4f2074ecece41"
+  },
+  "utc": "2026-12-21T02:02:58+00:00"
+}

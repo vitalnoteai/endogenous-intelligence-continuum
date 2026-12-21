@@ -1,0 +1,10 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T01:58:54.493847+00:00",
+  "record": "release",
+  "sha256": {
+    "sealed-manifest.json": "a076000f22f67d7a0f80c3f3aad03e23933c4242f930df33614991ddb5d77550",
+    "sealed-signature.hex": "fe038ee9fc8cc8bbd0372274cde4643d2cd3ba0a4907b6377394e00ab3d97d08",
+    "tasks.json": "c3154a52dd45902b7c031dd4c8172742e0fd2910acee06eaa71c5b50c8f61bcd"
+  }
+}

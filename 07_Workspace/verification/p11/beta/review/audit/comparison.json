@@ -1,0 +1,15 @@
+{
+  "note": "Blinded cross-comparison and independent checks before access to entrant identities.",
+  "role": "P11 Beta",
+  "sha256": {
+    "alpha_reference.json": "70ce7a68195eb51d6bb89dd145c2a33e678ac46c40b30ff13d2868c4ef556e0d",
+    "alpha_reference.py": "122c1e33e7d6f7523b2d2f94a2d78f370f14f00708fab8ab40b4f2074ecece41",
+    "before_alpha.json": "3ec908511de1d18a4505195333b5b6c4ac67930f49ff86ecd7e62bc6e39fbf9b",
+    "before_alpha.sig": "7cdac7ad984c0f5fb10a90b54a8bdd89bad2bc2f7fbc88987e7ea58020f1504c",
+    "beta_grade.py": "d3fe0452a66e75b5bad8cad6faf591be84b42ed557464028bef211117ee7a396",
+    "compare.json": "c713426e7ae9c5c64c5d90b3fbe84e58de56f32f91564e3e9ea0779f1c9c97fa",
+    "compare.py": "ffd571a13eb94604b2e8a8e82d8674c7a4ea93a43c5c9defcede8215d301a2c6",
+    "cross_alpha.py": "482cf61540088f791b521e9245f14183d8490925e6a980af044ec0d5f96daded"
+  },
+  "utc": "2026-12-21T02:05:47+00:00"
+}

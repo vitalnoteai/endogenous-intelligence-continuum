@@ -1,0 +1,10 @@
+{
+  "accepted_cheaper_witnesses": 3,
+  "accepted_references": 14,
+  "alternate_order": 1,
+  "alternate_prefix": 1,
+  "alternate_programs": 7,
+  "rejected_malformed": 4,
+  "rejected_missing": 14,
+  "rejected_variants": 247
+}

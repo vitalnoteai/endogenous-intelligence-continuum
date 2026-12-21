@@ -1,0 +1,10 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T02:02:53.774726+00:00",
+  "record": "blindA",
+  "sha256": {
+    "answers.json": "f32b477c555ffe78d25edc64a3de4f8c0f7dbb39bddd63127d0a33a0fadac7ab",
+    "scores.json": "cb92026692293d264c95cfc7a497170e4e2e1796037511d94c55fcf445c716e7",
+    "seal.json": "456d135a5c972c1a35b347c7fe41a18acb681233ba83a284b00eea53113070ce"
+  }
+}

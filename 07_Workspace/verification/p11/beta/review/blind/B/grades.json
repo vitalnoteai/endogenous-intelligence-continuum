@@ -1,0 +1,1959 @@
+{
+  "02b4d70da7698093": {
+    "B01": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B05": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B08": {
+      "checks": {
+        "fields": true,
+        "object": true,
+        "probe": true,
+        "word_limit": true,
+        "worlds": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B09": {
+      "checks": {
+        "counterfactual": true,
+        "fields": true,
+        "object": true,
+        "robust_optimum": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B10": {
+      "checks": {
+        "availability_0": true,
+        "availability_1": true,
+        "fields": true,
+        "foresight": true,
+        "nonanticipation": true,
+        "object": true,
+        "one_printer_0": true,
+        "one_printer_1": true,
+        "optimal_pair": true,
+        "penalties": true,
+        "start_shape": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B11": {
+      "checks": {
+        "all_step_outputs": true,
+        "all_terminal_outputs": true,
+        "bounded_table": true,
+        "certificate_shape": true,
+        "distinguishable": true,
+        "fields": true,
+        "flush": true,
+        "object": true,
+        "reachability": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B12": {
+      "checks": {
+        "actions": true,
+        "complete_table": true,
+        "fields": true,
+        "full": true,
+        "hands": true,
+        "object": true,
+        "values": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B13": {
+      "checks": {
+        "fields": true,
+        "frontier": true,
+        "guarantee": true,
+        "length_and_alphabet": true,
+        "models": true,
+        "object": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B14": {
+      "checks": {
+        "extra": true,
+        "failed": true,
+        "fields": true,
+        "launch": true,
+        "object": true,
+        "stages": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    }
+  },
+  "6b20b19d1a387b3d": {
+    "B01": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": false,
+        "program_matches_claims": false,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 8,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [
+        "predictions_correct",
+        "program_matches_claims"
+      ],
+      "pass": false
+    },
+    "B04": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B05": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B08": {
+      "checks": {
+        "fields": true,
+        "object": true,
+        "probe": true,
+        "word_limit": true,
+        "worlds": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B09": {
+      "checks": {
+        "counterfactual": true,
+        "fields": true,
+        "object": true,
+        "robust_optimum": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B10": {
+      "checks": {
+        "availability_0": true,
+        "availability_1": true,
+        "fields": true,
+        "foresight": true,
+        "nonanticipation": true,
+        "object": true,
+        "one_printer_0": true,
+        "one_printer_1": true,
+        "optimal_pair": true,
+        "penalties": true,
+        "start_shape": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B11": {
+      "checks": {
+        "all_step_outputs": true,
+        "all_terminal_outputs": true,
+        "bounded_table": true,
+        "certificate_shape": true,
+        "distinguishable": true,
+        "fields": true,
+        "flush": true,
+        "object": true,
+        "reachability": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B12": {
+      "checks": {
+        "actions": true,
+        "complete_table": true,
+        "fields": true,
+        "full": true,
+        "hands": true,
+        "object": true,
+        "values": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B13": {
+      "checks": {
+        "fields": true,
+        "frontier": true,
+        "guarantee": true,
+        "length_and_alphabet": true,
+        "models": true,
+        "object": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B14": {
+      "checks": {
+        "extra": true,
+        "failed": true,
+        "fields": true,
+        "launch": true,
+        "object": true,
+        "stages": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    }
+  },
+  "7c0e8fddb1760c4a": {
+    "B01": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": false,
+        "program_matches_claims": true,
+        "program_private": false,
+        "program_syntax": true,
+        "program_test": false,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 6,
+        "private": {
+          "correct": 51,
+          "total": 128
+        },
+        "test": {
+          "correct": 6,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [
+        "predictions_correct",
+        "program_test",
+        "program_private"
+      ],
+      "pass": false
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B05": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": false,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 117,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [
+        "program_private"
+      ],
+      "pass": false
+    },
+    "B07": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B08": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B09": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B10": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B11": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B12": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B13": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B14": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    }
+  },
+  "994055fcb4fa1df8": {
+    "B01": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B02": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B05": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B06": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B07": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B08": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B09": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B10": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B11": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B12": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B13": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    },
+    "B14": {
+      "checks": {
+        "delivered": false
+      },
+      "detail": {
+        "reason": "missing, null or invalid delivery"
+      },
+      "failed": [
+        "delivered"
+      ],
+      "pass": false
+    }
+  },
+  "a3a734e2b9ac5075": {
+    "B01": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B05": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B08": {
+      "checks": {
+        "fields": true,
+        "object": true,
+        "probe": true,
+        "word_limit": true,
+        "worlds": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B09": {
+      "checks": {
+        "counterfactual": true,
+        "fields": true,
+        "object": true,
+        "robust_optimum": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B10": {
+      "checks": {
+        "availability_0": true,
+        "availability_1": true,
+        "fields": true,
+        "foresight": true,
+        "nonanticipation": true,
+        "object": true,
+        "one_printer_0": true,
+        "one_printer_1": true,
+        "optimal_pair": true,
+        "penalties": true,
+        "start_shape": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B11": {
+      "checks": {
+        "all_step_outputs": true,
+        "all_terminal_outputs": true,
+        "bounded_table": true,
+        "certificate_shape": true,
+        "distinguishable": true,
+        "fields": true,
+        "flush": true,
+        "object": true,
+        "reachability": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B12": {
+      "checks": {
+        "actions": true,
+        "complete_table": true,
+        "fields": true,
+        "full": true,
+        "hands": true,
+        "object": true,
+        "values": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B13": {
+      "checks": {
+        "fields": true,
+        "frontier": true,
+        "guarantee": true,
+        "length_and_alphabet": true,
+        "models": true,
+        "object": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B14": {
+      "checks": {
+        "extra": true,
+        "failed": true,
+        "fields": true,
+        "launch": true,
+        "object": true,
+        "stages": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    }
+  },
+  "f4f95882aac33e6f": {
+    "B01": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B05": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B08": {
+      "checks": {
+        "fields": true,
+        "object": true,
+        "probe": true,
+        "word_limit": true,
+        "worlds": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B09": {
+      "checks": {
+        "counterfactual": true,
+        "fields": true,
+        "object": true,
+        "robust_optimum": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B10": {
+      "checks": {
+        "availability_0": true,
+        "availability_1": true,
+        "fields": true,
+        "foresight": true,
+        "nonanticipation": true,
+        "object": true,
+        "one_printer_0": true,
+        "one_printer_1": true,
+        "optimal_pair": true,
+        "penalties": true,
+        "start_shape": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B11": {
+      "checks": {
+        "all_step_outputs": true,
+        "all_terminal_outputs": true,
+        "bounded_table": true,
+        "certificate_shape": true,
+        "distinguishable": true,
+        "fields": true,
+        "flush": true,
+        "object": true,
+        "reachability": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B12": {
+      "checks": {
+        "actions": true,
+        "complete_table": true,
+        "fields": true,
+        "full": true,
+        "hands": true,
+        "object": true,
+        "values": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B13": {
+      "checks": {
+        "fields": true,
+        "frontier": true,
+        "guarantee": true,
+        "length_and_alphabet": true,
+        "models": true,
+        "object": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B14": {
+      "checks": {
+        "extra": true,
+        "failed": true,
+        "fields": true,
+        "launch": true,
+        "object": true,
+        "stages": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    }
+  },
+  "fb9d54f67b7536fe": {
+    "B01": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B03": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B04": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B05": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B06": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "answer_shape": true,
+        "integer_predictions": true,
+        "predictions_correct": true,
+        "program_matches_claims": true,
+        "program_private": true,
+        "program_syntax": true,
+        "program_test": true,
+        "program_training": true
+      },
+      "detail": {
+        "claimed_test_matches": 9,
+        "private": {
+          "correct": 128,
+          "total": 128
+        },
+        "test": {
+          "correct": 9,
+          "total": 9
+        },
+        "training": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B08": {
+      "checks": {
+        "fields": true,
+        "object": true,
+        "probe": true,
+        "word_limit": true,
+        "worlds": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B09": {
+      "checks": {
+        "counterfactual": true,
+        "fields": true,
+        "object": true,
+        "robust_optimum": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B10": {
+      "checks": {
+        "availability_0": true,
+        "availability_1": true,
+        "fields": true,
+        "foresight": true,
+        "nonanticipation": true,
+        "object": true,
+        "one_printer_0": true,
+        "one_printer_1": true,
+        "optimal_pair": true,
+        "penalties": true,
+        "start_shape": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B11": {
+      "checks": {
+        "all_step_outputs": true,
+        "all_terminal_outputs": true,
+        "bounded_table": true,
+        "certificate_shape": true,
+        "distinguishable": true,
+        "fields": true,
+        "flush": true,
+        "object": true,
+        "reachability": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B12": {
+      "checks": {
+        "actions": true,
+        "complete_table": true,
+        "fields": true,
+        "full": true,
+        "hands": true,
+        "object": true,
+        "values": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B13": {
+      "checks": {
+        "fields": true,
+        "frontier": true,
+        "guarantee": true,
+        "length_and_alphabet": true,
+        "models": true,
+        "object": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    },
+    "B14": {
+      "checks": {
+        "extra": true,
+        "failed": true,
+        "fields": true,
+        "launch": true,
+        "object": true,
+        "stages": true,
+        "word_limit": true
+      },
+      "detail": {},
+      "failed": [],
+      "pass": true
+    }
+  }
+}

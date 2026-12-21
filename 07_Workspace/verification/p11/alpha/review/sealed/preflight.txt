@@ -1,0 +1,6 @@
+Rebuilt 14 tasks and oracles. All 14 accepted.
+Seed commitment 6532e0a6a19a357d861b658a77309519b7ff462bf7744fb57f76d85cbda8e454
+All transfers checked on 32 training, 9 held-out and 192 distinct probe rows each.
+Checked assignment probabilities by convolution, layouts by bitsets, reference DFA on all words through length nine.
+Accepted equivalent transfer programs, a different optimal placement and a renamed minimal automaton.
+Rejected 158 adverse controls, including seven programs matching public rows but failing private probes.

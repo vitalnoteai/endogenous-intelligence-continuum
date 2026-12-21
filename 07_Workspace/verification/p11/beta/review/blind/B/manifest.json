@@ -1,0 +1,10 @@
+{
+  "note": "Locked Beta grader with opaque labels. No entrant identity or receipt access.",
+  "role": "P11 Beta",
+  "sha256": {
+    "answers.json": "bf89f413b9d20edf9919e96cd9df5e41e88d1af3b19408e3d20e4370af34b7ad",
+    "grades.json": "520f6719c5f17cfc4f705f372ffaeaf7cd35e69a130072cef664ad2e3fce716f",
+    "seal.json": "7bb28b9775176027a92a9d256808c48c88748eeb502ff63c663715b64fa302fc"
+  },
+  "utc": "2026-12-21T02:04:48+00:00"
+}

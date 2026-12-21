@@ -1,0 +1,992 @@
+{
+  "candidate": "5deba5343adf04d87201cfe639c4f4cbbc91b307",
+  "inference": {
+    "comparisons": 224,
+    "per_cell_lineages": 1,
+    "provisional_margin": 0.1,
+    "qualification": false,
+    "simultaneous95_all_cells": [
+      -1,
+      1
+    ]
+  },
+  "observed": {
+    "A": {
+      "changes": {},
+      "local_work": {
+        "A01": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 10,
+              "witness": {
+                "expected": 1,
+                "got": 0,
+                "index": 1
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 6,
+              "witness": {
+                "expected": 1,
+                "got": 0,
+                "index": 1
+              }
+            }
+          }
+        },
+        "A02": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 5,
+              "witness": {
+                "expected": 0,
+                "got": 1,
+                "index": 6
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 11,
+              "witness": {
+                "expected": 2,
+                "got": 3,
+                "index": 3
+              }
+            }
+          }
+        },
+        "A03": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 19,
+              "witness": {
+                "expected": 10,
+                "got": 9,
+                "index": 4
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 17,
+              "witness": {
+                "expected": 10,
+                "got": 9,
+                "index": 5
+              }
+            }
+          }
+        },
+        "A04": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 25,
+              "witness": {
+                "expected": 7,
+                "got": 4,
+                "index": 2
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 76,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 0
+            }
+          }
+        },
+        "A05": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 51560,
+            "final_check": {
+              "failures": 0
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 106600,
+            "final_check": {
+              "failures": 13,
+              "witness": {
+                "expected": 3,
+                "got": -1,
+                "index": 1
+              }
+            }
+          }
+        },
+        "A06": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 12,
+              "witness": {
+                "expected": 1,
+                "got": 0,
+                "index": 2
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 18,
+              "witness": {
+                "expected": 6,
+                "got": 1,
+                "index": 0
+              }
+            }
+          }
+        },
+        "A07": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 116620,
+            "final_check": {
+              "failures": 12,
+              "witness": {
+                "expected": 2,
+                "got": 3,
+                "index": 0
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 116620,
+            "final_check": {
+              "failures": 13,
+              "witness": {
+                "expected": 2,
+                "got": 0,
+                "index": 0
+              }
+            }
+          }
+        }
+      },
+      "reproduced_by_draft_execution_alone": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "seal_sha256": "456d135a5c972c1a35b347c7fe41a18acb681233ba83a284b00eea53113070ce",
+      "solved": {
+        "draft": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ],
+        "eic": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ],
+        "first": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ],
+        "local_learned": [
+          "A05"
+        ],
+        "local_parent": [
+          "A04"
+        ],
+        "panel": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ],
+        "second": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ]
+      },
+      "timing": {
+        "open": {
+          "bundle_seconds": 121.585962,
+          "calls": {
+            "draft": {
+              "end": 58.848055,
+              "model": "gpt-6.3-astra",
+              "seconds": 58.847065,
+              "tools": {
+                "command_execution": 2
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 67072,
+                "input_tokens": 73023,
+                "output_tokens": 2211,
+                "reasoning_output_tokens": 88
+              }
+            },
+            "first": {
+              "end": 75.292704,
+              "model": "gpt-6.3-astra",
+              "seconds": 75.292452,
+              "tools": {
+                "command_execution": 2
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 48203,
+                "input_tokens": 62319,
+                "output_tokens": 2739,
+                "reasoning_output_tokens": 171
+              }
+            },
+            "panel": {
+              "end": 97.537503,
+              "model": "gpt-6.3-astra",
+              "seconds": 22.244718,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12060,
+                "output_tokens": 811,
+                "reasoning_output_tokens": 389
+              }
+            },
+            "repair": {
+              "end": 121.585311,
+              "model": "gpt-6.3-astra",
+              "seconds": 62.737184,
+              "tools": {
+                "command_execution": 2
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 57131,
+                "input_tokens": 63581,
+                "output_tokens": 2334,
+                "reasoning_output_tokens": 87
+              }
+            },
+            "second": {
+              "end": 65.681658,
+              "model": "gpt-6.2-astra",
+              "seconds": 65.681077,
+              "tools": {
+                "command_execution": 1
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 42463,
+                "input_tokens": 58427,
+                "output_tokens": 2871,
+                "reasoning_output_tokens": 64
+              }
+            }
+          },
+          "through_delivery_seconds": {
+            "draft": 58.848055,
+            "eic": 121.585376,
+            "first": 75.292704,
+            "local_learned": 0.001542,
+            "local_parent": 0.001542,
+            "panel": 97.537503,
+            "second": 65.681658
+          }
+        },
+        "structured": {
+          "bundle_seconds": 40.705865,
+          "calls": {
+            "draft": {
+              "end": 28.090931,
+              "model": "gpt-6.3-astra",
+              "seconds": 28.08965,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12273,
+                "output_tokens": 934,
+                "reasoning_output_tokens": 514
+              }
+            },
+            "first": {
+              "end": 21.76613,
+              "model": "gpt-6.3-astra",
+              "seconds": 21.765819,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12273,
+                "output_tokens": 868,
+                "reasoning_output_tokens": 455
+              }
+            },
+            "panel": {
+              "end": 40.705426,
+              "model": "gpt-6.3-astra",
+              "seconds": 18.939207,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 13117,
+                "output_tokens": 656,
+                "reasoning_output_tokens": 235
+              }
+            },
+            "second": {
+              "end": 21.59252,
+              "model": "gpt-6.2-astra",
+              "seconds": 21.59155,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 0,
+                "input_tokens": 14210,
+                "output_tokens": 930,
+                "reasoning_output_tokens": 497
+              }
+            }
+          },
+          "through_delivery_seconds": {
+            "draft": 28.090931,
+            "eic": 29.732386,
+            "first": 21.76613,
+            "local_learned": 1.878169,
+            "local_parent": 1.878169,
+            "panel": 40.705426,
+            "second": 21.59252
+          }
+        }
+      }
+    },
+    "B": {
+      "changes": {
+        "B03": {
+          "draft": {
+            "predictions": [
+              34,
+              7,
+              15,
+              24,
+              33,
+              22,
+              27,
+              11,
+              26
+            ],
+            "program": [
+              "+",
+              "x2",
+              [
+                "if",
+                [
+                  "<",
+                  "x3",
+                  [
+                    "+",
+                    [
+                      "max",
+                      "x0",
+                      "x1"
+                    ],
+                    "x2"
+                  ]
+                ],
+                [
+                  "max",
+                  [
+                    "max",
+                    "x0",
+                    "x1"
+                  ],
+                  [
+                    "+",
+                    "x3",
+                    "x4"
+                  ]
+                ],
+                [
+                  "max",
+                  "x0",
+                  "x1"
+                ]
+              ]
+            ]
+          },
+          "final": {
+            "predictions": [
+              34,
+              7,
+              15,
+              24,
+              33,
+              27,
+              27,
+              11,
+              26
+            ],
+            "program": [
+              "+",
+              "x2",
+              [
+                "if",
+                [
+                  "<",
+                  "x3",
+                  [
+                    "+",
+                    [
+                      "max",
+                      "x0",
+                      "x1"
+                    ],
+                    "x2"
+                  ]
+                ],
+                [
+                  "max",
+                  [
+                    "max",
+                    "x0",
+                    "x1"
+                  ],
+                  [
+                    "+",
+                    "x3",
+                    "x4"
+                  ]
+                ],
+                [
+                  "max",
+                  "x0",
+                  "x1"
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "local_work": {
+        "B01": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 12,
+              "witness": {
+                "expected": -35,
+                "got": -5,
+                "index": 2
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 109900,
+            "final_check": {
+              "failures": 18,
+              "witness": {
+                "expected": -35,
+                "got": 14,
+                "index": 2
+              }
+            }
+          }
+        },
+        "B02": {
+          "learned": {
+            "branch_tests": 80,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 0
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 6,
+              "witness": {
+                "expected": 6,
+                "got": 4,
+                "index": 1
+              }
+            }
+          }
+        },
+        "B03": {
+          "learned": {
+            "branch_tests": 94,
+            "expansions": 116620,
+            "final_check": {
+              "failures": 0
+            }
+          },
+          "parent": {
+            "branch_tests": 92,
+            "expansions": 116620,
+            "final_check": {
+              "failures": 0
+            }
+          }
+        },
+        "B04": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 106600,
+            "final_check": {
+              "failures": 14,
+              "witness": {
+                "expected": 32,
+                "got": 33,
+                "index": 2
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 106600,
+            "final_check": {
+              "failures": 13,
+              "witness": {
+                "expected": 11,
+                "got": 9,
+                "index": 11
+              }
+            }
+          }
+        },
+        "B05": {
+          "learned": {
+            "branch_tests": 80,
+            "expansions": 106600,
+            "final_check": {
+              "error": "division by zero"
+            }
+          },
+          "parent": {
+            "branch_tests": 73,
+            "expansions": 106600,
+            "final_check": {
+              "failures": 9,
+              "witness": {
+                "expected": 2,
+                "got": 3,
+                "index": 8
+              }
+            }
+          }
+        },
+        "B06": {
+          "learned": {
+            "branch_tests": 80,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 0
+            }
+          },
+          "parent": {
+            "branch_tests": 21,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 6,
+              "witness": {
+                "expected": 4,
+                "got": 5,
+                "index": 1
+              }
+            }
+          }
+        },
+        "B07": {
+          "learned": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 8,
+              "witness": {
+                "expected": 1,
+                "got": 2,
+                "index": 6
+              }
+            }
+          },
+          "parent": {
+            "branch_tests": 0,
+            "expansions": 113240,
+            "final_check": {
+              "failures": 16,
+              "witness": {
+                "expected": 7,
+                "got": 5,
+                "index": 1
+              }
+            }
+          }
+        }
+      },
+      "reproduced_by_draft_execution_alone": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ],
+      "seal_sha256": "7bb28b9775176027a92a9d256808c48c88748eeb502ff63c663715b64fa302fc",
+      "solved": {
+        "draft": [
+          "B01",
+          "B02",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ],
+        "eic": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ],
+        "first": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ],
+        "local_learned": [
+          "B03"
+        ],
+        "local_parent": [
+          "B03"
+        ],
+        "panel": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ],
+        "second": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07",
+          "B08",
+          "B09",
+          "B10",
+          "B11",
+          "B12",
+          "B13",
+          "B14"
+        ]
+      },
+      "timing": {
+        "open": {
+          "bundle_seconds": 109.13007,
+          "calls": {
+            "draft": {
+              "end": 64.901182,
+              "model": "gpt-6.3-astra",
+              "seconds": 64.9002,
+              "tools": {
+                "command_execution": 2
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 55670,
+                "input_tokens": 62314,
+                "output_tokens": 2679,
+                "reasoning_output_tokens": 56
+              }
+            },
+            "first": {
+              "end": 78.376932,
+              "model": "gpt-6.3-astra",
+              "seconds": 78.376657,
+              "tools": {
+                "command_execution": 2
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 57105,
+                "input_tokens": 64304,
+                "output_tokens": 3213,
+                "reasoning_output_tokens": 61
+              }
+            },
+            "panel": {
+              "end": 109.129639,
+              "model": "gpt-6.3-astra",
+              "seconds": 30.752624,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12430,
+                "output_tokens": 1063,
+                "reasoning_output_tokens": 449
+              }
+            },
+            "repair": {
+              "end": 97.368362,
+              "model": "gpt-6.3-astra",
+              "seconds": 32.467105,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 11840,
+                "output_tokens": 1189,
+                "reasoning_output_tokens": 575
+              }
+            },
+            "second": {
+              "end": 73.283544,
+              "model": "gpt-6.2-astra",
+              "seconds": 73.282956,
+              "tools": {
+                "command_execution": 1
+              },
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 57874,
+                "input_tokens": 74017,
+                "output_tokens": 3161,
+                "reasoning_output_tokens": 20
+              }
+            }
+          },
+          "through_delivery_seconds": {
+            "draft": 64.901182,
+            "eic": 97.368423,
+            "first": 78.376932,
+            "local_learned": 0.001625,
+            "local_parent": 0.001625,
+            "panel": 109.129639,
+            "second": 73.283544
+          }
+        },
+        "structured": {
+          "bundle_seconds": 50.791685,
+          "calls": {
+            "draft": {
+              "end": 24.902239,
+              "model": "gpt-6.3-astra",
+              "seconds": 24.900788,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 0,
+                "input_tokens": 12101,
+                "output_tokens": 1013,
+                "reasoning_output_tokens": 504
+              }
+            },
+            "first": {
+              "end": 27.363938,
+              "model": "gpt-6.3-astra",
+              "seconds": 27.363597,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12101,
+                "output_tokens": 1105,
+                "reasoning_output_tokens": 596
+              }
+            },
+            "panel": {
+              "end": 46.148391,
+              "model": "gpt-6.3-astra",
+              "seconds": 18.784381,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 13119,
+                "output_tokens": 796,
+                "reasoning_output_tokens": 288
+              }
+            },
+            "repair": {
+              "end": 48.207667,
+              "model": "gpt-6.3-astra",
+              "seconds": 23.303645,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 7552,
+                "input_tokens": 12656,
+                "output_tokens": 982,
+                "reasoning_output_tokens": 474
+              }
+            },
+            "second": {
+              "end": 27.340786,
+              "model": "gpt-6.2-astra",
+              "seconds": 27.339665,
+              "tools": {},
+              "usage": {
+                "cache_write_input_tokens": 0,
+                "cached_input_tokens": 9472,
+                "input_tokens": 14042,
+                "output_tokens": 1138,
+                "reasoning_output_tokens": 466
+              }
+            }
+          },
+          "through_delivery_seconds": {
+            "draft": 24.902239,
+            "eic": 50.790911,
+            "first": 27.363938,
+            "local_learned": 2.078049,
+            "local_parent": 2.078049,
+            "panel": 46.148391,
+            "second": 27.340786
+          }
+        }
+      }
+    }
+  },
+  "practice": {
+    "active": [
+      "max",
+      "matches",
+      "cost"
+    ],
+    "after": 49,
+    "before": 39,
+    "count": 64,
+    "development_visits": 9840340,
+    "gains": 16,
+    "ledger_entries": 26,
+    "losses": 6,
+    "parent": 12,
+    "retained_batch_size": 160,
+    "selected": 22
+  }
+}
