@@ -1,4 +1,5 @@
 """Run the research skills on temporary projects and reopen the program in the live interface."""
+import re
 from playwright.sync_api import sync_playwright, expect
 from practice_browser import isolated_server
 
@@ -91,6 +92,19 @@ def run(browser, origin, width):
     page.locator("#submit").click()
     expect(canvas).to_contain_text("Delivery held")
     expect(canvas.get_by_role("button", name="Download CSV")).to_have_count(0)
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.projects")
+    page.locator('dialog [data-value="eic.projects"]').click()
+    page.locator("#field-brief").fill("This is for a small exhibit. Pick exactly two pieces. "
+                                     "Maximize total worth. Deliver short.csv with columns id and worth.")
+    page.locator('input[data-target="documents"]').set_input_files([
+        dict(name="a.csv",mimeType="text/csv",buffer=b"id,weight,price\nFlax,5,5\nWool,4,9\nLinen,3,1\n"),
+        dict(name="b.spec",mimeType="text/plain",buffer=b"worth = weight * price\n")])
+    expect(page.locator('#field-documents')).to_have_value(re.compile(".*a.csv.*b.spec",re.S))
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Background statements")
+    expect(canvas).to_contain_text("Wool")
+    expect(canvas).to_contain_text("short.csv")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors,errors
     print("Checked P2 through P9 and project memory at",width)

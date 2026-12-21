@@ -20,23 +20,26 @@ COUNT = 640
 STAGES = ("first", "later")
 FILES = ("materials", "english", "inference", "search", "worker")
 BOOT = """
-import sys, os, json, time, resource, hashlib
+import sys, os, json, resource, hashlib
 from pathlib import Path
 resource.setrlimit(resource.RLIMIT_CPU, (120,121))
 def data(obj):
     return json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
 def digest(obj):
     return hashlib.sha256(data(obj)).hexdigest()
+def cpu_us():
+    usage = resource.getrusage(resource.RUSAGE_SELF)
+    return round(1e6*(usage.ru_utime+usage.ru_stime))
 packet = json.load(sys.stdin)
 assert hashlib.sha256(packet["code"].encode()).hexdigest() == sys.argv[1]
 code = compile(packet["code"], "registered", "exec")
 outputs, measures = [], []
 for job in packet['jobs']:
     scope = {}
-    start = time.process_time_ns()
+    start = cpu_us()
     exec(code,scope)
     result = scope["deliver"](job)
-    elapsed = (time.process_time_ns()-start+999)//1000
+    elapsed = cpu_us()-start
     measures.append(dict(cpu_us=elapsed,bytes=len(data(result)),request=digest(job),answer=digest(result)))
     outputs.append(result)
     del scope

@@ -119,31 +119,48 @@ def clauses(text):
 
 
 def explanatory(text):
-    """Recognize narrative and handoff language without dismissing unsupported constraints."""
+    """Identify a role only after the sentence yielded no enforceable condition."""
     safety = (r"must|should|shall|always|never|cannot|can't|not|no|avoid|only|except|without|"
               r"excluded?|forbid\w*|mandatory|at most|at least|prefer\w*|limit to|reject\w*|"
               r"exactly|less than|more than|between|before|after|greater|fewer|higher|lower|"
-              r"below|above|where|unless|if|until|instead of|restrict\w*|ensure|per|require[ds]?")
+              r"below|above|where|unless|if|until|instead of|restrict\w*|ensure|per|require[ds]?|"
+              r"remove|omit|hide|deny|delete|discard|include|prohibit\w*|obligatory|exceed\w*|"
+              r"equal\w*|different from|fail\w*|mandatory|critical|rank by|sort by|filter|"
+              r"priority over|earlier than|later than|faster|slower|under|over|limit of|up to")
     if re.search(r"\b(?:"+safety+r")\b|[<>=]", text):
-        return False
+        return None
+    if re.search(r"\b\d+\b", text):
+        return None
+    # A subject, a reporting predicate and its object describe an observation.
+    # Use position and inflection, including previously unseen reporting verbs.
+    phrase = r"(?:the|a|an|this|these|those|that|our|my|their|your|each|every)"
+    token = r"[\w'-]+"
+    subject = r"^"+phrase+r"\s+(?:"+token+r"\s+){1,5}?"
+    plural = r"^"+phrase+r"\s+(?:"+token+r"\s+){0,3}[a-z]{3,}s\s+[a-z]{3,}\s+"+token
+    if (re.search(subject+r"(?:[a-z]{3,}(?:s|ed)|[a-z]{3,}(?=\s+"+phrase+r"\b))\s+"+token, text)
+            or re.search(plural, text)):
+        return "statement"
+    # Introductions often have the form 'verb + article + object + purpose'.
+    # A deliverable still requires an independent actionable goal and projection.
+    lead = re.sub(r"^(?:(?:please|now|kindly|also|then|so|again)\s+)*","",text.strip())
+    if re.match(r"(?:[a-z]+\s+)?[a-z]+\s+"+phrase+r"\s+(?:"+token+r"\s+){1,5}(?:for|of|about|to)\s+",lead):
+        return "introduction"
     # A note can identify the role of a row or a file, or announce a change. Neither
     # is a selection instruction. References are resolved against the actual files.
     role = re.search(r"\b(?:represents?|denotes?|describes?|corresponds? to|stands? for|refers? to|"
                      r"records?|captures?|contains?|provides?|means|shows?|lists?|indicates?|maps? to)\b",text)
-    if role and role.start() and not re.search(r"\d", text):
-        return True
-    if re.search(r"\b\d+\b",text):
-        return False
+    if role and role.start():
+        return "description"
     explain = re.search(r"\b(?:is|are|was|were|has|have|had|needs?|wants?|asks?|would like|"
                         r"will|sent|received|makes?|uses?|supplies|replaces?|supersedes?|"
                         r"now|remains?|changed|revised|updated|corrected|appl(?:y|ies)|"
                         r"for our|for the|for this|for my)\b",text)
-    request = re.match(r"^(?:(?:please|now|kindly|also|then|so|again)\s+)*(?:re)?(?:produce|prepare|"
+    request = re.match(r"^(?:re)?(?:"+CHOICE+r"|prepare|"
                        r"make|create|build|provide|return|give|issue|write|submit|design|compile|"
                        r"construct|generate|revise|refresh|update|recompute|redo|repeat|adjust|"
                        r"apply|use|read|consult|deliver|report|supply|complete|follow|run|plan|find|"
-                       r"see|rework|send back|work out|work from|take account of)\b",text)
-    return bool(explain or request)
+                       r"see|rework|send back|work out|work from|take account of)\b",lead)
+    return "notice" if explain else "request" if request else None
 
 
 class Brief:
@@ -188,8 +205,9 @@ class Brief:
                     for ref in re.findall(r"\b[a-zA-Z0-9_][\w.-]*\.(?:txt|md|dot|spec)\b", self.raw):
                         ensure(ref in self.files, "Missing attachment "+ref)
                         remaining = remaining.replace(ref.lower(),"attachment")
-                    ensure(explanatory(remaining), "Unresolved direction in "+self.name+" — "+self.raw[:128])
-                    self.trace["context"].append(dict(source=self.name, text=self.raw))
+                    role = explanatory(remaining)
+                    ensure(role, "Unresolved direction in "+self.name+" — "+self.raw[:128])
+                    self.trace["context"].append(dict(source=self.name, text=self.raw, role=role))
             if self.criteria:
                 self.raw = self.criteria[0][1]
                 self.emit("objectives", [p for p,_ in self.criteria])
@@ -242,7 +260,7 @@ class Brief:
                                      r"at|in|of|\w+\s*$))", "attribute", action_text)
                 for value in sorted(self.labels[field]):
                     action_text = re.sub(r"(?<=\s)"+re.escape(value)+r"\b","category",action_text)
-        ordering = re.search(r"\b(?:arrange\w*|sequence\w*|order\w*|permutation|schedule|line up|series|put in order)\b",
+        ordering = re.search(r"\b(?:arrange\w*|sequence\w*|order\w*|permutation|schedule|line up|put in order)\b",
                              action_text)
         sorting = has(r"sort\w*|ascending|descending|source order|input order|original order|file order|"
                       r"smallest to largest|largest to smallest|increasing|decreasing")
