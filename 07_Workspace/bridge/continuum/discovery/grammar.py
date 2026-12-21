@@ -138,4 +138,7 @@ def build(phi, z, degree, p, q, coeff):
         expr = mul(const(phi.odd),add(X,sub(phi.baseline,mul(scale,r))))
     elif phi.baseline[0] == "*" and phi.baseline[1] == phi.scale:
         expr = mul(phi.scale,add(phi.baseline[2],r))
+    if getattr(phi,"lift",None):
+        for _ in range(phi.lift):
+            expr = ("sqrt",expr)
     return serialize(expr)

@@ -5,7 +5,8 @@ from scipy.optimize import brentq
 
 BOUNDS = {"A":dict(ops=26,constants=12,unary=2),
           "B":dict(ops=22,constants=10,trans=0,roots=1,divides=2),
-          "C":dict(ops=22,constants=10,trans=0,roots=1,divides=1)}
+          "C":dict(ops=22,constants=10,trans=0,roots=1,divides=1),
+          "D":dict(ops=26,constants=12,unary=3,divides=3)}
 
 
 def extension(force):
@@ -19,6 +20,17 @@ def inverse_langevin(x):
     if x > .96:
         return 1/(1-x)
     return brentq(lambda t: extension(t)-x,0.,max(3.,2/(1-x)), xtol=1e-21,rtol=1e-15)
+
+
+def infiltration(t):
+    def elapsed(f):
+        if f>=.05:
+            return f-np.log1p(f)
+        total = 0.
+        for j in range(16,1,-1):
+            total = 1/j-f*total
+        return f*f*total
+    return brentq(lambda f: elapsed(f)-t,0.,2*t+3,xtol=1e-21,rtol=1e-15)
 
 
 def observations(key, size, shift=0.):
@@ -36,6 +48,10 @@ def observations(key, size, shift=0.):
         x = np.r_[-x[::-1],x]
         y = x*ndtr(x)
         weights = np.ones_like(x)
+    elif key == "D":
+        x = 10**(9*u-6)
+        y = np.array([infiltration(t) for t in x])
+        weights = 1/y
     else:
         raise ValueError("No such instrument.")
     return dict(x=x.tolist(),y=y.tolist(),w=weights.tolist(),limits=BOUNDS[key])

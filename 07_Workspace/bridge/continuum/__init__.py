@@ -9,6 +9,7 @@ from .invention import lab, transfer
 from .pilots import successors, reassessment
 from . import problem, investigation, construct_skill, applied, clinic, adaptation, service_campaign, projects
 from .journal import Journal
+from . import discovery_skill
 from .learning import acquire
 
 
@@ -117,4 +118,5 @@ SKILLS = [
     *adaptation.SKILLS,
     *service_campaign.SKILLS,
     *projects.SKILLS,
+    *discovery_skill.SKILLS,
 ]

@@ -62,7 +62,9 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'written') {
+  if (item.type === 'discovery') {
+    result = discoveryPanel(item);
+  } else if (item.type === 'written') {
     if (item.answer.artifact) controls += next('Download CSV', 'saveProject');
     controls += item.initial ? next('Original project', 'inspect', item.initial) : next('Change requirements', 'amendProject');
     result = writtenPanel(item);
@@ -264,6 +266,37 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function discoveryPanel(item) {
+  const precision = value => Number(value).toExponential(4);
+  const history = item.state === 'reviewed';
+  const title = history ? 'Independent tests' : 'New hypothesis';
+  let html = '<h3>' + title + '</h3>';
+  if (history) {
+    html += '<p>Two AI reviewers checked competing methods and independently repeated the numerical tests. ' +
+      'Each formula applies only within its measured range and computation budget.</p>' +
+      table(item.studies.map(s => ({trial:s.id, application:s.title, review:s.status})));
+  }
+  for (const s of item.studies) {
+    const h = s.hypothesis, b = h.development.budget;
+    html += '<h3>' + esc((s.id ? s.id + ' · ' : '') + s.title) + '</h3>' +
+      '<p><b>' + esc(titleCase(s.status)) + '</b> · ' + esc(s.reason) + '</p>';
+    if (s.metrics?.length) {
+      html += table(s.metrics.map(m => ({measure:m.measure, 'EIC error':precision(m.peak),
+        'best rival':precision(m.best), 'error ratio':m.factor.toFixed(2) + '×'}))) +
+        '<p>The ratio divides the rival’s error by EIC’s. Larger is better.</p>';
+    }
+    if (s.witness) {
+      html += '<h4>Largest withheld error</h4>' + table([{input:s.witness.input,
+        estimate:s.witness.answer, measured:s.witness.target, 'weighted error':precision(s.witness.error)}]);
+    }
+    html += '<p>' + esc(b.ops) + ' operations · ' + esc(b.constants) + ' constants · ' +
+      'predicted error ceiling ' + esc(precision(h.predicted_upper)) + '</p>' +
+      '<details class="limits"><summary>Formula and failure conditions</summary><p>' +
+      esc(h.test) + ' ' + esc(h.reject) + '</p>' + table(s.equations) + '</details>';
+  }
+  return html;
 }
 
 function writtenPanel(item) {

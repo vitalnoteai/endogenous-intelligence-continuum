@@ -28,7 +28,7 @@ def persist(folder,hypothesis,ledger):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("field",choices=tuple("ABC"))
+    parser.add_argument("field",choices=tuple("ABCD"))
     parser.add_argument("--out",required=True,type=Path)
     parser.add_argument("--expand",action="store_true",help="Search mutations around the strongest structures.")
     args=parser.parse_args()

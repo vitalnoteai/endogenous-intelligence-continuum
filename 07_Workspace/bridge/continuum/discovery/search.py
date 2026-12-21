@@ -7,14 +7,19 @@ from .grammar import analyze, projections, abscissas, transforms, transform, bac
 
 
 def arrays(packet):
-    x,y,w = (np.asarray(packet[k]) for k in ("x","y","w"))
-    if x.ndim!=1 or y.shape!=x.shape or x.shape!=w.shape or not np.all(w>0) or not np.all(np.diff(x)>0):
+    x,y,w = (np.asarray(packet[k],dtype=np.float64) for k in ("x","y","w"))
+    if (x.ndim!=1 or y.shape!=x.shape or x.shape!=w.shape or len(x)<4 or not np.isfinite([x,y,w]).all()
+            or not np.all(w>0) or not np.all(np.diff(x)>0)):
         raise ValueError("Provide sorted weighted scalar observations.")
     return x,y,w
 
 
 def coordinates(packet, facts, phi, z, d):
     x,y,w = arrays(packet)
+    if getattr(phi,"lift",None):
+        degree = 2**phi.lift
+        w = w/(degree*abs(y)**(degree-1))
+        y = y**degree
     if phi.odd:
         positive = x>0
         x,y,w=x[positive],y[positive],w[positive]

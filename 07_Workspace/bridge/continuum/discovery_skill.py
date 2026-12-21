@@ -54,7 +54,7 @@ def empirical(text):
             raise ValueError("Use finite numeric columns.") from None
         need(1e-9<=x<=1e9 and 1e-9<=w<=1e9 and math.isfinite(y) and abs(y)<=1e9,
              "Use positive inputs and weights from 1e-9 to 1e9 and finite outcomes of magnitude at most 1e9.")
-        rows.append((x,y,w))
+        rows.append([x,y,w])
     need(72<=len(rows)<=512 and len({r[0] for r in rows})==len(rows), "Use 72 to 512 distinct input values.")
     rows.sort()
 
@@ -76,6 +76,7 @@ def empirical(text):
 
 def published(folder=STUDY):
     from .discovery.graph import cost
+    need((folder/"report.json").is_file(),"Review bundle unavailable. Supply a CSV to run a local study.")
     report = json.loads((folder/"report.json").read_bytes())
     nominations = json.loads((folder/"nominations.json").read_bytes())
     need(len(nominations)==len(report["trials"]), "Incomplete trial report.")
@@ -100,7 +101,8 @@ def investigate(args):
         s["equations"] = equations(s["hypothesis"]["nodes"])
     if args.csv_text.strip():
         s = studies[0]
-        summary = f"EIC tried {s['attempts']} structures. The prediction {'held' if s['status'].endswith('held') else 'failed'} on {s['test_count']} withheld rows."
+        summary = (f"EIC tried {s['attempts']} structures. The predicted error ceiling "
+                   f"{'held' if s['status']=='prediction held' else 'failed'} on {s['test_count']} withheld rows.")
         state = s["status"]
     else:
         accepted = sum(s["status"]=="accepted" for s in studies)

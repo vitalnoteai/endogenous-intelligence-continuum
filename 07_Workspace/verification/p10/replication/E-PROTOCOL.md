@@ -1,0 +1,19 @@
+# P10 addendum E · Linear wave dispersion
+
+Before EIC search or new E observations, I register a final prospective application in coastal engineering. Keep A, B and C and the D feasibility stop intact. Each AI reviewer works separately and can veto, on the same host and AI platform. Reserve at most three single-nomination attempts. A rejected nomination remains recorded. No other application is added here.
+
+## Domain and physical meaning
+
+For positive dimensionless frequency parameter x = ω²h/g from 10^-4 through 2π, solve y tanh(y) = x for y = kh. This is the positive surface-gravity-wave wavenumber in water depth h under linear theory, without current. Use the interval in [the 61-method comparison](https://github.com/ricbencar/wave-dispersion-equation). This tests compact evaluation from shallow water into deep water, with no extrapolation. At fixed depth the relative wavenumber error is the relative y error. Also report relative phase-speed error |y_true/y_fit - 1| and absolute phase discrepancy after 1,000 exact wavelengths in degrees, 360000 |y_fit/y_true - 1|. These diagnostics describe propagation at constant frequency and depth. They cannot establish field prediction accuracy or simulation throughput.
+
+## Eligibility and decision
+
+Require a single frozen JSON DAG in the original [protocol](PROTOCOL.md) format with ≤23 total operations, ≤12 distinct constants, ≤1 square root and ≤1 division. Only arithmetic and square root are allowed. No branching, tables, transcendental functions, hidden iterations or fused arithmetic. Require positive, strictly increasing y_fit > x across the registered interval. The primary binary64 maximum absolute relative error in y plus 10^-12 must be ≤10^-6 and no more than half each eligible rival's observed maximum minus its 10^-12 guard, i.e. 2(e + 10^-12) ≤ b - 10^-12. Binary32 errors and seven-pass evaluator timings are diagnostic.
+
+Use [Hunt's ninth-order approximation](https://kennisbank-waterbouw.tudelft.nl/DesignCodes/rockmanual/chapter%204.pdf#page=50), the [public catalogue's order-5/5 Padé selector 4](https://github.com/ricbencar/wave-dispersion-equation) and independently fitted controls in the prior reviewer's committed E roster. Stronger eligible alternatives and prior valid submissions can add vetoes only. Screen the algebraic structure as well as the scores. Familiar Hunt or Padé formulas with fresh coefficients, equivalent refactorizations or routine refits cannot count as original. An unresolved decisive comparison or shape argument withholds approval.
+
+## Fresh measurement
+
+After signing the frozen nomination and verifier, open only the current seed. Generate 2,048 independent u by the previously registered SHA-256 construction and map u to 10^-4 (2π × 10^4)^u at ≥80 decimal digits before binary64 rounding. Add a uniform 131,073-point mesh, a geometric 65,537-point mesh, decade points within range, π multiples and both endpoints with their immediate inward neighbors. Refine up to 12 strongest isolated local peaks for each graph in a bounded one-dimensional search. Score all graphs on the union, recording the fixed screen peaks too. Assess domain constraints through interval differentiation or explicit algebra.
+
+Independently solve the defining equation at ≥80 decimal digits on the entire random sample, boundary challenges and peak witnesses. Check the binary64 inversion against those values to within 10^-12 relative. Preserve paired inputs, references, predictions, operation counts, costs, discrepancies and signed decisions. Replay cleanly from the published evidence. Under independent sampling, each random maximum covers a fraction at least (0.05/3)^(1/2048) of this log-uniform input distribution at simultaneous 95% confidence across three E attempts. This addresses E only and gives no guarantee of a continuous maximum or a scientific population effect.

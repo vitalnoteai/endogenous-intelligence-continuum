@@ -1,0 +1,33 @@
+{
+  "payload": {
+    "examiner": "replication_lab",
+    "files": {
+      "D-registration.json": "c8a7e60ebaf1ed24850d45110fea75d2c36e0b721d458ecd03f17e094fbefbbc",
+      "D_feasibility.py": "7b3473bb2aeb7f62bfa5dcb8549049a0e4419dd22330972ed98d8ea927d0bac2",
+      "verify.py": "450ca812f7ff468ea654d0a2d97d328ba0de295620d0a4fdfeea6d44f246feaa"
+    },
+    "finding": "The deployed Barry control has an observed relative maximum below 3e-12 on an offset public grid. For a nonnegative candidate error e and rival maximum b the registered rule requires 2(e+1e-12)<=b-1e-12. Thus b must be at least 3e-12 even for a perfect candidate. The control screen leaves no apparent headroom.",
+    "nominations": 0,
+    "opened_draws": 0,
+    "public_screen": {
+      "challenger_operations": 18,
+      "checked_at_peak": 2.6255872123870708e-12,
+      "distinct_constants": 3,
+      "divisions": 3,
+      "necessary_minimum_rival_max": 3e-12,
+      "observations": 41471,
+      "screen_argmax": 0.28692889648422953,
+      "screen_leaves_no_headroom": true,
+      "screen_max": 2.6256774532384952e-12,
+      "unary_calls": 3
+    },
+    "qualification": "The finite screen is a feasibility diagnostic, not an upper bound on continuous error. Its domain and parameters are fixed for replay. No official hypothesis, draw or claim arose. Retain this stop along with the unsuccessful studies.",
+    "source": "https://raw.githubusercontent.com/CSHS-CWRA/RavenHydroFramework/master/src/CommonFunctions.cpp#L1656-L1666",
+    "stage": "feasibility",
+    "task": "D",
+    "utc": "2026-12-21T00:59:56.105395+00:00",
+    "verdict": "feasibility_stop"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "97ff3e3fe4dc86dc40a550264d8b0ae6f18d52a16e7a65bfce9471f760e51f6f518b0c49f2af73bed5f56daedb90472771dbe2cc315984c413e9d384105f9d0d"
+}
