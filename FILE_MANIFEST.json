@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3397,
+  "file_count": 3403,
   "files": [
     {
       "path": ".gitattributes",
@@ -5539,6 +5539,26 @@
       "bytes": 1707
     },
     {
+      "path": "07_Workspace/bridge/continuum/self_repair/__init__.py",
+      "sha256": "c2df06d50a693655b1c6ed779cef1a53fec51451caeb1f08a4b1b41d5641fbc0",
+      "bytes": 84
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/self_repair/language.py",
+      "sha256": "a50f0a618c6485acd7c79d18c9a9b47ef173d967ad79e817360b123a12ceb2ba",
+      "bytes": 2796
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/self_repair/practice.py",
+      "sha256": "062201b329e17d25c5b4cdbc19396d8c4b52ea87356d27083f3aa5f6da324a42",
+      "bytes": 4078
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/self_repair/search.py",
+      "sha256": "81de6c3c1272b251abb62f3b3e6f39dadee9bd5102d1b93ca53030d2817da055",
+      "bytes": 5904
+    },
+    {
       "path": "07_Workspace/bridge/continuum/series.py",
       "sha256": "9f3b15a53a4bd27728f42c22a8eddab1ac255636ae8f9c399ab81105206d11d9",
       "bytes": 2959
@@ -7662,6 +7682,16 @@
       "path": "07_Workspace/verification/p11/beta/registration0/verify.py",
       "sha256": "f7e8df1046db943d63bb9ab928c05969df981b4b3bd87f926d2a2860a2c9c9d3",
       "bytes": 1631
+    },
+    {
+      "path": "07_Workspace/verification/p11/practice.json",
+      "sha256": "d00bb975a7c27ce9564fb207c0e983bcd8facaee7a8f24fff734212dfd2f5d4e",
+      "bytes": 113
+    },
+    {
+      "path": "07_Workspace/verification/p11/train.py",
+      "sha256": "1f911fa84527ed5598298d749737f561176d11f392538df7afcb7008ce62d408",
+      "bytes": 1017
     },
     {
       "path": "07_Workspace/verification/p2/.gitattributes",
