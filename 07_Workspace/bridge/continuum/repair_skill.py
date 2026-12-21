@@ -19,9 +19,11 @@ class Investigation(Project):
                             description="Leave blank to inspect the P11 comparison. Or provide JSON with train, "
                                         "test and an optional draft. Each training row ends in the measured output.",
                             json_schema_extra={"accept":".json"})
-    strategy: Literal["recovery","single","original","wide"]=Field("recovery",title="Local search",
-                     description="Use the new recovery procedure, its single-pass predecessor, "
-                                 "the original search or a wider control. This affects new observations only.")
+    strategy: Literal["recovery","single","original","wide","breadth","portfolio"]=Field(
+                     "recovery",title="Local search",
+                     description="Recovery tries three short searches. Portfolio uses learned priorities for "
+                     "intermediate steps. Breadth uses the same limits with the earlier ranking. "
+                     "Single, original and wide are earlier controls. Applies only to new observations.")
 
 
 def investigate(text,strategy):
@@ -41,7 +43,13 @@ def investigate(text,strategy):
         need(type(draft) is dict and set(draft)=={"program","predictions"},"Use program and predictions for the draft.")
     learnt=json.loads((FOLDER/"policy.json").read_bytes())
     recovery=json.loads((FOLDER/"recovery.json").read_bytes())
-    if strategy=="wide":
+    if strategy in ("breadth","portfolio"):
+        from .self_repair.subgoals import infer
+        subgoals=json.loads((FOLDER/"subgoals.json").read_bytes())
+        rules=subgoals["active"] if strategy=="portfolio" else [subgoals["incumbent"]]
+        local,trace=infer(data,rules)
+        work=[trace]
+    elif strategy=="wide":
         local,trace=solve(data,learnt["active"],width=19,rounds=3,branches=False)
         work=[dict(rule=learnt["active"],visits=trace["expanded"],fit=local is not None)]
     else:

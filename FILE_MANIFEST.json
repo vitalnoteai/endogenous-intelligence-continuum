@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3547,
+  "file_count": 3564,
   "files": [
     {
       "path": ".gitattributes",
@@ -5535,8 +5535,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/repair_skill.py",
-      "sha256": "1ff9493189039272654559f4cf3f9c072c17aec412a7b65b80359623e58a02c7",
-      "bytes": 4327
+      "sha256": "33633b3a28145e786698a09345bc5ec570c25682c62ba5e6ea3bfc0ae56e73fe",
+      "bytes": 4785
     },
     {
       "path": "07_Workspace/bridge/continuum/representations.py",
@@ -5557,6 +5557,11 @@
       "path": "07_Workspace/bridge/continuum/self_repair/fallback.py",
       "sha256": "75028647c7ad0420f07c5ea45beeffb9bb01bcfed7bac0d224d133d052131bbe",
       "bytes": 4419
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/self_repair/guard.py",
+      "sha256": "9b79121f8f3f251bb35b295864a917b5b97782f5cc888b3a2a6e9a12dea242a9",
+      "bytes": 4555
     },
     {
       "path": "07_Workspace/bridge/continuum/self_repair/language.py",
@@ -5850,8 +5855,8 @@
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "dcc3d73c00ab13233c9ddd2c22da793e1f93c4217df055a8e7ac465334917137",
-      "bytes": 9264
+      "sha256": "39fbc61527dc3c6aa6b9ea43812474130951c97e46af21b6ab9cf39f98b69ce7",
+      "bytes": 9806
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",
@@ -7629,6 +7634,11 @@
       "bytes": 2791
     },
     {
+      "path": "07_Workspace/verification/p11/GUARD.md",
+      "sha256": "85f1aa919acf48ccabf1c250aacbbd546c9cad54fbf5b6abe5873aca8f75c1d1",
+      "bytes": 1946
+    },
+    {
       "path": "07_Workspace/verification/p11/RECOVERY.md",
       "sha256": "fdcc91a21adc37641d7eb8013c4f411db44da18001dab45d812985485c5e033f",
       "bytes": 3420
@@ -8274,6 +8284,21 @@
       "bytes": 3361
     },
     {
+      "path": "07_Workspace/verification/p11/guard.py",
+      "sha256": "d601966c9ead0685e483b1bbff0d39b8e918cb3e5d951b7e3897374815f31890",
+      "bytes": 1412
+    },
+    {
+      "path": "07_Workspace/verification/p11/guard_proposal.json",
+      "sha256": "edcf3df4e8ef9b2fb18d98ae627d4e658a4b985bcbbe743c822708e21d1d9ee5",
+      "bytes": 6771
+    },
+    {
+      "path": "07_Workspace/verification/p11/guard_seed.json",
+      "sha256": "1727070c5e923104001633ba0cce3b17e8ea78b9d0d0dba5d71f20024673b673",
+      "bytes": 91
+    },
+    {
       "path": "07_Workspace/verification/p11/policy.json",
       "sha256": "00fcb6b8bad25a00fffe8a01b0c8686b6577e4b1278512fb43fb8c551b8252e4",
       "bytes": 27331
@@ -8305,8 +8330,8 @@
     },
     {
       "path": "07_Workspace/verification/p11/report.py",
-      "sha256": "a8b04cce91ad48d6fad409fa4c383c95e730435d91eaf62b9b9d7857d3548191",
-      "bytes": 1364
+      "sha256": "a75bba8e024e3e73abc55b20738eb570aea598519fb8627e723f6e610d1a76a1",
+      "bytes": 5757
     },
     {
       "path": "07_Workspace/verification/p11/runs/A/answers.json",
@@ -8377,6 +8402,66 @@
       "path": "07_Workspace/verification/p11/runs/B/structured.json",
       "sha256": "e24a8abe2ad165dadefc073b69e0b7bf8c7aaaf58c4f25b5fd262fc0c9bd3fce",
       "bytes": 42798
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraA/answers.json",
+      "sha256": "78bb31b135fa9a68be807ae885ec4054a86780620de69cfdbb355023d731af51",
+      "bytes": 964
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraA/labels.json",
+      "sha256": "e78333b30a3c3b34f5994acbd51622db8964482403136c2c261b79c805b6767e",
+      "bytes": 93
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraA/questions.json",
+      "sha256": "c5a23b35a56175a71c2c97b871f57207267b9bcfa5f37c1fb18434f96e604eb5",
+      "bytes": 6169
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraA/results.json",
+      "sha256": "df5a76bf75592a688fae01a4e2eb91382b2a052b5a620d9e433dc5cba8266b6a",
+      "bytes": 4054
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraA/seal.json",
+      "sha256": "cc035a536762106c38a29e6524f9802f90c8496b358f19932de83e53f68e421b",
+      "bytes": 487
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraB/answers.json",
+      "sha256": "70932753a208c86bb116842752fa9a7861d8c8b73030ecd4cb6b350336fde747",
+      "bytes": 962
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraB/labels.json",
+      "sha256": "f3e683c332f496505757b77a0411034a6765b7a3082f3c5f13640b79ea0c4d32",
+      "bytes": 93
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraB/questions.json",
+      "sha256": "d31b444390c1a28d7e8113f8966bc55bde7559274768a88729de113df4f400b2",
+      "bytes": 6400
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraB/results.json",
+      "sha256": "ca408f4a224bae0d673a7b6a1a6579de792306bc87f22e41ff15bb8aa2ba0f79",
+      "bytes": 4092
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/extraB/seal.json",
+      "sha256": "ab068a5be949e8af740958356873f3405e16019b5a52d695f51aab3c33e9e0dc",
+      "bytes": 487
+    },
+    {
+      "path": "07_Workspace/verification/p11/score.py",
+      "sha256": "296342dcd23bebb549d1199dd1fb59da4af3c5e89588175b057bfeae160b32be",
+      "bytes": 5151
+    },
+    {
+      "path": "07_Workspace/verification/p11/scores.json",
+      "sha256": "dccc8458fd68727a0ee327e2c473708dd6974929edac501854f95ceef797995c",
+      "bytes": 135539
     },
     {
       "path": "07_Workspace/verification/p11/sessions.py",

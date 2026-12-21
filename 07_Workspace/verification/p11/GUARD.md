@@ -1,0 +1,9 @@
+# Recovery after a missed answer
+
+The [local follow-up](FOLLOWUP.md) had a regression. EIC's new search solved more problems in one reviewer's suite but lost a problem in the other. Both the new and the earlier rankings sometimes failed on cases where the other one worked. The original verdict and all three follow-up scores stay fixed.
+
+The engineer added a rule to protect the answers found by the earlier ranking in the wider engine. Keep any answer it finds and allow one second search after abstention. Protecting that answer also preserves misleading fits. This deliberately trades more work and possible new incorrect predictions for more complete answers. No submitted program, goal, grader, domain number or reviewer case is used to design a strategy.
+
+The [learner](../../bridge/continuum/self_repair/guard.py) retires the full batch of 96 self-generated tasks. It diagnoses misleading fits separately from unanswered cases. It tests stopping, trying the original closeness rule, trying the learned portfolio and trying the leaders from its three training generations. Choose the most fully correct programs on the query rows, breaking ties by fewer wrong added answers and then fewer operations. Preserve the learned state and a fresh seed before confirmation.
+
+On 128 new practice tasks, compare stopping with one extra closeness search and the chosen second step. All use the same first search. Both second searches use the same width of 56 and six rounds, with at most 80 branch pairs each. Count all actual work. Retain the chosen method as a separate option only if it beats both controls in completed queries, preserves all initial successes and adds at most as many incorrect fits as the closeness retry. Otherwise use the earlier ranking alone. Always publish the comparison with both controls, including losses. No automatic replacement of the workspace default. This follow-up tests recovery only in the practice generator.
