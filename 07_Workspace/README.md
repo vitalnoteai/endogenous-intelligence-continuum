@@ -1,6 +1,6 @@
 # EIC workspace · 01 Vector Cut
 
-**[Solve a written project](verification/p9/WORKSPACE.md)** takes a short English brief and a set of named files. Attach CSV data, supporting text, arrow diagrams or numeric specifications. Download the checked CSV, review the interpretation or revise a saved project. The [input guide](verification/p9/INPUT.md) describes what EIC can read.
+**[Solve a written project](verification/p9/WORKSPACE.md)** takes a short English brief and a set of named files. Attach CSV data, supporting text, arrow diagrams or numeric specifications. Download the checked CSV, review the interpretation or revise a saved project. The [input guide](verification/p9/INPUT.md) describes what EIC can read. [Five examples](verification/p9/RESULTS.md#what-eic-delivered) show real submissions from the offline exam.
 
 **[Test a service plan](verification/p8/WORKSPACE.md)** reopens a reviewed job in any of the 30 offline domains. Inspect the six decisions, see which controls EIC learned to measure, generate a fresh job or teach it a new installation. [Compare all three campaigns](verification/p8/MATRIX.md) and [see where preparation costs outweigh the savings](verification/p8/RESULTS.md).
 

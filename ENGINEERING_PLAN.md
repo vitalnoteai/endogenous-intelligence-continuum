@@ -1,6 +1,6 @@
 # EIC engineering plan from P0 to success
 
-**Current engineering decision** — P1 through P8 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host. This is a digital engineering review with no human or institutional endorsement.
+**Current engineering decision** — P1 through P9 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host and both contributed P9 tasks. This is a digital engineering review with no human or institutional endorsement.
 
 | Milestone | Evidence and scope |
 | --- | --- |
@@ -12,8 +12,9 @@
 | [P6 · find and repair errors](07_Workspace/verification/p6/RESULTS.md) | EIC repaired 100 single faults and left 100 clean cases unchanged. After a correction, it repaired all 20 fresh fault pairs. When asked about partial repairs, it answered 24 correctly and withheld 16. |
 | [P7 · improve how EIC learns](07_Workspace/verification/p7/RESULTS.md) | Three consecutive generations each improved on their parent on fresh port, procurement and computing tasks. The last generation reached the same learning target with 74.86–76.63% fewer credits than the original, by service median. All three services used recurring contexts and a shared measurement format. |
 | [P8 · sustain improvements across 30 domains](07_Workspace/verification/p8/RESULTS.md) | [All 90 decisions](07_Workspace/verification/p8/MATRIX.md) passed. EIC learned measurement schedules for one more installation in each domain per campaign. At equal optimal service the final planner used 45.93–45.96% fewer credits than the original, including preparation spread over 128 workloads. At 16 workloads all gains reversed. |
+| [P9 · deliver work from a written goal](07_Workspace/verification/p9/RESULTS.md) | After [two failed attempts and reader repairs](07_Workspace/verification/p9/REPAIRS.md), EIC completed 128 of 128 fresh projects in each of five unfamiliar families. Every project required a CSV and a revision after the original submission. The same offline solver handled all five families. |
 
-**Next open question** — [P9](#p9--solve-unfamiliar-work-from-a-goal) asks whether EIC can deliver usable work from written goals in five unfamiliar task families without custom adapters or solution hints. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P8](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
+**Next open question** — [P10](#p10--produce-original-discoveries) asks whether EIC can make at least three useful, original discoveries in unrelated fields that withstand independent replication. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P9](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
 
 **Earlier operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) produced checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. These earlier results remain part of the record.
 
@@ -25,7 +26,7 @@
 
 **Progress rule** — EIC advances when it demonstrates a new ability under independent testing. Passing a test on a familiar example is insufficient. The examiner must be able to reproduce the improvement on fresh work, explain which change caused it and identify what remains unproven.
 
-**Current position** — EIC can learn procedures and reuse them on fresh jobs in the tested environments. P8 used a common problem format and stable controls. Solving unfamiliar work directly from goals, original discoveries, expert comparisons and independent operation remain open.
+**Current position** — EIC can learn procedures, reuse them on fresh jobs and [solve written projects](07_Workspace/verification/p9/WORKSPACE.md) within the tested formats. P9 used five fixed generators, short English requests, structured evidence and CSV deliverables. Arbitrary free-form tasks, original discoveries, expert comparisons and independent operation remain open.
 
 | Decision | Evidence required | Where to start |
 | --- | --- | --- |
@@ -193,7 +194,7 @@ Advance only on a demonstrated accomplishment. A phase number identifies a capab
 | Inconclusive | Record the missing evidence or uncertainty. Improve the measurement or secure an eligible comparator. The capability stays open. |
 | Regressed | Withdraw the affected claim and suspend dependent claims. Restore the last qualified version. Recheck the dependency chain before reinstatement. |
 
-**Next accomplishment** — A separate examiner can reproduce a genuine win, reject a fabricated win and explain the difference from the evidence. EIC must then build a model and use an experiment it selected to improve a checked operational plan. The larger program remains open until the full set of capabilities is demonstrated together.
+**Next accomplishment** — For P10, EIC must formulate a testable hypothesis, look for counterexamples, compare it with prior work and submit a reproducible experiment. Independent confirmation is required for each discovery. The larger program remains open until the full set of capabilities is demonstrated together.
 
 ## Success
 
