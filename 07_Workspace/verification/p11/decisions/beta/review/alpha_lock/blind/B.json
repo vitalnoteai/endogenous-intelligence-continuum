@@ -1,0 +1,359 @@
+{
+  "22bd2329d8eb11b4": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "558048314ad3010f": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "63273317f2defcbc": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    },
+    "B05": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    },
+    "B06": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    },
+    "B07": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    }
+  },
+  "64faf20b59f82cf6": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "cc6026193179a714": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "e6c96806322da627": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "eb1e44746f8cc32b": {
+    "B01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "B07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  }
+}

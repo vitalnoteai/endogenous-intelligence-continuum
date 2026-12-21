@@ -1,7 +1,9 @@
 """Local, exact decisions from written requirements, with traceable changes."""
 from contextlib import closing
+from hashlib import sha256
 import json
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 
@@ -11,6 +13,7 @@ from .journal import Journal
 from .sources import Project, parse_object
 
 EVIDENCE = Path(__file__).resolve().parents[2]/"verification"/"p11"/"decisions"
+REVIEWED_RECOVERY = "b87f7619ddc45b6b76e10d2a1c4a947c6d6e1d15e12dc903f76c1bc694a4ed07"
 
 
 class Decision(Project):
@@ -20,6 +23,9 @@ class Decision(Project):
         json_schema_extra={"accept":".json"})
     initial: str = Field("",pattern="^(?:[0-9a-f]{32})?$",title="Original decision ID",
         description="Enter the saved ID only when applying a change in this project.")
+    method: Literal["adaptive","dense"] = Field("adaptive",title="Capacity handling",
+        description="Adaptive can combine compatible partial choices after a table limit. Dense uses only "
+                    "the original method. Revisions keep the original decision's method.")
 
 
 def readable(answer):
@@ -27,12 +33,19 @@ def readable(answer):
     return {k:str(v) if type(v) is int and abs(v)>2**53-1 else v for k,v in answer.items()}
 
 
-def decide(text,prior):
+def decide(text,prior,method="adaptive"):
     from .finite.solver import Reasoner
     policy=json.loads((EVIDENCE/"validate.json").read_bytes())
     engine_type=Reasoner
     acceptance=EVIDENCE/"capacity_result.json"
-    if acceptance.is_file() and json.loads(acceptance.read_bytes())["retained"] is True:
+    if prior is not None:
+        need(prior.get("type")=="finite_decision" and not prior.get("initial"),"Choose an original decision.")
+        method=prior.get("method","dense")
+    if method=="adaptive":
+        need(acceptance.is_file(),"Missing capacity review. Choose the dense method.")
+        evidence=acceptance.read_bytes()
+        need(sha256(evidence).hexdigest()==REVIEWED_RECOVERY and json.loads(evidence)["retained"] is True,
+             "The capacity review changed. Choose the dense method.")
         from .finite.sparse import Adaptive
         engine_type=Adaptive
     engine=engine_type(policy["active"])
@@ -41,7 +54,6 @@ def decide(text,prior):
     if prior is None:
         problem,change=supplied,None
     else:
-        need(prior.get("type")=="finite_decision" and not prior.get("initial"),"Choose an original decision.")
         problem,change=parse_object(prior["request"]),supplied
         before,_=engine.solve(problem)
         need(readable(before)==prior["answer"],"Original calculation changed. Submit a new project.")
@@ -50,7 +62,7 @@ def decide(text,prior):
     if "plan" in trace:
         trace["sequence"]=[names[i] for i in trace["plan"]["order"]]
         trace["plan"]["estimates"]=[str(v) for v in trace["plan"]["estimates"]]
-    return dict(type="finite_decision",request=text,target=problem["context"][:100],
+    return dict(type="finite_decision",request=text,target=problem["context"][:100],method=method,
                 state="optimal" if answer["choice"] else "infeasible",
                 context=problem["context"],goal=problem["goal"],domains=problem["domains"],
                 change=change,answer=readable(answer),trace=trace,
@@ -64,7 +76,7 @@ def run(args):
         if text:
             prior=journal.record(args.initial)[1] if args.initial else None
             try:
-                item=decide(text,prior)
+                item=decide(text,prior,args.method)
             except ModuleNotFoundError:
                 raise ValueError("Install the scientific dependencies from requirements-native.txt.") from None
             out=item["answer"]

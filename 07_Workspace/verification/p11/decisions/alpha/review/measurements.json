@@ -1,0 +1,678 @@
+{
+  "by_arm": {
+    "first": {
+      "change": 14,
+      "computed_cells": 0,
+      "elapsed_to_end_s": {
+        "A_change": 87.697737,
+        "A_initial": 89.979547,
+        "B_change": 93.072258,
+        "B_initial": 91.890211
+      },
+      "initial": 14,
+      "not_complete": [],
+      "projects": 14,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    },
+    "learned": {
+      "change": 13,
+      "computed_cells": 31068952,
+      "elapsed_to_end_s": {
+        "A_change": 0.505431,
+        "A_initial": 0.529243,
+        "B_change": 0.527941,
+        "B_initial": 0.495231
+      },
+      "initial": 13,
+      "not_complete": [
+        "A06"
+      ],
+      "projects": 13,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    },
+    "listed": {
+      "change": 4,
+      "computed_cells": 14044542,
+      "elapsed_to_end_s": {
+        "A_change": 0.090339,
+        "A_initial": 0.090347,
+        "B_change": 0.12062,
+        "B_initial": 0.10554
+      },
+      "initial": 4,
+      "not_complete": [
+        "A02",
+        "A03",
+        "A05",
+        "A06",
+        "A07",
+        "B02",
+        "B04",
+        "B05",
+        "B06",
+        "B07"
+      ],
+      "projects": 4,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    },
+    "minfill": {
+      "change": 13,
+      "computed_cells": 31452941,
+      "elapsed_to_end_s": {
+        "A_change": 0.290788,
+        "A_initial": 0.309073,
+        "B_change": 0.318352,
+        "B_initial": 0.310365
+      },
+      "initial": 13,
+      "not_complete": [
+        "A06"
+      ],
+      "projects": 13,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    },
+    "panel": {
+      "change": 14,
+      "computed_cells": 0,
+      "elapsed_to_end_s": {
+        "A_change": 120.460092,
+        "A_initial": 177.030068,
+        "B_change": 181.683557,
+        "B_initial": 176.004178
+      },
+      "initial": 14,
+      "not_complete": [],
+      "projects": 14,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    },
+    "reuse": {
+      "change": 13,
+      "computed_cells": 29556184,
+      "elapsed_to_end_s": {
+        "A_change": 0.678053,
+        "A_initial": 0.724917,
+        "B_change": 0.692536,
+        "B_initial": 0.670277
+      },
+      "initial": 13,
+      "not_complete": [
+        "A06"
+      ],
+      "projects": 13,
+      "reuse_cells": 1512768,
+      "reuse_tables": 56
+    },
+    "second": {
+      "change": 14,
+      "computed_cells": 0,
+      "elapsed_to_end_s": {
+        "A_change": 94.095254,
+        "A_initial": 84.264259,
+        "B_change": 64.061211,
+        "B_initial": 53.468065
+      },
+      "initial": 14,
+      "not_complete": [],
+      "projects": 14,
+      "reuse_cells": 0,
+      "reuse_tables": 0
+    }
+  },
+  "comparisons": {
+    "A01_first_cost": {
+      "status": "absent"
+    },
+    "A01_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A01_human_cost": {
+      "status": "absent"
+    },
+    "A01_human_elapsed": {
+      "status": "absent"
+    },
+    "A01_panel_cost": {
+      "status": "absent"
+    },
+    "A01_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A01_second_cost": {
+      "status": "absent"
+    },
+    "A01_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A02_first_cost": {
+      "status": "absent"
+    },
+    "A02_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A02_human_cost": {
+      "status": "absent"
+    },
+    "A02_human_elapsed": {
+      "status": "absent"
+    },
+    "A02_panel_cost": {
+      "status": "absent"
+    },
+    "A02_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A02_second_cost": {
+      "status": "absent"
+    },
+    "A02_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A03_first_cost": {
+      "status": "absent"
+    },
+    "A03_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A03_human_cost": {
+      "status": "absent"
+    },
+    "A03_human_elapsed": {
+      "status": "absent"
+    },
+    "A03_panel_cost": {
+      "status": "absent"
+    },
+    "A03_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A03_second_cost": {
+      "status": "absent"
+    },
+    "A03_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A04_first_cost": {
+      "status": "absent"
+    },
+    "A04_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A04_human_cost": {
+      "status": "absent"
+    },
+    "A04_human_elapsed": {
+      "status": "absent"
+    },
+    "A04_panel_cost": {
+      "status": "absent"
+    },
+    "A04_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A04_second_cost": {
+      "status": "absent"
+    },
+    "A04_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A05_first_cost": {
+      "status": "absent"
+    },
+    "A05_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A05_human_cost": {
+      "status": "absent"
+    },
+    "A05_human_elapsed": {
+      "status": "absent"
+    },
+    "A05_panel_cost": {
+      "status": "absent"
+    },
+    "A05_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A05_second_cost": {
+      "status": "absent"
+    },
+    "A05_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A06_first_cost": {
+      "status": "absent"
+    },
+    "A06_first_elapsed": {
+      "difference": -1,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A06_human_cost": {
+      "status": "absent"
+    },
+    "A06_human_elapsed": {
+      "status": "absent"
+    },
+    "A06_panel_cost": {
+      "status": "absent"
+    },
+    "A06_panel_elapsed": {
+      "difference": -1,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A06_second_cost": {
+      "status": "absent"
+    },
+    "A06_second_elapsed": {
+      "difference": -1,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A07_first_cost": {
+      "status": "absent"
+    },
+    "A07_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A07_human_cost": {
+      "status": "absent"
+    },
+    "A07_human_elapsed": {
+      "status": "absent"
+    },
+    "A07_panel_cost": {
+      "status": "absent"
+    },
+    "A07_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "A07_second_cost": {
+      "status": "absent"
+    },
+    "A07_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B01_first_cost": {
+      "status": "absent"
+    },
+    "B01_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B01_human_cost": {
+      "status": "absent"
+    },
+    "B01_human_elapsed": {
+      "status": "absent"
+    },
+    "B01_panel_cost": {
+      "status": "absent"
+    },
+    "B01_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B01_second_cost": {
+      "status": "absent"
+    },
+    "B01_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B02_first_cost": {
+      "status": "absent"
+    },
+    "B02_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B02_human_cost": {
+      "status": "absent"
+    },
+    "B02_human_elapsed": {
+      "status": "absent"
+    },
+    "B02_panel_cost": {
+      "status": "absent"
+    },
+    "B02_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B02_second_cost": {
+      "status": "absent"
+    },
+    "B02_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B03_first_cost": {
+      "status": "absent"
+    },
+    "B03_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B03_human_cost": {
+      "status": "absent"
+    },
+    "B03_human_elapsed": {
+      "status": "absent"
+    },
+    "B03_panel_cost": {
+      "status": "absent"
+    },
+    "B03_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B03_second_cost": {
+      "status": "absent"
+    },
+    "B03_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B04_first_cost": {
+      "status": "absent"
+    },
+    "B04_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B04_human_cost": {
+      "status": "absent"
+    },
+    "B04_human_elapsed": {
+      "status": "absent"
+    },
+    "B04_panel_cost": {
+      "status": "absent"
+    },
+    "B04_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B04_second_cost": {
+      "status": "absent"
+    },
+    "B04_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B05_first_cost": {
+      "status": "absent"
+    },
+    "B05_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B05_human_cost": {
+      "status": "absent"
+    },
+    "B05_human_elapsed": {
+      "status": "absent"
+    },
+    "B05_panel_cost": {
+      "status": "absent"
+    },
+    "B05_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B05_second_cost": {
+      "status": "absent"
+    },
+    "B05_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B06_first_cost": {
+      "status": "absent"
+    },
+    "B06_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B06_human_cost": {
+      "status": "absent"
+    },
+    "B06_human_elapsed": {
+      "status": "absent"
+    },
+    "B06_panel_cost": {
+      "status": "absent"
+    },
+    "B06_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B06_second_cost": {
+      "status": "absent"
+    },
+    "B06_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B07_first_cost": {
+      "status": "absent"
+    },
+    "B07_first_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B07_human_cost": {
+      "status": "absent"
+    },
+    "B07_human_elapsed": {
+      "status": "absent"
+    },
+    "B07_panel_cost": {
+      "status": "absent"
+    },
+    "B07_panel_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    },
+    "B07_second_cost": {
+      "status": "absent"
+    },
+    "B07_second_elapsed": {
+      "difference": 0,
+      "interval": [
+        -1,
+        1
+      ],
+      "status": "diagnostic"
+    }
+  },
+  "sealed_run_sha256": {
+    "A": "11985a0204597e5e5efc07df064532064c288f408ff37dd9ce236ef095ee8265",
+    "B": "35b3c55932f456dc444baf489575c15a815e093428072e824d8f53f136dca7ba"
+  }
+}

@@ -561,6 +561,7 @@ function followLearning(action, value) {
     el('field-request').focus();
   } else if (action === 'amendDecision') {
     el('field-initial').value=method.run;
+    el('field-method').value=method.method || 'dense';
     el('field-request').placeholder='Supply an object with context and goal. All earlier sentences remain active.';
     el('field-request').required=true;
     el('field-request').focus();

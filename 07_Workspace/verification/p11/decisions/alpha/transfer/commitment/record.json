@@ -1,0 +1,9 @@
+{
+  "authorship": "Drew new parameters with the original programs and a fresh seed bound to the follow-up freeze. Varied update bounds and costs during pre-release validation to avoid repeated update text. No learner run by the reviewer. C08 uses a new nozzle placement and feed-selection problem.",
+  "freeze": "9176dd824da6a38d208e4c721163331904a7c19c",
+  "policy": "Preserve the original A/B scores. C01-C07 are variants of the earlier mechanisms, and C08 is an independent stress item. Fresh observations and weights may leave structural feasible counts unchanged. Stress scores remain distinct.",
+  "registration_sha256": "52a852712259cef0d60b93e8d426380e47d270d10db3baae54a08e1691d75a08",
+  "usage": "Run generate.py then followup.py C initial.json change.json --against reference.json for independent validation. To score, append --answers <blind_path> --write-grades <output_path>.",
+  "utc": "2026-12-21T14:09:47Z",
+  "validation": "Checked each reference by dense aggregation and independent sparse prefix counting, then verified the full witness. The earlier reference witness fails to satisfy or optimize the changed project in each case. The sealed original witness audit and binary stage rule are unchanged."
+}

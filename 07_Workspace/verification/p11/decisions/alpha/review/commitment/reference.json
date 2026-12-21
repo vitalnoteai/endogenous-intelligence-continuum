@@ -1,0 +1,336 @@
+{
+  "A01": {
+    "change": {
+      "best": 48,
+      "choice": {
+        "a": 0,
+        "b": -2,
+        "c": -1,
+        "d": -2,
+        "e": -1,
+        "f": -2,
+        "g": 0,
+        "h": -1,
+        "i": 0,
+        "j": -1,
+        "k": 0,
+        "l": -1,
+        "m": -1,
+        "n": 0,
+        "o": -1,
+        "p": -2,
+        "q": -2,
+        "r": -2,
+        "s": -3,
+        "t": -1
+      },
+      "feasible": 168187098,
+      "optimal": 9
+    },
+    "initial": {
+      "best": 25,
+      "choice": {
+        "a": 1,
+        "b": -2,
+        "c": -1,
+        "d": -2,
+        "e": 0,
+        "f": -1,
+        "g": 0,
+        "h": -1,
+        "i": 0,
+        "j": -2,
+        "k": -2,
+        "l": -2,
+        "m": -1,
+        "n": -1,
+        "o": -2,
+        "p": -3,
+        "q": -2,
+        "r": -2,
+        "s": -3,
+        "t": -2
+      },
+      "feasible": 30583790714,
+      "optimal": 6
+    }
+  },
+  "A02": {
+    "change": {
+      "best": 160,
+      "choice": {
+        "high": 8,
+        "low": 8,
+        "p": 3,
+        "pq": 4,
+        "ps": 1,
+        "q": 2,
+        "qr": 3,
+        "qt": -1,
+        "r": 3,
+        "ru": 0,
+        "s": 2,
+        "st": 7,
+        "t": 2,
+        "tu": 4,
+        "u": 4
+      },
+      "feasible": 18102,
+      "optimal": 1
+    },
+    "initial": {
+      "best": 153,
+      "choice": {
+        "high": 8,
+        "low": 8,
+        "p": 3,
+        "pq": 5,
+        "ps": 0,
+        "q": 2,
+        "qr": 3,
+        "qt": 0,
+        "r": 2,
+        "ru": 1,
+        "s": 3,
+        "st": 5,
+        "t": 2,
+        "tu": 3,
+        "u": 4
+      },
+      "feasible": 89981,
+      "optimal": 2
+    }
+  },
+  "A03": {
+    "change": {
+      "best": 17,
+      "choice": {
+        "bind": 4,
+        "cast": 1,
+        "clay": 0,
+        "cut": 5,
+        "draw": 2,
+        "dye": 1,
+        "foil": 5,
+        "fold": 0,
+        "frame": 4,
+        "ink": 3,
+        "knit": 2,
+        "paper": 2,
+        "print": 5,
+        "stitch": 3,
+        "weave": 1
+      },
+      "feasible": 504943,
+      "optimal": 1
+    },
+    "initial": {
+      "best": 16,
+      "choice": {
+        "bind": 4,
+        "cast": 1,
+        "clay": 0,
+        "cut": 5,
+        "draw": 2,
+        "dye": 1,
+        "foil": 5,
+        "fold": 0,
+        "frame": 3,
+        "ink": 3,
+        "knit": 2,
+        "paper": 2,
+        "print": 5,
+        "stitch": 3,
+        "weave": 1
+      },
+      "feasible": 3342662,
+      "optimal": 1
+    }
+  },
+  "A04": {
+    "change": {
+      "best": 42,
+      "choice": {
+        "a": 5,
+        "b": 0,
+        "c": 7,
+        "d": 3,
+        "e": 4,
+        "f": 0,
+        "g": 2,
+        "h": 8,
+        "i": 4,
+        "j": 0,
+        "k": 7,
+        "l": 2,
+        "m": 6
+      },
+      "feasible": 36195,
+      "optimal": 1
+    },
+    "initial": {
+      "best": 29,
+      "choice": {
+        "a": 5,
+        "b": 1,
+        "c": 8,
+        "d": 0,
+        "e": 4,
+        "f": 2,
+        "g": 1,
+        "h": 8,
+        "i": 4,
+        "j": 2,
+        "k": 7,
+        "l": 0,
+        "m": 6
+      },
+      "feasible": 260600,
+      "optimal": 3
+    }
+  },
+  "A05": {
+    "change": {
+      "best": 9,
+      "choice": {
+        "a": 2,
+        "b": 3,
+        "c": 1,
+        "d": 0,
+        "e": 1,
+        "f": 1,
+        "g": 1,
+        "h": 2,
+        "i": 1,
+        "j": 0,
+        "k": 2,
+        "l": 2,
+        "m": 0,
+        "n": 2,
+        "o": 1,
+        "p": 2
+      },
+      "feasible": 1511,
+      "optimal": 8
+    },
+    "initial": {
+      "best": 5,
+      "choice": {
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "d": 2,
+        "e": 1,
+        "f": 2,
+        "g": 1,
+        "h": 1,
+        "i": 1,
+        "j": 2,
+        "k": 1,
+        "l": 1,
+        "m": 1,
+        "n": 1,
+        "o": 1,
+        "p": 2
+      },
+      "feasible": 6736,
+      "optimal": 3
+    }
+  },
+  "A06": {
+    "change": {
+      "best": 30,
+      "choice": {
+        "ab": 3,
+        "ak": 2,
+        "bb": 2,
+        "bk": 2,
+        "cb": 4,
+        "ck": 1,
+        "db": 1,
+        "dk": 2,
+        "eb": 0,
+        "ek": 4,
+        "fb": 4,
+        "fk": 4,
+        "gb": 1,
+        "gk": 1,
+        "hb": 0,
+        "hk": 4
+      },
+      "feasible": 449,
+      "optimal": 1
+    },
+    "initial": {
+      "best": 33,
+      "choice": {
+        "ab": 3,
+        "ak": 2,
+        "bb": 2,
+        "bk": 2,
+        "cb": 2,
+        "ck": 2,
+        "db": 1,
+        "dk": 2,
+        "eb": 1,
+        "ek": 1,
+        "fb": 3,
+        "fk": 1,
+        "gb": 3,
+        "gk": 3,
+        "hb": 0,
+        "hk": 4
+      },
+      "feasible": 65552,
+      "optimal": 1
+    }
+  },
+  "A07": {
+    "change": {
+      "best": 512,
+      "choice": {
+        "ae": 0,
+        "al": 11,
+        "be": 1,
+        "bl": 9,
+        "ce": 0,
+        "cl": 11,
+        "de": 1,
+        "dl": 10,
+        "ee": 0,
+        "el": 11,
+        "fe": 1,
+        "fl": 10,
+        "ge": 0,
+        "gl": 11,
+        "he": 2,
+        "hl": 10
+      },
+      "feasible": 488991,
+      "optimal": 1
+    },
+    "initial": {
+      "best": 539,
+      "choice": {
+        "ae": 0,
+        "al": 10,
+        "be": 1,
+        "bl": 11,
+        "ce": 0,
+        "cl": 8,
+        "de": 1,
+        "dl": 11,
+        "ee": 1,
+        "el": 11,
+        "fe": 0,
+        "fl": 10,
+        "ge": 1,
+        "gl": 9,
+        "he": 0,
+        "hl": 10
+      },
+      "feasible": 3816598,
+      "optimal": 1
+    }
+  }
+}

@@ -75,6 +75,7 @@ def main(quick):
                             ("subgoals",()),("transfer",("synthetic",)),("guard",("design",)),("guard",("confirm",)),
                             ("consensus",("design",)),("consensus",("confirm",))):
             run(script+".py",*args)
+    run("decisions/replay.py",*(["--quick"] if quick else []))
     print("P11 diagnostic reproduced. P11 remains open.")
 
 

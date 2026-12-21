@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "blind/A.json": "23d2f117f55e8d35bc7dd9a10ed5578bc4cc1af1337a9b67c06b86ca1eaee58d",
+    "blind/B.json": "5410ffc8525ab6b0454cbd4bf4eac79120632fe913dd3581138d57d230a9a5b3",
+    "public.hex": "2f8ea6105339a378ccf70c5bcde1ee8793c63b954b16e539c7dba6ba9d7c1715",
+    "stage-triples.json": "ac973614c8c13f44ee3d0c12dce675e368546e21427c7b519d249c36572b7709",
+    "status.json": "9f3bafa48e31a5bda47c67ac39c51639072c91be1018321c205abd6382ad3212"
+  }
+}

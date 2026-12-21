@@ -18,11 +18,12 @@ def case_binding(folder,commitment,record):
     for stage in ("initial","change"):
         visible=record/(stage+".json")
         matches=[manifest.parent/n for n,d in files.items() if Path(n).name==stage+".json"
+                 and (manifest.parent/n).resolve().is_relative_to(manifest.parent.resolve())
                  and sha(manifest.parent/n)==d]
         need(len(matches)==1,"Missing committed stage "+stage)
         need(encode(read(matches[0]))==visible.read_bytes(),"Prompt content or order differs")
-        if stage=="initial":
-            need(sha(matches[0])==commitment["initial"],"Released task mismatch")
+        if stage in commitment:
+            need(sha(matches[0])==commitment[stage],"Released task mismatch")
 
 
 def check_reports(endorsements):

@@ -1,0 +1,104 @@
+{
+  "836826c77635abf3": {
+    "A01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A06": {
+      "change": false,
+      "change_reason": "missing or malformed answer",
+      "initial": false,
+      "initial_reason": "missing or malformed answer",
+      "pass": false
+    },
+    "A07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  },
+  "988ff370fb308739": {
+    "A01": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A02": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A03": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A04": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A05": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A06": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    },
+    "A07": {
+      "change": true,
+      "change_reason": "pass",
+      "initial": true,
+      "initial_reason": "pass",
+      "pass": true
+    }
+  }
+}

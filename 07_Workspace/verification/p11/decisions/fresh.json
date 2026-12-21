@@ -1,0 +1,14 @@
+{
+  "C": {
+    "reviewer": "alpha",
+    "case_manifest": "0fc2a1ce1ff9ea2bfed273ee40fdd68f570926e48204c2c2eaf815e660e3266a",
+    "initial": "77f41192af074bb2f13f30b81fa187e42bf8afd3d10078d3149bd784a5400997",
+    "change": "8ff124aaf339b559863da0249070a2e21ce72a5f5c277ee350e64f3671eaeae0"
+  },
+  "D": {
+    "reviewer": "beta",
+    "case_manifest": "cf9a9a38cbad86e3cb968c8859a865ae1845f4de3725ba023801d07b69ac52f2",
+    "initial": "1c4121d6a57c5632ea79ae32b949a341b504ad01185c6d4806d02587c2a378ef",
+    "change": "a972a02e91fbb4cad2fde394842c32a150f1f0e395a4e049af2ec48e667a84ee"
+  }
+}

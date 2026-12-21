@@ -1,0 +1,10 @@
+{
+  "capacity_protocol_sha256": "fb91d5ec2274d823f5ad7dae3489ccb32278c5b76a72c3bcefba10910e542946",
+  "criterion": "Allow optional fallback only on recovery of the original refusal, no losses of previously solved cases, an added complete fresh success and no incorrect delivery by the new path. Report both stages, partial abstentions and standalone stress projects separately. The P11 comparison stays fixed.",
+  "freeze": "9176dd824da6a38d208e4c721163331904a7c19c",
+  "plan": "C01-C07 redraw the seven registered generators. C08 is a new placement stress project with dense pair exclusions and restrictive discrete limits. The author validates both stage keys before the runner receives either input list. Do not run the learner locally. Score all four pairs of bundles blind using the original sealed contract. Original A and B regression results are distinct from this local follow-up.",
+  "registered_utc": "2026-12-21T14:08:33Z",
+  "reviewer": "Alpha",
+  "scheme": "As in original Alpha registration, use SHA-256 over seed bytes, vertical bar, ASCII follow-up freeze commit, vertical bar and ASCII project ID. Seed Python random.Random with the digest interpreted as an unsigned big-endian integer.",
+  "seed_sha256": "5fe4bcb0106fee93e59c6f734b8dca4e86ba0bc3e3ec923169085123896d62dc"
+}

@@ -10,7 +10,9 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[P11 remains open](07_Workspace/verification/p11/RESULTS.md)** after two blinded comparisons covering seven areas. Model-assisted EIC, both direct models and their AI panel each completed 28 of 28 assignments. The standalone learner solved two of fourteen structured cases and withheld written work. EIC learned new ways to keep useful intermediate calculations and tested when to withhold uncertain answers. [Inspect the trials or try new observations locally](07_Workspace/verification/p11/WORKSPACE.md).
+**[Standalone EIC completed 13 of 14 two-stage decision projects](07_Workspace/verification/p11/decisions/RESULTS.md)** across seven areas. Both direct models and their panel completed 14. A capacity repair then solved the missed case and all 16 fresh follow-up projects in a separate local test. P11 remains open. [Solve and revise your own decision](07_Workspace/verification/p11/decisions/WORKSPACE.md).
+
+**[The earlier assisted P11 trial](07_Workspace/verification/p11/RESULTS.md)** covered seven areas. Model-assisted EIC, both direct models and their AI panel each completed 28 of 28 assignments. The standalone learner solved two of fourteen structured cases and withheld written work. EIC learned new ways to keep useful intermediate calculations and tested when to withhold uncertain answers. [Inspect the trials or try new observations locally](07_Workspace/verification/p11/WORKSPACE.md).
 
 **[Three P10 numerical discoveries passed independent AI review](07_Workspace/verification/p10/RESULTS.md)** across galaxy photometry, neural-network inference and coastal engineering. EIC searched anonymous measurements and proposed formulas. Both reviewers replicated the gains in double precision. The three formulas share one approximation technique. [Try a formula or supply fresh measurements](07_Workspace/verification/p10/WORKSPACE.md). The record includes two vetoes, one feasibility stop and single-precision regressions.
 

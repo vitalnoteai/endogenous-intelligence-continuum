@@ -29,7 +29,7 @@ Select **Add evidence**. Enter a change without repeating the original data.
 }
 ```
 
-The second result shows the original and revised assignments, the number of options still possible and the new best total. **Original decision** opens the earlier record. A change always starts from the original run in the same project and adds to its requirements. To change the options or remove a requirement, start a new project.
+The second result has 19 feasible choices. Three prints, three studies and two mosaics earn 49. **Original decision** opens the earlier record. A change always starts from the original run in the same project and adds to its requirements. To change the options or remove a requirement, start a new project.
 
 ## What the tool understands
 
@@ -42,3 +42,5 @@ The solution is exact for the stated choices. With zero feasible combinations, t
 EIC converts each sentence into a calculation over just the variables it mentions. It then considers eliminating one choice at a time. It forecasts the table sizes for two calculation orders and chooses the cheaper valid plan. Each resulting row carries the number of feasible alternatives, the best total and its multiplicity. EIC reconstructs a full witness and checks the original sentences directly.
 
 After a change, EIC reuses a partial result only when the variable schema, direction and full dependency tree still match. A saved run stores the request, counts, chosen steps and result. Reopening a decision rebuilds its original working tables before evaluating a change. **Reused** refers only to work in the changed stage. All figures describe this finite problem, with no inference about unexpressed requirements.
+
+**Adaptive** is the default. If a full table is too large, EIC switches to combining compatible partial choices in batches. The original limits still apply to the first method. The [recovery procedure](CAPACITY.md) has its own limits and can also refuse a project. Select **Dense** to run only the original method. Revisions retain their original method. If the reviewed recovery record is missing or changed, the workspace holds the adaptive run.

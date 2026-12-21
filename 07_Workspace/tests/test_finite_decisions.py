@@ -184,6 +184,43 @@ class FiniteDecisions(unittest.TestCase):
         from bridge.continuum.finite_skill import readable
         self.assertEqual(readable(dict(feasible=10**17-1))["feasible"],"99999999999999999")
 
+    def test_capacity_release_needs_fresh_success_and_no_regression(self):
+        from verification.p11.decisions.recovery_audit import review
+        cases=[dict(id=f"{tag}{i:02d}",suite=tag,errors=[],used=[],passes=dict(dense=True,adaptive=True))
+               for tag in "ABCD" for i in range(1,8 if tag in "AB" else 9)]
+        cases[0]["passes"]["dense"]=False
+        self.assertFalse(review(cases)["retained"])
+        cases[-1]["passes"]["dense"]=False
+        self.assertTrue(review(cases)["retained"])
+        cases[1]["passes"]["adaptive"]=False
+        self.assertFalse(review(cases)["retained"])
+        cases[1]["passes"]["adaptive"]=True
+        cases[-1]["errors"]=[["adaptive","change"]]
+        cases[-1]["used"]=["change"]
+        self.assertFalse(review(cases)["retained"])
+        with self.assertRaises(ValueError):
+            review(cases[:-1])
+
+    def test_workspace_replays_refusal_and_verified_recovery(self):
+        from bridge.continuum.finite_skill import decide
+        from bridge.continuum.finite.solver import CapacityError
+        from verification.p11.decisions.common import HERE,read
+        root=HERE/"runs"/"retryA"
+        saved=read(root/"results.json")["adaptive"]
+        initial=json.dumps(read(root/"initial.json")[5])
+        change=json.dumps(read(root/"change.json")[5])
+        with self.assertRaises(CapacityError):
+            decide(initial,None,"dense")
+        recovered=decide(initial,None)
+        self.assertEqual(recovered["trace"]["strategy"],"sparse")
+        self.assertEqual(recovered["answer"],saved["initial"]["A06"]["answer"])
+        revised=decide(change,dict(recovered,run="1"*32),"dense")
+        self.assertEqual(revised["answer"],saved["change"]["A06"]["answer"])
+        self.assertEqual(revised["method"],"adaptive")
+        with patch("bridge.continuum.finite_skill.REVIEWED_RECOVERY","f"*64):
+            with self.assertRaisesRegex(ValueError,"review changed"):
+                decide(initial,None)
+
     def test_sparse_capacity_recovery_and_unrestricted_decline(self):
         from bridge.continuum.finite.sparse import Adaptive
         from bridge.continuum.finite.solver import CapacityError

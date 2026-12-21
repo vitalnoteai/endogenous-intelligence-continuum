@@ -1,0 +1,39 @@
+{
+  "P11_advancement": false,
+  "P11_veto": true,
+  "acceptance": true,
+  "anonymous_grade_manifest": "d9fefbe482e4b5e7694fa21456592b2cfc121fdcc679b873a1cb479d13d6932d",
+  "decision": "Approve the optional automatic capacity recovery in the tested local finite decision language only.",
+  "errors": [],
+  "excluded": [],
+  "freeze": "9176dd824da6a38d208e4c721163331904a7c19c",
+  "gains": [
+    "A06",
+    "C06",
+    "C08",
+    "D08"
+  ],
+  "groups": {
+    "regression": {
+      "adaptive": 14,
+      "dense": 13,
+      "total": 14
+    },
+    "stress": {
+      "adaptive": 2,
+      "dense": 0,
+      "total": 2
+    },
+    "variant": {
+      "adaptive": 14,
+      "dense": 13,
+      "total": 14
+    }
+  },
+  "losses": [],
+  "peer_grade_manifest": "2e877a673370278cff06d72cac435a30da595e91b28a9e08a58cb609796d338b",
+  "replay": "python -B replay.py f70c47d7ce38aa00e50ebe76d903ade17a5f408e155d1fbb4feb0977441e9927",
+  "reviewer": "Alpha",
+  "signed_case_manifest": "0fc2a1ce1ff9ea2bfed273ee40fdd68f570926e48204c2c2eaf815e660e3266a",
+  "utc": "2026-12-21T14:15:27Z"
+}

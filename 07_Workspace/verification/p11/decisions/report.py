@@ -50,6 +50,15 @@ def dashboard():
             description="Each reviewer supplied seven projects. A project counts only if the original decision "
                         "and its revision both passed. EIC used no model drafts. The AI panel combined both "
                         "direct answers in a third session."))
+        if (HERE/"capacity_result.json").exists():
+            repair=read("capacity_result.json")
+            sections.append(dict(title="Separate capacity repair",
+                description="After the scored trial EIC tried joining only compatible choices when a table was "
+                            "too large. Each project required a correct answer before and after a change. "
+                            "The local follow-up did not include new model or human submissions.",
+                rows=[dict(projects=label,original=repair[k]["dense"],repaired=repair[k]["adaptive"],
+                           total=repair[k]["total"]) for k,label in (
+                    ("regression","Reopened cases"),("variants","Fresh variants"),("stress","New stress tests"))]))
         stages=[]
         for tag in "AB":
             for stage in ("initial","change"):

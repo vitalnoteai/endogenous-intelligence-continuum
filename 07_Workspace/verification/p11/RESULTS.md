@@ -1,5 +1,7 @@
 # P11 remains open
 
+**[Later standalone trial and repair](decisions/RESULTS.md)** — EIC subsequently tackled 14 two-stage finite decision projects without a model. This page preserves the separate, earlier assisted trial and its scores.
+
 **EIC tied all three digital comparisons in every area.** [Alpha](alpha/review/README.md) and [Beta](beta/review/DECISION.md) separately graded both suites and agreed on all 196 decisions. Both vetoed advancement. They later agreed on 42 additional decisions about local search. These are judgments on multiple submissions to the same problems.
 
 [Open the workspace guide](WORKSPACE.md) · [Engineering criteria](../../../ENGINEERING_PLAN.md#p11--test-for-broadly-superhuman-performance) · [Registration](REGISTRATION.md) · [Run card](RUN_CARD.md) · [Every outcome and missing comparison](scores.json)

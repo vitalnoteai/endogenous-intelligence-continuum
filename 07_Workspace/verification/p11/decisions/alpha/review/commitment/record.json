@@ -1,0 +1,16 @@
+{
+  "boundaries": "Local AI author in an account shared with the organizer. No candidate runs, learner source, prior reviewer tasks, human recruitment, external tools or competitor feedback were used to set this suite. Read the registered protocol, written contract and published run instructions.",
+  "design": "The seed stream fixes the measurements, weights, hidden observations or preferences per project. The author sets the mechanism, structure and update. Recreate the final tasks from the generator and disclosed seed.",
+  "freeze": "0d3e50df74904a4a9baaf1e9c13414ba6ee86901",
+  "locked_utc": "2026-12-21T13:56:37Z",
+  "pre_release_revisions": [
+    "Corrected a Python keyword collision in the tile names and clarified several contexts.",
+    "Expanded the height map from four to five rows. Reduced the mosaic cell range and tile modulus to keep both independent calculations small enough. Adjusted the mosaic source range and checksum to avoid nearly empty margins.",
+    "A first scratch-buffer update made the new layout infeasible because one overlap group needed eleven words. Replaced it by a different live-range extension to require an actual revised witness.",
+    "All revisions preceded release. Pilot runs used the reviewer references only. No changes to seed, area roster, scoring, registered thresholds or entrant order."
+  ],
+  "registration_manifest_sha256": "cbec4867e959e1b3cb71420a5c661f57423baa2e8454b02bed1aae2ec9c36a36",
+  "reviewer": "Alpha",
+  "usage": "Run author.py and frontier.py and audit.py with Python 3.14 and NumPy in this folder. For a full reference and blind replay use examine.py A initial.json change.json --sealed-reference reference.json --answers <blind_path> --write-grades <new_path>. Use B, its two inputs and omit --sealed-reference for a second suite.",
+  "validation": "Two independent calculations agree on every before/after count, optimum and multiplicity. A scalar check validates every witness. Reversing domain order confirms alternate optima on tied stages. The first recorded optimum for every task fails at least one obligation under the corresponding update. No score is awarded for a correct scalar answer without a valid complete witness."
+}
