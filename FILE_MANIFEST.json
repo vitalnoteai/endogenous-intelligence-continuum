@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3691,
+  "file_count": 3696,
   "files": [
     {
       "path": ".gitattributes",
@@ -5304,6 +5304,11 @@
       "bytes": 6084
     },
     {
+      "path": "07_Workspace/bridge/continuum/finite/solver.py",
+      "sha256": "aaa105ca5a8f9f1910a6d60906bd57648b2bc5ed4873a14d963680328e44e6b1",
+      "bytes": 5850
+    },
+    {
       "path": "07_Workspace/bridge/continuum/gaps.py",
       "sha256": "5215ce07994253337de13ce265e81eb7da01bddd0de73311e4eaabe58fa7105f",
       "bytes": 2526
@@ -5932,6 +5937,11 @@
       "path": "07_Workspace/tests/test_discovery_review.py",
       "sha256": "cc488ceaa8b91c05510f2415624f61f6d775c43180a38e5e4aa736f667f5a964",
       "bytes": 4301
+    },
+    {
+      "path": "07_Workspace/tests/test_finite_decisions.py",
+      "sha256": "d3b17c078d19cebdd35ab8f3714e6d7d37820b45c3a05c0571364efbe823c79d",
+      "bytes": 6005
     },
     {
       "path": "07_Workspace/tests/test_generations.py",
@@ -8829,6 +8839,11 @@
       "bytes": 4869
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/RUN.md",
+      "sha256": "4b3c405a6d5a6af780040a1f33ba6661be87c3386681dc5c535d80f7341d3c20",
+      "bytes": 2545
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/alpha/registration/manifest.json",
       "sha256": "cbec4867e959e1b3cb71420a5c661f57423baa2e8454b02bed1aae2ec9c36a36",
       "bytes": 196
@@ -8892,6 +8907,16 @@
       "path": "07_Workspace/verification/p11/decisions/train.py",
       "sha256": "6643b2f28c1a610538146bf12fb3dfecd320c03eda26aa4e8b462f989efdbdc6",
       "bytes": 1104
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/trial.py",
+      "sha256": "ec9516f1a77cb8a8e4b5defb33e82ce1ca6b2b85369ff8bd78f97694e3c87159",
+      "bytes": 6846
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/validate.json",
+      "sha256": "fc69cde7211f440758140e9d70bc217a595f3088c1fef2771207b72d0643a5ec",
+      "bytes": 63596
     },
     {
       "path": "07_Workspace/verification/p11/evaluation.py",
