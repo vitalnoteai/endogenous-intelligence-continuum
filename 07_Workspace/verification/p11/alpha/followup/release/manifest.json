@@ -1,0 +1,12 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T02:14:35.207940+00:00",
+  "record": "followup/release",
+  "sha256": {
+    "cases-manifest.json": "33b2a5fdbbaa74a17c26b38976a562ccff5478d095ce05c33e8ab08d4ce2c2a6",
+    "cases-signature.hex": "0adda97cda28dad0e1d95ad5c4336e6262692c3aa153089c66ef03ab53807473",
+    "lock-manifest.json": "5ce2479e4cc4da1c0bc69e0a403ecedde26cdbe82962beacd1f5b866f63dc010",
+    "lock-signature.hex": "d3bd58c75b2ecdf15d2f69404516293e7468a07eebadd4db352793b44279db1e",
+    "tasks.json": "da59ca241ec53310a4ca8a4591cd53261ea17bc0438b8c76a8e62baa69251b6b"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Independent anonymous local follow-up grades before role access.",
+  "role": "P11 Beta",
+  "sha256": {
+    "answers.json": "70932753a208c86bb116842752fa9a7861d8c8b73030ecd4cb6b350336fde747",
+    "grades.json": "89209f07f482d1a2cf06d13d47fb95c80ed71adb73598744e7369f48f6ea0b3b",
+    "seal.json": "ab068a5be949e8af740958356873f3405e16019b5a52d695f51aab3c33e9e0dc"
+  },
+  "utc": "2026-12-21T02:16:15+00:00"
+}

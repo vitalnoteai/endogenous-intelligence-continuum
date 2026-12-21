@@ -1,0 +1,13 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T02:14:35.080717+00:00",
+  "record": "followup/cases",
+  "sha256": {
+    "NOTES.md": "b40dd18ed91cced434588af572cf9950a16acb753c73f521cafadeeb4574ea26",
+    "contracts.py": "6eaf3f2c52f30fbf7de70b2cfbd9b2480dc260b358288bba798674036c8d297f",
+    "fresh.py": "43265120314f04f817194c97b4a2e883a986391c315f69b09b0d29b045e5320e",
+    "key.json": "bda15073a07ed3c56fbe0e0a9a2dbf2e1e455e156094db5057e2bf1cec8c6d64",
+    "seed.hex": "60ca5bb40bd67470df65528bd632df1268898760736bd29ba75a08c2ce99be1a",
+    "tasks.json": "da59ca241ec53310a4ca8a4591cd53261ea17bc0438b8c76a8e62baa69251b6b"
+  }
+}

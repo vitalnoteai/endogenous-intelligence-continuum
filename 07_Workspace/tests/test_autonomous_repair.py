@@ -65,14 +65,72 @@ class Thresholds(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(dict(train=[[1,1],[2,2],[3,3],[4,4]],test=[[5]],area=1))
 
+    def test_score_matrix_includes_both_vetoes_and_empty_cells(self):
+        from verification.p11.report import dashboard,read
+        results=read("scores.json")
+        self.assertEqual(dashboard()["state"],"open")
+        self.assertFalse(results["qualified"])
+        self.assertEqual(results["passed"],dict(eic=28,first=28,second=28,panel=28,draft=27,
+                                                local_parent=2,local_learned=2))
+        observed=[c for c in results["comparisons"] if c["lineages"]]
+        self.assertEqual(len(observed),84)
+        self.assertTrue(all(c["difference"]==0 and c["regime"]=="time" for c in observed))
+        self.assertTrue(all(c["simultaneous95"]==[-1.,1.] for c in results["comparisons"]))
+        self.assertEqual([r["id"] for r in results["projects"] if r["changed"]],["B03"])
+        self.assertFalse(any(r["program_changed"] for r in results["projects"]))
+        self.assertFalse(read("transfer_scores.json")["recommend"])
+
 
 @unittest.skipUnless(np is not None,"Use the research environment")
 class LocalStudy(unittest.TestCase):
+    def test_disagreement_or_grade_omission_blocks_reconciliation(self):
+        from verification.p11.score import reconcile
+        left={"opaque":{"p":{"pass":True}}}
+        for right in ({},{"opaque":{}},{"opaque":{"p":{"pass":False}}},{"opaque":{"p":{"pass":1}}}):
+            with self.assertRaises(ValueError):
+                reconcile({"opaque":"model"},["p"],left,right,["model"])
+
+    def test_consensus_fails_closed_on_ties_and_duplicate_programs(self):
+        from bridge.continuum.self_repair.consensus import choose
+        a=dict(program="x0",predictions=[4,3])
+        b=dict(program=["+","x0",0],predictions=[4,3])
+        c=dict(program=4,predictions=[4,4])
+        self.assertEqual(choose([a,b,c],2,2)[0],a)
+        for attempts in ([a,c],[a,a],[None,None],[a,None]):
+            self.assertIsNone(choose(attempts,2,2)[0])
+        self.assertIsNone(choose([a,c],1,1)[0])
+
+    def test_priorities_are_learned_and_do_not_read_goal_or_query_targets(self):
+        from verification.p11.report import read
+        from bridge.continuum.self_repair.subgoals import infer,BRANCH_LIMIT
+        p=read("subgoals.json")
+        self.assertGreater(p["kept"],p["previous"])
+        self.assertTrue(p["lost"])
+        data=dict(train=[[k,j,k*j+2] for k in range(-3,4) for j in (1,2,4)],test=[[7,8]])
+        a,first=infer(data,p["active"])
+        b,second=infer(dict(data,test=[[-2,3]]),p["active"])
+        self.assertEqual(first,second)
+        self.assertEqual(a["program"],b["program"])
+        self.assertEqual(a["predictions"],[58])
+        self.assertEqual(b["predictions"],[-4])
+        self.assertLessEqual(first["branches"],BRANCH_LIMIT)
+
+    def test_guard_rejection_does_not_install_a_failed_policy(self):
+        from verification.p11.report import read
+        from bridge.continuum.self_repair.guard import guarded
+        result=read("guard_result.json")
+        self.assertEqual(result["active"],result["rollback"])
+        self.assertFalse(result["retained"])
+        data=dict(train=[[v,v+2] for v in range(-5,6)],test=[[22]])
+        answer,trace=guarded(data,read("guard_proposal.json")["schedule"])
+        self.assertEqual(answer["predictions"],[24])
+        self.assertEqual(len(trace),1)
+
     def test_reopen_and_switch_search_without_provider(self):
         from bridge.registry import execute
         data=dict(train=[[x,abs(x)] for x in range(-4,5)],test=[[-6],[10]])
         with TemporaryDirectory() as folder,patch.dict(os.environ,EIC_STATE_DIR=folder):
-            for strategy in ("original","single","recovery","wide"):
+            for strategy in ("original","single","recovery","wide","breadth","portfolio"):
                 result=execute("eic.repair",dict(observations=json.dumps(data),strategy=strategy))["result"]["data"]
                 self.assertEqual(result["answer"]["predictions"],[6,10])
                 stored=execute("eic.memory",dict(run=result["run"]))["result"]["data"]

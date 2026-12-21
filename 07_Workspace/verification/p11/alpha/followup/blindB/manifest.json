@@ -1,0 +1,10 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T02:16:08.490083+00:00",
+  "record": "followup/blindB",
+  "sha256": {
+    "answers.json": "70932753a208c86bb116842752fa9a7861d8c8b73030ecd4cb6b350336fde747",
+    "scores.json": "33a34dbe06289a99c1f4b359fe8f8825137288aabaefab40e71497457a8e3b96",
+    "seal.json": "ab068a5be949e8af740958356873f3405e16019b5a52d695f51aab3c33e9e0dc"
+  }
+}

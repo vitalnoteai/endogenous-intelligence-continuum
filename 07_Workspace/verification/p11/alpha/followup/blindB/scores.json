@@ -1,0 +1,338 @@
+{
+  "468737f0dbbe2e05": {
+    "B01": {
+      "checks": {
+        "agreement": true,
+        "predictions": true,
+        "probes": true,
+        "training": true,
+        "unseen": true
+      },
+      "detail": {
+        "agreement": [
+          10,
+          10
+        ],
+        "nodes": 15,
+        "predictions": [
+          10,
+          10
+        ],
+        "probes": [
+          160,
+          160
+        ],
+        "training": [
+          36,
+          36
+        ],
+        "unseen": [
+          10,
+          10
+        ]
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B03": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B04": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B05": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B06": {
+      "checks": {
+        "agreement": true,
+        "predictions": true,
+        "probes": true,
+        "training": true,
+        "unseen": true
+      },
+      "detail": {
+        "agreement": [
+          10,
+          10
+        ],
+        "nodes": 11,
+        "predictions": [
+          10,
+          10
+        ],
+        "probes": [
+          160,
+          160
+        ],
+        "training": [
+          36,
+          36
+        ],
+        "unseen": [
+          10,
+          10
+        ]
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    }
+  },
+  "d766e334adc249c1": {
+    "B01": {
+      "checks": {
+        "agreement": true,
+        "predictions": true,
+        "probes": true,
+        "training": true,
+        "unseen": true
+      },
+      "detail": {
+        "agreement": [
+          10,
+          10
+        ],
+        "nodes": 15,
+        "predictions": [
+          10,
+          10
+        ],
+        "probes": [
+          160,
+          160
+        ],
+        "training": [
+          36,
+          36
+        ],
+        "unseen": [
+          10,
+          10
+        ]
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B02": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B03": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B04": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B05": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B06": {
+      "checks": {
+        "agreement": true,
+        "predictions": true,
+        "probes": true,
+        "training": true,
+        "unseen": true
+      },
+      "detail": {
+        "agreement": [
+          10,
+          10
+        ],
+        "nodes": 16,
+        "predictions": [
+          10,
+          10
+        ],
+        "probes": [
+          160,
+          160
+        ],
+        "training": [
+          36,
+          36
+        ],
+        "unseen": [
+          10,
+          10
+        ]
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    }
+  },
+  "f3d67e8eff31d80f": {
+    "B01": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B02": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B03": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B04": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B05": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    },
+    "B06": {
+      "checks": {
+        "agreement": true,
+        "predictions": true,
+        "probes": true,
+        "training": true,
+        "unseen": true
+      },
+      "detail": {
+        "agreement": [
+          10,
+          10
+        ],
+        "nodes": 17,
+        "predictions": [
+          10,
+          10
+        ],
+        "probes": [
+          160,
+          160
+        ],
+        "training": [
+          36,
+          36
+        ],
+        "unseen": [
+          10,
+          10
+        ]
+      },
+      "failed": [],
+      "pass": true
+    },
+    "B07": {
+      "checks": {
+        "valid": false
+      },
+      "detail": {},
+      "failed": [
+        "missing"
+      ],
+      "pass": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Beta separate post-freeze, pre-draw registration. New entropy, no follow-up solver or learned state inspected.",
+  "role": "P11 Beta",
+  "sha256": {
+    "SPEC.md": "f70b1bb23c80da0d19a1d87f67e73e60ac4ee6b9ce8790f764dd2007bd938c5c",
+    "beta.pub": "415fc79ea3b3505d0540b1291a8e4fd96ce3895e70dfbc8e490b7ff6be1a9e88",
+    "freeze.json": "25e1a58d63199b01fac57bf5b953ce0301d438e7cd153b7f88648cfed479b70c"
+  },
+  "utc": "2026-12-21T02:13:08+00:00"
+}
