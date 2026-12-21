@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3376,
+  "file_count": 3378,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,7 +5025,7 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "ecb4d35d66317ab9d6249e75e47438bc65a8229055cb303faa4328506a27badf",
+      "sha256": "0924cd2bdd635897db255a5afed6c806653d235e2baba5f186f15fe7b85be8f8",
       "bytes": 7146
     },
     {
@@ -5035,8 +5035,8 @@
     },
     {
       "path": "07_Workspace/ENGINEERING_BACKLOG.md",
-      "sha256": "c8d42b44bc1b4575792771131a39d58bbcc771bb54eb2b9340075a6822356aad",
-      "bytes": 22027
+      "sha256": "9105e2ecdd1e13ba53336eaccf3f04cf92edf9f640a36c73320a555c4fcb8c64",
+      "bytes": 22230
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "906ae8de314fd8a6dc56be0f8a7b71d71e688805d456b685f022dd8987ce7311",
-      "bytes": 9525
+      "sha256": "d2578f595a3938cb6fed18d92e0de7d2fb1a71a2fb6cf8521f2952392fe671b3",
+      "bytes": 9808
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -6799,9 +6799,19 @@
       "bytes": 2832
     },
     {
+      "path": "07_Workspace/verification/p10/RESULTS.md",
+      "sha256": "d305ff8af1dce0395a0275d3a1f9d75c47ffd262c67ba550053104bd204c8781",
+      "bytes": 10996
+    },
+    {
       "path": "07_Workspace/verification/p10/WAVES.md",
       "sha256": "a00fdc433274e37677508af106ec21f92443b4ffd91bd83a8c0a98449fe32d4c",
       "bytes": 1237
+    },
+    {
+      "path": "07_Workspace/verification/p10/WORKSPACE.md",
+      "sha256": "a2630aba813f3ea37c2fb184b7761095cd9969bbe140cb1ab1e7e28184341ba3",
+      "bytes": 3333
     },
     {
       "path": "07_Workspace/verification/p10/controls.json",
@@ -16875,13 +16885,13 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "e4ae490116fa20c87ea90696ca1463f2aaebf15d988781b41705f32a4900c9be",
-      "bytes": 30406
+      "sha256": "3c4291db921590424ecdc5c0a38925008c232772266c99f2824c424729527b95",
+      "bytes": 30723
     },
     {
       "path": "README.md",
-      "sha256": "b0a05c972f68dadca0669af86bd2c8e1e0d512de6c6e650a660b93631e2414ce",
-      "bytes": 13370
+      "sha256": "744071bb9309fdf139a114701ab25a7f3deef3acac5dcc5bd13a8d6e0e0fd3be",
+      "bytes": 14019
     }
   ]
 }

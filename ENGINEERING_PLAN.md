@@ -1,6 +1,6 @@
 # EIC engineering plan from P0 to success
 
-**Current engineering decision** — P1 through P9 passed the registered offline tests below. Two owner-designated AI reviewers worked outside the builder's checkout, one controlling fresh cases and one independently grading them. Both had veto authority. They shared a host and both contributed P9 tasks. This is a digital engineering review with no human or institutional endorsement.
+**Current engineering decision** — P1 through P10 passed the scoped offline engineering tests below. Two new AI reviewers outside the P9 panel independently checked the P10 numerical discoveries. Each could veto. They worked separately on the same host and platform. This is a digital engineering review with no human or institutional endorsement.
 
 | Milestone | Evidence and scope |
 | --- | --- |
@@ -13,8 +13,9 @@
 | [P7 · improve how EIC learns](07_Workspace/verification/p7/RESULTS.md) | Three consecutive generations each improved on their parent on fresh port, procurement and computing tasks. The last generation reached the same learning target with 74.86–76.63% fewer credits than the original, by service median. All three services used recurring contexts and a shared measurement format. |
 | [P8 · sustain improvements across 30 domains](07_Workspace/verification/p8/RESULTS.md) | [All 90 decisions](07_Workspace/verification/p8/MATRIX.md) passed. EIC learned measurement schedules for one more installation in each domain per campaign. At equal optimal service the final planner used 45.93–45.96% fewer credits than the original, including preparation spread over 128 workloads. At 16 workloads all gains reversed. |
 | [P9 · deliver work from a written goal](07_Workspace/verification/p9/RESULTS.md) | After [two failed attempts and reader repairs](07_Workspace/verification/p9/REPAIRS.md), EIC completed 128 of 128 fresh projects in each of five unfamiliar families. Every project required a CSV and a revision after the original submission. The same offline solver handled all five families. |
+| [P10 · original numerical results](07_Workspace/verification/p10/RESULTS.md) | The reviewers accepted three compact binary64 approximations in five investigated applications. EIC reduced peak error for galaxy photometry, GELU inference and linear water waves. All three exploit repeated squaring. The [two vetoes and feasibility stop](07_Workspace/verification/p10/RESULTS.md#what-failed) remain visible. |
 
-**Next open question** — [P10](#p10--produce-original-discoveries) asks whether EIC can make at least three useful, original discoveries in unrelated fields that withstand independent replication. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P9](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
+**Next open question** — [P11](#p11--test-for-broadly-superhuman-performance) asks how EIC performs against expert teams and leading systems on independently authored problems under matched time and cost. [Replay P1–P4](07_Workspace/verification/verify_milestones.py), [replay P5–P10](07_Workspace/verification/verify_learning.py) or [open the workspace](07_Workspace/README.md).
 
 **Earlier operating tests** — [Three service pilots](07_Workspace/verification/pilots/README.md) produced checked plans and explicit missing-data and impossibility results. [Three rounds of learning-rule experiments](07_Workspace/verification/pilots/SUCCESSORS.md) failed to demonstrate sustained improvement. These earlier results remain part of the record.
 
@@ -194,7 +195,7 @@ Advance only on a demonstrated accomplishment. A phase number identifies a capab
 | Inconclusive | Record the missing evidence or uncertainty. Improve the measurement or secure an eligible comparator. The capability stays open. |
 | Regressed | Withdraw the affected claim and suspend dependent claims. Restore the last qualified version. Recheck the dependency chain before reinstatement. |
 
-**Next accomplishment** — For P10, EIC must formulate a testable hypothesis, look for counterexamples, compare it with prior work and submit a reproducible experiment. Independent confirmation is required for each discovery. The larger program remains open until the full set of capabilities is demonstrated together.
+**Next accomplishment** — P11 requires independent comparisons to actual expert teams and competing systems. The P10 evidence covers compact numerical formulas within registered budgets. Broad superiority and independent platform operation remain open.
 
 ## Success
 
