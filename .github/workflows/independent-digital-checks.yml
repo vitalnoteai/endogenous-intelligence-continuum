@@ -1,0 +1,116 @@
+name: Independent digital checks
+# Third-party hardware (GitHub-hosted runners) replays the record on three operating
+# systems. Nothing here runs on the author's machine or account sessions.
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  bind-on-windows:
+    # The two byte-level checks were recorded on Windows. Reproduce them here first, then
+    # record platform-neutral bindings so every other machine can verify the same content.
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -q -r 09_Independent_Digital_Checks/requirements.txt
+      - name: Bind P8 compressed receipts to their content
+        run: python -I 09_Independent_Digital_Checks/portability/p8_receipts.py --bind
+      - name: Freeze P10 input observations against the sealed ledger identities
+        run: python -I 09_Independent_Digital_Checks/portability/p10_inputs.py --export
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-bindings
+          path: |
+            09_Independent_Digital_Checks/portability/p8_receipt_binding.json
+            09_Independent_Digital_Checks/portability/frozen_p10_inputs.json.gz
+
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Record the independent runtime
+        run: |
+          uname -a || true
+          python --version
+          git rev-parse HEAD
+      - run: python -m pip install -q -r 09_Independent_Digital_Checks/requirements.txt
+      - name: Release integrity
+        run: python -I 04_Reproduction/verify_release.py
+      - name: Core statistics recalculation
+        run: python -I 04_Reproduction/reproduce_reported_eic_results.py
+      - name: Replication kit tiers 0 and 1
+        run: python -I 08_External_Replication/run_tiers_0_1.py
+      - name: Workspace tests
+        working-directory: 07_Workspace
+        run: python -B -m unittest discover -s tests -p "test_*.py"
+      - name: Replay P1 to P4
+        run: python -IB 07_Workspace/verification/verify_milestones.py
+      - name: Replay P5 to P7, P9 and P11
+        run: python -IB 07_Workspace/verification/verify_learning.py --phases 5 6 7 9 11
+      - name: Replay P8 (portable receipts where bound)
+        run: |
+          python -IB 07_Workspace/verification/frozen_study.py
+          python -IB 07_Workspace/verification/p8/pilot.py
+          python -IB 07_Workspace/verification/p8/replay.py
+          if test -f 09_Independent_Digital_Checks/portability/p8_receipt_binding.json; then
+            python -I 09_Independent_Digital_Checks/portability/p8_receipts.py
+          fi
+          python -IB 07_Workspace/verification/p8/review/verify.py 07_Workspace/verification/p8
+          python -IB 07_Workspace/verification/p8/promotion.py
+          python -IB 07_Workspace/verification/p8/report.py
+      - name: Replay P10 (frozen inputs where bound)
+        run: |
+          if test -f 09_Independent_Digital_Checks/portability/frozen_p10_inputs.json.gz; then
+            python -I 09_Independent_Digital_Checks/portability/p10_inputs.py
+          else
+            python -IB 07_Workspace/verification/p10/replay.py --quick
+          fi
+      - name: Clean-room P11 rival against the sealed references
+        working-directory: 09_Independent_Digital_Checks/p11_rival
+        run: python -I run_rival.py "$RUNNER_TEMP/rival.json"
+      - name: Outside-published answer key
+        working-directory: 09_Independent_Digital_Checks/outside_key
+        run: python -I run_outside.py "$RUNNER_TEMP/outside.json"
+      - name: Open lifecycle mechanism experiment
+        working-directory: 09_Independent_Digital_Checks/lifecycle_mechanism
+        run: python -I experiment.py "$RUNNER_TEMP/mechanism.json"
+      - name: Compare with the committed results
+        run: python -I 09_Independent_Digital_Checks/compare.py "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: replay-${{ matrix.os }}
+          path: ${{ runner.temp }}/*.json
+      - name: Timestamp the results in the public Sigstore transparency log
+        # A signed, publicly logged statement that this workflow on this commit produced
+        # these exact result files at this time. Neither the author nor any AI session holds the key.
+        if: github.event_name == 'push' && matrix.os == 'ubuntu-24.04'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/*.json
