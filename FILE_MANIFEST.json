@@ -19980,8 +19980,8 @@
     },
     {
       "path": "09_Independent_Digital_Checks/README.md",
-      "sha256": "2b5482981f4e6a5b9b4cb3cb3e2f0c1b4a981050c7d3e3d8643ded251c26d3f6",
-      "bytes": 7602
+      "sha256": "a0dd8151fea8b046a64bb4070231703761ef0026349206e183b935181becd2a5",
+      "bytes": 7805
     },
     {
       "path": "09_Independent_Digital_Checks/compare.py",
@@ -20055,8 +20055,8 @@
     },
     {
       "path": "09_Independent_Digital_Checks/portability/p10_inputs.py",
-      "sha256": "ef2c9c53f11e73744eb00791b8324ec4fa578194cd40ce08d4c665f15bd5a556",
-      "bytes": 7072
+      "sha256": "3a8d08a4579eed8e754ac52899e72a50904f86cba91c55d1938d9e1064bf4b72",
+      "bytes": 7587
     },
     {
       "path": "09_Independent_Digital_Checks/portability/p8_receipt_binding.json",
