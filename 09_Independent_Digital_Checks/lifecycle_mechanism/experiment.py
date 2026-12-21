@@ -4,6 +4,9 @@ Conditions are fixed here before any result is read. 100 seeds per budget regime
 Primary outcome: mean deficit D per cycle over 90 cycles (lower is better).
 Secondary: fraction of the 90 decisions that differ from the full controller.
 """
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))  # python -I does not add the script folder
+
 import json, platform, sys, time
 from multiprocessing import Pool
 import numpy as np
@@ -56,7 +59,7 @@ def paired(a, b, rng):
 if __name__ == "__main__":
     t0 = time.time()
     jobs = [(r, s) for r in REGIMES for s in SEEDS]
-    with Pool(4) as p:
+    with Pool() as p:
         rows = p.map(one, jobs, chunksize=4)
     rng = np.random.default_rng(0)
     summary = {}

@@ -1,5 +1,8 @@
 """Run the clean-room rival on all 30 registered P11 projects (60 stages) and score it
 against the reviewers' sealed reference answers. Imports nothing from 07_Workspace."""
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))  # python -I does not add the script folder
+
 import json, sys, time, platform
 from pathlib import Path
 import cleanroom

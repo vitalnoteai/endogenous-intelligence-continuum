@@ -1,4 +1,7 @@
 """Score the frozen EIC entrant and the clean-room rival against outside-published counts."""
+import sys as _sys, pathlib as _pl
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))  # python -I does not add the script folder
+
 import json, platform, subprocess, sys
 from pathlib import Path
 import projects
