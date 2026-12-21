@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3408,
+  "file_count": 3414,
   "files": [
     {
       "path": ".gitattributes",
@@ -5544,6 +5544,11 @@
       "bytes": 84
     },
     {
+      "path": "07_Workspace/bridge/continuum/self_repair/fallback.py",
+      "sha256": "75028647c7ad0420f07c5ea45beeffb9bb01bcfed7bac0d224d133d052131bbe",
+      "bytes": 4419
+    },
+    {
       "path": "07_Workspace/bridge/continuum/self_repair/language.py",
       "sha256": "a50f0a618c6485acd7c79d18c9a9b47ef173d967ad79e817360b123a12ceb2ba",
       "bytes": 2796
@@ -7599,6 +7604,11 @@
       "bytes": 190
     },
     {
+      "path": "07_Workspace/verification/p11/RECOVERY.md",
+      "sha256": "fdd334a1909eb19c857dc1810210b9bc024e7619b69d19c51b19bed4bf298c0f",
+      "bytes": 1964
+    },
+    {
       "path": "07_Workspace/verification/p11/REGISTRATION.md",
       "sha256": "bff378838e61ea370376a4698cd8fcb81c9c67a39cd12f84e821a888f95e986a",
       "bytes": 5799
@@ -7694,6 +7704,16 @@
       "bytes": 1631
     },
     {
+      "path": "07_Workspace/verification/p11/blind.py",
+      "sha256": "6f86d50d4419a89f79375839daaf47aa1d599cadab459ebbaae7a824be2228a1",
+      "bytes": 2294
+    },
+    {
+      "path": "07_Workspace/verification/p11/confirmation.json",
+      "sha256": "d1016cd08da7aa8a1b888c4c181117e119f1ccb89dd18a4bd3926ef44c9b8577",
+      "bytes": 97
+    },
+    {
       "path": "07_Workspace/verification/p11/contest.py",
       "sha256": "69d21fd559d72c64083bb14aeb171a78c4ebc2699c5a7b17fdf7a546acf9a609",
       "bytes": 5210
@@ -7707,6 +7727,16 @@
       "path": "07_Workspace/verification/p11/practice.json",
       "sha256": "d00bb975a7c27ce9564fb207c0e983bcd8facaee7a8f24fff734212dfd2f5d4e",
       "bytes": 113
+    },
+    {
+      "path": "07_Workspace/verification/p11/proposal.json",
+      "sha256": "06b9fc3e45b9cb82cbc9efd14760148a99af808fba3f4bcb14314d1646b982aa",
+      "bytes": 38855
+    },
+    {
+      "path": "07_Workspace/verification/p11/recovery.py",
+      "sha256": "e4a22713d3d73b99b0eeaffd5bdc975e49ae5fd4b9b917e501ceef6d932712e2",
+      "bytes": 1628
     },
     {
       "path": "07_Workspace/verification/p11/sessions.py",
