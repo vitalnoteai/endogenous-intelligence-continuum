@@ -52,6 +52,8 @@ Engineers supplied the interpreter, search operations, experimental controls and
 
 **EIC retained the agreement rule as an option.** At equal retry work, it avoided 16 errors and declined eight additional correct answers relative to the less restrictive vote. It recovered three of the first search's 71 abstentions, with zero new errors on this batch. The 48 wrong initial answers remain. The two searches share an engine and can agree on the same mistake. This is a [predefined local trade-off](AGREEMENT.md). The default is unchanged. No later result replaces an earlier score.
 
+[Alpha's signed audit](alpha/retry/README.md) repeated both confirmation runs and checked all three additional programs. [Beta's signed audit](beta/retry/README.md) repeated both design stages and verified the acceptance decisions. Both accepted the limited retry result and upheld the P11 vetoes. The Git commits used to freeze each experiment were unsigned. The separate reviewer signatures bind the files they audited.
+
 ## Why P11 stays open
 
 - Each of 84 observed deadline comparisons was a tie. The remaining 140 of 224 lack human expert results or a matched total-cost condition. The owner authorized AI reviewers and a digital counterpart. The AI panel shared both direct drafts. No human expert team participated. No outreach or separately billed inference was used.

@@ -1,0 +1,103 @@
+{
+  "comparison": {
+    "consensus": {
+      "initial_work": 49521710,
+      "new_errors": 0,
+      "original": 73,
+      "original_errors": 48,
+      "plurality_new_errors": 16,
+      "plurality_only": [
+        12,
+        36,
+        85,
+        120,
+        145,
+        161,
+        182,
+        189
+      ],
+      "recovered": [
+        39,
+        47,
+        157
+      ],
+      "retain": true,
+      "vote_work": 107843870,
+      "withheld": 68
+    },
+    "guard": {
+      "base": 46,
+      "control_errors": 12,
+      "misleading": 33,
+      "new_errors": 15,
+      "recovered": [
+        36,
+        37,
+        45,
+        55,
+        86,
+        98,
+        117,
+        125
+      ],
+      "retain": false,
+      "unanswered": 49,
+      "vs_control_gained": [
+        36,
+        37,
+        45,
+        55,
+        98
+      ],
+      "vs_control_lost": [
+        77,
+        83,
+        104
+      ]
+    }
+  },
+  "history": {
+    "earlier_signatures": {
+      "alpha/followup": "4e1ffa28ca0f78f119080781e1667039c0cc8a242bb1bfca54d37a82712bc86b",
+      "alpha/review": "1adfa8317facc536ea69d8d658781db6d075059f6eeb9e4dce3b7287c011e22b",
+      "beta/followup": "9e896af65042c1727f109f2eb085d6e170aed1db4a1c213303465eaa8ff75046",
+      "beta/review": "0907b15ca8e2109a657cd6b093013456f4c655598e3a5484ae955e7ef1f23ee5"
+    },
+    "freezes": {
+      "86ee4f0ce504191b858aeaac1859e73549592b24": {
+        "absent": "agreement_result.json",
+        "parent": "dd516db08ce9aa8e18fdbeaaea37ad024b1f8ecb",
+        "signature": "N",
+        "tree": "3853a0265eeb06d191792e99823f8e7499c94162"
+      },
+      "dd516db08ce9aa8e18fdbeaaea37ad024b1f8ecb": {
+        "absent": "guard_result.json",
+        "parent": "d68ea4a2e1ccdf083cb9ac07e72588d3d429b0ea",
+        "signature": "N",
+        "tree": "3066b2c1070f1e16a38238555765f4766efb5772"
+      }
+    },
+    "sha256": {
+      "07_Workspace/bridge/continuum/self_repair/consensus.py": "04c851a98d24509ef4db01a8966cb6f601c559df1eb3031b5279e4ad2ed18ab1",
+      "07_Workspace/bridge/continuum/self_repair/guard.py": "9b79121f8f3f251bb35b295864a917b5b97782f5cc888b3a2a6e9a12dea242a9",
+      "07_Workspace/bridge/continuum/self_repair/language.py": "a50f0a618c6485acd7c79d18c9a9b47ef173d967ad79e817360b123a12ceb2ba",
+      "07_Workspace/bridge/continuum/self_repair/practice.py": "062201b329e17d25c5b4cdbc19396d8c4b52ea87356d27083f3aa5f6da324a42",
+      "07_Workspace/bridge/continuum/self_repair/revision.py": "c32645c3099d38cad7ad39c6918229ab5e3cc2b75d052cdc2b64e6e7adde4241",
+      "07_Workspace/bridge/continuum/self_repair/search.py": "81de6c3c1272b251abb62f3b3e6f39dadee9bd5102d1b93ca53030d2817da055",
+      "07_Workspace/bridge/continuum/self_repair/subgoals.py": "d644fde23b5d77f34d35c5c2fd34f39222f74fea694b620751af3aa70caa8942",
+      "07_Workspace/verification/p11/AGREEMENT.md": "bfb845b03915c7b1575d553ec86220d42a0b792b95d776c8368621f6daa41c0a",
+      "07_Workspace/verification/p11/GUARD.md": "85f1aa919acf48ccabf1c250aacbbd546c9cad54fbf5b6abe5873aca8f75c1d1",
+      "07_Workspace/verification/p11/agreement_proposal.json": "db59f2a85a0bda6ca5c3b52ff36827bbb7ec5ea84d9af63be6d9d23e342d2a6b",
+      "07_Workspace/verification/p11/agreement_result.json": "c7f0c8021e6a97520ac78234b1333ba27dd6ced1b5fa12d8d17a369d85368771",
+      "07_Workspace/verification/p11/agreement_seed.json": "b12c012a3580c78455c78b5ec76ec541f6326ca39c8f38bc36c3ed9aa3949dbd",
+      "07_Workspace/verification/p11/consensus.py": "d777dd3e839ee2bf43e703032210b851e4b2441d27b704914895c5e743c4d8f8",
+      "07_Workspace/verification/p11/guard.py": "d601966c9ead0685e483b1bbff0d39b8e918cb3e5d951b7e3897374815f31890",
+      "07_Workspace/verification/p11/guard_proposal.json": "edcf3df4e8ef9b2fb18d98ae627d4e658a4b985bcbbe743c822708e21d1d9ee5",
+      "07_Workspace/verification/p11/guard_result.json": "5df30966e72b9ae158c7c5fac922cb982c203874dbaf5eee222d8a85e2cf578a",
+      "07_Workspace/verification/p11/guard_seed.json": "1727070c5e923104001633ba0cce3b17e8ea78b9d0d0dba5d71f20024673b673",
+      "07_Workspace/verification/p11/recovery.py": "e4a22713d3d73b99b0eeaffd5bdc975e49ae5fd4b9b917e501ceef6d932712e2",
+      "07_Workspace/verification/p11/subgoals.json": "74884cb09e08b879ddf825ecff7a0673d6c489f428e31f62dbf8d5ab5950065f",
+      "07_Workspace/verification/p11/validation.json": "2ff789bb106d32ab8567c8b35567507c696b920ac3bc98b5f3a3d75493cebcc3"
+    }
+  }
+}

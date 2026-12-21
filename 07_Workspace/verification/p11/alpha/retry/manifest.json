@@ -1,0 +1,12 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T02:26:49.508816+00:00",
+  "record": "retry",
+  "sha256": {
+    "README.md": "10d6a6b93d4308719b204a18783f3170e79d44a60c307e1402f0c2347a82c811",
+    "check.py": "7ba719ad2c509b16541ca2b52cfd7a4dc43508b2df11fc09877f9e43f52a1c49",
+    "evidence.json": "9af4ccb924368761b07afc52201ffca6a29e19f442005c5cf300655709438453",
+    "public.hex": "6ac8f198c96cfb1382def1224496ee5876a207840dc4e6f0287e3b0c5a279051",
+    "verify.py": "95b2613aac7e773cb8d79b36297d90db73d455097dd57ceefc84931b461a0dae"
+  }
+}

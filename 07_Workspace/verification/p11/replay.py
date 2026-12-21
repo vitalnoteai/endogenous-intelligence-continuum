@@ -7,7 +7,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parents[1]))
 from verification.p11.receipts import history,pin,replay_suite,need
-from verification.p11.score import score
+from verification.p11.score import score,signed_tree
 from verification.p11.recovery import check
 from verification.p11.transfer import repeat
 from verification.p11.reviews import summary
@@ -15,6 +15,10 @@ from verification.p11.reviews import summary
 LOCAL="d1d5f88e24e0851eed4663575510f2501cd6f4de"
 GUARD="dd516db08ce9aa8e18fdbeaaea37ad024b1f8ecb"
 AGREEMENT="86ee4f0ce504191b858aeaac1859e73549592b24"
+RETRY_AUDITS={
+    "alpha":"9afa1ba9794b92d2ef0fa54a7a2fa52f58f3c5e575dac3200a6b423c921e9116",
+    "beta":"843212e51d5bf85ab62daaebe8d4bf4b9c6ba18fdefe4152be5840201ca5145e",
+}
 
 
 def run(name,*args,isolated=True):
@@ -61,6 +65,11 @@ def main(quick):
     run("beta/followup/replay.py")
     for tag in "AB":
         repeat(HERE/"runs"/("extra"+tag))
+    for reviewer,h in RETRY_AUDITS.items():
+        signed_tree(reviewer,HERE/reviewer/"retry",h)
+    run("alpha/retry/verify.py")
+    run("alpha/retry/check.py")
+    run("beta/retry/audit.py")
     if not quick:
         for script,args in (("train",()),("recovery",("propose",)),("recovery",("validate",)),
                             ("subgoals",()),("transfer",("synthetic",)),("guard",("design",)),("guard",("confirm",)),

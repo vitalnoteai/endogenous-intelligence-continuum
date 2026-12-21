@@ -1,0 +1,104 @@
+{
+  "agreement_commit": "86ee4f0ce504191b858aeaac1859e73549592b24",
+  "guard_commit": "dd516db08ce9aa8e18fdbeaaea37ad024b1f8ecb",
+  "recalculation": {
+    "accepted": [
+      {
+        "distinct": 2,
+        "index": 39,
+        "programs": [
+          "ef5d5cd59c2d55b3f107168bb37109986a24546394bc52c9b4f5b57a415cb8c0",
+          "842af6e8f135f7b98c924bd271c11f0b6d0fd951883b6418307e683d372d77af"
+        ]
+      },
+      {
+        "distinct": 2,
+        "index": 47,
+        "programs": [
+          "98d1c0ed17869f68d0175b173c7bd86a83ea747e8afd81436e1b925d270d9ddf",
+          "2524732c2516a6940a44830ee4749da59f29d1554da8fa60bd3f7b109052331a"
+        ]
+      },
+      {
+        "distinct": 2,
+        "index": 157,
+        "programs": [
+          "542600291d2676d9c648ff67dc85874b4ce29ded8461af99e9a646d0fa537f19",
+          "7a26085a426500883af3ccc1026d736b0ea6459c2034facbc5780eff46bb500c"
+        ]
+      }
+    ],
+    "consensus_vs_first": {
+      "gains": [
+        39,
+        47,
+        157
+      ],
+      "losses": []
+    },
+    "consensus_vs_plurality": {
+      "gains": [],
+      "losses": [
+        12,
+        36,
+        85,
+        120,
+        145,
+        161,
+        182,
+        189
+      ]
+    },
+    "guard_vs_closeness": {
+      "gains": [
+        36,
+        37,
+        45,
+        55,
+        98
+      ],
+      "losses": [
+        77,
+        83,
+        104
+      ]
+    },
+    "guard_vs_first": {
+      "gains": [
+        36,
+        37,
+        45,
+        55,
+        86,
+        98,
+        117,
+        125
+      ],
+      "losses": []
+    },
+    "initial_errors": 48
+  },
+  "sha256": {
+    "bridge/continuum/self_repair/consensus.py": "04c851a98d24509ef4db01a8966cb6f601c559df1eb3031b5279e4ad2ed18ab1",
+    "bridge/continuum/self_repair/guard.py": "9b79121f8f3f251bb35b295864a917b5b97782f5cc888b3a2a6e9a12dea242a9",
+    "bridge/continuum/self_repair/language.py": "a50f0a618c6485acd7c79d18c9a9b47ef173d967ad79e817360b123a12ceb2ba",
+    "bridge/continuum/self_repair/practice.py": "062201b329e17d25c5b4cdbc19396d8c4b52ea87356d27083f3aa5f6da324a42",
+    "bridge/continuum/self_repair/revision.py": "c32645c3099d38cad7ad39c6918229ab5e3cc2b75d052cdc2b64e6e7adde4241",
+    "bridge/continuum/self_repair/search.py": "81de6c3c1272b251abb62f3b3e6f39dadee9bd5102d1b93ca53030d2817da055",
+    "bridge/continuum/self_repair/subgoals.py": "d644fde23b5d77f34d35c5c2fd34f39222f74fea694b620751af3aa70caa8942",
+    "verification/p11/AGREEMENT.md": "bfb845b03915c7b1575d553ec86220d42a0b792b95d776c8368621f6daa41c0a",
+    "verification/p11/GUARD.md": "85f1aa919acf48ccabf1c250aacbbd546c9cad54fbf5b6abe5873aca8f75c1d1",
+    "verification/p11/agreement_proposal.json": "db59f2a85a0bda6ca5c3b52ff36827bbb7ec5ea84d9af63be6d9d23e342d2a6b",
+    "verification/p11/agreement_result.json": "c7f0c8021e6a97520ac78234b1333ba27dd6ced1b5fa12d8d17a369d85368771",
+    "verification/p11/agreement_seed.json": "b12c012a3580c78455c78b5ec76ec541f6326ca39c8f38bc36c3ed9aa3949dbd",
+    "verification/p11/consensus.py": "d777dd3e839ee2bf43e703032210b851e4b2441d27b704914895c5e743c4d8f8",
+    "verification/p11/guard.py": "d601966c9ead0685e483b1bbff0d39b8e918cb3e5d951b7e3897374815f31890",
+    "verification/p11/guard_proposal.json": "edcf3df4e8ef9b2fb18d98ae627d4e658a4b985bcbbe743c822708e21d1d9ee5",
+    "verification/p11/guard_result.json": "5df30966e72b9ae158c7c5fac922cb982c203874dbaf5eee222d8a85e2cf578a",
+    "verification/p11/guard_seed.json": "1727070c5e923104001633ba0cce3b17e8ea78b9d0d0dba5d71f20024673b673",
+    "verification/p11/policy.json": "00fcb6b8bad25a00fffe8a01b0c8686b6577e4b1278512fb43fb8c551b8252e4",
+    "verification/p11/recovery.py": "e4a22713d3d73b99b0eeaffd5bdc975e49ae5fd4b9b917e501ceef6d932712e2",
+    "verification/p11/subgoals.json": "74884cb09e08b879ddf825ecff7a0673d6c489f428e31f62dbf8d5ab5950065f",
+    "verification/p11/validation.json": "2ff789bb106d32ab8567c8b35567507c696b920ac3bc98b5f3a3d75493cebcc3"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3660,
+  "file_count": 3672,
   "files": [
     {
       "path": ".gitattributes",
@@ -7660,8 +7660,8 @@
     },
     {
       "path": "07_Workspace/verification/p11/RESULTS.md",
-      "sha256": "f2b72954ed222816a7650412f72a36e24328177390e99a7656e391f699420774",
-      "bytes": 9104
+      "sha256": "26d03ee8a9d9307a38464c2476c92c0be9bd1a1470caeaa8131eae48199eb765",
+      "bytes": 9527
     },
     {
       "path": "07_Workspace/verification/p11/RUN_CARD.md",
@@ -7935,6 +7935,41 @@
     },
     {
       "path": "07_Workspace/verification/p11/alpha/registration0/registration/verify.py",
+      "sha256": "95b2613aac7e773cb8d79b36297d90db73d455097dd57ceefc84931b461a0dae",
+      "bytes": 1654
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/README.md",
+      "sha256": "10d6a6b93d4308719b204a18783f3170e79d44a60c307e1402f0c2347a82c811",
+      "bytes": 2389
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/check.py",
+      "sha256": "7ba719ad2c509b16541ca2b52cfd7a4dc43508b2df11fc09877f9e43f52a1c49",
+      "bytes": 4986
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/evidence.json",
+      "sha256": "9af4ccb924368761b07afc52201ffca6a29e19f442005c5cf300655709438453",
+      "bytes": 3938
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/manifest.json",
+      "sha256": "9afa1ba9794b92d2ef0fa54a7a2fa52f58f3c5e575dac3200a6b423c921e9116",
+      "bytes": 545
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/public.hex",
+      "sha256": "6ac8f198c96cfb1382def1224496ee5876a207840dc4e6f0287e3b0c5a279051",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/signature.hex",
+      "sha256": "ee883ef7a5c0f31f186c2d463f19c215c984896589dd3772c01ae9c27e474261",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/retry/verify.py",
       "sha256": "95b2613aac7e773cb8d79b36297d90db73d455097dd57ceefc84931b461a0dae",
       "bytes": 1654
     },
@@ -8459,6 +8494,31 @@
       "bytes": 1631
     },
     {
+      "path": "07_Workspace/verification/p11/beta/retry/README.md",
+      "sha256": "c9df80413d2c576f06dfb381fd85004bf47f6a833d4d0e33fffe4e19afce98f6",
+      "bytes": 2766
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/retry/audit.py",
+      "sha256": "5e1f7f8ed9b1085df00ad01a650363d91b7b07575c91a22a092a2773a14a4d94",
+      "bytes": 8734
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/retry/evidence.json",
+      "sha256": "0debcb05e5129e21f58db01924e92f9190f45291b8fb08923f6cdb0a4dbeed84",
+      "bytes": 4391
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/retry/manifest.json",
+      "sha256": "843212e51d5bf85ab62daaebe8d4bf4b9c6ba18fdefe4152be5840201ca5145e",
+      "bytes": 442
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/retry/manifest.sig",
+      "sha256": "5e3f7fa8b999948925231d8e099dbf6dff4d53b08c568a4d037f69ad4326c298",
+      "bytes": 129
+    },
+    {
       "path": "07_Workspace/verification/p11/beta/review/DECISION.md",
       "sha256": "05890d350c9a8bafa62fb9e74bbb73748aa07fd6930b458f6bc7e232f712a590",
       "bytes": 8551
@@ -8795,8 +8855,8 @@
     },
     {
       "path": "07_Workspace/verification/p11/replay.py",
-      "sha256": "1f3aa4e59346928c1e56f91e0e637fb95c64c9a972c873ab09f5a7fe5b8ad004",
-      "bytes": 3055
+      "sha256": "6608eba01aa2ce31cd49e41ea6b8566e16d10960ed8de4ec207854f401dcb50e",
+      "bytes": 3437
     },
     {
       "path": "07_Workspace/verification/p11/report.py",
