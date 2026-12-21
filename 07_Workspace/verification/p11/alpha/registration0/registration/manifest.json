@@ -1,0 +1,12 @@
+{
+  "examiner": "Alpha",
+  "local_utc": "2026-12-21T01:44:34.979323+00:00",
+  "record": "registration",
+  "sha256": {
+    "PROTOCOL.md": "5af5433abeb08ec57f69efcc0c19cb844561596f1577465cbf82928d1c676e0a",
+    "SPEC.md": "de5841a26186e01d6e65b1b1c83dd501196d4d84a84e216ec653c5f02ee6689a",
+    "public.hex": "6ac8f198c96cfb1382def1224496ee5876a207840dc4e6f0287e3b0c5a279051",
+    "seed.sha256": "3631dd3fc4e7dfd9fd1a2a54e2a8115c65764aa1405400767b4c153a393e3ae4",
+    "verify.py": "95b2613aac7e773cb8d79b36297d90db73d455097dd57ceefc84931b461a0dae"
+  }
+}

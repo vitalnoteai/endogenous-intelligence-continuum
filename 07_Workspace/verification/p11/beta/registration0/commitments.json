@@ -1,0 +1,11 @@
+{
+  "algorithm": "SHA-256 of each 32-byte seed",
+  "public_key_sha256": "3884d375e430eb10abf0b7c4d0fef8231cd206fdd4e1e82bc4c27f41e64914ee",
+  "seeds": {
+    "challenge": "2656fdac9a5029192d0db46ccce50d9c4bc6e3901509b8536d04e68f3f6c701a",
+    "open": "a521541a9ec3a8ea0f6650c72f86fe5bcd1c4cdfaed2db37454ac3808eeff2a1",
+    "review": "f0eb1eb875274bfd8afe35f7712f2ad3550b96cf8bd6f6a5120a6a562c5c4e70",
+    "structured": "2e365cc1de28afa53a7015a5efda05649db59a43aaae2601521845b0ac032ee9"
+  },
+  "utc": "2026-12-21T01:43:52+00:00"
+}

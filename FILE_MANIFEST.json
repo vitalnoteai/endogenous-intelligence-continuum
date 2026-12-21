@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3378,
+  "file_count": 3397,
   "files": [
     {
       "path": ".gitattributes",
@@ -7567,6 +7567,101 @@
       "path": "07_Workspace/verification/p10/supplemental.json",
       "sha256": "851aa783d6d3aea24a4b8cad95c55adf42cddee9f0ec0b1866debc68040370a1",
       "bytes": 153
+    },
+    {
+      "path": "07_Workspace/verification/p11/.gitattributes",
+      "sha256": "4141e2dca08b632c3d0076f67d5a4da9ae851f45031898094ef9ff3209d8e92c",
+      "bytes": 190
+    },
+    {
+      "path": "07_Workspace/verification/p11/REGISTRATION.md",
+      "sha256": "bff378838e61ea370376a4698cd8fcb81c9c67a39cd12f84e821a888f95e986a",
+      "bytes": 5799
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/limits/ADDENDUM.md",
+      "sha256": "ce3311fa7f0623f48e695ecbd5436339c8c23c651563f5371a7ad530e2e6274c",
+      "bytes": 1650
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/limits/manifest.json",
+      "sha256": "ef055ca1d0190b22b437911e79079272b837fa96fd576eb825ce113ce056219a",
+      "bytes": 211
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/limits/signature.hex",
+      "sha256": "c8aacab86c97e9d97f7e83ce921186ef9ba9601f250f88a68f8dddd7dc43996f",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/PROTOCOL.md",
+      "sha256": "5af5433abeb08ec57f69efcc0c19cb844561596f1577465cbf82928d1c676e0a",
+      "bytes": 5965
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/SPEC.md",
+      "sha256": "de5841a26186e01d6e65b1b1c83dd501196d4d84a84e216ec653c5f02ee6689a",
+      "bytes": 3620
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/manifest.json",
+      "sha256": "8a41436ee5735ed0d34253d53b5990bde19fa7d9524c18bd1a1bab8980b64f05",
+      "bytes": 551
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/public.hex",
+      "sha256": "6ac8f198c96cfb1382def1224496ee5876a207840dc4e6f0287e3b0c5a279051",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/seed.sha256",
+      "sha256": "3631dd3fc4e7dfd9fd1a2a54e2a8115c65764aa1405400767b4c153a393e3ae4",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/signature.hex",
+      "sha256": "bb776569b41cd852ecec20ccc7546af0c55d6aa4f942d5fb221e2dd7411cdd77",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/alpha/registration0/registration/verify.py",
+      "sha256": "95b2613aac7e773cb8d79b36297d90db73d455097dd57ceefc84931b461a0dae",
+      "bytes": 1654
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/PROTOCOL.md",
+      "sha256": "7df1707c95077dc1a5d29e41f97787ae83062fc9049475d04d25d175e77a77da",
+      "bytes": 7541
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/SPECIFICATION.md",
+      "sha256": "62eb5a59c7578a070f6a0de1fc0672791808132fec92ce7b5e8c989effa1a0d8",
+      "bytes": 3771
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/beta.pub",
+      "sha256": "415fc79ea3b3505d0540b1291a8e4fd96ce3895e70dfbc8e490b7ff6be1a9e88",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/commitments.json",
+      "sha256": "c71c9f7ebf994f92f5b9bb073d56320f9f46a14adadca9d4a8e1ec2775fc1710",
+      "bytes": 529
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/manifest.json",
+      "sha256": "ac2dd0fe7e1a94a741ba363829f4dea069d7cb21819645c75d8ce12ccb9a76ed",
+      "bytes": 619
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/manifest.sig",
+      "sha256": "d47200933da98bc876c1d4c5dfc364ff2e25254174df1404e3bd2272b1c6a035",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/beta/registration0/verify.py",
+      "sha256": "f7e8df1046db943d63bb9ab928c05969df981b4b3bd87f926d2a2860a2c9c9d3",
+      "bytes": 1631
     },
     {
       "path": "07_Workspace/verification/p2/.gitattributes",
