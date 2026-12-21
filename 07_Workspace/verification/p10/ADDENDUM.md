@@ -1,0 +1,7 @@
+# Fourth field registered before observation
+
+Two independent AI reviewers vetoed the first polymer submission. It improved on the initial controls but used a known pole-subtraction structure. The expanded search considered 5,709 structures and returned the same proposal. The [development screen](development/B-screen/) remains available. It earned no credit and used no second holdout. Every submitted proposal remains in [the register](nominations.json). Each previously measured eligible result continues as a challenge under the [continuation protocol](replication/CONTINUATION.md).
+
+We now add one unrelated application, the [constant-ponding infiltration problem](replication/D-PROTOCOL.md), with [its own prospective draws](replication/D-registration.json). This expansion follows the first three fields, including the failures. It leaves every previous condition in place. The fourth application tests an explicit numerical method for the Green–Ampt model under a defined arithmetic budget. It supplies no new field observations about soils. The prior-art AI reviewer's separate registration digest is `39c68ffbc1cde39f82c30981e764b28a7541d5e8dfdad6d8da1c30e1c0b3e3c5`. The new expression must survive both independent reviews, including the strongest eligible competing treatment.
+
+Report the submitted results across all four fields, including adverse comparisons and the separate statistical coverage for the newly registered task.

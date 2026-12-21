@@ -1,0 +1,20 @@
+{
+  "payload": {
+    "examiner": "replication_lab",
+    "files": {
+      "A1-decision.json": "d18fa3cb4bf960d33561187cf5d783499d6b654cf82b11e8f6671932b1ca1667",
+      "B-later.json": "ac5eee268decd65f310f9afc59ac424b64125f629ebe0e7536b0f5f6d20b61c3",
+      "B1-decision.json": "740b5571027e71430d21bc9fcce29fd519b564a2a92afd3da7d5eceae6772f7b",
+      "C1-decision.json": "192be1c83b564e4e8fbdbbb9567baa1a3cba549989e8e231de893e95c6e357a7",
+      "CONTINUATION.md": "11e60d1b27116ff0ed6125b2e9840e735584e33c60a7cbf4619e52d93af6a8e1",
+      "P10-registration.json": "d7f4e4fc0fe7e61a8ae3a3a15f4f33bd0ba7d61833431282c33495a1e59bbd67",
+      "audit.py": "36a1bd197659d3431888af434906cf114484b0b4899e7a4fba331b409f8c23c7"
+    },
+    "rule": "Reserve attempts must also clear the original fixed margins against retired valid nominations and prospective additional fitted controls. Same challenge draw, no extra independent evidence.",
+    "stage": "continuation",
+    "task": "P10",
+    "utc": "2026-12-21T00:51:33.647668+00:00"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "0c41c0f38bf2bdd06ebf5f50d358ce24350afc66a5e7a35552d392ff38205e541ee053f28ee84faedbb7c47b7868979094d51a850b6fe6fc3db3b28f13a24100"
+}

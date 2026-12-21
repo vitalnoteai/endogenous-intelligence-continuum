@@ -1,7 +1,7 @@
 """Use structural mutations around a leading hypothesis, blind to task and source."""
 import itertools
 import numpy as np
-from .grammar import Projection, X, const, add, div, transforms, build, analyze
+from .grammar import ONE, Projection, X, const, add, sub, div, transforms, build, analyze
 from .search import arrays, coordinates, score
 from .graph import eligible
 from .fit import fit
@@ -69,5 +69,31 @@ def translate(packet, starts):
     return results
 
 
+def gaps(packet, starts):
+    """Try nonconsecutive exponents and root coordinates while keeping inferred boundary values."""
+    x,y,_ = arrays(packet)
+    facts = analyze(x,y)
+    _, (phi,z,_,p,q),_ = starts[0]
+    if phi.fixed is None:
+        return []
+    span = min(9,len(p)+len(q)-2)
+    results = []
+    with np.errstate(all="ignore"):
+        # Nonuniform gaps allow independent parity changes inside either polynomial.
+        for width in range(span,max(span-2,1),-1):
+            def splits():
+                for gaps in itertools.product((1,2),repeat=width):
+                    for i in range(1,width+1):
+                        yield (tuple(itertools.accumulate(gaps[:i],initial=0)),
+                               tuple(itertools.accumulate(gaps[i:],initial=0)))
+            for d in ((1,2,.5) if phi.fixed==1 else (1,)):
+                results.extend(trial(packet,facts,phi,X,d,splits()))
+            dense = [(tuple(range(i+1)),tuple(range(width-i+1))) for i in range(1,width+1)]
+            for v in (X,z):
+                warped = sub(ONE,("sqrt",sub(ONE,v)))
+                results.extend(trial(packet,facts,phi,warped,1,dense))
+    return results
+
+
 def expand(packet, starts):
-    return translate(packet,starts)
+    return translate(packet,starts)+gaps(packet,starts)

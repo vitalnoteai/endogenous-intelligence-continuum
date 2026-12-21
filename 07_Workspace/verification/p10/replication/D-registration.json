@@ -1,0 +1,20 @@
+{
+  "payload": {
+    "examiner": "replication_lab",
+    "files": {
+      "D-PROTOCOL.md": "c2ff602213f37c7ba3db87b0c85c9c666fdc18e43ad91616d4a265c1c52a20d8",
+      "P10-registration.json": "d7f4e4fc0fe7e61a8ae3a3a15f4f33bd0ba7d61833431282c33495a1e59bbd67",
+      "PROTOCOL.md": "40e2697dec2c4c7b784132dd1201e50efd886349723ee73bc50a351eecbec5b9"
+    },
+    "seed_sha256": {
+      "D1": "0047a43abb51061210096b5ee5a372ad5800e6e74d3d851ecf42fa68d215b8d5",
+      "D2": "5e4142f4c8c6c1ae94cc5c33e77bf2dc4a46b89bc5671ff9804ef86078c9804c",
+      "D3": "a85bd8f351713b16ea1f40890757c01a5ac3ab858a0aae8e6a01e9cbdd7c593a"
+    },
+    "stage": "registration",
+    "task": "D",
+    "utc": "2026-12-21T00:55:02.193436+00:00"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "e79483d4dbfba902df6358af7b720816af6a6991f4e661d5772637e34b791eacc334266119c2b6a73b27af6f559b87f21ce1969ee9980ebf127cc28078270b0f"
+}
