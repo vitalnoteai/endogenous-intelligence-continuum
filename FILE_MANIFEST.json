@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3414,
+  "file_count": 3420,
   "files": [
     {
       "path": ".gitattributes",
@@ -5145,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "b6de59568f71aff58b1b69a203043012b451a4ef3d68141daf16d6ef79c1a4f1",
-      "bytes": 6731
+      "sha256": "634504d15bb1e3845d774c1765dadf0bdc320e723362a406ab1cf888f149cde0",
+      "bytes": 6771
     },
     {
       "path": "07_Workspace/bridge/continuum/adaptation.py",
@@ -5534,6 +5534,11 @@
       "bytes": 3418
     },
     {
+      "path": "07_Workspace/bridge/continuum/repair_skill.py",
+      "sha256": "1ff9493189039272654559f4cf3f9c072c17aec412a7b65b80359623e58a02c7",
+      "bytes": 4327
+    },
+    {
       "path": "07_Workspace/bridge/continuum/representations.py",
       "sha256": "c0d3efb60b6b3052fbd907988540dee313cf3b171d4dbf9c404481bd6036b990",
       "bytes": 1707
@@ -5720,8 +5725,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "9db2d2ee921c7353cd68b3869d61833941cb7297f9143fa92f793e415c786af1",
-      "bytes": 37013
+      "sha256": "5259b723134e73fe66bfec689c1e19a09b6bbe44ede83c394ce0513176b7a27d",
+      "bytes": 38915
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5730,8 +5735,8 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "a0f2515e724f78f62a8930d5a7a213f4c86c4b49b90487d228e0024dac960329",
-      "bytes": 25131
+      "sha256": "f69c7e928983b2857f9d62830229cdc9edff8c6a67a069494d063b567ad53f3e",
+      "bytes": 25208
     },
     {
       "path": "07_Workspace/live/native.js",
@@ -5835,8 +5840,8 @@
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "32322f3463e0259bf27f441defcaa4164ffdd97cbeafd83bd0184f4e7928a356",
-      "bytes": 8110
+      "sha256": "dcc3d73c00ab13233c9ddd2c22da793e1f93c4217df055a8e7ac465334917137",
+      "bytes": 9264
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",
@@ -5852,6 +5857,11 @@
       "path": "07_Workspace/tests/test_artifacts.py",
       "sha256": "481b7d3d13f9807b690c9c5522ee76808e5c3a23f62eda85df437dfef0f35045",
       "bytes": 2561
+    },
+    {
+      "path": "07_Workspace/tests/test_autonomous_repair.py",
+      "sha256": "c9bc0d9985e1b48cd9658a9c46ddd942e597b4d251e057e94a8c8dd6f6a8b998",
+      "bytes": 5350
     },
     {
       "path": "07_Workspace/tests/test_campaign_release.py",
@@ -7605,8 +7615,8 @@
     },
     {
       "path": "07_Workspace/verification/p11/RECOVERY.md",
-      "sha256": "fdd334a1909eb19c857dc1810210b9bc024e7619b69d19c51b19bed4bf298c0f",
-      "bytes": 1964
+      "sha256": "fdcc91a21adc37641d7eb8013c4f411db44da18001dab45d812985485c5e033f",
+      "bytes": 3420
     },
     {
       "path": "07_Workspace/verification/p11/REGISTRATION.md",
@@ -7719,6 +7729,11 @@
       "bytes": 5210
     },
     {
+      "path": "07_Workspace/verification/p11/evaluation.py",
+      "sha256": "0c1fd6457b7f719056590e17a2776d20f8580c694e9c69703ee97530038c2ee0",
+      "bytes": 3361
+    },
+    {
       "path": "07_Workspace/verification/p11/policy.json",
       "sha256": "00fcb6b8bad25a00fffe8a01b0c8686b6577e4b1278512fb43fb8c551b8252e4",
       "bytes": 27331
@@ -7734,9 +7749,24 @@
       "bytes": 38855
     },
     {
+      "path": "07_Workspace/verification/p11/receipts.py",
+      "sha256": "d5f4f9fd8d13606dc8221abcf86c0338d90f684b9cc5aca492ef49efd30d59eb",
+      "bytes": 5204
+    },
+    {
+      "path": "07_Workspace/verification/p11/recovery.json",
+      "sha256": "7584046cc5d5f7be8b439e429ea28c106e628e2929b8ed752788c19cbf616581",
+      "bytes": 10211
+    },
+    {
       "path": "07_Workspace/verification/p11/recovery.py",
       "sha256": "e4a22713d3d73b99b0eeaffd5bdc975e49ae5fd4b9b917e501ceef6d932712e2",
       "bytes": 1628
+    },
+    {
+      "path": "07_Workspace/verification/p11/report.py",
+      "sha256": "a8b04cce91ad48d6fad409fa4c383c95e730435d91eaf62b9b9d7857d3548191",
+      "bytes": 1364
     },
     {
       "path": "07_Workspace/verification/p11/sessions.py",

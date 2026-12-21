@@ -62,7 +62,9 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'discovery') {
+  if (item.type === 'repair_study') {
+    result = repairStudyPanel(item);
+  } else if (item.type === 'discovery') {
     result = discoveryPanel(item);
   } else if (item.type === 'written') {
     if (item.answer.artifact) controls += next('Download CSV', 'saveProject');
@@ -266,6 +268,36 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function repairStudyPanel(item) {
+  if (item.mode === 'local') {
+    let html = '<h3>Local repair</h3><p>' + esc(titleCase(item.strategy)) + ' search</p>' +
+      table(item.search.map((s,i) => ({pass:i+1, rule:s.rule, operations:s.visits, fit:s.fit?'yes':'no'})));
+    if (item.answer) {
+      html += '<h4>Executable expression</h4><pre>' + esc(JSON.stringify(item.answer.program)) + '</pre>' +
+        '<h4>Predictions</h4>' + table(item.observations.test.map((row,i) =>
+          ({input:row,predicted:item.answer.predictions[i]})));
+    } else html += '<p>' + esc(item.witness.reason) + '</p>';
+    return html + '<h4>Checks and edits</h4><pre>' + esc(JSON.stringify(item.witness,null,2)) + '</pre>';
+  }
+  const p=item.practice;
+  let html='<h3>Seven-area comparison</h3><p>' + esc(item.summary) + '</p>';
+  for (const s of item.sections) {
+    html += '<h4>' + esc(s.title) + '</h4><p>' + esc(s.description) + '</p>' + table(s.rows);
+    for (const e of s.examples || []) {
+      html += '<details class="limits"><summary>' + esc(e.title) + '</summary><p>' + esc(e.goal) +
+        '</p><h4>Submitted answer</h4><pre>' + esc(JSON.stringify(e.answer,null,2)) +
+        '</pre><p>' + esc(e.assessment) + '</p></details>';
+    }
+  }
+  html += '<h3>How the search changed</h3>' +
+    '<p>EIC recovered ' + esc(p.repairs) + ' previous misses and lost ' + esc(p.losses) +
+    ' successes on the first practice test. It then evaluated ' + esc(p.schedules) +
+    ' search schedules. The selected schedule recovered ' + esc(p.recovery) +
+    ' additional cases on a new batch and lost ' + esc(p.regressed) + '.</p>' + table(p.rows) +
+    '<p>Compare methods only within the same batch. Visits count primitive operations on vectors of examples.</p>';
+  return html + item.limits.map(t=>'<p>' + esc(t) + '</p>').join('');
 }
 
 function discoveryPanel(item) {

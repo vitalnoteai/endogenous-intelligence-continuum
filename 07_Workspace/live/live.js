@@ -84,6 +84,7 @@ function chrome() {
     btn('choose', 'Test a service plan', 'Layers', '', 'eic.campaigns') +
     btn('choose', 'Solve a written project', 'Compass', '', 'eic.projects') +
     btn('choose', 'Investigate a formula', 'Lightbulb', '', 'eic.discover') +
+    btn('choose', 'Test an autonomous repair', 'Layers', '', 'eic.repair') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +

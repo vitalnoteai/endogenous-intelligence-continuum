@@ -133,7 +133,28 @@ def run(browser, origin, width):
     expect(canvas).to_contain_text("16 withheld rows")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors,errors
-    print("Checked P2 through P10 and project memory at",width)
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.repair")
+    page.locator('dialog [data-value="eic.repair"]').click()
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Seven-area comparison",timeout=15000)
+    expect(canvas).to_contain_text("How the search changed")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    canvas.get_by_role("button",name="Evidence log").click()
+    expect(canvas).to_contain_text("How the search changed")
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.repair")
+    page.locator('dialog [data-value="eic.repair"]').click()
+    import json
+    rows=dict(train=[[v,abs(v)] for v in range(-5,5)],test=[[-6],[12]])
+    page.locator("#field-observations").fill(json.dumps(rows))
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Local repair")
+    expect(canvas).to_contain_text("Executable expression")
+    expect(canvas).to_contain_text("abs")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    assert not errors,errors
+    print("Checked P2 through P11 and project memory at",width)
     page.close()
 
 
