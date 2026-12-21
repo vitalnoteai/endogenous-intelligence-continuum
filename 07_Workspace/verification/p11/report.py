@@ -82,12 +82,39 @@ def dashboard():
     gaps=len(data["comparisons"])-len(seen)
     sections=list(comparisons(data))
     synthetic=read("validation.json")["arms"]
+    review=read("transfer_scores.json")
+    followup=[]
+    for p in review["projects"]:
+        result={k:"pass" if v else "withheld" for k,v in p["passes"].items()}
+        followup.append(dict(task=p["id"],area=p["area"],**result))
+    sections.append(dict(title="Fresh tests without model help",
+        description="The reviewers wrote two more sets of seven programs. Each had 160 additional private checks. "
+        "Portfolio solved three more cases on A but lost B01. Both reviewers vetoed automatic adoption. "
+        "These task numbers refer to the new sets only.",rows=followup))
     sections.append(dict(title="New local search on fresh practice",
         description="EIC learned which intermediate computations to keep. Breadth uses the earlier ranking "
         "with the same limits as Portfolio. Portfolio lost one of the cases Breadth solved. "
         "It remains optional.",
         rows=[dict(method=k.title(),solved=a["passed"],attempts=len(a["cases"]),visits=a["visits"],
                    branchPairs=a["branches"]) for k,a in synthetic.items()]))
+    guard=read("guard_result.json")
+    sections.append(dict(title="A rejected retry",
+        description="On 128 new exercises EIC preserved completed answers and searched again only after abstaining. "
+                    "It rejected the learned retry because it added more wrong answers than the control.",
+        rows=[dict(method=title,solved=r["passed"],newErrors=r["wrong_retries"],visits=r["visits"])
+              for title,r in zip(("First search","Closeness retry","Learned retry"),guard["strategies"],strict=True)]))
+    agreement=read("agreement_result.json")
+    methods=[]
+    for k in ("initial","plurality","consensus"):
+        r=agreement[k]
+        methods.append(dict(method=k.title(),solved=r["solved"],wrong=len(r["cases"])-r["solved"]-r["withheld"],
+                            withheld=r["withheld"],addedCorrect=r["gains"],addedWrong=r["new_errors"],
+                            visits=r["visits"]))
+    sections.append(dict(title="When two searches agree",rows=methods,
+        description="On 192 fresh exercises EIC kept the first answer when available. After an abstention, "
+                    "plurality accepts a lone answer. Consensus requires both searches to agree. This recovered "
+                    "three correct answers and added no wrong ones. The 48 initial mistakes remain. "
+                    "Select Consensus on new observations to try this optional rule."))
     return dict(mode="study",target="P11 comparison",state="open",practice=practice(),sections=sections,
                 summary=f"P11 remains open. Both AI reviewers agreed on {checked} decisions. "
                 f"Model-assisted EIC tied in {ties} of {len(seen)} recorded comparisons. "

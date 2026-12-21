@@ -19,10 +19,11 @@ class Investigation(Project):
                             description="Leave blank to inspect the P11 comparison. Or provide JSON with train, "
                                         "test and an optional draft. Each training row ends in the measured output.",
                             json_schema_extra={"accept":".json"})
-    strategy: Literal["recovery","single","original","wide","breadth","portfolio"]=Field(
+    strategy: Literal["recovery","single","original","wide","breadth","portfolio","consensus"]=Field(
                      "recovery",title="Local search",
                      description="Recovery tries three short searches. Portfolio uses learned priorities for "
                      "intermediate steps. Breadth uses the same limits with the earlier ranking. "
+                     "Consensus tries two searches after Breadth abstains and checks agreement. "
                      "Single, original and wide are earlier controls. Applies only to new observations.")
 
 
@@ -43,7 +44,12 @@ def investigate(text,strategy):
         need(type(draft) is dict and set(draft)=={"program","predictions"},"Use program and predictions for the draft.")
     learnt=json.loads((FOLDER/"policy.json").read_bytes())
     recovery=json.loads((FOLDER/"recovery.json").read_bytes())
-    if strategy in ("breadth","portfolio"):
+    agreement=None
+    if strategy=="consensus":
+        from .self_repair.consensus import solve as agree
+        policy=json.loads((FOLDER/"agreement_result.json").read_bytes())
+        local,work,agreement=agree(data,policy["active"])
+    elif strategy in ("breadth","portfolio"):
         from .self_repair.subgoals import infer
         subgoals=json.loads((FOLDER/"subgoals.json").read_bytes())
         rules=subgoals["active"] if strategy=="portfolio" else [subgoals["incumbent"]]
@@ -56,6 +62,8 @@ def investigate(text,strategy):
         policy={"recovery":recovery["active"],"single":recovery["rollback"],"original":[learnt["parent"]]}[strategy]
         local,work=apply(data,policy)
     final,proof=repair(data,draft,local)
+    if agreement is not None:
+        proof["local_agreement"]=agreement
     return dict(mode="local",state="trial" if final else "held",target="Integer program",strategy=strategy,
                 witness=proof,answer=final,search=work,observations=data,draft=draft)
 

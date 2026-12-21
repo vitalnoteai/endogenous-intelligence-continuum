@@ -126,11 +126,33 @@ class LocalStudy(unittest.TestCase):
         self.assertEqual(answer["predictions"],[24])
         self.assertEqual(len(trace),1)
 
+    def test_active_policy_replays_a_held_out_recovery_in_workspace(self):
+        from verification.p11.report import read
+        from bridge.continuum.self_repair.practice import stream,episode
+        result=read("agreement_result.json")
+        self.assertTrue(result["retained"])
+        a,b=result["initial"],result["consensus"]
+        self.assertEqual(b["visits"],result["plurality"]["visits"])
+        self.assertTrue(all(i<=j for i,j in zip(a["cases"],b["cases"],strict=True)))
+        self.assertEqual(b["new_errors"],0)
+        self.assertEqual(len(b["cases"])-b["solved"]-b["withheld"],48)
+        rng=stream(result["seed"],"independent agreement test")
+        for old,new in zip(a["cases"],b["cases"],strict=True):
+            data,target=episode(rng)
+            if new>old:
+                trial=investigate(json.dumps(data),"consensus")
+                self.assertEqual(trial["answer"]["predictions"],target)
+                self.assertEqual(len(trial["search"]),3)
+                self.assertEqual(trial["witness"]["local_agreement"]["support"],2)
+                break
+        else:
+            self.fail("Missing recovery")
+
     def test_reopen_and_switch_search_without_provider(self):
         from bridge.registry import execute
         data=dict(train=[[x,abs(x)] for x in range(-4,5)],test=[[-6],[10]])
         with TemporaryDirectory() as folder,patch.dict(os.environ,EIC_STATE_DIR=folder):
-            for strategy in ("original","single","recovery","wide","breadth","portfolio"):
+            for strategy in ("original","single","recovery","wide","breadth","portfolio","consensus"):
                 result=execute("eic.repair",dict(observations=json.dumps(data),strategy=strategy))["result"]["data"]
                 self.assertEqual(result["answer"]["predictions"],[6,10])
                 stored=execute("eic.memory",dict(run=result["run"]))["result"]["data"]

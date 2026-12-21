@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3657,
+  "file_count": 3660,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,8 +5025,8 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "0924cd2bdd635897db255a5afed6c806653d235e2baba5f186f15fe7b85be8f8",
-      "bytes": 7146
+      "sha256": "0d06fbf1e2d74523e7f75cb479d438cab7aeb551918d28dd02f82b3104f155e3",
+      "bytes": 7199
     },
     {
       "path": "07_Workspace/DOMAIN_PLAN.md",
@@ -5035,8 +5035,8 @@
     },
     {
       "path": "07_Workspace/ENGINEERING_BACKLOG.md",
-      "sha256": "9105e2ecdd1e13ba53336eaccf3f04cf92edf9f640a36c73320a555c4fcb8c64",
-      "bytes": 22230
+      "sha256": "1e7d4177b78ebfd9f9246f1689847c9f726656afbc6f5028ff535509ae631c44",
+      "bytes": 22409
     },
     {
       "path": "07_Workspace/EVOLUTION.md",
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "d2578f595a3938cb6fed18d92e0de7d2fb1a71a2fb6cf8521f2952392fe671b3",
-      "bytes": 9808
+      "sha256": "127c8e917e3d76f5191cdf57a818cf87904b45d0bd443e72ebb99b29129a988e",
+      "bytes": 10098
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -5535,8 +5535,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/repair_skill.py",
-      "sha256": "33633b3a28145e786698a09345bc5ec570c25682c62ba5e6ea3bfc0ae56e73fe",
-      "bytes": 4785
+      "sha256": "45eee63c83a9fc9daf65cf560775b31e0e2b1ea372fb6304e4d1569cfc56007b",
+      "bytes": 5208
     },
     {
       "path": "07_Workspace/bridge/continuum/representations.py",
@@ -5860,8 +5860,8 @@
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "39fbc61527dc3c6aa6b9ea43812474130951c97e46af21b6ab9cf39f98b69ce7",
-      "bytes": 9806
+      "sha256": "0c2027ff9f8e024dbac782d7c7910dbaa97089dcb9cceda10e9d7a8ca4e2f5cb",
+      "bytes": 10055
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",
@@ -5880,8 +5880,8 @@
     },
     {
       "path": "07_Workspace/tests/test_autonomous_repair.py",
-      "sha256": "3af5aba38f0e66ac5090f51e5b34da9a257d6a8bf1e902e356807dd04dcdd38a",
-      "bytes": 8572
+      "sha256": "f20bbd4f46aee5496d5649a71f1f4282b92a856851c8865da813eb101e80aabc",
+      "bytes": 9731
     },
     {
       "path": "07_Workspace/tests/test_campaign_release.py",
@@ -7659,14 +7659,29 @@
       "bytes": 5799
     },
     {
+      "path": "07_Workspace/verification/p11/RESULTS.md",
+      "sha256": "f2b72954ed222816a7650412f72a36e24328177390e99a7656e391f699420774",
+      "bytes": 9104
+    },
+    {
       "path": "07_Workspace/verification/p11/RUN_CARD.md",
       "sha256": "893180df3a6c97c3cbd4888f34c9d88c12c9f30fe8c48668e64f8ea545e657ed",
       "bytes": 3828
     },
     {
+      "path": "07_Workspace/verification/p11/WORKSPACE.md",
+      "sha256": "e699bc85bad678049f97eba8509f8c442c067d6a718b1eaa1bf75f231a601996",
+      "bytes": 2945
+    },
+    {
       "path": "07_Workspace/verification/p11/agreement_proposal.json",
       "sha256": "db59f2a85a0bda6ca5c3b52ff36827bbb7ec5ea84d9af63be6d9d23e342d2a6b",
       "bytes": 3939
+    },
+    {
+      "path": "07_Workspace/verification/p11/agreement_result.json",
+      "sha256": "c7f0c8021e6a97520ac78234b1333ba27dd6ced1b5fa12d8d17a369d85368771",
+      "bytes": 7117
     },
     {
       "path": "07_Workspace/verification/p11/agreement_seed.json",
@@ -8780,13 +8795,13 @@
     },
     {
       "path": "07_Workspace/verification/p11/replay.py",
-      "sha256": "8b74582b2d09de2423ff0217ad3660c46e21317aeae9105ae3988749f27aa3e2",
-      "bytes": 2729
+      "sha256": "1f3aa4e59346928c1e56f91e0e637fb95c64c9a972c873ab09f5a7fe5b8ad004",
+      "bytes": 3055
     },
     {
       "path": "07_Workspace/verification/p11/report.py",
-      "sha256": "a75bba8e024e3e73abc55b20738eb570aea598519fb8627e723f6e610d1a76a1",
-      "bytes": 5757
+      "sha256": "e85fef05292980fcf8837bf8fa10fff1a03210cf36a2bc2563295c22c91a55c2",
+      "bytes": 7765
     },
     {
       "path": "07_Workspace/verification/p11/reviews.py",
@@ -18280,13 +18295,13 @@
     },
     {
       "path": "ENGINEERING_PLAN.md",
-      "sha256": "3c4291db921590424ecdc5c0a38925008c232772266c99f2824c424729527b95",
-      "bytes": 30723
+      "sha256": "e5016b95a8a93bca4649616c58f68f1df8126e413bb3f52fc7e6de2862f3170f",
+      "bytes": 31134
     },
     {
       "path": "README.md",
-      "sha256": "744071bb9309fdf139a114701ab25a7f3deef3acac5dcc5bd13a8d6e0e0fd3be",
-      "bytes": 14019
+      "sha256": "cce0f7b5b37e2115cf85cfab2de973bfde4350ef6c33d3c9d37ea8470639d046",
+      "bytes": 14596
     }
   ]
 }

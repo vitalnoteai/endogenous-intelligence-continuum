@@ -14,6 +14,7 @@ from verification.p11.reviews import summary
 
 LOCAL="d1d5f88e24e0851eed4663575510f2501cd6f4de"
 GUARD="dd516db08ce9aa8e18fdbeaaea37ad024b1f8ecb"
+AGREEMENT="86ee4f0ce504191b858aeaac1859e73549592b24"
 
 
 def run(name,*args,isolated=True):
@@ -32,6 +33,9 @@ def freezes():
     pin(GUARD,folder/"guard.py")
     for name in ("guard.py","guard_seed.json","guard_proposal.json","GUARD.md","validation.json"):
         pin(GUARD,HERE/name)
+    pin(AGREEMENT,folder/"consensus.py")
+    for name in ("consensus.py","agreement_seed.json","agreement_proposal.json","AGREEMENT.md","guard_result.json"):
+        pin(AGREEMENT,HERE/name)
 
 
 def primary():
@@ -59,7 +63,8 @@ def main(quick):
         repeat(HERE/"runs"/("extra"+tag))
     if not quick:
         for script,args in (("train",()),("recovery",("propose",)),("recovery",("validate",)),
-                            ("subgoals",()),("transfer",("synthetic",)),("guard",("design",)),("guard",("confirm",))):
+                            ("subgoals",()),("transfer",("synthetic",)),("guard",("design",)),("guard",("confirm",)),
+                            ("consensus",("design",)),("consensus",("confirm",))):
             run(script+".py",*args)
     print("P11 diagnostic reproduced. P11 remains open.")
 
