@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3420,
+  "file_count": 3434,
   "files": [
     {
       "path": ".gitattributes",
@@ -7767,6 +7767,76 @@
       "path": "07_Workspace/verification/p11/report.py",
       "sha256": "a8b04cce91ad48d6fad409fa4c383c95e730435d91eaf62b9b9d7857d3548191",
       "bytes": 1364
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/answers.json",
+      "sha256": "f32b477c555ffe78d25edc64a3de4f8c0f7dbb39bddd63127d0a33a0fadac7ab",
+      "bytes": 8977
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/labels.json",
+      "sha256": "cb643e558cc46a8264d93d741fa965b0ff61a12d157c798916dc5113bccb5521",
+      "bytes": 205
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/open.json",
+      "sha256": "8d7a02da4f6435c288f4c77bf20bf47d0c7de31e82c3c6807ee2113acc68632e",
+      "bytes": 16302
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/questions.json",
+      "sha256": "c6f4aaba8bed5861690304f1b3871c8d1dc27592469a0767fbace10fc13a74fe",
+      "bytes": 15019
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/seal.json",
+      "sha256": "456d135a5c972c1a35b347c7fe41a18acb681233ba83a284b00eea53113070ce",
+      "bytes": 545
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/start.json",
+      "sha256": "09bad9877a9ae056407b01cf37fb4b56aa5b2884194939082aa7c25edf6d47d0",
+      "bytes": 671
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/A/structured.json",
+      "sha256": "176bfb1aff338723c81389b75a19e620afbe7faade518ed5f8bbcc4b77e886ef",
+      "bytes": 33662
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/answers.json",
+      "sha256": "bf89f413b9d20edf9919e96cd9df5e41e88d1af3b19408e3d20e4370af34b7ad",
+      "bytes": 12404
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/labels.json",
+      "sha256": "07ec4c3c758cc78bd0bd76cee0931e496782c0fc826f81ef34022329fd28200f",
+      "bytes": 205
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/open.json",
+      "sha256": "a156499bdbe1db007133a5367ce55fd456ad462109cf5a4afa409387394238bc",
+      "bytes": 21798
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/questions.json",
+      "sha256": "55d3e23a49760455cc986616f71377b33236f32e8bd10fbb7543142c83455eec",
+      "bytes": 14738
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/seal.json",
+      "sha256": "7bb28b9775176027a92a9d256808c48c88748eeb502ff63c663715b64fa302fc",
+      "bytes": 545
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/start.json",
+      "sha256": "e73a2765b6cc1747819c348b42b369ca4e7755b33e25eacbc71a53f0f19aef1b",
+      "bytes": 671
+    },
+    {
+      "path": "07_Workspace/verification/p11/runs/B/structured.json",
+      "sha256": "e24a8abe2ad165dadefc073b69e0b7bf8c7aaaf58c4f25b5fd262fc0c9bd3fce",
+      "bytes": 42798
     },
     {
       "path": "07_Workspace/verification/p11/sessions.py",
