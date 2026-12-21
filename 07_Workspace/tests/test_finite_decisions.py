@@ -21,6 +21,8 @@ class FiniteDecisions(unittest.TestCase):
         self.worker = Reasoner(["fill","join"])
 
     def test_random_products_against_independent_enumeration(self):
+        from bridge.continuum.finite.language import parse
+        from bridge.continuum.finite.sparse import recover
         rng=random.Random(134516)
         for trial in range(120):
             n=rng.randint(2,6)
@@ -64,6 +66,11 @@ class FiniteDecisions(unittest.TestCase):
                 else:
                     self.assertIsNone(answer["choice"])
                 self.assertEqual(record["computed"]+record["reused"],record["plan"]["cells"])
+                sparse,_=recover(parse(project,arg))
+                for name in ("feasible","best","optimal"):
+                    self.assertEqual(answer[name],sparse[name])
+                if sparse["choice"] is not None:
+                    self.assertEqual(results[tuple(sparse["choice"][k] for k in names)],best)
 
     def test_caching_tracks_dependencies_and_values(self):
         p=dict(context="Opaque",domains={k:[0,1,2] for k in "abcd"},
@@ -176,3 +183,32 @@ class FiniteDecisions(unittest.TestCase):
     def test_exact_presentation_above_javascript_safe_range(self):
         from bridge.continuum.finite_skill import readable
         self.assertEqual(readable(dict(feasible=10**17-1))["feasible"],"99999999999999999")
+
+    def test_sparse_capacity_recovery_and_unrestricted_decline(self):
+        from bridge.continuum.finite.sparse import Adaptive
+        from bridge.continuum.finite.solver import CapacityError
+        d={f"x{i}":[0,1] for i in range(24)}
+        hard=[f"Require x0 != x{i}." for i in range(1,24)]
+        p=dict(context="trial",domains=d,goal="Minimize 1.\n"+"\n".join(hard))
+        solver=Adaptive([None])
+        r,trace=solver.solve(p)
+        self.assertEqual(trace["strategy"],"sparse")
+        self.assertEqual((r["feasible"],r["best"],r["optimal"]),(2,1,2))
+        changed,_=solver.solve(p,dict(context="pin",goal="Require x17 == 0."))
+        self.assertEqual(changed["feasible"],1)
+        with self.assertRaises(CapacityError):
+            solver.solve(dict(p,goal="\n".join(f"Minimize x0+x{i}." for i in range(1,24))))
+        with self.assertRaisesRegex(ValueError,"division"):
+            solver.solve(dict(p,goal=p["goal"]+"\nMinimize 1//x0."))
+
+    def test_streaming_ties_are_counted_across_chunk_boundaries(self):
+        from bridge.continuum.finite.language import parse
+        from bridge.continuum.finite.sparse import recover
+        p=dict(context="trial",domains={v:[0,1,2] for v in "pqrs"},
+               goal="Require p!=q.\nForbid r==s.\nMinimize abs(p-r).")
+        with patch("bridge.continuum.finite.sparse.MAX_BUCKET",4):
+            r,_=recover(parse(p))
+        self.assertEqual((r["feasible"],r["optimal"],r["best"]),(36,12,0))
+        for extra in ("Require 0.","Forbid 1."):
+            empty,_=recover(parse(dict(p,goal=p["goal"]+"\n"+extra)))
+            self.assertEqual(empty,dict(feasible=0,best=None,optimal=0,choice=None))

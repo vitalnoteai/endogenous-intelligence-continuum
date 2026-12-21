@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3702,
+  "file_count": 3706,
   "files": [
     {
       "path": ".gitattributes",
@@ -5309,6 +5309,11 @@
       "bytes": 5850
     },
     {
+      "path": "07_Workspace/bridge/continuum/finite/sparse.py",
+      "sha256": "ae729fe5fb9a417d388f449b0be0cdb37ef88b33684c48793579e03652dc3029",
+      "bytes": 5711
+    },
+    {
       "path": "07_Workspace/bridge/continuum/finite_skill.py",
       "sha256": "3143bd46304fcba7e45c1f9fc313cdecd57192c7ccee7bcb714234432c29285d",
       "bytes": 4247
@@ -5945,8 +5950,8 @@
     },
     {
       "path": "07_Workspace/tests/test_finite_decisions.py",
-      "sha256": "ddcb65cd99bde6d9ed04c3f918b6707a6f5b88105a16387a2a59d08660c548cc",
-      "bytes": 9453
+      "sha256": "5ecf5243933d6563825c808ba56258016f92e213ee4df38869d1ef15217afc2b",
+      "bytes": 11563
     },
     {
       "path": "07_Workspace/tests/test_generations.py",
@@ -8834,6 +8839,11 @@
       "bytes": 190
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/CAPACITY.md",
+      "sha256": "fb91d5ec2274d823f5ad7dae3489ccb32278c5b76a72c3bcefba10910e542946",
+      "bytes": 3059
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/CONTRACT.md",
       "sha256": "6e4b90343c4765cb6ab362cfb8956d2147a83aa0e6f21662b8b0099a740456b4",
       "bytes": 4000
@@ -8874,6 +8884,11 @@
       "bytes": 129
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/assemble.py",
+      "sha256": "dabb3a2f02723e0c7d914e208caebf09a7cb79963ec902c8d62551a0135ae840",
+      "bytes": 2674
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/audit.py",
       "sha256": "75b0f9dce2a260b4969ad95b7c2ea76dc33b628415d2101c1c236eab6c6ea2fd",
       "bytes": 6388
@@ -8904,6 +8919,11 @@
       "bytes": 129
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/capacity.py",
+      "sha256": "8d8ec4263e1d1b49333a4a1662f163e69a0dd83330dd244d26a1cf5c4a9c0a27",
+      "bytes": 3383
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/commitments.json",
       "sha256": "6d747faffeffe685fe0ac18933ca3df50e7e750afbdf45229470b8a5105575f2",
       "bytes": 422
@@ -8925,8 +8945,8 @@
     },
     {
       "path": "07_Workspace/verification/p11/decisions/report.py",
-      "sha256": "52acc601eab3594007ec9841bb370a7e3100a16c309a382b46ebab9a80220216",
-      "bytes": 4449
+      "sha256": "6dff486cea6ab94e3c679d3a7c910dcc73b85bef70a0e47dc3858564c6e2c97f",
+      "bytes": 5984
     },
     {
       "path": "07_Workspace/verification/p11/decisions/seeds.json",

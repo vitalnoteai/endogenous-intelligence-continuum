@@ -50,6 +50,16 @@ def dashboard():
             description="Each reviewer supplied seven projects. A project counts only if the original decision "
                         "and its revision both passed. EIC used no model drafts. The AI panel combined both "
                         "direct answers in a third session."))
+        stages=[]
+        for tag in "AB":
+            for stage in ("initial","change"):
+                clocks={c["arm"]:c for c in data["clocks"] if c["suite"]==tag and c["stage"]==stage}
+                stages.append(dict(suite=tag,stage=stage,**{
+                    NAMES[a]:round(clocks[a]["elapsed"],3) for a in ("reuse","first","second","panel")}))
+        sections.append(dict(title="Seconds to return seven answers",rows=stages,
+            description="Each group shared a 360 second limit. The panel clock includes its analysts. "
+                        "EIC's clock includes the three local controls run before it. "
+                        "Training and reviewer time are outside these clocks."))
         for tag in "AB":
             results=[dict(area=r["area"],**{NAMES[k]:"pass" if r["passes"][k] else "fail"
                                           for k in ("reuse","first","second","panel")})
@@ -66,6 +76,17 @@ def dashboard():
         sections.append(dict(title="Revising the decision",rows=work,
             description="Table entries quantify the work reused from the first answer. "
                         "Planning overhead and verification are separate."))
+        outcomes=[]
+        for arm in ("first","second","panel","expert_team"):
+            group=[x for x in verdict["comparisons"] if x["rival"]==arm]
+            outcomes.append(dict(rival=NAMES.get(arm,"Human expert team"),
+                 wins=sum(x["difference"]==1 for x in group),ties=sum(x["difference"]==0 for x in group),
+                 losses=sum(x["difference"]==-1 for x in group),
+                 missing=sum(x["difference"] is None for x in group)))
+        sections.append(dict(title="What still blocks P11",rows=outcomes,
+            description="Each comparison requires a useful, statistically supported advantage. "
+                        "Missing time or cost comparisons receive no credit. The AI panel used the same "
+                        "two analysts used for the direct comparisons."))
         limits.extend([f"{verdict['missing']} comparisons are missing a human team or verified total costs.",
                        "Each area has one project per suite. This cannot establish superiority or "
                        "sustained independent research."])
