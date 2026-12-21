@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4020,
+  "file_count": 4023,
   "files": [
     {
       "path": ".gitattributes",
@@ -15,8 +15,8 @@
     },
     {
       "path": ".github/workflows/independent-digital-checks.yml",
-      "sha256": "6b798bc59e9e3318c0349fea216504b22fcb1bffad2b42639258b744a7507325",
-      "bytes": 5830
+      "sha256": "7a0b3dc6b1b120334e7c991e26d63cb63977584de26e128eb6655d8c079a5cc9",
+      "bytes": 7873
     },
     {
       "path": ".github/workflows/release-integrity.yml",
@@ -20052,6 +20052,21 @@
       "path": "09_Independent_Digital_Checks/p11_rival/run_rival.py",
       "sha256": "d0ba1a5d0df0815a56386ca09fd7030519beeed31c991b826275f273be589214",
       "bytes": 2517
+    },
+    {
+      "path": "09_Independent_Digital_Checks/p5_fresh/.gitignore",
+      "sha256": "61f65dd9598c7421870bf4918332637f83f34abe1f9fc7cc095852ef7a1b44f7",
+      "bytes": 6
+    },
+    {
+      "path": "09_Independent_Digital_Checks/p5_fresh/COMMITMENT.json",
+      "sha256": "dc58a51163b16d69da8c7a57a3a1a63d7495df3c1f1b35b94fa1e5b4f36418ac",
+      "bytes": 1155
+    },
+    {
+      "path": "09_Independent_Digital_Checks/p5_fresh/run_fresh.py",
+      "sha256": "c2bc719b4753d0d88ed35cb75aad46ca427c9c5d93560a1c7fc5e0d0af43869c",
+      "bytes": 3552
     },
     {
       "path": "09_Independent_Digital_Checks/portability/frozen_p10_inputs.json.gz",

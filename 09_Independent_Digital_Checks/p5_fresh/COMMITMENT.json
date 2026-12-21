@@ -1,0 +1,15 @@
+{
+  "purpose": "Fresh P5 draw of the frozen repaired build. No code change after this file is pushed.",
+  "frozen_build": "3f0fa324762873ed4437e5de0e408c6877432c1e",
+  "p5_repair_commit": "362aabb0eda6a0c43d9cc77b6d6f6450f3071a12",
+  "entropy_source": "drand quicknet (League of Entropy), chain 52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971",
+  "drand_round": 35024200,
+  "drand_round_time_utc": "2026-12-21T17:59:24Z",
+  "entropy_rule": "entropy[S] = sha256(bytes.fromhex(randomness) + b'EIC-P5-fresh/' + S).hexdigest() for S in A, B, C",
+  "groups_per_family": 96,
+  "authors": "Unchanged frozen author generators 07_Workspace/verification/p5/author/{A,B,C}/author.py and validate.py",
+  "runner": "07_Workspace/verification/p5/trial.py run() with Docker isolation, one submission per set, no retries",
+  "assessment": "07_Workspace/verification/p5/assess.py assess(), unchanged pass rule",
+  "harness_change": "Only the registered-input gate reads this folder's fresh_commitments.json instead of the historical commitments.json",
+  "counting": "Any failure is reported. No rerun, repair or replacement draw under this commitment."
+}

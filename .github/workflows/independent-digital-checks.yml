@@ -117,3 +117,42 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ runner.temp }}/*.json
+  p5-fresh-draw:
+    # Fresh P5 draw seeded by a public randomness round committed in advance
+    # (09_Independent_Digital_Checks/p5_fresh/COMMITMENT.json). Docker workers as registered.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.3"
+      - run: python -m pip install -q -r 09_Independent_Digital_Checks/requirements.txt
+      - name: Pull the registered worker image
+        run: docker pull python@sha256:5e59aae31ff0e87511226be8e2b94d78c58f05216efda3b07dbbed938ec8583b
+      - name: Wait for the committed beacon round
+        run: |
+          R=$(python -c "import json;print(json.load(open('09_Independent_Digital_Checks/p5_fresh/COMMITMENT.json'))['drand_round'])")
+          for i in $(seq 1 80); do
+            curl -sf "https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/$R" && exit 0
+            sleep 15
+          done
+          exit 1
+      - name: Run the fresh draw once
+        run: python -I 09_Independent_Digital_Checks/p5_fresh/run_fresh.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: p5-fresh-draw
+          path: |
+            09_Independent_Digital_Checks/p5_fresh/beacon.json
+            09_Independent_Digital_Checks/p5_fresh/fresh_commitments.json
+            09_Independent_Digital_Checks/p5_fresh/results.json
+            09_Independent_Digital_Checks/p5_fresh/work/result-*/ledger.json
+            09_Independent_Digital_Checks/p5_fresh/work/result-*/decisions.json
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: github.event_name == 'push' && success()
+        with:
+          subject-path: 09_Independent_Digital_Checks/p5_fresh/results.json
