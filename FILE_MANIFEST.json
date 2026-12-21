@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3672,
+  "file_count": 3690,
   "files": [
     {
       "path": ".gitattributes",
@@ -5289,6 +5289,21 @@
       "bytes": 8534
     },
     {
+      "path": "07_Workspace/bridge/continuum/finite/__init__.py",
+      "sha256": "7d1b718c05ef2973cde0a61b42a306f5baeb50b32e3de13ae9959912c2bf88f6",
+      "bytes": 91
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/finite/language.py",
+      "sha256": "92a8b1dbe4f3559cdb65f80c838481141e31a78a9f473e4db1fbafa635e84988",
+      "bytes": 6538
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/finite/planning.py",
+      "sha256": "5df05de690acbd92eed0166b90de542f96a60e58913cfcca58a812e19f82e9d8",
+      "bytes": 6084
+    },
+    {
       "path": "07_Workspace/bridge/continuum/gaps.py",
       "sha256": "5215ce07994253337de13ce265e81eb7da01bddd0de73311e4eaabe58fa7105f",
       "bytes": 2526
@@ -8797,6 +8812,81 @@
       "path": "07_Workspace/verification/p11/contest.py",
       "sha256": "69d21fd559d72c64083bb14aeb171a78c4ebc2699c5a7b17fdf7a546acf9a609",
       "bytes": 5210
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/.gitattributes",
+      "sha256": "4141e2dca08b632c3d0076f67d5a4da9ae851f45031898094ef9ff3209d8e92c",
+      "bytes": 190
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/CONTRACT.md",
+      "sha256": "6e4b90343c4765cb6ab362cfb8956d2147a83aa0e6f21662b8b0099a740456b4",
+      "bytes": 4000
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/REGISTRATION.md",
+      "sha256": "9c571501ac1ebb167af9b50877029f6d2a837f2f6655d0ec7c3331ba575e64df",
+      "bytes": 4869
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/alpha/registration/manifest.json",
+      "sha256": "cbec4867e959e1b3cb71420a5c661f57423baa2e8454b02bed1aae2ec9c36a36",
+      "bytes": 196
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/alpha/registration/protocol.json",
+      "sha256": "ce321b8285b25ccae92f1b05d2c03675b79aae0c60d6f24cf4da6c1729a18e42",
+      "bytes": 5725
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/alpha/registration/public.hex",
+      "sha256": "2f8ea6105339a378ccf70c5bcde1ee8793c63b954b16e539c7dba6ba9d7c1715",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/alpha/registration/signature.hex",
+      "sha256": "5b88f7af3c1644d9e651c70ec744450fb87f5556f90c640caffb1fb1dcd7d08a",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/beta/registration/grade.py",
+      "sha256": "fc8d09aab6eb2c3bee0c84c563a90e27ade0df5df1e5a7e5e07d794f59fdb85c",
+      "bytes": 1487
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/beta/registration/manifest.json",
+      "sha256": "17b53282d2f1480bfa46acf1a34fda14d6874c16a47bd7eb2d3f288b3f7bc4cd",
+      "bytes": 253
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/beta/registration/protocol.json",
+      "sha256": "fec242ef4e07a0e19e5dfd7700bd21013ad5eedcb51879fc49a2a76841e67b6d",
+      "bytes": 4683
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/beta/registration/public.hex",
+      "sha256": "62befe91d08bcf6de0c4ecef3cca8c6de1c29325ea64c0be8cbd9da09a1dac03",
+      "bytes": 65
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/beta/registration/signature.hex",
+      "sha256": "1ee7ec396c2ea044d14d1ec8efb38232203394e252472696e76351deb48abff5",
+      "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/common.py",
+      "sha256": "885716c943282b8ea3ee3ae8076a0f02288b080f0038fab57bca661d09eb9674",
+      "bytes": 748
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/seeds.json",
+      "sha256": "c37ef13d09efabae2b002b985054ff7579a7227ea9404e57c0ee48bf0e34cfd3",
+      "bytes": 196
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/train.py",
+      "sha256": "6643b2f28c1a610538146bf12fb3dfecd320c03eda26aa4e8b462f989efdbdc6",
+      "bytes": 1104
     },
     {
       "path": "07_Workspace/verification/p11/evaluation.py",
