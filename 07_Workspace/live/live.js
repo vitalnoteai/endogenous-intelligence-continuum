@@ -85,6 +85,7 @@ function chrome() {
     btn('choose', 'Solve a written project', 'Compass', '', 'eic.projects') +
     btn('choose', 'Investigate a formula', 'Lightbulb', '', 'eic.discover') +
     btn('choose', 'Test an autonomous repair', 'Layers', '', 'eic.repair') +
+    btn('choose', 'Solve a decision', 'Compass', '', 'eic.decide') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
@@ -503,6 +504,8 @@ document.addEventListener('click', (event) => {
     case 'newWorkload':
     case 'campaignCase':
     case 'amendProject':
+    case 'amendDecision':
+    case 'decisionExample':
     case 'inspect':
     case 'measure':
     case 'revise':

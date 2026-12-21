@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3696,
+  "file_count": 3701,
   "files": [
     {
       "path": ".gitattributes",
@@ -5025,7 +5025,7 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "0d06fbf1e2d74523e7f75cb479d438cab7aeb551918d28dd02f82b3104f155e3",
+      "sha256": "7e896ead9c8eaad0b0de994b8273148d90078f72bf9c77fd1703e1b3cad3eee2",
       "bytes": 7199
     },
     {
@@ -5065,8 +5065,8 @@
     },
     {
       "path": "07_Workspace/README.md",
-      "sha256": "127c8e917e3d76f5191cdf57a818cf87904b45d0bd443e72ebb99b29129a988e",
-      "bytes": 10098
+      "sha256": "f4196bffb59828c5cc117fa9e16324715764e1e73935d350e00bf29b42b99bd8",
+      "bytes": 10366
     },
     {
       "path": "07_Workspace/REASONING.md",
@@ -5145,8 +5145,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/__init__.py",
-      "sha256": "634504d15bb1e3845d774c1765dadf0bdc320e723362a406ab1cf888f149cde0",
-      "bytes": 6771
+      "sha256": "7a9c1021ce466a85542c39c546d2fb25a6f40e59f0518cb82f5c45d89c16b32a",
+      "bytes": 6811
     },
     {
       "path": "07_Workspace/bridge/continuum/adaptation.py",
@@ -5307,6 +5307,11 @@
       "path": "07_Workspace/bridge/continuum/finite/solver.py",
       "sha256": "aaa105ca5a8f9f1910a6d60906bd57648b2bc5ed4873a14d963680328e44e6b1",
       "bytes": 5850
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/finite_skill.py",
+      "sha256": "3143bd46304fcba7e45c1f9fc313cdecd57192c7ccee7bcb714234432c29285d",
+      "bytes": 4247
     },
     {
       "path": "07_Workspace/bridge/continuum/gaps.py",
@@ -5765,8 +5770,8 @@
     },
     {
       "path": "07_Workspace/live/learning.js",
-      "sha256": "5259b723134e73fe66bfec689c1e19a09b6bbe44ede83c394ce0513176b7a27d",
-      "bytes": 38915
+      "sha256": "0131932d0a57893ae68359011d56679b8c0ca958e319abd296fa572dd66f09b6",
+      "bytes": 41213
     },
     {
       "path": "07_Workspace/live/live.css",
@@ -5775,8 +5780,8 @@
     },
     {
       "path": "07_Workspace/live/live.js",
-      "sha256": "f69c7e928983b2857f9d62830229cdc9edff8c6a67a069494d063b567ad53f3e",
-      "bytes": 25208
+      "sha256": "ff009ac7b7f0a1331766b296a183b89b8c2b5d249bf41730f403c79327e461f9",
+      "bytes": 25331
     },
     {
       "path": "07_Workspace/live/native.js",
@@ -5880,8 +5885,8 @@
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "0c2027ff9f8e024dbac782d7c7910dbaa97089dcb9cceda10e9d7a8ca4e2f5cb",
-      "bytes": 10055
+      "sha256": "8cb5be9fc9f792065c20c0f41417cefd3391653af2cbd15c73998bdca8870006",
+      "bytes": 11381
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",
@@ -5940,8 +5945,8 @@
     },
     {
       "path": "07_Workspace/tests/test_finite_decisions.py",
-      "sha256": "d3b17c078d19cebdd35ab8f3714e6d7d37820b45c3a05c0571364efbe823c79d",
-      "bytes": 6005
+      "sha256": "ddcb65cd99bde6d9ed04c3f918b6707a6f5b88105a16387a2a59d08660c548cc",
+      "bytes": 9453
     },
     {
       "path": "07_Workspace/tests/test_generations.py",
@@ -8844,6 +8849,11 @@
       "bytes": 2545
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/WORKSPACE.md",
+      "sha256": "7e90f6e8b9b9d15406c1577efa29be31fbcdafd6eb553d63c1b4f8a2b2081b84",
+      "bytes": 3024
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/alpha/registration/manifest.json",
       "sha256": "cbec4867e959e1b3cb71420a5c661f57423baa2e8454b02bed1aae2ec9c36a36",
       "bytes": 196
@@ -8862,6 +8872,11 @@
       "path": "07_Workspace/verification/p11/decisions/alpha/registration/signature.hex",
       "sha256": "5b88f7af3c1644d9e651c70ec744450fb87f5556f90c640caffb1fb1dcd7d08a",
       "bytes": 129
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/audit.py",
+      "sha256": "75b0f9dce2a260b4969ad95b7c2ea76dc33b628415d2101c1c236eab6c6ea2fd",
+      "bytes": 6388
     },
     {
       "path": "07_Workspace/verification/p11/decisions/beta/registration/grade.py",
@@ -8894,9 +8909,19 @@
       "bytes": 748
     },
     {
+      "path": "07_Workspace/verification/p11/decisions/decision.py",
+      "sha256": "437502eaa5207a6921bc8d20f4cc46b67fd98aad18502194af9c778042846fc1",
+      "bytes": 5788
+    },
+    {
       "path": "07_Workspace/verification/p11/decisions/learn.json",
       "sha256": "c531c8c4d2a39b33fc9f03e197791311971fe0de848182dd730ed1703bf2f0f8",
       "bytes": 7631
+    },
+    {
+      "path": "07_Workspace/verification/p11/decisions/report.py",
+      "sha256": "52acc601eab3594007ec9841bb370a7e3100a16c309a382b46ebab9a80220216",
+      "bytes": 4449
     },
     {
       "path": "07_Workspace/verification/p11/decisions/seeds.json",

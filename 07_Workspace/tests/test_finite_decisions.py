@@ -1,7 +1,11 @@
 """Exact small-case oracle and adversarial checks independent of reviewer assignments."""
 from itertools import product
+import json
+import os
 import random
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 try:
     import numpy
@@ -116,3 +120,59 @@ class FiniteDecisions(unittest.TestCase):
         for changes,best in ((None,1),([c]*7,0)):
             answers,_=local("reuse",prepare("A",[p]*7,changes),dict(active=["fill"]),cache)
             self.assertTrue(all(r["best"]==best for r in answers.values()))
+
+    def test_decision_requires_independent_coverage_and_no_critical_loss(self):
+        from verification.p11.decisions.decision import qualify,K,theoretical_minimum
+        self.assertEqual(K,112)
+        n=theoretical_minimum(1.)
+        evidence=[(str(i),True,False) for i in range(n)]
+        flags=dict(eligible=True,resources=True,random_sample=True,approved_margin=True)
+        self.assertEqual(qualify(evidence[:1],**flags)["simultaneous95"],[-1.,1.])
+        self.assertFalse(qualify(evidence[:-1],**flags)["qualifies"])
+        self.assertTrue(qualify(evidence,**flags)["qualifies"])
+        for k in flags:
+            self.assertFalse(qualify(evidence,**dict(flags,**{k:False}))["qualifies"])
+        self.assertFalse(qualify(evidence,**flags,absent=["missing human"])["qualifies"])
+        more=[(str(i),True,False) for i in range(100)]
+        more.append(("critical",False,True))
+        self.assertFalse(qualify(more,**flags)["qualifies"])
+        with self.assertRaises(ValueError):
+            qualify(evidence+evidence,**flags)
+
+    def test_disputed_and_late_scores_cannot_pass(self):
+        from verification.p11.decisions.decision import grade_matrix,ARMS,PHASES
+        slots={str(i):k for i,k in enumerate(ARMS)}
+        ids=[f"A{i:02d}" for i in range(1,8)]
+        grade=lambda:{s:{k:{"initial":True,"change":True,"pass":True} for k in ids} for s in slots}
+        records={s:dict(outputs={a:dict(end=1,delivery={k:{} for k in ids}) for a in ARMS}) for s in PHASES}
+        right=grade()
+        self.assertEqual(len(grade_matrix("A",slots,records,grade(),right)),7)
+        right["2"]["A01"]["change"]=False
+        with self.assertRaises(ValueError):
+            grade_matrix("A",slots,records,grade(),right)
+        records["change"]["outputs"]["reuse"]["end"]=361
+        with self.assertRaises(ValueError):
+            grade_matrix("A",slots,records,grade(),grade())
+
+    def test_reopen_and_revise_original_only(self):
+        from verification.p11.decisions.report import SAMPLE
+        from bridge.registry import execute
+        with TemporaryDirectory() as f,patch.dict(os.environ,EIC_STATE_DIR=f):
+            first=execute("eic.decide",dict(request=json.dumps(SAMPLE)))["result"]["data"]
+            update=dict(initial=first["run"],request=json.dumps(dict(context="More",goal="Require mosaics >= 2.")))
+            result=execute("eic.decide",update)["result"]["data"]
+            self.assertEqual(first["answer"],result["previous"])
+            self.assertLess(result["answer"]["best"],first["answer"]["best"])
+            reopened=execute("eic.memory",dict(run=result["run"]))["result"]["data"]
+            self.assertEqual(reopened["result"],result)
+            self.assertEqual(reopened["dependencies"],[first["run"]])
+            with self.assertRaises(ValueError):
+                execute("eic.decide",dict(update,initial=result["run"]))
+            with self.assertRaises(ValueError):
+                execute("eic.decide",dict(update,project="unrelated"))
+            with self.assertRaises(ValueError):
+                execute("eic.decide",dict(request='{"domains":{},"domains":{}}'))
+
+    def test_exact_presentation_above_javascript_safe_range(self):
+        from bridge.continuum.finite_skill import readable
+        self.assertEqual(readable(dict(feasible=10**17-1))["feasible"],"99999999999999999")

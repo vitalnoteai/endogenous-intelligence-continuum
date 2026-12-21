@@ -62,7 +62,15 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'repair_study') {
+  if (item.type === 'p11_decision') {
+    controls += next('Load example', 'decisionExample');
+    result = '<h3>Decision on P11</h3><p>' + esc(item.summary) + '</p>' +
+      item.sections.map(s => '<h4>' + esc(s.title) + '</h4><p>' + esc(s.description) +
+        '</p>' + table(s.rows)).join('') + item.limits.map(s=>'<p>' + esc(s) + '</p>').join('');
+  } else if (item.type === 'finite_decision') {
+    controls += item.initial ? next('Original decision','inspect',item.initial) : next('Add evidence','amendDecision');
+    result = finitePanel(item);
+  } else if (item.type === 'repair_study') {
     result = repairStudyPanel(item);
   } else if (item.type === 'discovery') {
     result = discoveryPanel(item);
@@ -268,6 +276,26 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function finitePanel(item) {
+  const answer=item.answer;
+  const row=(name,r)=>({stage:name,feasible:r.feasible,best:r.best ?? 'None',optimal:r.optimal});
+  const stats=item.previous ? [row('Original',item.previous),row('Revised',answer)] : [row('Original',answer)];
+  const choices=Object.keys(item.domains).map(k=>({
+    variable:k,options:item.domains[k].join(', '),
+    ...(item.previous ? {earlier:item.previous.choice?.[k] ?? 'None'} : {}),
+    chosen:answer.choice?.[k] ?? 'None'
+  }));
+  return '<h3>' + (item.initial ? 'Revised decision' : 'Decision and alternatives') + '</h3><p>' +
+    esc(item.context) + '</p>' + table(stats) +
+    (answer.choice ? '' : '<p>No assignment satisfies every requirement.</p>') +
+    '<h4>Choices</h4>' + table(choices) + '<h4>Written goal</h4><pre>' + esc(item.goal) + '</pre>' +
+    (item.change ? '<h4>New evidence</h4><p>' + esc(item.change.context) + '</p><pre>' +
+      esc(item.change.goal) + '</pre>' : '') +
+    '<h4>Calculation order</h4><p>' + esc(item.trace.sequence.join(' → ')) + '</p>' +
+    table([{computed:item.trace.computed,reused:item.trace.reused,total:item.trace.plan.cells}]) +
+    '<p>Counts measure table entries. Reuse applies when both the inputs and the earlier calculations match.</p>';
 }
 
 function repairStudyPanel(item) {
@@ -519,10 +547,19 @@ function followLearning(action, value) {
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
     successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
     newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns', amendProject:'projects',
+    amendDecision:'decide', decisionExample:'decide',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'amendProject') {
+  if (action === 'decisionExample') {
+    el('field-request').value=JSON.stringify(method.example,null,2);
+    el('field-request').focus();
+  } else if (action === 'amendDecision') {
+    el('field-initial').value=method.run;
+    el('field-request').placeholder='Supply an object with context and goal. All earlier sentences remain active.';
+    el('field-request').required=true;
+    el('field-request').focus();
+  } else if (action === 'amendProject') {
     el('field-initial').value = method.run;
     el('field-brief').value = '';
     el('field-brief').required = true;
