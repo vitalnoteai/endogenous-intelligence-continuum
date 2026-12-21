@@ -80,7 +80,8 @@ def cost(nodes):
     labels = [node[0] for node in nodes]
     return {"ops":len(nodes)-labels.count("x")-labels.count("c"),
             "constants":labels.count("c"), "divides":labels.count("/"),
-            "roots":labels.count("sqrt"),"trans":labels.count("exp")+labels.count("log")}
+            "roots":labels.count("sqrt"),"trans":labels.count("exp")+labels.count("log"),
+            "unary":sum(labels.count(k) for k in ("sqrt","exp","log"))}
 
 
 def eligible(nodes, limits):

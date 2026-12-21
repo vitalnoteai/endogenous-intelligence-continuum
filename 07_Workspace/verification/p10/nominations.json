@@ -1,0 +1,20 @@
+[
+  {
+    "field": "A",
+    "attempt": 1,
+    "proposal": "development/A/proposal.json",
+    "sha256": "086ddf4a96c507ef8f3fae905e7e46a69701f30843b6f1f36c2ac9debabc45c1"
+  },
+  {
+    "field": "B",
+    "attempt": 1,
+    "proposal": "development/B/proposal.json",
+    "sha256": "413b5b17bc769ee2de53af42854675586ea01e12feb288c9832843b410dfc3b2"
+  },
+  {
+    "field": "C",
+    "attempt": 1,
+    "proposal": "development/C/proposal.json",
+    "sha256": "c4276c007f108da467096d06d062403f2a07c5bc5d6baed4d082027c6053fcce"
+  }
+]
