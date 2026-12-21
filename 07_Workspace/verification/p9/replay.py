@@ -76,7 +76,8 @@ def replay(workspace, generation):
 def series():
     releases = json.loads((HERE/"releases.json").read_bytes())
     check(1 <= len(releases) <= 3, "Invalid attempt count.")
-    check(set((HERE/"results").iterdir()) == {HERE/"results"/str(g) for g in range(1,len(releases)+1)},
+    check({p for p in (HERE/"results").iterdir() if p.is_dir()} ==
+          {HERE/"results"/str(g) for g in range(1,len(releases)+1)},
           "A campaign is absent from the history.")
     for index,release in enumerate(releases,1):
         commit = release["commit"]

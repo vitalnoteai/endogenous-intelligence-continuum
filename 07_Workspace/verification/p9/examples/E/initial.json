@@ -1,0 +1,11 @@
+{
+  "files": {
+    "assessment_51660.spec": "value = cases * reach + practice\n",
+    "catalog_56484.csv": "id,lines,strand\nEhio76,19,opal\nWtya88,3,opal\nGoin98,4,onyx\nDtbt31,15,agate\nStgg21,16,agate\nTack61,26,onyx\nGtwo28,22,agate\nVnhh55,7,garnet\nPdau71,20,opal\nAjxb49,12,onyx\nLzsh31,21,garnet\nVnob87,14,garnet\n",
+    "feedback_26932.csv": "id,practice,reach,cases\nVnob87,3,6,16\nAjxb49,4,6,21\nLzsh31,5,4,18\nEhio76,2,7,18\nGtwo28,6,7,10\nPdau71,9,5,4\nTack61,0,6,14\nWtya88,0,4,19\nDtbt31,0,2,9\nStgg21,1,6,10\nGoin98,13,5,24\nVnhh55,11,2,9\n",
+    "overlap_98677.dot": "Goin98 -> Ehio76\nVnob87 -> Wtya88\nTack61 -> Ehio76\nPdau71 -> Stgg21\nGoin98 -> Vnob87\nTack61 -> Dtbt31\nStgg21 -> Wtya88\nLzsh31 -> Goin98\nStgg21 -> Vnob87\nGtwo28 -> Goin98\n",
+    "print_80226.txt": "Priority: 1\nDate: 2026-04-21\nThe upper limit on total lines is 67.\n",
+    "review_15375.md": "Priority: 2\nDate: 2026-04-20\nThe upper limit on total lines is 58.\n"
+  },
+  "goal": "Please assemble a selection of illustrated exercises for a study booklet. Linked items cannot both be selected. Please deliver portfolio_77768.csv with fields id, lines, value and strand. Please maximize total value, then minimize total lines. Choose one per strand."
+}

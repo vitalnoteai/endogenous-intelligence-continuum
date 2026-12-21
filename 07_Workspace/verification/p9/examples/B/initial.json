@@ -1,0 +1,11 @@
+{
+  "files": {
+    "clearance_21734.spec": "span_mm = pad_mm * 2 + panel_mm\n",
+    "exhibits_51857.csv": "id,weight_g,panel_mm\nDgzl73,76,474\nIjeq85,95,257\nNecc37,116,688\nEtlv66,209,572\nPmhz36,200,177\nOlkx65,159,495\nEulv47,82,341\nTnzh21,75,728\nQjki81,187,240\n",
+    "padding_10757.csv": "id,pad_mm\nPmhz36,22\nEtlv66,76\nDgzl73,84\nTnzh21,73\nQjki81,88\nEulv47,84\nIjeq85,93\nNecc37,29\nOlkx65,95\n",
+    "print_91917.txt": "Priority: 5\nDate: 2026-04-09\nMinimize the largest group total weight_g.\n",
+    "record_42194.txt": "Priority: 5\nDate: 2026-04-16\nPlease minimize the largest group total span_mm.\n",
+    "separate_28351.dot": "Ijeq85 -> Tnzh21\nPmhz36 -> Olkx65\nDgzl73 -> Tnzh21\nEtlv66 -> Tnzh21\nNecc37 -> Dgzl73\nTnzh21 -> Necc37\nTnzh21 -> Eulv47\n"
+  },
+  "goal": "Prepare a rail assignment sheet for a temporary gallery. Please provide install_79331.csv with columns id, group, weight_g and span_mm. Each group represents a separate rail. Assign every panel to one of three groups. Linked panels must be in different groups. Each group needs exactly three entries."
+}

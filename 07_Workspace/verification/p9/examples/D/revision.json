@@ -1,0 +1,6 @@
+{
+  "added": {
+    "map.dot": "View3653 -> View7159\nView6047 -> View7414\nView7414 -> View8472\nView8116 -> View3653\nView4758 -> View8472\nView4758 -> View7159\nView6966 -> View8472\nView3653 -> View6966\nView6047 -> View4758\nView8116 -> View7159\n"
+  },
+  "change": "The course now has an extra dependency. Use the updated map.dot."
+}

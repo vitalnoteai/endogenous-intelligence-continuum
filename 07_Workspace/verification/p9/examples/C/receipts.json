@@ -1,0 +1,360 @@
+{
+  "first": {
+    "artifact": {
+      "content": "id,weavecode,shade\nDraft1452,36,Frost_Ripples\nDraft6508,28,Sienna_Braid\nDraft7740,29,Sienna_Plain\nDraft5829,35,Night_Stripe\nDraft4054,29,Night_Checks\nDraft6686,12,Sienna_Ripples\n",
+      "name": "strips_66.csv"
+    },
+    "checks": {
+      "constraints": true,
+      "measurements": true,
+      "readback": true,
+      "sources": true
+    },
+    "limits": [
+      "Offline project. Only requirements understood from the supplied sources were tested.",
+      "Integers use the units in the sources. Remaining ties use identifier order.",
+      "No external action was taken.",
+      "Review the background statements separated from binding requirements.",
+      "Inferred cells depend on the simplest consistent expressions searched."
+    ],
+    "previous": null,
+    "reason": "",
+    "request": "0ea7538d5a147812f56ca93565110e06dda925364b615d2d122e4dfb63a24626",
+    "requirements": [
+      {
+        "key": "filename",
+        "source": "@goal",
+        "text": "Send back strips_66.csv with columns id, weavecode and shade",
+        "value": "strips_66.csv"
+      },
+      {
+        "key": "columns",
+        "source": "@goal",
+        "text": "Send back strips_66.csv with columns id, weavecode and shade",
+        "value": [
+          "id",
+          "weavecode",
+          "shade"
+        ]
+      },
+      {
+        "key": "sort",
+        "source": "@goal",
+        "text": "Keep source order",
+        "value": [
+          "source",
+          1
+        ]
+      },
+      {
+        "key": "learn",
+        "source": "@goal",
+        "text": "Learn weavecode from the completed examples",
+        "value": "weavecode"
+      },
+      {
+        "key": "unknown",
+        "source": "@goal",
+        "text": "Return only the rows with missing weavecode",
+        "value": true
+      },
+      {
+        "key": "row:series:eq",
+        "source": "record_29.md",
+        "text": "Keep entries where series is Moss",
+        "value": [
+          "eq",
+          "moss"
+        ]
+      }
+    ],
+    "sources": {
+      "@goal": "6c8f1691676cdb0248e50e6d1445e3651ba07d7b43603c3a844d41fdfc1835a0",
+      "bulletin_61.txt": "7e0ad072281fc62e729a15ed4727eabb840bb789040f551ed2d2df2a6209a932",
+      "cards_85.csv": "62189c5dec0df75353318c61f98fed32d9602359ca7e2ecad2387d708f93dd45",
+      "record_29.md": "03829d35ee6c04673525c427d3b939b3c3d5dd64874b93259156907b38294765",
+      "thread_15.csv": "7197093410d46bd21328c32afcd6b5208cc2945caa9131a7ea52bb70e04fe103"
+    },
+    "status": "delivered",
+    "trace": {
+      "comparison": [],
+      "context": [
+        {
+          "role": "statement",
+          "source": "@goal",
+          "text": "Our loom collection needs its missing tags"
+        }
+      ],
+      "decisions": 46,
+      "discarded": [
+        {
+          "key": "row:series:eq",
+          "source": "bulletin_61.txt",
+          "superseded_by": "record_29.md",
+          "text": "Only use rows where series is Slate",
+          "value": [
+            "eq",
+            "slate"
+          ]
+        }
+      ],
+      "eligible": 6,
+      "experiment": {
+        "consistent": 1,
+        "distinct_predictions": 1,
+        "examples": 34,
+        "field": "weavecode",
+        "inputs": [
+          "passes",
+          "repeats",
+          "ridges",
+          "strands"
+        ],
+        "rejected": 1917,
+        "trials": 1918
+      },
+      "expression": [
+        "repeats",
+        "ridges",
+        "strands",
+        "max",
+        "+"
+      ],
+      "feasible": 1,
+      "improvements": 1,
+      "links": 0,
+      "measurements": [],
+      "priority": {
+        "@goal": [
+          1,
+          0,
+          0
+        ],
+        "bulletin_61.txt": [
+          0,
+          2,
+          739016
+        ],
+        "record_29.md": [
+          0,
+          3,
+          738982
+        ]
+      },
+      "rejected": {
+        "eligibility": 6,
+        "excluded": 34
+      },
+      "search": "selection",
+      "selected": [
+        "Draft1452",
+        "Draft6508",
+        "Draft7740",
+        "Draft5829",
+        "Draft4054",
+        "Draft6686"
+      ],
+      "visited": 1919
+    }
+  },
+  "index": 5,
+  "later": {
+    "artifact": {
+      "content": "id,weavecode,shade\nDraft8118,3,Spring_Plain\nDraft7999,8,Night_Plain\nDraft5017,27,Night_Ripples\nDraft5867,6,Amber_Wave\nDraft7813,13,Spring_Wave\nDraft7996,24,Leaf_Checks\n",
+      "name": "strips_66.csv"
+    },
+    "checks": {
+      "constraints": true,
+      "lineage": true,
+      "measurements": true,
+      "readback": true,
+      "sources": true
+    },
+    "limits": [
+      "Offline project. Only requirements understood from the supplied sources were tested.",
+      "Integers use the units in the sources. Remaining ties use identifier order.",
+      "No external action was taken.",
+      "Review the background statements separated from binding requirements.",
+      "Inferred cells depend on the simplest consistent expressions searched."
+    ],
+    "previous": "c0d50bb6fb4b5c6af72c69b8f8b1a2db46da79e58b0dae594ed7a64da9d0f67e",
+    "reason": "",
+    "request": "9610d779592c8ad984cd21cb0b980389876415af91a658ca38dd1626e52cb9e9",
+    "requirements": [
+      {
+        "key": "row:series:eq",
+        "source": "@change",
+        "text": "Use only records where series is Slate",
+        "value": [
+          "eq",
+          "slate"
+        ]
+      },
+      {
+        "key": "filename",
+        "source": "@goal",
+        "text": "Send back strips_66.csv with columns id, weavecode and shade",
+        "value": "strips_66.csv"
+      },
+      {
+        "key": "columns",
+        "source": "@goal",
+        "text": "Send back strips_66.csv with columns id, weavecode and shade",
+        "value": [
+          "id",
+          "weavecode",
+          "shade"
+        ]
+      },
+      {
+        "key": "sort",
+        "source": "@goal",
+        "text": "Keep source order",
+        "value": [
+          "source",
+          1
+        ]
+      },
+      {
+        "key": "learn",
+        "source": "@goal",
+        "text": "Learn weavecode from the completed examples",
+        "value": "weavecode"
+      },
+      {
+        "key": "unknown",
+        "source": "@goal",
+        "text": "Return only the rows with missing weavecode",
+        "value": true
+      }
+    ],
+    "sources": {
+      "@change": "a5be0afd345226f7c9d79832fe00674e1fb3d4504f2b1fcf5203aa76dcc34de7",
+      "@goal": "6c8f1691676cdb0248e50e6d1445e3651ba07d7b43603c3a844d41fdfc1835a0",
+      "bulletin_61.txt": "3a317da489af0dacb58b29afdbbf4816695ca6ac6b46e79935298ecd8de8bb86",
+      "cards_85.csv": "e7a7ed4d7928c6bcaa521f8a7e3fcb5bc0a65a306320fbb6f857863e26b1c06d",
+      "record_29.md": "ac3f7b17faa909e19e3cd690e8639dd6ecc769fd8fdad83f51aed4a828ca88a7",
+      "thread_15.csv": "7197093410d46bd21328c32afcd6b5208cc2945caa9131a7ea52bb70e04fe103"
+    },
+    "status": "delivered",
+    "trace": {
+      "comparison": [],
+      "context": [
+        {
+          "role": "statement",
+          "source": "@change",
+          "text": "The studio has recalibrated its cards"
+        },
+        {
+          "role": "statement",
+          "source": "@goal",
+          "text": "Our loom collection needs its missing tags"
+        }
+      ],
+      "decisions": 46,
+      "discarded": [
+        {
+          "key": "row:series:eq",
+          "source": "record_29.md",
+          "superseded_by": "@change",
+          "text": "Include only rows where series is Slate",
+          "value": [
+            "eq",
+            "slate"
+          ]
+        },
+        {
+          "key": "row:series:eq",
+          "source": "bulletin_61.txt",
+          "superseded_by": "@change",
+          "text": "Include only rows where series is Moss",
+          "value": [
+            "eq",
+            "moss"
+          ]
+        }
+      ],
+      "eligible": 6,
+      "experiment": {
+        "consistent": 1,
+        "distinct_predictions": 1,
+        "examples": 34,
+        "field": "weavecode",
+        "inputs": [
+          "passes",
+          "repeats",
+          "ridges",
+          "strands"
+        ],
+        "rejected": 1917,
+        "trials": 1918
+      },
+      "expression": [
+        "passes",
+        "repeats",
+        "strands",
+        "min",
+        "+"
+      ],
+      "feasible": 1,
+      "improvements": 1,
+      "links": 0,
+      "measurements": [],
+      "priority": {
+        "@change": [
+          3,
+          0,
+          0
+        ],
+        "@goal": [
+          1,
+          0,
+          0
+        ],
+        "bulletin_61.txt": [
+          2,
+          2,
+          739016
+        ],
+        "record_29.md": [
+          2,
+          4,
+          740077
+        ]
+      },
+      "rejected": {
+        "eligibility": 6,
+        "excluded": 34
+      },
+      "replaced": [
+        "bulletin_61.txt",
+        "cards_85.csv",
+        "record_29.md"
+      ],
+      "revision": {
+        "changed": [
+          "row:series:eq"
+        ],
+        "new_artifact": "bc4a26e65f72e162a7d3521f3a6e041f8ed7ba0edab6ff710aec34d3104569f3",
+        "prior_artifact": "a8f6225f63aba7a3a6d9993faf37dfb13ad3fc3708388e407d2eb8065bc3d1b4",
+        "retained": [
+          "columns",
+          "filename",
+          "learn",
+          "sort",
+          "unknown"
+        ]
+      },
+      "search": "selection",
+      "selected": [
+        "Draft8118",
+        "Draft7999",
+        "Draft5017",
+        "Draft5867",
+        "Draft7813",
+        "Draft7996"
+      ],
+      "visited": 1919
+    }
+  }
+}

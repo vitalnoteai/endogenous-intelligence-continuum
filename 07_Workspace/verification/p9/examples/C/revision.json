@@ -1,0 +1,8 @@
+{
+  "added": {
+    "bulletin_61.txt": "Priority: 2\nDate: 2024-05-10\nInclude only rows where series is Moss.\n",
+    "cards_85.csv": "id,passes,strands,ridges,repeats,weavecode\nDraft3752,3,15,13,16,18\nDraft8118,2,23,18,1,\nDraft3032,1,18,12,18,19\nDraft8665,6,17,7,5,11\nDraft7252,13,10,13,17,23\nDraft6309,11,11,17,12,22\nDraft5601,15,1,4,14,16\nDraft7999,5,20,10,3,\nDraft6296,11,10,2,17,21\nDraft5017,22,12,24,5,\nDraft2357,3,4,1,2,5\nDraft5829,7,6,23,12,?\nDraft2024,9,14,18,2,11\nDraft6508,7,3,8,20,?\nDraft6745,1,4,15,16,5\nDraft9649,2,6,12,13,8\nDraft5867,5,1,3,3,\nDraft5076,8,3,17,17,11\nDraft8317,7,11,14,17,18\nDraft7740,14,9,13,16,?\nDraft6686,13,6,2,6,\nDraft1232,5,13,7,12,17\nDraft9292,15,16,13,1,16\nDraft9242,5,13,11,4,9\nDraft4362,18,16,4,3,21\nDraft9607,4,4,12,9,8\nDraft7813,10,19,23,3,\nDraft7667,18,8,6,14,26\nDraft3270,7,7,6,12,14\nDraft6576,16,14,7,8,24\nDraft4056,4,12,11,17,16\nDraft1460,9,14,8,12,21\nDraft1452,10,15,12,21,?\nDraft3409,18,10,12,17,28\nDraft4752,5,17,7,16,21\nDraft7996,9,16,14,15,\nDraft5555,3,18,11,5,8\nDraft7921,14,2,16,12,16\nDraft3042,11,6,13,6,17\nDraft9455,5,6,1,17,11\nDraft4054,9,5,14,15,\nDraft3456,10,4,1,17,14\nDraft5437,9,16,12,6,15\nDraft7779,7,14,8,12,19\nDraft5460,8,13,16,18,21\nDraft9898,5,17,6,8,13\n",
+    "record_29.md": "Priority: 4\nDate: 2027-04-06\nInclude only rows where series is Slate.\n"
+  },
+  "change": "The studio has recalibrated its cards. Use only records where series is Slate."
+}

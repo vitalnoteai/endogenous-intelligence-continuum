@@ -1,5 +1,7 @@
 # P9 · Unfamiliar written projects
 
+**Passed on the third attempt.** EIC completed all 640 projects and their revisions. Both earlier attempts failed. [Results and five example projects](RESULTS.md) · [Repair history](REPAIRS.md) · [Use the workspace](WORKSPACE.md) · [Original registration](https://github.com/vitalnoteai/endogenous-intelligence-continuum/blob/cb45bd675ba4ed394ece0b03ad61fb940b4b7ca6/07_Workspace/verification/p9/README.md)
+
 ## Qualification registered before the first submission
 
 This trial addresses the [P9 work order](../../../ENGINEERING_PLAN.md#p9--solve-unfamiliar-work-from-a-goal). The builder publishes an offline [English interface](INPUT.md), [evidence protocol](WIRE.md) and frozen interpreter. Two AI reviewers work separately on shared infrastructure. One holds the projects and controls access to each stage. The other owns the independent checker and adjudication. Each can veto a result. There is no institutional certification.

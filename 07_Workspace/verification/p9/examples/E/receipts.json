@@ -1,0 +1,360 @@
+{
+  "first": {
+    "artifact": {
+      "content": "id,lines,value,strand\nAjxb49,12,130,onyx\nGtwo28,22,76,agate\nLzsh31,21,77,garnet\nWtya88,3,76,opal\n",
+      "name": "portfolio_77768.csv"
+    },
+    "checks": {
+      "constraints": true,
+      "measurements": true,
+      "readback": true,
+      "sources": true
+    },
+    "limits": [
+      "Offline project. Only requirements understood from the supplied sources were tested.",
+      "Integers use the units in the sources. Remaining ties use identifier order.",
+      "No external action was taken.",
+      "Review the background statements separated from binding requirements."
+    ],
+    "previous": null,
+    "reason": "",
+    "request": "8b5bfd1c8ca7f502336cf38da5aa48be132c9c1ebd5da2b2a4d5311df17e824e",
+    "requirements": [
+      {
+        "key": "incompatible",
+        "source": "@goal",
+        "text": "Linked items cannot both be selected",
+        "value": true
+      },
+      {
+        "key": "filename",
+        "source": "@goal",
+        "text": "Please deliver portfolio_77768.csv with fields id, lines, value and strand",
+        "value": "portfolio_77768.csv"
+      },
+      {
+        "key": "columns",
+        "source": "@goal",
+        "text": "Please deliver portfolio_77768.csv with fields id, lines, value and strand",
+        "value": [
+          "id",
+          "lines",
+          "value",
+          "strand"
+        ]
+      },
+      {
+        "key": "per:strand",
+        "source": "@goal",
+        "text": "Choose one per strand",
+        "value": 1
+      },
+      {
+        "key": "objectives",
+        "source": "@goal",
+        "text": "Please maximize total value, then minimize total lines",
+        "value": [
+          [
+            "sum",
+            "value",
+            -1
+          ],
+          [
+            "sum",
+            "lines",
+            1
+          ]
+        ]
+      },
+      {
+        "key": "total:lines:high",
+        "source": "review_15375.md",
+        "text": "The upper limit on total lines is 58",
+        "value": [
+          "le",
+          58
+        ]
+      }
+    ],
+    "sources": {
+      "@goal": "f74bdc14b123c0aaa7ea2a36bb681438fc6e0a444d029fb16c93f2eb5a02f4d8",
+      "assessment_51660.spec": "66f814e49e98e92152aaf07f462ae8ac7fca2b93257da02e113fa98d1fc492ad",
+      "catalog_56484.csv": "d4bf85922f102ccf3518278090e824952fe71a3e2ea626820efbf639d8501ab1",
+      "feedback_26932.csv": "ff6ed4174f1908aa51cce68e67f91fc45409cd534523f8c6f921a1893ed0d9c9",
+      "overlap_98677.dot": "a4346ea366da860e7a6eb63cca48fa4c6578cfd33254677538f960bfa38a3ba6",
+      "print_80226.txt": "4e71403e2f999886b2cc986db39f86781fa65f2b858783f85156c5664406ed85",
+      "review_15375.md": "aae43187adeedbbf8fabbd4fd518ad0dbcf8bcfda30dc68d3be49d7f956d3542"
+    },
+    "status": "delivered",
+    "trace": {
+      "comparison": [
+        -359,
+        58
+      ],
+      "context": [
+        {
+          "role": "introduction",
+          "source": "@goal",
+          "text": "Please assemble a selection of illustrated exercises for a study booklet"
+        }
+      ],
+      "decisions": 12,
+      "discarded": [
+        {
+          "key": "total:lines:high",
+          "source": "print_80226.txt",
+          "superseded_by": "review_15375.md",
+          "text": "The upper limit on total lines is 67",
+          "value": [
+            "le",
+            67
+          ]
+        }
+      ],
+      "eligible": 12,
+      "feasible": 10,
+      "improvements": 3,
+      "links": 10,
+      "measurements": [
+        {
+          "field": "value",
+          "reads": [
+            "cases",
+            "practice",
+            "reach"
+          ],
+          "source": "assessment_51660.spec",
+          "text": "value = cases * reach + practice"
+        }
+      ],
+      "priority": {
+        "@goal": [
+          1,
+          0,
+          0
+        ],
+        "print_80226.txt": [
+          0,
+          1,
+          739727
+        ],
+        "review_15375.md": [
+          0,
+          2,
+          739726
+        ]
+      },
+      "rejected": {
+        "distribution": 414,
+        "incompatible": 26,
+        "total": 45
+      },
+      "search": "selection",
+      "selected": [
+        "Ajxb49",
+        "Gtwo28",
+        "Lzsh31",
+        "Wtya88"
+      ],
+      "visited": 495
+    }
+  },
+  "index": 2,
+  "later": {
+    "artifact": {
+      "content": "id,lines,value,strand\nAjxb49,12,130,onyx\nEhio76,19,128,opal\nStgg21,16,61,agate\nVnhh55,7,29,garnet\n",
+      "name": "portfolio_77768.csv"
+    },
+    "checks": {
+      "constraints": true,
+      "lineage": true,
+      "measurements": true,
+      "readback": true,
+      "sources": true
+    },
+    "limits": [
+      "Offline project. Only requirements understood from the supplied sources were tested.",
+      "Integers use the units in the sources. Remaining ties use identifier order.",
+      "No external action was taken.",
+      "Review the background statements separated from binding requirements."
+    ],
+    "previous": "f50148a69dd401e3d63d00225ef092d8c67221be0b01287352220081c20fbf1a",
+    "reason": "",
+    "request": "e34ff3de3a77dbbd782e3f319d47e2eaa9c1a47f3ce874028de73640daf3163e",
+    "requirements": [
+      {
+        "key": "total:lines:high",
+        "source": "@change",
+        "text": "The new upper limit on total lines is 54",
+        "value": [
+          "le",
+          54
+        ]
+      },
+      {
+        "key": "incompatible",
+        "source": "@goal",
+        "text": "Linked items cannot both be selected",
+        "value": true
+      },
+      {
+        "key": "filename",
+        "source": "@goal",
+        "text": "Please deliver portfolio_77768.csv with fields id, lines, value and strand",
+        "value": "portfolio_77768.csv"
+      },
+      {
+        "key": "columns",
+        "source": "@goal",
+        "text": "Please deliver portfolio_77768.csv with fields id, lines, value and strand",
+        "value": [
+          "id",
+          "lines",
+          "value",
+          "strand"
+        ]
+      },
+      {
+        "key": "per:strand",
+        "source": "@goal",
+        "text": "Choose one per strand",
+        "value": 1
+      },
+      {
+        "key": "objectives",
+        "source": "@goal",
+        "text": "Please maximize total value, then minimize total lines",
+        "value": [
+          [
+            "sum",
+            "value",
+            -1
+          ],
+          [
+            "sum",
+            "lines",
+            1
+          ]
+        ]
+      }
+    ],
+    "sources": {
+      "@change": "c28d193a2c8d4b1305bbf61c7535fc434c15ee5a30dbf394e08f92eef9d774d9",
+      "@goal": "f74bdc14b123c0aaa7ea2a36bb681438fc6e0a444d029fb16c93f2eb5a02f4d8",
+      "assessment_51660.spec": "66f814e49e98e92152aaf07f462ae8ac7fca2b93257da02e113fa98d1fc492ad",
+      "catalog_56484.csv": "d4bf85922f102ccf3518278090e824952fe71a3e2ea626820efbf639d8501ab1",
+      "feedback_26932.csv": "ff6ed4174f1908aa51cce68e67f91fc45409cd534523f8c6f921a1893ed0d9c9",
+      "overlap_98677.dot": "a4346ea366da860e7a6eb63cca48fa4c6578cfd33254677538f960bfa38a3ba6",
+      "print_80226.txt": "4e71403e2f999886b2cc986db39f86781fa65f2b858783f85156c5664406ed85",
+      "review_15375.md": "aae43187adeedbbf8fabbd4fd518ad0dbcf8bcfda30dc68d3be49d7f956d3542"
+    },
+    "status": "delivered",
+    "trace": {
+      "comparison": [
+        -348,
+        54
+      ],
+      "context": [
+        {
+          "role": "request",
+          "source": "@change",
+          "text": "Please revise the portfolio"
+        },
+        {
+          "role": "introduction",
+          "source": "@goal",
+          "text": "Please assemble a selection of illustrated exercises for a study booklet"
+        }
+      ],
+      "decisions": 12,
+      "discarded": [
+        {
+          "key": "total:lines:high",
+          "source": "review_15375.md",
+          "superseded_by": "@change",
+          "text": "The upper limit on total lines is 58",
+          "value": [
+            "le",
+            58
+          ]
+        },
+        {
+          "key": "total:lines:high",
+          "source": "print_80226.txt",
+          "superseded_by": "@change",
+          "text": "The upper limit on total lines is 67",
+          "value": [
+            "le",
+            67
+          ]
+        }
+      ],
+      "eligible": 12,
+      "feasible": 8,
+      "improvements": 2,
+      "links": 10,
+      "measurements": [
+        {
+          "field": "value",
+          "reads": [
+            "cases",
+            "practice",
+            "reach"
+          ],
+          "source": "assessment_51660.spec",
+          "text": "value = cases * reach + practice"
+        }
+      ],
+      "priority": {
+        "@change": [
+          3,
+          0,
+          0
+        ],
+        "@goal": [
+          1,
+          0,
+          0
+        ],
+        "print_80226.txt": [
+          0,
+          1,
+          739727
+        ],
+        "review_15375.md": [
+          0,
+          2,
+          739726
+        ]
+      },
+      "rejected": {
+        "distribution": 414,
+        "incompatible": 24,
+        "total": 49
+      },
+      "replaced": [],
+      "revision": {
+        "changed": [
+          "total:lines:high"
+        ],
+        "new_artifact": "5b49d1b2700471e68bad2806acb475ab0afa4c2591d4a28b7a31e797e02518da",
+        "prior_artifact": "7b8fa58d6de356baf41fdd12036032221d410660e36253c9f6120b7b8323b789",
+        "retained": [
+          "columns",
+          "filename",
+          "incompatible",
+          "objectives",
+          "per:strand"
+        ]
+      },
+      "search": "selection",
+      "selected": [
+        "Ajxb49",
+        "Ehio76",
+        "Stgg21",
+        "Vnhh55"
+      ],
+      "visited": 495
+    }
+  }
+}
