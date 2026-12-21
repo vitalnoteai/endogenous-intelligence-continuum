@@ -62,7 +62,11 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'campaign') {
+  if (item.type === 'written') {
+    if (item.answer.artifact) controls += next('Download CSV', 'saveProject');
+    controls += item.initial ? next('Original project', 'inspect', item.initial) : next('Change requirements', 'amendProject');
+    result = writtenPanel(item);
+  } else if (item.type === 'campaign') {
     controls += next('New workload', 'newWorkload') + next('New installation', 'newSite');
     result = campaignPanel(item);
   } else if (item.type === 'generations') {
@@ -262,6 +266,25 @@ function learningPanel(data, summary) {
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
 }
 
+function writtenPanel(item) {
+  const a = item.answer, trace = a.trace;
+  const detail = x => '<pre>' + esc(JSON.stringify(x,null,2)) + '</pre>';
+  let html = '<h3>' + (item.initial ? 'Revised brief' : 'Written goal') + '</h3><p>' + esc(item.brief) + '</p>';
+  if (a.artifact) {
+    html += '<h3>' + esc(a.artifact.name) + '</h3>' + table(item.rows_preview);
+    if (trace.revision) html += '<p class="hint">Updated ' + trace.revision.changed.length +
+      ' requirements and retained ' + trace.revision.retained.length + '. ' +
+      (trace.revision.prior_artifact === trace.revision.new_artifact ? 'The result is unchanged.' : 'The result changed.') + '</p>';
+  } else html += '<h3>Delivery held</h3><p>' + esc(a.reason) + '</p>';
+  html += '<h3>How EIC checked the result</h3>' +
+    facts({states:trace.visited, feasible:trace.feasible, checks:Object.keys(a.checks).length, sources:Object.keys(a.sources).length}) +
+    '<p class="hint">' + esc(a.limits.join(' ')) + '</p>';
+  if (trace.expression) html += expandStudy('Rule learned from examples', detail({expression:trace.expression,...trace.experiment}));
+  return html + expandStudy('Active requirements', table(a.requirements)) +
+    (trace.discarded.length ? expandStudy('Superseded requirements',table(trace.discarded)) : '') +
+    expandStudy('Source files',detail(item.documents)) + expandStudy('Decision record',detail(a));
+}
+
 function campaignPanel(item) {
   const result = item.decision, outcome = result.native;
   const rules = item.probe_plan.features;
@@ -427,11 +450,18 @@ function followLearning(action, value) {
   const project = record.args.project || method.project;
   const target = {apply: 'forecast', inspect: 'memory', measure: 'outcome', revise: 'revise', repair: 'transfer',
     successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
-    newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns',
+    newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns', amendProject:'projects',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'campaignCase') {
+  if (action === 'amendProject') {
+    el('field-initial').value = method.run;
+    el('field-brief').value = '';
+    el('field-brief').required = true;
+    el('field-brief').placeholder = 'Describe what changed. Earlier requirements still apply.';
+    el('field-documents').value = '{}';
+    el('field-brief').focus();
+  } else if (action === 'campaignCase') {
     const [index,pass] = value.split('-').map(Number);
     el('field-domain').value = method.matrix[index].service;
     el('field-campaign').value = pass + 1;

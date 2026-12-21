@@ -65,7 +65,35 @@ def run(browser, origin, width):
     expect(canvas).to_contain_text("Reused local calibration")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert not errors,errors
-    print("Checked P2 through P8 and project memory at",width)
+    page.locator('#header [data-action="search"]').click()
+    page.locator("#query").fill("eic.projects")
+    page.locator('dialog [data-value="eic.projects"]').click()
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Written goal")
+    expect(canvas).to_contain_text("Aster")
+    canvas.get_by_role("button",name="Evidence log").click()
+    expect(canvas).to_contain_text("Superseded requirements")
+    canvas.get_by_role("button",name="Change requirements").click()
+    assert len(page.locator("#field-initial").input_value()) == 32
+    page.locator("#field-brief").fill("The new upper limit on total span is 165.")
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Revised brief")
+    expect(canvas).to_contain_text("The result changed")
+    with page.expect_download() as saving:
+        canvas.get_by_role("button", name="Download CSV").click()
+    file = saving.value
+    assert file.suggested_filename == "gallery.csv"
+    assert file.path().read_text().splitlines() == ["id,medium,span","Cliff,oil,110","Fern,ink,50"]
+    canvas.get_by_role("button",name="Original project").click()
+    expect(canvas).to_contain_text("Aster")
+    canvas.get_by_role("button",name="Change requirements").click()
+    page.locator("#field-brief").fill("The new upper limit on total span is 1.")
+    page.locator("#submit").click()
+    expect(canvas).to_contain_text("Delivery held")
+    expect(canvas.get_by_role("button", name="Download CSV")).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    assert not errors,errors
+    print("Checked P2 through P9 and project memory at",width)
     page.close()
 
 

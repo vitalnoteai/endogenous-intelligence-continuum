@@ -82,6 +82,7 @@ function chrome() {
     btn('choose', 'Diagnose a failure', 'Layers', '', 'eic.diagnose') +
     btn('choose', 'Test a learning rule', 'Compass', '', 'eic.generations') +
     btn('choose', 'Test a service plan', 'Layers', '', 'eic.campaigns') +
+    btn('choose', 'Solve a written project', 'Compass', '', 'eic.projects') +
     btn('choose', 'Recorded study', 'Layers', '', 'eic.reason') +
     btn('choose', 'Autonomous practice', 'Lightbulb', '', 'eic.develop') +
     btn('choose', 'Project memory', 'Layers', '', 'eic.memory') +
@@ -133,7 +134,7 @@ function field(name, f) {
     control = `<input ${attrs} type="${f.format === 'date' ? 'date' : 'text'}" maxlength="${f.maxLength || 100000}" value="${val}">`;
   const attach =
     usesFile && !f.encoding
-      ? `<label class="upload">${icon('Paperclip', 15)}Attach<input type="file" data-target="${key}" accept="${esc(f.accept)}"></label>`
+      ? `<label class="upload">${icon('Paperclip', 15)}Attach<input type="file" data-target="${key}" accept="${esc(f.accept)}" ${f.bundle ? 'multiple' : ''}></label>`
       : '';
   return `<div class="entry"><div class="between"><label for="field-${key}">${esc(f.title || titleCase(name))}</label>${attach}</div><small>${esc(f.description)}</small>${control}</div>`;
 }
@@ -432,6 +433,16 @@ document.addEventListener('change', async (event) => {
   if (!input.dataset.target || !input.files?.length) return;
   const target = el('field-' + input.dataset.target),
     file = input.files[0];
+  if (input.multiple && !(input.files.length === 1 && file.name.endsWith('.json'))) {
+    const files = Array.from(input.files);
+    if (files.length > 24 || files.reduce((sum, f) => sum + f.size, 0) > 98304)
+      return notice('Choose up to 24 files totaling 96 KiB.');
+    if (new Set(files.map(f => f.name)).size !== files.length) return notice('File names must be unique.');
+    const texts = await Promise.all(files.map(async f => [f.name, await f.text()]));
+    target.value = JSON.stringify(Object.fromEntries(texts), null, 2);
+    target.dispatchEvent(new Event('input', { bubbles:true }));
+    return notice('Loaded ' + files.length + ' source files.');
+  }
   if (file.size > 400000) return notice('File too large for this input.');
   const text = await file.text();
   if (text.length > target.maxLength)
@@ -489,6 +500,7 @@ document.addEventListener('click', (event) => {
     case 'newSite':
     case 'newWorkload':
     case 'campaignCase':
+    case 'amendProject':
     case 'inspect':
     case 'measure':
     case 'revise':
@@ -560,6 +572,12 @@ document.addEventListener('click', (event) => {
     case 'download': {
       const d = record.result.data;
       save(d.text, d.filename, d.media_type);
+      break;
+    }
+    case 'saveProject': {
+      const d = record.result.data;
+      const file = (d.metadata ? d.result : d).answer.artifact;
+      if (file) save(file.content, file.name, 'text/csv;charset=utf-8');
       break;
     }
     case 'export':
