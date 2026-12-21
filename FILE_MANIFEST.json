@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4010,
+  "file_count": 4016,
   "files": [
     {
       "path": ".gitattributes",
@@ -15,8 +15,8 @@
     },
     {
       "path": ".github/workflows/independent-digital-checks.yml",
-      "sha256": "732584c4b0938fa58e7554962f04f4d2432a5c16b1e941105e59394911b01771",
-      "bytes": 5738
+      "sha256": "6806a9e2c43985530f3ecec48792a71710cd28b23b63ff60384e51d5570fe538",
+      "bytes": 5678
     },
     {
       "path": ".github/workflows/release-integrity.yml",
@@ -19969,14 +19969,29 @@
       "bytes": 1706
     },
     {
+      "path": "09_Independent_Digital_Checks/README.md",
+      "sha256": "ef64689bc4714954642fbcf7f6ac155b11bfbf3a6542327b3fabe0b64454d9f0",
+      "bytes": 6253
+    },
+    {
       "path": "09_Independent_Digital_Checks/compare.py",
       "sha256": "ce4cf05190f885155571a0923bbe4eb23d54bb2a444cdcf7ce042bb961f51113",
       "bytes": 2729
     },
     {
+      "path": "09_Independent_Digital_Checks/lifecycle_mechanism/README.md",
+      "sha256": "552784c83f4bf58ad7594409822751c6c6fbdb96fe6240cd24d6661d31ccd72b",
+      "bytes": 5397
+    },
+    {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/experiment.py",
       "sha256": "97cd1308b01d6795e9059b00c36ecc862026d0a51f863ead0262c27676bac8f7",
       "bytes": 4671
+    },
+    {
+      "path": "09_Independent_Digital_Checks/lifecycle_mechanism/results.json",
+      "sha256": "3f25bdd12534a3c68dc0600ff8781ac3845445538fac163582d353204444b3bf",
+      "bytes": 376256
     },
     {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/s1sim.py",
@@ -19987,6 +20002,11 @@
       "path": "09_Independent_Digital_Checks/outside_key/arm.py",
       "sha256": "dcdde0795991369f65ee01eab4b311b6c45b3c8a4d11dcb17ce37f0bf9284e4c",
       "bytes": 1133
+    },
+    {
+      "path": "09_Independent_Digital_Checks/outside_key/outside_results.json",
+      "sha256": "2a72bc4ca973340c05cd7727e0625624be148d4296b578bb8b0df595fc018255",
+      "bytes": 20165
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/projects.py",
@@ -20014,9 +20034,19 @@
       "bytes": 2375
     },
     {
+      "path": "09_Independent_Digital_Checks/portability/frozen_p10_inputs.json.gz",
+      "sha256": "c95bdad589f5dd84cd71e8fdc60c841860f53a74efeda5047f8ad1a30510f8b3",
+      "bytes": 2421138
+    },
+    {
       "path": "09_Independent_Digital_Checks/portability/p10_inputs.py",
-      "sha256": "deccf7a4f9e54f4d3edde2e2f0139d859cfedd55a29665384a037f2ec13277ef",
-      "bytes": 3774
+      "sha256": "ef2c9c53f11e73744eb00791b8324ec4fa578194cd40ce08d4c665f15bd5a556",
+      "bytes": 7072
+    },
+    {
+      "path": "09_Independent_Digital_Checks/portability/p8_receipt_binding.json",
+      "sha256": "8874d408f7a63083583ab528213ca867749c25b3a84485a31c0a7620b268b751",
+      "bytes": 12888
     },
     {
       "path": "09_Independent_Digital_Checks/portability/p8_receipts.py",
@@ -20030,8 +20060,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "11f9c323613b35ac3cf79923c3b6f11b5dc665f98a67463cabc619d6a456da1a",
-      "bytes": 7579
+      "sha256": "d6abad29852cfa7b6bf368a5149d55d839c492e7a7e15ae63edac2f8327fd1ff",
+      "bytes": 8113
     },
     {
       "path": "CITATION.cff",
@@ -20050,8 +20080,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "9c7ead851f7c7aabec7a0e6b1a1335f0ed68864606f418181aba0f44dee36bf6",
-      "bytes": 14987
+      "sha256": "004263dfb10a74476727ececb3c68361fd9c24540acf331d164bb9271977b4b1",
+      "bytes": 15569
     }
   ]
 }

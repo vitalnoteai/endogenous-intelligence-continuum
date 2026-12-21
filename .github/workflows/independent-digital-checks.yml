@@ -58,7 +58,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14"
+          python-version: "3.14.3"  # the interpreter recorded in the run cards
       - name: Record the independent runtime
         run: |
           uname -a || true
@@ -83,19 +83,15 @@ jobs:
           python -IB 07_Workspace/verification/frozen_study.py
           python -IB 07_Workspace/verification/p8/pilot.py
           python -IB 07_Workspace/verification/p8/replay.py
-          if test -f 09_Independent_Digital_Checks/portability/p8_receipt_binding.json; then
-            python -I 09_Independent_Digital_Checks/portability/p8_receipts.py
-          fi
+          python -I 09_Independent_Digital_Checks/portability/p8_receipts.py
           python -IB 07_Workspace/verification/p8/review/verify.py 07_Workspace/verification/p8
           python -IB 07_Workspace/verification/p8/promotion.py
           python -IB 07_Workspace/verification/p8/report.py
-      - name: Replay P10 (frozen inputs where bound)
-        run: |
-          if test -f 09_Independent_Digital_Checks/portability/frozen_p10_inputs.json.gz; then
-            python -I 09_Independent_Digital_Checks/portability/p10_inputs.py
-          else
-            python -IB 07_Workspace/verification/p10/replay.py --quick
-          fi
+      - name: Replay P10 with frozen inputs, then regenerate all seven searches
+        run: python -I 09_Independent_Digital_Checks/portability/p10_inputs.py
+      - name: Original byte-exact P8 and P10 replays on Windows
+        if: runner.os == 'Windows'
+        run: python -IB 07_Workspace/verification/verify_learning.py --phases 8 10
       - name: Clean-room P11 rival against the sealed references
         working-directory: 09_Independent_Digital_Checks/p11_rival
         run: python -I run_rival.py "$RUNNER_TEMP/rival.json"

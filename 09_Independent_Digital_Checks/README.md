@@ -1,0 +1,44 @@
+# Independent digital checks
+
+The [December 21 external evaluation](https://claude.ai/artifact/QAyB8JAHj8ofuskMqFqcYQ) graded independence D, baselines D+ and lifecycle-mechanism evidence D-. Its central objection was that every examiner, rival and replicator in P1 to P11 was an AI session on one account and one machine. This folder replaces each missing outside party with a digital equivalent whose independence comes from somewhere other than this project: code maintained by other organisations, answer keys published by other people years ago, and hardware and clocks the author does not control.
+
+None of this is human or institutional sign-off. It removes the dependence on the project's own sessions wherever a machine can stand in, and it says plainly where a machine cannot.
+
+| Missing outside party | Digital equivalent here | Where its independence comes from |
+| --- | --- | --- |
+| A standard rival for P11 | [Clean-room solver](p11_rival/cleanroom.py): exact tensor-network counting (opt_einsum) plus Google OR-Tools CP-SAT | Written from `CONTRACT.md` alone; imports nothing from this repository; the solving is done by externally maintained libraries |
+| Outside task authors and answer keys | [23 contract-format projects](outside_key/projects.py) whose feasible counts were published in the OEIS or as textbook formulas | The keys were written by mathematicians outside the project, decades before it existed, and cannot have been fitted to EIC |
+| An outside replication lab | [GitHub-hosted runners](../.github/workflows/independent-digital-checks.yml) on Ubuntu, Windows and macOS replay the whole record on every push | Third-party machines, fresh images, public logs |
+| A trusted clock and custodian | Sigstore build-provenance attestations of every result file | A public transparency log; no key held by the author or any AI session |
+| A portable record | [P8 receipt binding](portability/p8_receipts.py) and [frozen P10 inputs](portability/p10_inputs.py), both produced on GitHub's Windows runner | The original bytes were reproduced there before any binding was written |
+| A public test of the lifecycle mechanism | [Open simulator](lifecycle_mechanism/s1sim.py) implementing published equations S1 to S19, with a [pre-declared ablation matrix](lifecycle_mechanism/experiment.py) over 200 worlds | Anyone can run it; it does not depend on the private v0.4 generator |
+
+## Results
+
+**P11 standard rival.** On all 30 registered projects (60 stages: the 14 retired competition projects, 14 fresh variants and 2 stress problems) the clean-room solver matched every sealed reference answer, 60 of 60, in 35 seconds on a 4-core container. Two programs that share no code now agree with the reviewers' answer key, which independently confirms the key. It also means an off-the-shelf solver completes this problem class at least as well as standalone EIC (13/14 originally, 14/14 after the capacity repair). P11's comparison is therefore a tie with a standard tool at best, not a win. See [rival_results.json](p11_rival/rival_results.json).
+
+**Outside answer key.** Of 23 projects keyed to published counts (n-queens, derangements, ménage numbers, independent sets in grids, ring colourings, Langford pairings, magic and Latin squares, compositions), the frozen EIC entrant matched 16 and declined 7; it gave no wrong count. The rival matched 22 and declined 1. Where both answered, they agreed on every optimum and optimal count. EIC's seven refusals are all permutation-style problems (pairwise all-different constraints on 9 to 12 variables), where elimination needs tables far beyond its 3.2-million-entry limit. See [outside_results.json](outside_key/outside_results.json).
+
+**Portability.** With Python 3.14.3 (the interpreter on the run cards, which bundles zlib-ng 2.2.4), GitHub's Windows runner reproduced all 64 compressed P8 receipt hashes byte for byte. Its binding of each receipt to its uncompressed content now lets the P8 custody replay pass on Linux, where gzip output differs. The same runner regenerated every P10 input packet with the identity sealed in the ledgers. With those frozen inputs, every P10 check passes on Linux and all seven searches regenerate their sealed winners, with fitted constants within 7e-8 relative. Six searches also regenerate exactly the same sets of searched structures and finalists. The adaptive A2 search branches differently at a near tie (91 percent of searched structures and half the finalists shared), yet it still lands on the same winner.
+
+**Lifecycle mechanism.** See [lifecycle_mechanism/README.md](lifecycle_mechanism/README.md). In short, the lifecycle terms change about 1 to 2 percent of decisions. When the controller has resources to act, they lower deficit by about 10 percent (19 percent when the forecast deficit F is computed for each candidate course). Under scarcity, they show no detectable benefit. Feeding F and ε in as the published call sites would supply them changes nothing at all, for a structural reason the README explains.
+
+## What this cannot close
+
+P11's own criterion is a useful advantage over expert human teams and leading systems at matched time and cost. No digital stand-in can supply a human expert's deadline result, and this folder does not claim to. The open simulator tests the mechanism class from the published equations; the manuscript's own numbers still come from the private generator, which these checks cannot reach.
+
+## Reproduce
+
+From the repository root with Python 3.14.3:
+
+```sh
+python -m pip install -r 09_Independent_Digital_Checks/requirements.txt
+cd 09_Independent_Digital_Checks/p11_rival && python -I run_rival.py /tmp/rival.json && cd -
+cd 09_Independent_Digital_Checks/outside_key && python -I run_outside.py /tmp/outside.json && cd -
+cd 09_Independent_Digital_Checks/lifecycle_mechanism && python -I experiment.py /tmp/mechanism.json && cd -
+python -I 09_Independent_Digital_Checks/portability/p8_receipts.py
+python -I 09_Independent_Digital_Checks/portability/p10_inputs.py
+python -I 09_Independent_Digital_Checks/compare.py /tmp
+```
+
+Timeouts make coverage in the outside-key run machine-dependent, so `compare.py` fails on any wrong answer or changed conclusion but only reports coverage differences.
