@@ -26,7 +26,8 @@ import time
 from http_lite import Connection, serve
 
 WORK_S = 0.030
-HANDSHAKE_S = 0.130         # opening a new connection to the dependency
+UNPACK_S = 0.020            # preparing a fresh answer for the cache
+HANDSHAKE_S = 0.160         # opening a new connection to the dependency
 QUEUE_LIMIT = 30
 POOL_SIZE = 12
 CACHE_SECONDS = 2.0
@@ -141,6 +142,7 @@ class Service:
                 kept.close()
             if returned and not leaked:
                 self.pool.append(kept if current else Connection(self.dependency))
+        await asyncio.sleep(UNPACK_S)
         self.cache[item] = (body["value"], time.monotonic() + CACHE_SECONDS)
         return body["value"]
 

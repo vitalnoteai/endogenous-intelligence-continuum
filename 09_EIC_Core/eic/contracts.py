@@ -1,0 +1,147 @@
+"""The one form for every handoff. Each mechanism takes and returns only these.
+
+None means unknown and must stay unknown. `None` as a role, cause or verdict is
+an honest answer. A mechanism never fills a gap with a default.
+"""
+from dataclasses import asdict, dataclass, field
+import json
+
+
+@dataclass(frozen=True)
+class Stake:
+    """Set by the person. EIC reads it and can never change it."""
+    protect: str                   # BCSO class id of what must not fail
+    words: str                     # the same thing in plain words
+    limits: tuple = ()             # {"name", "rank", "forbid": {"move", "arguments" or None, "after_tick" or None}}
+    permissions: dict = field(default_factory=dict)   # move -> "free", "ask" or "never"; a missing move is "never"
+    fallback: tuple = ()           # moves approved in advance for when time runs out, least harm first
+    max_cost: float | None = None
+    max_tries: int = 3             # repeat limit for any side step
+
+
+@dataclass(frozen=True)
+class Reading:
+    """What was seen at one tick, plus the move EIC asked for just after seeing it."""
+    tick: int
+    signals: dict                  # unlabeled name -> number or None
+    results: tuple = ()            # finished moves: {"move", "arguments", ...what was found}
+    busy: bool = False
+    asked: dict | None = None      # {"move", "arguments", "status"}
+
+
+@dataclass(frozen=True)
+class Episode:
+    """One whole case. `key` holds the known answer and exists only for practice cases."""
+    case: str
+    brief: dict                    # World.brief(), with unlabeled signal names
+    readings: tuple
+    key: dict | None = None        # {"cause", "repair", "arguments", "onset"}
+
+
+@dataclass(frozen=True)
+class Problem:                     # 1 -> 4, 6, 13
+    present: bool | None           # is something wrong? None: the signals cannot be trusted
+    surprise: str | None           # "level", "trend", "effort", "spread", "loss" ...
+    stuck: str | None              # "missing_facts", "missing_answer", "missing_tool", "impossible", or None
+    since: int | None              # tick at which it is thought to have begun
+    gap: float | None              # size, in units of normal noise
+    untrusted: tuple = ()          # signals marked unknown
+    why: str = ""
+
+
+@dataclass(frozen=True)
+class Role:                        # part of 2 -> 3
+    role: str | None               # BCSO class id, or None when nothing fits
+    sure: float                    # 0 to 1
+    ranked: tuple = ()             # ((class id, probability), ...)
+
+
+@dataclass(frozen=True)
+class Grounding:                   # 2 -> 3
+    roles: dict                    # signal -> Role
+    hidden: dict = field(default_factory=dict)     # class id -> (estimate, low, high) on a 0..1 scale, or None
+    rebuild: bool = False          # the system itself has changed
+    unfit: tuple = ()              # signals no role explains: goes to the Inventor
+    push: dict | None = None       # a safe, reversible {"move", "arguments"} that would settle a tie
+
+
+@dataclass(frozen=True)
+class Forecast:                    # from 3, used by 4, 6, 7
+    model: str
+    ticks: tuple
+    signals: dict                  # signal -> ((low, middle, high), ...) one per tick
+    harm: tuple                    # expected harm added at each tick, model's own estimate
+
+
+@dataclass(frozen=True)
+class Hypothesis:                  # 4 or 5
+    cause: str                     # what is wrong, named by the move that would correct it, or "none"
+    repair: dict | None            # {"move", "arguments"} or None
+    odds: float
+    predicts: dict = field(default_factory=dict)
+    test: dict | None = None       # a move that could prove it wrong
+
+
+@dataclass(frozen=True)
+class Answer:                      # 4 or 5 -> 6
+    source: str                    # "eic" or "llm"
+    rivals: tuple                  # Hypothesis, most likely first; odds add to 1
+    state: str                     # "commit", "distinguish", "revise", "out_of_time"
+    proven: bool = False           # an LLM answer is always False
+
+
+@dataclass(frozen=True)
+class Plan:                        # 6 -> 7
+    kind: str                      # "test", "act" or "wait"
+    move: str | None
+    arguments: dict
+    reason: str
+    needs_person: bool
+    prediction: dict               # {"cause", "horizon", "signals": {name: (low, high)}, "result"}
+
+
+@dataclass(frozen=True)
+class Outcome:                     # 7 -> 9, 10
+    plan: Plan
+    seal: str                      # receipt for the sealed prediction
+    happened: bool | None
+    untreated: dict | None         # what was expected without the move
+    actual: dict | None
+    matched: bool | None
+
+
+@dataclass(frozen=True)
+class Fault:                       # 10 -> 2, 3, 6, 11, 15
+    part: str | None               # "role", "equation", "choice", "clash", "chance", or None (cannot tell)
+    evidence: tuple = ()
+    right_reason: bool | None = None
+
+
+@dataclass(frozen=True)
+class Claim:                       # into 11
+    kind: str                      # "test_reading", "role", "equation", "repair", "class", "rule", "tool"
+    statement: dict
+    before: float | None           # known already? prior probability in the chart
+    depends_on: tuple = ()
+
+
+@dataclass(frozen=True)
+class Verdict:                     # 11 -> 12
+    claim: Claim
+    state: str                     # "accepted", "rejected", "unknown"
+    novel: bool | None             # False: recall, not discovery
+    limits: dict = field(default_factory=dict)     # where it stops working, number of cases, error rate
+    recheck_after: int | None = None
+
+
+@dataclass(frozen=True)
+class Settings:                    # 15 -> everything
+    effort: float = 1.0            # search breadth
+    caution: float = 1.0           # odds needed before committing
+    pace: float = 1.0              # willingness to act rather than test
+    stop: str | None = None        # set when a hard limit is crossed: control passes to a person
+
+
+def pack(value):
+    """One canonical text for a handoff. NaN and infinity are refused."""
+    return json.dumps(asdict(value), sort_keys=True, separators=(",", ":"), allow_nan=False)
