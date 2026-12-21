@@ -1,0 +1,24 @@
+{
+  "payload": {
+    "examiner": "replication_lab",
+    "files": {
+      "PROTOCOL.md": "40e2697dec2c4c7b784132dd1201e50efd886349723ee73bc50a351eecbec5b9"
+    },
+    "seed_sha256": {
+      "A1": "ce0af9be6de34f2937458375e18923282d3dd58fcdf8089a4774ed059413f5d3",
+      "A2": "64cffe8687a6c0d2969408fc7ece59531fa2a72c68295c1ab47f4df8f6a54870",
+      "A3": "28e8526e55c6129a6cb566b5336f15bb1e7466c255d553b40719e488e0543db6",
+      "B1": "19151bee600a61de78af817fedfffdcae7e4033c3c241b244c0f4c6a0a703c86",
+      "B2": "4587f4d8d6e22eed9016d47e76f30b79bd85de750f9ccaab39d76b8557caf3c9",
+      "B3": "89474b12f25f1679f27594ad162e924907953e392632f82697157b4e6340e064",
+      "C1": "af83fbdfc173ac9d9d8bd0f460f36e62ca28b926f25ffd9a1a96a75fa62a8f15",
+      "C2": "46e7029e492f16146f65546b76b14b8a724e65ea96f4733684509b4362c49172",
+      "C3": "0f7ac6f2a446d177c9ec8288fcf488492cf07c503b9aa9a4de252aa25213f1f0"
+    },
+    "stage": "registration",
+    "task": "P10",
+    "utc": "2026-12-21T00:38:39.040157+00:00"
+  },
+  "public": "658bf49752f4dca225f948d8ef63fd05c97c37cf7be6cfcded298f8f2bf4b2ef",
+  "signature": "65b45d1dc9709f18ea4a8c6f7ae1bb66a386eaae2349c733bf3c4a8f04751488405c017784a6368139144f1bae7c5790354ba84dfbd4c9aab428ed084febc401"
+}

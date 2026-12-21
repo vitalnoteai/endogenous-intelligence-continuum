@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3209,
+  "file_count": 3215,
   "files": [
     {
       "path": ".gitattributes",
@@ -5244,6 +5244,16 @@
       "bytes": 6754
     },
     {
+      "path": "07_Workspace/bridge/continuum/discovery/__init__.py",
+      "sha256": "01aaaf1305434af095b3d93bba22b7776b987ad98301e0c6c082bfd6605d1a00",
+      "bytes": 82
+    },
+    {
+      "path": "07_Workspace/bridge/continuum/discovery/graph.py",
+      "sha256": "ad67d0ce627fd3c64cf871ae509dbd9c8ee14fb2bbfb02b923175481478701dc",
+      "bytes": 3265
+    },
+    {
       "path": "07_Workspace/bridge/continuum/gaps.py",
       "sha256": "5215ce07994253337de13ce265e81eb7da01bddd0de73311e4eaabe58fa7105f",
       "bytes": 2526
@@ -6722,6 +6732,26 @@
       "path": "07_Workspace/verification/p1/verify.py",
       "sha256": "4eb9bac32991043d9905e8984d8592f3ea982ca7fec7f217bb679535558af289",
       "bytes": 8559
+    },
+    {
+      "path": "07_Workspace/verification/p10/.gitattributes",
+      "sha256": "a200ca696451e593d3351a1806faac633daab158e3a1317097d57ac5642be95f",
+      "bytes": 134
+    },
+    {
+      "path": "07_Workspace/verification/p10/REGISTRATION.md",
+      "sha256": "71164260d8814478ea4b411791f5ae832c183830e735d04024010305e6ed2e81",
+      "bytes": 2832
+    },
+    {
+      "path": "07_Workspace/verification/p10/replication/P10-registration.json",
+      "sha256": "d7f4e4fc0fe7e61a8ae3a3a15f4f33bd0ba7d61833431282c33495a1e59bbd67",
+      "bytes": 1236
+    },
+    {
+      "path": "07_Workspace/verification/p10/replication/PROTOCOL.md",
+      "sha256": "40e2697dec2c4c7b784132dd1201e50efd886349723ee73bc50a351eecbec5b9",
+      "bytes": 8777
     },
     {
       "path": "07_Workspace/verification/p2/.gitattributes",
