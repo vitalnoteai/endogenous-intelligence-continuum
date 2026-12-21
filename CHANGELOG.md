@@ -8,10 +8,10 @@
   Windows runner so both replays pass on Linux and macOS, an open S1-S19 simulator with a
   pre-declared lifecycle ablation and closed-loop matrix, and a three-OS replay workflow that
   timestamps its results in the public Sigstore log.
-- Added `07_Workspace/bridge/continuum/finite/frontier.py`, an all-different frontier search used
-  only after dense and sparse elimination both decline. It answers all 23 outside-keyed projects
-  (previously 16) with none wrong, leaves all 60 P11 stage answers unchanged and keeps the
-  workspace limits. Engineer-written platform repair.
+- Added `07_Workspace/bridge/continuum/finite/frontier.py`, an engineer-written all-different
+  frontier search used only after dense and sparse elimination both decline. With it the
+  outside-keyed set reaches 23/23, but that is engineer-assisted and not EIC's own result; EIC's
+  own score stays 16/23. All 60 P11 stage answers are unchanged.
 
 - BCSO-UBSRL RC-3.0 is now the canonical ontology release. RC-2.2 was released from frozen
   status by the owner on 2026-12-18 and is archived byte for byte in

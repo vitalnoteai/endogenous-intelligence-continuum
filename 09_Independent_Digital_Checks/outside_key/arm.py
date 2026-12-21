@@ -11,12 +11,12 @@ arm, name = sys.argv[1], sys.argv[2]
 case = {c[0]: c for c in projects.CASES}[name]
 t0 = time.perf_counter()
 try:
-    if arm in ("eic_frozen", "eic"):
+    if arm in ("eic", "eic_engineer_assisted"):
         sys.path.insert(0, str(ROOT / "07_Workspace"))
         rules = json.loads((ROOT / "07_Workspace/verification/p11/decisions/validate.json").read_text())["active"]
-        if arm == "eic_frozen":  # the frozen P11 entrant: dense planner with the capacity repair
+        if arm == "eic":  # EIC as it stands: the frozen P11 entrant: dense planner with the capacity repair
             from bridge.continuum.finite.sparse import Adaptive as Engine
-        else:                    # the same, plus the all-different frontier when both decline
+        else:  # engineer-assisted: adds the engineer-written all-different frontier; not EIC's own result
             from bridge.continuum.finite.frontier import Structured as Engine
         answer, _ = Engine(rules).solve(case[1])
     else:

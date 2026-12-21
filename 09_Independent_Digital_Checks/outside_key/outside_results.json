@@ -1,11 +1,11 @@
 {
  "summary": {
-  "eic_frozen": {
+  "eic": {
    "matched": 16,
    "wrong": 0,
    "declined": 7
   },
-  "eic": {
+  "eic_engineer_assisted": {
    "matched": 23,
    "wrong": 0,
    "declined": 0
@@ -27,7 +27,7 @@
    "case": "queens6",
    "published": 4,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 4,
@@ -45,7 +45,7 @@
     "seconds": 0.176,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 4,
@@ -87,7 +87,7 @@
    "case": "queens8",
    "published": 92,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 92,
@@ -107,7 +107,7 @@
     "seconds": 0.231,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 92,
@@ -153,13 +153,13 @@
    "case": "queens10",
    "published": 724,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.423,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 724,
@@ -209,13 +209,13 @@
    "case": "queens11",
    "published": 2680,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.383,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 2680,
@@ -267,13 +267,13 @@
    "case": "queens12",
    "published": 14200,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.477,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 14200,
@@ -327,7 +327,7 @@
    "case": "derange8",
    "published": 14833,
    "source": "OEIS A000166 (derangements)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 14833,
@@ -347,7 +347,7 @@
     "seconds": 0.315,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 14833,
@@ -393,13 +393,13 @@
    "case": "derange10",
    "published": 1334961,
    "source": "OEIS A000166 (derangements)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.412,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 1334961,
@@ -449,13 +449,13 @@
    "case": "derange12",
    "published": 176214841,
    "source": "OEIS A000166 (derangements)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.41,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 176214841,
@@ -491,7 +491,7 @@
    "case": "menage6",
    "published": 80,
    "source": "OEIS A000179 (menage numbers)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 80,
@@ -509,7 +509,7 @@
     "seconds": 0.213,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 80,
@@ -551,7 +551,7 @@
    "case": "menage7",
    "published": 579,
    "source": "OEIS A000179 (menage numbers)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 579,
@@ -570,7 +570,7 @@
     "seconds": 0.267,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 579,
@@ -614,7 +614,7 @@
    "case": "menage8",
    "published": 4738,
    "source": "OEIS A000179 (menage numbers)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 4738,
@@ -634,7 +634,7 @@
     "seconds": 0.237,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 4738,
@@ -680,13 +680,13 @@
    "case": "menage9",
    "published": 43387,
    "source": "OEIS A000179 (menage numbers)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.348,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 43387,
@@ -734,13 +734,13 @@
    "case": "menage10",
    "published": 439792,
    "source": "OEIS A000179 (menage numbers)",
-   "eic_frozen": {
+   "eic": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
     "seconds": 0.411,
     "feasible_matches_published": false
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 439792,
@@ -790,7 +790,7 @@
    "case": "grid4",
    "published": 1234,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 1234,
@@ -818,7 +818,7 @@
     "seconds": 0.24,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 1234,
@@ -880,7 +880,7 @@
    "case": "grid5",
    "published": 55447,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 55447,
@@ -917,7 +917,7 @@
     "seconds": 0.185,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 55447,
@@ -997,7 +997,7 @@
    "case": "grid6",
    "published": 5598861,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 5598861,
@@ -1045,7 +1045,7 @@
     "seconds": 0.176,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 5598861,
@@ -1147,7 +1147,7 @@
    "case": "ring12k4",
    "published": 531444,
    "source": "Chromatic polynomial of a cycle, (k-1)^n + (-1)^n (k-1)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 531444,
@@ -1171,7 +1171,7 @@
     "seconds": 0.233,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 531444,
@@ -1225,7 +1225,7 @@
    "case": "ring11k3",
    "published": 2046,
    "source": "Chromatic polynomial of a cycle, (k-1)^n + (-1)^n (k-1)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 2046,
@@ -1248,7 +1248,7 @@
     "seconds": 0.211,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 2046,
@@ -1300,7 +1300,7 @@
    "case": "langford7",
    "published": 52,
    "source": "OEIS A014552 (Langford pairings, 26 up to reversal, so 52 ordered)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 52,
@@ -1319,7 +1319,7 @@
     "seconds": 0.304,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 52,
@@ -1363,7 +1363,7 @@
    "case": "langford6",
    "published": 0,
    "source": "OEIS A014552 (none exist when n = 1 or 2 mod 4)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 0,
@@ -1374,7 +1374,7 @@
     "seconds": 0.201,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 0,
@@ -1402,7 +1402,7 @@
    "case": "magic3",
    "published": 8,
    "source": "OEIS A006052 (8 normal 3 x 3 magic squares)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 8,
@@ -1423,7 +1423,7 @@
     "seconds": 0.184,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 8,
@@ -1471,7 +1471,7 @@
    "case": "latin4",
    "published": 576,
    "source": "OEIS A002860 (Latin squares of order 4)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 576,
@@ -1499,7 +1499,7 @@
     "seconds": 0.197,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 576,
@@ -1561,7 +1561,7 @@
    "case": "compose8in5",
    "published": 495,
    "source": "Stars and bars, C(n+k-1, k-1)",
-   "eic_frozen": {
+   "eic": {
     "status": "answered",
     "answer": {
      "feasible": 495,
@@ -1578,7 +1578,7 @@
     "seconds": 0.176,
     "feasible_matches_published": true
    },
-   "eic": {
+   "eic_engineer_assisted": {
     "status": "answered",
     "answer": {
      "feasible": 495,

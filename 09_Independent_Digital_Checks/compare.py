@@ -25,14 +25,14 @@ if (fresh / "rival.json").exists():
 
 if (fresh / "outside.json").exists():
     a, b = load(HERE / "outside_key/outside_results.json"), load(fresh / "outside.json")
-    for arm in ("eic_frozen", "eic", "rival"):
+    for arm in ("eic", "eic_engineer_assisted", "rival"):
         if b["summary"][arm]["wrong"]:
             problems.append(f"outside key: {arm} gave {b['summary'][arm]['wrong']} wrong counts")
         if a["summary"][arm]["matched"] != b["summary"][arm]["matched"]:
             notes.append(f"outside key coverage for {arm} differs: committed {a['summary'][arm]['matched']}, fresh {b['summary'][arm]['matched']}")
     if b["summary"]["disagree_best_optimal"]:
         problems.append("outside key: the two programs disagree on best/optimal")
-    notes.append(f"outside key: frozen EIC {b['summary']['eic_frozen']['matched']}, repaired EIC {b['summary']['eic']['matched']}, rival {b['summary']['rival']['matched']} of {b['summary']['cases']} matched")
+    notes.append(f"outside key: EIC's own {b['summary']['eic']['matched']}, engineer-assisted {b['summary']['eic_engineer_assisted']['matched']}, rival {b['summary']['rival']['matched']} of {b['summary']['cases']} matched")
 
 if (fresh / "mechanism.json").exists():
     a, b = load(HERE / "lifecycle_mechanism/results.json"), load(fresh / "mechanism.json")

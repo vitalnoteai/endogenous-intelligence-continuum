@@ -8,7 +8,7 @@ import projects
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 300
-ARMS = ("eic_frozen", "eic", "rival")
+ARMS = ("eic", "eic_engineer_assisted", "rival")  # only "eic" is EIC's own result
 
 
 def run(arm, name):
@@ -27,7 +27,7 @@ for name, project, published, source in projects.CASES:
         a = r.get("answer")
         r["feasible_matches_published"] = bool(a) and a["feasible"] == published
         row[arm] = r
-    e, v = row["eic"].get("answer"), row["rival"].get("answer")
+    e, v = row["eic_engineer_assisted"].get("answer"), row["rival"].get("answer")
     row["programs_agree_on_best_and_optimal"] = (bool(e) and bool(v) and e["best"] == v["best"] and e["optimal"] == v["optimal"]) if (e and v) else None
     rows.append(row)
     print(name, published, {k: (row[k]["status"], row[k].get("answer", {}) and row[k]["answer"]["feasible"], row[k]["seconds"]) for k in ARMS}, flush=True)

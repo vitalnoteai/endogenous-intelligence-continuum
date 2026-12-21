@@ -19980,13 +19980,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/README.md",
-      "sha256": "a0dd8151fea8b046a64bb4070231703761ef0026349206e183b935181becd2a5",
-      "bytes": 7805
+      "sha256": "96ce48aff6a61977892d45e57cbcab2c6723a867206cdc1ff35158e4736e8c0b",
+      "bytes": 7325
     },
     {
       "path": "09_Independent_Digital_Checks/compare.py",
-      "sha256": "59c7834e8ae18a3692864b9590d388d3d27f3651e1a68384b7a6c458971531cb",
-      "bytes": 2804
+      "sha256": "2fee8d68062044331ee3abd2e5eaf767a9dc8c6033ef862d5890c93942be52a8",
+      "bytes": 2830
     },
     {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/README.md",
@@ -20010,13 +20010,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/arm.py",
-      "sha256": "cb935d2cc20eac25a4371929dce7e235bab9b0fea91a3bb84fd6fada825ec3da",
-      "bytes": 1366
+      "sha256": "dae504db82b7710e0c2cd8e111489290f34579e315a06871fcca4d896039aaf5",
+      "bytes": 1400
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/outside_results.json",
-      "sha256": "45fb6bc25693fa764b7207838153608ce5e41359a88b97ab1b459caf8820f007",
-      "bytes": 29234
+      "sha256": "65bd5efcd86d82a3b38b0c0e188129ffd68f910a2fe4ae8848df806419fda083",
+      "bytes": 29498
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/projects.py",
@@ -20025,8 +20025,8 @@
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/run_outside.py",
-      "sha256": "3e01a2aa38792eac9be45c64dd18c62da567a2dd43bc823cb66bb091b69d09bd",
-      "bytes": 2325
+      "sha256": "93d23b15a3be56841bc53d84360ba60d1452c83ab6d82ff95f4f92eb5efdcd22",
+      "bytes": 2388
     },
     {
       "path": "09_Independent_Digital_Checks/p11_rival/check_structured.py",
@@ -20075,8 +20075,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f99f6872fa4ed4389312ee646b8548e06ea93f5730ee2cbfaf63eb7d08fcf8a1",
-      "bytes": 8460
+      "sha256": "83dddbc2aae6906eaa5beed197d45c79f79970e292788481b5a37a323df1646b",
+      "bytes": 8465
     },
     {
       "path": "CITATION.cff",
@@ -20095,8 +20095,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "e0affa3430dc25c0fd8bebe7ef214c198bd9f7bc7dbca65f8f7fb0aea60818e8",
-      "bytes": 15668
+      "sha256": "0065741cbd04d00110a5a815ce09dd5a19dca37a271c00692aa055016d254404",
+      "bytes": 15718
     }
   ]
 }
