@@ -1,0 +1,31 @@
+# A computable target of the global relation
+
+The target is a software reasoning service with a verification queue. A controller can reserve shared workers, apply a correction signal and observe the service. The question is which measurements suffice to choose among proposed changes while meeting a written set of requirements in every compatible case. Inputs, alternatives, gains, units, limits and cost are assumptions supplied by a profile. The compiler receives no labelled decisions.
+
+## Binding the two maps
+
+For a source identifier i, an operator is a typed partial function on named ports. A **binding** specifies the identifier, a unique output, and an expression in earlier ports. The library of bindings is open to all 880 identifiers. Multiple operators may implement different aspects of one identifier. Binding an equation does not settle the remaining source obligations. Instance claims use the separate evidence judgement in the [derivation](DERIVATION.md).
+
+The target algebra uses exact rationals, Booleans and finite names. Numbers have no implicit conversion to Boolean. Addition, subtraction, multiplication, division by nonzero inputs, extrema, unary negation, comparison and the Boolean operations have their ordinary meanings. An invalid expression, free variable, conflicting writer or undefined operation rejects the profile. A time-indexed recurrence is unrolled with an explicit initial state, including separate ports for observations and estimates. A cycle without an initial value is not a recurrence.
+
+Let x include the case, shared inputs and the action parameters. For equations in order let
+
+$$
+V_0(x)=x,\qquad V_{j+1}(x)=V_j(x)\cup\{y_j\mapsto e_j(V_j(x))\}.
+$$
+
+Each step has exactly one extension by functionality and freshness of the output. Induction gives a unique simultaneous solution of the entire triangular system. Substitution thus eliminates the temporary ports without changing any output. The evaluator substitutes exact values and records the intermediate results. It never runs text as Python.
+
+For each alternative solve one shared flow problem (including deadlines). Plug its delivered amount into the same environment as the expressions. For facts bound to expression outputs, use the computed Booleans. Discharge the applicable scoped evidence judgements and required predicates. Take the conjunction of the resulting goals. The surviving set in each world is exactly the fiber of this relation over that world, by the two inductions in [the proof](DERIVATION.md). An allocation is recourse **after** the work arrives. Only the action, which fixes available resources and routes before arrival, is chosen under hidden demand. A workflow requiring irrevocable per-job allocations must encode those commitments in the action itself.
+
+Abstract eliminates unobservable ports jointly and minimizes the measurement subset. Realize compiles the surviving intersections to a test graph over the retained ports. Only measurable pre-action inputs enter that graph. Uncertainty represented by alternative laws is carried by different values of exogenous parameters. A fixed instance of this construction proves nothing about worlds omitted from the profile.
+
+## One connected application
+
+All time indices below are service ticks. Units are declared by the example. The assumed horizon includes the final deadline. Let u be requested correction, l its cap, a the actuator scale, t the delivery time and δ the delay. If t+δ misses the window the useful signal is zero. Otherwise it is a min(u,l). For delivered signal x, use engagement x/(x+k) with k positive, forwarded through a gain g to the retained trace m. Thus m′ = m + gx/(x+k). A pre-specified minimum on m′−m expresses the improvement required in the software model. The uncorrected potential response is m. This is a structural assumption. A separately measured change is checked against its own threshold. The algorithm does not infer an actual effect from the order of events.
+
+For two cohorts let p and q be their observed fractions in development and use. For Bernoulli membership the total variation distance is |p−q|, since the complementary probabilities differ by the same magnitude. Bound that distance before relying on the extrapolation. Apply a loss bound including correction effort and collateral damage. Apply remaining boundary, fault, provenance, authority, follow-up, measurement, routing and queue constraints simultaneously. A controller that restores visible throughput but leaves the reserve below its protected floor is rejected. Checks of different functions cannot each spend the same worker.
+
+The machine-readable profile gives each equation and all its inputs. Each of the 28 modules has a separate perturbation. For the application to pass the integration test every perturbation must change an intermediate result in the associated module and remove a previously feasible action in the joined problem. The perturbations live only in the verifier. They are local witnesses, with no extrapolation to the unbound laws of other classes or to humans.
+
+This model is for offline engineering. A true result means feasibility under supplied assumptions. No account action, deployment, care decision or modification of a running learner follows from a graph leaf.

@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4037,
+  "file_count": 4041,
   "files": [
     {
       "path": ".gitattributes",
@@ -6094,6 +6094,11 @@
       "bytes": 14811
     },
     {
+      "path": "07_Workspace/translator/PROFILE.md",
+      "sha256": "9ec56b59c9ead3b8134bdafc83165a31858974b607ce742ae74dd6f7b2287dae",
+      "bytes": 5301
+    },
+    {
       "path": "07_Workspace/translator/__init__.py",
       "sha256": "9439e0f04de247dfa521002c0adf5ba6beb3883e8bc89adf3ab12ec1b5d28860",
       "bytes": 78
@@ -6102,6 +6107,16 @@
       "path": "07_Workspace/translator/axioms.tsv",
       "sha256": "d47b9bb2b58e510a63abbcd47906a8de2320fd0d6944cd794e094b7e22f9e117",
       "bytes": 5198
+    },
+    {
+      "path": "07_Workspace/translator/checks.py",
+      "sha256": "e6b08b72112cf3b9e066871385784a54a03e50dfde557eaa134a1b291f04d337",
+      "bytes": 6658
+    },
+    {
+      "path": "07_Workspace/translator/finite.py",
+      "sha256": "af92b6b37179aae460191a60e3b6a32437f780cbf032cf0313bf67bad5c58ac5",
+      "bytes": 7312
     },
     {
       "path": "07_Workspace/translator/ledger/M01.md",
@@ -6262,6 +6277,11 @@
       "path": "07_Workspace/translator/ledger/relations.md",
       "sha256": "b7bbf10b4772b7b14eb89bba3b5e510650d5049caf98b48f8bbead5ed7465897",
       "bytes": 36369
+    },
+    {
+      "path": "07_Workspace/translator/logic.py",
+      "sha256": "1b1b91f156846602fce6be272317632f6100bba206f57c3391f9e7221bcbb546",
+      "bytes": 9205
     },
     {
       "path": "07_Workspace/translator/predicates.tsv",
