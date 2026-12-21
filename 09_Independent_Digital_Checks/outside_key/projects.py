@@ -48,7 +48,7 @@ def grid_independent(n):
 def cycle_coloring(n, k):
     d = {f"c{i}": list(range(k)) for i in range(n)}
     lines = [f"Require c{i} != c{(i + 1) % n}." for i in range(n)]
-    lines.append("Minimize " + " + ".join(f"c{i}" for i in range(n)) + ".")
+    lines += [f"Minimize c{i}." for i in range(n)]  # one term per line keeps every sentence within the contract
     return dict(context=f"Give each of {n} stations on a ring one of {k} radio channels so neighbours differ.",
                 domains=d, goal="\n".join(lines))
 
@@ -115,4 +115,23 @@ CASES.append(("langford7", langford(7), 2 * 26, "OEIS A014552 (Langford pairings
 CASES.append(("langford6", langford(6), 0, "OEIS A014552 (none exist when n = 1 or 2 mod 4)"))
 CASES.append(("magic3", magic3(), 8, "OEIS A006052 (8 normal 3 x 3 magic squares)"))
 CASES.append(("latin4", latin4(), 576, "OEIS A002860 (Latin squares of order 4)"))
-CASES.append(("compose10in6", compositions(10, 6), comb(15, 5), "Stars and bars, C(n+k-1, k-1)"))
+CASES.append(("compose8in5", compositions(8, 5), comb(12, 4), "Stars and bars, C(n+k-1, k-1)"))
+
+
+def check_contract(project):
+    """The CONTRACT.md limits that apply to an initial input."""
+    import ast, math
+    d = project["domains"]
+    assert 1 <= len(d) <= 48 and all(1 <= len(set(v)) <= 12 for v in d.values())
+    assert math.prod(len(v) for v in d.values()) <= 10**17
+    lines = project["goal"].splitlines()
+    assert len(lines) <= 256
+    for line in lines:
+        tree = ast.parse(line.split(" ", 1)[1][:-1], mode="eval")
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} - {"abs", "min", "max"}
+        assert sum(1 for _ in ast.walk(tree)) <= 160, line
+        assert math.prod(len(d[n]) for n in names) <= 256_000, line
+
+
+for _case in CASES:
+    check_contract(_case[1])

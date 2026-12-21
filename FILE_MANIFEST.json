@@ -15,8 +15,8 @@
     },
     {
       "path": ".github/workflows/independent-digital-checks.yml",
-      "sha256": "e25659d88ed2d9b3d6efdcee6e6a1d23b33b6a7b47000557f2a58961292f98f4",
-      "bytes": 5419
+      "sha256": "732584c4b0938fa58e7554962f04f4d2432a5c16b1e941105e59394911b01771",
+      "bytes": 5738
     },
     {
       "path": ".github/workflows/release-integrity.yml",
@@ -19975,13 +19975,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/experiment.py",
-      "sha256": "cdc29bbfdabfbacc40bd38ed7f95e039c20ca9d3e58da0e309682f7852cc6f40",
-      "bytes": 4150
+      "sha256": "97cd1308b01d6795e9059b00c36ecc862026d0a51f863ead0262c27676bac8f7",
+      "bytes": 4671
     },
     {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/s1sim.py",
-      "sha256": "a1cb011b9000333bddfb5a762bc3650fc19d7e88cf1ec30443c6072ca3086ce5",
-      "bytes": 10513
+      "sha256": "dc644bf184c9934c8331f74e9a84a5480568f76da495341efb53d000c832b364",
+      "bytes": 10980
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/arm.py",
@@ -19990,8 +19990,8 @@
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/projects.py",
-      "sha256": "ebb3562153cf643ae983ce1b0eb48374837dcd4d0661464d10479b7a648efa17",
-      "bytes": 6042
+      "sha256": "9efef0d316adcde1c4cb3a72e5cf9570b5b4faf86fefb6fa3316ee9bdcfd694c",
+      "bytes": 6796
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/run_outside.py",

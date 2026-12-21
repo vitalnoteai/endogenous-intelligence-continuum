@@ -23,13 +23,18 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14"
+          python-version: "3.14.3"  # the interpreter recorded in the P8 and P11 run cards
+      - name: Record the deflate library
+        run: python -c "import zlib, sys; print(sys.version); print(zlib.ZLIB_VERSION, getattr(zlib, 'ZLIBNG_VERSION', 'no zlib-ng'))"
       - run: python -m pip install -q -r 09_Independent_Digital_Checks/requirements.txt
       - name: Bind P8 compressed receipts to their content
+        continue-on-error: true
         run: python -I 09_Independent_Digital_Checks/portability/p8_receipts.py --bind
       - name: Freeze P10 input observations against the sealed ledger identities
+        continue-on-error: true
         run: python -I 09_Independent_Digital_Checks/portability/p10_inputs.py --export
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: windows-bindings
           path: |

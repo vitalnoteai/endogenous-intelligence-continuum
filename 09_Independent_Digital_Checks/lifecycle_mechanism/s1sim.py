@@ -82,6 +82,11 @@ def summaries(st, d, a, F, eps, g, propagate=True):
     return dict(m=m, u=u, D=D, e=e, R=R, Q=Q, U=U, V=V, B=B, S=S, phi=phi)
 
 
+def z2_pre(st, d, a, prop):
+    z = summaries(st, d, a, 0.0, 0.0, 0.0, propagate=prop)
+    return z["D"] + pos(-z["m"].min(-1))
+
+
 def score(st, z, use_P=True):
     R35 = pos(0.35 - st["r"]).sum(-1)
     Q80 = pos(0.80 - st["q"]).sum(-1)
@@ -158,8 +163,8 @@ def run(world, H=4, use_P=True, couple=True, model="exact", connect=False, polic
             v_now = world.surge[t]
             hist.append(v_now)
             slope = np.clip((hist[-1] - hist[-min(5, len(hist))]) / max(1, min(5, len(hist)) - 1), -0.10, 0.13)
-            F, g = (F_prev if connect else 0.0), 0.0
-            e_ = eps if connect else 0.0
+            F, g = (F_prev if connect is True else 0.0), 0.0
+            e_ = eps if connect is True else 0.0
             # ---- choose a course ----
             if policy == "none":
                 choice = None
@@ -177,11 +182,15 @@ def run(world, H=4, use_P=True, couple=True, model="exact", connect=False, polic
                 Jh, path_D = np.zeros(C), np.zeros(C)
                 for h in range(1, H + 1):
                     vf = v_now + slope * h
+                    Fc = F
+                    if connect == "course":  # S1's F: mean of [-m_min]+ + D over this course's own forecast snapshots
+                        Fc = path_D / (h - 1) if h > 1 else np.zeros(C)
                     d = demand(sim, world.beta, vf, world.a, propagate=prop)
-                    z = summaries(sim, d, world.a, F, e_, g, propagate=prop)
+                    z = summaries(sim, d, world.a, Fc, e_, g, propagate=prop)
                     sim = transition(sim, z, n_act if h == 1 else 0 * n_act, couple, reserve_dynamics=prop)
                     d2 = demand(sim, world.beta, v_now + slope * (h + 1), world.a, propagate=prop)
-                    z2 = summaries(sim, d2, world.a, F, e_, g, propagate=prop)
+                    F2 = (path_D + z2_pre(sim, d2, world.a, prop)) / h if connect == "course" else F
+                    z2 = summaries(sim, d2, world.a, F2, e_, g, propagate=prop)
                     Jh += score(sim, z2, use_P)
                     path_D += z2["D"] + pos(-z2["m"].min(-1))
                 G = (Jh - Jh[0]) / H - 0.64 * 1.0 * np.array([0] + [1] * (C - 1))

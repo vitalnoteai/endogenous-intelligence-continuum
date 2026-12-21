@@ -23,6 +23,9 @@ CONDITIONS = {
     "stripped_model_no_lifecycle_score": dict(model="stripped", use_P=False),
     "closed_loop": dict(connect=True),
     "closed_loop_no_lifecycle_score": dict(connect=True, use_P=False),
+    # Added after the first run showed connect=True is exactly inert (see README): F computed per candidate course.
+    "closed_loop_per_course": dict(connect="course"),
+    "closed_loop_per_course_no_lifecycle_score": dict(connect="course", use_P=False),
     "reactive": dict(policy="reactive"),
     "no_action": dict(policy="none"),
 }
@@ -72,6 +75,8 @@ if __name__ == "__main__":
                 "remove score terms when forecast model is stripped": paired(col("stripped_model"), col("stripped_model_no_lifecycle_score"), rng),
                 "connect F and epsilon (closed loop) vs open": paired(col("full"), col("closed_loop"), rng),
                 "remove score terms in the closed loop": paired(col("closed_loop"), col("closed_loop_no_lifecycle_score"), rng),
+                "connect F per candidate course vs open": paired(col("full"), col("closed_loop_per_course"), rng),
+                "remove score terms with F per course": paired(col("closed_loop_per_course"), col("closed_loop_per_course_no_lifecycle_score"), rng),
                 "horizon 4 vs 1": paired(col("full"), col("horizon1"), rng),
                 "predictive vs reactive": paired(col("full"), col("reactive"), rng),
             })
