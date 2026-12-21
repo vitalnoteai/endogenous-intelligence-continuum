@@ -1,0 +1,61 @@
+id	mode	when	require
+A01	must	system_assertion	boundary & purpose & horizon
+A02	must	state_assertion	instant | interval
+A03	must	observation	distinct_observation_and_state
+A04	must	regulated_variable	target_value | target_range | trajectory | viability_constraint
+A05	must	control_action	~success_from_action_alone
+A06	must	reserve_claim	function & demand_class & accessibility & limits & horizon
+A07	must	compensation_claim	~recovery_from_compensation_alone
+A08	must	health_claim & other_factors_material	~current_output_only
+A09	may	manifestation_schema	multiple_causes_supported & multiple_manifestations_supported
+A10	must	mechanism_hypothesis	distinct_hypothesis_and_evidence
+A11	must	competing_hypotheses	differential_retained | excluded_with_reason | irrelevant_with_reason | superseded_with_reason
+A12	must	incomplete_evidence	uncertainty_kind_preserved & ~silent_default
+A13	must	consequential_inference	origin & method & evidence_time & transformations
+A14	must	causal_assertion	causal_model | causal_assumptions
+A15	must	causal_assertion	~association_alone
+A16	must	targeted_intervention	target & rationale & expected_response & monitoring_criterion
+A17	must	executable_intervention	preconditions
+A18	must	hard_contraindication	~intervention_permitted | authorized_exception
+A19	must	required_sequence	dependencies | state_conditions
+A20	must	adequate_exposure & nonresponse	reassessment_obligation
+A21	must	intervention_model	benefit_monitor & harm_monitor & simultaneous_monitoring
+A22	must	recovery_claim	criteria & recovery_horizon
+A23	must	recovery_claim & support_only & unacceptable_burden	supported_endpoint_declared
+A24	should	handoff	state_transferred & evidence_transferred & uncertainty_transferred & actions_transferred & obligations_transferred & escalation_transferred & provenance_transferred
+A25	must	authoritative_mutation | consequential_action	authority & policy_permits
+A26	must	governed_decision	audit_evidence & audit_decisions & audit_actions & audit_overrides & audit_actors & audit_times
+A27	should	adequate_external_term	external_reference | explicit_alignment
+A28	must	cross_domain	mapping_kind & mapping_scope & (~analogy_promoted | causal_evidence)
+A29	must	translated & consequential_reliance	independent_target_validation
+A30	must	general_principle	falsifier
+A31	must	model_or_mapping	limits_disclosed & ~universal_from_absence
+A32	must	optimization	safety_dominates & legal_constraints_dominate & authority_dominates & prohibitions_dominate
+A33	must	automated_change & review_required	~authoritative_mutation | (change_disclosed & review_complete & authority)
+A34	must	computable_profile	units_declared & cardinalities_declared & domains_declared & relation_constraints_declared
+A35	must	versioned_decision	class_version & relation_version & mapping_version & rule_version
+A36	should	difficult_reversal	evidence_threshold_adjusted & authority_threshold_adjusted
+A37	must	cross_scale_inference	aggregation_model | decomposition_model
+A38	must	objective_conflict	priorities | tradeoffs | decision_authority
+A39	should	model_error_material	model_error_representable | distribution_shift_representable
+A40	must	cross_domain_usefulness	comparative_test & no_benefit_detectable & harm_detectable & failed_transfer_detectable
+A41	must	observation_act	distinct_act_and_result & distinct_act_and_feature & distinct_result_and_feature
+A42	must	quantitative_record	quantity_kind & measured_value & (unit | unitless) & procedure & measurement_time & context
+A43	must	quantitative_operation	(compatible_kinds & compatible_units) | validated_conversion
+A44	should	procedure_material	procedure_preserved
+A45	must	reference_interval	reference_population | operating_regime | reference_method | reference_context
+A46	must	outcome_claim	distinct_spec_and_result & distinct_result_and_assessment & distinct_spec_and_assessment & ~recovery_from_one_criterion
+A47	must	recovery_process	distinct_process_and_state & distinct_process_and_claim
+A48	must	causal_role	causal_question | causal_model
+A49	must	causal_estimate	estimand & target_population_or_system & exposure_contrast & outcome & horizon & estimator & uncertainty_representation
+A50	must	causal_transport	transport_assumptions & ~structural_similarity_alone
+A51	must	normative_recommendation	objective & benefits & harms & limits & (decision_authority | policy)
+A52	must	preference_conflict & scalar_value_neutral	aggregation_rule & authority
+A53	must	scale_material & mechanism_reserve_risk_or_causal_claim	scale
+A54	must	aggregation_or_decomposition	aggregation_rule & uncertainty_preserved & loss_preserved & nonidentifiability_preserved
+A55	must	network_reserve & network_limits_material	accessibility & topology & routing & dependency & mobilization_time
+A56	must	cross_regime	~reversibility_assumed | reversibility_evidence
+A57	must	consequential_deployment	hazards & invariants & (containment | rollback) & residual_risk & before_optimization
+A58	must	adaptive_opponent	strategic_model & distinct_random_disturbance
+A59	must	translated_use	maturity_sufficient & target_evidence & governance & counterexamples_addressed
+A60	must	computability_claim	machine_constraints & published_tests & violation_detection

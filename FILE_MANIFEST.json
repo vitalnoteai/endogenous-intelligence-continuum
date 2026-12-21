@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3997,
+  "file_count": 4037,
   "files": [
     {
       "path": ".gitattributes",
@@ -6087,6 +6087,206 @@
       "path": "07_Workspace/tests/workspace.py",
       "sha256": "7dde360390693b6a5f206624de972db0de943c60a353672a64f1ef61c1b6436b",
       "bytes": 3446
+    },
+    {
+      "path": "07_Workspace/translator/DERIVATION.md",
+      "sha256": "5756d65ab0f9c5d8682b8bb3c96f4912ec1048330ebe6ab876b8594db486272b",
+      "bytes": 14811
+    },
+    {
+      "path": "07_Workspace/translator/__init__.py",
+      "sha256": "9439e0f04de247dfa521002c0adf5ba6beb3883e8bc89adf3ab12ec1b5d28860",
+      "bytes": 78
+    },
+    {
+      "path": "07_Workspace/translator/axioms.tsv",
+      "sha256": "d47b9bb2b58e510a63abbcd47906a8de2320fd0d6944cd794e094b7e22f9e117",
+      "bytes": 5198
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M01.md",
+      "sha256": "fe45f40705b614888685735993d2f907a75232ba3e03705e380ebf28f558c6fb",
+      "bytes": 32578
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M02.md",
+      "sha256": "5ec70461ec4c5770a868f28fb2783316a326cafddbb77fc035c195530b5b0f7b",
+      "bytes": 54644
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M03.md",
+      "sha256": "01f068d6f92078b1bd22a2a013d2bf1102ea6a844f59eb4785a3820ef82925f3",
+      "bytes": 60452
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M04.md",
+      "sha256": "44652aecce9167be12f16119f569e12693941d0123658a8de6c3f37c779605f1",
+      "bytes": 50905
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M05.md",
+      "sha256": "153b18021054aa5a2968d8a393aca6879b352bc4a1384333fa0d04f25fc70a7e",
+      "bytes": 93433
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M06.md",
+      "sha256": "7398933c62b9c012c4f262f25dc2ea41c0280b6ad128c078b5d1606f642f41be",
+      "bytes": 92593
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M07.md",
+      "sha256": "b30405c1b974418c0c3ebda7fb01d7fe7b01d2c21ce1941462fbfee2c879e03d",
+      "bytes": 82303
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M08.md",
+      "sha256": "92e0c25afebb2f90d6cc7e44eedf6cdcf715fd36dc31b996b0640e6e13b35e06",
+      "bytes": 143628
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M09.md",
+      "sha256": "2cebd6f33870d91f9477d9a65dcb8ae63d843648560be21664515bfd8ed88dc5",
+      "bytes": 153262
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M10.md",
+      "sha256": "84144fa6b55abaab5e913ba040365045be83dd289e81fe330a7487b8fcc9911b",
+      "bytes": 82268
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M11.md",
+      "sha256": "7ed8622bf3afa215f0e7e4a6b30ae066bd8603eea775e156cbc5574de4610d03",
+      "bytes": 78998
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M12.md",
+      "sha256": "22a83f3c6212f3555a61a6518f091600f2adde310e1d05fa1ab5a3e46c9db366",
+      "bytes": 68450
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M13.md",
+      "sha256": "742692ca337da56c384a9a1eab25de31d8bb9bf5e2136a11da68b237589095a3",
+      "bytes": 38688
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M14.md",
+      "sha256": "544ba98ea1ae05c1d089d4362032b0bb5eaac26cb5d587c00ea5870cb41b8e24",
+      "bytes": 67474
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M15.md",
+      "sha256": "da1f69a9144271c2e300b118c43b62210e4875fb99dccfb84d9d3cdae7d3eca7",
+      "bytes": 54093
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M16.md",
+      "sha256": "88c000298fea0ef0496a86ebac42e1831506153159b307a8037cff2501db59a6",
+      "bytes": 62409
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M17.md",
+      "sha256": "e9d8953ee9aa3ddf3b519a237bab5d2194b59d8368b3487ee13e7010df271038",
+      "bytes": 65380
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M18.md",
+      "sha256": "18820e459cb415d4d7be0970705a56e81fbe9c95436628f0b81423f6a8d22323",
+      "bytes": 91714
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M19.md",
+      "sha256": "558e27c7f81716c0531ad2d65e07717f79996466214fc566221a1c469d487b70",
+      "bytes": 47136
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M20.md",
+      "sha256": "353b09fb06504c9f2d1160401597af5818b07a87eda03091424d0913dd996d82",
+      "bytes": 261624
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M21.md",
+      "sha256": "d684e9043f1f244ace3514caae118d63c0b09a6c4a3e49acbc50c629cd60d07b",
+      "bytes": 158974
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M22.md",
+      "sha256": "69fb5fdd715beb40e19a4c22557182024ad0aa03d408bb75f07ca6b16f0fc793",
+      "bytes": 108832
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M23.md",
+      "sha256": "74646e43b2c6d8065ccb0eb1cf221d24fe6b4b9952d0049062028fb4d69d4b2b",
+      "bytes": 173588
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M24.md",
+      "sha256": "dffcbb248fa2a983ec698314aed78bf35e091b0b8be4807bfe66274d740ede78",
+      "bytes": 63014
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M25.md",
+      "sha256": "7a4fa0861c804cc4cd5b17b8d6c006956a7365ed4137ab6e1ceb2d578efd4980",
+      "bytes": 89696
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M26.md",
+      "sha256": "4612cf463cbc75dfe1eb9b66d068fb46f5f916bf208a9f3577a33287e0d51671",
+      "bytes": 103957
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M27.md",
+      "sha256": "80b1ce8af3bc5abf8ab7c8b63ffcd5ccbe75ae071da863594e5d15ebaebd80b5",
+      "bytes": 128788
+    },
+    {
+      "path": "07_Workspace/translator/ledger/M28.md",
+      "sha256": "737acfed46d4e0a4da2b105ae09f1facaa581e120df70b9214a655afca0ad406",
+      "bytes": 100747
+    },
+    {
+      "path": "07_Workspace/translator/ledger/README.md",
+      "sha256": "60b7f8f2b32aabe32934926a6251cffd3a5122b186f9ee344800d34990c90d29",
+      "bytes": 2572
+    },
+    {
+      "path": "07_Workspace/translator/ledger/axioms.md",
+      "sha256": "f9d73b8e6b0f80d2fe31c42a6115735e65771460b5a261c662e916e6fb62d20a",
+      "bytes": 20501
+    },
+    {
+      "path": "07_Workspace/translator/ledger/predicates.md",
+      "sha256": "fdccb50fbcc321f90b86f3cc4feeccf356b3e4e599f37f73d71dad212ee56f88",
+      "bytes": 8894
+    },
+    {
+      "path": "07_Workspace/translator/ledger/relations.md",
+      "sha256": "b7bbf10b4772b7b14eb89bba3b5e510650d5049caf98b48f8bbead5ed7465897",
+      "bytes": 36369
+    },
+    {
+      "path": "07_Workspace/translator/predicates.tsv",
+      "sha256": "310b9676b2c708e6d7bb273ae43f1d97a73f40a679dc65a84c6d863ecd28f400",
+      "bytes": 1947
+    },
+    {
+      "path": "07_Workspace/translator/profile.json",
+      "sha256": "f315a8ccb3ae11552f885ca1ace6e78534e230b304f3e09cee415b223424e923",
+      "bytes": 323
+    },
+    {
+      "path": "07_Workspace/translator/proof.py",
+      "sha256": "404a9a8d867595f3f781f1f037b23f5ccfd9978e141ebb99e4318051a963eb4f",
+      "bytes": 7607
+    },
+    {
+      "path": "07_Workspace/translator/records.py",
+      "sha256": "900a9704e295622ea5bbb86d0dc896a005f01605612fc7e545e4dc274d4c006c",
+      "bytes": 6904
+    },
+    {
+      "path": "07_Workspace/translator/relations.tsv",
+      "sha256": "35e8c960f6367ddab73a968928fc93b89c13d967834b01affe6b89a365cf0534",
+      "bytes": 3989
     },
     {
       "path": "07_Workspace/verification/1024x768-prompt.png",

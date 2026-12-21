@@ -1,0 +1,127 @@
+id	require
+BCSOR:001	boundary & membership
+BCSOR:002	process_occurs_in_system
+BCSOR:003	participant_role
+BCSOR:004	function_bearer
+BCSOR:005	realization_process
+BCSOR:006	state_time & state_owner
+BCSOR:007	variable_characterizes_state
+BCSOR:008	target_value | target_range | trajectory
+BCSOR:009	regulation_link
+BCSOR:010	sensor_channel
+BCSOR:011	estimator_inputs
+BCSOR:012	control_policy
+BCSOR:013	effector_interface
+BCSOR:014	feedback_channel & recipient
+BCSOR:015	consumption_account
+BCSOR:016	reserve_draw & reserve_reference
+BCSOR:017	replenishment_account
+BCSOR:018	constraint_scope
+BCSOR:019	disturbance_input
+BCSOR:020	response_window
+BCSOR:021	deficit_persists & offset_mechanism
+BCSOR:022	burden_channel & increase
+BCSOR:023	depletion_account
+BCSOR:024	(causal_model | causal_assumptions) & ~association_alone
+BCSOR:025	contribution & (causal_model | causal_assumptions)
+BCSOR:026	mediating_path & causal_question
+BCSOR:027	modified_effect & causal_question
+BCSOR:028	manifestation_observed
+BCSOR:029	support_for_proposition
+BCSOR:030	contrary_evidence
+BCSOR:031	origin & transformations
+BCSOR:032	uncertainty_representation
+BCSOR:033	inconsistent_claims
+BCSOR:034	prior & posterior & evidence
+BCSOR:035	differing_predictions
+BCSOR:036	diagnostic_assessment
+BCSOR:037	severity_scale
+BCSOR:038	prognostic_horizon
+BCSOR:039	target_specified
+BCSOR:040	rationale
+BCSOR:041	required_condition
+BCSOR:042	contraindication_scope
+BCSOR:043	interaction_context
+BCSOR:044	before
+BCSOR:045	prerequisite_completion
+BCSOR:046	forecast & expected_window
+BCSOR:047	observed_response & temporal_association & ~causality_from_timing_alone
+BCSOR:048	observed_harm
+BCSOR:049	response_test_passed
+BCSOR:050	recovery_test_passed & recovery_horizon
+BCSOR:051	reappeared & (prior_recovery | prior_remission)
+BCSOR:052	risk_reduced & evidence_scope
+BCSOR:053	authority & role
+BCSOR:054	actor
+BCSOR:055	reviewer
+BCSOR:056	authorized_exception & override_trace
+BCSOR:057	escalation_recorded
+BCSOR:058	recipient & handoff
+BCSOR:059	policy
+BCSOR:060	documented_event
+BCSOR:061	coding_evidence
+BCSOR:062	claim_evidence
+BCSOR:063	adjudication_rule
+BCSOR:064	mapping_kind & mapping_scope
+BCSOR:065	mapping_kind
+BCSOR:066	boundary_condition
+BCSOR:067	falsifier & counterexample
+BCSOR:068	domain_profile & target_evidence
+BCSOR:069	(start & ~end) | (end & ~start)
+BCSOR:070	duration
+BCSOR:071	delay
+BCSOR:072	trend & interval
+BCSOR:073	rate & time_unit
+BCSOR:074	feature_of_interest & distinct_act_and_feature
+BCSOR:075	distinct_act_and_result
+BCSOR:076	procedure
+BCSOR:077	quantity_kind
+BCSOR:078	measured_value
+BCSOR:079	unit
+BCSOR:080	measurement_scale
+BCSOR:081	uncertainty_representation & procedure
+BCSOR:082	reference_context
+BCSOR:083	calibration_state
+BCSOR:084	causal_question | causal_model
+BCSOR:085	estimand
+BCSOR:086	causal_assumptions | transport_assumptions
+BCSOR:087	target_population_or_system & transport_assumptions
+BCSOR:088	objective
+BCSOR:089	utility_function
+BCSOR:090	loss_function
+BCSOR:091	preference_order & stakeholder
+BCSOR:092	risk_tolerance & decision_authority
+BCSOR:093	decision_rule
+BCSOR:094	scale
+BCSOR:095	aggregation_rule & uncertainty_preserved
+BCSOR:096	decomposition_model
+BCSOR:097	coupling_law
+BCSOR:098	hazard
+BCSOR:099	mitigation
+BCSOR:100	safety_case
+BCSOR:101	source_record & transformations
+BCSOR:102	indicator_evidence
+BCSOR:103	subject
+BCSOR:104	assessment & distinct_result_and_assessment
+BCSOR:105	trigger_condition
+BCSOR:106	criterion_met
+BCSOR:107	criterion_violated
+BCSOR:108	horizon
+BCSOR:109	phase
+BCSOR:110	role
+BCSOR:111	inhibitory_effect
+BCSOR:112	testable_prediction
+BCSOR:113	reference_demand
+BCSOR:114	realization_mapping
+BCSOR:115	gate_condition
+BCSOR:116	conditioning_variable
+BCSOR:117	quality
+BCSOR:118	membership
+BCSOR:119	counterexample & explanatory_limit
+BCSOR:120	binding_target
+BCSOR:121	modulation & target
+BCSOR:122	site_of_action
+BCSOR:123	route
+BCSOR:124	transformation_product
+BCSOR:125	exposure
+BCSOR:126	opposing_mechanism & target

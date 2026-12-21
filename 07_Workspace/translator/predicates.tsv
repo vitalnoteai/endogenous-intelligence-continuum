@@ -1,0 +1,19 @@
+id	require
+P001	within_envelope & invariants & critical_resources & ~uncontained_failure
+P002	function_within_target & deficit_persists & (internal_compensation | (external_support & counts_external))
+P003	P002 & named_effort_above_baseline & (reserve_below_floor | burden_above_ceiling | adverse_trend)
+P004	(previous_viable | previous_compensated) & (~P001 | required_function_lost) & (insufficient | saturated | exhausted | compensation_failed)
+P005	reserve_magnitude & accessibility & topology & mobilization_time & replenishment & reserve_horizon
+P006	evidence_exists & fresh & evidence_scope & provenance & integrity & dependence_policy & uncertainty_policy
+P007	safety & authority & preconditions & resources & ~hard_contraindication
+P008	critical_closed_with_provenance & (~deadline_breached | escalation_recorded)
+P009	viable_throughout & P001 & criteria & P005 & sustainable_compensation & acceptable_burden & acceptable_deficit & P008 & safety & robustness
+P010	normalized & ~known(P009)
+P011	failure_reappeared & (prior_recovery | prior_remission) & within_surveillance
+P012	mapping_kind & maturity_sufficient & validation_vector & within_boundary & P006 & counterexamples_addressed & governance & consequence_permitted
+P013	pinned_inputs & pinned_mappings & pinned_rules & pinned_policies & pinned_authorities & pinned_adapters & replay_within_tolerance
+P014	ontology_resolved & profile_resolved & program_resolved & policy_resolved & model_resolved & adapter_resolved & evidence_transforms_resolved & dataset_resolved
+P015	~unsupported_preservation & (all_preserved | (losses_declared & ~inherited_authority))
+P016	consequential_action & ~known(authorized_safe_exception) & ~known(P006 & integrity & authority & monitoring & P012)
+P017	nonresponse | adverse_response | paradoxical_response | outside_window | implementation_failure | material_evidence
+P018	target & rationale & maintained_link & evidence_threshold_met & ~proxy_only
