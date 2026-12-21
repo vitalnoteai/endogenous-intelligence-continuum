@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3251,
+  "file_count": 3253,
   "files": [
     {
       "path": ".gitattributes",
@@ -5250,8 +5250,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/discovery/balances.py",
-      "sha256": "f423e617ad3a8133e7b7848ad86a37db26bafde851981354ca0a9647617db25e",
-      "bytes": 2364
+      "sha256": "6fe62a4ae644d5d11942d3a7f3a5f8ea41aa5d6612a039b0dc101a2e1491f027",
+      "bytes": 2511
     },
     {
       "path": "07_Workspace/bridge/continuum/discovery/fit.py",
@@ -5260,8 +5260,8 @@
     },
     {
       "path": "07_Workspace/bridge/continuum/discovery/grammar.py",
-      "sha256": "2607a19bbf8b54dff1c6b4d5c11f3d300e9fde7f3b7178cf3d5e0a202c3dfac6",
-      "bytes": 4729
+      "sha256": "b9f391bbf805f8d9bad7c6de1db79b06c1c67b00fbd7bc32da1096c38b866916",
+      "bytes": 5162
     },
     {
       "path": "07_Workspace/bridge/continuum/discovery/graph.py",
@@ -6800,8 +6800,8 @@
     },
     {
       "path": "07_Workspace/verification/p10/development.py",
-      "sha256": "778c24ec534f9540d76eb82007ed3984e574eda1c5bd3316344026e4455313de",
-      "bytes": 3035
+      "sha256": "d8b074eca189b1e106a7545aa7731dbdce212c72223d980abad8139a7e8593a5",
+      "bytes": 3131
     },
     {
       "path": "07_Workspace/verification/p10/development/A/proposal.json",
@@ -6864,24 +6864,34 @@
       "bytes": 2526235
     },
     {
+      "path": "07_Workspace/verification/p10/development/E/proposal.json",
+      "sha256": "3999405640a5e4c5dd411e6b7e05011835d8aea7a0ea5bec6ff0fc4fd23f0bf6",
+      "bytes": 1096
+    },
+    {
+      "path": "07_Workspace/verification/p10/development/E/search.json.gz",
+      "sha256": "64a68376779c80ecb85cc56e79797e378f998bda75a5a8cf77634ba80b1c4a39",
+      "bytes": 2631342
+    },
+    {
       "path": "07_Workspace/verification/p10/extensions.json",
       "sha256": "dd843793c885e8ed3bb3b5fb0c085b598e07949205e71a32c9073ada9de2ae15",
       "bytes": 246
     },
     {
       "path": "07_Workspace/verification/p10/instruments.py",
-      "sha256": "54a92cd281c6059d42bb1741e7d7f7a2b1f514db38adf8c1868a40b277491b16",
-      "bytes": 1820
+      "sha256": "a9404ddb1d625251dfc1f922caa78d60fd8c532d51304ab0f7459b65858fc3fb",
+      "bytes": 2061
     },
     {
       "path": "07_Workspace/verification/p10/nominate.py",
-      "sha256": "78c169a057eb3f42e6e8561c2f837d58c8ed8b6a90c8bb8f416806703cebd195",
-      "bytes": 1543
+      "sha256": "0ce838e099646d7779c750c3ad38766ab7ca01d94a8095a7a3f6d6759697faf3",
+      "bytes": 1779
     },
     {
       "path": "07_Workspace/verification/p10/nominations.json",
-      "sha256": "add3547374d3a8b4e1c691148471d1def43039766ea379a064859d9a7b6d0008",
-      "bytes": 696
+      "sha256": "adadb9266020d7c4324e5ac21c05d7e0b94024985e019d717411b9f022049f69",
+      "bytes": 869
     },
     {
       "path": "07_Workspace/verification/p10/replication/CONTINUATION.md",

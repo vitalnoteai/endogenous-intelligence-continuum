@@ -22,5 +22,11 @@
     "attempt": 2,
     "proposal": "development/A2/proposal.json",
     "sha256": "8cb02c39ec17b24bdf906bb1c5dfc63bbb8dc76a23534d0af5f4b19ed78d72a4"
+  },
+  {
+    "field": "E",
+    "attempt": 1,
+    "proposal": "development/E/proposal.json",
+    "sha256": "3999405640a5e4c5dd411e6b7e05011835d8aea7a0ea5bec6ff0fc4fd23f0bf6"
   }
 ]

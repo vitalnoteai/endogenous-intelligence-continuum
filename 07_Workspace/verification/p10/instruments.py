@@ -6,7 +6,8 @@ from scipy.optimize import brentq
 BOUNDS = {"A":dict(ops=26,constants=12,unary=2),
           "B":dict(ops=22,constants=10,trans=0,roots=1,divides=2),
           "C":dict(ops=22,constants=10,trans=0,roots=1,divides=1),
-          "D":dict(ops=26,constants=12,unary=3,divides=3)}
+          "D":dict(ops=26,constants=12,unary=3,divides=3),
+          "E":dict(ops=23,constants=12,roots=1,trans=0,divides=1)}
 
 
 def extension(force):
@@ -51,6 +52,10 @@ def observations(key, size, shift=0.):
     elif key == "D":
         x = 10**(9*u-6)
         y = np.array([infiltration(t) for t in x])
+        weights = 1/y
+    elif key == "E":
+        x = 1e-4*(2*np.pi*1e4)**u
+        y = np.array([brentq(lambda v: v*np.tanh(v)-t,t,t+2.,xtol=1e-20,rtol=1e-15) for t in x])
         weights = 1/y
     else:
         raise ValueError("No such instrument.")

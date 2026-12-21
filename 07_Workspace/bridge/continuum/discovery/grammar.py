@@ -122,8 +122,17 @@ def build(phi, z, degree, p, q, coeff):
     # The fraction is unchanged if both polynomials are scaled by
     # the same nonzero constant. Reuse an existing coordinate literal.
     normal = phi.scale[2][1] if phi.label == "translated" else 1.
-    num = polynomial(z,p,[v*normal for v in top])
-    den = polynomial(z,q,[normal]+[v*normal for v in coeff[split:]])
+    bot = [1]+list(coeff[split:])
+    if phi.label=="balance":
+        # Normalize the largest available leading coefficient to one.
+        # A monic polynomial saves a multiplication in Horner evaluation.
+        candidates = [a[-1] for a in (top,bot) if len(a)>1 and a[-1]!=0]
+        unit = max(candidates,key=abs,default=1.)
+        num = polynomial(z,p,[v/unit for v in top])
+        den = polynomial(z,q,[v/unit for v in bot])
+    else:
+        num = polynomial(z,p,[v*normal for v in top])
+        den = polynomial(z,q,[v*normal for v in bot])
     val = div(num,den)
     if degree == "exp":
         r = ("exp",val)

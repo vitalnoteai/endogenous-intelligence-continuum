@@ -57,10 +57,12 @@ def balances(packet, starts):
                 base = mul(const(factor**h),monomial(h*exponent))
                 for scale in dict.fromkeys([monomial(h*other),const(1),X,monomial(h*exponent)]):
                     yield Balance(base,scale,0,None,"balance",lift)
+                    yield Balance(const(0),scale,0,None,"balance",lift)
 
     coordinates = list(dict.fromkeys([X,monomial(left[0]),monomial(right[0]),starts[0][1][1]]))
     with np.errstate(all="ignore"):
-        for phi,z,d in itertools.product(hypotheses(),coordinates,transforms(facts,limits)):
+        powers = list(dict.fromkeys([*transforms(facts,limits),*range(1,9)]))
+        for phi,z,d in itertools.product(dict.fromkeys(hypotheses()),coordinates,powers):
             options = topologies(phi,z,d,limits)
             results.extend(trial(packet,facts,phi,z,d,options))
     return results

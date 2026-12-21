@@ -15,6 +15,7 @@ from verification.p10.nominate import nominate
 from verification.p10.instruments import observations
 from bridge.continuum.discovery.graph import content, cost, eligible, identity
 from bridge.continuum.discovery.mutations import expand
+from bridge.continuum.discovery.balances import balances
 from bridge.continuum.discovery.proposals import challenge
 
 
@@ -54,7 +55,8 @@ def verify_run(name,extra=None,generate=False):
 
 def run(generate=False):
     tried = {}
-    for name,extra in (("A",None),("B",None),("C",None),("A2",expand),("B-screen",expand),("D-base",None)):
+    for name,extra in (("A",None),("B",None),("C",None),("A2",expand),
+                       ("B-screen",expand),("D-base",None),("E",balances)):
         tried[name] = verify_run(name,extra,generate)
     require(tried["B-screen"]==tried["B"],"Unsubmitted duplicate changed")
     return tried

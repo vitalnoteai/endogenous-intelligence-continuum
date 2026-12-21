@@ -28,11 +28,14 @@ def persist(folder,hypothesis,ledger):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("field",choices=tuple("ABCD"))
+    parser.add_argument("field",choices=tuple("ABCDE"))
     parser.add_argument("--out",required=True,type=Path)
-    parser.add_argument("--expand",action="store_true",help="Search mutations around the strongest structures.")
+    modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--expand",action="store_true",help="Search mutations around the strongest structures.")
+    modes.add_argument("--balance",action="store_true",help="Infer leading powers at each end.")
     args=parser.parse_args()
     from bridge.continuum.discovery.mutations import expand
-    proposal,ledger = nominate(args.field,extra=expand if args.expand else None)
+    from bridge.continuum.discovery.balances import balances
+    proposal,ledger = nominate(args.field,extra=expand if args.expand else balances if args.balance else None)
     persist(args.out,proposal,ledger)
     print(args.field,len(ledger["search"]),identity(proposal),proposal["development"])
