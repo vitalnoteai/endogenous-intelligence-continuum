@@ -112,6 +112,8 @@ def interpret(facts):
     events = []
     if results["P004"] == TRUE:
         events.append("compensation_failed")
+    if results["P010"] == TRUE:
+        events.append("recovery_unconfirmed")
     if results["P017"] == TRUE:
         events.append("reopen_differential")
     if results.get("deadline_breached") == TRUE:

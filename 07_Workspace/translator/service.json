@@ -3,7 +3,9 @@
   "horizon": 4,
   "costs": {"total": 0, "queue": 2, "inspection": 7},
   "base": {
-    "boundary": "local", "queue_limit": 3, "target": 4, "prior": 3, "controller_limit": 4,
+    "boundary": "local", "queue_limit": 3, "target": 4, "unaided_now": 3, "controller_limit": 4,
+    "external_support": false, "count_support": false, "claim_recovery": false, "minimum_exposure": 4,
+    "adverse_trend": false, "new_evidence": false,
     "floor": 1, "effort_before": 1, "fault": false, "visible": false,
     "age": 1, "freshness_limit": 1, "has_origin": true, "intact": true, "in_scope": true,
     "independent": true, "uncertainty_recorded": true, "retained": 2, "unresolved": 2,
@@ -39,6 +41,7 @@
     ["intensity_ok", "BCSO:0141", "(0 <= scaled) & (scaled <= max_intensity)"],
     ["on_time", "BCSO:0227", "tick + latency <= window"],
     ["exposure", "BCSO:0609", "scaled * arrival_fraction / 100 if on_time else 0"],
+    ["sufficient_exposure", "BCSO:0581", "on_time & (exposure >= minimum_exposure)"],
     ["engaged", "BCSO:0516", "exposure / (exposure + half_level)"],
     ["signal", "BCSO:0651", "gain * engaged"],
     ["memory_after", "BCSO:0673", "trace_before + signal"],
@@ -52,7 +55,10 @@
     ["headroom", "BCSO:0050", "remaining >= floor"],
     ["network", "BCSO:0283", "delivered == required"],
     ["within", "BCSO:0020", "(pending <= queue_limit) & (observed_after >= target)"],
-    ["compensated", "BCSO:0065", "within & (prior < target) & (drive > effort_before)"],
+    ["deficit_size", "BCSO:0078", "max(0,target-unaided_now)"],
+    ["deficit", "BCSO:0078", "unaided_now < target"],
+    ["extra_effort", "BCSO:0042", "drive > effort_before"],
+    ["compensated", "BCSO:0065", {"in_band":"within","deficit":"deficit_size","effort":"drive","baseline":"effort_before"}],
     ["latent", "BCSO:0087", {"fault":"fault","manifest":"visible"}],
     ["quality", "BCSO:0102", "(age <= freshness_limit) & (age >= 0)"],
     ["differential", "BCSO:0115", "(retained >= unresolved) & (retained >= 2)"],
@@ -69,14 +75,30 @@
     ["transport", "BCSO:0811", "100 * max(difference, -difference) <= tolerance_percent"],
     ["balanced", "BCSO:0852", "(closing == pending + incoming - completed) & (closing >= 0)"],
     ["ready", "BCSO:0133", "controlled & internal & compatible & intensity_ok & on_time & differential & applicable"],
-    ["protected", "BCSO:0181", "contained & loss_ok & matched & headroom & network & balanced"]
+    ["protected", "BCSO:0181", "contained & loss_ok & matched & headroom & network & balanced"],
+    ["critical_stock", "BCSO:0050", "network & headroom"],
+    ["lost_containment", "BCSO:0296", "~contained"],
+    ["reserve_low", "BCSO:0050", "~headroom"],
+    ["excess_burden", "BCSO:0069", "~loss_ok"],
+    ["unexpected_direction", "BCSO:0148", "change < 0"],
+    ["late", "BCSO:0227", "~on_time"],
+    ["delivery_failed", "BCSO:0437", "exposure < scaled"]
   ],
   "facts": {
     "safety": "protected", "authority": "granted", "preconditions": "ready", "hard_contraindication": "latent",
     "evidence_exists": "has_origin", "fresh": "quality", "evidence_scope": "in_scope", "integrity": "intact",
     "provenance": "has_origin", "dependence_policy": "independent", "uncertainty_policy": "uncertainty_recorded",
-    "nonresponse": "nonresponse_seen", "adequate_exposure": "on_time", "reassessment_obligation": "followed"
+    "within_envelope": "within", "invariants": "protected", "critical_resources": "critical_stock",
+    "uncontained_failure": "lost_containment", "function_within_target": "within", "deficit_persists": "deficit",
+    "internal_compensation": "compensated", "external_support": "external_support", "counts_external": "count_support",
+    "named_effort_above_baseline": "extra_effort", "reserve_below_floor": "reserve_low",
+    "burden_above_ceiling": "excess_burden", "adverse_trend": "adverse_trend",
+    "normalized": "within", "recovery_claim": "claim_recovery",
+    "nonresponse": "nonresponse_seen", "adequate_exposure": "sufficient_exposure", "reassessment_obligation": "followed",
+    "adverse_response": "excess_burden", "paradoxical_response": "unexpected_direction", "outside_window": "late",
+    "implementation_failure": "delivery_failed", "material_evidence": "new_evidence"
   },
-  "goals": ["P006", "P007", "compensated", "trace_ok", "benefit", "responded", "followed", "segment", "transport"],
-  "constraints": ["A06", "A17", "A20", "A55"]
+  "goals": ["P001", "P002", "P006", "P007", "trace_ok", "benefit", "responded", "followed", "segment", "transport"],
+  "constraints": ["A06", "A17", "A20", "A55"],
+  "forbid": ["P003", "P017"]
 }

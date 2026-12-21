@@ -72,6 +72,7 @@ function chrome() {
     btn('new', 'New task', 'Plus', 'primary') +
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
     btn('choose', 'Native research', 'Compass', '', 'eic.native') +
+    btn('choose', 'Translate the continuum', 'Layers', '', 'eic.translate') +
     btn('choose', 'Expand language', 'Lightbulb', '', 'eic.evolve') +
     btn('choose', 'Learn how to search', 'Compass', '', 'eic.invent') +
     btn('choose', 'Test service plans', 'Layers', '', 'eic.pilots') +
@@ -506,6 +507,9 @@ document.addEventListener('click', (event) => {
     case 'amendProject':
     case 'amendDecision':
     case 'decisionExample':
+    case 'editTranslation':
+    case 'applyTranslation':
+    case 'inspectSource':
     case 'inspect':
     case 'measure':
     case 'revise':

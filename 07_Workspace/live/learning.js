@@ -62,7 +62,16 @@ function learningPanel(data, summary) {
   let controls = memory;
   if (!data.metadata && data.run) controls += next('Evidence log', 'inspect', data.run);
   let result = '';
-  if (item.type === 'p11_decision') {
+  if (item.type === 'translation') {
+    if (item.spec) {
+      controls += next('Edit profile', 'editTranslation');
+      if (item.state === 'realized' && (!data.metadata || data.metadata.valid))
+        controls += next('Try readings', 'applyTranslation');
+    }
+    if (item.saved) controls += next('Original translation', 'inspect', item.saved);
+    if (!item.study) controls += next('Check all 30 domains', 'inspectSource', 'P8');
+    result = translationPanel(item, next);
+  } else if (item.type === 'p11_decision') {
     controls += next('Load example', 'decisionExample');
     result = '<h3>Decision on P11</h3><p>' + esc(item.summary) + '</p>' +
       item.sections.map(s => '<h4>' + esc(s.title) + '</h4><p>' + esc(s.description) +
@@ -276,6 +285,58 @@ function learningPanel(data, summary) {
     '<details class="limits"><summary>' + esc(e.kind) + '</summary><pre>' +
     esc(JSON.stringify(e, null, 2)) + '</pre></details>').join('');
   return header + '<div class="nextSteps">' + controls + '</div>' + result;
+}
+
+function translationPanel(item, next) {
+  const json = x => '<pre>' + esc(JSON.stringify(x, null, 2)) + '</pre>';
+  const source = id => next(id, 'inspectSource', id);
+  const limits = '<p class="hint">Finite software model. Each class question tests one property. ' +
+    'An offline choice grants no real-world authority.</p>';
+  if (item.study) {
+    const study = item.study;
+    const credits = x => x.required_ticks / 128;
+    return '<h3>Shared budget across 30 services</h3>' +
+      '<p>Minimum measurement credits per group if all 30 services draw from one shared pool. ' +
+      'Each campaign contains 128 groups and includes its preparation costs.</p>' +
+      table(study.campaigns.map(c=>({campaign:c.campaign,original:credits(c.methods.original),
+        parent:credits(c.methods.parent),child:credits(c.methods.child)}))) +
+      '<p>These are new calculations on archived P8 jobs. No new learning occurred.</p>' +
+      expandStudy('Budget and shortfall checks',json(study)) + limits;
+  }
+  if (item.detail) {
+    const d = item.detail, r = d.row;
+    return '<h3>' + esc(item.target) + '</h3><p>' +
+      esc(r.definition || r.semantics || r.statement) + '</p>' +
+      '<h4>Executable question</h4><p class="equation">' + esc(d.question.condition) + '</p>' +
+      (d.examples ? facts({module:r.module + ' · ' + r.module_name, passes:d.examples.positive,
+        fails:d.examples.negative, formal_valuations:d.examples.valuations}) +
+        expandStudy('Source mathematics', '<p>' + esc(r.sections['15']) + '</p>') +
+        expandStudy('Evidence still required', table(Object.entries(r.clauses).map(([id,text])=>({id,text})))) +
+        expandStudy('Directed connections', table(r.edges.map(e=>({link:e.relation,to:e.target,meaning:e.note})))) +
+        expandStudy('All 25 sections', json(r.sections)) :
+        expandStudy('Source and bindings', json(r))) + limits;
+  }
+  if (item.saved) return '<h3>Checked readings</h3>' +
+    facts({readings:item.readings,choice:item.choice ?? 'Withheld'}) + limits;
+  const a = item.assessment;
+  const rows = a.trials.flatMap((trials,i)=>trials.map(t=>({case:i+1,action:t.action,
+    delivered:t.reserve.delivered + ' / ' + t.reserve.required,
+    result:t.feasible ? 'Feasible' : Object.keys(t.blockers).join(', '),
+    review:t.events.map(x=>x.replaceAll('_',' ')).join(', ') || '—'})));
+  const show = (node, path=[]) => node.read ?
+    node.cases.flatMap(([v,n])=>show(n,[...path,node.read+' = '+JSON.stringify(v)])) :
+    [{observations:path.join(' · ') || 'None needed', choice:node.choose}];
+  return '<h3>' + esc(a.context) + '</h3>' +
+    facts({outcome:titleCase(a.state),modules_used:a.modules.length, equations:item.spec.laws.length,
+      cases:a.trials.length, observation_sets_tested:a.examined}) +
+    (a.policy ? '<h4>Decision from observations</h4>' + table(show(a.policy)) :
+      (a.witness ? facts({blocking_cases:a.witness.map(i=>i+1)}) : facts({cost_lower_bound:a.lower_bound}))) +
+    '<h4>Shared capacity and checks</h4>' + table(rows) +
+    expandStudy('Equations and source records', item.spec.laws.map(([k,id,e])=>
+      '<p>' + source(id) + ' ' + esc(k) + ' = ' + esc(typeof e==='string' ? e : JSON.stringify(e)) + '</p>').join('')) +
+    expandStudy('Decision evidence', json(a.trials)) +
+    expandStudy('Ontology coverage and version', facts(item.counts) + json({ontology:a.ontology,translator:a.translator})) +
+    limits;
 }
 
 function finitePanel(item) {
@@ -553,10 +614,22 @@ function followLearning(action, value) {
     successors: 'successors', reassess: 'reassess', removeMapping: 'compose',
     newSite: 'campaigns', newWorkload: 'campaigns', campaignCase:'campaigns', amendProject:'projects',
     amendDecision:'decide', decisionExample:'decide',
+    editTranslation:'translate', applyTranslation:'translate', inspectSource:'translate',
     challenge: 'challenge', transfer: 'transfer', tryMethod: 'try_method', useLanguage: 'operator', useStream: 'transduce', reasonCase: 'infer', replayDomain: 'infer'}[action];
   choose(skills.find((s) => s.name === 'eic.' + target));
   el('field-project').value = project;
-  if (action === 'decisionExample') {
+  if (action === 'editTranslation') {
+    el('field-request').value = JSON.stringify(method.spec,null,2);
+    el('field-request').focus();
+  } else if (action === 'applyTranslation') {
+    el('field-saved').value = method.run;
+    el('field-request').value = JSON.stringify(Object.fromEntries(method.assessment.measurements.map(
+      k=>[k,method.spec.worlds[0].values[k]])),null,2);
+    el('field-request').focus();
+  } else if (action === 'inspectSource') {
+    el('field-source').value = value;
+    el('field-source').focus();
+  } else if (action === 'decisionExample') {
     el('field-request').value=JSON.stringify(method.example,null,2);
     el('field-request').focus();
   } else if (action === 'amendDecision') {

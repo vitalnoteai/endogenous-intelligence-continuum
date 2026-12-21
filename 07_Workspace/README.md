@@ -1,5 +1,7 @@
 # EIC workspace · 01 Vector Cut
 
+**[Translate the continuum](translator/README.md)** opens a shared service model across all 28 modules. Try a different measurement, inspect any RC-3.0 record, or check the archived 30-domain budgets. See the [derivation](translator/DERIVATION.md) and [baseline](translator/BASELINE.md).
+
 **[Solve a decision](verification/p11/decisions/WORKSPACE.md)** finds the best assignment from written constraints and finite options. Count all feasible and optimal choices, inspect one checked answer, then revise it with new evidence. The calculation runs locally.
 
 **[Test an autonomous repair](verification/p11/WORKSPACE.md)** shows the [P11 comparison](verification/p11/RESULTS.md) with both AI reviewers' decisions, including regressions. Supply a table of examples to run local program search or check a proposed calculation. The skill runs offline.
@@ -30,7 +32,7 @@
 
 **[Open the working workspace](http://127.0.0.1:8714/)** · [Start the server, connect a client and inspect verification results](CONNECTIONS.md)
 
-The local server exposes 50 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
+The local server exposes 51 skills. **Autonomous research** opens by default. Use it to [run all 30 original models on fresh inputs](NATIVE.md), compare predictions with independent replications and inspect decisions in **Project memory**. Select **Expand language** to let EIC [discover new operations and test them over three blocks](EVOLUTION.md). Select **Test frozen program** on an active study for a separate follow-up. These studies require the registered local ZIP and scientific dependencies.
 
 **Discover** also offers [stream procedure discovery](STREAMS.md) and [reasoning over recorded evidence](REASONING.md). Use **Invent → Autonomous practice** to [learn numeric procedures in the dispatch simulator](LEARNING.md). These options work without the ZIP.
 

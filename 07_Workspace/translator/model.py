@@ -4,7 +4,7 @@ import json
 
 from .algebra import compile_laws, logical, realize
 from .finite import items, name, reserve, synthesize
-from .logic import TRUE, FALSE, case, paths, vocabulary
+from .logic import TRUE, FALSE, case, paths, vocabulary, negate
 from .operators import inventory
 from .records import HERE, registry, require, signature, digest
 
@@ -13,7 +13,7 @@ FIXED = {"reserve_claim","network_reserve","network_limits_material","limits","h
          "reserve_horizon","routing","dependency","resources","consequential_action","translated_use",
          "consequential_deployment","authoritative_mutation","executable_intervention","intervention_permitted"}
 REQUIRED = {"context","horizon","costs","base","actions","worlds","laws","facts","goals"}
-OPTIONAL = {"records","links","paths","constraints","limit"}
+OPTIONAL = {"records","links","paths","constraints","limit","forbid"}
 
 
 def example():
@@ -49,6 +49,9 @@ def check_shape(spec):
             "Unknown or reserved fact")
     goals = named_list(spec["goals"])
     require(goals, "Supply at least one goal")
+    excluded = named_list(spec.get("forbid",[]))
+    require(excluded <= registry()["predicates"].keys() and not excluded & (goals | {"P005","P007"}),
+            "Use distinct required and forbidden predicates")
     constraints = named_list(spec.get("constraints",[]))
     require(constraints <= registry()["axioms"].keys(), "Unknown constraint")
     require(all(registry()["axioms"][k]["mode"] == "must" for k in constraints),
@@ -121,6 +124,8 @@ def joint(spec, w, a, rows, goals, constraints):
                   TRUE if flag(ports,k) else FALSE) for k in sorted(goals)}
     for k in sorted(constraints):
         results[k] = out["axioms"][k]["state"]
+    for k in spec.get("forbid",[]):
+        results["~"+k] = negate(out["predicates"][k])
     results["contract"] = out["contract"]
     for i,q in enumerate(spec.get("paths",[])):
         require(type(q) is dict and set(q)=={"from","to","relations"} and

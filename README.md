@@ -10,6 +10,8 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
+**[The RC-3.0 translator](07_Workspace/translator/README.md)** can calculate which observations suffice for a decision under a stated finite model. Browse the [mathematics for all 1,084 entries](07_Workspace/translator/ledger/README.md) and the [new baseline](07_Workspace/translator/BASELINE.md), including the limits of the class interpretations, 192 new software profiles and a shared budget calculation on all 30 recorded services.
+
 **[Standalone EIC completed 13 of 14 two-stage decision projects](07_Workspace/verification/p11/decisions/RESULTS.md)** across seven areas. Both direct models and their panel completed 14. A capacity repair then solved the missed case and all 16 fresh follow-up projects in a separate local test. P11 remains open. [Solve and revise your own decision](07_Workspace/verification/p11/decisions/WORKSPACE.md).
 
 **[The earlier assisted P11 trial](07_Workspace/verification/p11/RESULTS.md)** covered seven areas. Model-assisted EIC, both direct models and their AI panel each completed 28 of 28 assignments. The standalone learner solved two of fourteen structured cases and withheld written work. EIC learned new ways to keep useful intermediate calculations and tested when to withhold uncertain answers. [Inspect the trials or try new observations locally](07_Workspace/verification/p11/WORKSPACE.md).

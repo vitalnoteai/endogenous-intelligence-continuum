@@ -1,0 +1,781 @@
+{
+  "ambiguous_routes": [
+    {
+      "decisions_replayed": 133,
+      "profiles": 32,
+      "run_digest": "ad9a4f0625a59049725deca12cd1f1d112574910a9ad52b3ad5a3fc11497366d",
+      "seed": 8044841,
+      "selected_counts": {
+        "1": 7,
+        "2": 17,
+        "3": 2
+      },
+      "states": {
+        "indistinguishable": 6,
+        "realized": 26
+      },
+      "world_action_pairs": 2277
+    },
+    {
+      "decisions_replayed": 128,
+      "profiles": 32,
+      "run_digest": "f8cbd34f60edc2939c0935f257303b717a540a0bfe057105a27f8e24020b7fc2",
+      "seed": 11894368,
+      "selected_counts": {
+        "1": 3,
+        "2": 15,
+        "3": 5
+      },
+      "states": {
+        "indistinguishable": 9,
+        "realized": 23
+      },
+      "world_action_pairs": 2760
+    },
+    {
+      "decisions_replayed": 132,
+      "profiles": 32,
+      "run_digest": "71d5271b095c801f8927f0a016ac29d1384212596bb9e1755f127b215ddaba33",
+      "seed": 8457645,
+      "selected_counts": {
+        "1": 8,
+        "2": 12,
+        "3": 6
+      },
+      "states": {
+        "indistinguishable": 6,
+        "realized": 26
+      },
+      "world_action_pairs": 2202
+    }
+  ],
+  "autonomous_intelligence_gain_measured": false,
+  "circuits": {
+    "boolean_valuations": 5016,
+    "directed_signatures": 126
+  },
+  "class_questions": 880,
+  "constraints": {
+    "may": 1,
+    "must": 54,
+    "should": 5
+  },
+  "declarations": {
+    "class_contracts": 880,
+    "clause_mutations": 14684,
+    "clauses": 3671,
+    "mandatory_bindings": 2863,
+    "slot_omissions": 7496
+  },
+  "effective_inputs": 2162,
+  "global_single_class_reversals": 880,
+  "graph": {
+    "affected_links": 16,
+    "cross_module_links": 2798,
+    "parent_links": 880,
+    "populated_relations": 124,
+    "role_links": 4401,
+    "withdrawn_type": "BCSO:0456"
+  },
+  "historical_budget": {
+    "campaigns": [
+      {
+        "campaign": 1,
+        "methods": {
+          "child": {
+            "credits": "112605/64",
+            "first_tight_group": 0,
+            "profile": "459eb1af77e551723288d1aade5a08f31113752606798a2cb618fa9476fe1c35",
+            "replays": 128,
+            "required_ticks": 225210,
+            "short_by_one_fails": 128
+          },
+          "original": {
+            "credits": "132975/64",
+            "first_tight_group": 0,
+            "profile": "e637b04de376e95ed1403cc032b0b4c8915408e60abcfa957cada764a5671b92",
+            "replays": 128,
+            "required_ticks": 265950,
+            "short_by_one_fails": 128
+          },
+          "parent": {
+            "credits": "132975/64",
+            "first_tight_group": 0,
+            "profile": "e637b04de376e95ed1403cc032b0b4c8915408e60abcfa957cada764a5671b92",
+            "replays": 128,
+            "required_ticks": 265950,
+            "short_by_one_fails": 128
+          }
+        }
+      },
+      {
+        "campaign": 2,
+        "methods": {
+          "child": {
+            "credits": "23059/16",
+            "first_tight_group": 0,
+            "profile": "98c38a66313e9f4457d3406ed2080ab06db8b0ac84475921d79c22804a1a96c1",
+            "replays": 128,
+            "required_ticks": 184472,
+            "short_by_one_fails": 128
+          },
+          "original": {
+            "credits": "132975/64",
+            "first_tight_group": 0,
+            "profile": "e637b04de376e95ed1403cc032b0b4c8915408e60abcfa957cada764a5671b92",
+            "replays": 128,
+            "required_ticks": 265950,
+            "short_by_one_fails": 128
+          },
+          "parent": {
+            "credits": "112605/64",
+            "first_tight_group": 0,
+            "profile": "459eb1af77e551723288d1aade5a08f31113752606798a2cb618fa9476fe1c35",
+            "replays": 128,
+            "required_ticks": 225210,
+            "short_by_one_fails": 128
+          }
+        }
+      },
+      {
+        "campaign": 3,
+        "methods": {
+          "child": {
+            "credits": "17967/16",
+            "first_tight_group": 0,
+            "profile": "2ef66fad2d82c2f1d179165593118728b48b374bac113cd2b6633c2e64cc2d05",
+            "replays": 128,
+            "required_ticks": 143736,
+            "short_by_one_fails": 128
+          },
+          "original": {
+            "credits": "132975/64",
+            "first_tight_group": 0,
+            "profile": "e637b04de376e95ed1403cc032b0b4c8915408e60abcfa957cada764a5671b92",
+            "replays": 128,
+            "required_ticks": 265950,
+            "short_by_one_fails": 128
+          },
+          "parent": {
+            "credits": "23059/16",
+            "first_tight_group": 0,
+            "profile": "98c38a66313e9f4457d3406ed2080ab06db8b0ac84475921d79c22804a1a96c1",
+            "replays": 128,
+            "required_ticks": 184472,
+            "short_by_one_fails": 128
+          }
+        }
+      }
+    ],
+    "domains": 30,
+    "groups": 384,
+    "ledger": "9763b91fb2c86d8d3383e2353aab39e504f52ff4ef5d30ced17b8339c3ef9999",
+    "matched_jobs": 34560,
+    "receipts": [
+      "bb6cb0d87b2bc8721624464417962c2bb9f03d082d5f0663f7ed9984d696fda7",
+      "5c4aa99bc0ab13e11681e7afed89a96e01942a4ee46fa50d7dd12a9306874935",
+      "b0b25572b9940eeab35b01ae400441fd86c91796c9252e42345b982f9d58a212"
+    ]
+  },
+  "independent_subset_search": {
+    "indistinguishable": 52,
+    "infeasible": 248,
+    "realized": 212
+  },
+  "modules": {
+    "M01": 14,
+    "M02": 24,
+    "M03": 28,
+    "M04": 23,
+    "M05": 31,
+    "M06": 35,
+    "M07": 31,
+    "M08": 47,
+    "M09": 52,
+    "M10": 31,
+    "M11": 26,
+    "M12": 26,
+    "M13": 14,
+    "M14": 26,
+    "M15": 20,
+    "M16": 23,
+    "M17": 23,
+    "M18": 25,
+    "M19": 16,
+    "M20": 58,
+    "M21": 56,
+    "M22": 38,
+    "M23": 54,
+    "M24": 24,
+    "M25": 28,
+    "M26": 37,
+    "M27": 41,
+    "M28": 29
+  },
+  "new_cases": [
+    {
+      "decisions_replayed": 73,
+      "profiles": 32,
+      "run_digest": "2a495351003a6fe2adc7de93b00751060ec62de59174b369efec2baf89db8133",
+      "seed": 4802907,
+      "selected_counts": {
+        "0": 18,
+        "1": 2
+      },
+      "states": {
+        "infeasible": 12,
+        "realized": 20
+      },
+      "world_action_pairs": 398
+    },
+    {
+      "decisions_replayed": 68,
+      "profiles": 32,
+      "run_digest": "3eae1777de70f550d510c99d4837869031cff08e06fc5be28801b8d8876c572b",
+      "seed": 2325148,
+      "selected_counts": {
+        "0": 17
+      },
+      "states": {
+        "infeasible": 15,
+        "realized": 17
+      },
+      "world_action_pairs": 388
+    },
+    {
+      "decisions_replayed": 83,
+      "profiles": 32,
+      "run_digest": "4b9fcab3a476090e643c2923a0408d4121faec14ea97bb35fc6bdd7d62ff3d00",
+      "seed": 4599207,
+      "selected_counts": {
+        "0": 21,
+        "1": 1
+      },
+      "states": {
+        "infeasible": 10,
+        "realized": 22
+      },
+      "world_action_pairs": 398
+    }
+  ],
+  "operator_valuations": 54040,
+  "phase_11_retested": false,
+  "predicates": 18,
+  "relations_without_graph_examples": [
+    "BCSOR:047",
+    "BCSOR:119"
+  ],
+  "resource_enumerations": 1296,
+  "scope": "Offline finite software translation. No clinical, deployment, discovery or intelligence claim.",
+  "sections": 22000,
+  "service": {
+    "alternatives": [
+      [
+        "first route"
+      ],
+      [
+        "second route"
+      ]
+    ],
+    "cost": 2,
+    "measurements": [
+      "queue"
+    ],
+    "policy": {
+      "cases": [
+        [
+          "reason",
+          {
+            "choose": "first route"
+          }
+        ],
+        [
+          "verify",
+          {
+            "choose": "second route"
+          }
+        ]
+      ],
+      "read": "queue"
+    },
+    "profile": "c7b8fbdf9ede5f352a57cb36661bf74319b42b4094f3142161b05c60bbe5ee96",
+    "replays": 2
+  },
+  "service_blockers": {
+    "insufficient_capacity": "infeasible",
+    "no_distinguishing_measurement": "indistinguishable"
+  },
+  "service_changes": {
+    "M01": {
+      "affected": {
+        "internal": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "contract": "false"
+      },
+      "change": {
+        "boundary": "remote"
+      }
+    },
+    "M02": {
+      "affected": {
+        "within": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P002": "false"
+      },
+      "change": {
+        "queue_limit": 1
+      }
+    },
+    "M03": {
+      "affected": {
+        "drive": [
+          "4",
+          "2"
+        ]
+      },
+      "blockers": {
+        "benefit": "false",
+        "trace_ok": "false"
+      },
+      "change": {
+        "controller_limit": 2
+      }
+    },
+    "M04": {
+      "affected": {
+        "critical_stock": [
+          true,
+          false
+        ],
+        "headroom": [
+          true,
+          false
+        ],
+        "reserve_low": [
+          false,
+          true
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false",
+        "~P003": "false"
+      },
+      "change": {
+        "floor": 2
+      }
+    },
+    "M05": {
+      "affected": {
+        "compensated": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P002": "false"
+      },
+      "change": {
+        "effort_before": 4
+      }
+    },
+    "M06": {
+      "affected": {
+        "latent": [
+          false,
+          true
+        ]
+      },
+      "blockers": {
+        "P007": "false"
+      },
+      "change": {
+        "fault": true
+      }
+    },
+    "M07": {
+      "affected": {
+        "quality": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P006": "false"
+      },
+      "change": {
+        "age": 2
+      }
+    },
+    "M08": {
+      "affected": {
+        "differential": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "contract": "false"
+      },
+      "change": {
+        "retained": 1
+      }
+    },
+    "M09": {
+      "affected": {
+        "intensity_ok": [
+          true,
+          false
+        ],
+        "ready": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "contract": "false"
+      },
+      "change": {
+        "max_intensity": 2
+      }
+    },
+    "M10": {
+      "affected": {
+        "nonresponse_seen": [
+          false,
+          true
+        ],
+        "responded": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "responded": "false",
+        "~P017": "false"
+      },
+      "change": {
+        "response_min": 3
+      }
+    },
+    "M11": {
+      "affected": {
+        "granted": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P007": "false"
+      },
+      "change": {
+        "grant_end": 1
+      }
+    },
+    "M12": {
+      "affected": {
+        "followed": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "followed": "false"
+      },
+      "change": {
+        "end": 4
+      }
+    },
+    "M13": {
+      "affected": {
+        "applicable": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "contract": "false"
+      },
+      "change": {
+        "supported_limit": 3
+      }
+    },
+    "M14": {
+      "affected": {
+        "late": [
+          false,
+          true
+        ],
+        "on_time": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "benefit": "false",
+        "contract": "false",
+        "trace_ok": "false",
+        "~P017": "false"
+      },
+      "change": {
+        "latency": 3
+      }
+    },
+    "M15": {
+      "affected": {
+        "compatible": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "A17": "false",
+        "P007": "false",
+        "contract": "false"
+      },
+      "change": {
+        "unit": "time"
+      }
+    },
+    "M16": {
+      "affected": {
+        "benefit": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "benefit": "false"
+      },
+      "change": {
+        "minimum_effect": 3
+      }
+    },
+    "M17": {
+      "affected": {
+        "loss_ok": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false",
+        "~P003": "false",
+        "~P017": "false"
+      },
+      "change": {
+        "loss_limit": 4
+      }
+    },
+    "M18": {
+      "affected": {
+        "network": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P005": "false",
+        "P007": "false"
+      },
+      "change": {
+        "route_delay": 4
+      }
+    },
+    "M19": {
+      "affected": {
+        "contained": [
+          true,
+          false
+        ],
+        "lost_containment": [
+          false,
+          true
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false"
+      },
+      "change": {
+        "escape_routes": 1
+      }
+    },
+    "M20": {
+      "affected": {
+        "engaged": [
+          "1/2",
+          "4/9"
+        ]
+      },
+      "blockers": {
+        "benefit": "false",
+        "trace_ok": "false"
+      },
+      "change": {
+        "half_level": 5
+      }
+    },
+    "M21": {
+      "affected": {
+        "exposure": [
+          "4",
+          "2"
+        ],
+        "sufficient_exposure": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "benefit": "false",
+        "trace_ok": "false",
+        "~P017": "false"
+      },
+      "change": {
+        "arrival_fraction": 50
+      }
+    },
+    "M22": {
+      "affected": {
+        "signal": [
+          "2",
+          "1"
+        ]
+      },
+      "blockers": {
+        "benefit": "false",
+        "trace_ok": "false"
+      },
+      "change": {
+        "gain": 2
+      }
+    },
+    "M23": {
+      "affected": {
+        "memory_after": [
+          "3",
+          "2"
+        ],
+        "trace_ok": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "trace_ok": "false"
+      },
+      "change": {
+        "trace_before": 0
+      }
+    },
+    "M24": {
+      "affected": {
+        "matched": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false"
+      },
+      "change": {
+        "service_capacity": 2
+      }
+    },
+    "M25": {
+      "affected": {
+        "collateral": [
+          "3",
+          "7"
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false",
+        "~P003": "false",
+        "~P017": "false"
+      },
+      "change": {
+        "damage_rate": 2
+      }
+    },
+    "M26": {
+      "affected": {
+        "segment": [
+          true,
+          false
+        ],
+        "share": [
+          "2/5",
+          "0"
+        ]
+      },
+      "blockers": {
+        "segment": "false",
+        "transport": "false"
+      },
+      "change": {
+        "group_n": 0
+      }
+    },
+    "M27": {
+      "affected": {
+        "difference": [
+          "-1/10",
+          "-3/10"
+        ],
+        "transport": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "transport": "false"
+      },
+      "change": {
+        "reference_n": 7
+      }
+    },
+    "M28": {
+      "affected": {
+        "balanced": [
+          true,
+          false
+        ]
+      },
+      "blockers": {
+        "P001": "false",
+        "P007": "false"
+      },
+      "change": {
+        "closing": 0
+      }
+    }
+  },
+  "source": "30b50b5ec3fc89ac62fb388e546d96020ff7e6a822f7648c900666eafde50f4f",
+  "target_laws_newly_validated_against_external_evidence": 0,
+  "translator": "365d17c962624e0db552f4f4e55480ca00de4e19c055684f22ddded35a505ccb"
+}
