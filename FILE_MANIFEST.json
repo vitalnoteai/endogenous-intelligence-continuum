@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4016,
+  "file_count": 4019,
   "files": [
     {
       "path": ".gitattributes",
@@ -15,8 +15,8 @@
     },
     {
       "path": ".github/workflows/independent-digital-checks.yml",
-      "sha256": "6806a9e2c43985530f3ecec48792a71710cd28b23b63ff60384e51d5570fe538",
-      "bytes": 5678
+      "sha256": "6b798bc59e9e3318c0349fea216504b22fcb1bffad2b42639258b744a7507325",
+      "bytes": 5830
     },
     {
       "path": ".github/workflows/release-integrity.yml",
@@ -5299,6 +5299,11 @@
       "bytes": 91
     },
     {
+      "path": "07_Workspace/bridge/continuum/finite/frontier.py",
+      "sha256": "d95cc93fe5998afae24d140d8e62aaa74f0827fcd6d19507f73d0bff86e34824",
+      "bytes": 9377
+    },
+    {
       "path": "07_Workspace/bridge/continuum/finite/language.py",
       "sha256": "92a8b1dbe4f3559cdb65f80c838481141e31a78a9f473e4db1fbafa635e84988",
       "bytes": 6538
@@ -5957,6 +5962,11 @@
       "path": "07_Workspace/tests/test_finite_decisions.py",
       "sha256": "409b8b412850e30f1e7db3b3eaf1f5336d1736e60347197abe6b3ec254c2d1e7",
       "bytes": 13544
+    },
+    {
+      "path": "07_Workspace/tests/test_frontier.py",
+      "sha256": "d187eb7fbde342cd799f7a36489474f7439985e644068a0a4077a51d37fd1b86",
+      "bytes": 3065
     },
     {
       "path": "07_Workspace/tests/test_generations.py",
@@ -19970,13 +19980,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/README.md",
-      "sha256": "ef64689bc4714954642fbcf7f6ac155b11bfbf3a6542327b3fabe0b64454d9f0",
-      "bytes": 6253
+      "sha256": "2b5482981f4e6a5b9b4cb3cb3e2f0c1b4a981050c7d3e3d8643ded251c26d3f6",
+      "bytes": 7602
     },
     {
       "path": "09_Independent_Digital_Checks/compare.py",
-      "sha256": "ce4cf05190f885155571a0923bbe4eb23d54bb2a444cdcf7ce042bb961f51113",
-      "bytes": 2729
+      "sha256": "59c7834e8ae18a3692864b9590d388d3d27f3651e1a68384b7a6c458971531cb",
+      "bytes": 2804
     },
     {
       "path": "09_Independent_Digital_Checks/lifecycle_mechanism/README.md",
@@ -20000,13 +20010,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/arm.py",
-      "sha256": "dcdde0795991369f65ee01eab4b311b6c45b3c8a4d11dcb17ce37f0bf9284e4c",
-      "bytes": 1133
+      "sha256": "cb935d2cc20eac25a4371929dce7e235bab9b0fea91a3bb84fd6fada825ec3da",
+      "bytes": 1366
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/outside_results.json",
-      "sha256": "2a72bc4ca973340c05cd7727e0625624be148d4296b578bb8b0df595fc018255",
-      "bytes": 20165
+      "sha256": "45fb6bc25693fa764b7207838153608ce5e41359a88b97ab1b459caf8820f007",
+      "bytes": 29234
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/projects.py",
@@ -20015,8 +20025,13 @@
     },
     {
       "path": "09_Independent_Digital_Checks/outside_key/run_outside.py",
-      "sha256": "a61923606c3419fa4be63783b33268f6bcb6dddb43647fc1751a19f8907631c1",
-      "bytes": 2323
+      "sha256": "3e01a2aa38792eac9be45c64dd18c62da567a2dd43bc823cb66bb091b69d09bd",
+      "bytes": 2325
+    },
+    {
+      "path": "09_Independent_Digital_Checks/p11_rival/check_structured.py",
+      "sha256": "395be7c85bd98dcfb98e1510fa93197215a1a028a71f261e08767a2ea69b5049",
+      "bytes": 1881
     },
     {
       "path": "09_Independent_Digital_Checks/p11_rival/cleanroom.py",
@@ -20060,8 +20075,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "d6abad29852cfa7b6bf368a5149d55d839c492e7a7e15ae63edac2f8327fd1ff",
-      "bytes": 8113
+      "sha256": "f99f6872fa4ed4389312ee646b8548e06ea93f5730ee2cbfaf63eb7d08fcf8a1",
+      "bytes": 8460
     },
     {
       "path": "CITATION.cff",
@@ -20080,8 +20095,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "004263dfb10a74476727ececb3c68361fd9c24540acf331d164bb9271977b4b1",
-      "bytes": 15569
+      "sha256": "e0affa3430dc25c0fd8bebe7ef214c198bd9f7bc7dbca65f8f7fb0aea60818e8",
+      "bytes": 15668
     }
   ]
 }

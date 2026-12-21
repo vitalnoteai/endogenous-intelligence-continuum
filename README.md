@@ -10,7 +10,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[Independent digital checks](09_Independent_Digital_Checks/README.md)** replace the outside parties the record lacked with ones the project does not control. A clean-room OR-Tools rival matched all 60 sealed P11 stage answers. Twenty-three projects are keyed to counts mathematicians published long before this project. GitHub-hosted Linux, Windows and macOS runners replay the record. An open simulator built from equations S1 to S19 tests when the lifecycle terms change the controller's decisions. None of this is human sign-off, and P11 still needs expert human comparisons.
+**[Independent digital checks](09_Independent_Digital_Checks/README.md)** replace the outside parties the record lacked with ones the project does not control. A clean-room OR-Tools rival matched all 60 sealed P11 stage answers. Twenty-three projects are keyed to counts mathematicians published long before this project. EIC declined 7 of them, and an engineered all-different repair now answers all 23 with none wrong. GitHub-hosted Linux, Windows and macOS runners replay the record. An open simulator built from equations S1 to S19 tests when the lifecycle terms change the controller's decisions. None of this is human sign-off, and P11 still needs expert human comparisons.
 
 **[Standalone EIC completed 13 of 14 two-stage decision projects](07_Workspace/verification/p11/decisions/RESULTS.md)** across seven areas. Both direct models and their panel completed 14. A capacity repair then solved the missed case and all 16 fresh follow-up projects in a separate local test. P11 remains open. [Solve and revise your own decision](07_Workspace/verification/p11/decisions/WORKSPACE.md).
 

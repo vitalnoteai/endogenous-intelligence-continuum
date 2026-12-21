@@ -1,9 +1,14 @@
 {
  "summary": {
-  "eic": {
+  "eic_frozen": {
    "matched": 16,
    "wrong": 0,
    "declined": 7
+  },
+  "eic": {
+   "matched": 23,
+   "wrong": 0,
+   "declined": 0
   },
   "rival": {
    "matched": 22,
@@ -11,7 +16,7 @@
    "declined": 1
   },
   "cases": 23,
-  "agree_best_optimal": 16,
+  "agree_best_optimal": 22,
   "disagree_best_optimal": 0,
   "python": "3.13.18",
   "machine": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
@@ -22,6 +27,24 @@
    "case": "queens6",
    "published": 4,
    "source": "OEIS A000170 (n-queens solutions)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 4,
+     "best": 3,
+     "optimal": 1,
+     "choice": {
+      "q0": 3,
+      "q1": 0,
+      "q2": 4,
+      "q3": 1,
+      "q4": 5,
+      "q5": 2
+     }
+    },
+    "seconds": 0.176,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -37,7 +60,7 @@
       "q5": 2
      }
     },
-    "seconds": 0.314,
+    "seconds": 0.206,
     "feasible_matches_published": true
    },
    "rival": {
@@ -55,7 +78,7 @@
       "q5": 2
      }
     },
-    "seconds": 0.4,
+    "seconds": 4.615,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -64,6 +87,26 @@
    "case": "queens8",
    "published": 92,
    "source": "OEIS A000170 (n-queens solutions)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 92,
+     "best": 2,
+     "optimal": 1,
+     "choice": {
+      "q0": 2,
+      "q1": 0,
+      "q2": 6,
+      "q3": 4,
+      "q4": 7,
+      "q5": 1,
+      "q6": 3,
+      "q7": 5
+     }
+    },
+    "seconds": 0.231,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -81,7 +124,7 @@
       "q7": 5
      }
     },
-    "seconds": 0.293,
+    "seconds": 0.216,
     "feasible_matches_published": true
    },
    "rival": {
@@ -101,7 +144,7 @@
       "q7": 5
      }
     },
-    "seconds": 0.503,
+    "seconds": 0.495,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -110,11 +153,33 @@
    "case": "queens10",
    "published": 724,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.686,
+    "seconds": 0.423,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 724,
+     "best": 2,
+     "optimal": 1,
+     "choice": {
+      "q0": 2,
+      "q1": 0,
+      "q2": 5,
+      "q3": 8,
+      "q4": 4,
+      "q5": 9,
+      "q6": 7,
+      "q7": 3,
+      "q8": 1,
+      "q9": 6
+     }
+    },
+    "seconds": 0.403,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -135,20 +200,43 @@
       "q9": 6
      }
     },
-    "seconds": 9.377,
+    "seconds": 1.321,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "queens11",
    "published": 2680,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.416,
+    "seconds": 0.383,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 2680,
+     "best": 2,
+     "optimal": 8,
+     "choice": {
+      "q0": 2,
+      "q1": 0,
+      "q2": 5,
+      "q3": 1,
+      "q4": 8,
+      "q5": 10,
+      "q6": 3,
+      "q7": 7,
+      "q8": 9,
+      "q9": 4,
+      "q10": 6
+     }
+    },
+    "seconds": 0.75,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -170,20 +258,44 @@
       "q10": 3
      }
     },
-    "seconds": 4.917,
+    "seconds": 4.323,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "queens12",
    "published": 14200,
    "source": "OEIS A000170 (n-queens solutions)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.42,
+    "seconds": 0.477,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 14200,
+     "best": 2,
+     "optimal": 35,
+     "choice": {
+      "q0": 2,
+      "q1": 0,
+      "q2": 9,
+      "q3": 6,
+      "q4": 8,
+      "q5": 10,
+      "q6": 1,
+      "q7": 3,
+      "q8": 5,
+      "q9": 7,
+      "q10": 4,
+      "q11": 11
+     }
+    },
+    "seconds": 2.415,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -206,15 +318,35 @@
       "q11": 8
      }
     },
-    "seconds": 19.883,
+    "seconds": 18.156,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "derange8",
    "published": 14833,
    "source": "OEIS A000166 (derangements)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 14833,
+     "best": 7,
+     "optimal": 309,
+     "choice": {
+      "p0": 7,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6
+     }
+    },
+    "seconds": 0.315,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -232,7 +364,7 @@
       "p7": 6
      }
     },
-    "seconds": 0.362,
+    "seconds": 0.334,
     "feasible_matches_published": true
    },
    "rival": {
@@ -252,7 +384,7 @@
       "p7": 5
      }
     },
-    "seconds": 0.599,
+    "seconds": 0.583,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -261,11 +393,33 @@
    "case": "derange10",
    "published": 1334961,
    "source": "OEIS A000166 (derangements)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.424,
+    "seconds": 0.412,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 1334961,
+     "best": 9,
+     "optimal": 16687,
+     "choice": {
+      "p0": 9,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6,
+      "p8": 7,
+      "p9": 8
+     }
+    },
+    "seconds": 0.42,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -286,25 +440,49 @@
       "p9": 8
      }
     },
-    "seconds": 19.12,
+    "seconds": 15.17,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "derange12",
    "published": 176214841,
    "source": "OEIS A000166 (derangements)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.572,
+    "seconds": 0.41,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 176214841,
+     "best": 11,
+     "optimal": 1468457,
+     "choice": {
+      "p0": 11,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6,
+      "p8": 7,
+      "p9": 8,
+      "p10": 9,
+      "p11": 10
+     }
+    },
+    "seconds": 0.418,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "abstained",
-    "reason": "RuntimeError: feasible count needs a 5,159,780,352-entry table and enumeration stopped at 1,441,209",
-    "seconds": 241.255,
+    "reason": "RuntimeError: feasible count needs a 5,159,780,352-entry table and enumeration stopped at 1,681,598",
+    "seconds": 241.599,
     "feasible_matches_published": false
    },
    "programs_agree_on_best_and_optimal": null
@@ -313,6 +491,24 @@
    "case": "menage6",
    "published": 80,
    "source": "OEIS A000179 (menage numbers)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 80,
+     "best": 5,
+     "optimal": 5,
+     "choice": {
+      "p0": 5,
+      "p1": 0,
+      "p2": 4,
+      "p3": 2,
+      "p4": 3,
+      "p5": 1
+     }
+    },
+    "seconds": 0.213,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -328,7 +524,7 @@
       "p5": 1
      }
     },
-    "seconds": 0.237,
+    "seconds": 0.247,
     "feasible_matches_published": true
    },
    "rival": {
@@ -346,7 +542,7 @@
       "p5": 4
      }
     },
-    "seconds": 0.457,
+    "seconds": 0.463,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -355,6 +551,25 @@
    "case": "menage7",
    "published": 579,
    "source": "OEIS A000179 (menage numbers)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 579,
+     "best": 6,
+     "optimal": 23,
+     "choice": {
+      "p0": 6,
+      "p1": 0,
+      "p2": 4,
+      "p3": 5,
+      "p4": 3,
+      "p5": 2,
+      "p6": 1
+     }
+    },
+    "seconds": 0.267,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -371,7 +586,7 @@
       "p6": 1
      }
     },
-    "seconds": 0.294,
+    "seconds": 0.245,
     "feasible_matches_published": true
    },
    "rival": {
@@ -390,7 +605,7 @@
       "p6": 3
      }
     },
-    "seconds": 0.671,
+    "seconds": 0.413,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -399,6 +614,26 @@
    "case": "menage8",
    "published": 4738,
    "source": "OEIS A000179 (menage numbers)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 4738,
+     "best": 7,
+     "optimal": 131,
+     "choice": {
+      "p0": 7,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6
+     }
+    },
+    "seconds": 0.237,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -416,7 +651,7 @@
       "p7": 6
      }
     },
-    "seconds": 0.402,
+    "seconds": 0.239,
     "feasible_matches_published": true
    },
    "rival": {
@@ -436,7 +671,7 @@
       "p7": 3
      }
     },
-    "seconds": 0.62,
+    "seconds": 0.499,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -445,11 +680,32 @@
    "case": "menage9",
    "published": 43387,
    "source": "OEIS A000179 (menage numbers)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.819,
+    "seconds": 0.348,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 43387,
+     "best": 8,
+     "optimal": 883,
+     "choice": {
+      "p0": 8,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6,
+      "p8": 7
+     }
+    },
+    "seconds": 0.352,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -469,20 +725,42 @@
       "p8": 3
      }
     },
-    "seconds": 2.092,
+    "seconds": 0.924,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "menage10",
    "published": 439792,
    "source": "OEIS A000179 (menage numbers)",
-   "eic": {
+   "eic_frozen": {
     "status": "abstained",
     "reason": "CapacityError: Exact sparse search exceeded its workspace limits.",
-    "seconds": 0.528,
+    "seconds": 0.411,
     "feasible_matches_published": false
+   },
+   "eic": {
+    "status": "answered",
+    "answer": {
+     "feasible": 439792,
+     "best": 9,
+     "optimal": 6859,
+     "choice": {
+      "p0": 9,
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3,
+      "p5": 4,
+      "p6": 5,
+      "p7": 6,
+      "p8": 7,
+      "p9": 8
+     }
+    },
+    "seconds": 0.424,
+    "feasible_matches_published": true
    },
    "rival": {
     "status": "answered",
@@ -503,15 +781,43 @@
       "p9": 3
      }
     },
-    "seconds": 12.891,
+    "seconds": 7.832,
     "feasible_matches_published": true
    },
-   "programs_agree_on_best_and_optimal": null
+   "programs_agree_on_best_and_optimal": true
   },
   {
    "case": "grid4",
    "published": 1234,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 1234,
+     "best": 2,
+     "optimal": 351,
+     "choice": {
+      "x0_0": 1,
+      "x0_1": 0,
+      "x0_2": 1,
+      "x0_3": 0,
+      "x1_0": 0,
+      "x1_1": 0,
+      "x1_2": 0,
+      "x1_3": 0,
+      "x2_0": 0,
+      "x2_1": 0,
+      "x2_2": 0,
+      "x2_3": 0,
+      "x3_0": 0,
+      "x3_1": 0,
+      "x3_2": 0,
+      "x3_3": 0
+     }
+    },
+    "seconds": 0.24,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -537,7 +843,7 @@
       "x3_3": 0
      }
     },
-    "seconds": 0.404,
+    "seconds": 0.226,
     "feasible_matches_published": true
    },
    "rival": {
@@ -565,7 +871,7 @@
       "x3_3": 0
      }
     },
-    "seconds": 0.429,
+    "seconds": 0.348,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -574,6 +880,43 @@
    "case": "grid5",
    "published": 55447,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 55447,
+     "best": 3,
+     "optimal": 2623,
+     "choice": {
+      "x0_0": 1,
+      "x0_1": 0,
+      "x0_2": 1,
+      "x0_3": 0,
+      "x0_4": 1,
+      "x1_0": 0,
+      "x1_1": 0,
+      "x1_2": 0,
+      "x1_3": 0,
+      "x1_4": 0,
+      "x2_0": 0,
+      "x2_1": 0,
+      "x2_2": 0,
+      "x2_3": 0,
+      "x2_4": 0,
+      "x3_0": 0,
+      "x3_1": 0,
+      "x3_2": 0,
+      "x3_3": 0,
+      "x3_4": 0,
+      "x4_0": 0,
+      "x4_1": 0,
+      "x4_2": 0,
+      "x4_3": 0,
+      "x4_4": 0
+     }
+    },
+    "seconds": 0.185,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -608,7 +951,7 @@
       "x4_4": 0
      }
     },
-    "seconds": 0.295,
+    "seconds": 0.18,
     "feasible_matches_published": true
    },
    "rival": {
@@ -645,7 +988,7 @@
       "x4_4": 0
      }
     },
-    "seconds": 0.531,
+    "seconds": 0.416,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -654,6 +997,54 @@
    "case": "grid6",
    "published": 5598861,
    "source": "OEIS A006506 (independent vertex sets in n x n grid)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 5598861,
+     "best": 3,
+     "optimal": 715454,
+     "choice": {
+      "x0_0": 1,
+      "x0_1": 0,
+      "x0_2": 1,
+      "x0_3": 0,
+      "x0_4": 1,
+      "x0_5": 0,
+      "x1_0": 0,
+      "x1_1": 0,
+      "x1_2": 0,
+      "x1_3": 0,
+      "x1_4": 0,
+      "x1_5": 0,
+      "x2_0": 0,
+      "x2_1": 0,
+      "x2_2": 0,
+      "x2_3": 0,
+      "x2_4": 0,
+      "x2_5": 0,
+      "x3_0": 0,
+      "x3_1": 0,
+      "x3_2": 0,
+      "x3_3": 0,
+      "x3_4": 0,
+      "x3_5": 0,
+      "x4_0": 0,
+      "x4_1": 0,
+      "x4_2": 0,
+      "x4_3": 0,
+      "x4_4": 0,
+      "x4_5": 0,
+      "x5_0": 0,
+      "x5_1": 0,
+      "x5_2": 0,
+      "x5_3": 0,
+      "x5_4": 0,
+      "x5_5": 0
+     }
+    },
+    "seconds": 0.176,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -699,7 +1090,7 @@
       "x5_5": 0
      }
     },
-    "seconds": 0.266,
+    "seconds": 0.174,
     "feasible_matches_published": true
    },
    "rival": {
@@ -747,7 +1138,7 @@
       "x5_5": 0
      }
     },
-    "seconds": 13.71,
+    "seconds": 12.531,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -756,6 +1147,30 @@
    "case": "ring12k4",
    "published": 531444,
    "source": "Chromatic polynomial of a cycle, (k-1)^n + (-1)^n (k-1)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 531444,
+     "best": 6,
+     "optimal": 2,
+     "choice": {
+      "c0": 1,
+      "c1": 0,
+      "c2": 1,
+      "c3": 0,
+      "c4": 1,
+      "c5": 0,
+      "c6": 1,
+      "c7": 0,
+      "c8": 1,
+      "c9": 0,
+      "c10": 1,
+      "c11": 0
+     }
+    },
+    "seconds": 0.233,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -777,7 +1192,7 @@
       "c11": 0
      }
     },
-    "seconds": 0.357,
+    "seconds": 0.353,
     "feasible_matches_published": true
    },
    "rival": {
@@ -801,7 +1216,7 @@
       "c11": 0
      }
     },
-    "seconds": 0.428,
+    "seconds": 0.284,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -810,6 +1225,29 @@
    "case": "ring11k3",
    "published": 2046,
    "source": "Chromatic polynomial of a cycle, (k-1)^n + (-1)^n (k-1)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 2046,
+     "best": 7,
+     "optimal": 22,
+     "choice": {
+      "c0": 2,
+      "c1": 1,
+      "c2": 0,
+      "c3": 1,
+      "c4": 0,
+      "c5": 1,
+      "c6": 0,
+      "c7": 1,
+      "c8": 0,
+      "c9": 1,
+      "c10": 0
+     }
+    },
+    "seconds": 0.211,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -830,7 +1268,7 @@
       "c10": 0
      }
     },
-    "seconds": 0.354,
+    "seconds": 0.234,
     "feasible_matches_published": true
    },
    "rival": {
@@ -853,7 +1291,7 @@
       "c10": 1
      }
     },
-    "seconds": 0.413,
+    "seconds": 0.275,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -862,6 +1300,25 @@
    "case": "langford7",
    "published": 52,
    "source": "OEIS A014552 (Langford pairings, 26 up to reversal, so 52 ordered)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 52,
+     "best": 0,
+     "optimal": 10,
+     "choice": {
+      "a1": 0,
+      "a2": 4,
+      "a3": 9,
+      "a4": 5,
+      "a5": 6,
+      "a6": 1,
+      "a7": 3
+     }
+    },
+    "seconds": 0.304,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -878,7 +1335,7 @@
       "a7": 3
      }
     },
-    "seconds": 0.348,
+    "seconds": 0.289,
     "feasible_matches_published": true
    },
    "rival": {
@@ -897,7 +1354,7 @@
       "a7": 5
      }
     },
-    "seconds": 0.547,
+    "seconds": 0.488,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -906,6 +1363,17 @@
    "case": "langford6",
    "published": 0,
    "source": "OEIS A014552 (none exist when n = 1 or 2 mod 4)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 0,
+     "best": null,
+     "optimal": 0,
+     "choice": null
+    },
+    "seconds": 0.201,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -914,7 +1382,7 @@
      "optimal": 0,
      "choice": null
     },
-    "seconds": 0.273,
+    "seconds": 0.231,
     "feasible_matches_published": true
    },
    "rival": {
@@ -925,7 +1393,7 @@
      "optimal": 0,
      "choice": null
     },
-    "seconds": 0.509,
+    "seconds": 0.551,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -934,6 +1402,27 @@
    "case": "magic3",
    "published": 8,
    "source": "OEIS A006052 (8 normal 3 x 3 magic squares)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 8,
+     "best": 8,
+     "optimal": 2,
+     "choice": {
+      "m0": 8,
+      "m1": 1,
+      "m2": 6,
+      "m3": 3,
+      "m4": 5,
+      "m5": 7,
+      "m6": 4,
+      "m7": 9,
+      "m8": 2
+     }
+    },
+    "seconds": 0.184,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -952,7 +1441,7 @@
       "m8": 2
      }
     },
-    "seconds": 0.301,
+    "seconds": 0.202,
     "feasible_matches_published": true
    },
    "rival": {
@@ -973,7 +1462,7 @@
       "m8": 2
      }
     },
-    "seconds": 1.262,
+    "seconds": 1.123,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -982,6 +1471,34 @@
    "case": "latin4",
    "published": 576,
    "source": "OEIS A002860 (Latin squares of order 4)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 576,
+     "best": 0,
+     "optimal": 24,
+     "choice": {
+      "l00": 0,
+      "l01": 1,
+      "l02": 2,
+      "l03": 3,
+      "l10": 1,
+      "l11": 0,
+      "l12": 3,
+      "l13": 2,
+      "l20": 2,
+      "l21": 3,
+      "l22": 0,
+      "l23": 1,
+      "l30": 3,
+      "l31": 2,
+      "l32": 1,
+      "l33": 0
+     }
+    },
+    "seconds": 0.197,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -1007,7 +1524,7 @@
       "l33": 0
      }
     },
-    "seconds": 0.259,
+    "seconds": 0.232,
     "feasible_matches_published": true
    },
    "rival": {
@@ -1035,7 +1552,7 @@
       "l33": 0
      }
     },
-    "seconds": 0.714,
+    "seconds": 0.664,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true
@@ -1044,6 +1561,23 @@
    "case": "compose8in5",
    "published": 495,
    "source": "Stars and bars, C(n+k-1, k-1)",
+   "eic_frozen": {
+    "status": "answered",
+    "answer": {
+     "feasible": 495,
+     "best": 0,
+     "optimal": 95,
+     "choice": {
+      "y0": 0,
+      "y1": 8,
+      "y2": 0,
+      "y3": 0,
+      "y4": 0
+     }
+    },
+    "seconds": 0.176,
+    "feasible_matches_published": true
+   },
    "eic": {
     "status": "answered",
     "answer": {
@@ -1058,7 +1592,7 @@
       "y4": 0
      }
     },
-    "seconds": 0.281,
+    "seconds": 0.201,
     "feasible_matches_published": true
    },
    "rival": {
@@ -1075,7 +1609,7 @@
       "y4": 3
      }
     },
-    "seconds": 0.428,
+    "seconds": 0.291,
     "feasible_matches_published": true
    },
    "programs_agree_on_best_and_optimal": true

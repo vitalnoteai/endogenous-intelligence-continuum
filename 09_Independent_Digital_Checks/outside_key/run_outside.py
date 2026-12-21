@@ -8,6 +8,7 @@ import projects
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 300
+ARMS = ("eic_frozen", "eic", "rival")
 
 
 def run(arm, name):
@@ -21,7 +22,7 @@ def run(arm, name):
 rows = []
 for name, project, published, source in projects.CASES:
     row = dict(case=name, published=published, source=source)
-    for arm in ("eic", "rival"):
+    for arm in ARMS:
         r = run(arm, name)
         a = r.get("answer")
         r["feasible_matches_published"] = bool(a) and a["feasible"] == published
@@ -29,11 +30,11 @@ for name, project, published, source in projects.CASES:
     e, v = row["eic"].get("answer"), row["rival"].get("answer")
     row["programs_agree_on_best_and_optimal"] = (bool(e) and bool(v) and e["best"] == v["best"] and e["optimal"] == v["optimal"]) if (e and v) else None
     rows.append(row)
-    print(name, published, {k: (row[k]["status"], row[k].get("answer", {}) and row[k]["answer"]["feasible"], row[k]["seconds"]) for k in ("eic", "rival")}, flush=True)
+    print(name, published, {k: (row[k]["status"], row[k].get("answer", {}) and row[k]["answer"]["feasible"], row[k]["seconds"]) for k in ARMS}, flush=True)
 
 summary = {arm: dict(matched=sum(r[arm]["feasible_matches_published"] for r in rows),
                      wrong=sum(r[arm]["status"] == "answered" and not r[arm]["feasible_matches_published"] for r in rows),
-                     declined=sum(r[arm]["status"] != "answered" for r in rows)) for arm in ("eic", "rival")}
+                     declined=sum(r[arm]["status"] != "answered" for r in rows)) for arm in ARMS}
 summary.update(cases=len(rows), agree_best_optimal=sum(r["programs_agree_on_best_and_optimal"] is True for r in rows),
                disagree_best_optimal=sum(r["programs_agree_on_best_and_optimal"] is False for r in rows),
                python=platform.python_version(), machine=platform.platform(), limit_seconds=LIMIT)

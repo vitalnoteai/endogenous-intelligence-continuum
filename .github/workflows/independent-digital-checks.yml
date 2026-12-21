@@ -95,6 +95,8 @@ jobs:
       - name: Clean-room P11 rival against the sealed references
         working-directory: 09_Independent_Digital_Checks/p11_rival
         run: python -I run_rival.py "$RUNNER_TEMP/rival.json"
+      - name: All-different repair leaves every P11 answer unchanged
+        run: python -I 09_Independent_Digital_Checks/p11_rival/check_structured.py
       - name: Outside-published answer key
         working-directory: 09_Independent_Digital_Checks/outside_key
         run: python -I run_outside.py "$RUNNER_TEMP/outside.json"

@@ -11,11 +11,14 @@ arm, name = sys.argv[1], sys.argv[2]
 case = {c[0]: c for c in projects.CASES}[name]
 t0 = time.perf_counter()
 try:
-    if arm == "eic":  # the frozen P11 entrant: dense planner with the capacity repair
+    if arm in ("eic_frozen", "eic"):
         sys.path.insert(0, str(ROOT / "07_Workspace"))
-        from bridge.continuum.finite.sparse import Adaptive
         rules = json.loads((ROOT / "07_Workspace/verification/p11/decisions/validate.json").read_text())["active"]
-        answer, _ = Adaptive(rules).solve(case[1])
+        if arm == "eic_frozen":  # the frozen P11 entrant: dense planner with the capacity repair
+            from bridge.continuum.finite.sparse import Adaptive as Engine
+        else:                    # the same, plus the all-different frontier when both decline
+            from bridge.continuum.finite.frontier import Structured as Engine
+        answer, _ = Engine(rules).solve(case[1])
     else:
         sys.path.insert(0, str(HERE.parent / "p11_rival"))
         import cleanroom
