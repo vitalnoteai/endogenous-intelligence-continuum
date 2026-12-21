@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3028,
+  "file_count": 3031,
   "files": [
     {
       "path": ".gitattributes",
@@ -10307,6 +10307,21 @@
       "path": "07_Workspace/verification/p8/versions.json",
       "sha256": "9a07ac943df4a3e5cce0e28af57845aa803baa399a8a85be7197ccbafac09edf",
       "bytes": 960
+    },
+    {
+      "path": "07_Workspace/verification/p9/INPUT.md",
+      "sha256": "c440c3900390e5894abd0f3fe8c1883781532d2aeec38c30172d88fa28534269",
+      "bytes": 8077
+    },
+    {
+      "path": "07_Workspace/verification/p9/WIRE.md",
+      "sha256": "349f779968b902788922f08493a8e0b7027e13c659d6018ca4ac19b8ccd20c5f",
+      "bytes": 2577
+    },
+    {
+      "path": "07_Workspace/verification/p9/seed-lock.json",
+      "sha256": "0c9351c1b3c38e37337d5b5f534749c80e0ba1c152b0725e825e4e40a21b1323",
+      "bytes": 1473
     },
     {
       "path": "07_Workspace/verification/paired.py",
