@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 3403,
+  "file_count": 3408,
   "files": [
     {
       "path": ".gitattributes",
@@ -5554,6 +5554,11 @@
       "bytes": 4078
     },
     {
+      "path": "07_Workspace/bridge/continuum/self_repair/revision.py",
+      "sha256": "c32645c3099d38cad7ad39c6918229ab5e3cc2b75d052cdc2b64e6e7adde4241",
+      "bytes": 4151
+    },
+    {
       "path": "07_Workspace/bridge/continuum/self_repair/search.py",
       "sha256": "81de6c3c1272b251abb62f3b3e6f39dadee9bd5102d1b93ca53030d2817da055",
       "bytes": 5904
@@ -7599,6 +7604,11 @@
       "bytes": 5799
     },
     {
+      "path": "07_Workspace/verification/p11/RUN_CARD.md",
+      "sha256": "893180df3a6c97c3cbd4888f34c9d88c12c9f30fe8c48668e64f8ea545e657ed",
+      "bytes": 3828
+    },
+    {
       "path": "07_Workspace/verification/p11/alpha/registration0/limits/ADDENDUM.md",
       "sha256": "ce3311fa7f0623f48e695ecbd5436339c8c23c651563f5371a7ad530e2e6274c",
       "bytes": 1650
@@ -7684,9 +7694,24 @@
       "bytes": 1631
     },
     {
+      "path": "07_Workspace/verification/p11/contest.py",
+      "sha256": "69d21fd559d72c64083bb14aeb171a78c4ebc2699c5a7b17fdf7a546acf9a609",
+      "bytes": 5210
+    },
+    {
+      "path": "07_Workspace/verification/p11/policy.json",
+      "sha256": "00fcb6b8bad25a00fffe8a01b0c8686b6577e4b1278512fb43fb8c551b8252e4",
+      "bytes": 27331
+    },
+    {
       "path": "07_Workspace/verification/p11/practice.json",
       "sha256": "d00bb975a7c27ce9564fb207c0e983bcd8facaee7a8f24fff734212dfd2f5d4e",
       "bytes": 113
+    },
+    {
+      "path": "07_Workspace/verification/p11/sessions.py",
+      "sha256": "421a558153e0c045b12e94684d7fc3597bbed9b5b1f0902554ecd3a76be46074",
+      "bytes": 6915
     },
     {
       "path": "07_Workspace/verification/p11/train.py",
