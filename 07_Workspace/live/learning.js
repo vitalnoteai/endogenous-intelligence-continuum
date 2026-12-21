@@ -281,6 +281,7 @@ function writtenPanel(item) {
     '<p class="hint">' + esc(a.limits.join(' ')) + '</p>';
   if (trace.expression) html += expandStudy('Rule learned from examples', detail({expression:trace.expression,...trace.experiment}));
   return html + expandStudy('Active requirements', table(a.requirements)) +
+    (trace.context?.length ? expandStudy('Background statements',table(trace.context)) : '') +
     (trace.discarded.length ? expandStudy('Superseded requirements',table(trace.discarded)) : '') +
     expandStudy('Source files',detail(item.documents)) + expandStudy('Decision record',detail(a));
 }

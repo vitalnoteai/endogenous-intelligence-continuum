@@ -118,6 +118,34 @@ def clauses(text):
             yield clause.strip(" ,")
 
 
+def explanatory(text):
+    """Recognize narrative and handoff language without dismissing unsupported constraints."""
+    safety = (r"must|should|shall|always|never|cannot|can't|not|no|avoid|only|except|without|"
+              r"excluded?|forbid\w*|mandatory|at most|at least|prefer\w*|limit to|reject\w*|"
+              r"exactly|less than|more than|between|before|after|greater|fewer|higher|lower|"
+              r"below|above|where|unless|if|until|instead of|restrict\w*|ensure|per|require[ds]?")
+    if re.search(r"\b(?:"+safety+r")\b|[<>=]", text):
+        return False
+    # A note can identify the role of a row or a file, or announce a change. Neither
+    # is a selection instruction. References are resolved against the actual files.
+    role = re.search(r"\b(?:represents?|denotes?|describes?|corresponds? to|stands? for|refers? to|"
+                     r"records?|captures?|contains?|provides?|means|shows?|lists?|indicates?|maps? to)\b",text)
+    if role and role.start() and not re.search(r"\d", text):
+        return True
+    if re.search(r"\b\d+\b",text):
+        return False
+    explain = re.search(r"\b(?:is|are|was|were|has|have|had|needs?|wants?|asks?|would like|"
+                        r"will|sent|received|makes?|uses?|supplies|replaces?|supersedes?|"
+                        r"now|remains?|changed|revised|updated|corrected|appl(?:y|ies)|"
+                        r"for our|for the|for this|for my)\b",text)
+    request = re.match(r"^(?:(?:please|now|kindly|also|then|so|again)\s+)*(?:re)?(?:produce|prepare|"
+                       r"make|create|build|provide|return|give|issue|write|submit|design|compile|"
+                       r"construct|generate|revise|refresh|update|recompute|redo|repeat|adjust|"
+                       r"apply|use|read|consult|deliver|report|supply|complete|follow|run|plan|find|"
+                       r"see|rework|send back|work out|work from|take account of)\b",text)
+    return bool(explain or request)
+
+
 class Brief:
     def __init__(self, fields, rows, edges, trace, files):
         self.fields = fields
@@ -143,6 +171,7 @@ class Brief:
         self.reads += 1
 
     def interpret(self, messages):
+        self.trace["context"] = []
         for self.name, document, self.rank in messages:
             self.criteria = []
             self.reads = 0
@@ -154,7 +183,13 @@ class Brief:
                 self.output(self.raw.lower())
                 for clause in clauses(self.raw):
                     self.clause(clause)
-                ensure(self.reads > before, "Unresolved direction in "+self.name+" — "+self.raw[:128])
+                if self.reads == before:
+                    remaining = self.raw.lower()
+                    for ref in re.findall(r"\b[a-zA-Z0-9_][\w.-]*\.(?:txt|md|dot|spec)\b", self.raw):
+                        ensure(ref in self.files, "Missing attachment "+ref)
+                        remaining = remaining.replace(ref.lower(),"attachment")
+                    ensure(explanatory(remaining), "Unresolved direction in "+self.name+" — "+self.raw[:128])
+                    self.trace["context"].append(dict(source=self.name, text=self.raw))
             if self.criteria:
                 self.raw = self.criteria[0][1]
                 self.emit("objectives", [p for p,_ in self.criteria])
@@ -199,7 +234,16 @@ class Brief:
         grouping = has(r"groups?|partitions?|clusters?|buckets?")
         neighbor = has(NEIGHBOR)
         link = has(LINK)
-        ordering = has(r"arrange\w*|sequence\w*|order\w*|permutation|schedule|line up|series|put in order")
+        # Never treat a measured attribute or its literal value as a new action.
+        action_text = text
+        for field in sorted(set(names)):
+            if field in self.labels:
+                action_text = re.sub(r"\b"+field+r"\b(?=\s+(?:is|equals?|must|should|=|above|below|"
+                                     r"at|in|of|\w+\s*$))", "attribute", action_text)
+                for value in sorted(self.labels[field]):
+                    action_text = re.sub(r"(?<=\s)"+re.escape(value)+r"\b","category",action_text)
+        ordering = re.search(r"\b(?:arrange\w*|sequence\w*|order\w*|permutation|schedule|line up|series|put in order)\b",
+                             action_text)
         sorting = has(r"sort\w*|ascending|descending|source order|input order|original order|file order|"
                       r"smallest to largest|largest to smallest|increasing|decreasing")
         learn = has(r"infer\w*|learn\w*|predict\w*|estimat\w*|reconstruct\w*|imput\w*|derive|deduce|fill\w*|calculate missing")
@@ -276,10 +320,12 @@ class Brief:
         elif count and re.search(r"\b(?:each|every|per) (?:group|partition|cluster)\b", text) and not group:
             self.emit("per:group", quantity(count[1]))
         elif count and not (group or missing or sorting or re.search(AGG, text[:count.start()]) or
+                            re.search(r"\b(?:cannot|never|incompatible|not|forbid\w*|neither|mutual\w*)\b",text) or
                             re.search(r"\b(?:no two|at most|at least|not exceed|below|under|more than|"
                                       r"less than|adjacent|consecutive|groups? of|first|last|over|above|"
                                       r"ceiling|cap|limit|budget|exactly one per)\b",text)):
-            if (action or ordering or re.search(r"\b(?:size|exactly|consist|comprise|length|request)\b",text)) and (
+            if re.search(r"\b(?:"+CHOICE+r"|arrange\w*|sequence\w*|order\w*|size|exactly|consist|"
+                         r"comprise|length|request)\b",text[:count.start()]) and (
                     not names or count.start() < text.index(names[0]) or "instead of" in text):
                 self.emit("size", quantity(count[1]))
         if (action or ordering) and re.search(r"\b(?:all|every|each|entire|whole)\b", text) and not per and not count:

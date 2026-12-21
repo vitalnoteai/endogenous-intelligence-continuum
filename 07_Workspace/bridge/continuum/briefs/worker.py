@@ -45,6 +45,11 @@ def deliver(packet):
         brief = Brief(fields, rows, edges, trace, files)
         rules = brief.interpret(messages)
         result["requirements"] = list(brief.rules.values())
+        if revised:
+            ensure(packet["added"] or any(r["source"] == "@change" for r in result["requirements"]),
+                   "The notice has no changed requirement or replacement file.")
+        if trace["context"]:
+            result["limits"].append("Review the background statements separated from binding requirements.")
         result["checks"]["sources"] = True
         trace["priority"] = {name:list(rank) for name,_,rank in messages}
         effort = Effort(trace)

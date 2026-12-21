@@ -110,3 +110,35 @@ class Projects(TestCase):
         exec(compile(source(),"frozen","exec"),scope)
         p = dict(goal=OUTPUT+"Pick two samples with the highest total benefit.", files=DATA)
         self.assertEqual(scope["deliver"](p),self.checked(p))
+
+    def test_context_does_not_suppress_or_replace_a_requirement(self):
+        base = dict(files=DATA,goal=OUTPUT+"Keep all eligible entries. Retain source order.")
+        control = self.checked(base)
+        for note in ("This is for the next team meeting.", "The figures were reviewed yesterday.",
+                     "Each item represents a separate exhibit.", "Our gallery needs a fresh catalogue."):
+            revised = self.checked(dict(base,goal=note+" "+base["goal"]))
+            self.assertEqual(revised["artifact"],control["artifact"])
+            self.assertEqual(revised["trace"]["context"][0]["text"],note[:-1])
+        for note in ("All entries must be validated by an expert.", "Never display sensitive material.",
+                     "Apply an upper limit of 25 credits.", "Hide one arbitrary feature."):
+            self.assertEqual(deliver(dict(base,goal=note+" "+base["goal"]))["status"],"held")
+        private = dict(base,previous=control,added={},change="The figures were reviewed yesterday.")
+        self.assertEqual(deliver(private)["status"],"held")
+        notice = self.checked(dict(private,change="The plan has changed. Mass must be at least 5."))
+        replaced = self.checked(dict(private,change="Use the revised instructions.spec.",
+                                     added={"instructions.spec":"require mass >= 5"}))
+        self.assertEqual(notice["artifact"],replaced["artifact"])
+        self.assertNotEqual(notice["artifact"],control["artifact"])
+
+    def test_keyword_attributes_and_pair_quantities(self):
+        for word in ("order","schedule","sequence"):
+            files = {"works.csv":DATA["items.csv"].replace("state",word)}
+            q = OUTPUT + f"Only use rows where {word} is ready. Keep source order."
+            self.assertEqual(self.checked(dict(files=files,goal=q))["trace"]["selected"],
+                             ["Oak","Ash","Fir","Yew"])
+        files = {**DATA,"relations.dot":"Ash -> Fir"}
+        packet = dict(files=files,goal=OUTPUT+"Two items sharing a link cannot both be selected. "
+                      "Pick exactly three entries. Maximize total benefit.")
+        result = self.checked(packet)
+        self.assertEqual(len(result["trace"]["selected"]),3)
+        self.assertFalse({"Ash","Fir"} <= set(result["trace"]["selected"]))
