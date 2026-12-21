@@ -1,0 +1,18 @@
+{
+  "id": "runtime-v1",
+  "engine": "sparse:Adaptive",
+  "policy": [
+    "fill",
+    [
+      "+",
+      [
+        "+",
+        "weight",
+        "weight"
+      ],
+      "edge"
+    ]
+  ],
+  "label": "EIC own: frozen P11 entrant (dense planner with sparse capacity recovery)",
+  "origin": "07_Workspace/bridge/continuum/finite at 3f0fa32, without frontier.py"
+}

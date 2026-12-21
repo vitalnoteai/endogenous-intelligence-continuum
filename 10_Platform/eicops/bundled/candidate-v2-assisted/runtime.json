@@ -1,0 +1,18 @@
+{
+  "id": "candidate-v2-assisted",
+  "engine": "frontier:Structured",
+  "policy": [
+    "fill",
+    [
+      "+",
+      [
+        "+",
+        "weight",
+        "weight"
+      ],
+      "edge"
+    ]
+  ],
+  "label": "ENGINEER-ASSISTED: v1 plus the engineer-written all-different frontier search. Results it adds are not EIC own",
+  "origin": "07_Workspace/bridge/continuum/finite at 3f0fa32, with frontier.py"
+}
