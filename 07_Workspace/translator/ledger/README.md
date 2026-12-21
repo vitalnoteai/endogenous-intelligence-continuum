@@ -1,6 +1,6 @@
 # RC-3.0 derivation by source identifier
 
-Read the [proof](../DERIVATION.md) first. Each chapter opens the original record beside its finite contract. The original mathematical text is quoted for inspection. Its empirical parameters and natural-language checks remain evidence obligations until grounded.
+Read the [proof](../DERIVATION.md) first. Each chapter opens the original record beside its finite contract. The original mathematical text is quoted for inspection. Its empirical parameters and natural-language checks remain evidence obligations until grounded. The [computational profile](../PROFILE.md) defines the scope of the additional question per class. Its examples are formal witness values, even where negative numbers would be physically impossible.
 
 | Module | Classes | Slot declarations | Necessary and check clauses |
 | --- | ---: | ---: | ---: |
@@ -40,3 +40,5 @@ Read the [proof](../DERIVATION.md) first. Each chapter opens the original record
 5,016 Boolean circuit valuations. Four-valued evidence is tested separately.
 
 Profile fingerprint · 30b50b5ec3fc89ac62fb388e546d96020ff7e6a822f7648c900666eafde50f4f
+
+Executable question fingerprint · f7caaf2d707013527f2905a0cdbd9797147a21dfec1d5e2a2b5be6b52d10444a

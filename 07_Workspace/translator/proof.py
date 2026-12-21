@@ -47,11 +47,16 @@ def truth(formula):
 
 
 def pages(data):
+    from translator.operators import inventory, probes
+    from translator.records import signature
+    questions, examples = inventory(), probes()
     groups = ("relations", "axioms", "predicates")
     lines = ["# RC-3.0 derivation by source identifier", "",
              "Read the [proof](../DERIVATION.md) first. Each chapter opens the original record beside its "
              "finite contract. The original mathematical text is quoted for inspection. Its empirical "
-             "parameters and natural-language checks remain evidence obligations until grounded.", "",
+             "parameters and natural-language checks remain evidence obligations until grounded. "
+             "The [computational profile](../PROFILE.md) defines the scope of the additional question per class. "
+             "Its examples are formal witness values, even where negative numbers would be physically impossible.", "",
              "| Module | Classes | Slot declarations | Necessary and check clauses |",
              "| --- | ---: | ---: | ---: |"]
     for m in data["modules"]:
@@ -70,8 +75,15 @@ def pages(data):
             mandatory = [a for a in c["axioms"] if data["axioms"][a]["mode"] == "must"]
             formula = ["context", "time", "origin"] + [f"S[{v}]" for v in c["slots"]]
             formula += [f"E[{v}]" for v in c["clauses"]] + [f"A[{v}]" for v in mandatory]
+            probe = examples[key]
             out.extend(["", f"## {key} · {c['label']}", "",
                      f"[Source and all 25 sections]({src}) · " + " → ".join(c["ancestors"]), "",
+                     "Executable software question · one selected property", "", "~~~text",
+                     questions[key]["condition"], "~~~", "",
+                     f"{probe['passes']} true out of {probe['valuations']} formal valuations. "
+                     "Each pair below changes only the indicated input and reverses the result.",
+                     "", "~~~text", *[f"{k}   {a}   →   {b}" for k,(a,b) in probe["witnesses"].items()],
+                     "~~~", "", "Separate source obligations", "",
                      "~~~text", key+" = "+" &\n    ".join(formula), "~~~", "",
                      "Source mathematics (§15)", "", "~~~text", c["sections"]["15"], "~~~", "",
                      "Source field definitions (§5)", "", "~~~text", c["sections"]["5"], "~~~", "",
@@ -116,7 +128,8 @@ def pages(data):
                     f"{bits.bit_count()} true and {n-bits.bit_count()} false of {n} Boolean valuations."]
         yield f"{group}.md", out
     lines.extend(["", f"{total:,} Boolean circuit valuations. Four-valued evidence is tested separately.", "",
-                  f"Profile fingerprint · {data['revision']}"])
+                  f"Profile fingerprint · {data['revision']}", "",
+                  f"Executable question fingerprint · {signature(questions)}"])
     yield "README.md", lines
 
 

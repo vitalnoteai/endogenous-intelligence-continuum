@@ -126,3 +126,107 @@ def decisions(count=512, seed=903):
             if all(options):
                 require(all(trials[i] == trials[bad[0]] for i in bad), "Witness is distinguishable")
     return tally
+
+
+def all_classes():
+    """Use the public binder. Perturb every class with all other goals held true."""
+    from .model import translate
+    from .operators import probes
+    base, edits, goals, laws = {}, [], [], []
+    for key, test in probes().items():
+        label = "c"+key[-4:]
+        mapping = {k:label+"_"+k for k in test["positive"]}
+        laws.append([label,key,mapping])
+        goals.append(label)
+        base.update({mapping[k]:v for k,v in test["positive"].items()})
+        diff = {mapping[k]:v for k,v in test["negative"].items() if test["positive"][k]!=v}
+        require(len(diff)==1, "Expected a single-port change")
+        edits.append(diff)
+    base.update(ok=True,forbidden=False)
+    needs = [dict(id="compute",deadline=1,units=1)]
+    lots = [dict(id="pool",capacity=1,available=0,routes={"compute":0})]
+    spec = dict(context="Formal conjunction of 880 independent questions",horizon=1,
+                costs={},actions=[dict(id="admit",values={},lots=lots)],
+                facts=dict(safety="ok",authority="ok",preconditions="ok",hard_contraindication="forbidden"),
+                laws=laws,goals=goals)
+    for i in range(0,len(goals),50):
+        group = edits[i:i+50]
+        changed = {k:base[k] for edit in group for k in edit}
+        worlds = [dict(values={**changed,**edit},needs=needs) for edit in [{},*group]]
+        out = translate(dict(spec,worlds=worlds,base={k:v for k,v in base.items() if k not in changed}))
+        require(out["alternatives"][0]==["admit"] and len(out["modules"])==28,
+                "Failed to join all class bindings")
+        for j,(trial,) in enumerate(out["trials"][1:]):
+            require(trial["blockers"]=={goals[i+j]:FALSE}, "Ineffective class "+goals[i+j])
+    return len(goals)
+
+
+def connected():
+    """Exercise directed evidence with the actual graph shape and artificial endpoint roles."""
+    from .logic import case, inputs
+    d = registry()
+    records, links = {}, []
+    for key,row in d["classes"].items():
+        records[key] = dict(type=key,id=key,context="graph test",time="t",origin="fixture",roles={},
+            fields={k:[] if k.endswith("[]") else "fixture" for k in row["slots"]},
+            evidence={k:dict(status=True,revision=row["sha256"],source="fixture") for k in row["clauses"]})
+    witnesses = {k:truth(row["require"])[3] for k,row in d["relations"].items()}
+    cross, parents = 0, 0
+    for key,row in d["classes"].items():
+        for e in row["edges"]:
+            if e["relation"]=="is_a":
+                require(e["target"]==row["ancestors"][0], "Wrong inheritance")
+                parents += 1
+                continue
+            target = e["target"]
+            cross += row["module"]!=d["classes"][target]["module"]
+            r = d["relations"][e["relation"]]
+            left,right = r["domain"][0],r["range"][0]
+            records[key]["roles"][left] = "fixture"
+            records[target]["roles"][right] = "fixture"
+            links.append({"type":r["id"],"from":key,"to":target,"domain":left,"range":right,
+                          "origin":"fixture","context":"graph test","facts":witnesses[r["id"]]})
+    # Isolate connectivity. Test guarded activations separately in circuits().
+    inputs_off = {k:False for row in d["axioms"].values() for k in inputs(row["when"])}
+    result = case(inputs_off,records.values(),links)
+    require(result["contract"]==TRUE and len(result["links"])==len(links), "Broken graph")
+    hub = max(records,key=lambda k:len(d["classes"][k]["edges"]))
+    record = records[hub]
+    record["evidence"][next(iter(record["evidence"]))]["status"] = False
+    result = case(inputs_off,records.values(),links)
+    failed = sum(x["state"]!=TRUE for x in result["links"])
+    require(failed>0 and all((hub in (x["source"],x["target"]))==(x["state"]==FALSE)
+                             for x in result["links"]), "Lost or spurious propagation")
+    return dict(parent_links=parents,role_links=len(links),cross_module_links=cross,
+                populated_relations=len({x["type"] for x in links}),withdrawn_type=hub,affected_links=failed)
+
+
+def perturbations():
+    from .model import example, translate
+    baseline = translate(example())
+    require(baseline["state"]=="realized" and len(baseline["modules"])==28, "Application not realized")
+    changes = [
+        ("boundary","remote"), ("queue_limit",1), ("controller_limit",2), ("floor",2),
+        ("effort_before",4), ("fault",True), ("age",2), ("retained",1),
+        ("max_intensity",2), ("response_min",3), ("grant_end",1), ("end",4),
+        ("supported_limit",3), ("latency",3), ("unit","time"), ("minimum_effect",3),
+        ("loss_limit",4), ("route_delay",4), ("escape_routes",1), ("half_level",5),
+        ("arrival_fraction",50), ("gain",2), ("trace_before",0), ("service_capacity",2),
+        ("damage_rate",2), ("group_n",0), ("reference_n",7), ("closing",0)]
+    evidence = {}
+    for m, (k,v) in zip(registry()["modules"],changes,strict=True):
+        spec = example()
+        if k=="route_delay":
+            for a in spec["actions"]:
+                a["lots"][0]["routes"]["protected"] = v
+        else:
+            require(k in spec["base"], "Unknown perturbation")
+            spec["base"][k] = v
+        out = translate(spec)
+        require(out["state"]=="infeasible" and not any(out["alternatives"]), "Unused input "+k)
+        before, after = baseline["trials"][0][0], out["trials"][0][0]
+        affected = {p:[before["trace"][p],after["trace"][p]] for p,ref in out["bindings"].items()
+                    if registry()["classes"][ref]["module"]==m and before["trace"][p]!=after["trace"][p]}
+        require(affected, "Missing local effect "+m)
+        evidence[m] = dict(change={k:v}, affected=affected, blockers=after["blockers"])
+    return evidence

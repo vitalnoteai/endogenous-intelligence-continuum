@@ -8,7 +8,7 @@ For a source identifier i, an operator is a typed partial function on named port
 
 The target algebra uses exact rationals, Booleans and finite names. Numbers have no implicit conversion to Boolean. Addition, subtraction, multiplication, division by nonzero inputs, extrema, unary negation, comparison and the Boolean operations have their ordinary meanings. An invalid expression, free variable, conflicting writer or undefined operation rejects the profile. A time-indexed recurrence is unrolled with an explicit initial state, including separate ports for observations and estimates. A cycle without an initial value is not a recurrence.
 
-Let x include the case, shared inputs and the action parameters. For equations in order let
+A conditional requires a Boolean guard and two defined expressions of the same type. Both branches are checked. Let x include the case, shared inputs and the action parameters. For equations in order let
 
 $$
 V_0(x)=x,\qquad V_{j+1}(x)=V_j(x)\cup\{y_j\mapsto e_j(V_j(x))\}.
@@ -19,6 +19,16 @@ Each step has exactly one extension by functionality and freshness of the output
 For each alternative solve one shared flow problem (including deadlines). Plug its delivered amount into the same environment as the expressions. For facts bound to expression outputs, use the computed Booleans. Discharge the applicable scoped evidence judgements and required predicates. Take the conjunction of the resulting goals. The surviving set in each world is exactly the fiber of this relation over that world, by the two inductions in [the proof](DERIVATION.md). An allocation is recourse **after** the work arrives. Only the action, which fixes available resources and routes before arrival, is chosen under hidden demand. A workflow requiring irrevocable per-job allocations must encode those commitments in the action itself.
 
 Abstract eliminates unobservable ports jointly and minimizes the measurement subset. Realize compiles the surviving intersections to a test graph over the retained ports. Only measurable pre-action inputs enter that graph. Uncertainty represented by alternative laws is carried by different values of exogenous parameters. A fixed instance of this construction proves nothing about worlds omitted from the profile.
+
+## The class operators
+
+[The operator table](operators.tsv) supplies one finite question per class. The question is chosen by the software profile. It is not the definition of membership in the ontology. For example, BCSO:0087 asks whether there is a fault with no manifestation. BCSO:0260 checks consistency on the factual branch. BCSO:0374 checks whether a supplied sensitivity s on a nonempty sample satisfies s(hits+misses)=hits. BCSO:0825 asks for external evidence concerning novelty, usefulness and independent verification. Its truth table alone can never establish those facts.
+
+For each class i let T_i be its condition and B_i a binding of all free ports to in-scope names. Then the result is T_i(V∘B_i). Type inference starts at a Boolean result. Conjunction, disjunction and complement demand Boolean inputs. Arithmetic and ordered comparisons demand quantities. In the table equality compares quantities or numeric identifiers. Every occurrence of a given name has to have the same type. Substitution of names cannot insert code. Induct on the syntax tree to see that evaluation after binding agrees with evaluation in the pulled-back environment.
+
+For every port p take two valuations agreeing on all other ports with different results. Such a pair proves that p is effective. Exhaust the Cartesian product of the two Boolean values and a small integer test domain for each numeric coordinate to find these witnesses. The witnesses prove nonconstancy and sensitivity, not agreement with all physical systems. A falsified table condition can block a goal even when the record is well formed. Conversely passing a condition never discharges unrelated parts of the record.
+
+The global integration test binds all 880 conditions to distinct input ports, requires their conjunction, and substitutes one local counterexample at a time. The changed input must change the joint outcome. This verifies wiring and observability of each condition in the common evaluator. The independent shared-service example below tests interactions via shared quantities. Neither experiment interprets a collection of test vectors as observations of a live system.
 
 ## One connected application
 
