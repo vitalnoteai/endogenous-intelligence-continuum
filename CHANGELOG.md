@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Added `09_Independent_Digital_Checks/`: a clean-room P11 rival (opt_einsum + OR-Tools CP-SAT, 60/60
+  sealed stage answers), 23 projects keyed to OEIS and textbook counts (frozen EIC 16 matched,
+  7 declined, 0 wrong; rival 22 matched), a P8 receipt binding and frozen P10 inputs produced on GitHub's
+  Windows runner so both replays pass on Linux and macOS, an open S1-S19 simulator with a
+  pre-declared lifecycle ablation and closed-loop matrix, and a three-OS replay workflow that
+  timestamps its results in the public Sigstore log.
+- Added `07_Workspace/bridge/continuum/finite/frontier.py`, an engineer-written all-different
+  frontier search used only after dense and sparse elimination both decline. With it the
+  outside-keyed set reaches 23/23, but that is engineer-assisted and not EIC's own result; EIC's
+  own score stays 16/23. All 60 P11 stage answers are unchanged.
+
 - BCSO-UBSRL RC-3.0 is now the canonical ontology release. RC-2.2 was released from frozen
   status by the owner on 2026-12-18 and is archived byte for byte in
   `08_BCSO_Class_Baseline/archive/RC-2.2/`, with its hash test, so the checksums published with

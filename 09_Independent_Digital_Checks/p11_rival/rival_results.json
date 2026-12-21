@@ -1,0 +1,2411 @@
+{
+ "rows": [
+  {
+   "answer": {
+    "best": 25,
+    "choice": {
+     "a": 1,
+     "b": -2,
+     "c": -1,
+     "d": -2,
+     "e": 0,
+     "f": -1,
+     "g": 0,
+     "h": -1,
+     "i": 0,
+     "j": -2,
+     "k": -2,
+     "l": -2,
+     "m": -1,
+     "n": -1,
+     "o": -2,
+     "p": -3,
+     "q": -2,
+     "r": -2,
+     "s": -3,
+     "t": -2
+    },
+    "feasible": 30583790714,
+    "optimal": 6
+   },
+   "project": "A01",
+   "receipt": {
+    "largest_intermediate": 2401,
+    "seconds": 5.555,
+    "sentences": 62
+   },
+   "reference": {
+    "best": 25,
+    "feasible": 30583790714,
+    "optimal": 6
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 48,
+    "choice": {
+     "a": 0,
+     "b": -2,
+     "c": -1,
+     "d": -2,
+     "e": -1,
+     "f": -2,
+     "g": 0,
+     "h": 0,
+     "i": 0,
+     "j": -1,
+     "k": 0,
+     "l": -1,
+     "m": -1,
+     "n": 0,
+     "o": -1,
+     "p": -2,
+     "q": -2,
+     "r": -2,
+     "s": -2,
+     "t": -1
+    },
+    "feasible": 168187098,
+    "optimal": 9
+   },
+   "project": "A01",
+   "receipt": {
+    "largest_intermediate": 2401,
+    "seconds": 0.624,
+    "sentences": 65
+   },
+   "reference": {
+    "best": 48,
+    "feasible": 168187098,
+    "optimal": 9
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 153,
+    "choice": {
+     "high": 8,
+     "low": 8,
+     "p": 3,
+     "pq": 5,
+     "ps": 0,
+     "q": 2,
+     "qr": 2,
+     "qt": 1,
+     "r": 2,
+     "ru": 0,
+     "s": 3,
+     "st": 5,
+     "t": 2,
+     "tu": 4,
+     "u": 4
+    },
+    "feasible": 89981,
+    "optimal": 2
+   },
+   "project": "A02",
+   "receipt": {
+    "largest_intermediate": 3200,
+    "seconds": 0.68,
+    "sentences": 20
+   },
+   "reference": {
+    "best": 153,
+    "feasible": 89981,
+    "optimal": 2
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 160,
+    "choice": {
+     "high": 8,
+     "low": 8,
+     "p": 3,
+     "pq": 4,
+     "ps": 1,
+     "q": 2,
+     "qr": 3,
+     "qt": -1,
+     "r": 3,
+     "ru": 0,
+     "s": 2,
+     "st": 7,
+     "t": 2,
+     "tu": 4,
+     "u": 4
+    },
+    "feasible": 18102,
+    "optimal": 1
+   },
+   "project": "A02",
+   "receipt": {
+    "largest_intermediate": 3200,
+    "seconds": 0.189,
+    "sentences": 24
+   },
+   "reference": {
+    "best": 160,
+    "feasible": 18102,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 16,
+    "choice": {
+     "bind": 4,
+     "cast": 1,
+     "clay": 0,
+     "cut": 5,
+     "draw": 2,
+     "dye": 1,
+     "foil": 5,
+     "fold": 0,
+     "frame": 3,
+     "ink": 3,
+     "knit": 2,
+     "paper": 2,
+     "print": 5,
+     "stitch": 3,
+     "weave": 1
+    },
+    "feasible": 3342662,
+    "optimal": 1
+   },
+   "project": "A03",
+   "receipt": {
+    "largest_intermediate": 7776,
+    "seconds": 0.287,
+    "sentences": 56
+   },
+   "reference": {
+    "best": 16,
+    "feasible": 3342662,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 17,
+    "choice": {
+     "bind": 4,
+     "cast": 1,
+     "clay": 0,
+     "cut": 5,
+     "draw": 2,
+     "dye": 1,
+     "foil": 5,
+     "fold": 0,
+     "frame": 4,
+     "ink": 3,
+     "knit": 2,
+     "paper": 2,
+     "print": 5,
+     "stitch": 3,
+     "weave": 1
+    },
+    "feasible": 504943,
+    "optimal": 1
+   },
+   "project": "A03",
+   "receipt": {
+    "largest_intermediate": 46656,
+    "seconds": 0.281,
+    "sentences": 60
+   },
+   "reference": {
+    "best": 17,
+    "feasible": 504943,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 29,
+    "choice": {
+     "a": 5,
+     "b": 1,
+     "c": 8,
+     "d": 0,
+     "e": 4,
+     "f": 2,
+     "g": 7,
+     "h": 8,
+     "i": 4,
+     "j": 0,
+     "k": 7,
+     "l": 2,
+     "m": 6
+    },
+    "feasible": 260600,
+    "optimal": 3
+   },
+   "project": "A04",
+   "receipt": {
+    "largest_intermediate": 7200,
+    "seconds": 0.669,
+    "sentences": 50
+   },
+   "reference": {
+    "best": 29,
+    "feasible": 260600,
+    "optimal": 3
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 42,
+    "choice": {
+     "a": 5,
+     "b": 0,
+     "c": 7,
+     "d": 3,
+     "e": 4,
+     "f": 0,
+     "g": 2,
+     "h": 8,
+     "i": 4,
+     "j": 0,
+     "k": 7,
+     "l": 2,
+     "m": 6
+    },
+    "feasible": 36195,
+    "optimal": 1
+   },
+   "project": "A04",
+   "receipt": {
+    "largest_intermediate": 8100,
+    "seconds": 0.63,
+    "sentences": 54
+   },
+   "reference": {
+    "best": 42,
+    "feasible": 36195,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 5,
+    "choice": {
+     "a": 1,
+     "b": 2,
+     "c": 2,
+     "d": 1,
+     "e": 1,
+     "f": 2,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 1,
+     "k": 1,
+     "l": 2,
+     "m": 1,
+     "n": 1,
+     "o": 1,
+     "p": 2
+    },
+    "feasible": 6736,
+    "optimal": 3
+   },
+   "project": "A05",
+   "receipt": {
+    "largest_intermediate": 65536,
+    "seconds": 0.154,
+    "sentences": 26
+   },
+   "reference": {
+    "best": 5,
+    "feasible": 6736,
+    "optimal": 3
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 9,
+    "choice": {
+     "a": 2,
+     "b": 2,
+     "c": 2,
+     "d": 0,
+     "e": 1,
+     "f": 2,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 0,
+     "k": 1,
+     "l": 3,
+     "m": 0,
+     "n": 2,
+     "o": 1,
+     "p": 2
+    },
+    "feasible": 1511,
+    "optimal": 8
+   },
+   "project": "A05",
+   "receipt": {
+    "largest_intermediate": 65536,
+    "seconds": 0.229,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 9,
+    "feasible": 1511,
+    "optimal": 8
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 33,
+    "choice": {
+     "ab": 3,
+     "ak": 2,
+     "bb": 2,
+     "bk": 2,
+     "cb": 2,
+     "ck": 2,
+     "db": 1,
+     "dk": 2,
+     "eb": 1,
+     "ek": 1,
+     "fb": 3,
+     "fk": 1,
+     "gb": 3,
+     "gk": 3,
+     "hb": 0,
+     "hk": 4
+    },
+    "feasible": 65552,
+    "optimal": 1
+   },
+   "project": "A06",
+   "receipt": {
+    "largest_intermediate": 400,
+    "seconds": 1.706,
+    "sentences": 20
+   },
+   "reference": {
+    "best": 33,
+    "feasible": 65552,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 30,
+    "choice": {
+     "ab": 3,
+     "ak": 2,
+     "bb": 2,
+     "bk": 2,
+     "cb": 4,
+     "ck": 1,
+     "db": 1,
+     "dk": 2,
+     "eb": 0,
+     "ek": 4,
+     "fb": 4,
+     "fk": 4,
+     "gb": 1,
+     "gk": 1,
+     "hb": 0,
+     "hk": 4
+    },
+    "feasible": 449,
+    "optimal": 1
+   },
+   "project": "A06",
+   "receipt": {
+    "largest_intermediate": 8000,
+    "seconds": 0.926,
+    "sentences": 25
+   },
+   "reference": {
+    "best": 30,
+    "feasible": 449,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 539,
+    "choice": {
+     "ae": 0,
+     "al": 10,
+     "be": 1,
+     "bl": 11,
+     "ce": 0,
+     "cl": 8,
+     "de": 1,
+     "dl": 11,
+     "ee": 1,
+     "el": 11,
+     "fe": 0,
+     "fl": 10,
+     "ge": 1,
+     "gl": 9,
+     "he": 0,
+     "hl": 10
+    },
+    "feasible": 3816598,
+    "optimal": 1
+   },
+   "project": "A07",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.527,
+    "sentences": 55
+   },
+   "reference": {
+    "best": 539,
+    "feasible": 3816598,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 512,
+    "choice": {
+     "ae": 0,
+     "al": 11,
+     "be": 1,
+     "bl": 9,
+     "ce": 0,
+     "cl": 11,
+     "de": 1,
+     "dl": 10,
+     "ee": 0,
+     "el": 11,
+     "fe": 1,
+     "fl": 10,
+     "ge": 0,
+     "gl": 11,
+     "he": 2,
+     "hl": 10
+    },
+    "feasible": 488991,
+    "optimal": 1
+   },
+   "project": "A07",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.364,
+    "sentences": 59
+   },
+   "reference": {
+    "best": 512,
+    "feasible": 488991,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 7,
+    "choice": {
+     "b0": -1,
+     "b1": -1,
+     "b2": 0,
+     "b3": -1,
+     "b4": -1,
+     "b5": -1,
+     "b6": -1,
+     "b7": -1,
+     "p0": -1,
+     "p1": 0,
+     "p2": 1,
+     "p3": 2,
+     "p4": 2,
+     "p5": 1,
+     "p6": 0,
+     "p7": 0,
+     "scale": 3
+    },
+    "feasible": 2442865,
+    "optimal": 3
+   },
+   "project": "B01",
+   "receipt": {
+    "largest_intermediate": 63,
+    "seconds": 0.179,
+    "sentences": 43
+   },
+   "reference": {
+    "best": 7,
+    "feasible": 2442865,
+    "optimal": 3
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 17,
+    "choice": {
+     "b0": -1,
+     "b1": -1,
+     "b2": -1,
+     "b3": 0,
+     "b4": 0,
+     "b5": 0,
+     "b6": 1,
+     "b7": 1,
+     "p0": -2,
+     "p1": 0,
+     "p2": 2,
+     "p3": 3,
+     "p4": 3,
+     "p5": 1,
+     "p6": -1,
+     "p7": -1,
+     "scale": 2
+    },
+    "feasible": 56448,
+    "optimal": 3
+   },
+   "project": "B01",
+   "receipt": {
+    "largest_intermediate": 441,
+    "seconds": 0.159,
+    "sentences": 47
+   },
+   "reference": {
+    "best": 17,
+    "feasible": 56448,
+    "optimal": 3
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 219,
+    "choice": {
+     "die": 6,
+     "f1": 3,
+     "f2": 2,
+     "f3": 2,
+     "f4": 3,
+     "f5": 3,
+     "f6": 2,
+     "f7": 2,
+     "f8": 2,
+     "w1": 5,
+     "w2": 6,
+     "w3": 6,
+     "w4": 6,
+     "w5": 5,
+     "w6": 6,
+     "w7": 7,
+     "w8": 6
+    },
+    "feasible": 11097,
+    "optimal": 1
+   },
+   "project": "B02",
+   "receipt": {
+    "largest_intermediate": 1200,
+    "seconds": 0.247,
+    "sentences": 42
+   },
+   "reference": {
+    "best": 219,
+    "feasible": 11097,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 237,
+    "choice": {
+     "die": 6,
+     "f1": 2,
+     "f2": 3,
+     "f3": 3,
+     "f4": 3,
+     "f5": 3,
+     "f6": 2,
+     "f7": 2,
+     "f8": 2,
+     "w1": 6,
+     "w2": 5,
+     "w3": 5,
+     "w4": 7,
+     "w5": 5,
+     "w6": 6,
+     "w7": 7,
+     "w8": 6
+    },
+    "feasible": 777,
+    "optimal": 2
+   },
+   "project": "B02",
+   "receipt": {
+    "largest_intermediate": 1200,
+    "seconds": 0.189,
+    "sentences": 46
+   },
+   "reference": {
+    "best": 237,
+    "feasible": 777,
+    "optimal": 2
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 41,
+    "choice": {
+     "a1": 1,
+     "a2": 0,
+     "a3": 1,
+     "a4": 2,
+     "a5": 2,
+     "a6": 0,
+     "b1": 0,
+     "b2": 1,
+     "b3": 2,
+     "b4": 0,
+     "b5": 1,
+     "b6": 2,
+     "c1": 2,
+     "c2": 2,
+     "c3": 0,
+     "c4": 1,
+     "c5": 0,
+     "c6": 1
+    },
+    "feasible": 96,
+    "optimal": 1
+   },
+   "project": "B03",
+   "receipt": {
+    "largest_intermediate": 6561,
+    "seconds": 0.278,
+    "sentences": 33
+   },
+   "reference": {
+    "best": 41,
+    "feasible": 96,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 38,
+    "choice": {
+     "a1": 1,
+     "a2": 1,
+     "a3": 0,
+     "a4": 2,
+     "a5": 2,
+     "a6": 0,
+     "b1": 2,
+     "b2": 0,
+     "b3": 1,
+     "b4": 1,
+     "b5": 0,
+     "b6": 2,
+     "c1": 0,
+     "c2": 2,
+     "c3": 2,
+     "c4": 0,
+     "c5": 1,
+     "c6": 1
+    },
+    "feasible": 21,
+    "optimal": 1
+   },
+   "project": "B03",
+   "receipt": {
+    "largest_intermediate": 6561,
+    "seconds": 0.205,
+    "sentences": 36
+   },
+   "reference": {
+    "best": 38,
+    "feasible": 21,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 6,
+    "choice": {
+     "r1": 0,
+     "r2": 0,
+     "r3": 0,
+     "r4": 0,
+     "r5": 0,
+     "r6": 2,
+     "s1": 0,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 1,
+     "s6": 0,
+     "u1": 0,
+     "u2": 0,
+     "u3": 0,
+     "u4": 0,
+     "u5": 1,
+     "u6": 3,
+     "v1": 2,
+     "v2": 2,
+     "v3": 2,
+     "v4": 2,
+     "v5": 3,
+     "v6": 4
+    },
+    "feasible": 91908,
+    "optimal": 8
+   },
+   "project": "B04",
+   "receipt": {
+    "largest_intermediate": 500,
+    "seconds": 0.182,
+    "sentences": 26
+   },
+   "reference": {
+    "best": 6,
+    "feasible": 91908,
+    "optimal": 8
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 12,
+    "choice": {
+     "r1": 0,
+     "r2": 0,
+     "r3": 0,
+     "r4": 0,
+     "r5": 0,
+     "r6": 2,
+     "s1": 2,
+     "s2": 1,
+     "s3": 1,
+     "s4": 2,
+     "s5": 0,
+     "s6": 0,
+     "u1": 2,
+     "u2": 3,
+     "u3": 4,
+     "u4": 1,
+     "u5": 1,
+     "u6": 3,
+     "v1": 4,
+     "v2": 0,
+     "v3": 1,
+     "v4": 3,
+     "v5": 3,
+     "v6": 4
+    },
+    "feasible": 2307,
+    "optimal": 1
+   },
+   "project": "B04",
+   "receipt": {
+    "largest_intermediate": 300,
+    "seconds": 0.134,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 12,
+    "feasible": 2307,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 76,
+    "choice": {
+     "a0": 2,
+     "a1": 6,
+     "a2": 4,
+     "a3": 6,
+     "a4": 4,
+     "a5": 5,
+     "a6": 7,
+     "a7": 2,
+     "b0": 4,
+     "b1": 7,
+     "b2": 5,
+     "b3": 6,
+     "b4": 5,
+     "b5": 6,
+     "b6": 7,
+     "b7": 2,
+     "c1": 0,
+     "c2": 1,
+     "c3": 1,
+     "c4": 1,
+     "c5": 1,
+     "c6": 1,
+     "c7": 1
+    },
+    "feasible": 6201348,
+    "optimal": 32
+   },
+   "project": "B05",
+   "receipt": {
+    "largest_intermediate": 4,
+    "seconds": 0.303,
+    "sentences": 32
+   },
+   "reference": {
+    "best": 76,
+    "feasible": 6201348,
+    "optimal": 32
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 65,
+    "choice": {
+     "a0": 4,
+     "a1": 7,
+     "a2": 4,
+     "a3": 2,
+     "a4": 4,
+     "a5": 5,
+     "a6": 7,
+     "a7": 2,
+     "b0": 2,
+     "b1": 6,
+     "b2": 5,
+     "b3": 2,
+     "b4": 6,
+     "b5": 6,
+     "b6": 7,
+     "b7": 2,
+     "c1": 0,
+     "c2": 1,
+     "c3": 1,
+     "c4": 0,
+     "c5": 1,
+     "c6": 1,
+     "c7": 1
+    },
+    "feasible": 690156,
+    "optimal": 8
+   },
+   "project": "B05",
+   "receipt": {
+    "largest_intermediate": 128,
+    "seconds": 0.26,
+    "sentences": 35
+   },
+   "reference": {
+    "best": 65,
+    "feasible": 690156,
+    "optimal": 8
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 5,
+    "choice": {
+     "f0": 3,
+     "f1": 0,
+     "f2": 1,
+     "f3": 2,
+     "g0": 1,
+     "g1": 0,
+     "g2": 1,
+     "g3": 0,
+     "x1": 3,
+     "x2": 0,
+     "x3": 3,
+     "x4": 0,
+     "x5": 3,
+     "x6": 2,
+     "x7": 1,
+     "y1": 0,
+     "y2": 3,
+     "y3": 0,
+     "y4": 1,
+     "y5": 0,
+     "y6": 1,
+     "y7": 0
+    },
+    "feasible": 6144,
+    "optimal": 1
+   },
+   "project": "B06",
+   "receipt": {
+    "largest_intermediate": 1048576,
+    "seconds": 0.315,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 5,
+    "feasible": 6144,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 8,
+    "choice": {
+     "f0": 2,
+     "f1": 3,
+     "f2": 1,
+     "f3": 0,
+     "g0": 0,
+     "g1": 0,
+     "g2": 1,
+     "g3": 3,
+     "x1": 2,
+     "x2": 1,
+     "x3": 3,
+     "x4": 3,
+     "x5": 0,
+     "x6": 2,
+     "x7": 1,
+     "y1": 3,
+     "y2": 0,
+     "y3": 0,
+     "y4": 0,
+     "y5": 2,
+     "y6": 1,
+     "y7": 0
+    },
+    "feasible": 18,
+    "optimal": 1
+   },
+   "project": "B06",
+   "receipt": {
+    "largest_intermediate": 262144,
+    "seconds": 0.259,
+    "sentences": 35
+   },
+   "reference": {
+    "best": 8,
+    "feasible": 18,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 118,
+    "choice": {
+     "e1": 2,
+     "e2": 3,
+     "e3": 2,
+     "e4": 3,
+     "e5": 1,
+     "e6": 3,
+     "e7": 2,
+     "e8": 2,
+     "q1": 1,
+     "q2": 1,
+     "q3": 1,
+     "q4": 1,
+     "q5": 2,
+     "q6": 0,
+     "q7": 0,
+     "q8": 0,
+     "r1": 2,
+     "r2": 2,
+     "r3": 2,
+     "r4": 1,
+     "r5": 2,
+     "r6": 2,
+     "r7": 2,
+     "r8": 2
+    },
+    "feasible": 1669299,
+    "optimal": 1
+   },
+   "project": "B07",
+   "receipt": {
+    "largest_intermediate": 400,
+    "seconds": 0.161,
+    "sentences": 40
+   },
+   "reference": {
+    "best": 118,
+    "feasible": 1669299,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 120,
+    "choice": {
+     "e1": 3,
+     "e2": 3,
+     "e3": 0,
+     "e4": 3,
+     "e5": 3,
+     "e6": 1,
+     "e7": 3,
+     "e8": 2,
+     "q1": 0,
+     "q2": 0,
+     "q3": 2,
+     "q4": 2,
+     "q5": 1,
+     "q6": 1,
+     "q7": 0,
+     "q8": 0,
+     "r1": 1,
+     "r2": 2,
+     "r3": 2,
+     "r4": 1,
+     "r5": 1,
+     "r6": 3,
+     "r7": 2,
+     "r8": 2
+    },
+    "feasible": 390618,
+    "optimal": 1
+   },
+   "project": "B07",
+   "receipt": {
+    "largest_intermediate": 400,
+    "seconds": 0.189,
+    "sentences": 44
+   },
+   "reference": {
+    "best": 120,
+    "feasible": 390618,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 31,
+    "choice": {
+     "a": 1,
+     "b": 1,
+     "c": 2,
+     "d": 1,
+     "e": -1,
+     "f": 1,
+     "g": 1,
+     "h": 1,
+     "i": 0,
+     "j": 0,
+     "k": 0,
+     "l": 1,
+     "m": 0,
+     "n": 0,
+     "o": 1,
+     "p": 1,
+     "q": -1,
+     "r": 1,
+     "s": 1,
+     "t": 1
+    },
+    "feasible": 52809400125,
+    "optimal": 25
+   },
+   "project": "C01",
+   "receipt": {
+    "largest_intermediate": 2401,
+    "seconds": 5.601,
+    "sentences": 62
+   },
+   "reference": {
+    "best": 31,
+    "feasible": 52809400125,
+    "optimal": 25
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 50,
+    "choice": {
+     "a": -2,
+     "b": -2,
+     "c": -1,
+     "d": -1,
+     "e": -3,
+     "f": -2,
+     "g": -1,
+     "h": -1,
+     "i": -2,
+     "j": -1,
+     "k": 0,
+     "l": 0,
+     "m": -1,
+     "n": -1,
+     "o": 0,
+     "p": 0,
+     "q": -2,
+     "r": 0,
+     "s": 0,
+     "t": 0
+    },
+    "feasible": 1073818642,
+    "optimal": 2
+   },
+   "project": "C01",
+   "receipt": {
+    "largest_intermediate": 2401,
+    "seconds": 0.428,
+    "sentences": 65
+   },
+   "reference": {
+    "best": 50,
+    "feasible": 1073818642,
+    "optimal": 2
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 136,
+    "choice": {
+     "high": 8,
+     "low": 8,
+     "p": 4,
+     "pq": 4,
+     "ps": 0,
+     "q": 1,
+     "qr": 3,
+     "qt": 0,
+     "r": 3,
+     "ru": 0,
+     "s": 4,
+     "st": 4,
+     "t": 1,
+     "tu": 3,
+     "u": 3
+    },
+    "feasible": 89981,
+    "optimal": 1
+   },
+   "project": "C02",
+   "receipt": {
+    "largest_intermediate": 3200,
+    "seconds": 0.503,
+    "sentences": 20
+   },
+   "reference": {
+    "best": 136,
+    "feasible": 89981,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 144,
+    "choice": {
+     "high": 8,
+     "low": 8,
+     "p": 3,
+     "pq": 4,
+     "ps": 1,
+     "q": 1,
+     "qr": 4,
+     "qt": -1,
+     "r": 4,
+     "ru": 0,
+     "s": 3,
+     "st": 6,
+     "t": 1,
+     "tu": 4,
+     "u": 4
+    },
+    "feasible": 26317,
+    "optimal": 1
+   },
+   "project": "C02",
+   "receipt": {
+    "largest_intermediate": 3200,
+    "seconds": 0.22,
+    "sentences": 24
+   },
+   "reference": {
+    "best": 144,
+    "feasible": 26317,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 27,
+    "choice": {
+     "bind": 2,
+     "cast": 1,
+     "clay": 1,
+     "cut": 0,
+     "draw": 2,
+     "dye": 3,
+     "foil": 0,
+     "fold": 4,
+     "frame": 5,
+     "ink": 2,
+     "knit": 5,
+     "paper": 4,
+     "print": 3,
+     "stitch": 3,
+     "weave": 4
+    },
+    "feasible": 3342662,
+    "optimal": 5
+   },
+   "project": "C03",
+   "receipt": {
+    "largest_intermediate": 7776,
+    "seconds": 0.284,
+    "sentences": 56
+   },
+   "reference": {
+    "best": 27,
+    "feasible": 3342662,
+    "optimal": 5
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 40,
+    "choice": {
+     "bind": 2,
+     "cast": 1,
+     "clay": 1,
+     "cut": 0,
+     "draw": 0,
+     "dye": 3,
+     "foil": 0,
+     "fold": 3,
+     "frame": 5,
+     "ink": 2,
+     "knit": 5,
+     "paper": 4,
+     "print": 4,
+     "stitch": 1,
+     "weave": 3
+    },
+    "feasible": 504943,
+    "optimal": 1
+   },
+   "project": "C03",
+   "receipt": {
+    "largest_intermediate": 46656,
+    "seconds": 0.357,
+    "sentences": 60
+   },
+   "reference": {
+    "best": 40,
+    "feasible": 504943,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 26,
+    "choice": {
+     "a": 5,
+     "b": 1,
+     "c": 7,
+     "d": 0,
+     "e": 4,
+     "f": 1,
+     "g": 3,
+     "h": 7,
+     "i": 4,
+     "j": 0,
+     "k": 9,
+     "l": 2,
+     "m": 8
+    },
+    "feasible": 260600,
+    "optimal": 2
+   },
+   "project": "C04",
+   "receipt": {
+    "largest_intermediate": 7200,
+    "seconds": 0.832,
+    "sentences": 50
+   },
+   "reference": {
+    "best": 26,
+    "feasible": 260600,
+    "optimal": 2
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 42,
+    "choice": {
+     "a": 7,
+     "b": 1,
+     "c": 4,
+     "d": 0,
+     "e": 7,
+     "f": 2,
+     "g": 6,
+     "h": 4,
+     "i": 7,
+     "j": 0,
+     "k": 3,
+     "l": 5,
+     "m": 2
+    },
+    "feasible": 36195,
+    "optimal": 1
+   },
+   "project": "C04",
+   "receipt": {
+    "largest_intermediate": 8100,
+    "seconds": 0.811,
+    "sentences": 54
+   },
+   "reference": {
+    "best": 42,
+    "feasible": 36195,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 5,
+    "choice": {
+     "a": 2,
+     "b": 2,
+     "c": 1,
+     "d": 1,
+     "e": 1,
+     "f": 1,
+     "g": 1,
+     "h": 1,
+     "i": 1,
+     "j": 1,
+     "k": 2,
+     "l": 1,
+     "m": 2,
+     "n": 2,
+     "o": 1,
+     "p": 1
+    },
+    "feasible": 4763,
+    "optimal": 1
+   },
+   "project": "C05",
+   "receipt": {
+    "largest_intermediate": 65536,
+    "seconds": 0.12,
+    "sentences": 26
+   },
+   "reference": {
+    "best": 5,
+    "feasible": 4763,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 8,
+    "choice": {
+     "a": 2,
+     "b": 2,
+     "c": 2,
+     "d": 0,
+     "e": 0,
+     "f": 2,
+     "g": 1,
+     "h": 1,
+     "i": 2,
+     "j": 0,
+     "k": 1,
+     "l": 2,
+     "m": 2,
+     "n": 2,
+     "o": 1,
+     "p": 1
+    },
+    "feasible": 1258,
+    "optimal": 1
+   },
+   "project": "C05",
+   "receipt": {
+    "largest_intermediate": 65536,
+    "seconds": 0.186,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 8,
+    "feasible": 1258,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 32,
+    "choice": {
+     "ab": 1,
+     "ak": 1,
+     "bb": 0,
+     "bk": 4,
+     "cb": 3,
+     "ck": 4,
+     "db": 3,
+     "dk": 2,
+     "eb": 2,
+     "ek": 1,
+     "fb": 4,
+     "fk": 1,
+     "gb": 4,
+     "gk": 4,
+     "hb": 4,
+     "hk": 4
+    },
+    "feasible": 65552,
+    "optimal": 1
+   },
+   "project": "C06",
+   "receipt": {
+    "largest_intermediate": 400,
+    "seconds": 2.994,
+    "sentences": 20
+   },
+   "reference": {
+    "best": 32,
+    "feasible": 65552,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 35,
+    "choice": {
+     "ab": 1,
+     "ak": 1,
+     "bb": 0,
+     "bk": 4,
+     "cb": 3,
+     "ck": 4,
+     "db": 3,
+     "dk": 2,
+     "eb": 4,
+     "ek": 2,
+     "fb": 4,
+     "fk": 3,
+     "gb": 3,
+     "gk": 3,
+     "hb": 1,
+     "hk": 1
+    },
+    "feasible": 928,
+    "optimal": 1
+   },
+   "project": "C06",
+   "receipt": {
+    "largest_intermediate": 8000,
+    "seconds": 1.136,
+    "sentences": 25
+   },
+   "reference": {
+    "best": 35,
+    "feasible": 928,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 434,
+    "choice": {
+     "ae": 0,
+     "al": 11,
+     "be": 1,
+     "bl": 9,
+     "ce": 0,
+     "cl": 11,
+     "de": 1,
+     "dl": 10,
+     "ee": 0,
+     "el": 11,
+     "fe": 2,
+     "fl": 10,
+     "ge": 0,
+     "gl": 11,
+     "he": 1,
+     "hl": 10
+    },
+    "feasible": 3816598,
+    "optimal": 4
+   },
+   "project": "C07",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.649,
+    "sentences": 55
+   },
+   "reference": {
+    "best": 434,
+    "feasible": 3816598,
+    "optimal": 4
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 425,
+    "choice": {
+     "ae": 0,
+     "al": 11,
+     "be": 1,
+     "bl": 9,
+     "ce": 0,
+     "cl": 11,
+     "de": 1,
+     "dl": 10,
+     "ee": 0,
+     "el": 11,
+     "fe": 1,
+     "fl": 9,
+     "ge": 0,
+     "gl": 11,
+     "he": 2,
+     "hl": 10
+    },
+    "feasible": 488991,
+    "optimal": 2
+   },
+   "project": "C07",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.457,
+    "sentences": 59
+   },
+   "reference": {
+    "best": 425,
+    "feasible": 488991,
+    "optimal": 2
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 41,
+    "choice": {
+     "a": 5,
+     "b": 3,
+     "c": 1,
+     "d": 7,
+     "e": 4,
+     "f": 6,
+     "g": 0,
+     "h": 0,
+     "i": 0,
+     "j": 0,
+     "k": 0,
+     "l": 1,
+     "m": 0,
+     "n": 0
+    },
+    "feasible": 16304,
+    "optimal": 1
+   },
+   "project": "C08",
+   "receipt": {
+    "largest_intermediate": 59049,
+    "seconds": 0.374,
+    "sentences": 69
+   },
+   "reference": {
+    "best": 41,
+    "feasible": 16304,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 58,
+    "choice": {
+     "a": 3,
+     "b": 0,
+     "c": 4,
+     "d": 1,
+     "e": 8,
+     "f": 6,
+     "g": 2,
+     "h": 0,
+     "i": 0,
+     "j": 0,
+     "k": 1,
+     "l": 2,
+     "m": 0,
+     "n": 0
+    },
+    "feasible": 2056,
+    "optimal": 2
+   },
+   "project": "C08",
+   "receipt": {
+    "largest_intermediate": 59049,
+    "seconds": 0.306,
+    "sentences": 73
+   },
+   "reference": {
+    "best": 58,
+    "feasible": 2056,
+    "optimal": 2
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 9,
+    "choice": {
+     "b0": -1,
+     "b1": 0,
+     "b2": 1,
+     "b3": 1,
+     "b4": 1,
+     "b5": 1,
+     "b6": 1,
+     "b7": 1,
+     "p0": -3,
+     "p1": -1,
+     "p2": 1,
+     "p3": 2,
+     "p4": 3,
+     "p5": 1,
+     "p6": -1,
+     "p7": -2,
+     "scale": 1
+    },
+    "feasible": 5014101,
+    "optimal": 1
+   },
+   "project": "D01",
+   "receipt": {
+    "largest_intermediate": 63,
+    "seconds": 0.255,
+    "sentences": 43
+   },
+   "reference": {
+    "best": 9,
+    "feasible": 5014101,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 19,
+    "choice": {
+     "b0": -1,
+     "b1": 0,
+     "b2": 1,
+     "b3": 1,
+     "b4": 1,
+     "b5": 1,
+     "b6": 1,
+     "b7": 1,
+     "p0": -3,
+     "p1": -1,
+     "p2": 1,
+     "p3": 2,
+     "p4": 2,
+     "p5": 0,
+     "p6": -1,
+     "p7": -2,
+     "scale": 1
+    },
+    "feasible": 121005,
+    "optimal": 1
+   },
+   "project": "D01",
+   "receipt": {
+    "largest_intermediate": 441,
+    "seconds": 0.204,
+    "sentences": 47
+   },
+   "reference": {
+    "best": 19,
+    "feasible": 121005,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 220,
+    "choice": {
+     "die": 4,
+     "f1": 3,
+     "f2": 2,
+     "f3": 2,
+     "f4": 2,
+     "f5": 2,
+     "f6": 3,
+     "f7": 2,
+     "f8": 2,
+     "w1": 4,
+     "w2": 7,
+     "w3": 5,
+     "w4": 7,
+     "w5": 7,
+     "w6": 4,
+     "w7": 7,
+     "w8": 6
+    },
+    "feasible": 12735,
+    "optimal": 2
+   },
+   "project": "D02",
+   "receipt": {
+    "largest_intermediate": 1200,
+    "seconds": 0.278,
+    "sentences": 42
+   },
+   "reference": {
+    "best": 220,
+    "feasible": 12735,
+    "optimal": 2
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 229,
+    "choice": {
+     "die": 6,
+     "f1": 3,
+     "f2": 2,
+     "f3": 2,
+     "f4": 2,
+     "f5": 3,
+     "f6": 2,
+     "f7": 2,
+     "f8": 2,
+     "w1": 4,
+     "w2": 7,
+     "w3": 5,
+     "w4": 7,
+     "w5": 5,
+     "w6": 6,
+     "w7": 7,
+     "w8": 6
+    },
+    "feasible": 1156,
+    "optimal": 4
+   },
+   "project": "D02",
+   "receipt": {
+    "largest_intermediate": 1200,
+    "seconds": 0.197,
+    "sentences": 46
+   },
+   "reference": {
+    "best": 229,
+    "feasible": 1156,
+    "optimal": 4
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 37,
+    "choice": {
+     "a1": 1,
+     "a2": 0,
+     "a3": 1,
+     "a4": 0,
+     "a5": 2,
+     "a6": 2,
+     "b1": 0,
+     "b2": 1,
+     "b3": 2,
+     "b4": 2,
+     "b5": 0,
+     "b6": 1,
+     "c1": 2,
+     "c2": 2,
+     "c3": 0,
+     "c4": 1,
+     "c5": 1,
+     "c6": 0
+    },
+    "feasible": 96,
+    "optimal": 1
+   },
+   "project": "D03",
+   "receipt": {
+    "largest_intermediate": 6561,
+    "seconds": 0.225,
+    "sentences": 33
+   },
+   "reference": {
+    "best": 37,
+    "feasible": 96,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 37,
+    "choice": {
+     "a1": 1,
+     "a2": 2,
+     "a3": 0,
+     "a4": 1,
+     "a5": 0,
+     "a6": 2,
+     "b1": 0,
+     "b2": 1,
+     "b3": 1,
+     "b4": 2,
+     "b5": 2,
+     "b6": 0,
+     "c1": 2,
+     "c2": 0,
+     "c3": 2,
+     "c4": 0,
+     "c5": 1,
+     "c6": 1
+    },
+    "feasible": 21,
+    "optimal": 1
+   },
+   "project": "D03",
+   "receipt": {
+    "largest_intermediate": 6561,
+    "seconds": 0.198,
+    "sentences": 36
+   },
+   "reference": {
+    "best": 37,
+    "feasible": 21,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 6,
+    "choice": {
+     "r1": 0,
+     "r2": 2,
+     "r3": 0,
+     "r4": 0,
+     "r5": 0,
+     "r6": 0,
+     "s1": 1,
+     "s2": 0,
+     "s3": 0,
+     "s4": 0,
+     "s5": 0,
+     "s6": 0,
+     "u1": 1,
+     "u2": 3,
+     "u3": 3,
+     "u4": 3,
+     "u5": 3,
+     "u6": 3,
+     "v1": 3,
+     "v2": 4,
+     "v3": 4,
+     "v4": 4,
+     "v5": 4,
+     "v6": 4
+    },
+    "feasible": 91908,
+    "optimal": 1
+   },
+   "project": "D04",
+   "receipt": {
+    "largest_intermediate": 500,
+    "seconds": 0.174,
+    "sentences": 26
+   },
+   "reference": {
+    "best": 6,
+    "feasible": 91908,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 12,
+    "choice": {
+     "r1": 2,
+     "r2": 0,
+     "r3": 0,
+     "r4": 0,
+     "r5": 0,
+     "r6": 0,
+     "s1": 2,
+     "s2": 2,
+     "s3": 2,
+     "s4": 0,
+     "s5": 0,
+     "s6": 2,
+     "u1": 2,
+     "u2": 4,
+     "u3": 1,
+     "u4": 1,
+     "u5": 1,
+     "u6": 3,
+     "v1": 3,
+     "v2": 0,
+     "v3": 2,
+     "v4": 2,
+     "v5": 2,
+     "v6": 4
+    },
+    "feasible": 2307,
+    "optimal": 1
+   },
+   "project": "D04",
+   "receipt": {
+    "largest_intermediate": 300,
+    "seconds": 0.127,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 12,
+    "feasible": 2307,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 77,
+    "choice": {
+     "a0": 4,
+     "a1": 6,
+     "a2": 4,
+     "a3": 5,
+     "a4": 4,
+     "a5": 7,
+     "a6": 7,
+     "a7": 2,
+     "b0": 3,
+     "b1": 6,
+     "b2": 4,
+     "b3": 5,
+     "b4": 3,
+     "b5": 7,
+     "b6": 6,
+     "b7": 2,
+     "c1": 0,
+     "c2": 1,
+     "c3": 1,
+     "c4": 1,
+     "c5": 1,
+     "c6": 1,
+     "c7": 1
+    },
+    "feasible": 8095336,
+    "optimal": 8
+   },
+   "project": "D05",
+   "receipt": {
+    "largest_intermediate": 4,
+    "seconds": 0.268,
+    "sentences": 32
+   },
+   "reference": {
+    "best": 77,
+    "feasible": 8095336,
+    "optimal": 8
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 56,
+    "choice": {
+     "a0": 5,
+     "a1": 6,
+     "a2": 4,
+     "a3": 1,
+     "a4": 5,
+     "a5": 7,
+     "a6": 6,
+     "a7": 2,
+     "b0": 2,
+     "b1": 6,
+     "b2": 4,
+     "b3": 1,
+     "b4": 3,
+     "b5": 7,
+     "b6": 7,
+     "b7": 2,
+     "c1": 0,
+     "c2": 1,
+     "c3": 1,
+     "c4": 0,
+     "c5": 1,
+     "c6": 1,
+     "c7": 1
+    },
+    "feasible": 608030,
+    "optimal": 12
+   },
+   "project": "D05",
+   "receipt": {
+    "largest_intermediate": 128,
+    "seconds": 0.294,
+    "sentences": 35
+   },
+   "reference": {
+    "best": 56,
+    "feasible": 608030,
+    "optimal": 12
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 6,
+    "choice": {
+     "f0": 2,
+     "f1": 3,
+     "f2": 1,
+     "f3": 0,
+     "g0": 0,
+     "g1": 1,
+     "g2": 1,
+     "g3": 0,
+     "x1": 2,
+     "x2": 1,
+     "x3": 3,
+     "x4": 0,
+     "x5": 2,
+     "x6": 1,
+     "x7": 1,
+     "y1": 0,
+     "y2": 2,
+     "y3": 1,
+     "y4": 1,
+     "y5": 3,
+     "y6": 0,
+     "y7": 0
+    },
+    "feasible": 6144,
+    "optimal": 1
+   },
+   "project": "D06",
+   "receipt": {
+    "largest_intermediate": 262144,
+    "seconds": 0.405,
+    "sentences": 30
+   },
+   "reference": {
+    "best": 6,
+    "feasible": 6144,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 8,
+    "choice": {
+     "f0": 3,
+     "f1": 0,
+     "f2": 1,
+     "f3": 2,
+     "g0": 0,
+     "g1": 2,
+     "g2": 1,
+     "g3": 0,
+     "x1": 3,
+     "x2": 0,
+     "x3": 3,
+     "x4": 0,
+     "x5": 3,
+     "x6": 2,
+     "x7": 1,
+     "y1": 0,
+     "y2": 3,
+     "y3": 0,
+     "y4": 0,
+     "y5": 3,
+     "y6": 0,
+     "y7": 0
+    },
+    "feasible": 24,
+    "optimal": 8
+   },
+   "project": "D06",
+   "receipt": {
+    "largest_intermediate": 262144,
+    "seconds": 0.307,
+    "sentences": 35
+   },
+   "reference": {
+    "best": 8,
+    "feasible": 24,
+    "optimal": 8
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 83,
+    "choice": {
+     "e1": 1,
+     "e2": 4,
+     "e3": 3,
+     "e4": 0,
+     "e5": 3,
+     "e6": 3,
+     "e7": 1,
+     "e8": 3,
+     "q1": 2,
+     "q2": 1,
+     "q3": 0,
+     "q4": 3,
+     "q5": 2,
+     "q6": 0,
+     "q7": 1,
+     "q8": 0,
+     "r1": 2,
+     "r2": 1,
+     "r3": 2,
+     "r4": 3,
+     "r5": 1,
+     "r6": 1,
+     "r7": 3,
+     "r8": 1
+    },
+    "feasible": 1413054,
+    "optimal": 3
+   },
+   "project": "D07",
+   "receipt": {
+    "largest_intermediate": 480,
+    "seconds": 0.196,
+    "sentences": 40
+   },
+   "reference": {
+    "best": 83,
+    "feasible": 1413054,
+    "optimal": 3
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 82,
+    "choice": {
+     "e1": 3,
+     "e2": 2,
+     "e3": 2,
+     "e4": 3,
+     "e5": 3,
+     "e6": 1,
+     "e7": 2,
+     "e8": 2,
+     "q1": 0,
+     "q2": 1,
+     "q3": 1,
+     "q4": 1,
+     "q5": 0,
+     "q6": 0,
+     "q7": 0,
+     "q8": 0,
+     "r1": 1,
+     "r2": 2,
+     "r3": 1,
+     "r4": 2,
+     "r5": 1,
+     "r6": 2,
+     "r7": 2,
+     "r8": 1
+    },
+    "feasible": 417152,
+    "optimal": 1
+   },
+   "project": "D07",
+   "receipt": {
+    "largest_intermediate": 480,
+    "seconds": 0.184,
+    "sentences": 44
+   },
+   "reference": {
+    "best": 82,
+    "feasible": 417152,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 13,
+    "choice": {
+     "y1": 1,
+     "y10": 3,
+     "y11": 1,
+     "y12": 2,
+     "y2": 3,
+     "y3": 1,
+     "y4": 0,
+     "y5": 2,
+     "y6": 2,
+     "y7": 4,
+     "y8": 0,
+     "y9": 1
+    },
+    "feasible": 120,
+    "optimal": 1
+   },
+   "project": "D08",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.453,
+    "sentences": 57
+   },
+   "reference": {
+    "best": 13,
+    "feasible": 120,
+    "optimal": 1
+   },
+   "stage": "initial",
+   "status": "correct"
+  },
+  {
+   "answer": {
+    "best": 57,
+    "choice": {
+     "y1": 2,
+     "y10": 0,
+     "y11": 2,
+     "y12": 4,
+     "y2": 4,
+     "y3": 3,
+     "y4": 2,
+     "y5": 4,
+     "y6": 4,
+     "y7": 1,
+     "y8": 2,
+     "y9": 3
+    },
+    "feasible": 15,
+    "optimal": 1
+   },
+   "project": "D08",
+   "receipt": {
+    "largest_intermediate": 78125,
+    "seconds": 0.513,
+    "sentences": 60
+   },
+   "reference": {
+    "best": 57,
+    "feasible": 15,
+    "optimal": 1
+   },
+   "stage": "change",
+   "status": "correct"
+  }
+ ],
+ "summary": {
+  "abstained": 0,
+  "correct": 60,
+  "machine": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "projects": 30,
+  "projects_complete": 30,
+  "python": "3.13.18",
+  "seconds": 35.4,
+  "stages": 60,
+  "wrong": 0
+ }
+}

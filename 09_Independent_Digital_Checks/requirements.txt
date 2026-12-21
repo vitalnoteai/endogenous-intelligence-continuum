@@ -1,0 +1,3 @@
+-r ../07_Workspace/requirements-research.txt
+ortools==9.15.6755
+opt_einsum==3.4.0
