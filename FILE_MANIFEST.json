@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4019,
+  "file_count": 4020,
   "files": [
     {
       "path": ".gitattributes",
@@ -19977,6 +19977,11 @@
       "path": "08_External_Replication/templates/WITNESSED_RUN.md",
       "sha256": "2d0071e6a572dc59f0485b227b8a3cb2ea1fa0cc3e1a8299220f1ee382355f6c",
       "bytes": 1706
+    },
+    {
+      "path": "09_Independent_Digital_Checks/P_STATUS.md",
+      "sha256": "635646778cbcb3878451e45c51827c8f206a2db3792b3b0ca1ff7a61f3277d2f",
+      "bytes": 5151
     },
     {
       "path": "09_Independent_Digital_Checks/README.md",
