@@ -110,6 +110,10 @@ class Controller:
             plan = self._think(tuple(readings), deepcopy(brief))
             return plan, self.steps, {k: v for k in NOTES if (v := getattr(self, k)) != before[k]} | dict(regulator=self.regulator)
 
+    def failed(self, tries):
+        """How many repairs in a row did not work, when someone else makes the moves and looks at what came of them."""
+        self._tries = tries
+
     def adopt(self, changes):
         """Take over what `propose` would have changed, once whoever decides has gone on from there."""
         for k in changes.keys() & {*NOTES, "regulator"}:

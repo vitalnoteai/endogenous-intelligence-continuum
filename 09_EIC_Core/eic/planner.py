@@ -23,7 +23,6 @@ from . import permissions, reserve
 from .act import RANGE_Z, label
 from .compiler import NONE
 from .contracts import Plan, Reading
-from .reasoner import INFORMS
 
 ROOM = 12          # rivals played out at effort 1: each adds a forecast for every pair of moves
 SAMPLES = 64       # imagined signal readings per rival at effort 1
@@ -76,9 +75,6 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
         options = [m for m in options if m[0] != "act" or m[1] not in plans.staged and plans.again(_key(m), readings)
                    and plans.grounds(_key(m)) == dict(P007=reserve.TRUE, P018=reserve.TRUE)]
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
-    if slight and not shown and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
-        # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
-        scores = {m: s for m, s in scores.items() if m[0] != "wait" and s.bits >= INFORMS}
     if other and own:      # an unproven answer may raise a doubt but not carry an action
         still = game.score(_key(WAITING_MOVE), game.own)
         for m in [m for m in scores if m[0] == "act"]:

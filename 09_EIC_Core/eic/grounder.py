@@ -161,7 +161,7 @@ def _shown(roles, brief, stake, practice):
 
 
 def _score(ontology, brief, stake, series, acts, practice):
-    """Signal -> {class or None: probability}."""
+    """Signal -> {class or None: probability}, and which roles go together: [(probability, {signal: ((class, share), ...)})]."""
     expected = {role: ways for role, ways in behaviours(ontology).items() if ways}
     options = {}
     for role, ways in expected.items():
@@ -176,14 +176,16 @@ def _score(ontology, brief, stake, series, acts, practice):
         counts.append(chance)
     names, rows = list(series), list(series.values())
     pairs = _pairs(rows, [_trace(np.flatnonzero(~np.isnan(x)), x[~np.isnan(x)], len(x)) for x in rows])
-    found = courses.weigh(rows, [t + 1 for t in acts if BASE <= t < len(rows[0]) - 1], list(options), counts, pairs)
-    table = {}
-    for name, chances in zip(names, found):
-        table[name] = {}
-        for roles, chance in zip(options.values(), chances):
-            share = [1 - shown[r][0] for r in roles]
-            table[name].update({r: float(chance * k / sum(share)) for r, k in zip(roles, share)})
-    return table, expected
+    found, whole = courses.weigh(rows, [t + 1 for t in acts if BASE <= t < len(rows[0]) - 1], list(options), counts, pairs)
+    shares = []                                          # of each option among the roles that look alike in it
+    for roles in options.values():
+        seen = [1 - shown[r][0] for r in roles]
+        shares.append({r: k / sum(seen) for r, k in zip(roles, seen)})
+    table = {name: {r: float(chance * k) for share, chance in zip(shares, chances) for r, k in share.items()}
+             for name, chances in zip(names, found)}
+    together = tuple((chance, {name: tuple((r, float(k)) for r, k in shares[o].items() if r is not None) for name, o in zip(names, chosen)})
+                     for chance, chosen in whole)
+    return table, expected, together
 
 
 def _pick(chances, settings, happened):
@@ -286,25 +288,25 @@ def _ground(ontology, brief, stake, readings, settings, practice):
     usable = {n: s for n, s in series.items() if n not in bad and len(s[1]) >= BASE + 2}
     roles = {n: Role(None, 0.0) for n in names}
     if not usable:
-        return roles, {}, {}, {}, ()
+        return roles, {}, {}, {}, (), ()
     size, acts = readings[-1].tick + 1, _acts(brief, readings)
     effects = _own_effects(usable, acts)
     traces = {n: _trace(*s, size, effects[n]) for n, s in usable.items()}
     largest = max((abs(t.peak) for t in traces.values() if not t.from_zero), default=0.0)
     for t in traces.values():
         t.moved = t.moved and (t.from_zero or abs(t.peak) >= min(MINOR * largest, SMALL))
-    table, expected = _score(ontology, brief, stake, {n: _by_tick(*s, size) for n, s in usable.items()}, acts, practice)
+    table, expected, together = _score(ontology, brief, stake, {n: _by_tick(*s, size) for n, s in usable.items()}, acts, practice)
     happened, unfit = any(t.moved for t in traces.values()), []
     for name, chances in table.items():
         roles[name], strange = _pick(chances, settings, happened)
         if strange:
             unfit.append(name)
-    return roles, traces, table, expected, tuple(unfit)
+    return roles, traces, table, expected, tuple(unfit), together
 
 
 def ground(ontology, brief, stake, readings, settings, practice=()):
     readings = tuple(readings)
-    roles, traces, table, expected, unfit = _ground(ontology, brief, stake, readings, settings, practice)
+    roles, traces, table, expected, unfit, together = _ground(ontology, brief, stake, readings, settings, practice)
     tied = []
     if any(t.moved for t in traces.values()):
         for name, role in roles.items():
@@ -313,4 +315,4 @@ def ground(ontology, brief, stake, readings, settings, practice=()):
                     tied.append((role.ranked[0][0], role.ranked[1][0], traces[name].moved and traces[name].peak < 0))
     earlier = _ground(ontology, brief, stake, readings[:-LOOK_BACK], settings, practice)[0]
     return Grounding(roles, _hidden(roles, traces), _changed(earlier, roles, traces), unfit,
-                     _push(brief, stake, readings, expected, tied) if tied else None)
+                     _push(brief, stake, readings, expected, tied) if tied else None, together)
