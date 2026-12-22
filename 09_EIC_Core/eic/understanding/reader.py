@@ -46,6 +46,8 @@ DUE = [re.compile(p, re.I) for p in (
 HARD = re.compile(r"\b(must not|mustn't|must|never|has to|have to|cannot|can't be|may not|not allowed|no more than|at most|at least|nobody|no one|not? (?:be )?(?:more|less|longer) than|"
                   r"(?:under|below|within) (?=[\d$€£])|without|nothing but|respects?|even (?:when|if)|with no|and no|stay(?:s)? (?:above|below|under|within)|don't|do not|no longer than)\b", re.I)
 SOFT = re.compile(r"\b(ideally|preferably|if possible|try to|prefer|would be nice|rather not|avoid)\b", re.I)
+NOW = re.compile(r"\b(?:currently|at the moment|right now|so far|these days|nowadays|today)\b|\b(?:we|i|they) (?:now|still|always|usually) \w+", re.I)
+TRIED = re.compile(r"\b(?:we|i|they)(?:'ve| have)? (?:already |once )?tried (?!to\b)([^.;!?]+?)(?=,? (?:but|and|which)\b|[.;!?]|$)", re.I)
 REASON = re.compile(r"(?:,\s*|\s)(?:because|so that|in order to|since(?! (?:yesterday|last|then|\d))|given that|so (?=(?:i|we|they|he|she|it|people|you|villages|[a-z]+s) [a-z' ]*?(?:can|don't|do not|will|won't|could|know|knows)\b)|as (?=(?:i|we|they|it|he|she)\b))\s*([^.;!?]+)", re.I)
 NEED = re.compile(r"\b(?:i|we) (?:need|want|have) (?:to|it (?:to|for)|this (?:to|for))\s+([^.;!?]+)", re.I)
 TOO = re.compile(r"\b(?:is|are|it's|takes|runs?) (?:way |far |much )?too [^.;!?]+", re.I)
@@ -328,11 +330,18 @@ class Grammar:
                 d = day(m[1], today)
                 out.append(Found("deadline", d.isoformat() if d else dict(other=m[1]), STATED, "a time in the words", m[0].strip()))
                 break
+        for s in parts:
+            if (m := NOW.search(s)) and act(s) == "inform":
+                out.append(Found("now", s.strip(" .!"), STATED, "how it is done now", m[0]))
+            if (m := TRIED.search(s)):
+                out.append(Found("tried", [dict(text=(m[1] or s).strip(" .,!"))], STATED, "what was tried", m[0]))
         rules = []
         for s in parts:
             for c in re.split(r"(?<=[a-z]),? (?:but|and) (?=(?:it |the |they |this |that )?(?:must|never|has to|cannot|don't|do not|no))|, (?=(?:but|and|even)\b)|; ", s):
                 bare = REASON.sub("", " " + c).strip()
                 hard, soft = HARD.search(bare), SOFT.search(bare)
+                if hard and hard[1].lower() in ("nobody", "no one") and act(s) == "inform" and not re.search(r"\b(?:may|can|should|must|is allowed)\b", bare[hard.end():], re.I):
+                    hard = None                              # "nobody answers" tells how it is and forbids nothing
                 if (hard or soft) and act(s) not in ("explore", "inform", "approve", "correct") or hard and hard[1].lower() in ("must", "must not", "never", "nobody", "has to", "cannot", "may not"):
                     if act(c) == "ask" and hard and hard[1].lower() in ("have to", "has to", "must"):
                         continue

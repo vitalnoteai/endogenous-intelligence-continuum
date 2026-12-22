@@ -1,12 +1,14 @@
 """Writes UNDERSTANDING_MATRIX.csv: every requirement of Cody's understanding design, where it lives and how it is verified.
 
-Sources: A = the adaptive understanding design, B = its integration across all 13 stages, C = language learned from events
-(all December 22, 2026). States: built = a test covers it, which is no proof that it helps; partial; planned = nothing does it.
+Sources: A = the adaptive understanding design, B = its integration across all 13 stages, C = language learned from events,
+D = the EIC architecture (EIC-Architecture.pdf), with the page after the letter and the step in the text (all December 22, 2026).
+Where they differ, D counts. States: built = a test covers it, which is no proof that it helps; partial; planned = nothing does it.
 "Helps" is only shown by `check`, on cases neither author wrote. Two were run, see UNDERSTANDING.md.
 """
 import csv
 from pathlib import Path
 
+X = "test_architecture"
 U, L, T, S, V, W = "test_understanding", "test_language", "test_training", "test_setup", "test_situation", "test_settings_work"
 b, p, n = "built", "partial", "planned"
 ME, BUILD, BOTH = "understanding", "build thread", "both"
@@ -39,7 +41,7 @@ ROWS = [
  ("A6", "10", "Whether another way would serve the purpose better", BOTH, p, "models:route", (W, "test_a_reason_that_is_trouble_names_another_route"), SEALED, "Named when the reason is trouble. EIC does not know whether it is better, so the user decides"),
  ("A7", "01 12", "Submit normally, with an expandable Understanding panel", ME, b, "../07_Workspace/live/ask.js:draw", ("../07_Workspace/tests/test_understanding_api.py", "test_a_request_is_understood_corrected_rehearsed_and_learned_from"), "Use by Cody", ""),
  ("A7", "02 12", "Every reading can be corrected", ME, b, "mind:Mind.correct", (U, "test_the_users_word_stands_over_a_reading_and_teaches_it"), "", ""),
- ("A7", "02", "A question only when the answer could change something", ME, b, "mind:Mind.question", (U, "test_it_asks_only_when_the_answer_could_change_the_result"), OUT, "Rests on starting values, so it asks the wrong thing at times"),
+ ("A7", "02", "A question only when the likely answers lead to results that do not fit each other", ME, b, "mind:Mind.question", (U, "test_it_asks_only_when_the_answer_could_change_the_result"), OUT, "Rests on starting values, so it asks the wrong thing at times"),
  ("A8", "02 13", "User, reality and application models are compared and revised", ME, b, "models:challenges", (W, "test_reality_speaks_against_an_assumption_and_weakens_it"), OP, "A challenge weakens a guess and is only shown beside the user's word"),
  ("B1", "01 to 13", "One representation every mechanism reads, adds to and revises", ME, b, "shared:Picture", (U, "test_a_stage_can_see_what_changed_since_it_looked"), "", "The contract. Stages join one by one below"),
  ("B1", "02", "Settings, reading and panel are only interfaces to it", ME, b, "../07_Workspace/bridge/understanding.py:mind", ("../07_Workspace/tests/test_understanding_api.py", "test_settings_hold_for_every_request_and_are_refused_when_they_do_not_fit"), "", ""),
@@ -70,6 +72,25 @@ ROWS = [
  ("C7", "11", "Final test with every connection blocked", ME, b, "training:final", (T, "test_what_is_learned_holds_on_systems_never_seen_and_untrained_it_does_not"), "outside language, never seen", ""),
  ("C8", "02", "Learned meanings read real requests", BOTH, n, "", None, OUT, "The hypertraining thread reports words for household steps learned from ALFRED. They are not joined to the reading of requests"),
  ("C9", "02 04", "Who does what to whom, from word order", ME, b, "clauses:roles", (W, "test_the_order_of_words_says_who_acts"), "outside language, never seen", "By rules and in English. 19 of 20 new sentences by the engineer, which is no evidence"),
+ ("D4", "01 to 13", "The 28 dimensions, each looked at when the request touches it", ME, b, "chart:inspect", (X, "test_only_what_the_request_touches_is_looked_at"), "", "Every setting has its place in one of them. A dimension that no word points to is shown as not touched"),
+ ("D4", "02", "Asks only when likely readings lead to results that do not fit each other", ME, b, "application:Rehearsal.split", (X, "test_it_carries_on_when_one_result_serves_both_readings"), "", "Replaces the older rule that weighed any gain. On the engineer's own requests it still asks in more than half"),
+ ("D4", "02 13", "A change reopens only what it touches, and finished work stays", ME, p, "mind:Mind._reopen", (X, "test_a_change_reopens_only_what_it_touches"), "", "For the understanding, a rehearsed draft and a design. Not yet for the single tasks of a request"),
+ ("D11", "01", "01, 03 The original words and a history of revisions are kept", ME, b, "mind:Mind.hear", (U, "test_a_message_is_enough_and_its_words_stay_exact"), "", ""),
+ ("D11", "01", "02, 05 New case or an open one, with its context", ME, b, "situation:follows", (W, "test_a_few_words_change_what_they_name"), "", "Goes by the last request, or the one that is open on the page. It does not look for an older one"),
+ ("D11", "01 12", "04 Whether access to the case is allowed", "results into use thread", p, "", None, "", "One sign-in for the whole workspace is being built there"),
+ ("D11", "01 CA", "06 A word pauses, stops or takes up work, or takes a permission back", ME, p, "tasks:halt", (X, "test_stopped_work_does_not_start_and_keeps_what_was_made"), "", "Ends the permissions and starts nothing new. A design run that is already going finishes its time"),
+ ("D11", "01", "07 The user's instructions are told apart from other text", ME, b, "reader:own_words", (W, "test_words_quoted_from_someone_else_are_no_order"), "", "Quotes and forwarded lines. Attached files are read by eic/intake"),
+ ("D11", "01", "08 Speech, images and video join the text", BUILD, n, "", None, "", "Text and files only"),
+ ("D11", "01", "09, 10 A changed goal or permission retires what rested on it", ME, b, "work:standing", (U, "test_a_correction_changes_the_open_request"), "", ""),
+ ("D12", "02", "01 to 03 Objective, user, horizon, consequence, hard limits apart from preferences and assumptions", ME, p, "reader:Grammar", (U, "test_reason_receiver_date_and_rules_come_with_the_words_they_rest_on"), "", "What is only implied is often missed"),
+ ("D12", "02", "04 A conflict in the goals is put before the owner", ME, b, "mind:Mind._clashes", (U, "test_what_is_forbidden_holds_for_every_request"), "", "Conflicts between answers. Two goals in free words that cannot both hold are not found"),
+ ("D12", "02", "05 The request is split into connected tasks with what they share", ME, p, "tasks:split", (X, "test_a_request_is_split_into_connected_tasks"), "", "From the orders in the words. A task that nobody names is not found, and the stages do not work through them yet"),
+ ("D12", "02", "06 What the finished work must do", ME, b, "application:Rehearsal.parts", (U, "test_each_setting_that_shapes_the_result_does"), "", ""),
+ ("D12", "02", "07 Only an essential choice is asked, and the work is kept", ME, b, "mind:Mind.question", (X, "test_it_names_the_readings_that_do_not_fit"), "", ""),
+ ("D12", "02", "08 Time, tools, budget and when to stop", ME, p, "work:begin", (S, "test_the_working_time_is_what_the_owner_set"), "", "Working time and deadline steer EIC's own work. Money and tools are only asked of the result"),
+ ("D12", "02", "09 How it is done now, and what would improve it", ME, p, "reader:Grammar", (X, "test_how_it_is_now_is_read_and_forbids_nothing"), "", "Reads what is said about now and what was tried. What would improve it is left to stage 05"),
+ ("D12", "02 12", "10 Form, authority and prohibited effects", ME, b, "shared:AUTHORITY", (U, "test_only_the_user_can_give_permission"), "", ""),
+ ("D35", "02 13", "Predicts the next correction, and is tried on the same words with another purpose", BOTH, n, "", None, "", "Belongs with the learned reader of the hypertraining thread"),
 ]
 
 

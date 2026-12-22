@@ -39,7 +39,7 @@ class Desk:
         """The settings that are open, the ones worth the most first."""
         picture, _, rehearsal = self._now()
         held, out = picture.held(), []
-        for saves, id in rehearsal.worth_asking():
+        for saves, id, _ in rehearsal.worth_asking():
             e = held.get(id)
             if e and e.how not in (IMPLIED, FOUND) or saves <= EVEN:
                 continue

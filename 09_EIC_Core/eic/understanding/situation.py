@@ -28,7 +28,7 @@ KINDS = dict(
               substance=(("food", "drug", "chemical", "fabric", "building_material"), ()), theory=(("theory", "hypothesis"), ())),
     use=dict(decide=((), ("decide", "choose", "determine")), convince=((), ("persuade", "convince", "prove", "confirm")), publish=(("journal", "periodical"), ("publish",)),
              build=((), ("build", "construct")), give=((), ("give", "hand")), know=((), ("understand", "learn", "know"))),
-    proof=dict(sources=(("source", "citation", "reference"), ("cite",)), repeat=((), ("reproduce", "repeat", "duplicate")), tested=((), ())),
+    proof=dict(sources=(("source", "citation", "reference"), ("cite",)), repeat=((), ("reproduce", "duplicate", "replicate")), tested=((), ())),
     level=dict(new=(("child", "novice", "unskilled_person", "relative", "ancestor", "consumer", "patient", "neighbor", "dweller"), ()),
                some=(("educatee", "skilled_worker", "worker", "enthusiast", "employee", "organization"), ()),
                expert=(("professional", "expert", "scholar", "technologist", "scientist", "critic"), ())),

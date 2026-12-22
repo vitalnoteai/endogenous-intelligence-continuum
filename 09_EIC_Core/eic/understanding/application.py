@@ -4,7 +4,8 @@ The rehearsal follows nine steps, from the user receiving the result to whether 
 something may be needed of the result. Whether it is needed depends on settings that are often uncertain, so every need
 has a chance and a cost of being missed. Three things follow from the same numbers:
 - the result gets a part when leaving it out costs more, on average, than putting it in;
-- a question is worth asking only when the answer could change that choice, and how much it could change it says how much;
+- a question is asked only when the likely answers lead to results that do not fit each other. Where one result serves them all,
+  EIC carries on;
 - the steps where most is still at risk are the ones to go back to.
 
 The needs, their costs and the starting chances are the engineer's, listed in `NEEDS` and `USUAL` with their reasons.
@@ -113,6 +114,8 @@ CROWD = 0.6                       # how much dearer each part gets with every pa
 NAMED = 1.5                       # how much more an event counts that the user names: people name what has already cost them something
 ASK = dict(level="level", use="use", operator="operator", worst="worst", proof="proof", lasts="lasts", receiver="receiver", access="access", tools="fits",
            language="language")
+
+LIKELY = 0.2                      # an answer less likely than this is not planned for when EIC asks itself whether two readings part
 
 
 def suits(picture, serious=0.0):
@@ -234,7 +237,7 @@ class Rehearsal:
 
     def _asked(self, need):
         """Whether the user's own direct word makes this part matter more than it usually does."""
-        return any((e := self.picture.best(s)) and e.how == DIRECT and e.value != UNSURE and self._cost(need) > self._cost(need, plain={s}) for s in need.on if s in USUAL)
+        return any((e := self.picture.best(s)) and (e.how == DIRECT or s == "language" and e.how == STATED) and e.value != UNSURE and self._cost(need) > self._cost(need, plain={s}) for s in need.on if s in USUAL)
 
     def _told(self, c, n):
         return dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n), known=self._because(n) != GUESS)
@@ -260,19 +263,62 @@ class Rehearsal:
         """What a mistake is expected to cost beyond the usual, 0 to 1."""
         return max(0.0, sum(HARM[v] * (p - USUAL["worst"][v]) for v, p in self.chances["worst"].items()))
 
+    def _readings(self, setting):
+        """The answers to a setting that are likely enough to plan for: (chance, settings known, how far it is put to work)."""
+        if setting == "form":
+            return [(MAYBE, {}, STILL), (1 - MAYBE, {}, 1.0)] if self.open_form else []
+        if setting == "events":                              # one question covers them all, so they come true together or not at all
+            doubtful = {s: p[True] for s, p in self.chances.items() if s.startswith("event:") and LIKELY <= p[True] <= 1 - LIKELY}
+            some = sum(doubtful.values()) / max(1, len(doubtful))
+            return [(some, dict.fromkeys(doubtful, True), None), (1 - some, dict.fromkeys(doubtful, False), None)] if doubtful else []
+        return [(p, {setting: v}, None) for v, p in self.chances.get(setting, {}).items() if p >= LIKELY]
+
+    def _chosen(self, known, works):
+        """The parts the result would get if this were known, and what leaving out each part would then cost."""
+        costs = {n.id: 0.0 if self.free and n.signs and re.search(n.signs, self.free, re.I) else self._cost(n, known, works) for n in self.needs}
+        less = {min(pair, key=lambda x: costs[x]) for pair in EITHER}
+        kept = []
+        for n in sorted((n for n in self.needs if n.id not in less), key=lambda n: self._price(n) - costs[n.id]):
+            if costs[n.id] > self._price(n) * (1 + self.crowd * len(kept)):
+                kept.append(n.id)
+        return frozenset(kept), costs
+
+    def _loss(self, parts, costs):
+        """What a result with these parts costs where these costs hold: what is missing, and the attention the parts take."""
+        prices = sorted((self._price(n) for n in self.needs if n.id in parts), reverse=True)
+        return sum(c for id, c in costs.items() if id not in parts) + sum(p * (1 + self.crowd * i) for i, p in enumerate(prices))
+
+    def split(self, setting):
+        """How far the likely readings of an open setting pull the result apart: (what the best single result loses where it fits
+        worst, what an answer would save on average). Near 0 when one result serves every reading, so there is nothing to ask."""
+        readings = self._readings(setting)
+        if len(readings) < 2:
+            return 0.0, 0.0
+        made = [(p, *self._chosen(known, works)) for p, known, works in readings]
+        every = frozenset().union(*(s for _, s, _ in made))
+        single = {s for _, s, _ in made} | ({every} if not any(set(pair) <= every for pair in EITHER) else set())      # a text cannot be both plain and technical
+        regrets = {s: [self._loss(s, costs) - self._loss(own, costs) for _, own, costs in made] for s in single}
+        whole = sum(p for p, _, _ in made)
+        worst = min(max(r) for r in regrets.values())
+        saves = min(sum(p * x for (p, _, _), x in zip(made, r)) / whole for r in regrets.values())
+        return max(0.0, worst), max(0.0, saves)
+
+    def apart(self, setting, entries):
+        """How far readings that disagree pull the result apart: 0 when one result serves them all."""
+        values = {e.value for e in entries if isinstance(e.value, str) and e.value in self.chances.get(setting, {})}
+        made = [self._chosen({setting: v}, None) for v in sorted(values)]
+        if len(made) < len({str(e.value) for e in entries}):
+            return 1.0                                       # one of them is not in the tables, so nothing says that they fit
+        return min((max(self._loss(s, c) - self._loss(own, c) for own, c in made) for s, _ in made), default=0.0)
+
     def worth_asking(self):
-        """What knowing each setting would save on average, dearest first. 0 when no answer would change the result."""
-        out = {}
-        for need in self.needs:
-            now = min(self._cost(need), self._price(need))
-            for s in need.on:
-                then = sum(p * min(self._cost(need, {s: v}), self._price(need)) for v, p in self.chances[s].items())
-                id = "events" if s.startswith("event:") else ASK[s]
-                out[id] = out.get(id, 0) + max(0.0, now - then)
-            if need.runs and self.open_form:
-                then = sum(p * min(self._cost(need, works=w), self._price(need)) for w, p in ((STILL, MAYBE), (1.0, 1 - MAYBE)))
-                out["form"] = out.get("form", 0) + max(0.0, now - then)
-        return sorted(((round(x, 3), id) for id, x in out.items() if x > 1e-6), reverse=True)
+        """The open settings whose likely answers lead to results that do not fit each other: (saved on average, setting, lost at worst)."""
+        out = []
+        for id in {*(ASK[s] for s in self.chances if not s.startswith("event:")), "events", "form"}:
+            worst, saves = self.split(next((k for k, v in ASK.items() if v == id), id))
+            if worst > 1e-6:
+                out.append((round(saves, 3), id, round(worst, 3)))
+        return sorted(out, reverse=True)
 
     def run(self, has=None):
         """The nine steps with what is still at risk in each. has: the ids of the needs the result meets; None for all it should."""
