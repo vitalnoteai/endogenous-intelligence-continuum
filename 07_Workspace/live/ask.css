@@ -63,6 +63,10 @@ body.ask { --control: color-mix(in srgb, var(--fg) 48%, var(--bg)); color-scheme
 .group summary { cursor: pointer; padding: 9px 0; }
 .item { display: flex; gap: 8px; margin-bottom: 8px; }
 .item select { width: auto; max-width: 45%; }
+.chart { margin: 0; padding: 0; list-style: none; }
+.chart li { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--edge); }
+.chart b { font-weight: 500; font-size: 14px; }
+.chart small { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; }
 .chips li { display: flex; align-items: center; gap: 6px; border: 1px solid var(--edge); border-radius: 20px; padding: 3px 5px 3px 13px; font-size: 14px; }
 .ask .chips button { min-height: 28px; min-width: 28px; padding: 4px; }

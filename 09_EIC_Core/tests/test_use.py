@@ -498,10 +498,13 @@ class Traced(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertTrue(rows)
         for r in rows:
-            path, name = r["code"].split(":")
-            self.assertIn(f"def {name.split('.')[-1]}(", (root / path).read_text(encoding="utf-8"))
-            path, names = r["test"].split("::")
-            for name in names.split("; "):
+            path = None
+            for code in r["code"].split("; "):
+                path, name = code.split(":")
+                self.assertIn(f"def {name.split('.')[-1]}(", (root / path).read_text(encoding="utf-8"))
+            path = None
+            for name in r["test"].split("; "):
+                path, name = name.split("::") if "::" in name else (path, name)      # a name alone is in the file named before it
                 self.assertIn(f"def {name}(", (root / path).read_text(encoding="utf-8"))
             self.assertTrue(r["limitation"] and None not in r)
 

@@ -19,7 +19,8 @@ shown for most of them. Two tests by outside writers have been run, see "Outside
    (`store.py`, `experience.py`, `reality.py`).
 4. **Rehearsed.** The result is followed from arriving to serving its purpose. A part is added when leaving it out
    would cost more than putting it in (`application.py`).
-5. **Asked, rarely.** One question, when its answer would save more than it costs the user to give.
+5. **Asked, rarely.** One question, only when the likely answers lead to results that do not fit each other. Where one result
+   serves every likely reading, EIC carries on and shows its guess. Who sets "also about smaller things" is asked more.
 6. **Worked on.** For a system in EIC's format, the request steers the design, and a design that fails in the use the
    user described is made to stand it or shown to be impossible (`work.py`).
 7. **Learned from.** The user is the one who sees reality. EIC asks what happened when the result was used, and keeps what
@@ -95,6 +96,25 @@ What the second test found wrong, and what was changed after it. None of it has 
 - **About 9 parts named where about 3 are right.** Every part takes attention from the others, so each next one has to be
   worth more (`CROWD`). What the user asked for directly is never crowded out, and what was left out is shown.
 - **Most facts are missed.** Not solved. The learned reader is being made in the hypertraining work.
+
+## The architecture of 22 December 2026, stages 01 and 02
+
+`EIC-Architecture.pdf` is the design now. What it changed here:
+
+- **The living chart** (`chart.py`). Its 28 dimensions are places to look, each with the settings that hold it. A dimension is
+  known, guessed, open or not touched by the request. A guess is never shown as known. The sides of reality, such as legal or
+  biological, stay as what EIC notices around a request.
+- **When EIC asks** (`Rehearsal.split`). For each open setting it works out the result every likely answer would lead to, and
+  whether one result can serve them all. It asks when even the best single result loses more than `PART` (0.2) under a
+  likely answer, and the answer is worth the trouble of giving it. Likely means a chance of 0.2 or more (`LIKELY`).
+- **Connected tasks** (`tasks.py`). The orders in a message become tasks, with which one needs which, and what they share.
+- **Stop, pause, go on.** Said alone, these words do that. They end every permission for a live system and keep what was made.
+  Words can also take a permission back. They can never give one.
+- **A change reopens only what it touches.** EIC says which parts a change added or took out. A rehearsed draft counts no longer
+  when what it was held against has changed.
+
+Both numbers above are supplied, not learned. On the engineer's own requests, which are no evidence, the new rule asked in 17 of
+24 and 14 of 20 cases, and one answer moved the choice of parts from 0.52 to 0.56 and from 0.47 to 0.48.
 
 ## What the settings do
 

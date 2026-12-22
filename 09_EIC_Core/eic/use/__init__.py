@@ -339,15 +339,17 @@ class Use:
         log = Log(case, [f.name for f in feeds])
         return Attending(Coordinator(case, log, self.outside, Rules(), [], self.who), feeds)
 
-    def _look(self, id, lost=LOST):
+    def _look(self, id):
         """One look at what is owed for a case, and what it teaches. Returns when to look again if nobody says anything."""
         case = self.record.open(id)
         for d in self.duties.open(case):
             made = d["operation"] and self.outside.row(d["operation"])
-            if not d["entity"].startswith("result:") or made and made["phase"] != UNCLEAR:
+            if not d["entity"].startswith("result:") or made and made["phase"] not in (UNCLEAR, READY):
                 continue
-            old = (self.now() - instant(d["opens"])).total_seconds() >= lost          # another process may be sending it at this moment
-            if old and (not made or self.outside.settle(case, d["operation"]) == READY):
+            old = (self.now() - instant(d["opens"])).total_seconds() > LOST          # another process may be sending it at this moment
+            if made and (old or case.state != "open"):                               # stopped work is accounted for at once
+                made = dict(phase=self.outside.settle(case, d["operation"]))
+            if old and (not made or made["phase"] == READY):
                 self._never(case, d["id"], d["operation"], d["entity"][7:])
         one = self._attending(id)
         one.turn()
@@ -480,7 +482,7 @@ class Use:
     def _pause(self, w, state="paused"):
         """Paused, stopped or open again. What is owed for what went out stays owed."""
         self.record.open(w.case).set(state)
-        self._look(w.case, 0)                                        # nothing more goes out, and what was already sent is accounted for now
+        self._look(w.case)                                           # nothing more goes out, and what was already sent is accounted for now
         return self._state(w)
 
     def _forget(self, w, what):

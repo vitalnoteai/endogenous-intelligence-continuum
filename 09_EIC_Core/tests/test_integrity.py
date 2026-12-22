@@ -13,7 +13,7 @@ from unittest import mock
 
 from eic.foundation import EIC, search as searching
 from eic.foundation.discovered import keep, kept
-from eic.foundation.keeping import Library, helped
+from eic.foundation.keeping import Library, helped, judged
 from eic.foundation.loop import Control
 from eic.foundation.modes import Run, digest
 from eic.foundation.probe import _late, probe, settled
@@ -136,12 +136,22 @@ class Checked(unittest.TestCase):
 
 class Evidence(unittest.TestCase):
     def test_a_method_that_did_not_reach_the_answer_earns_nothing(self):
-        run = lambda met, effort, without_met, without: dict(met=met, effort=effort, without_met=without_met, without=without)
-        self.assertFalse(helped([run(False, 10, False, 100)]))
-        self.assertFalse(helped([run(True, 10, True, 100), run(False, 10, True, 100)]))
-        self.assertFalse(helped([run(True, 100, True, 100)]))
-        self.assertTrue(helped([run(True, 10, False, 100)]))
-        self.assertTrue(helped([run(True, 10, True, 100), run(False, 10, False, 100)]))
+        runs = lambda *pairs, times=6: judged(list(pairs) * times)
+        self.assertFalse(helped([runs((False, 10, False, 100))]))
+        self.assertFalse(helped([runs((True, 10, True, 100)), runs((False, 10, True, 100))]))
+        self.assertFalse(helped([runs((True, 100, True, 100))]))
+        self.assertTrue(helped([runs((True, 10, False, 100))]))
+        self.assertTrue(helped([runs((True, 10, True, 100)), runs((False, 10, False, 100))]))
+
+    def test_one_lucky_pair_earns_nothing(self):
+        self.assertFalse(helped([judged([(True, 10, True, 100)])]))
+        self.assertFalse(helped([judged([(True, 37, True, 48), (True, 49, True, 48), (True, 37, True, 26), (True, 30, True, 29), (True, 40, True, 44)] * 2)]))
+
+    def test_a_move_may_have_a_name_that_python_keeps_for_itself(self):
+        eic = EIC()
+        eic.ask("t", shared("machine", "nurse", "using", "take", "return"))
+        got = eic.pursue("t", learn=False)
+        self.assertTrue(got["met"], got["why"])
 
     def test_cases_that_helped_to_choose_are_told_from_those_that_confirm(self):
         few, many = make(rows(10), Control(60000, 15), confirm=True), make(rows(40), Control(60000, 15), confirm=True)

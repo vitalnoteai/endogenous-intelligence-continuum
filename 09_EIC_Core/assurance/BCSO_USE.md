@@ -25,7 +25,8 @@ With 18 systems, only a large difference could have been shown. "No better" mean
 
 ## Reading it
 
-The gain in mechanism proposals is real in these systems, and it comes from the few forms the engineer wrote from the meanings of BCSO's
+In these systems EIC found more rules with mechanism proposals than without (13 against 6 at 30 steps). By the evaluator's own rule even that
+is not shown yet, since 18 systems are too few (interval -0.27 to 0.57). What gain there is comes from the few forms the engineer wrote from the meanings of BCSO's
 relations: used up, made good, held back. The forms are the same whichever classes the links join. So it is the relations that help and
 not the 5,281 links.
 

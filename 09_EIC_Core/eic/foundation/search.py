@@ -414,20 +414,22 @@ def hash_of(what):
     return hash(what) & (1 << 63) - 1 or 1
 
 
-def search(aims, library, control, failures=(), workers=None, frame=None):
-    """Work on one aim, or on several of which the first is worth most, taken up in the way EIC found to pay (see pieces.py)."""
+def search(aims, library, control, failures=(), workers=None, frame=None, seed=None):
+    """Work on one aim, or on several of which the first is worth most, taken up in the way EIC found to pay (see pieces.py).
+
+    seed: which draw of chance to go by; without it the number of pieces of work done so far decides."""
     aims = [aims] if not isinstance(aims, (list, tuple)) else list(aims)
     frame, start, before = frame or (library.lore() if library else {}).get("frame") or WHOLE, (), []
     if frame != WHOLE:
-        start, _, before = begun(aims[-1], frame, lambda a, s, c: _whole(a, library, c, (), workers, s), control)
-    got = _whole(aims, library, control, failures, workers, start)
+        start, _, before = begun(aims[-1], frame, lambda a, s, c: _whole(a, library, c, (), workers, s, seed), control)
+    got = _whole(aims, library, control, failures, workers, start, seed)
     for f in before:                                          # work on the pieces was work, and taught something about searching
         got.tried.update(f.tried)
         got.effort, got.lore = got.effort + f.effort, got.lore + f.lore
     return got
 
 
-def _whole(aims, library, control, failures=(), workers=None, start=()):
+def _whole(aims, library, control, failures=(), workers=None, start=(), seed=None):
     """Work on one aim, or on several of which the first is worth most, until one is reached or a limit is.
 
     `aims` is a system or a list of them. Effort goes to the aim that promises most for it: how much its answer is
@@ -436,7 +438,7 @@ def _whole(aims, library, control, failures=(), workers=None, start=()):
     alone = multiprocessing.current_process().daemon or "fork" not in multiprocessing.get_all_start_methods()      # Windows cannot copy a process
     workers = 1 if alone else workers or min(4, os.cpu_count() or 1)
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
-    seed = lore.get("works", 0) * 101
+    seed = (lore.get("works", 0) if seed is None else seed) * 101
     first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0), start=start)
     first.careful(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
     if first.over or workers == 1:

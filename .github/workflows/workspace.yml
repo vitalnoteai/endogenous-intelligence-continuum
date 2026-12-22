@@ -27,9 +27,8 @@ jobs:
         run: |
           python3 --version || python --version
           (python3 -m venv ../env || python -m venv ../env)
-          ls ../env/bin ../env/Scripts 2>/dev/null | head -5 || true
-          PY=$(ls -d ../env/bin/python ../env/Scripts/python.exe 2>/dev/null | head -1)
-          echo "PY=$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" >> "$GITHUB_ENV"
+          case "$RUNNER_OS" in Windows) PY="$(cd ../env/Scripts && pwd -W)/python.exe";; *) PY="$(cd ../env/bin && pwd)/python";; esac
+          echo "PY=$PY" >> "$GITHUB_ENV"
           "$PY" -m pip install --quiet -r 07_Workspace/requirements.txt pytest==9.1.1
       - name: From a request to a used result and back
         shell: bash
