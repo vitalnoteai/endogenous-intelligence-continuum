@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4237,
+  "file_count": 4233,
   "files": [
     {
       "path": ".gitattributes",
@@ -5024,26 +5024,6 @@
       "bytes": 7702
     },
     {
-      "path": "07_Workspace/.pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
-      "bytes": 37
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/CACHEDIR.TAG",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
-      "bytes": 191
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
-      "bytes": 302
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/v/cache/nodeids",
-      "sha256": "9bdcdadbec8250de6d782e9e6ddc57b03a2a64f750afb3003d20f0cabc22a5d3",
-      "bytes": 1415
-    },
-    {
       "path": "07_Workspace/CONNECTIONS.md",
       "sha256": "a06c23be24354c72623685b5166385e4e19ac162af414d0cdff8d72638bc96d6",
       "bytes": 7199
@@ -5795,8 +5775,8 @@
     },
     {
       "path": "07_Workspace/live/ask.css",
-      "sha256": "68e9e7467995a3412a0f43764e6c1f5e4b463206f9350606efd981e618a1729b",
-      "bytes": 6578
+      "sha256": "bfadc818ba838c85b08ffc67c4050b2ba57ed6ada86a78cf725b0c144b83254e",
+      "bytes": 6569
     },
     {
       "path": "07_Workspace/live/ask.html",
