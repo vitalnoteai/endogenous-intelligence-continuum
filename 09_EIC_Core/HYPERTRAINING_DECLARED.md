@@ -53,3 +53,12 @@ differ gives less than 1 in 20 by luck. Problems it could solve before and no lo
 
 **Known limit.** Which general pieces exist (going on a number of times, or while something holds) was decided by the
 engineer, after hearing that EIC lacked repetition over numbers. The published solutions were not looked at.
+
+## What the first test turned out not to show (written after it)
+
+The first trained state met both declared rules. Tried by hand afterwards, it said "nothing" to "actually make it 8 pm"
+after "7 pm". Reading 40 lessons drawn by lot from the practice side showed why: the rule that reads the labels counts any
+second mention of the same kind of choice, such as the size of a second pizza or the same question about another
+restaurant. Fewer than half were real changes of mind (one reader, the engineer). The final test was made by the same rule,
+so its 47% is about "where was this kind of thing last spoken of", not about changes. The state is kept for the record and
+is not used in EIC. The next lessons come from a source that records what the user wants after each message.

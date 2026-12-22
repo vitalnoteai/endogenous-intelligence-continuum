@@ -8,6 +8,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from eic.hypertraining import corrections, judge, programs  # noqa: E402
+from eic.hypertraining.amend import STATES, Amends  # noqa: E402
 from eic.hypertraining.views import NONE, Sense, every_view, look  # noqa: E402
 
 
@@ -81,6 +82,27 @@ class Judged(unittest.TestCase):
             (Path(d) / "items.jsonl").write_text(json.dumps(dict(ITEM, answer=1)) + "\n")
             with self.assertRaises(ValueError):
                 judge.judge(d, dict(blank=Sense().saved()), [])
+
+
+class Amending(unittest.TestCase):
+    said = [("Where to?", "The airport"), ("What time?", "7 pm")]
+
+    def test_nothing_said_before_or_nothing_said_now_changes_nothing(self):
+        self.assertEqual(Amends().about("make it 8", [])[0], None)
+        self.assertEqual(Amends().about("  ", self.said)[0], None)
+
+    def test_the_answer_counts_from_the_first_statement_even_when_only_the_latest_are_read(self):
+        class Last:
+            def chances(self, item):
+                n = len(item["history"])
+                return [0.0] * (n - 1) + [.9, .1]
+        a = Amends()
+        a.sense = Last()
+        self.assertEqual(a.about("no, 8", self.said * 10), (19, .9))
+
+    def test_the_state_carries_its_source_its_license_and_its_limit(self):
+        about = json.loads((STATES / "amend.json").read_text(encoding="utf-8"))["about"]
+        self.assertTrue(about["source"] and about["license"] and about["limit"])
 
 
 class Programs(unittest.TestCase):
