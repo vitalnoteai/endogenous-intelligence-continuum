@@ -40,37 +40,67 @@
    "name": "GDP.pdf 1.1",
    "asks": "Answer work questions from long PDF files",
    "licence": "not confirmed",
-   "needs": "reading PDFs and plain questions"
+   "best": {
+    "score": 50.6,
+    "model": "Kimi K3.1 Pro",
+    "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+   },
+   "holds_back": "It can't open a PDF or read a question in plain words"
   },
   "terminal_bench": {
    "name": "Terminal-Bench 4.1",
    "asks": "Finish computer jobs in a terminal",
    "licence": "Apache-2.0",
-   "needs": "reading a written job and working a terminal"
+   "best": {
+    "score": 73,
+    "model": "Claude Opus 5.6",
+    "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+   },
+   "holds_back": "It can't read a written job, and has no way to work a computer terminal"
   },
   "terminal_bench_science": {
    "name": "Terminal-Bench-Science 0.1",
    "asks": "Finish scientific computing jobs in a terminal",
    "licence": "Apache-2.0",
-   "needs": "reading a written job and working a terminal"
+   "best": {
+    "score": 83,
+    "model": "GPT-6.3 Astra",
+    "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+   },
+   "holds_back": "The same two gaps, plus scientific computing skills"
   },
   "omniscience_accuracy": {
    "name": "AA-Omniscience 1.1, public questions: right answers",
    "asks": "Answer hard factual questions",
    "licence": "Apache-2.0",
-   "needs": "reading plain questions, and knowledge"
+   "best": {
+    "score": 77.9,
+    "model": "Claude Fable 5.2",
+    "source": "https://epoch.ai/benchmarks/aa-omniscience/review"
+   },
+   "holds_back": "It can't read the question, and holds no store of general facts"
   },
   "omniscience_not_made_up": {
    "name": "AA-Omniscience 1.1, public questions: not making things up",
    "asks": "Say so when it does not know",
    "licence": "Apache-2.0",
-   "needs": "at least 1 question in 10 answered right, so that silence earns nothing"
+   "best": {
+    "score": 69,
+    "model": "Claude Opus 5.6",
+    "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+   },
+   "holds_back": "It can't read the question, so staying silent earns nothing"
   },
   "hle_diamond": {
    "name": "Humanity's Last Exam, Diamond",
    "asks": "Answer expert questions in many fields",
    "licence": "MIT, access on request",
-   "needs": "reading plain questions"
+   "best": {
+    "score": 77.9,
+    "model": "Claude Fable 5.2",
+    "source": "https://www.benchmarkalmanac.com/benchmarks/hle-diamond/"
+   },
+   "holds_back": "It can't read the question. Expert reasoning in words is untested"
   }
  },
  "published": {
@@ -104,18 +134,21 @@
   "easy": {
    "name": "ARC-AGI-1, easier set",
    "asks": "Find the hidden rule of a small grid puzzle from a few examples",
-   "frontier": null
+   "frontier": null,
+   "holds_back": "Its building pieces work on numbers and yes-or-no tests, not on shapes, objects or symmetry"
   },
   "arc1": {
    "name": "ARC-AGI-1",
    "asks": "Find the hidden rule of a small grid puzzle from a few examples",
-   "frontier": 98.5
+   "frontier": 98.5,
+   "holds_back": "Its building pieces work on numbers and yes-or-no tests, not on shapes, objects or symmetry"
   },
   "arc2": {
    "name": "ARC-AGI-2",
    "asks": "The same, with harder rules",
    "frontier": 95.8,
-   "people": 98.0
+   "people": 98.0,
+   "holds_back": "Its building pieces work on numbers and yes-or-no tests, not on shapes, objects or symmetry"
   },
   "source": "https://arcprize.org/leaderboard",
   "note": "Published figures are on the organiser's semi-private puzzles with two tries. EIC sits public puzzles with one try, and gets them as numbers through an adapter written by the engineer."

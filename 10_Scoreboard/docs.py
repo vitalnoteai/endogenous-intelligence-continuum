@@ -9,4 +9,4 @@ abilities=("Other abilities","Totals from sealed tests run in other parts of the
 json.dump(dict(title="EIC frontier scoreboard"),open(b+'d_meta.json','w'))
 for k,(t,d) in T.items():
     json.dump(dict(title=t,description=d,source=dict(kind="file",url=urls[k],name=k+".json",format="json"),updated=dict(at=now,by="Claude"),fixed=True),open(b+f'd_{k}.json','w'))
-json.dump(dict(text=open(b+'page.html').read()),open(b+'d_page.json','w'))
+json.dump(dict(text=open(__file__.replace('docs.py','page.html')).read()),open(b+'d_page.json','w'))

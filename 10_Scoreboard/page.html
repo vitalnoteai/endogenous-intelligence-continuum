@@ -22,7 +22,7 @@
 <div class="sb">
 <header>
 <h1 class="sb-h1" id="top">EIC frontier scoreboard</h1>
-<p class="sb-p">EIC's newest version scores <b data-draw="now" data-source="runs">—</b> of 100. The strongest published model scores <b data-draw="best" data-source="runs">—</b>. EIC takes part in tests worth <b data-draw="sat" data-source="runs">—</b> of the 100 points so far, and every test it cannot sit counts as zero.</p>
+<p class="sb-p">EIC's newest version scores <b data-draw="now" data-source="runs">—</b> of 100. The strongest published model scores <b data-draw="best" data-source="runs">—</b>. That leaves <b data-draw="togo" data-source="runs">—</b> points to go. EIC takes part in tests worth <b data-draw="sat" data-source="runs">—</b> of the 100 points so far, and every test it cannot sit counts as zero.</p>
 <p class="sb-p sb-m sb-gap">Version <span data-draw="ver" data-source="runs">—</span>, scored <span data-draw="when" data-source="runs">—</span>.</p>
 </header>
 
@@ -33,9 +33,9 @@
 </section>
 
 <section id="tests">
-<h2 class="sb-h2">Test by test</h2>
+<h2 class="sb-h2">How far each test has to go</h2>
 <div class="sb-scroll"><table class="sb-t" data-source="tests" data-row-key="test">
-<thead><tr><th data-field="test">Test</th><th data-field="points">Points</th><th data-field="eic">EIC</th><th data-field="Claude Opus 5.6">Claude Opus 5.6</th><th data-field="GPT-6.3 Astra">GPT-6.3 Astra</th><th data-field="needs">What EIC needs for it</th></tr></thead>
+<thead><tr><th data-field="test">Test</th><th data-field="points">Points it carries</th><th data-field="eic">EIC now, %</th><th data-field="best">Best frontier, %</th><th data-field="model">Best model</th><th data-field="gap">Gap</th><th data-field="holds_back">What holds EIC back</th></tr></thead>
 <tbody data-draw="tests"></tbody></table></div>
 <p class="sb-p sb-gap">Of <span data-draw="asked" data-source="runs">—</span> plain questions put to EIC, it could read <b data-draw="read" data-source="runs">—</b>. Reading is what most of these tests wait on.</p>
 </section>
@@ -44,7 +44,7 @@
 <h2 class="sb-h2">Early signal: puzzles that need no language</h2>
 <p class="sb-p">These grid puzzles ask for a hidden rule, shown in a few examples. EIC can sit them today, so gains should show here first. They are not part of the overall score.</p>
 <div class="sb-gap" data-draw="puzzles" data-source="puzzles"></div>
-<p class="sb-p sb-m">EIC gets the grids as numbers and has one try. No model scores are published for the easier set. The published figures are for two tries, on puzzles the organizer keeps back.</p>
+<p class="sb-p sb-m">EIC gets the grids as numbers and has one try. Its building pieces work on numbers and yes-or-no tests, not on shapes, objects or symmetry, and that looks like the main thing holding it back here. No model scores are published for the easier set. The published figures are for two tries, on puzzles the organizer keeps back.</p>
 </section>
 
 <section id="history" data-embeddable>
@@ -56,7 +56,7 @@
 
 <section id="bars">
 <h2 class="sb-h2">The two bars</h2>
-<p class="sb-p">Cody approved both on December 22, 2026. Neither is met.</p>
+<p class="sb-p">Both were approved on December 22, 2026. Neither is met.</p>
 <div class="sb-two sb-gap">
 <div><b>Past the frontier</b><ol class="sb-l"><li>EIC sits every test in the index.</li><li>On questions kept back until then, it beats the strongest published model by more than the margin of error.</li><li>It is not behind that model in any of the four parts.</li><li>Someone outside the project repeats the result.</li></ol></div>
 <div><b>Superintelligence</b><ol class="sb-l"><li>The first bar is met.</li><li>EIC does better than the best human specialists in every ability below.</li><li>It solves at least five problems, in three unrelated fields, that expert teams could not, and outside experts confirm them.</li><li>It built the abilities for those itself.</li><li>An independent group repeats all of it.</li></ol></div>
@@ -66,20 +66,20 @@
 <section id="abilities">
 <h2 class="sb-h2">Abilities the index does not test</h2>
 <div class="sb-scroll"><table class="sb-t" data-source="abilities" data-row-key="ability">
-<thead><tr><th data-field="ability">Ability</th><th data-field="result">EIC's latest result</th><th data-field="compared">Compared with</th><th data-field="on">Measured on</th></tr></thead>
+<thead><tr><th data-field="ability">Ability</th><th data-field="result">EIC now</th><th data-field="evidence">Kind of evidence</th><th data-field="holds_back">What holds EIC back</th></tr></thead>
 <tbody data-draw="abilities"></tbody></table></div>
-<p class="sb-p sb-m sb-gap">Frontier models have not taken these tests. That needs paid runs, so no comparison can be made yet.</p>
+<p class="sb-p sb-m sb-gap">"Practice only" means the problems were used while EIC was being built, so it is not proof. Frontier models have not taken any of these tests, so the gap is unknown. Measuring it needs paid runs.</p>
 </section>
 
 <details><summary>Sources and limits</summary>
-<p class="sb-p sb-gap">Model scores: <a class="sb-a" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis</a> and <a class="sb-a" href="https://emergent.sh/learn/claude-opus-5-6-vs-gpt-6-3-astra">a comparison that quotes it</a>, read December 22, 2026. Puzzle scores: <a class="sb-a" href="https://arcprize.org/leaderboard">ARC Prize</a>. The overall figures for the models are worked out here from those.</p>
+<p class="sb-p sb-gap">Model scores: <a class="sb-a" href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6">Artificial Analysis</a> and <a class="sb-a" href="https://emergent.sh/learn/claude-opus-5-6-vs-gpt-6-3-astra">a comparison that quotes it</a>, <a class="sb-a" href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">its index article</a>, <a class="sb-a" href="https://epoch.ai/benchmarks/aa-omniscience/review">Epoch AI</a> and <a class="sb-a" href="https://www.benchmarkalmanac.com/benchmarks/hle-diamond/">Benchmark Almanac</a>, read December 22, 2026. Puzzle scores: <a class="sb-a" href="https://arcprize.org/leaderboard">ARC Prize</a>. The overall figures for the models are worked out here from those.</p>
 <p class="sb-p sb-gap">The public tests make up a little over half of the official index by weight. AA-Omniscience, puzzle and ability questions stay out of EIC's training. About half of the puzzles and Omniscience questions are kept back for a final check. Asking the same questions often wears them out, so a rise here is a sign of progress and not proof.</p>
 </details>
 </div>
 <script>
 const last = () => { const g = dash.data('runs'); return g.status === 'ok' && g.data.length ? g.data[g.data.length - 1] : null; };
 const word = (name, f) => dash.draw(name, el => { const r = last(); el.textContent = r ? f(r) : '—'; });
-word('now', r => (+r.index).toFixed(1)); word('best', r => (+r.frontier).toFixed(1)); word('sat', r => r.sat); word('asked', r => r.asked); word('read', r => r.read === 0 ? 'none' : r.read); word('ver', r => r.version);
+word('now', r => (+r.index).toFixed(1)); word('best', r => (+r.frontier).toFixed(1)); word('togo', r => (r.frontier - r.index).toFixed(1)); word('sat', r => r.sat); word('asked', r => r.asked); word('read', r => r.read === 0 ? 'none' : r.read); word('ver', r => r.version);
 word('when', r => new Date(r.at).toLocaleString([], {month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit'}));
 const wait = (el, g, tag) => { if (g.status === 'ok') return false; const x = document.createElement(tag || 'div'); x.textContent = g.status === 'error' ? 'These numbers could not be loaded.' : '—'; el.replaceChildren(x); return true; };
 const bar = (name, value, colour, src, field, where) => {
@@ -97,7 +97,7 @@ dash.draw('puzzles', el => { const g = dash.data('puzzles'); if (wait(el, g)) re
 const table = (name, src, cols, order) => dash.draw(name, el => { const g = dash.data(src); if (g.status !== 'ok') { el.replaceChildren(); return; }
   el.replaceChildren(...(order ? [...g.data].reverse() : g.data).map(d => { const r = document.createElement('tr'); if (src === 'runs') r.dataset.key = d.at;
     r.append(...cols.map(c => { const x = document.createElement('td'); x.textContent = d[c] === '' ? '—' : d[c]; return x; })); return r; })); });
-table('tests', 'tests', ['test', 'points', 'eic', 'Claude Opus 5.6', 'GPT-6.3 Astra', 'needs']);
+table('tests', 'tests', ['test', 'points', 'eic', 'best', 'model', 'gap', 'holds_back']);
 table('runs', 'runs', ['version', 'index', 'read', 'easy', 'arc1', 'arc2', 'change'], true);
-table('abilities', 'abilities', ['ability', 'result', 'compared', 'on']);
+table('abilities', 'abilities', ['ability', 'result', 'evidence', 'holds_back']);
 </script>

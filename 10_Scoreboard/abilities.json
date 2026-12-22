@@ -1,9 +1,44 @@
 [
- {"ability": "Understand what a person wants", "result": "24% of needs named", "compared": "A fixed list gets 23%", "frontier": "Not measured", "on": "72 sealed requests, December 22", "version": "2a4a47b"},
- {"ability": "Solve unfamiliar systems", "result": "16 of 25 right, no wrong claims", "compared": "No rival run", "frontier": "Not measured", "on": "25 sealed problems, December 22", "version": "4ed592a"},
- {"ability": "Know what it doesn't know", "result": "7 of 7 impossible problems recognized", "compared": "No rival run", "frontier": "Not measured", "on": "The same 25 sealed problems", "version": "4ed592a"},
- {"ability": "Build its own missing abilities", "result": "No gain shown", "compared": "8 of 65 with them, 9 without", "frontier": "Not measured", "on": "Practice only; a final test on 113 problems is waiting", "version": "Practice"},
- {"ability": "Learn and keep what it learned", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "", "version": ""},
- {"ability": "Carry work out in a live system", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "Practice only", "version": ""},
- {"ability": "Discover and invent", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "", "version": ""}
+ {
+  "ability": "Understand what a person wants",
+  "result": "24% of needs named; a fixed list gets 23%",
+  "evidence": "Sealed test, 72 requests",
+  "holds_back": "It misses most facts in a message: 148 of 413 found"
+ },
+ {
+  "ability": "Solve unfamiliar systems",
+  "result": "16 of 25 right, no wrong claims",
+  "evidence": "Sealed test, 25 problems",
+  "holds_back": "The search runs out of time and memory: 7 of the 16 solvable ones were solved"
+ },
+ {
+  "ability": "Know what it doesn't know",
+  "result": "7 of 7 impossible problems recognized",
+  "evidence": "Same sealed test",
+  "holds_back": "Shown only on small, neatly described problems"
+ },
+ {
+  "ability": "Build its own missing abilities",
+  "result": "8 of 65 solved with them, 9 without",
+  "evidence": "Practice only",
+  "holds_back": "What it keeps often fits by luck and slows later work. A final test on 113 problems is waiting"
+ },
+ {
+  "ability": "Learn and keep what it learned",
+  "result": "Helped on 2 of 4 problems",
+  "evidence": "Practice only",
+  "holds_back": "No kept method has enough evidence yet, and there is no sealed test"
+ },
+ {
+  "ability": "Carry work out in a live system",
+  "result": "Ran on one artificial system",
+  "evidence": "Practice only",
+  "holds_back": "It has never worked in a real system"
+ },
+ {
+  "ability": "Discover and invent",
+  "result": "Found the hidden rule in 4 of 4 small systems",
+  "evidence": "Practice only",
+  "holds_back": "The engineer supplied the pieces it builds rules from. Nothing new to the world yet"
+ }
 ]
