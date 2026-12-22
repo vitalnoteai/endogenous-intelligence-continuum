@@ -1,0 +1,279 @@
+{
+ "about": "The dimensions of reality EIC starts with, from Cody's design of December 22, 2026. The list is open: EIC and the user add to it (see reality.py). `considers` is the design's wording. The engineer supplied `near` (words that lie in the dimension), `sorts` (dictionary sorts of words that point to it), `raises` (what it makes more likely, for the rehearsal) and `usual` (how often it mattered in 24 practice requests).",
+ "dimensions": [
+  {
+   "name": "Physical",
+   "considers": "Matter, energy, forces, materials, physical limits",
+   "near": "matter energy force material weight heat temperature pressure mechanical",
+   "sorts": "substance object phenomenon weather",
+   "raises": {},
+   "usual": 0.33
+  },
+  {
+   "name": "Spatial",
+   "considers": "Location, distance, geometry, size, access",
+   "near": "location distance geometry dimension place room direction area",
+   "sorts": "location shape motion",
+   "raises": {},
+   "usual": 0.12
+  },
+  {
+   "name": "Temporal",
+   "considers": "Timing, duration, sequence, deadlines, expiry",
+   "near": "time duration sequence deadline day week schedule expiration",
+   "sorts": "time",
+   "raises": {
+    "events": "late"
+   },
+   "usual": 0.25
+  },
+  {
+   "name": "Biological",
+   "considers": "Living systems, bodily needs, adaptation",
+   "near": "living organism body physiology disease plant animal adaptation",
+   "sorts": "animal plant body food",
+   "raises": {
+    "worst": "injury"
+   },
+   "usual": 0.42
+  },
+  {
+   "name": "Psychological",
+   "considers": "Understanding, motivation, behavior",
+   "near": "cognition comprehension motivation behavior emotion fear memory attention",
+   "sorts": "feeling cognition emotion perception motive",
+   "raises": {
+    "events": "mistakes"
+   },
+   "usual": 0.21
+  },
+  {
+   "name": "Human",
+   "considers": "Skills, experience, workload, decisions",
+   "near": "skill experience limitation workload decision person worker fatigue",
+   "sorts": "person",
+   "raises": {
+    "events": "mistakes"
+   },
+   "usual": 0.25
+  },
+  {
+   "name": "Social",
+   "considers": "Relationships, expectations, cooperation",
+   "near": "relationship expectation cooperation family friend community conflict",
+   "sorts": "social group",
+   "raises": {
+    "touches": "people"
+   },
+   "usual": 0.21
+  },
+  {
+   "name": "Cultural",
+   "considers": "Language, customs, beliefs, interpretation",
+   "near": "language custom belief interpretation tradition religion art music",
+   "sorts": "",
+   "raises": {
+    "touches": "culture"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Environmental",
+   "considers": "Surroundings, conditions, disturbances",
+   "near": "surroundings weather climate water soil air pollution disturbance",
+   "sorts": "",
+   "raises": {
+    "events": "weather"
+   },
+   "usual": 0.04
+  },
+  {
+   "name": "Scientific",
+   "considers": "Knowledge, mechanisms, evidence, unknowns",
+   "near": "knowledge mechanism evidence theory experiment hypothesis research",
+   "sorts": "",
+   "raises": {
+    "proof": "sources"
+   },
+   "usual": 0.04
+  },
+  {
+   "name": "Mathematical",
+   "considers": "Quantities, relations, probability, optimization",
+   "near": "quantity number probability optimization equation statistics proportion",
+   "sorts": "quantity",
+   "raises": {},
+   "usual": 0.12
+  },
+  {
+   "name": "Informational",
+   "considers": "Accuracy, completeness, freshness, origin",
+   "near": "information accuracy completeness document report source record message",
+   "sorts": "communication",
+   "raises": {
+    "proof": "sources"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Computational",
+   "considers": "Processing, memory, algorithms, scale",
+   "near": "processing memory algorithm computer software program data",
+   "sorts": "",
+   "raises": {
+    "events": "rush"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Technological",
+   "considers": "What exists, what fits together, technical limits",
+   "near": "technology device compatibility machine electronic network equipment",
+   "sorts": "artifact",
+   "raises": {
+    "events": "offline"
+   },
+   "usual": 0.29
+  },
+  {
+   "name": "Engineering",
+   "considers": "Feasibility, construction, performance, reliability",
+   "near": "feasibility construction performance reliability design structure build",
+   "sorts": "",
+   "raises": {
+    "events": "parts"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Economic",
+   "considers": "Cost, value, affordability, what is given up",
+   "near": "cost value price money payment budget trade",
+   "sorts": "possession",
+   "raises": {
+    "worst": "loss"
+   },
+   "usual": 0.21
+  },
+  {
+   "name": "Operational",
+   "considers": "Execution, workflow, upkeep, continuity",
+   "near": "execution workflow maintenance continuity operation procedure service",
+   "sorts": "",
+   "raises": {
+    "events": "halfway"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Organizational",
+   "considers": "Roles, responsibility, authority, dependencies",
+   "near": "role responsibility authority department management committee company",
+   "sorts": "group",
+   "raises": {},
+   "usual": 0.17
+  },
+  {
+   "name": "Legal and regulatory",
+   "considers": "Requirements, obligations, restrictions",
+   "near": "law requirement obligation restriction contract regulation court",
+   "sorts": "",
+   "raises": {
+    "worst": "loss"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Ethical",
+   "considers": "Consequences for people, fairness, responsibility",
+   "near": "fairness responsibility moral right harm consent justice",
+   "sorts": "",
+   "raises": {
+    "touches": "people"
+   },
+   "usual": 0.0
+  },
+  {
+   "name": "Security",
+   "considers": "Access, integrity, confidentiality, exposure",
+   "near": "access integrity confidentiality password theft attack secret",
+   "sorts": "",
+   "raises": {
+    "events": "attack"
+   },
+   "usual": 0.0
+  },
+  {
+   "name": "Safety",
+   "considers": "Hazards, failures, severity, recovery",
+   "near": "hazard failure severity danger injury accident protection",
+   "sorts": "state",
+   "raises": {
+    "worst": "injury"
+   },
+   "usual": 0.17
+  },
+  {
+   "name": "Resource",
+   "considers": "Availability, use, competition, reserves",
+   "near": "availability consumption supply reserve shortage fuel stock",
+   "sorts": "",
+   "raises": {
+    "events": "shortage"
+   },
+   "usual": 0.08
+  },
+  {
+   "name": "Causal",
+   "considers": "Direct, indirect, interacting and hidden causes",
+   "near": "cause effect consequence influence result reason",
+   "sorts": "process",
+   "raises": {},
+   "usual": 0.04
+  },
+  {
+   "name": "Systemic",
+   "considers": "Dependencies, feedback, emergent behavior",
+   "near": "interdependence feedback system interaction network loop",
+   "sorts": "",
+   "raises": {},
+   "usual": 0.0
+  },
+  {
+   "name": "Historical",
+   "considers": "Earlier conditions, attempts and outcomes",
+   "near": "previous past history former earlier intervention",
+   "sorts": "",
+   "raises": {},
+   "usual": 0.0
+  },
+  {
+   "name": "Future",
+   "considers": "Lasting use, delayed effects, changing conditions",
+   "near": "sustainability future delay change consequence prospect",
+   "sorts": "",
+   "raises": {
+    "events": "change"
+   },
+   "usual": 0.0
+  },
+  {
+   "name": "Epistemic",
+   "considers": "What is known, uncertain, disputed, unknowable",
+   "near": "uncertain unknown doubt ignorance known",
+   "sorts": "",
+   "raises": {
+    "proof": "sources"
+   },
+   "usual": 0.0
+  },
+  {
+   "name": "Counterfactual",
+   "considers": "What would happen under other choices",
+   "near": "alternative condition hypothetical instead otherwise",
+   "sorts": "",
+   "raises": {},
+   "usual": 0.0
+  }
+ ]
+}

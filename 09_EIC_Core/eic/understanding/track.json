@@ -1,0 +1,65 @@
+{
+ "about": "How often each reading rule was right on the 26 practice requests in practice/understanding/develop.json. Counted lightly: see experience.py.",
+ "rules": {
+  "a reason in the words": [
+   4,
+   0
+  ],
+  "a receiver in the words": [
+   6,
+   0
+  ],
+  "a rule in the words": [
+   5,
+   0
+  ],
+  "a time in the words": [
+   3,
+   0
+  ],
+  "kind from approve": [
+   1,
+   0
+  ],
+  "kind from ask": [
+   5,
+   0
+  ],
+  "kind from correct": [
+   2,
+   0
+  ],
+  "kind from explore": [
+   1,
+   0
+  ],
+  "kind from inform": [
+   1,
+   0
+  ],
+  "kind from instruct": [
+   14,
+   0
+  ],
+  "kind from propose": [
+   2,
+   0
+  ],
+  "outcome from exploring": [
+   1,
+   0
+  ],
+  "outcome from the question": [
+   4,
+   0
+  ],
+  "outcome from the verb": [
+   15,
+   0
+  ],
+  "outcome from what if": [
+   0,
+   1
+  ]
+ }
+}

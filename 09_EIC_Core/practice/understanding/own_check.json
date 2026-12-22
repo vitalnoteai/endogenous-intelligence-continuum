@@ -1,0 +1,1022 @@
+[
+ {
+  "id": "own 1",
+  "messages": [
+   "My son is allergic to nuts and starts at a new school in January. What do I tell his teacher?"
+  ],
+  "truth": {
+   "outcome": "answer",
+   "kind": "ask",
+   "receiver": "teacher",
+   "level": "new",
+   "worst": "injury",
+   "use": "give"
+  },
+  "implied": [
+   "receiver",
+   "level",
+   "worst",
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "safe fallback",
+   "everyday words",
+   "stands alone",
+   "ready to use",
+   "second look"
+  ],
+  "unneeded": [
+   "attack",
+   "rush",
+   "copies",
+   "recipe",
+   "offline"
+  ],
+  "answers": {
+   "outcome": "answer",
+   "kind": "ask",
+   "receiver": "teacher",
+   "level": "new",
+   "worst": "injury",
+   "use": "give",
+   "operator": "trained",
+   "lasts": "years"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 2",
+  "messages": [
+   "Create a one page guide for customers on returning a parcel. Many of them don't speak English well."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "customers",
+   "level": "new",
+   "use": "act",
+   "worst": "little"
+  },
+  "implied": [
+   "use",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "everyday words",
+   "instructions",
+   "stands alone",
+   "ready to use"
+  ],
+  "unneeded": [
+   "expert detail",
+   "sources",
+   "trial",
+   "recipe",
+   "attack"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "customers",
+   "level": "new",
+   "use": "act",
+   "worst": "little",
+   "operator": "anyone",
+   "lasts": "years"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 3",
+  "messages": [
+   "The pump in the basement has to start by itself when water comes in, even if nobody is home."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "inform",
+   "operator": "itself",
+   "events": [
+    "weather"
+   ],
+   "worst": "loss",
+   "lasts": "years",
+   "form": [
+    "object"
+   ]
+  },
+  "implied": [
+   "worst",
+   "lasts"
+  ],
+  "absent": [],
+  "needed": [
+   "safe fallback",
+   "trial",
+   "upkeep",
+   "weather",
+   "parts"
+  ],
+  "unneeded": [
+   "everyday words",
+   "sources",
+   "language",
+   "recipe"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "inform",
+   "operator": "itself",
+   "events": [
+    "weather"
+   ],
+   "worst": "loss",
+   "lasts": "years",
+   "form": [
+    "object"
+   ],
+   "use": "act"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 4",
+  "messages": [
+   "which is better for a beginner, watercolor or acrylic?"
+  ],
+  "truth": {
+   "outcome": "decide",
+   "kind": "ask",
+   "level": "new",
+   "use": "decide",
+   "worst": "little",
+   "receiver": "me"
+  },
+  "implied": [
+   "use",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "everyday words"
+  ],
+  "unneeded": [
+   "sources",
+   "trial",
+   "upkeep",
+   "second look",
+   "recipe",
+   "attack",
+   "safe fallback",
+   "expert detail"
+  ],
+  "answers": {
+   "outcome": "decide",
+   "kind": "ask",
+   "level": "new",
+   "use": "decide",
+   "worst": "little",
+   "receiver": "me"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 5",
+  "messages": [
+   "Investigate whether our new shift pattern really lowers sick leave. The union will want to check the numbers themselves."
+  ],
+  "truth": {
+   "outcome": "discover",
+   "kind": "instruct",
+   "receiver": "union",
+   "proof": "repeat",
+   "use": "convince"
+  },
+  "implied": [
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "recipe",
+   "sources",
+   "stands alone"
+  ],
+  "unneeded": [
+   "rush",
+   "offline",
+   "attack",
+   "weather",
+   "instructions"
+  ],
+  "answers": {
+   "outcome": "discover",
+   "kind": "instruct",
+   "receiver": "union",
+   "proof": "repeat",
+   "use": "convince",
+   "level": "some",
+   "worst": "waste"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 6",
+  "messages": [
+   "We lose track of borrowed tools at the makerspace. I'd like something simple that still works when the internet is out."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "events": [
+    "offline"
+   ],
+   "receiver": "us",
+   "lasts": "years",
+   "use": "act"
+  },
+  "implied": [
+   "receiver",
+   "lasts",
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "offline",
+   "instructions",
+   "ready to use",
+   "upkeep"
+  ],
+  "unneeded": [
+   "expert detail",
+   "sources",
+   "recipe",
+   "weather"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "events": [
+    "offline"
+   ],
+   "receiver": "us",
+   "lasts": "years",
+   "use": "act",
+   "operator": "anyone",
+   "worst": "waste",
+   "level": "some"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 7",
+  "messages": [
+   "Write instructions for swapping the oxygen cylinder, for home carers with no medical background."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "carers",
+   "level": "new",
+   "worst": "injury",
+   "use": "act",
+   "operator": "anyone"
+  },
+  "implied": [
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "everyday words",
+   "instructions",
+   "safe fallback",
+   "second look",
+   "stands alone",
+   "ready to use",
+   "mistakes"
+  ],
+  "unneeded": [
+   "expert detail",
+   "recipe",
+   "rush",
+   "attack"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "carers",
+   "level": "new",
+   "worst": "injury",
+   "use": "act",
+   "operator": "anyone"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Clinical medicine"
+    ],
+    "role": "Respiratory therapist"
+   },
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 8",
+  "messages": [
+   "How does a heat pump get warmth out of cold air?"
+  ],
+  "truth": {
+   "outcome": "explain",
+   "kind": "ask",
+   "receiver": "me",
+   "use": "know",
+   "worst": "little"
+  },
+  "implied": [
+   "use",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "everyday words"
+  ],
+  "unneeded": [
+   "instructions",
+   "upkeep",
+   "trial",
+   "second look",
+   "attack",
+   "rush",
+   "safe fallback",
+   "recipe"
+  ],
+  "answers": {
+   "outcome": "explain",
+   "kind": "ask",
+   "receiver": "me",
+   "use": "know",
+   "worst": "little",
+   "level": "new"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Law"
+    ]
+   },
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 9",
+  "messages": [
+   "Compare these three pension offers for me. I can't afford to get this wrong."
+  ],
+  "truth": {
+   "outcome": "decide",
+   "kind": "instruct",
+   "receiver": "me",
+   "use": "decide",
+   "worst": "loss",
+   "lasts": "decades"
+  },
+  "implied": [
+   "lasts"
+  ],
+  "absent": [],
+  "needed": [
+   "sources",
+   "second look"
+  ],
+  "unneeded": [
+   "instructions",
+   "offline",
+   "rush",
+   "trial",
+   "weather",
+   "recipe"
+  ],
+  "answers": {
+   "outcome": "decide",
+   "kind": "instruct",
+   "receiver": "me",
+   "use": "decide",
+   "worst": "loss",
+   "lasts": "decades",
+   "level": "new",
+   "proof": "sources"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 10",
+  "messages": [
+   "Our ferry ticket machine jams whenever a coach party arrives. Sort it out before the summer season."
+  ],
+  "truth": {
+   "outcome": "fix",
+   "kind": "instruct",
+   "events": [
+    "rush",
+    "parts"
+   ],
+   "lasts": "years",
+   "worst": "waste"
+  },
+  "implied": [
+   "lasts",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "rush",
+   "parts",
+   "trial",
+   "upkeep"
+  ],
+  "unneeded": [
+   "everyday words",
+   "sources",
+   "language",
+   "recipe"
+  ],
+  "answers": {
+   "outcome": "fix",
+   "kind": "instruct",
+   "events": [
+    "rush",
+    "parts"
+   ],
+   "lasts": "years",
+   "worst": "waste",
+   "operator": "anyone",
+   "use": "act"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 11",
+  "messages": [
+   "Produce a dataset paper on glacier melt that we can submit to a journal in March."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "use": "publish",
+   "level": "expert",
+   "proof": "repeat"
+  },
+  "implied": [
+   "proof"
+  ],
+  "absent": [],
+  "needed": [
+   "recipe",
+   "sources",
+   "expert detail",
+   "stands alone"
+  ],
+  "unneeded": [
+   "everyday words",
+   "instructions",
+   "rush",
+   "upkeep"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "use": "publish",
+   "level": "expert",
+   "proof": "repeat",
+   "worst": "waste"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Earth, climate and environment"
+    ]
+   },
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 12",
+  "messages": [
+   "Get the neighbours to agree on where the shared bins go."
+  ],
+  "truth": {
+   "outcome": "agree",
+   "kind": "instruct",
+   "receiver": "neighbours",
+   "worst": "little",
+   "lasts": "years"
+  },
+  "implied": [
+   "worst",
+   "lasts"
+  ],
+  "absent": [],
+  "needed": [
+   "stands alone",
+   "everyday words"
+  ],
+  "unneeded": [
+   "expert detail",
+   "sources",
+   "recipe",
+   "trial",
+   "attack",
+   "offline"
+  ],
+  "answers": {
+   "outcome": "agree",
+   "kind": "instruct",
+   "receiver": "neighbours",
+   "worst": "little",
+   "lasts": "years",
+   "use": "act",
+   "level": "new"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 13",
+  "messages": [
+   "Make an app that reminds blind users to take their medicine on time."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "software"
+   ],
+   "receiver": "users",
+   "worst": "injury",
+   "operator": "anyone",
+   "lasts": "years",
+   "use": "act"
+  },
+  "implied": [
+   "worst",
+   "lasts",
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "access",
+   "safe fallback",
+   "instructions",
+   "trial",
+   "late",
+   "second look",
+   "stands alone",
+   "upkeep"
+  ],
+  "unneeded": [
+   "sources",
+   "weather",
+   "recipe",
+   "expert detail"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "software"
+   ],
+   "receiver": "users",
+   "worst": "injury",
+   "operator": "anyone",
+   "lasts": "years",
+   "use": "act",
+   "level": "new"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 14",
+  "messages": [
+   "Suggest a name for our new kitten."
+  ],
+  "truth": {
+   "outcome": "answer",
+   "kind": "instruct",
+   "receiver": "us",
+   "worst": "little",
+   "use": "decide",
+   "lasts": "years"
+  },
+  "implied": [
+   "receiver",
+   "worst",
+   "use",
+   "lasts"
+  ],
+  "absent": [],
+  "needed": [],
+  "unneeded": [
+   "sources",
+   "expert detail",
+   "trial",
+   "upkeep",
+   "second look",
+   "stands alone",
+   "safe fallback",
+   "recipe",
+   "instructions",
+   "ready to use"
+  ],
+  "answers": {
+   "outcome": "answer",
+   "kind": "instruct",
+   "receiver": "us",
+   "worst": "little",
+   "use": "decide",
+   "lasts": "years"
+  },
+  "user": {
+   "settings": {
+    "risk": 1,
+    "proof": "tested",
+    "tools": "Excel",
+    "role": "Safety officer"
+   },
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 15",
+  "messages": [
+   "Build a spreadsheet that my bookkeeper can use to split the rent every month. She types things in the wrong cell all the time."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "software"
+   ],
+   "receiver": "bookkeeper",
+   "events": [
+    "mistakes"
+   ],
+   "use": "act",
+   "operator": "trained",
+   "worst": "waste",
+   "lasts": "years"
+  },
+  "implied": [
+   "operator",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "mistakes",
+   "instructions",
+   "stands alone",
+   "ready to use",
+   "upkeep"
+  ],
+  "unneeded": [
+   "sources",
+   "recipe",
+   "attack",
+   "weather",
+   "rush"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "software"
+   ],
+   "receiver": "bookkeeper",
+   "events": [
+    "mistakes"
+   ],
+   "use": "act",
+   "operator": "trained",
+   "worst": "waste",
+   "lasts": "years",
+   "level": "some"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 16",
+  "messages": [
+   "Tell the board why the bridge inspection must not be postponed again."
+  ],
+  "truth": {
+   "outcome": "explain",
+   "kind": "instruct",
+   "receiver": "board",
+   "use": "convince",
+   "worst": "many",
+   "level": "some"
+  },
+  "implied": [
+   "use",
+   "worst",
+   "level"
+  ],
+  "absent": [],
+  "needed": [
+   "sources",
+   "stands alone",
+   "everyday words"
+  ],
+  "unneeded": [
+   "instructions",
+   "upkeep",
+   "offline",
+   "rush",
+   "recipe"
+  ],
+  "answers": {
+   "outcome": "explain",
+   "kind": "instruct",
+   "receiver": "board",
+   "use": "convince",
+   "worst": "many",
+   "level": "some"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Civil and structural engineering"
+    ],
+    "role": "Bridge inspector"
+   },
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 17",
+  "messages": [
+   "Work out a backup plan for our wedding in case it storms. It is outdoors, on 12 June."
+  ],
+  "truth": {
+   "outcome": "plan",
+   "kind": "instruct",
+   "events": [
+    "weather"
+   ],
+   "deadline": "2027-06-12",
+   "lasts": "once",
+   "receiver": "us",
+   "use": "act"
+  },
+  "implied": [
+   "lasts",
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "weather",
+   "ready to use"
+  ],
+  "unneeded": [
+   "sources",
+   "expert detail",
+   "upkeep",
+   "recipe",
+   "attack"
+  ],
+  "answers": {
+   "outcome": "plan",
+   "kind": "instruct",
+   "events": [
+    "weather"
+   ],
+   "deadline": "2027-06-12",
+   "lasts": "once",
+   "receiver": "us",
+   "use": "act",
+   "worst": "waste",
+   "level": "some"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 18",
+  "messages": [
+   "Write up last night's outage for the other engineers so they can learn from it."
+  ],
+  "truth": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "engineers",
+   "level": "expert",
+   "use": "know"
+  },
+  "implied": [
+   "use"
+  ],
+  "absent": [],
+  "needed": [
+   "expert detail",
+   "stands alone"
+  ],
+  "unneeded": [
+   "everyday words",
+   "language",
+   "upkeep",
+   "weather",
+   "instructions"
+  ],
+  "answers": {
+   "outcome": "make",
+   "kind": "instruct",
+   "form": [
+    "document"
+   ],
+   "receiver": "engineers",
+   "level": "expert",
+   "use": "know"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Computing and information science"
+    ],
+    "tools": "Grafana and PagerDuty"
+   },
+   "earlier": [
+    {
+     "message": "Write up the login outage for the other engineers.",
+     "confirmed": {
+      "level": "expert",
+      "use": "know",
+      "form": [
+       "document"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "own 19",
+  "messages": [
+   "Can you find a cheaper way to heat a greenhouse through the winter? It should run on its own, and frost would kill everything inside."
+  ],
+  "truth": {
+   "outcome": "invent",
+   "kind": "ask",
+   "operator": "itself",
+   "worst": "loss",
+   "events": [
+    "weather"
+   ],
+   "form": [
+    "object"
+   ]
+  },
+  "implied": [
+   "form"
+  ],
+  "absent": [],
+  "needed": [
+   "weather",
+   "safe fallback",
+   "trial",
+   "parts",
+   "upkeep"
+  ],
+  "unneeded": [
+   "everyday words",
+   "sources",
+   "language",
+   "attack"
+  ],
+  "answers": {
+   "outcome": "invent",
+   "kind": "ask",
+   "operator": "itself",
+   "worst": "loss",
+   "events": [
+    "weather"
+   ],
+   "form": [
+    "object"
+   ],
+   "use": "build",
+   "lasts": "years"
+  },
+  "user": {
+   "settings": {},
+   "earlier": []
+  }
+ },
+ {
+  "id": "own 20",
+  "messages": [
+   "Prepare my 15 year old students for the periodic table test on Monday."
+  ],
+  "truth": {
+   "outcome": "learn",
+   "kind": "instruct",
+   "receiver": "students",
+   "deadline": "2026-12-28",
+   "level": "some",
+   "use": "act",
+   "lasts": "once",
+   "worst": "little"
+  },
+  "implied": [
+   "level",
+   "use",
+   "worst"
+  ],
+  "absent": [],
+  "needed": [
+   "ready to use",
+   "stands alone"
+  ],
+  "unneeded": [
+   "expert detail",
+   "sources",
+   "attack",
+   "upkeep",
+   "recipe",
+   "second look"
+  ],
+  "answers": {
+   "outcome": "learn",
+   "kind": "instruct",
+   "receiver": "students",
+   "deadline": "2026-12-28",
+   "level": "some",
+   "use": "act",
+   "lasts": "once",
+   "worst": "little"
+  },
+  "user": {
+   "settings": {
+    "expert": [
+     "Chemistry"
+    ],
+    "role": "Teacher",
+    "proof": "repeat"
+   },
+   "earlier": []
+  }
+ }
+]

@@ -70,6 +70,7 @@ function chrome() {
   const past = historyRuns.map((item, i) => btn('restore', item.title, 'Clock', '', i));
   el('side').innerHTML =
     btn('new', 'New task', 'Plus', 'primary') +
+    btn('ask', 'Ask EIC', 'MessageCircle') +
     btn('skills', 'All skills', 'Grid2X2', tab === 'Skills' ? 'sel' : '') +
     btn('choose', 'Native research', 'Compass', '', 'eic.native') +
     btn('choose', 'Translate the continuum', 'Layers', '', 'eic.translate') +
@@ -465,6 +466,9 @@ document.addEventListener('click', (event) => {
       break;
     case 'close':
       el('modal').close();
+      break;
+    case 'ask':
+      location.href = '/ask';
       break;
     case 'search':
       search();
