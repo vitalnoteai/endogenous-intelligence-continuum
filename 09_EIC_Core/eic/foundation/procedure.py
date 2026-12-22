@@ -22,6 +22,7 @@ OPS = {                                          # name -> (types in, type out, 
     "<": ((INT, INT), YES, "({} < {})"), "==": ((INT, INT), YES, "({} == {})"),
     "and": ((YES, YES), YES, "({} and {})"), "not": ((YES,), YES, "(not {})"),
 }
+LONGEST = 400                                    # steps something may go on for
 FRESH_FROM = 12                                  # with fewer cases than this all are needed to find it, and none is set aside
 EITHER_WAY = {"+", "*", "min", "max", "==", "and"}
 
@@ -73,6 +74,45 @@ def fold(body, start, items):
     return s
 
 
+def repeat(step, start, times):
+    """Do it that many times. `k` counts from 0."""
+    if times > LONGEST:
+        raise OverflowError
+    s = start
+    for k in range(times):
+        s = step(s, k)
+        if abs(s) > BIG:
+            raise OverflowError
+    return s
+
+
+def _going(step, start, test):
+    s, n = start, 0
+    while test(s):
+        s, n = step(s), n + 1
+        if n > LONGEST or abs(s) > BIG:
+            raise OverflowError
+    return s, n
+
+
+def settle(step, start, test):
+    """Go on for as long as the test holds: where it ends."""
+    return _going(step, start, test)[0]
+
+
+def count(step, start, test):
+    """The same: how many steps it took."""
+    return _going(step, start, test)[1]
+
+
+GOING = dict(repeat=repeat, settle=settle, count=count)
+
+
+def operations(skills):
+    """What EIC made that can be used on any two things of its sorts, in the form of OPS."""
+    return {n: (tuple(k["sorts"]), k["gives"], n + "({}, {})") for n, k in (skills or {}).items() if k.get("operation")}
+
+
 def running(body, start, lists):
     """`fold` over each list. Lists that are beginnings of one another are gone through together."""
     whole = max(lists, key=len, default=[])
@@ -90,16 +130,19 @@ def running(body, start, lists):
 
 
 def runner(text, names, skills=None):
-    space = {"__builtins__": {}, "min": min, "max": max, "fold": fold, **(skills or {})}
-    return eval(f"lambda {', '.join(names)}: {text}", space)
+    return eval(f"lambda {', '.join(names)}: {text}", _space() | (skills or {}))
+
+
+def _space():
+    return {"__builtins__": {}, "min": min, "max": max, "fold": fold, **GOING}
 
 
 def compiled(skills):
-    """Kept procedures as functions; each may use the ones before it."""
-    out = {}
+    """Kept procedures as functions; each may use others, in whatever order they are given."""
+    space = _space()
     for name, k in (skills or {}).items():
-        out[name] = runner(k["text"], k["names"], dict(out))
-    return out
+        space[name] = eval(f"lambda {', '.join(k['names'])}: {k['text']}", space)
+    return {name: space[name] for name in skills or {}}
 
 
 def grown(leaves, points, control, most, ops=OPS):
@@ -198,7 +241,7 @@ def _right(text, names, tools, cases):
 
 def _pieces(names, sorts, work, skills, tools, control, size, known=()):
     """(piece, what it gives on every case) for all distinct pieces, shortest first."""
-    out, seen = [], set()
+    out, seen, ops = [], set(), {**OPS, **operations(skills)}
 
     def add(piece, body=None, start=None, n=None):
         try:
@@ -236,7 +279,7 @@ def _pieces(names, sorts, work, skills, tools, control, size, known=()):
     for piece, _ in out:
         at.setdefault((piece.sort, piece.cost), []).append(piece)
     for cost in range(2, size + 3):
-        for name, (ins, sort, form) in OPS.items():
+        for name, (ins, sort, form) in ops.items():
             for split in ([(cost - 1,)] if len(ins) == 1 else [(i, cost - 1 - i) for i in range(1, cost - 1)]):
                 if name in EITHER_WAY and len(split) == 2 and split[0] > split[1]:
                     continue
@@ -245,7 +288,7 @@ def _pieces(names, sorts, work, skills, tools, control, size, known=()):
                         return sorted(out, key=lambda x: x[0].cost)
                     control.spend()
                     old = len(out)
-                    add(Piece(form.format(*(p.text for p in parts)), sort, cost, frozenset().union(*(p.uses for p in parts))))
+                    add(Piece(form.format(*(p.text for p in parts)), sort, cost, frozenset({name} - OPS.keys()).union(*(p.uses for p in parts))))
                     if len(out) > old:
                         at.setdefault((sort, cost), []).append(out[-1][0])
     return sorted(out, key=lambda x: x[0].cost)

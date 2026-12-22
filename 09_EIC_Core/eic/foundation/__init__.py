@@ -1,7 +1,15 @@
 """The foundation of EIC: one record, one loop, and the means to make abilities it does not have yet."""
+import time
+import uuid
+
 from . import discovered, mechanisms, uses
+from .advance import improve
+from .attending import Attending
 from .binding import bind
+from .coordinate import Coordinator
+from .duties import Duties
 from .effects import Outside
+from .events import Log
 from .forecasts import Believing
 from .keeping import Library, reflect
 from .laws import Law
@@ -9,6 +17,8 @@ from .loop import Control
 from .making import abilities
 from .modes import CANDIDATE, READ_ONLY, Run, release
 from .operate import operate
+from .order import Order
+from .proposals import Rules
 from .record import Record
 from .rules import TRUE, UNKNOWN
 from .skills import Maker, want
@@ -52,10 +62,10 @@ def earned(own, case):
 class EIC:
     """What everything outside the foundation talks to."""
 
-    def __init__(self, path=":memory:", outside=None):
+    def __init__(self, path=":memory:", outside=None, clock=time.time):
         """outside: ports by action, for what EIC may be allowed to change (see effects.py)."""
         self.record = Record(path)
-        self.outside = Outside(self.record, outside or {})
+        self.outside = Outside(self.record, outside or {}, clock)
         self.own = self.record.open(OWN)
         self.library = Library(self.own)                 # for looking at; a run gets its own copy, see modes.py
 
@@ -99,6 +109,17 @@ class EIC:
         run.finish(course.met)
         return dict(met=course.met, why=course.why, value=case.value(target), steps=work.done, able=case.value("able:" + target),
                     question=None if course.met else case.value("question"), ask_next=case.value("ask next"), effort=control.spent)
+
+    def advance(self, seconds=1800.0, task=None, say=lambda *_: None):
+        """Let EIC work on one of its own ways for a while (processor seconds), with nobody's problem at hand.
+
+        Without a task it is how the search for designs chooses its next idea. It practises on work it sets itself. Another way is kept only when it did better, on work drawn after
+        it was chosen, than the way in use. It can be released or withdrawn by name like anything else EIC made.
+        """
+        run = Run(self.own, CANDIDATE)
+        told = improve(run.own, task or Order(), seconds, say=say)
+        kept = run.finish(True, evidence=True)
+        return dict(kept=told.kept, why=told.why, gap=told.gap, tried=told.tried, used=told.used, confirmed=told.confirmed, learned=list(kept.learned))
 
     def suggested(self):
         """BCSO links EIC's own work points to, with the cases that showed each. They change nothing until approved."""
@@ -147,6 +168,21 @@ class EIC:
         earned(run.own, case)
         run.finish(got["met"], evidence=True)             # these rules foresaw what came later, whether or not the aim was reached
         return got
+
+    def attend(self, id, feeds, ways=(), limits=Rules(), units=None, near=None):
+        """Stay with a case while time goes by: `.run(seconds)` on what this returns, or `.turn()` for a single look.
+
+        feeds: the sources of readings, see attending.py. ways: functions that take the case's events and give a way of
+        thinking, see shadow.py; without any, only what is owed is followed up. limits: the owner's, see proposals.Rules.
+        Every step needs a grant from the owner.
+        """
+        case = self.record.open(id)
+        log = Log(case, [f.name for f in feeds], units, near)
+        return Attending(Coordinator(case, log, self.outside, limits, [w(log) for w in ways], uuid.uuid4().hex), feeds)
+
+    def owed(self):
+        """Every outcome that still has to be looked at, in any case, soonest first: what to go on with after a restart."""
+        return Duties(self.record, self.outside.clock).open()
 
     def matched(self, id):
         """Which BCSO classes the parts of a case may belong to, as plain data (binding.py): several each, with odds, and "none"."""

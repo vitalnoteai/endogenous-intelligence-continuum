@@ -64,6 +64,7 @@ class Grounding:                   # 2 -> 3
     rebuild: bool = False          # the system itself has changed
     unfit: tuple = ()              # signals no role explains: goes to the Inventor
     push: dict | None = None       # a safe, reversible {"move", "arguments"} that would settle a tie
+    together: tuple = ()           # ((probability, {signal: ((class id, share), ...)}), ...): which roles go together, likeliest first
 
 
 @dataclass(frozen=True)

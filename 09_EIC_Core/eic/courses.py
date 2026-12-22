@@ -38,6 +38,7 @@ SURE_NOISE = 2.0                 # readings' worth of trust in the noise estimat
 LEAST = 0.01                     # noise is not taken as less than 1%
 TOP = 400                        # placings of a spell kept, best first
 LIMIT = 150_000                  # role assignments weighed at most; the least likely courses are dropped first
+WHOLE = 400                      # whole assignments handed on, likeliest first; what is left out is said by the total
 SPELLS, SETTLED = 3, 8           # spells looked for in one record, and ticks after one before the next is sought
 
 
@@ -182,7 +183,8 @@ def _choose(best):
 
 
 def weigh(series, acts, options, counts, pairs):
-    """Probability of each option for each signal: [signal, option].
+    """(probability of each option for each signal: [signal, option], the likeliest whole assignments: [(probability,
+    option of each signal)]). The second says what the first cannot: that two signals share one doubt, or one role.
 
     `series`: one array per signal, by tick, nan where missing. `acts`: ticks at which an act of ours could first show.
     `options`: tuples of courses, one of them (None,). `counts[o][k]`: probability that k signals have option o.
@@ -230,7 +232,9 @@ def weigh(series, acts, options, counts, pairs):
     out = np.zeros((len(whole), len(options)))
     for i in names:
         out[i, keep[i]] = chance.sum(tuple(j for j in names if j != i))
-    return out
+    likely = np.argsort(-chance, axis=None, kind="stable")[:WHOLE]
+    return out, [(float(chance.flat[n]), tuple(keep[i][k] for i, k in zip(names, np.unravel_index(n, chance.shape))))
+                 for n in likely if chance.flat[n] > 0]
 
 
 def _together(series, keep, options, counts, pairs, until):

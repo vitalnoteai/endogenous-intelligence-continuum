@@ -16,7 +16,8 @@ from itertools import product
 from .explore import MAKE, Engine, TooLarge, passes
 from .loop import Step
 from .rules import holds
-from .systems import BOOL, FIXED, NUMBER, Move, Purpose, Store, System, Unfit, reference, references, seen, top, tree
+from .split import pieces
+from .systems import BOOL, FIXED, NUMBER, Move, Purpose, Store, System, Unfit, reference, references, seen, sketch, top, tree
 
 
 @dataclass(frozen=True)
@@ -28,13 +29,14 @@ class Edit:
     to: str = ""                 # the value it is set to
     item: object = None          # the new Store or Move
 
-    def apply(self, system):
+    def apply(self, system, change=replace):
+        """change: how the new system is put together; `sketch` leaves out the check."""
         if self.do == "store":
-            return replace(system, stores=system.stores + (self.item,), made=system.made + (self.item.name,))
+            return change(system, stores=system.stores + (self.item,), made=system.made + (self.item.name,))
         if self.do == "move":
-            return replace(system, moves=system.moves + (self.item,), made=system.made + (self.item.name,))
+            return change(system, moves=system.moves + (self.item,), made=system.made + (self.item.name,))
         if self.do == "kind":         # a new sort of member, of which there is one
-            return replace(system, sizes=system.sizes + ((self.what, 1),), made=system.made + (self.what,))
+            return change(system, sizes=system.sizes + ((self.what, 1),), made=system.made + (self.what,))
         m = system.move(self.move)
         if self.do == "join":         # the move is now made together with another member
             if not m.open or len(m.by) > 2:
@@ -52,7 +54,7 @@ class Edit:
             if self.what in dict(m.sets):
                 raise Unfit(f"{m.name} already sets {self.what}")
             new = replace(m, sets=m.sets + ((self.what, self.to),))
-        return replace(system, moves=tuple(new if x is m else x for x in system.moves))
+        return change(system, moves=tuple(new if x is m else x for x in system.moves))
 
     def licence(self, system):
         """The BCSO relation this change claims, and whether UBSRL lets the claim stand in this system."""
@@ -119,6 +121,8 @@ class Problem:
     blind: bool = False       # the one who acted could not have known
 
     def __str__(self):
+        if isinstance(self.what, str):
+            return self.what
         if self.kind == "purpose":
             return f"{self.what[0]} can no longer happen for {dict(self.what[1])}"
         if getattr(self.what, "dead", False):
@@ -160,12 +164,33 @@ class Growth:
                 if broken or lost:
                     break
         except TooLarge:
-            return Picture("too many situations to check", ())
+            apart = self._in_pieces(design)
+            if apart is None:
+                return Picture("too many situations to check", ())
+            engine, broken, lost = apart
         if broken and broken.steps:
             failure = (tuple(x for x in engine.system.sizes if x[0] not in design.system.made), broken)
             if failure not in self.failures:
                 self.failures.append(failure)
         return Picture(broken, lost, engine)
+
+    @staticmethod
+    def _in_pieces(design):
+        """What is wrong with a system too large to follow whole, from following each part that has nothing to do with the
+        rest: (engine, broken, lost), or None when that is too much as well."""
+        parts, lost, engine = pieces(design.system), (), design.engine
+        if len(parts) < 2:
+            return None
+        try:
+            for part in parts:
+                for sizes in (part.sizes, *wider(part)):
+                    engine = Engine(replace(part, sizes=sizes))
+                    broken, lost = engine.breach(), tuple(engine.lost())
+                    if broken or lost:
+                        return engine, broken, lost
+        except TooLarge:
+            return None
+        return engine, None, ()
 
     @staticmethod
     def _lost(design):
@@ -260,7 +285,7 @@ class Growth:
             if m.open and name not in system.made and (problem.blind or not self.look):
                 for edits in concepts(system, m):
                     try:
-                        grown = build(system, edits)
+                        grown = build(system, edits, sketch)          # checked when the change is really tried
                     except Unfit:
                         continue
                     new = grown.stores[-1]
@@ -419,6 +444,10 @@ class Growth:
     def key(self, design):
         return frozenset(design.edits)
 
+    @staticmethod
+    def told(step):
+        return told(step)
+
     def hope(self, picture):
         """How far this still looks from the end."""
         if isinstance(picture.broken, str):
@@ -452,7 +481,12 @@ def engine_params(system, move, a):
 
 
 def _step(says, cost, edits):
-    return Step(says or "; ".join(map(str, edits)), cost, edits)
+    return Step(says, cost, edits)
+
+
+def told(step):
+    """A step in words. Most steps are never taken, so the words are only made when they are asked for."""
+    return step.says or "; ".join(map(str, step.do))
 
 
 # ---- the small language changes are written in
@@ -596,6 +630,11 @@ def trim(design, control):
 def careful(system):
     """The system with what it could already do written down as purposes, so that a repair does not quietly take it away:
     every move someone can make stays of use, and what could always still happen goes on being so."""
+    parts = pieces(system)
+    if len(parts) > 1:                      # each by itself, which says the same and is far less to follow
+        each = [careful(p) for p in parts]
+        named = {p.name: p for x in each for p in x.purposes}
+        return replace(system, purposes=tuple(named[p.name] for p in system.purposes), keep=tuple(m.name for m in system.moves if any(m.name in x.keep for x in each)))
     free = replace(system, limits=())
     e = Engine(free)
     try:
@@ -634,9 +673,9 @@ def bare(design):
                    stores=tuple(s for s in design.system.stores if s.name not in made))
 
 
-def build(system, edits):
+def build(system, edits, change=replace):
     for e in edits:
-        system = e.apply(system)
+        system = e.apply(system, change)
     return system
 
 

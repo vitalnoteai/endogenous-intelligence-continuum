@@ -11,7 +11,7 @@ A setting says which links a use reads and how it reads them:
     by      "pool", over all classes at once and blind to which part is meant; "parts", through what each part of this system may be
             (binding.py); for checks also "all": every question there is, whatever BCSO says, which is what BCSO has to beat
 
-The settings hold for the whole process and are made before anything is read. Without any, everything is as it was before.
+The settings hold for the whole process and are made before anything is read. Without any, everything is as below.
 """
 from functools import lru_cache
 
@@ -23,6 +23,7 @@ WAYS = {SEARCH: ("pool", "parts"), PROPOSALS: ("pool", "parts"), CHECKS: ("pool"
 AS_IT_IS, OFF = "as it is", "off"
 _cards = None
 _set = {u: dict(links=AS_IT_IS, by="pool") for u in USES}
+_set[CHECKS]["by"] = "all"        # measured on 38 finished designs: it found all 14 real risks with 22 tries, "pool" 4 with 5
 
 
 def switch(**settings):
