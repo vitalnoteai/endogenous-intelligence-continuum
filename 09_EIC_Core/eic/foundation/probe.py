@@ -10,8 +10,9 @@ from itertools import product
 
 from .explore import Engine, TooLarge
 from .meaning import meanings, questions
-from .systems import BOOL, NOBODY, Move, Store, reference, tree
+from .systems import BOOL, NOBODY, Move, Store, references, reference, tree
 
+MOST = 60            # situations looked at for whether a happening strands anybody
 UNCERTAIN, HAZARD, DELAY, DISTURBED = "BCSOR:032", "BCSOR:098", "BCSOR:071", "BCSOR:019"
 
 
@@ -46,7 +47,11 @@ def _holder(system, entry):
 
 
 def probe(system, more=()):
-    """What each happening does to the limits, and whether it can leave a purpose unreachable that was reachable."""
+    """What each happening does to the limits, and whether it can leave a purpose unreachable that was reachable.
+
+    Each report says how many variants the question needs and how many were followed to the end. `keeps` is False as soon
+    as one breaks a limit, True only when all of them were followed, and None with a `reason` in every other case.
+    """
     out = []
     for relation, says, move, apart in happenings(system, more):
         if relation == DELAY:
@@ -55,41 +60,106 @@ def probe(system, more=()):
         moved = replace(system, moves=system.moves + (move,))
         if apart:            # the two halves need different members, as the whole move did
             moved = replace(moved, moves=system.moves + (replace(move, copies=()),))
-        found = dict(relation=relation, says=says)
+        found = dict(relation=relation, says=says, required=1, completed=0, keeps=None)
         try:
             broken = _breach(Engine(moved), move.name, apart)
-            found["keeps"] = broken is None
+            found |= dict(completed=1, keeps=broken is None)
             if broken:
                 found["breaks"] = broken.limit
                 found["how"] = [s[0] for s in broken.steps]
             else:
-                found["costs"] = _stranded(moved, move, apart)
+                found["costs"], found["all_costs_seen"] = _stranded(moved, move, apart)
         except TooLarge:
-            found["keeps"] = None
+            found |= dict(reason=UNFINISHED) if found["keeps"] is None else dict(costs=[], all_costs_seen=False)
         out.append(found)
     return out
 
 
+UNFINISHED = "there are too many situations to follow them all"
+
+
+def settled(report):
+    """Whether the question was answered: something broke, everything it needs was followed, or it does not arise."""
+    return report["keeps"] is not None or report.get("applies") is False
+
+
 def _late(system, says, m):
-    """The move in two parts: each side in turn acts first, and the rest arrives at any later time, or not yet."""
-    found = dict(relation=DELAY, says=says, keeps=True)
-    for first in m.by:
-        now = tuple(s for s in m.sets if _holder(system, s[0]) == first)
-        then = tuple(s for s in m.sets if s not in now)
-        if not now or not then or any("[" in to for _, to in then):
-            continue                       # one side has no part in it, or the rest would be worked out from what has changed since
-        way = Store("on_its_way", tuple(k for _, k in m.params), BOOL, NOBODY)
-        entry = f"on_its_way[{','.join(p for p, _ in m.params)}]"
-        moves = tuple(replace(m, sets=(*now, (entry, "True"))) if x is m else x for x in system.moves)
-        slow = replace(system, stores=system.stores + (way,), moves=moves + (
-            Move("arrives", m.params, (), (entry,), (*then, (entry, "False")), (), False, True),))
+    """The move in two parts: each side in turn acts first, and the rest arrives at any later time, or not yet.
+
+    What the late side will be told is worked out when the move is made, from how things stood then, and travels as it is.
+    """
+    sides = [(first, tuple(s for s in m.sets if _holder(system, s[0]) == first)) for first in m.by]
+    sides = [(first, now, tuple(s for s in m.sets if s not in now)) for first, now in sides if now and len(now) < len(m.sets)]
+    found = dict(relation=DELAY, says=says, required=len(sides), completed=0, keeps=None, orderings=[])
+    if not sides:
+        return found | dict(completed_orderings=0, applies=False, reason="no side has a part of its own that could come first")
+    for first, now, then in sides:
+        look = dict(first=first, later=[t for t, _ in then])
+        found["orderings"].append(look)
+        slow, way, sent = _slowed(system, m, now, then)
+        engine = Engine(slow)
         try:
-            broken = Engine(slow).breach()
+            broken = engine.breach(keep=True)
         except TooLarge:
-            return found | dict(keeps=None)
+            look["reason"] = UNFINISHED
+            continue
         if broken:
-            return found | dict(keeps=False, breaks=broken.limit, how=[s[0] for s in broken.steps])
-    return found
+            return found | dict(completed_orderings=found["completed"], keeps=False, breaks=broken.limit, how=[s[0] for s in broken.steps])
+        if _overtaken(engine, m, way, sent):
+            look["reason"] = "the same members can send something else before the first has arrived, and which counts is not described"
+            continue
+        found["completed"] += 1
+    found["completed_orderings"] = found["completed"]
+    if found["completed"] == len(sides):
+        return found | dict(keeps=True)
+    return found | dict(reason="; ".join(dict.fromkeys(x["reason"] for x in found["orderings"] if "reason" in x)))
+
+
+def _slowed(system, m, now, then):
+    """The system with this move cut in two, and what is on its way between the halves kept in records nobody holds."""
+    names, kinds = ",".join(p for p, _ in m.params), tuple(k for _, k in m.params)
+    taken = {s.name for s in system.stores}
+
+    def free(name):
+        while name in taken:
+            name += "_"
+        taken.add(name)
+        return name
+    way = free("on_its_way")
+    stores, sent, arrives, clear = [Store(way, kinds, BOOL, NOBODY)], [], [], []
+    for target, to in then:
+        node = tree(to)
+        if not references(node) and to in ("True", "False", "None", *(p for p, _ in m.params)) or to.lstrip("-").isdigit():
+            arrives.append((target, to))             # it is the same whenever it arrives
+            continue
+        s = system.store(reference(tree(target))[0])
+        kept = free("sent_" + s.name)
+        empty = "0" if s.start is not None and type(s.start) is int or ".." in str(s.value) else "False" if s.value == BOOL else "None"
+        stores.append(Store(kept, kinds, s.value, NOBODY))
+        sent.append((f"{kept}[{names}]", to))
+        arrives.append((target, f"{kept}[{names}]"))
+        clear.append((f"{kept}[{names}]", empty))
+    entry = f"{way}[{names}]"
+    moves = tuple(replace(m, sets=(*now, *sent, (entry, "True"))) if x is m else x for x in system.moves)
+    arrival = Move(free("arrives"), m.params, (), (entry,), (*arrives, *clear, (entry, "False")), (), False, True)
+    return replace(system, stores=system.stores + tuple(stores), moves=moves + (arrival,)), way, [k.split("[")[0] for k, _ in sent]
+
+
+def _overtaken(engine, m, way, sent):
+    """Whether something is sent again, with another content, while the first is still on its way."""
+    if not sent:
+        return False
+    slots = {}
+    for i, (move, a) in enumerate(engine.calls):
+        if move.name == m.name:
+            at = tuple(a[p] for p, _ in m.params)
+            slots[i] = engine.slot[way, at], [engine.slot[s, at] for s in sent]
+    for s in engine.reached:
+        if any(s[flag] for flag, _ in slots.values()):
+            for i, t in engine.after(s):
+                if i in slots and s[slots[i][0]] and any(s[k] != t[k] for k in slots[i][1]):
+                    return True
+    return False
 
 
 def _breach(engine, name, apart):
@@ -109,18 +179,20 @@ def _apart(engine, move, names):
 
 
 def _stranded(system, move, apart):
-    """Purposes that can be reached just before the happening and never again after it."""
+    """Purposes that can be reached just before the happening and never again after it, and whether every such moment was looked at."""
     e = Engine(system)
     _apart(e, move.name, apart)
     e.breach(keep=True)
     lost, looked = set(), 0
     for s in list(e.reached):
         for i, t in e.after(s):
-            if e.calls[i][0].name != move.name or looked > 60:
+            if e.calls[i][0].name != move.name:
                 continue
             looked += 1
+            if looked > MOST:
+                return sorted({name for name, _ in lost}), False
             lost |= set(_reach(e, s)) - set(_reach(e, t))
-    return sorted({name for name, _ in lost})
+    return sorted({name for name, _ in lost}), True
 
 
 def _reach(engine, s):

@@ -27,8 +27,8 @@ def key(form):
 class Library:
     """The kept methods, offered to a search wherever their roles can be played."""
 
-    def __init__(self, own, trying=None, methods=None, lore=None):
-        self.own, self.trying, self.held, self._lore = own, trying, methods, lore
+    def __init__(self, own, trying=None, methods=None, lore=None, run=None):
+        self.own, self.trying, self.held, self._lore, self.run = own, trying, methods, lore, run
 
     def copy(self):
         return Library(None, methods=self.methods(), lore=self.lore())
@@ -58,6 +58,9 @@ class Library:
     def practise(self, found, edits):
         """Add one piece of work, finished or not, to what is known about searching."""
         if self.own is None:
+            return
+        if self.run:                                 # in a run nothing is learned from a search before its result is checked
+            self.run.practice.append((found, tuple(edits)))
             return
         now = {k: list(v) for k, v in self.habits().items()}
         for sort, n in found.tried.items():
@@ -157,11 +160,17 @@ def _elsewhere(own, control, n):
         out.append(dict(on=name, made_by_eic=own_made, met=use.met, used=used, effort=spent,
                         **(dict(without=alone, without_met=bare.met) if used else {})))
     worked = [x for x in out if x["used"]]           # where its roles cannot be played it was not of use, and that is noted
-    good = all(not x["without_met"] or x["effort"] <= x["without"] for x in worked) and \
-        any(not x["without_met"] or x["effort"] < x["without"] for x in worked)
+    good = helped(worked)
     own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
     if not good:
         own.learn(n["trial"].replace("trial", "held"), out, "simulated", "EIC", [n["method"]])
+
+
+def helped(runs):
+    """Whether a method earned its place: it must have reached the answer itself. That going without it failed as well
+    earns nothing, and failing where going without it succeeds is held against it."""
+    return all((x["met"] and x["effort"] <= x["without"]) if x["without_met"] else True for x in runs) and \
+        any(x["met"] and (not x["without_met"] or x["effort"] < x["without"]) for x in runs)
 
 
 def pursue_on(system, library, control):

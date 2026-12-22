@@ -33,7 +33,7 @@ class Law:
     level: str                        # what it had to look at
     hidden: tuple = ()                # (body, start) for each value it keeps that nobody can see
     rivals: tuple = ()
-    kept_back: int = 0
+    kept_back: int = 0                # results that helped to choose it; what counts for it is only what it foresaw later
     foreseen: int = 0                 # new results it had right and the description had wrong
     source: str = ""                  # the rule as it was built
     value: str = ""                   # "bool", "number" or a kind: how to read the result back

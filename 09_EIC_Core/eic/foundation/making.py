@@ -9,7 +9,7 @@ import tempfile
 from .explore import Engine
 from .growth import Design, Growth, bare, careful, trim, wider
 from .meaning import unstated
-from .probe import described, probe
+from .probe import described, probe, settled
 from .proof import apart, beyond, clash
 from .recheck import recheck
 from .search import search
@@ -145,6 +145,7 @@ class View:
         me = self.people[self.s["index"][self.s["held"]], key[self.s["held"]]]
         return getattr(me, "get_" + self.s["name"])(*[k for i, k in enumerate(key) if i != self.s["held"]])
 def called(m): return __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower()
+def given(m): return made.RECORDS[called(m)]
 def fill(params): return {p: rng.randrange(kinds[k]) for p, k in params.items()}
 import itertools
 for _ in range(60):
@@ -158,10 +159,10 @@ for _ in range(60):
         global done, refused
         try:
             getattr(made, called(m))(
-                *[people[k, a[p]] if p in m["by"] else a[p] for p, k in m["params"].items()],
-                *([people["world"]] if any(stores[t.split("[")[0]]["held"] == "nobody" for t in m["sets"]) else [])); done += 1; return True
+                *[people[k, a[p]] if p in given(m) else a[p] for p, k in m["params"].items()],
+                *([people["world"]] if called(m) in made.WORLD_TOO else [])); done += 1; return True
         except made.Refused: refused += 1; return False
-    acts = [m for m in d["moves"] if m["by"]]; timed = hasattr(made, "time_passes")
+    acts = [m for m in d["moves"] if hasattr(made, called(m)) and called(m) != "time_passes"]; timed = hasattr(made, "time_passes")
     prompt = [m for m in acts if timed and called(m) in made.AT_ONCE]
     for _ in range(40):
         m = rng.choice(acts + [None] * timed * (1 + len(acts) // 2))
@@ -194,6 +195,8 @@ def _answer(case, control):
         changes=d["changes"], made_from=[dict(change=a, came_from=b) for a, b in zip(d["changes"], d["origin"])], given_up=d["given_up"], module=case.value("work")["module"],
         checked=[dict(sizes=x["sizes"], situations=x["looked"]) for x in looks],
         holds_only_if=[x["says"] + " never happens" for x in conditions["tried"] if x["keeps"] is False],
+        not_settled=[dict(what=x["says"], because=x.get("reason") or "only some of the moments it can happen at were looked at")
+                     for x in conditions["tried"] if not settled(x) or x.get("all_costs_seen") is False],
         can_strand=[dict(when=x["says"], purposes=x["costs"]) for x in conditions["tried"] if x.get("costs")],
         meanings=conditions["meanings"], limits="Checked in every situation up to these sizes. Larger ones are not proven."),
         "inferred", "EIC", ["design", "verified", "conditions", "work", "usable"])
