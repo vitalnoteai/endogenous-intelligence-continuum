@@ -3,7 +3,10 @@ import ast
 import json
 import re
 
-from .systems import BOOL, FIXED, dump, reference, tree
+from .systems import BOOL, FIXED, NOBODY, SIGNS, dump, reference, top, tree
+
+
+WORLD = "world"
 
 
 def words(name):
@@ -17,24 +20,33 @@ def module(system, titles=None):
            "Each member keeps its own Records. A move is given the records of everyone who takes part in it.", '"""', "",
            f"DESIGN = {json.dumps(dump(system))!r}", "", "",
            "class Refused(Exception):", '    """The move may not be made now. The message is the condition that failed."""', "", ""]
-    kinds = list(dict.fromkeys(s.index[s.held] for s in system.stores if s.held != FIXED))
+    kinds = list(dict.fromkeys(s.index[s.held] for s in system.stores if isinstance(s.held, int)))
     fixed = [s for s in system.stores if s.held == FIXED]
     for s in fixed:
-        out += [f"def {s.name}({', '.join('k%d' % i for i in range(len(s.index)))}):", f"    return {_start(s, 'k0')}", "", ""]
+        out += [f"def {s.name}({', '.join('k%d' % i for i in range(len(s.index)))}):", f"    return {_start(s, ['k%d' % i for i in range(len(s.index))])}", "", ""]
     for kind in kinds:
-        held = [s for s in system.stores if s.held != FIXED and s.index[s.held] == kind]
+        held = [s for s in system.stores if isinstance(s.held, int) and s.index[s.held] == kind]
         out += [f"class {words(kind).title().replace('_', '')}Records:", f'    """What one {kind} keeps."""',
                 "    def __init__(self, me):", "        self.me = me"]
         out += [f"        self.{s.name} = {{}}" for s in held]
         for s in held:
             rest = [f"k{i}" for i in range(len(s.index)) if i != s.held]
             out += ["", f"    def get_{s.name}(self{''.join(', ' + r for r in rest)}):",
-                    f"        return self.{s.name}.get(({''.join(r + ', ' for r in rest)}), {_start(s, 'self.me')})"]
+                    f"        return self.{s.name}.get(({''.join(r + ', ' for r in rest)}), {_start(s, ['self.me' if i == s.held else 'k%d' % i for i in range(len(s.index))])})"]
+        out += ["", ""]
+    world = [s for s in system.stores if s.held == NOBODY]
+    if world:
+        out += ["class World:", '    """What no member sees. Every move that changes it is given it."""', "    def __init__(self):"]
+        out += [f"        self.{s.name} = {{}}" for s in world]
+        for s in world:
+            names = [f"k{i}" for i in range(len(s.index))]
+            out += ["", f"    def get_{s.name}(self, {', '.join(names)}):",
+                    f"        return self.{s.name}.get(({', '.join(names)}, ), {_start(s, names)})"]
         out += ["", ""]
     for m in system.moves:
         if not m.by:
             continue
-        given = [p for p, _ in m.params]
+        given = [p for p, _ in m.params] + ([WORLD] if touches(system, m) else [])
         out += [f"def {titles.get(m.name, words(m.name))}({', '.join(given)}):",
                 f'    """Made by {" and ".join(m.by)}. {", ".join(m.by)}: records. Others: names."""']
         for i, a in enumerate(m.by):
@@ -44,17 +56,33 @@ def module(system, titles=None):
             out += [f"    if not ({_code(system, m, tree(f))}):", f"        raise Refused({f!r})"]
         for i, (_, f) in enumerate(m.sets):
             out.append(f"    v{i} = {_code(system, m, tree(f))}")
+            high = top(system.store(reference(tree(m.sets[i][0]))[0]).value)
+            if high is not None:
+                out += [f"    if not 0 <= v{i} <= {high}:", f"        raise Refused({m.sets[i][0] + ' has no room for that'!r})"]
         for i, (target, _) in enumerate(m.sets):
             name, where = reference(tree(target))
             s = system.store(name)
             rest = "".join(_who(m, w) + ", " for j, w in enumerate(where) if j != s.held)
-            out.append(f"    {where[s.held]}.{name}[({rest})] = v{i}")
+            out.append(f"    {WORLD if s.held == NOBODY else where[s.held]}.{name}[({rest})] = v{i}")
         out += ["", ""]
     return "\n".join(out).rstrip() + "\n"
 
 
 def _start(s, holder):
-    return {"empty": "False" if s.value == BOOL else "None", "all": "True", "first": "0", "one": f"{holder} == 0"}[s.start]
+    return _first(s, holder)
+
+
+def _first(s, names):
+    if top(s.value) is not None:
+        return str(s.start if type(s.start) is int else 0)
+    if str(s.start).startswith("at:"):
+        return f"{names[int(s.start[3:])]} == 0"
+    return {"empty": "False" if s.value == BOOL else "None", "all": "True", "first": "0"}[s.start]
+
+
+def touches(system, m):
+    """Whether a move changes anything out in the world."""
+    return any(system.store(reference(tree(t))[0]).held == NOBODY for t, _ in m.sets)
 
 
 def _who(m, name):
@@ -69,6 +97,8 @@ def _code(system, m, node):
     if isinstance(node, ast.Subscript):
         name, where = reference(node)
         s = system.store(name)
+        if s.held == NOBODY:
+            return f"{WORLD}.get_{name}({', '.join(_who(m, w) for w in where)})"
         if s.held == FIXED:
             return f"{name}({', '.join(_who(m, w) for w in where)})"
         return f"{where[s.held]}.get_{name}({', '.join(_who(m, w) for i, w in enumerate(where) if i != s.held)})"
@@ -76,5 +106,6 @@ def _code(system, m, node):
         return f"(not {_code(system, m, node.operand)})"
     if isinstance(node, ast.BoolOp):
         return "(" + (" and " if isinstance(node.op, ast.And) else " or ").join(_code(system, m, v) for v in node.values) + ")"
-    word = "==" if isinstance(node.ops[0], ast.Eq) else "!="
-    return f"({_code(system, m, node.left)} {word} {_code(system, m, node.comparators[0])})"
+    if isinstance(node, ast.BinOp):
+        return f"({_code(system, m, node.left)} {'+' if isinstance(node.op, ast.Add) else '-'} {_code(system, m, node.right)})"
+    return f"({_code(system, m, node.left)} {SIGNS[type(node.ops[0])]} {_code(system, m, node.comparators[0])})"

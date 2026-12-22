@@ -107,6 +107,7 @@ class View:
     def __getitem__(self, key):
         key = key if isinstance(key, tuple) else (key,)
         if self.s["held"] == "fixed": return getattr(made, self.s["name"])(*key)
+        if self.s["held"] == "nobody": return getattr(self.people["world"], "get_" + self.s["name"])(*key)
         me = self.people[self.s["index"][self.s["held"]], key[self.s["held"]]]
         return getattr(me, "get_" + self.s["name"])(*[k for i, k in enumerate(key) if i != self.s["held"]])
 def fill(params): return {p: rng.randrange(kinds[k]) for p, k in params.items()}
@@ -116,12 +117,14 @@ for _ in range(60):
     for k in kinds:
         cls = getattr(made, "".join(w.title() for w in __import__("re").split(r"\\W+", k)) .replace("_", "") + "Records", None)
         if cls: people.update({(k, i): cls(i) for i in range(kinds[k])})
+    if hasattr(made, "World"): people["world"] = made.World()
     view = {n: View(n, people) for n in stores}
     for _ in range(40):
         m = rng.choice([m for m in d["moves"] if m["by"]]); a = fill(m["params"])
         try:
             getattr(made, __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower())(
-                *[people[k, a[p]] if p in m["by"] else a[p] for p, k in m["params"].items()]); done += 1
+                *[people[k, a[p]] if p in m["by"] else a[p] for p, k in m["params"].items()],
+                *([people["world"]] if any(stores[t.split("[")[0]]["held"] == "nobody" for t in m["sets"]) else [])); done += 1
         except made.Refused: refused += 1
         for x in d["limits"]:
             for v in itertools.product(*(range(kinds[k]) for k in x["params"].values())):

@@ -12,7 +12,7 @@ from .growth import Design, Growth
 from .loop import Control, pursue
 from .rules import TRUE, judge, open_parts
 from .shared import fits, says
-from .systems import BOOL, Limit, Move, Purpose, Store, System, dump, load
+from .systems import BOOL, NUMBER, Limit, Move, Purpose, Store, System, dump, load
 from .work import Ability, Work
 import re
 
@@ -148,10 +148,15 @@ def _keep(own, n):
 
 # ---- a related problem of EIC's own
 
+def turned(s):
+    """The start of a record whose index has been turned round."""
+    return f"at:{len(s.index) - 1 - int(s.start[3:])}" if str(s.start).startswith("at:") else s.start
+
+
 def relative(system):
     """The same sort of trouble in a different body: other names, records listed the other way round, and every record
     that could only be filled can now also be emptied by whoever holds it."""
-    kinds = {k: f"kind{i}" for i, (k, _) in enumerate(system.sizes)} | {BOOL: BOOL}
+    kinds = {k: f"sort{i}" for i, (k, _) in enumerate(system.sizes)}
     names = {s.name: f"record{i}" for i, s in enumerate(system.stores)}
 
     def turn(text):
@@ -163,13 +168,13 @@ def relative(system):
     def pairs(params):
         return tuple((p, kinds[k]) for p, k in params)
 
-    stores = tuple(Store(names[s.name], tuple(kinds[k] for k in reversed(s.index)), kinds[s.value],
-                         s.held if s.held == "fixed" else len(s.index) - 1 - s.held, s.start) for s in system.stores)
+    stores = tuple(Store(names[s.name], tuple(kinds[k] for k in reversed(s.index)), kinds.get(s.value, s.value),
+                         len(s.index) - 1 - s.held if isinstance(s.held, int) else s.held, turned(s)) for s in system.stores)
     moves = tuple(replace(m, name=f"act{i}", params=pairs(m.params), needs=tuple(map(turn, m.needs)),
                           sets=tuple((turn(a), turn(b)) for a, b in m.sets)) for i, m in enumerate(system.moves))
     back = []
     for s in stores:
-        if s.held != "fixed" and not any(e == "None" or e == "False" for m in moves for a, e in m.sets if a.startswith(s.name)):
+        if isinstance(s.held, int) and s.sort != NUMBER and not any(e == "None" or e == "False" for m in moves for a, e in m.sets if a.startswith(s.name)):
             params = tuple((f"p{i}", k) for i, k in enumerate(s.index))
             entry = f"{s.name}[{','.join(p for p, _ in params)}]"
             filled = entry if s.value == BOOL else f"{entry} != None"
@@ -177,4 +182,5 @@ def relative(system):
                              ((entry, "False" if s.value == BOOL else "None"),)))
     return System("a relative of " + system.name, tuple((kinds[k], n) for k, n in system.sizes), stores, moves + tuple(back),
                   tuple(Limit(x.name, pairs(x.params), turn(x.holds)) for x in system.limits),
-                  tuple(Purpose(p.name, pairs(p.each), pairs(p.some), turn(p.reach), p.alone) for p in system.purposes))
+                  tuple(Purpose(p.name, pairs(p.each), pairs(p.some), turn(p.reach), p.alone, p.always) for p in system.purposes),
+                  exact=tuple(kinds[k] for k in system.exact))

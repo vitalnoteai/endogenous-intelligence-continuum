@@ -104,9 +104,6 @@ class Work:
     def key(self, case):
         return case.rev
 
-    def promise(self, case):
-        return 0.0
-
     def distance(self, picture):
         return sum(picture[t] != TRUE for t in self.targets)
 

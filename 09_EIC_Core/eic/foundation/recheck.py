@@ -6,7 +6,7 @@ fault in the compiled engine is unlikely to be repeated here.
 import ast
 from itertools import product
 
-from .systems import FIXED
+from .systems import FIXED, NOBODY, top
 
 
 def _value(node, names, state):
@@ -25,8 +25,23 @@ def _value(node, names, state):
         case ast.BoolOp():
             return any(_value(v, names, state) for v in node.values)
         case ast.Compare():
-            same = _value(node.left, names, state) == _value(node.comparators[0], names, state)
-            return same if isinstance(node.ops[0], ast.Eq) else not same
+            a, b = _value(node.left, names, state), _value(node.comparators[0], names, state)
+            match node.ops[0]:
+                case ast.Eq():
+                    return a == b
+                case ast.NotEq():
+                    return a != b
+                case ast.Lt():
+                    return a < b
+                case ast.LtE():
+                    return a <= b
+                case ast.Gt():
+                    return a > b
+                case ast.GtE():
+                    return a >= b
+        case ast.BinOp():
+            a, b = _value(node.left, names, state), _value(node.right, names, state)
+            return a + b if isinstance(node.op, ast.Add) else a - b
     raise TypeError(ast.dump(node))
 
 
@@ -57,7 +72,7 @@ def _next(system, sizes, state, only=None, happenings=True):
                 kind, giver, taker = of[m.copies[0]], a[m.copies[0]], a[m.copies[1]]
                 for key in state:
                     s = kinds[key[0]]
-                    if s.held != FIXED and s.index[s.held] == kind and key[1 + s.held] == taker:
+                    if isinstance(s.held, int) and s.index[s.held] == kind and key[1 + s.held] == taker:
                         source = list(key)
                         source[1 + s.held] = giver
                         new[key] = state[tuple(source)]
@@ -65,16 +80,21 @@ def _next(system, sizes, state, only=None, happenings=True):
                 node = _read(where)
                 inner = node.slice.elts if isinstance(node.slice, ast.Tuple) else [node.slice]
                 new[(node.value.id,) + tuple(a[p.id] for p in inner)] = _value(_read(f), a, state)
-            yield new
+            if all(top(kinds[k[0]].value) is None or 0 <= v <= top(kinds[k[0]].value) for k, v in new.items()):
+                yield new
 
 
 def _walk(system, sizes, only=None, happenings=True, most=40000):
     start = {}
     for s in system.stores:
         for where in product(*[range(sizes[k]) for k in s.index]):
-            holder = where[0 if s.held == FIXED else s.held]
-            start[(s.name,) + where] = {"empty": False if s.value == "bool" else None, "all": True, "first": 0,
-                                        "one": holder == 0}[s.start]
+            if top(s.value) is not None:
+                first = s.start if type(s.start) is int else 0
+            elif str(s.start).startswith("at:"):
+                first = where[int(s.start[3:])] == 0
+            else:
+                first = {"empty": False if s.value == "bool" else None, "all": True, "first": 0}[s.start]
+            start[(s.name,) + where] = first
     stack, met = [start], {tuple(start.values())}
     while stack:
         state = stack.pop()
@@ -86,6 +106,22 @@ def _walk(system, sizes, only=None, happenings=True, most=40000):
                     raise OverflowError("too many situations for the second check")
                 met.add(key)
                 stack.append(new)
+
+
+def _lasts(system, sizes, p):
+    """Whether the purpose can still come about from every situation, by crossing off those that can until none is added."""
+    states = list(_walk(system, sizes))
+    follow = {tuple(s.values()): [tuple(n.values()) for n in _next(system, sizes, s, None, False)] for s in states}
+    for a in _fill(p.each, sizes):
+        fine = {tuple(s.values()) for s in states if any(_value(_read(p.reach), {**a, **b}, s) for b in _fill(p.some, sizes))}
+        while True:
+            more = {s for s, after in follow.items() if s not in fine and any(n in fine for n in after)}
+            if not more:
+                break
+            fine |= more
+        if len(fine) < len(states):
+            return False
+    return True
 
 
 def recheck(system, sizes=None):
@@ -101,6 +137,10 @@ def recheck(system, sizes=None):
         lost = set()
         for p in system.purposes:
             kinds = dict(p.each + p.some)
+            if p.always:
+                if not _lasts(system, sizes, p):
+                    lost.add(p.name)
+                continue
             for a in _fill(p.each, sizes):
                 if not any(_value(_read(p.reach), {**a, **b}, state) for b in _fill(p.some, sizes)
                            for state in _walk(system, sizes, None if p.alone is None else

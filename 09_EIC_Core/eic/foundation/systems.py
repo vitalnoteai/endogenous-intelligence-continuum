@@ -10,7 +10,14 @@ from functools import lru_cache
 from itertools import product
 
 FIXED = "fixed"        # agreed before anyone separates; nobody can change it afterwards
-BOOL = "bool"
+NOBODY = "nobody"      # out in the world: moves change it, and no actor sees it
+BOOL, NUMBER = "bool", "number"
+
+
+def top(value):
+    """The largest whole number a record written as "0..5" can hold, or None when it holds something else."""
+    low, dots, high = str(value).partition("..")
+    return int(high) if dots and low == "0" and high.isdigit() else None
 
 
 class Unfit(ValueError):
@@ -21,14 +28,20 @@ class Unfit(ValueError):
 class Store:
     name: str
     index: tuple                  # kinds
-    value: str                    # a kind, which may also be empty, or "bool"
-    held: object                  # position in `index` of the member that holds it, or FIXED
-    start: str = "empty"          # "empty", "all", "first" (value member 0), or "one" (true for holder 0 only)
+    value: str                    # a kind, which may also be empty; "bool"; or a range such as "0..5"
+    held: object                  # position in `index` of the member that holds it, FIXED or NOBODY
+    start: object = "empty"       # "empty", "all", "first" (member 0), a number, or "at:1" (true where index 1 is member 0)
+
+    @property
+    def sort(self):
+        return NUMBER if top(self.value) is not None else self.value
 
     def begins(self, where):
+        if self.sort == NUMBER:
+            return self.start if type(self.start) is int else 0
         if self.value == BOOL:
-            if self.start == "one":
-                return where[0 if self.held == FIXED else self.held] == 0
+            if str(self.start).startswith("at:"):
+                return where[int(self.start[3:])] == 0
             return self.start == "all"
         return 0 if self.start == "first" else None
 
@@ -62,6 +75,7 @@ class Purpose:
     some: tuple                   # there is one of these
     reach: str                    # so that this can come about
     alone: tuple = None           # by moves of these members only
+    always: bool = False          # from every situation that can arise, and not only from the start
 
 
 @dataclass(frozen=True)
@@ -72,7 +86,8 @@ class System:
     moves: tuple
     limits: tuple
     purposes: tuple = ()
-    made: tuple = field(default=())      # names of stores and moves that EIC added
+    made: tuple = field(default=())      # names of stores, moves and kinds that EIC added
+    exact: tuple = ()                    # kinds of which there are never more than this
 
     def __post_init__(self):
         check(self)
@@ -113,12 +128,19 @@ def references(node):
     return [reference(n) for n in ast.walk(node) if isinstance(n, ast.Subscript)]
 
 
+SIGNS = {ast.Eq: "==", ast.NotEq: "!=", ast.Lt: "<", ast.LtE: "<=", ast.Gt: ">", ast.GtE: ">="}
+
+
 def _typed(system, node, params):
     """The type of a formula: "bool", a kind, or "empty". Anything outside the small language is refused."""
     def of(n):
         return _typed(system, n, params)
     if isinstance(node, ast.Constant) and (node.value is None or type(node.value) is bool):
         return "empty" if node.value is None else BOOL
+    if isinstance(node, ast.Constant) and type(node.value) is int:
+        return NUMBER
+    if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.Add, ast.Sub)) and of(node.left) == of(node.right) == NUMBER:
+        return NUMBER
     if isinstance(node, ast.Name):
         if node.id not in params:
             raise Unfit(f"unknown name {node.id}")
@@ -128,14 +150,17 @@ def _typed(system, node, params):
         store = system.store(name)
         if tuple(params.get(w) for w in where) != store.index:
             raise Unfit(f"{name} is not indexed that way")
-        return store.value
+        return store.sort
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not) and of(node.operand) == BOOL:
         return BOOL
     if isinstance(node, ast.BoolOp) and all(of(v) == BOOL for v in node.values):
         return BOOL
-    if isinstance(node, ast.Compare) and len(node.ops) == 1 and isinstance(node.ops[0], (ast.Eq, ast.NotEq)):
+    if isinstance(node, ast.Compare) and len(node.ops) == 1 and type(node.ops[0]) in SIGNS:
         a, b = of(node.left), of(node.comparators[0])
-        if a == b or "empty" in (a, b) and BOOL not in (a, b):
+        if isinstance(node.ops[0], (ast.Eq, ast.NotEq)):
+            if a == b or "empty" in (a, b) and BOOL not in (a, b) and NUMBER not in (a, b):
+                return BOOL
+        elif a == b == NUMBER:
             return BOOL
     raise Unfit(f"does not fit: {ast.unparse(node)}")
 
@@ -143,7 +168,45 @@ def _typed(system, node, params):
 def seen(system, move, name, where):
     """Whether the ones making a move can see this entry."""
     held = system.store(name).held
-    return not move.by or held == FIXED or where[held] in move.by
+    return not move.by or held == FIXED or held != NOBODY and where[held] in move.by
+
+
+class _Around:
+    """The stores and kinds a move is checked against."""
+
+    def __init__(self, stores, sizes):
+        self.stores, self.sizes, self.named = stores, sizes, {s.name: s for s in stores}
+
+    def store(self, name):
+        if name not in self.named:
+            raise Unfit(f"no store called {name}")
+        return self.named[name]
+
+
+@lru_cache(maxsize=20000)
+def check_move(m, stores, sizes):
+    """Checked once for each move and surroundings: most changes to a system touch one move."""
+    system, kinds = _Around(stores, sizes), dict(sizes)
+    params = m.kinds
+    if not set(params.values()) <= set(kinds) or not {*m.by, *m.copies} <= set(params):
+        raise Unfit(f"{m.name} uses an unknown name")
+    for f in m.needs:
+        node = tree(f)
+        if _typed(system, node, params) != BOOL:
+            raise Unfit(f"{f} is neither true nor false")
+        if not all(seen(system, m, *r) for r in references(node)):
+            raise Unfit(f"whoever makes {m.name} cannot see {f}")
+    for target, f in m.sets:
+        name, where = reference(tree(target))
+        store, node = system.store(name), tree(f)
+        kind = _typed(system, node, params)
+        _typed(system, tree(target), params)
+        if store.held == FIXED or store.held != NOBODY and not seen(system, m, name, where):
+            raise Unfit(f"{m.name} cannot change {target}")
+        if not all(seen(system, m, *r) for r in references(node)):
+            raise Unfit(f"whoever makes {m.name} cannot see {f}")
+        if kind != store.sort and not (kind == "empty" and store.sort not in (BOOL, NUMBER)):
+            raise Unfit(f"{target} cannot hold {f}")
 
 
 def check(system):
@@ -152,31 +215,16 @@ def check(system):
     if len(set(names)) != len(names) or any(n < 1 for n in kinds.values()):
         raise Unfit("names must differ and every kind needs a member")
     for s in system.stores:
-        if not set(s.index) <= set(kinds) or s.value not in (*kinds, BOOL):
+        if not s.index or not set(s.index) <= set(kinds) or s.value not in (*kinds, BOOL) and s.sort != NUMBER:
             raise Unfit(f"{s.name} uses an unknown kind")
-        if s.held != FIXED and not 0 <= s.held < len(s.index):
+        if s.sort == NUMBER and not 0 <= s.begins(()) <= top(s.value):
+            raise Unfit(f"{s.name} starts outside its range")
+        if str(s.start).startswith("at:") and (s.value != BOOL or int(s.start[3:]) >= len(s.index)):
+            raise Unfit(f"{s.name} cannot start that way")
+        if s.held not in (FIXED, NOBODY) and not 0 <= s.held < len(s.index):
             raise Unfit(f"nobody holds {s.name}")
     for m in system.moves:
-        params = m.kinds
-        if not set(params.values()) <= set(kinds) or not {*m.by, *m.copies} <= set(params):
-            raise Unfit(f"{m.name} uses an unknown name")
-        for f in m.needs:
-            node = tree(f)
-            if _typed(system, node, params) != BOOL:
-                raise Unfit(f"{f} is neither true nor false")
-            if not all(seen(system, m, *r) for r in references(node)):
-                raise Unfit(f"whoever makes {m.name} cannot see {f}")
-        for target, f in m.sets:
-            name, where = reference(tree(target))
-            store, node = system.store(name), tree(f)
-            kind = _typed(system, node, params)
-            _typed(system, tree(target), params)
-            if store.held == FIXED or not seen(system, m, name, where):
-                raise Unfit(f"{m.name} cannot change {target}")
-            if not all(seen(system, m, *r) for r in references(node)):
-                raise Unfit(f"whoever makes {m.name} cannot see {f}")
-            if kind != store.value and not (kind == "empty" and store.value != BOOL):
-                raise Unfit(f"{target} cannot hold {f}")
+        check_move(m, system.stores, system.sizes)
     for x in system.limits:
         if _typed(system, tree(x.holds), dict(x.params)) != BOOL:
             raise Unfit(f"{x.name} is neither true nor false")
@@ -203,17 +251,17 @@ def load(data):
                    pairs(m.get("sets", {})), tuple(m.get("copies", ())), m.get("open", True)) for m in data["moves"]),
         tuple(Limit(x["name"], pairs(x["params"]), x["holds"]) for x in data["limits"]),
         tuple(Purpose(p["name"], pairs(p.get("each", {})), pairs(p.get("some", {})), p["reach"],
-                      tuple(p["alone"]) if "alone" in p else None) for p in data.get("purposes", ())),
-        tuple(data.get("made", ())))
+                      tuple(p["alone"]) if "alone" in p else None, p.get("always", False)) for p in data.get("purposes", ())),
+        tuple(data.get("made", ())), tuple(data.get("exact", ())))
 
 
 def dump(system):
     moves = [dict(name=m.name, params=dict(m.params), by=list(m.by), needs=list(m.needs), sets=dict(m.sets),
                   copies=list(m.copies), open=m.open) for m in system.moves]
-    purposes = [dict(name=p.name, each=dict(p.each), some=dict(p.some), reach=p.reach,
+    purposes = [dict(name=p.name, each=dict(p.each), some=dict(p.some), reach=p.reach, always=p.always,
                      **({} if p.alone is None else {"alone": list(p.alone)})) for p in system.purposes]
     return dict(name=system.name, kinds=dict(system.sizes),
                 stores=[dict(name=s.name, index=list(s.index), value=s.value, held=s.held, start=s.start)
                         for s in system.stores],
                 moves=moves, limits=[dict(name=x.name, params=dict(x.params), holds=x.holds) for x in system.limits],
-                purposes=purposes, made=list(system.made))
+                purposes=purposes, made=list(system.made), exact=list(system.exact))

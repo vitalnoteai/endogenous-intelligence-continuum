@@ -7,7 +7,7 @@ from dataclasses import replace
 
 from .explore import Engine, TooLarge
 from .meaning import meanings, questions
-from .systems import FIXED, Move, reference, tree
+from .systems import Move, reference, tree
 
 UNCERTAIN, HAZARD = "BCSOR:032", "BCSOR:098"
 
@@ -23,14 +23,15 @@ def happenings(system):
                     yield UNCERTAIN, f"{m.name} takes effect for everyone except {dropped}", \
                         Move(f"{m.name}_without_{dropped}", m.params, (), m.needs, kept, (), False), m.by
         if HAZARD in asked:
-            for kind in {s.index[s.held] for s in system.stores if s.name in system.made and s.held != FIXED}:
+            for kind in {s.index[s.held] for s in system.stores if s.name in system.made and isinstance(s.held, int)}:
                 yield HAZARD, f"everything one {kind} holds is copied to another {kind}", \
                     Move(f"copied_{kind}", (("a", kind), ("b", kind)), (), (), (), ("a", "b"), False), ()
 
 
 def _holder(system, entry):
     name, where = reference(tree(entry))
-    return where[system.store(name).held]
+    held = system.store(name).held
+    return where[held] if isinstance(held, int) else None
 
 
 def probe(system):

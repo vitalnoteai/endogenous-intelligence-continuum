@@ -67,14 +67,48 @@ def pursue(work, start, control):
     `work.lasting` is true when a step changes something outside this search. Then there is one current state, a
     problem that returns unchanged after the same step ends the attempt, and nothing is explored on the side.
     """
-    order, tie = [], count()
-    heappush(order, (0.0, next(tie), 0.0, start, ()))
-    known, tried, refused, best, met_again = {work.key(start)}, 0, 0, None, set()
+    if work.lasting:
+        return _once(work, start, control)
+    order, tie = [(0.0, 0, 0.0, start, (), None, None)], count(1)
+    known, tried, refused, best = {work.key(start)}, 0, 0, None
     while order:
         why = control.refuses()
         if why:
             return _ended(best, why, tried, refused)
-        _, _, cost, state, steps = heappop(order)
+        _, _, cost, state, steps, picture, todo = heappop(order)
+        if todo:                                    # a step is only taken once nothing cheaper is left to look at
+            control.spend()
+            step, seen, problem = todo
+            state = work.act(state, step, seen, problem)
+            if state is None or work.key(state) in known:
+                refused += 1
+                continue
+            known.add(work.key(state))
+            steps += (step.says,)
+        if picture is None:
+            picture = work.picture(state, control)
+            tried += 1
+            problem = work.problem(state, picture)
+            if best is None or work.distance(picture) < best[0]:
+                best = (work.distance(picture), state, steps, problem)
+            if problem is None:
+                return Course(state, True, "every target is met", list(steps), tried, refused, nearest=state)
+            heappush(order, (cost + work.hope(picture), next(tie), cost, state, steps, picture, None))
+            continue
+        problem = work.problem(state, picture)
+        for step in work.routes(state, picture, problem):
+            total = cost + step.cost
+            heappush(order, (total, next(tie), total, state, steps, None, (step, picture, problem)))
+    return _ended(best, "no step is left to try", tried, refused)
+
+
+def _once(work, state, control):
+    """One step after another, each of them real. The case is read again after every one."""
+    steps, tried, refused, best, done = (), 0, 0, None, set()
+    while True:
+        why = control.refuses()
+        if why:
+            return _ended(best, why, tried, refused)
         picture = work.picture(state, control)
         problem = work.problem(state, picture)
         tried += 1
@@ -83,28 +117,18 @@ def pursue(work, start, control):
         if problem is None:
             return Course(state, True, "every target is met", list(steps), tried, refused, nearest=state)
         for step in work.routes(state, picture, problem):
-            if work.lasting:
-                mark = work.mark(state, step, problem)
-                if mark in met_again:
-                    continue                      # nothing it rests on has changed since the last attempt
-                met_again.add(mark)
-            why = control.refuses()
-            if why:
-                return _ended(best, why, tried, refused)
+            mark = work.mark(state, step, problem)
+            if mark in done:
+                continue                            # nothing it rests on has changed since the last attempt
+            done.add(mark)
             control.spend()
             there = work.act(state, step, picture, problem)
-            if there is None:
-                refused += 1
-                continue
-            key = work.key(there)
-            if key in known and not work.lasting:
-                continue
-            known.add(key)
-            total = cost + step.cost
-            heappush(order, (total + work.promise(there), next(tie), total, there, steps + (step.says,)))
-            if work.lasting:
+            if there is not None:
+                state, steps = there, steps + (step.says,)
                 break
-    return _ended(best, "no step is left to try", tried, refused)
+            refused += 1
+        else:
+            return _ended(best, "no step is left to try", tried, refused)
 
 
 def _ended(best, why, tried, refused):

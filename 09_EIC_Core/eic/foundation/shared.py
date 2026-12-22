@@ -8,7 +8,7 @@ import ast
 from itertools import permutations, product
 
 from .growth import Edit
-from .systems import BOOL, FIXED, Move, Store, reference, references, tree
+from .systems import BOOL, FIXED, NUMBER, SIGNS, Move, Store, reference, top, tree
 
 
 def told(formula):
@@ -19,6 +19,8 @@ def told(formula):
     if isinstance(node, ast.UnaryOp):
         return (*reference(node.operand), "empty", None)
     other, same = ast.unparse(node.comparators[0]), isinstance(node.ops[0], ast.Eq)
+    if other.isdigit():
+        return (*reference(node.left), SIGNS[type(node.ops[0])] + other, None)
     if other == "None":
         return (*reference(node.left), "empty" if same else "filled", None)
     return (*reference(node.left), "is" if same else "isnt", other)
@@ -30,7 +32,14 @@ def write(name, where, test, other, value):
         return ref if test == "filled" else f"not {ref}"
     if test in ("filled", "empty"):
         return f"{ref} {'!=' if test == 'filled' else '=='} None"
+    if test not in ("is", "isnt"):
+        return f"{ref} {test}"
     return f"{ref} {'==' if test == 'is' else '!='} {other}"
+
+
+def amount(entry, value):
+    """What an entry is set to, without naming the entry: "+ 1", "- 1", or the value itself."""
+    return value[len(entry):].strip() if value.startswith(entry) else value
 
 
 def generalise(system, edits):
@@ -38,7 +47,7 @@ def generalise(system, edits):
     kinds, stores, moves, made, added = {}, {}, {}, {}, {}
 
     def kind(k):
-        return k if k == BOOL else added[k] if k in added else kinds.setdefault(k, f"K{len(kinds) + 1}")
+        return k if k == BOOL or top(k) is not None else added[k] if k in added else kinds.setdefault(k, f"K{len(kinds) + 1}")
 
     def shape(s):
         return dict(index=[kind(k) for k in s.index], held=s.held, value=kind(s.value))
@@ -71,14 +80,14 @@ def generalise(system, edits):
             for p in m.by:
                 param(p)
             if e.do == "join":
-                out.append(dict(do="join", move=moves[m.name], param=param(e.what), kind=added[e.to], name=e.what))
+                out.append(dict(do="join", move=moves[m.name], param=param(e.what), kind=kind(e.to), name=e.what))
             elif e.do == "need":
                 name, where, test, other = told(e.what)
                 out.append(dict(do="need", move=moves[m.name], entry=entry(name, where), test=test,
                                 other=param(other) if other else None))
             else:
                 pairs = e.item.sets if e.do == "move" else ((e.what, e.to),)
-                sets = [[entry(*reference(tree(a))), param(b) if b in m.kinds else b] for a, b in pairs]
+                sets = [[entry(*reference(tree(a))), param(b) if b in m.kinds else amount(a, b)] for a, b in pairs]
                 out.append(dict(do=e.do, move=moves[m.name], sets=sets))
         grown = e.apply(grown)
     roles = []
@@ -89,7 +98,7 @@ def generalise(system, edits):
                           params={v: kind(m.kinds[p]) for p, v in params[name].items() if p not in joined},
                           by=[params[name][p] for p in m.by if p not in joined]))
     return dict(kinds=list(kinds.values()), moves=roles, edits=out,
-                stores=[dict(role=r, filled="yes or no" if system.store(n).value == BOOL else "a member",
+                stores=[dict(role=r, sort=system.store(n).sort if system.store(n).sort in (BOOL, NUMBER) else "member",
                              **{k: v for k, v in shape(system.store(n)).items() if k != "value"}) for n, r in stores.items()])
 
 
@@ -105,7 +114,8 @@ def fits(form, system):
                   and {dict(zip(role["params"], ps))[b] for b in role["by"]} == set(m.by)] for role in old]
         holds = [[(s, order) for s in system.stores for order in permutations(range(len(s.index)))
                   if len(s.index) == len(role["index"]) and [s.index[i] for i in order] == [kinds[k] for k in role["index"]]
-                  and s.held == (FIXED if role["held"] == FIXED else order[role["held"]])] for role in form["stores"]]
+                  and (s.sort == NUMBER) == (role["sort"] == NUMBER)
+                  and s.held == (role["held"] if type(role["held"]) is str else order[role["held"]])] for role in form["stores"]]
         for moves in product(*plays):
             if len({m.name for m, _ in moves}) < len(moves):
                 continue
@@ -145,7 +155,7 @@ def _write(form, system, kinds, moves, stores):
             continue
         if e["do"] == "store":
             count["mark"] += 1
-            made[e["role"]] = Store(f"mark{count['mark']}", tuple(kinds[k] for k in e["index"]), kinds[e["value"]],
+            made[e["role"]] = Store(f"mark{count['mark']}", tuple(kinds[k] for k in e["index"]), kinds.get(e["value"], e["value"]),
                                     e["held"], e["start"])
             out.append(Edit("store", item=made[e["role"]]))
             continue
@@ -165,7 +175,8 @@ def _write(form, system, kinds, moves, stores):
         sets = []
         for ref, to in e["sets"]:
             store, where, _ = entry(role, ref)
-            sets.append((f"{store}[{','.join(where)}]", params(role).get(to, to)))
+            here = f"{store}[{','.join(where)}]"
+            sets.append((here, f"{here} {to}" if to[0] in "+-" else params(role).get(to, to)))
         if e["do"] == "move":
             shape = roles[role]
             out.append(Edit("move", item=Move(name, tuple((p, kinds[k]) for p, k in shape["params"].items()),
@@ -180,7 +191,7 @@ def says(form):
     out = []
     for e in form["edits"]:
         if e["do"] == "kind":
-            out.append(f"{e['role']}: one new member, a {e['name']}")
+            out.append(f"{e['role']}: one member of a new kind")
         elif e["do"] == "join":
             out.append(f"{e['move']} made together with {e['kind']}")
         elif e["do"] == "store":

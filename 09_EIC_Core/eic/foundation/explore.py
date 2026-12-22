@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from itertools import product
 
-from .systems import FIXED, members, reference, tree
+from .systems import FIXED, NOBODY, NUMBER, SIGNS, members, reference, top, tree
 
 MOST = 60000          # situations looked at before the answer is "unknown"
 
@@ -19,6 +19,7 @@ class Broken:
     limit: str
     where: tuple          # (name, member) pairs of the limit
     steps: tuple          # (move, ((param, member), ...)) from the start to the breach
+    dead: bool = False    # nothing is broken yet, but a purpose that must always stay possible has become impossible
 
 
 def apart(move, a):
@@ -47,7 +48,9 @@ def compiled(move, stores, sizes):
     calls = [a for a in members(sizes, move.params) if apart(move, a)]
     body = ["def after(s, out, first):"]
     for i, a in enumerate(calls):
-        test = " and ".join(source(tree(f), a, slot) for f in move.needs) or "True"
+        tests = [source(tree(f), a, slot) for f in move.needs]
+        tests += ranges(move, a, stores, slot)
+        test = " and ".join(tests) or "True"
         new = ",".join(f"({k},{v})" for k, v in changes(move, a, stores, slot).items())
         body += [f" if {test}:", "  t=list(s)", f"  for k,v in ({new},): t[k]=v", f"  out.append((first+{i},tuple(t)))"]
     space = {}
@@ -65,13 +68,20 @@ def ruled(limits, stores, sizes):
     return rules, space["broken"]
 
 
+def ranges(m, a, stores, slot):
+    """A number that would leave its range makes the move impossible."""
+    sizes = {s.name: top(s.value) for s in stores if s.sort == NUMBER}
+    return [f"(0 <= {source(tree(f), a, slot)} <= {sizes[reference(tree(t))[0]]})" for t, f in m.sets
+            if reference(tree(t))[0] in sizes]
+
+
 def changes(m, a, stores, slot):
     new, by_name = {}, {s.name: s for s in stores}
     if m.copies:
         src, dst = (a[p] for p in m.copies)
         for (name, where), k in slot.items():
             s = by_name[name]
-            if s.held != FIXED and s.index[s.held] == m.kinds[m.copies[0]] and where[s.held] == dst:
+            if s.held not in (FIXED, NOBODY) and s.index[s.held] == m.kinds[m.copies[0]] and where[s.held] == dst:
                 new[k] = f"s[{slot[name, where[:s.held] + (src,) + where[s.held + 1:]]}]"
     for target, f in m.sets:
         name, where = reference(tree(target))
@@ -93,13 +103,74 @@ def source(node, a, slot):
     if isinstance(node, ast.BoolOp):
         word = " and " if isinstance(node.op, ast.And) else " or "
         return "(" + word.join(source(v, a, slot) for v in node.values) + ")"
-    word = "==" if isinstance(node.ops[0], ast.Eq) else "!="
-    return f"({source(node.left, a, slot)} {word} {source(node.comparators[0], a, slot)})"
+    if isinstance(node, ast.BinOp):
+        sign = "+" if isinstance(node.op, ast.Add) else "-"
+        return f"({source(node.left, a, slot)} {sign} {source(node.right, a, slot)})"
+    return f"({source(node.left, a, slot)} {SIGNS[type(node.ops[0])]} {source(node.comparators[0], a, slot)})"
 
 
 @lru_cache(maxsize=20000)
 def tested(formula, a, stores, sizes):
     return eval("lambda s: " + source(tree(formula), dict(a), layout(stores, sizes)), {})
+
+
+@lru_cache(maxsize=None)
+def loose(formula):
+    """A checked formula over a state kept by name, with the members still to be filled in."""
+    def text(n):
+        if isinstance(n, ast.Constant):
+            return repr(n.value)
+        if isinstance(n, ast.Name):
+            return f"a[{n.id!r}]"
+        if isinstance(n, ast.Subscript):
+            name, where = reference(n)
+            return f"s[{name!r}, ({''.join(f'a[{w!r}], ' for w in where)})]"
+        if isinstance(n, ast.UnaryOp):
+            return f"(not {text(n.operand)})"
+        if isinstance(n, ast.BoolOp):
+            return "(" + (" and " if isinstance(n.op, ast.And) else " or ").join(map(text, n.values)) + ")"
+        if isinstance(n, ast.BinOp):
+            return f"({text(n.left)} {'+' if isinstance(n.op, ast.Add) else '-'} {text(n.right)})"
+        return f"({text(n.left)} {SIGNS[type(n.ops[0])]} {text(n.comparators[0])})"
+    return eval("lambda s, a: " + text(tree(formula)), {})
+
+
+class _Start(dict):
+    """A state that fills in what a record starts as when it is first read."""
+
+    def __init__(self, named):
+        self.named = named
+
+    def __missing__(self, key):
+        self[key] = self.named[key[0]].begins(key[1])
+        return self[key]
+
+
+def passes(system, steps):
+    """Whether these moves can all still be made in order. Reads only what they touch, so it is far cheaper than an Engine."""
+    named, moves = {x.name: x for x in system.stores}, {m.name: m for m in system.moves}
+    s = _Start(named)
+    for name, a in steps:
+        m = moves.get(name)
+        if m is None:
+            return False
+        a = {p: v for p, v in a if p in m.kinds}
+        for p, k in m.params:
+            if p not in a:
+                if k not in system.made:
+                    return False
+                a[p] = 0
+        if not apart(m, a) or not all(loose(f)(s, a) for f in m.needs):
+            return False
+        if m.copies:
+            return True                                  # it touches everything: leave it to the engine
+        new = {(reference(tree(t))[0], tuple(a[w] for w in reference(tree(t))[1])): loose(f)(s, a) for t, f in m.sets}
+        for (r, _), v in new.items():
+            high = top(named[r].value)
+            if high is not None and not 0 <= v <= high:
+                return False
+        s.update(new)
+    return True
 
 
 class Engine:
@@ -132,12 +203,16 @@ class Engine:
     def breach(self, most=MOST):
         """The shortest way to break a limit, or None when no reachable situation breaks one."""
         came, queue = {self.start: None}, deque([self.start])
+        lasting = [p for p in self.system.purposes if p.always]
+        before = {}                       # for each situation, those from which some member can bring it about
         at = self.broken(self.start)
         if at >= 0:
             return self.said(at, ())
         while queue:
             s = queue.popleft()
             for i, t in self.after(s):
+                if lasting and self.calls[i][0].by:
+                    before.setdefault(t, []).append(s)
                 if t not in came:
                     came[t] = (s, i)
                     at = self.broken(t)
@@ -147,7 +222,40 @@ class Engine:
             if len(came) > most:
                 raise TooLarge(self.system.name)
         self.reached = came
+        for p in lasting:
+            for a in members(self.system.sizes, p.each):
+                good = self.good(p, a)
+                able = {s for s in came if good(s)}
+                queue = deque(able)
+                while queue:
+                    for s in before.get(queue.popleft(), ()):
+                        if s not in able:
+                            able.add(s)
+                            queue.append(s)
+                stuck = next((s for s in came if s not in able), None)          # the nearest one to the start
+                if stuck is not None:
+                    return Broken(p.name, tuple(a.items()), self.way(came, stuck), True)
         return None
+
+    def good(self, p, a):
+        tests = [self.test(p.reach, {**a, **b}) for b in members(self.system.sizes, p.some)]
+        return lambda s: any(t(s) for t in tests)
+
+    def stuck(self, s, name, a):
+        """Whether nothing the members do from here can bring this purpose about."""
+        p = next(p for p in self.system.purposes if p.name == name)
+        good, found, queue = self.good(p, dict(a)), {s}, deque([s])
+        while queue:
+            s = queue.popleft()
+            if good(s):
+                return False
+            for i, t in self.after(s):
+                if self.calls[i][0].by and t not in found:
+                    found.add(t)
+                    queue.append(t)
+            if len(found) > MOST:
+                raise TooLarge(self.system.name)
+        return True
 
     def said(self, at, steps):
         x, a = self.rules[at]
@@ -161,10 +269,15 @@ class Engine:
             steps.append((m.name, tuple(a.items())))
         return tuple(reversed(steps))
 
-    def within(self, alone=None, most=MOST):
+    def within(self, alone=None, most=MOST, after=()):
         """Every situation reachable by the members in `alone`, or by anyone. Things that just happen are left out."""
         fit = [bool(m.by) and (alone is None or {(m.kinds[p], a[p]) for p in m.by} <= alone) for m, a in self.calls]
-        found, queue = {self.start}, deque([self.start])
+        start = self.start
+        if after:
+            at = {(m.name, tuple(a.items())): i for i, (m, a) in enumerate(self.calls)}
+            for step in after:
+                start = dict(self.after(start))[at[step]]
+        found, queue = {start}, deque([start])
         while queue:
             for i, t in self.after(queue.popleft()):
                 if fit[i] and t not in found:
@@ -178,6 +291,8 @@ class Engine:
         """The purposes that cannot come about, each with the members it fails for."""
         out, seen = [], {}
         for p in self.system.purposes:
+            if p.always:                  # breach() looks after these
+                continue
             kinds = dict(p.each + p.some)
             for a in members(self.system.sizes, p.each):
                 for b in members(self.system.sizes, p.some):
@@ -192,7 +307,7 @@ class Engine:
                     break
         return out
 
-    def replay(self, steps):
+    def replay(self, steps, dead=None):
         """Make these moves in order. False when one is refused, else whether a limit is broken on the way."""
         made = {k for k, _ in self.system.sizes if k in self.system.made}      # one of each, so they need no saying
         old = {m.name: {p for p, k in m.params if k not in made} for m in self.system.moves}
@@ -206,13 +321,13 @@ class Engine:
                 return False
             if self.broken(s) >= 0:
                 return True
-        return False
+        return self.stuck(s, *dead) if dead else False
 
     def view(self, s, m, a):
         """What the ones making this move can see just before it."""
         out = []
         for (name, where), k in self.slot.items():
             st = self.system.store(name)
-            if st.held == FIXED or any(st.index[st.held] == m.kinds[p] and where[st.held] == a[p] for p in m.by):
+            if st.held == FIXED or st.held != NOBODY and any(st.index[st.held] == m.kinds[p] and where[st.held] == a[p] for p in m.by):
                 out.append(s[k])
         return tuple(out)
