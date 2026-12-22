@@ -1,4 +1,4 @@
-"""The fifth and sixth declared tests: python tools/foresight_test.py folder_with_the_files report.json [sixth]
+"""The declared tests of foresight: python tools/foresight_test.py folder_with_the_files report.json [sixth | seventh]
 
 Every table has the hour as its row, without a clock, a weekday or a holiday in it: rhythm is for EIC to find.
 """
@@ -63,6 +63,26 @@ def others(d):
     yield "flow of the Potomac", finer(d / "river/river.tsv", lambda r: datetime.strptime(r["datetime"], "%Y-%m-%d %H:%M"), ["flow"], "\t"), None
 
 
+def third(d):
+    """Measured values only. The record of Italy writes -200 for a value it lacks."""
+    path = d / "d360/AirQualityUCI.csv"
+    names = ["CO(GT)", "PT08.S1(CO)", "C6H6(GT)", "PT08.S2(NMHC)", "NOx(GT)", "PT08.S3(NOx)", "NO2(GT)", "PT08.S4(NO2)", "PT08.S5(O3)", "T", "RH", "AH"]
+    rows = {}
+    with open(path, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            if r["Date"]:
+                v = [float(r[n].replace(",", ".")) for n in names]
+                rows[datetime.strptime(r["Date"] + r["Time"], "%d/%m/%Y%H.%M.%S")] = [np.nan if x == -200 else x for x in v]
+    first, last = min(rows), max(rows)
+    table = np.array([rows.get(first + timedelta(hours=k), [np.nan] * len(names)) for k in range(int((last - first).total_seconds() // 3600) + 1)])
+    yield "air in an Italian city", table[:, [1, 0, *range(2, 12)]], None
+    with open(d / "d560/SeoulBikeData.csv", encoding="latin-1") as f:
+        r = list(csv.reader(f))
+    yield "bikes in Seoul", np.array([[float(x) for x in row[1:2] + row[3:11]] for row in r[1:]]), None
+    for name, file, column in (("water temperature at San Francisco", "sf/sf.csv", "Water Temperature"), ("air pressure at Key West", "kw/kw.csv", "Pressure")):
+        yield name, finer(d / file, lambda r: datetime.strptime(r["Date Time"].strip(), "%Y-%m-%d %H:%M"), [column]), None
+
+
 def worlds(d):
     yield "household power", power(d / "household_power_consumption.txt"), 17500
     yield "bike hire", hours(d / "d275/hour.csv", lambda r: datetime.fromisoformat(r["dteday"]) + timedelta(hours=int(r["hr"])),
@@ -75,7 +95,7 @@ def worlds(d):
 
 if __name__ == "__main__":
     out = []
-    for name, table, half in (others if sys.argv[3:] == ["sixth"] else worlds)(Path(sys.argv[1])):
+    for name, table, half in dict(sixth=others, seventh=third).get("".join(sys.argv[3:]), worlds)(Path(sys.argv[1])):
         for ahead in (1, 24):
             off, told = foresight.study(table, 0, ahead, half)
             told = dict(world=name, hours=len(table), **told, built_against={k: foresight.better(off["built"], v) for k, v in off.items() if k != "built"})

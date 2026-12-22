@@ -166,23 +166,21 @@ def usual(world, ahead):
 
 
 def study(table, aim, ahead, half=None, seeds=(1, 2, 3), attempts=400):
-    """Looks for windows in the first half of a record, then foretells the second half once. Returns the squared error of each
-    way for each step, and what was found."""
+    """Looks for windows in the first half of a record, then foretells the second half once. Every way keeps its rivals side by side
+    in the same manner: the sets of its three searches, or the engineer's one set, always with "it stays as it is" among them.
+    Returns the squared error of each way for each step, and what was found."""
     world = World(table, aim, ahead)
     n = len(world.raw)
     half = half or n // 2
-    best = {way: min((search(world, half, attempts, way, s) for s in seeds), key=lambda r: r[1]) for way in ("built", "by lot")}
-    steps, real = np.arange(half, n), world.raw[half:]
-    said = {way: follow(world, b[0], half, n) for way, b in best.items()}
-    said["by hand"] = follow(world, usual(world, ahead), half, n)
-    said["built, not learning on"] = follow(world, best["built"][0], half, n, keep_learning=False)
-    said["as it is"] = world.raw[steps - ahead], None
-    said["a day ago"] = world.raw[steps - 24], None
-    known = world.known[half:]
-    off = {k: np.where(known, (real - s) ** 2, 0) for k, (s, _) in said.items()}
-    inside = np.mean((np.abs(real - said["built"][0]) <= 1.96 * said["built"][1])[known])
-    return off, dict(ahead=ahead, practice=half, test=int(known.sum()), windows=[list(w) for w in best["built"][0]], on_practice={k: round(b[1], 4) for k, b in best.items()},
-                     share_of_error={k: round(float(v.mean() / off["as it is"].mean()), 4) for k, v in off.items()}, within_its_95_percent=round(float(inside), 4))
+    found = {way: [search(world, half, attempts, way, s) for s in seeds] for way in ("built", "by lot")}
+    sets = {way: [f[0] for f in some] for way, some in found.items()} | {"by hand": [usual(world, ahead)]}
+    steps, real, known = np.arange(half, n), world.raw[half:], world.known[half:]
+    told = {way: together(world, s, half, n) for way, s in sets.items()}
+    said = {way: t[0] for way, t in told.items()} | {"as it is": world.raw[steps - ahead], "a day ago": world.raw[steps - 24]}
+    off = {k: np.where(known, (real - s) ** 2, 0) for k, s in said.items()}
+    inside = np.mean((np.abs(real - told["built"][0]) <= 1.96 * told["built"][1])[known])
+    return off, dict(ahead=ahead, practice=half, test=int(known.sum()), windows=[[list(w) for w in s] for s in sets["built"]], on_practice={k: [round(f[1], 4) for f in some] for k, some in found.items()},
+                     lean=[round(float(x), 3) for x in told["built"][2]], share_of_error={k: round(float(v.mean() / off["as it is"].mean()), 4) for k, v in off.items()}, within_its_95_percent=round(float(inside), 4))
 
 
 def better(a, b, block=168, draws=2000, seed=0):

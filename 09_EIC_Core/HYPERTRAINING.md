@@ -22,8 +22,8 @@ superintelligence, and no trained part is in use in EIC until the owner has rele
 | --- | --- | --- |
 | 01, 02 what a message changes | Taskmaster-1, MultiWOZ | First state not fit for use. New states await the third test |
 | 01, 02, 04 words tied to what happens | ALFRED, in place of TEACh, whose files the source refuses to serve | Passed its test on rooms never seen. Candidate, not released |
-| 03, 04, 08, 13 what foretells a measured quantity | UCI household power and seven other records | Two declared tests failed. Repaired, awaits a test on new worlds |
-| 06, 10, 11 methods from cases and results | Mostly Basic Python Problems, numbers only | Practice alone did not help on other problems. Second test waits for EIC's own operations |
+| 03, 04, 08, 13 what foretells a measured quantity | UCI household power and seven other records | Three declared tests failed, the last by one case of eight. Candidate, not proposed for release |
+| 06, 10, 11 methods from cases and results | Mostly Basic Python Problems, numbers only | Practice alone did not help on other problems. EIC's first round of making operations kept none, so the second test was not run |
 | 09, 13 which source to practise with | The four arms | Works in development. Whether it is worth its cost is part of the third test |
 | 05, 07, 12 | none yet | Not begun here. The core thread builds these stages |
 
