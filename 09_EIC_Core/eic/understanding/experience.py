@@ -36,8 +36,12 @@ class Experience:
 
     # ---- how far to trust a reading
 
-    def trust(self, rule):
-        """The chance that what this rule reads is right: its record in practice, counted lightly, and its record here."""
+    def trust(self, rule, start=None):
+        """The chance that what this rule reads is right: its record in practice, counted lightly, and its record here.
+        start: the chance the reader gives itself, for a rule without a record in practice. The user's word outweighs it."""
+        if start is not None and rule not in starting():
+            right, wrong = self._get("track", {}).get(rule, (0, 0))
+            return round((BEFORE * start + right) / (BEFORE + right + wrong), 3)
         right, wrong = starting().get(rule, (0, 0))
         scale = min(1.0, BEFORE / (right + wrong)) if right + wrong else 0
         here = self._get("track", {}).get(rule, (0, 0))
@@ -50,13 +54,25 @@ class Experience:
             track[rule] = [a + bool(right), b + (not right)]
             self._put("track", track)
 
+    def usual(self, outcome, setting, value, chance):
+        """What usually goes with an outcome: a starting guess, against what the user confirmed for that outcome so far."""
+        count = {json.dumps(value): BEFORE * chance}
+        whole = BEFORE
+        for r in self._get("requests", []):
+            if r["settings"].get("outcome", r.get("outcome")) == outcome and setting in r["settings"]:
+                k = json.dumps(r["settings"][setting])
+                count[k] = count.get(k, 0) + 1
+                whole += 1
+        best = max(count, key=count.get)
+        return json.loads(best), round(count[best] / whole, 3)
+
     # ---- earlier requests
 
-    def remember(self, id, text, confirmed):
+    def remember(self, id, text, confirmed, outcome=None):
         """Keep what the user confirmed about a request, by what the request is about."""
         kept = [r for r in self._get("requests", []) if r["id"] != id]
         if confirmed:
-            kept.append(dict(id=id, about=content(text), settings=confirmed, at=self.today.isoformat()))
+            kept.append(dict(id=id, about=content(text), settings=confirmed, outcome=outcome, at=self.today.isoformat()))
         self._put("requests", kept[-200:])
 
     def recall(self, text, id=None):
@@ -94,6 +110,13 @@ class Experience:
             own = [n for n in self._get("own needs", []) if n["note"] != note]
             own.append(dict(note=note, about=content(text), hits=1 + sum(n["hits"] for n in self._get("own needs", []) if n["note"] == note)))
             self._put("own needs", own[-60:])
+
+    def believed(self, need):
+        """The user thinks this part was missing, but nothing they saw says so. It counts a fifth of a failure that was seen."""
+        turned = dict(self._get("needs", {}))
+        a, b = turned.get(need, (0, 0))
+        turned[need] = [round(a + .2, 3), b]
+        self._put("needs", turned)
 
     def summary(self):
         """What has been learned with this user, in numbers and words they can judge."""

@@ -324,6 +324,25 @@ class Learning(Case):
         self.assertTrue(any("gloves" in p for p in self.parts(like)))
         self.assertFalse(any("gloves" in p for p in self.parts(self.mind.hear("Write a poem about snow."))))
 
+    def test_what_was_seen_teaches_more_than_what_was_believed(self):
+        """The user saw the connection drop and believed that instructions were missing. Both are kept, and what was seen weighs more."""
+        id = self.mind.hear("Make a booking tool for the clinic.")
+        self.mind.outcome(id, "no", "The wifi went down and nobody could book", need="instructions", think="People had no instructions")
+        v = self.mind.view(id)
+        self.assertEqual((v["outcome"]["rival"], v["believed"]), ("offline", "People had no instructions"))
+        self.assertEqual(self.mind.case(id).claims("believed cause")[0].kind, "proposed")
+        self.assertGreater(self.mind.experience.factor("offline"), self.mind.experience.factor("instructions"))
+        self.assertGreater(self.mind.experience.factor("instructions"), 1)
+
+    def test_it_asks_what_happened_once_the_result_may_have_been_used(self):
+        from datetime import timedelta
+        id = self.mind.hear("Make a booking tool for the clinic.")
+        self.assertEqual(self.mind.waiting(), [])
+        self.mind.today += timedelta(3)
+        self.assertEqual(self.mind.waiting(), [id])
+        self.mind.outcome(id, "yes")
+        self.assertEqual(self.mind.waiting(), [])
+
     def test_what_was_confirmed_before_is_used_again_and_marked_as_such(self):
         id = self.mind.hear("Write a discharge letter for a patient with asthma.")
         self.mind.correct(id, "level", "new")
@@ -347,7 +366,8 @@ class Learning(Case):
     def test_nothing_is_remembered_when_the_user_does_not_allow_it(self):
         self.permanent.state(dict(memory="no"))
         self.mind.correct(self.mind.hear("Write a discharge letter for a patient with asthma."), "level", "new")
-        self.assertNotIn("level", self.understood(self.mind.hear("Write a discharge letter for a patient with diabetes.")))
+        picture = self.mind.picture(self.mind.hear("Write a discharge letter for a patient with diabetes."))
+        self.assertNotIn("earlier requests", {e.by for e in picture.entries("level")})
 
 
 class Working(Case):

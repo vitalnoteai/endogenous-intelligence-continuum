@@ -99,12 +99,13 @@ const field = (q, value, uid, extra = '') => `<div class="field" data-setting="$
 
 async function start() {
   request = null;
-  const past = await api('requests');
+  const past = await api('requests'), used = past.filter((r) => r.waiting).slice(0, 3);
   main.innerHTML = `<section class="hero"><h1>What do you want to get done?</h1>
     <p class="sub">Say it your way. EIC works out what it is for, and shows you what it understood.</p>
     <form id="newRequest"><label class="hidden" for="words">Your request</label>
     <textarea id="words" name="words" rows="4" maxlength="20000" required placeholder="Write a leaflet for my patients, because many of them skip the last dose"></textarea>
     <div class="between"><small>Everything stays on this computer.</small><button class="primary" type="submit">${icon('Send', 16)}Send</button></div></form></section>
+    ${used.length ? `<section class="card"><h2>What happened when you used it?</h2><p class="sub">You see what EIC cannot. What you tell it decides what it learns.</p><ul class="past">${used.map((r) => `<li><a href="#${esc(r.id)}" data-do="tell">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}
     ${past.length ? `<section><h2>Earlier requests</h2><ul class="past">${past.map((r) => `<li><a href="#${esc(r.id)}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}`;
   document.getElementById('words').focus();
 }
@@ -148,8 +149,10 @@ function draw(v, focus) {
       ${fold('draft', 'Check a draft', `<form data-form="draft"><label for="draft">Paste the draft</label><textarea id="draft" name="draft" rows="6" maxlength="200000" required></textarea><button class="primary" type="submit">Rehearse it</button></form>${last ? review(last) : ''}`)}
       ${fold('work', 'Let EIC design a system', `<p class="sub">For systems written down as records, moves, limits and purposes. EIC proves that the design holds or says that none can.</p><label for="system">Description file</label><input id="system" type="file" accept="application/json,.json"><div id="worked" role="status"></div>`)}
       ${fold('outcome', 'Tell EIC how it went', `<form data-form="outcome"><fieldset><legend>Did it do what it was for?</legend>${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([k, t]) => `<label class="tick"><input type="radio" name="worked" value="${k}" required${v.outcome?.worked === k ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
-        <label for="need">What was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${v.parts.map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
-        <label for="note">What happened?</label><textarea id="note" name="note" rows="2" maxlength="1000">${esc(v.outcome?.note)}</textarea><button class="primary" type="submit">Save</button></form>`, v.outcome ? 'saved' : '')}</section>
+        <label for="note">What did you see happen?</label><textarea id="note" name="note" rows="2" maxlength="1000">${esc(v.outcome?.note)}</textarea>
+        <label for="think">Why do you think it happened?</label><textarea id="think" name="think" rows="2" maxlength="1000">${esc(v.believed)}</textarea>
+        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${v.parts.map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
+        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc(v.parts.find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
     <form data-form="say" class="reply"><label class="hidden" for="say">Correct or add something</label><textarea id="say" name="say" rows="1" maxlength="20000" required placeholder="Correct it, or ask for something new"></textarea><button class="primary" type="submit" aria-label="Send">${icon('Send', 16)}</button></form>
   </article>`;
   if (focus) (main.querySelector(focus) || main).focus({ preventScroll: focus === '#main' });
@@ -243,7 +246,7 @@ main.addEventListener('submit', (event) => {
   if (f.dataset.form === 'draft') return step('rehearse', { text: f.draft.value }, '#review');
   if (f.dataset.form === 'outcome')
     return act(async () => {
-      const v = await api(`requests/${request.id}/outcome`, { worked: f.worked.value, need: f.need.value, note: f.note.value.trim() });
+      const v = await api(`requests/${request.id}/outcome`, { worked: f.worked.value, need: f.need.value, note: f.note.value.trim(), think: f.think.value.trim() });
       draw(v, '#main');
       notice(v.new_dimension ? `Saved. EIC made a new side of reality from this: ${v.new_dimension}.` : 'Saved. EIC weighs this from now on.');
     });
@@ -269,6 +272,7 @@ main.addEventListener('click', (event) => {
     confirm: () => step('confirm', {}, '#main').then(() => notice('Thank you. EIC keeps this for requests like it.')),
     dropSide: () => step('dimension', { name: id, matters: false }, '#side'),
     spare: () => step('spare', { need: id }, '#main'),
+    tell: () => open.add('outcome'),
     moreParts: () => { open.add('~parts'); draw(request); },
     offer: () => step('offer', { id, source, yes: Boolean(yes) }, '#main'),
     copy: () => act(async () => { await navigator.clipboard.writeText((await api(`requests/${request.id}/brief`)).text); notice('Copied. You can paste it anywhere.'); }),

@@ -9,20 +9,22 @@ Everything goes through the shared picture (shared.py), which any stage of EIC c
 from datetime import date
 import re
 
-from .application import Rehearsal, _rows, compare, covers, review
+from .application import Rehearsal, _rows, belongs, compare, covers, review
 from .experience import Experience
 from .questions import BY_ID
 from .reader import STATED, Grammar, sentences
+from .situation import Situation, told
 from .reality import Reality
 from .shared import AUTHORITY, DIRECT, FOUND, IMPLIED, OBJECTIVE, PERMANENT, PROJECT, Picture
 from .store import OWNER, UNSURE, Refused, Setup, text as checked
-from .words import meaning, near
+from .words import content
 from . import work
 
 MATTERS = dict(matters=1.0, often=.3, never=99.0)       # how much more an answer has to save than it costs to give
-TROUBLE = dict(choice=.1, scale=.1, date=.1, number=.1, text=.2, many=.35, pick=.35)      # what it costs the user to answer, by kind of question
+TROUBLE = dict(choice=.13, scale=.13, date=.1, number=.1, text=.2, many=.35, pick=.35)      # what it costs the user to answer, by kind of question
 STAKES = 8                        # how much readier EIC is to ask when a mistake could do harm
 CLOSE = .5                        # how close a request comes to a forbidden thing before EIC stops and asks
+USED_AFTER = 1                    # days after which EIC asks what happened when the result was used
 MOST_ASKED = 2                    # questions about one request that are not about permission or meaning
 BLANK = "it that this them these those one".split()
 CHANGES = ("deadline", "rules", "receiver", "why", "asker")      # what a correction in words can change by itself
@@ -36,7 +38,7 @@ class Mind:
         self.setup = Setup(eic.record, Setup(base, name="All work"), name)
         own = base.open("experience")
         self.experience, self.reality = Experience(own, self.today), Reality(own)
-        self.readers = [Grammar()]                       # a stronger reader, such as a language model, is added here
+        self.readers = [Situation(self.experience.usual)]                       # a stronger reader, such as a language model, is added here
 
     # ---- requests
 
@@ -81,7 +83,7 @@ class Mind:
     def _take(self, picture, f):
         try:
             picture.say(f.setting, f.value, "reader:" + f.reader, STATED if f.how == "stated" else IMPLIED, f.basis,
-                        1.0 if f.value == f.basis else self.experience.trust(f.rule), rule=f.rule)       # the user's own words are not a guess
+                        1.0 if f.value == f.basis else self.experience.trust(f.rule, f.chance), rule=f.rule)       # the user's own words are not a guess
         except Refused:
             pass                                          # a reader's finding that is not a possible answer is not one
 
@@ -113,9 +115,9 @@ class Mind:
         expert = answers.get("expert")
         to = answers.get("receiver")
         if isinstance(expert, list) and (to is None or isinstance(to, str) and to.lower() in ("me", "us")):
-            lead = max(((_field(words, f), f) for f in expert if isinstance(f, str)), default=(0, ""))
-            if lead[0] >= .35:
-                picture.say("level", "expert", "understanding", FOUND, f"You know {lead[1]} well", min(.9, .5 + lead[0] / 2), rule="your own field")
+            lead = max(((belongs(content(words), f), f) for f in expert if isinstance(f, str)), default=(0, ""))
+            if lead[0] >= .5:
+                picture.say("level", "expert", "understanding", FOUND, f"You know {lead[1]} well", min(.9, .5 + lead[0] * .4), rule="your own field")
         for id, value, like, old, last in self.experience.recall(words, picture.case.id):
             if id not in AUTHORITY and id in BY_ID and id not in OBJECTIVE:
                 picture.say(id, value, "earlier requests", IMPLIED, "You said so for: " + self._title(old), round(like * self.experience.trust("earlier requests"), 3),
@@ -174,7 +176,7 @@ class Mind:
     def _keep(self, id, picture):
         said = {k: e.value for k, e in picture.held().items() if e.how == DIRECT and e.value != UNSURE and k in BY_ID and k not in AUTHORITY}
         lasting = picture.value("memory") != "no"
-        self.experience.remember(id, picture.case.words, said if lasting else {})
+        self.experience.remember(id, picture.case.words, said if lasting else {}, picture.value("outcome"))
         for k, v, n in self.experience.lasting(self.setup.base.own()):
             try:
                 self.setup.base.propose(k, v, f"You gave this answer in {n} requests", "experience")
@@ -219,14 +221,14 @@ class Mind:
         if conflicts and conflicts[0] in BY_ID:
             return ask(conflicts[0], "Two readings of your words disagree.")
         tokens = re.findall(r"[a-z']+", str(picture.value("want") or "").lower())
-        if len(tokens) <= 5 and any(t in BLANK for t in tokens) and not picture.entries("about"):
+        if len(tokens) <= 5 and any(t in BLANK for t in tokens) and len(sentences(picture.case.words)) == 1 and not picture.entries("about"):
             return ask("about", "Nothing so far says what this refers to.")
         limit = MATTERS.get(picture.value("asking"), MATTERS["matters"]) / (1 + STAKES * rehearsal.harm())
         answered = picture.case.value("answered") or []
         if len(answered) >= MOST_ASKED and picture.value("asking") != "often":
             return None
         gain = [(saves - limit * TROUBLE[BY_ID[k].kind], saves, k) for saves, k in rehearsal.worth_asking()
-                if not ((e := picture.best(k)) and e.how in (DIRECT, PROJECT, PERMANENT))]
+                if not ((e := picture.best(k)) and e.how in (DIRECT, STATED, PROJECT, PERMANENT))]
         best = max(gain, default=(0, 0, ""))
         return ask(best[2], "The answer would change what the result needs.", best[1]) if best[0] > 0 else None
 
@@ -251,8 +253,12 @@ class Mind:
         return dict(id=id, title=self._title(id), messages=picture.case.value("messages") or [], revision=picture.case.rev, understood=entries,
                     unknown=[k for k in SHOWN if k not in answers or answers[k] == UNSURE], reality=reality,
                     rehearsal=dict(rehearsal.run(), **compare(rehearsal)), parts=parts, question=self.question(id, picture, rehearsal),
-                    rules=picture.rules(), clashes=self._clashes(picture), offers=picture.offers(), outcome=picture.case.value("outcome"),
+                    rules=picture.rules(), clashes=self._clashes(picture), offers=picture.offers(), outcome=picture.case.value("outcome"), believed=picture.case.value("believed cause"),
                     review=picture.case.value("review"))
+
+    def order(self, id):
+        """Every part the result could be given, the most needed first."""
+        return [n.id for _, _, n in self._parts(id)[2].ranked()]
 
     def brief(self, id):
         """The understanding as plain text, ready to hand to a person or another model."""
@@ -302,19 +308,44 @@ class Mind:
             raise Refused("There is no such part.")
         self.experience.spared(need)
 
-    def outcome(self, id, worked, note="", need=""):
-        """What happened when the result was used."""
+    def waiting(self):
+        """Requests whose result may have been used by now and of which EIC never heard how it went, the oldest first."""
+        out = []
+        for id in self.requests():
+            case = self.eic.record.open(id)
+            messages = case.value("messages") or []
+            if messages and not case.value("outcome") and (self.today - date.fromisoformat(messages[-1]["at"])).days >= USED_AFTER:
+                out.append(id)
+        return out
+
+    def outcome(self, id, worked, note="", need="", think=""):
+        """What happened when the result was used. The user is EIC's senses there, so three things are kept apart:
+        note, what they saw; need, the part they believe was missing; think, why they believe it happened.
+        What was seen teaches at full weight. A belief that nothing seen speaks for counts a little, and is never made into
+        a fact. Where what was seen points to another part than the one believed, both are kept and the other is shown."""
         if worked not in ("yes", "partly", "no"):
             raise Refused("Say yes, partly or no.")
         picture, reality, rehearsal = self._parts(id)
         if need and need not in {n.id for n in rehearsal.needs}:
             raise Refused("There is no such part.")
-        note = checked(note, 1000) if note else ""
-        picture.case.learn("outcome", dict(worked=worked, note=note, need=need), "measured", OWNER)
-        self.experience.outcome(picture.case.words, worked == "yes", need, note)
+        note, think = checked(note, 1000) if note else "", checked(think, 1000) if think else ""
+        seen = self._seen(note, rehearsal) if note and worked != "yes" else ""
+        rival = seen if need and seen and seen != need else ""
+        picture.case.learn("outcome", dict(worked=worked, note=note, need=need, rival=rival), "measured", OWNER)
+        if think:
+            picture.case.learn("believed cause", think, "proposed", OWNER)
+        self.experience.outcome(picture.case.words, worked == "yes", seen, note)
+        if need and need != seen:
+            self.experience.believed(need)
         for d in reality["looked"]:
             self.reality.mark(d["name"], True) if worked == "yes" and d["kept"] else None
-        return self.reality.discover(note) if note and worked != "yes" and not need else None
+        return self.reality.discover(note) if note and worked != "yes" and not seen else None
+
+    @staticmethod
+    def _seen(note, rehearsal):
+        """The part that what the user saw speaks for, or nothing when it speaks for none clearly."""
+        known = {n.id for n in rehearsal.needs}
+        return next((x for x in told(note) if x in known), "")
 
 
 class _Read:
@@ -322,12 +353,9 @@ class _Read:
 
     def __init__(self, reader, found, value=None):
         self.reader, self.found = reader, found
-        self.setting, self.how, self.rule, self.basis = found.setting, found.how, found.rule, found.basis
+        self.setting, self.how, self.rule, self.basis, self.chance = found.setting, found.how, found.rule, found.basis, found.chance
         self.value = found.value if value is None else value
 
     def with_value(self, value):
         return _Read(self.reader, self.found, value)
 
-
-def _field(words, field):
-    return near(meaning(words), meaning(field))

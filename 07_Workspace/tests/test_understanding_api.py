@@ -28,7 +28,7 @@ def test_a_request_is_understood_corrected_rehearsed_and_learned_from(client):
     v = post(client, at + "dimension", {"name": "Trust", "matters": True})
     assert v["reality"]["looked"][0]["name"] == "Trust"
     assert post(client, at + "rehearse", {"text": "Finish the whole box."})["review"]["ease"]["words"] == 4
-    assert post(client, at + "outcome", {"worked": "no", "note": "The letters were too small"})["outcome"]["worked"] == "no"
+    assert post(client, at + "outcome", {"worked": "no", "note": "The letters were too small", "think": "The printer was wrong"})["believed"] == "The printer was wrong"
     assert client.get("/api/understanding/settings").json()["learned"]["went_wrong"] == ["The letters were too small"]
     assert "my patients" in client.get("/api/understanding/" + at + "brief").json()["text"]
     assert post(client, "settings/forget", {})["learned"]["went_wrong"] == []

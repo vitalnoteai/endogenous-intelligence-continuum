@@ -51,6 +51,7 @@ class Outcome(BaseModel):
     worked: str = Field(pattern="^(yes|partly|no)$")
     note: str = Field("", max_length=1000)
     need: str = Field("", max_length=1100)
+    think: str = Field("", max_length=1000)
 
 
 class Need(BaseModel):
@@ -128,7 +129,8 @@ def forget():
 @router.get("/requests")
 def requests():
     with mind() as m:
-        return [dict(id=r, title=m._title(r)) for r in reversed(m.requests())][:50]
+        waiting = set(m.waiting())
+        return [dict(id=r, title=m._title(r), waiting=r in waiting) for r in reversed(m.requests())][:50]
 
 
 @router.post("/requests")
@@ -206,7 +208,7 @@ def rehearse(m, id, word):
 
 @_on("outcome", Outcome)
 def outcome(m, id, word):
-    made = m.outcome(id, word.worked, word.note, word.need)
+    made = m.outcome(id, word.worked, word.note, word.need, word.think)
     return dict(new_dimension=made["name"]) if made else None
 
 

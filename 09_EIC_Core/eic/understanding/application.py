@@ -14,8 +14,10 @@ from dataclasses import dataclass
 from itertools import product
 import re
 
+from .knowledge import leads
 from .questions import BY_ID
 from .reader import named
+from .shared import DIRECT, PERMANENT, STATED
 from .store import UNSURE
 from .words import TOKEN, common, content, base, meaning, near
 
@@ -45,12 +47,15 @@ def _event(name, part, risk, step, cost, signs, price=0.15):
     return Need(name, step, part, risk, ("event:" + name,), lambda v: cost if v["event:" + name] else 0, signs, price, True)
 
 
+HABITS = ("proof", "tools", "risk")      # permanent settings that say how the user works, not what every small request needs
+
+
 HARM = dict(injury=1.0, many=1.0, loss=.6, waste=.1, little=0)
 NEEDS = (
     Need("everyday words", 2, "Everyday words, with every special term explained", "They cannot follow it", ("level",),
-         lambda v: dict(new=.8, some=.3, expert=0)[v["level"]], r"\b(that is|which means|in other words|meaning)\b"),
+         lambda v: dict(new=.8, some=.1, expert=0)[v["level"]], r"\b(that is|which means|in other words|meaning)\b", price=0.15),
     Need("expert detail", 2, "The exact terms and the detail of the field", "It says less than they already know", ("level", "use"),
-         lambda v: dict(new=0, some=.1, expert=.4)[v["level"]] * (1 if _any(v["use"], "act", "build", "decide", "publish") else .4), r"\d", price=0.12),
+         lambda v: dict(new=0, some=.1, expert=.6)[v["level"]] * (1 if _any(v["use"], "act", "build", "decide", "publish") else .4), r"\d", price=0.12),
     Need("ready to use", 3, "Everything needed to use it without coming back to EIC", "Whoever uses it is stuck at the first missing piece", ("use",),
          lambda v: dict(act=.7, build=.8, give=.6, decide=.3, convince=.2, publish=.3, know=.05).get(v["use"], .3), r"(?m)^\s*(?:\d+[.)]|[-*]) ", price=0.15),
     Need("stands alone", 1, "The background, since the receiver was not part of this conversation", "The receiver does not know what it is about", ("receiver",),
@@ -77,21 +82,21 @@ NEEDS = (
     Need("second look", 6, "A person's yes before it is used", "A mistake reaches people unseen", ("worst",), lambda v: HARM[v["worst"]] * .7,
          r"\b(approv|sign off|review|a second person|confirm with)\w*\b", price=0.1),
     Need("sources", 8, "Where each claim comes from", "Nobody can check it", ("proof", "use"),
-         lambda v: max(dict(none=0, sources=.6, tested=.4, repeat=.6)[v["proof"]], .4 if _any(v["use"], "publish", "convince") else 0),
+         lambda v: max(dict(none=0, sources=.6, tested=.4, repeat=.6)[v["proof"]], .4 if _any(v["use"], "publish", "convince") else .3 if _any(v["use"], "decide") else 0),
          r"https?://|\b(source|according to|reference|study)\w*\b", price=0.1),
-    Need("trial", 7, "A trial on a real case, with what came out", "It is right on paper and fails in use", ("proof", "worst"),
-         lambda v: max(dict(none=0, sources=0, tested=.7, repeat=.7)[v["proof"]], HARM[v["worst"]] * .3), r"\b(test|tried|trial|measured|result)\w*\b", price=0.2, runs=True),
+    Need("trial", 7, "A trial on a real case, with what came out", "It is right on paper and fails in use", ("proof", "worst", "lasts"),
+         lambda v: max(dict(none=0, sources=0, tested=.7, repeat=.7)[v["proof"]], HARM[v["worst"]] * .5, 0 if v["lasts"] in ("once", "weeks") else .35), r"\b(test|tried|trial|measured|result)\w*\b", price=0.2, runs=True),
     Need("recipe", 7, "Everything another person needs to repeat it", "Others cannot confirm it", ("proof",), lambda v: .7 if v["proof"] == "repeat" else 0,
          r"\b(method|settings|version|data used|repeat)\w*\b", price=0.25),
     Need("upkeep", 7, "Who keeps it working, and how", "It fades after the first months", ("lasts",),
-         lambda v: dict(once=0, weeks=.05, years=.4, decades=.6, centuries=.7)[v["lasts"]], r"\b(maintain|maintenance|upkeep|every (?:week|month|year)|update)\w*\b", price=0.1, runs=True),
+         lambda v: dict(once=0, weeks=.05, years=.5, decades=.6, centuries=.7)[v["lasts"]], r"\b(maintain|maintenance|upkeep|every (?:week|month|year)|update)\w*\b", price=0.1, runs=True),
 )
 EITHER = (("everyday words", "expert detail"),)      # one text cannot be both
 # Starting chances where nothing is known. They say "could be anything" more than they say something is likely; outcomes move them.
-USUAL = dict(level=dict(new=.25, some=.5, expert=.25), use=dict(act=.35, build=.1, give=.15, decide=.15, convince=.05, publish=.05, know=.15),
+USUAL = dict(level=dict(new=.2, some=.55, expert=.25), use=dict(act=.35, build=.1, give=.15, decide=.15, convince=.05, publish=.05, know=.15),
              operator=dict(expert=.25, trained=.4, anyone=.25, itself=.1), worst=dict(little=.35, waste=.45, loss=.12, injury=.06, many=.02),
-             proof=dict(none=.6, sources=.25, tested=.12, repeat=.03), lasts=dict(once=.45, weeks=.25, years=.25, decades=.04, centuries=.01),
-             receiver=dict(me=.75, other=.25), language=dict(same=.97, other=.03), access={False: .85, True: .15}, tools={False: .7, True: .3})
+             proof=dict(none=.75, sources=.15, tested=.07, repeat=.03), lasts=dict(once=.45, weeks=.25, years=.25, decades=.04, centuries=.01),
+             receiver=dict(me=.75, other=.25), language=dict(same=.97, other=.03), access={False: .85, True: .15}, tools={False: .85, True: .15})
 READ = frozenset("answer explain decide predict discover agree".split())      # outcomes that are read, not put to work
 GUESS = "Not known, so EIC plays it safe"
 MAYBE = 0.4                       # that a thing to make is a text, picture or idea, when nothing says what it is
@@ -100,11 +105,28 @@ USE = dict(answer=dict(know=.6, act=.2, decide=.2), explain=dict(know=.6, give=.
            discover=dict(know=.5, publish=.2, build=.2, decide=.1), learn=dict(act=.7, give=.3), agree=dict(act=.7, decide=.3),
            run=dict(act=1.0), fix=dict(act=1.0), improve=dict(act=.8, build=.2))      # what a result of each sort is usually used for
 EVENT = .12                       # that any one event will happen in use, before anything points to it
+NAMED = 1.5                       # how much more an event counts that the user names: people name what has already cost them something
 ASK = dict(level="level", use="use", operator="operator", worst="worst", proof="proof", lasts="lasts", receiver="receiver", access="access", tools="fits",
            language="language")
 
 
-def _spread(id, picture, raised):
+def suits(picture, serious=0.0):
+    """How far the user's habits of work belong to this request, 0 to 1: it lies in their field, or a mistake would cost.
+    A physician who wants proof repeated by others does not want that for a dinner idea."""
+    known, words = [picture.value(k) for k in ("role", "duties", "workplace", "expert", "know")], content(picture.case.words)
+    fields = [f for k in known if k for f in (k if isinstance(k, list) else [k]) if isinstance(f, str)]
+    if not fields:
+        return 1.0                                          # nothing says where the habit belongs, so it holds
+    return max(serious, min(1.0, max(0.0, max(belongs(words, f) for f in fields))))
+
+
+def belongs(words, field):
+    """How far a request lies in a field, by its three words that point there most."""
+    top = leads(words, field)[:3]
+    return max((near(meaning(words), meaning(field)) - .1) / .3, (sum(x for x, _ in top) / max(1, len(top)) - 1) / .8)
+
+
+def _spread(id, picture, raised, fit=1.0):
     """How likely each value of a setting is, given what is known: a value -> chance table."""
     if id.startswith("event:"):
         name, e = id[6:], picture.best("events")
@@ -113,7 +135,7 @@ def _spread(id, picture, raised):
         else:
             yes = max(EVENT, .5 * raised.get("events", {}).get(name, 0))
             if e and _any(e.value, name):
-                yes = max(yes, e.confidence)
+                yes = max(yes, e.confidence, .9 if e.how == STATED else 0)
         return {True: yes, False: 1 - yes}
     usual = dict(USUAL[id])
     wanted = picture.best("outcome")
@@ -125,7 +147,7 @@ def _spread(id, picture, raised):
     e = picture.best(id) or (picture.best("fits") if id == "tools" else None)
     if e is None or e.value == UNSURE:
         return usual
-    v = e.value
+    v, sure = e.value, e.confidence * (fit if id in HABITS and e.how == PERMANENT else 1.0)
     if id == "receiver":
         v = "me" if isinstance(v, str) and v.lower() in ("me", "myself", "us") else "other"
     elif id == "language":
@@ -134,7 +156,7 @@ def _spread(id, picture, raised):
         v = bool(v)
     if v not in usual:                                      # "something else": known, but not to this table
         return usual
-    return {k: (e.confidence if k == v else 0) + (1 - e.confidence) * x for k, x in usual.items()}
+    return {k: (sure if k == v else 0) + (1 - sure) * x for k, x in usual.items()}
 
 
 class Rehearsal:
@@ -142,7 +164,9 @@ class Rehearsal:
         """raised: what the dimensions of reality make more likely. experience: what earlier outcomes showed."""
         self.picture, self.raised, self.experience = picture, raised or {}, experience
         self.needs = [*NEEDS, *(experience.needs(picture) if experience else ())]
-        self.chances = {s: _spread(s, picture, self.raised) for n in self.needs for s in n.on}
+        worst = _spread("worst", picture, self.raised)
+        self.fit = suits(picture, max(0.0, sum(worst[k] - USUAL["worst"][k] for k in ("loss", "injury", "many"))))
+        self.chances = {s: _spread(s, picture, self.raised, self.fit) for n in self.needs for s in n.on}
         wanted = picture.best("outcome")
         form = picture.best("form")
         read = wanted.confidence if wanted and isinstance(wanted.value, str) and wanted.value in READ else \
@@ -151,7 +175,9 @@ class Rehearsal:
                               and (named(str(picture.value("want") or "")) or ("",))[0] != "artifact")
         read = MAYBE if self.open_form else read
         self.works = 1 - read * (1 - STILL)                  # how far the result is something that is put to work
-        self.dare = dict(enumerate((.4, .7, 1, 1.6, 2.5), 1)).get(picture.value("risk"), 1)      # how much risk the user accepts
+        risk = picture.best("risk")
+        dare = dict(enumerate((.4, .7, 1, 1.6, 2.5), 1)).get(picture.value("risk"), 1)      # how much risk the user accepts
+        self.dare = dare ** (self.fit if risk and risk.how == PERMANENT else 1)
 
     def _price(self, need):
         return need.price * self.dare
@@ -161,15 +187,22 @@ class Rehearsal:
         spreads = [{(known or {}).get(s): 1.0} if s in (known or {}) else self.chances[s] for s in need.on]
         total = sum(_product(p for _, p in combo) * need.cost(dict(zip(need.on, (v for v, _ in combo)))) for combo in product(*(s.items() for s in spreads)))
         total *= (self.works if works is None else works) if need.runs else 1
+        named = self.picture.best("events") if need.on and need.on[0].startswith("event:") else None
+        if named and named.how in (DIRECT, STATED) and _any(named.value, need.id):
+            total = min(.95, total * NAMED)
         return min(1.0, total * (self.experience.factor(need.id) if self.experience else 1))
 
-    def parts(self):
-        """The needs the result has to meet, dearest first. Of two that rule each other out, the dearer one."""
+    def ranked(self):
+        """Every need as (how much more it costs to leave out than to put in, cost, need), dearest first. Of two that rule
+        each other out, only the dearer one."""
         found = [(self._cost(n), n) for n in self.needs]
         less = {min((c, n.id) for c, n in found if n.id in pair)[1] for pair in EITHER}
-        found = [(c, n) for c, n in found if n.id not in less]
+        return sorted(((c - self._price(n), c, n) for c, n in found if n.id not in less), key=lambda x: -x[0])
+
+    def parts(self):
+        """The needs the result has to meet, dearest first."""
         return [dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n), known=self._because(n) != GUESS)
-                for c, n in sorted(found, key=lambda x: -x[0]) if c > self._price(n)]
+                for left, c, n in self.ranked() if left > 0]
 
     def _because(self, need):
         """The settings behind it, named only when something is known about them."""

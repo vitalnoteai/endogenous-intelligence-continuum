@@ -42,7 +42,7 @@ def make(folder, places=PLACES, seed=5, systems=160, each=60):
             rng.shuffle(text)
             rows.append(dict(text=" ".join(text), event=e.id, among=[x.id for x in here], group=f"w{n}", by="made-up language"))
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "source.json").write_text(json.dumps({"name": "Made-up world", "made by": "the engineer's program pipeline.py", "license": "CC0-1.0", "link": "none, made here",
+    (folder / "source.json").write_text(json.dumps({"name": "Made-up world", "made by": "the engineer's program pipeline.py", "license": "CC0-1.0", "part": "words", "link": "none, made here",
                                                     "date": "2026-12-22"}))
     (folder / "events.jsonl").write_text("\n".join(json.dumps(dict(id=e.id, concepts=sorted(e.concepts))) for e in seen))
     (folder / "lessons.jsonl").write_text("\n".join(map(json.dumps, rows)))

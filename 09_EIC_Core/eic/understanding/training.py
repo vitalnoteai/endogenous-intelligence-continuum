@@ -6,6 +6,9 @@ scene it comes from) and `by` (person, model or made-up language). `events.jsonl
 
 The order never changes: check, set aside, learn, test with every connection blocked. What is set aside is whole systems,
 so a test is always about something that was never seen, and it is chosen by a fingerprint before any lesson is given.
+
+Several sources can be taken in side by side (`gather`). Each names in `part` what it trains, and keeps its own license
+record and its own share set aside. Only a source for "words" has to tie each line to an event.
 """
 from collections import Counter
 import hashlib
@@ -22,6 +25,7 @@ FREE = {"CC0-1.0", "CC-BY-4.0", "CC-BY-3.0", "MIT", "Apache-2.0", "BSD-2-Clause"
 PRIVATE = {"an e-mail address": r"[\w.+-]+@[\w-]+\.\w{2,}", "a phone number": r"(?<!\d)(?:\+?\d{1,3}[ .-]?)?(?:\(\d{3}\)|\d{3})[ .-]\d{3}[ .-]\d{4}(?!\d)",
            "a card number": r"\b(?:\d[ -]?){15,16}\b", "a social security number": r"\b\d{3}-\d{2}-\d{4}\b"}
 ANSWER = r"\bBCSOR?[:_ ]?\d"      # a text that names a BCSO entry hands over what EIC should find
+TIED = {"words"}                  # parts whose lessons mean nothing without the event they are about
 BLOCK, POOL = 200, 12             # lessons between two looks at progress, and lessons to choose from each time
 ASIDE = {"held": .15, "practice": .1}      # share of systems for the final test, and for seeing progress while learning
 
@@ -30,7 +34,7 @@ ASIDE = {"held": .15, "practice": .1}      # share of systems for the final test
 
 def check(about, events, rows):
     """What stands against using a source, line by line and as a whole. Rows that fail are left out, never repaired."""
-    stops, good, bad, seen = [], [], Counter(), set()
+    stops, good, bad, seen, tied = [], [], Counter(), set(), about.get("part", "words") in TIED
     for k in ("name", "made by", "license", "link", "date"):
         if not about.get(k):
             stops.append(f"It does not say its {k}.")
@@ -41,10 +45,11 @@ def check(about, events, rows):
     for r in rows:
         text, among = r.get("text"), r.get("among") or []
         why = ("no text" if not isinstance(text, str) or not words(text) else "nobody said who wrote it" if r.get("by") not in ("person", "model", "made-up language")
-               else "not tied to an event" if r.get("event") not in events else "no other event it could be about" if len(set(among)) < 2 or r["event"] not in among
-               else "an event is missing" if any(e not in events for e in among) else "hands over the answer" if re.search(ANSWER, text, re.I)
-               else next((f"has {k}" for k, p in PRIVATE.items() if re.search(p, text)), None))
-        key = (" ".join(words(text)) if isinstance(text, str) else "", r.get("event"))
+               else "no system or conversation it comes from" if not r.get("group")
+               else None if not tied else "not tied to an event" if r.get("event") not in events else "no other event it could be about" if len(set(among)) < 2 or r["event"] not in among
+               else "an event is missing" if any(e not in events for e in among) else None)
+        why = why or ("hands over the answer" if re.search(ANSWER, text, re.I) else next((f"has {k}" for k, p in PRIVATE.items() if re.search(p, text)), None))
+        key = (" ".join(words(text)) if isinstance(text, str) else "", r.get("event") or r.get("group"))
         why = why or ("the same line again" if key in seen else None)
         seen.add(key)
         if why:
@@ -53,7 +58,7 @@ def check(about, events, rows):
             good.append(r)
     count = Counter(w for r in good for w in set(words(r["text"])))
     facts = dict(rows=len(good) + sum(bad.values()), usable=len(good), left_out=dict(bad), systems=len({r["group"] for r in good}), words=len(count),
-                 often_enough=sum(n >= 20 for n in count.values()), different_events=len({r["event"] for r in good}), by=dict(Counter(r["by"] for r in good)))
+                 often_enough=sum(n >= 20 for n in count.values()), different_events=len({r.get("event") for r in good} - {None}), by=dict(Counter(r["by"] for r in good)))
     if good and facts["systems"] < 10:
         stops.append("It has fewer than 10 systems, so nothing can be tested on one never seen.")
     if not good:
@@ -64,7 +69,7 @@ def check(about, events, rows):
 def read(folder):
     """(about, events, rows) of a source folder."""
     folder = Path(folder)
-    lines = lambda name: [json.loads(x) for x in (folder / name).read_text(encoding="utf-8").splitlines() if x.strip()]
+    lines = lambda name: [json.loads(x) for x in (folder / name).read_text(encoding="utf-8").splitlines() if x.strip()] if (folder / name).exists() else []
     events = {e["id"]: Event(e["id"], frozenset(tuple(c) for c in e["concepts"])) for e in lines("events.jsonl")}
     return json.loads((folder / "source.json").read_text(encoding="utf-8")), events, lines("lessons.jsonl")
 
@@ -79,6 +84,36 @@ def split(rows, salt="eic"):
         out["held" if x < ASIDE["held"] else "practice" if x < sum(ASIDE.values()) else "learn"].append(r)
     prints = {k: hashlib.sha256("\n".join(sorted(json.dumps(r, sort_keys=True) for r in v)).encode()).hexdigest() for k, v in out.items()}
     return out, prints
+
+
+def gather(folders):
+    """Take in several sources at once: part -> events, and the rows to learn from, to see progress on and to test on.
+    Returns that and one record for each source, refused ones included. Two sources can hold the same line, so a line that
+    is set aside in one of them is taken out of what is learned from every other."""
+    parts, records, names = {}, [], set()
+    for folder in folders:
+        about, events, rows = read(folder)
+        verdict, good = check(about, events, rows)
+        name, part = about.get("name") or str(folder), about.get("part")
+        stops = [*verdict["stops"], *([] if part else ["It does not say which part it trains."]), *(["Another source has the same name."] if name in names else [])]
+        names.add(name)
+        aside, prints = split(good, salt=name)
+        records.append(dict(source=name, part=part, ready=not stops, stops=stops, facts=verdict["facts"], prints=prints, set_aside={k: len(v) for k, v in aside.items()},
+                            **{k: about.get(k) for k in ("made by", "license", "link", "date", "changes made")}))
+        if stops:
+            continue
+        here = parts.setdefault(part, dict(events={}, held=[], practice=[], learn=[]))
+        tag = lambda x: f"{name}/{x}"                          # two sources may use the same names for different things
+        here["events"].update({tag(k): Event(tag(k), e.concepts) for k, e in events.items()})
+        for k, some in aside.items():
+            here[k] += [r | dict(source=name, group=tag(r["group"])) | (dict(event=tag(r["event"]), among=[tag(e) for e in r["among"]]) if "among" in r else {}) for r in some]
+    kept = {" ".join(words(r["text"])) for p in parts.values() for r in p["held"]}
+    for p in parts.values():
+        for k in ("learn", "practice"):
+            before = len(p[k])
+            p[k] = [r for r in p[k] if " ".join(words(r["text"])) not in kept]
+            p["taken out of " + k] = before - len(p[k])
+    return parts, records
 
 
 # ---- 3. learning in an order of its own

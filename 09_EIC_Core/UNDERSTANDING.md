@@ -6,13 +6,16 @@ Understanding panel are three ways into the same picture.
 
 Every requirement, with its stage, owner, state and proof, is in `assurance/UNDERSTANDING_MATRIX.csv`. A line called
 built has a test. A test shows that a part does what it says. It does not show that the part helps, and that has not been
-shown for any of them yet.
+shown for any of them yet: the one test by an outside writer so far (60 requests, commit f6c3808) found the mechanism no
+better than one fixed list. What was changed because of it is below, and waits for new requests.
 
 ## The way a request goes
 
 1. **Heard.** The message is kept word for word (`mind.py`). A correction changes the open request.
 2. **Read.** The reader takes from the words what they state: kind, outcome, reason, receiver, dates, rules, events
    (`reader.py`). It works by grammar and a dictionary, with no language model.
+   Then the situation behind the words (`situation.py`): who receives it, what they know, what they will do with it, how
+   long it lasts, what can happen, what a mistake costs. What is only implied is marked as assumed, with its chance.
 3. **Filled in.** Permanent settings, earlier requests that were alike, and the dimensions of reality that stand out
    (`store.py`, `experience.py`, `reality.py`).
 4. **Rehearsed.** The result is followed from arriving to serving its purpose. A part is added when leaving it out
@@ -20,7 +23,9 @@ shown for any of them yet.
 5. **Asked, rarely.** One question, when its answer would save more than it costs the user to give.
 6. **Worked on.** For a system in EIC's format, the request steers the design, and a design that fails in the use the
    user described is made to stand it or shown to be impossible (`work.py`).
-7. **Learned from.** A correction changes how far a reading rule is trusted. A failure in use changes what is weighed.
+7. **Learned from.** The user is the one who sees reality. EIC asks what happened when the result was used, and keeps what
+   the user saw apart from what they think was the cause. What was seen counts in full, a believed cause a fifth of that,
+   and where the two point to different parts both are kept. A correction changes how far a reading rule is trusted. A failure in use changes what is weighed.
    A failure nobody foresaw becomes a need, and several alike become a new dimension.
 
 ## The contract (`shared.py`)
@@ -35,6 +40,37 @@ shown for any of them yet.
 | Objective | A stage can only offer a change. The user settles it |
 | Permission | Only the user's direct word counts |
 | Outside it | The independent evaluator and the free ways of the search never read it. One wrong reading must not mislead the check too |
+
+## From the words to the situation
+
+The first version knew the words it had been given. This one knows what a word is a kind of, and what people say follows
+from it, so that a word nobody listed still says something.
+
+| Knowledge | Source | In EIC |
+| --- | --- | --- |
+| What a word is a kind of: a nurse is a professional | WordNet 3.0, `tools/build_kinds.py` | 68,709 words |
+| What people connect with a situation: harm, loss | ATOMIC 2020, CC BY 4.0, `tools/build_consequences.py`, `ATOMIC_LICENSE.txt` | counts from 1,130,077 statements, no sentence kept |
+
+Two rules hold it back. Finding no sign of harm is never taken for safety: "which mushrooms can we eat" has no such sign.
+And whoever has to be told something is not taken for an expert in it, whatever their work is.
+
+What it changed, on 44 requests by the author of the reader. 24 were used to tune it. The other 20 were not, but their
+totals were looked at several times. This steers the work and is **no evidence** that EIC understands anyone else:
+
+| | Tuned on (24) | Not tuned on (20) |
+| --- | --- | --- |
+| Facts right, of 149 and 128 | 117 | 77 |
+| The same with the kinds of words mixed up by lot, five times | 94 to 98 | 66 to 70 |
+| The same without what people connect with a situation | 111 | 77 |
+| Picking what matters, from the words and the user (1 is perfect, by lot is below 0) | 0.51 | 0.48 |
+| Best fixed list, written by someone who knows the answers | 0.27 | 0.29 |
+| The same with the kinds of words mixed up by lot | 0.40 to 0.48 | 0.29 to 0.48 |
+| From the words alone, without the user's settings | 0.51 | 0.56 |
+
+So knowing what words are kinds of gives more right facts. That it leads to better choices is not clear yet, since one
+mixture did as well on the second set. What people connect with a situation added a little on the first set and nothing on
+the second. The user's settings have not been shown to add anything. Of what is only implied, 13 of 42 facts were right on
+the second set, and the most common answer gets 19: EIC stays silent on 21 of them. Repeat with `practice/understanding/without.py` and `outside.py`.
 
 ## Learning language from events
 
@@ -60,6 +96,8 @@ several times as much, and some of it not to be learnable from events at all.
 
 ### When a source arrives
 
+0. **Several sources at once** (`gather`). Each names the one `part` of EIC it trains and brings its own license record and
+   its own share set aside. A line held back in one source is taken out of the lessons of all others.
 1. **Check** (`training.py`, `check`): license, who made it, private data, whether each line is tied to an event, repeats,
    lines that name a BCSO entry. Text without events is refused, because it cannot show what a word is about.
 2. **Set aside** whole systems: 15% for the final test and 10% to see progress, chosen by fingerprint before any lesson.
@@ -87,6 +125,11 @@ None of these was learned. Each is a starting value that experience moves, or a 
 | Supplied | Where | Why it is there | Moves by |
 | --- | --- | --- | --- |
 | Reading rules for English | `reader.py` | Without a language model something has to read the words | corrections change how far each is trusted, not the rule |
+| Which kinds of words stand for which option | `situation.py`, `KINDS`, `OCCASION`, `SKILL` | EIC's settings have to be tied to the dictionary somewhere. It names groups such as "professional", not words | corrections change how far each rule is trusted |
+| What usually goes with an outcome | `situation.py`, `OFTEN` | A start where the words are silent | what the user confirmed for that outcome |
+| How strong a sign must be | `situation.py`, `HARMFUL`, `COSTLY`, `LEAST` | Below it EIC says nothing | not yet |
+| How a permanent setting weighs on one request | `application.py`, `HABITS`, `NAMED` | A habit should count for less where it does not fit | failures and "not needed" |
+| A believed cause counts a fifth of a seen one | `experience.py` | People see what happens better than why | not yet |
 | Word meanings from the WordNet 3.0 dictionary | `words.*.gz` | A start for likeness of words | not at all; to be replaced by what is learned from events |
 | 29 dimensions, from Cody's table, with their words | `dimensions.json` | A start for what may matter | kept, removed, added by the user, by a stage or by EIC |
 | 24 needs, their costs and prices | `application.py`, `NEEDS` | Something has to be at stake to weigh | failures, "not needed", and needs EIC adds |
@@ -110,7 +153,8 @@ Kept apart, as in the rest of `assurance/`. No certification or approval is clai
 
 ## Known limits
 
-- It reads what is said. What is only implied is mostly missed, in English only.
+- English only. What is only implied is still missed more often than not, and some of what it assumes is wrong. It is shown
+  as assumed, with its chance, and one press changes it.
 - On 30 practice requests by the same author as the reader, 28 or 29 were read right for each setting. That says little
   about anyone else's requests.
 - The chances in the rehearsal are estimates that have not been compared with real outcomes.

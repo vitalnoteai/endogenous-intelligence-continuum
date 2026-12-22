@@ -7,7 +7,7 @@ import unittest
 ROOT = Path(__file__).parents[1]
 sys.path.insert(0, str(ROOT / "practice/understanding"))
 from eic.understanding.language import Lexicon  # noqa: E402
-from eic.understanding.training import check, final, read, split, train  # noqa: E402
+from eic.understanding.training import check, final, gather, read, split, train  # noqa: E402
 from pipeline import make  # noqa: E402
 
 
@@ -55,6 +55,29 @@ class Pipeline(unittest.TestCase):
         wrong = [r | dict(event=r["among"][i % len(r["among"])]) for i, r in enumerate(parts["learn"])]
         lexicon, _ = train(self.events, wrong, parts["practice"], 800)
         self.assertLess(final(lexicon, self.events, parts["held"])["bits"], .3)
+
+    def test_several_sources_train_their_own_parts_and_no_line_set_aside_is_learned_elsewhere(self):
+        import json
+        with tempfile.TemporaryDirectory() as home:
+            home = Path(home)
+            make(home / "a", systems=30, each=20)
+            make(home / "b", systems=30, each=20, seed=6)
+            about = json.loads((home / "b/source.json").read_text())
+            (home / "b/source.json").write_text(json.dumps(about | {"name": "Second world"}))
+            shared = [json.loads(x)["text"] for x in (home / "a/lessons.jsonl").read_text().splitlines()]
+            for name, change in (("c", {"part": "changes", "name": "Talk"}), ("d", {"part": "changes", "name": "Closed", "license": "CC-BY-NC-4.0"})):
+                (home / name).mkdir()
+                (home / name / "source.json").write_text(json.dumps(about | change))
+                (home / name / "lessons.jsonl").write_text("\n".join(json.dumps(dict(text=t, group=f"talk {i}", by="person")) for i, t in enumerate(shared)))
+            parts, records = gather([home / x for x in "abcd"])
+        self.assertEqual({r["source"]: r["ready"] for r in records}, {"Made-up world": True, "Second world": True, "Talk": True, "Closed": False})
+        self.assertEqual({r["license"] for r in records}, {"CC0-1.0", "CC-BY-NC-4.0"})
+        self.assertEqual({k: {r["source"] for r in p["learn"]} for k, p in parts.items()}, {"words": {"Made-up world", "Second world"}, "changes": {"Talk"}})
+        aside = {r["text"] for p in parts.values() for r in p["held"]}
+        self.assertFalse(aside & {r["text"] for p in parts.values() for r in p["learn"] + p["practice"]})
+        self.assertGreater(parts["changes"]["taken out of learn"], 0)
+        lexicon, _ = train(parts["words"]["events"], parts["words"]["learn"], parts["words"]["practice"], 200)
+        self.assertEqual(lexicon.lessons, 200)
 
     def test_it_stops_when_time_is_up(self):
         parts, _ = split(self.rows)

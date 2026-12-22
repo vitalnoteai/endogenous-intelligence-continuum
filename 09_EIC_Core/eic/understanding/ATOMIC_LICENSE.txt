@@ -1,0 +1,9 @@
+follows.tsv.gz and follows.bin.gz are derived from ATOMIC 2020.
+
+  Jena D. Hwang, Chandra Bhagavatula, Ronan Le Bras, Jeff Da, Keisuke Sakaguchi, Antoine Bosselut, Yejin Choi (2021).
+  (Comet-) Atomic 2020: On Symbolic and Neural Commonsense Knowledge Graphs. AAAI 2021.
+  Source: https://github.com/allenai/comet-atomic-2020 (data file atomic2020_data-feb2021.zip)
+  License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the statements were counted word by word and turned into rows of numbers by tools/build_consequences.py. No
+statement is contained in the files. The models published with the dataset were not used. The authors do not endorse EIC.

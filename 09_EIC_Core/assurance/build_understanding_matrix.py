@@ -2,12 +2,12 @@
 
 Sources: A = the adaptive understanding design, B = its integration across all 13 stages, C = language learned from events
 (all December 22, 2026). States: built = a test covers it, which is no proof that it helps; partial; planned = nothing does it.
-"Helps" is only shown by `check`, on cases neither author wrote. No such check has been run yet.
+"Helps" is only shown by `check`, on cases neither author wrote. One was run, on commit f6c3808: no better than a fixed list.
 """
 import csv
 from pathlib import Path
 
-U, L, T, S = "test_understanding", "test_language", "test_training", "test_setup"
+U, L, T, S, V = "test_understanding", "test_language", "test_training", "test_setup", "test_situation"
 b, p, n = "built", "partial", "planned"
 ME, BUILD, BOTH = "understanding", "build thread", "both"
 OUT, OP, SEALED = "outside set of requests", "live runs with and without", "sealed description set with and without"
@@ -19,6 +19,9 @@ ROWS = [
  ("A2a", "01", "Kind of message: request, question, idea, thinking, correction, information, yes", ME, b, "reader:act", (U, "test_what_a_message_does_is_told_apart"), OUT, ""),
  ("A2b", "02", "Underlying objective, reason and deeper purpose", ME, p, "reader:aim", (U, "test_reason_receiver_date_and_rules_come_with_the_words_they_rest_on"), OUT, "Reads a reason that is said. A purpose that is only implied is missed"),
  ("A2c", "02 10", "Application: who receives it, how it is used, what it depends on", ME, p, "application:Rehearsal", (U, "test_each_setting_that_shapes_the_result_does"), OUT, "Receiver is read; use and conditions mostly come from the user or starting chances"),
+ ("A2d", "02", "The situation behind the words: who, what they know, use, how long, what can happen, what a mistake costs", ME, p, "situation:Situation.read", (V, "test_what_is_only_implied_is_assumed_and_never_called_stated"), OUT, "By kinds of words. Much of what is implied is still missed, on the engineer's own requests"),
+ ("A2d", "02 10", "The situation decides what matters, and a habit counts less where it does not fit", ME, p, "application:suits", (V, "test_a_habit_of_work_counts_in_its_field_and_not_for_a_birthday"), OUT, "Settings have not been shown to add anything"),
+ ("A2d", "02 11", "No sign of harm is never taken for safety", ME, b, "situation:Situation._worst", (V, "test_finding_no_harm_in_the_words_is_not_taken_for_safety"), OUT, ""),
  ("A3", "02 03", "Which dimensions of reality matter, found and not fixed", ME, b, "reality:Reality.assess", (U, "test_it_picks_what_the_words_point_to_and_names_the_rest"), OUT, ""),
  ("A3", "02 13", "Dimensions nobody listed are recognized and added", ME, b, "reality:Reality.discover", (U, "test_failures_nobody_foresaw_become_a_dimension_of_their_own"), OP, "Needs two alike failures. Seen only in a made-up case"),
  ("A4", "02", "Every entry has value, origin, confidence, scope and expiry", ME, b, "shared:Picture.say", (U, "test_every_entry_says_where_it_comes_from_and_how_far_it_holds"), "", ""),
@@ -49,13 +52,15 @@ ROWS = [
  ("B5", "11", "The checker stays outside the shared picture", BOTH, b, "../practice/understanding/outside.py:run", (U, "test_the_search_and_the_evaluator_never_read_it"), "", ""),
  ("B5", "12 CA", "Execution keeps to what the user allowed", ME, b, "work:allow", (S, "test_nothing_is_allowed_outside_unless_the_owner_said_so"), OP, "No live system is connected"),
  ("B6", "13 EV", "Outcomes correct the understanding", ME, b, "experience:Experience.outcome", (U, "test_a_failure_nobody_had_a_need_for_becomes_one"), OP, "The user reports them. Outcomes of live runs come with the build thread's events"),
+ ("B6", "13", "What the user saw is kept apart from what they believe was the cause", ME, b, "mind:Mind.outcome", (U, "test_what_was_seen_teaches_more_than_what_was_believed"), OP, "The user connects the system to reality"),
  ("B6", "13", "Whether its understanding is correct is itself measured", ME, b, "experience:Experience.trust", (U, "test_the_users_word_stands_over_a_reading_and_teaches_it"), OUT, "Per reading rule, from the user's corrections"),
  ("B7", "all", "No judgment hard-coded where it can be learned; what is supplied is listed", ME, p, "application:NEEDS", None, "", "See the list of starting values in UNDERSTANDING.md"),
  ("B7", "all", "Works without a language model", ME, b, "language:disconnected", (L, "test_while_disconnected_nothing_can_reach_a_model"), "", ""),
- ("B8", "11", "Each integration independently shown to improve outcomes", BOTH, n, "", None, OUT, "The scorer is ready. The cases must come from someone else"),
+ ("B8", "11", "Each integration independently shown to improve outcomes", BOTH, p, "../practice/understanding/outside.py:run", None, OUT, "Run once on f6c3808: no better than a fixed list. The changed version waits for new requests"),
  ("C1", "03 13", "Language experiences tied to observable events", ME, b, "language:observed", (L, "test_meanings_carry_over_to_systems_never_seen_only_through_bcso_relations"), "", "From descriptions. Events of live runs are coming"),
  ("C2", "04", "Word meanings found by prediction, with no mapping given", ME, b, "language:Lexicon.learn", (L, "test_meanings_are_found_from_nothing_and_empty_words_get_none"), "outside language, never seen", "Shown in made-up languages only"),
  ("C3", "13", "Meanings are kept, revised or dropped by how they predict", ME, b, "language:Lexicon._judge", (L, "test_a_word_that_changes_its_meaning_is_started_over_with_the_old_one_on_record"), "", ""),
+ ("C4", "03", "Several sources, each aimed at a named part, with its own license record and share set aside", ME, b, "training:gather", (T, "test_several_sources_train_their_own_parts_and_no_line_set_aside_is_learned_elsewhere"), "", ""),
  ("C4", "03", "A source is checked for license, private data, events, repeats and given-away answers", ME, b, "training:check", (T, "test_lines_that_may_not_be_used_are_left_out_and_counted"), "", ""),
  ("C5", "11", "Whole systems set aside before any lesson", ME, b, "training:split", (T, "test_what_is_set_aside_is_whole_systems_and_always_the_same"), "", ""),
  ("C6", "13", "EIC picks its next lesson and learns which way of picking pays", ME, b, "training:Chooser", (T, "test_what_is_learned_holds_on_systems_never_seen_and_untrained_it_does_not"), "", "So far no better than picking by lot"),
