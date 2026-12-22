@@ -16,6 +16,7 @@ from .procedure import fold, make, runner
 
 LEAST = 8                 # cases before a rule is looked for
 PROOF = 2                 # new results foreseen, where the description was wrong, before a rule is more than a proposal
+LUCK = 0.02                # and how likely it may be, at most, that the same results came by luck where there is no rule
 
 
 def plain(v):
@@ -36,6 +37,16 @@ class Law:
     foreseen: int = 0                 # new results it had right and the description had wrong
     source: str = ""                  # the rule as it was built
     value: str = ""                   # "bool", "number" or a kind: how to read the result back
+
+    chance: float = 1.0               # how likely its forecasts so far would have come true if the results followed no rule
+    tries: int = 1                    # rules made for the same thing, this one included: the more, the sooner one fits by luck
+
+    def bears_out(self, usual):
+        """One more forecast came true; `usual` is how often that result comes anyway."""
+        self.chance *= usual
+
+    def supported(self):
+        return self.foreseen >= PROOF and self.chance * self.tries <= LUCK
 
     def says(self):
         what = f"{self.move} leaves {self.entry[0]}{list(self.entry[1])} at {self.text}"
@@ -166,6 +177,11 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None, mos
             note(last, frame, why)
         last = frame
         cases = memory.cases(seen, move, entry, frame)
+        other = _otherwise(memory, seen, move, entry) if frame.asks == WHETHER else None
+        if frame.asks == WHETHER and other is None:
+            why = "when the description fails, no one thing happens instead"
+            continue
+        cases = telling(cases, other) if other else cases
         results = [repr(o) for _, o in cases]
         if len(cases) < LEAST:
             return None                          # nothing wrong with the question yet: there is too little to go on
@@ -174,10 +190,6 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None, mos
             continue
         if _contradict(cases):
             why = "the same in every way this looks at, and a different result"
-            continue
-        other = _otherwise(memory, seen, move, entry) if frame.asks == WHETHER else None
-        if frame.asks == WHETHER and other is None:
-            why = "when the description fails, no one thing happens instead"
             continue
         part = control.part(0.35)
         part.effort = min(part.effort, most or part.effort)
@@ -201,6 +213,11 @@ def _otherwise(memory, seen, move, entry):
     if all(a == b for a, b in came):
         return "e"
     return repr(came[0][1]) if len({b for _, b in came}) == 1 else None
+
+
+def telling(cases, other):
+    """Without the cases where it makes no difference: what the description says and what happens instead are the same there."""
+    return [(g, o) for g, o in cases if g["d"] != (g["e"] if other == "e" else ast.literal_eval(other))]
 
 
 def _contradict(cases):

@@ -59,18 +59,49 @@ result on the same problems is therefore a repair, not an unseen result. Only th
 ## What EIC does without examples from an engineer
 
 Four practice systems were written whose live behaviour differs from their description. EIC was given the description
-and 60 permitted trial steps, and nothing about the difference. Its rule was then compared with the description on
-the same move over fresh random steps. Three runs each.
+and permitted trial steps, and nothing about the difference. Its rule was then compared with the live system over fresh
+random steps.
 
-| Practice system | Description right | EIC's rule right, without BCSO | With BCSO's mechanisms |
-| --- | --- | --- | --- |
-| Works every second time | 100 of 200 | 200 of 200, all runs | the same |
-| Two switches together | 9 to 15 of 51 to 53 | all, all runs | the same |
-| Needs priming | 18 to 20 of 125 to 137 | 81% to 92% | the same |
-| Tires out | 70% to 77% | 91% to 96% | all, all runs |
+After a first surprise EIC writes down every simple explanation that fits: something in sight decides, or something out of
+sight does that changes in one of six ways. It then takes the step that tells most of them apart. Before this it varied its
+steps without asking what they would rule out.
 
-With BCSO's links scrambled the last column does not change. The help comes from the mechanisms the engineer wrote from
-the meaning of BCSO's relations (used up, made whole again, held back). That BCSO's own links help is not shown.
+| Practice system | Steps until the right rule, before | Now |
+| --- | --- | --- |
+| Works every second time | 11 to 20 | 5 |
+| Tires out after 2, 3 or 4 uses | 31 to 60, for 2 | 8, 10 and 12 |
+| Needs priming 2, 3 or 4 times | 21 to 30, for 3 | 21, 24 and 27: no clear gain |
+
+"Before" was read only at 10, 20, 30 and 60 steps. One run each; the procedure has no chance in it on these systems. The six ways were written by the engineer from the meaning
+of BCSO's relations. The systems were known to the engineer, and two of them are of exactly these forms.
+
+**Pure chance.** With faster rules came a fault: on a machine that fails at random, 2 of 12 runs called a rule supported. A rule
+now also has to make forecasts that would come true by luck less than 1 time in 50, and stricter for each rule refuted
+before it. After that none of 48 runs did.
+
+## Why scrambled BCSO links did as well as the real ones
+
+Asked by tracing what the code reads, then measuring. Four causes were set against each other.
+
+- **The code read almost nothing of the links. Yes, and it is enough to explain the result.** It pooled all 880 classes and took
+  which kinds of relation occur near each other. That gives the same 6 mechanisms for the real links and for 18 of 20 scrambled
+  sets. There are only 6 the templates can make. Real and scrambled gave EIC the same input.
+- **Links too general to rule anything out. Not by themselves.** If EIC knew which class a thing belongs to, the links would leave
+  1 to 4 of the 6 mechanisms for 226 classes, and none for 654. For those 226, scrambling changes the answer in 207.
+  Whether the real answer is the right one has not been tested.
+- **The systems can be solved by watching. Partly.** With 60 steps a hint cannot add much. With few steps it could, but before the
+  change above EIC ignored hints until it had 8 cases, so even the right mechanism alone changed nothing at 20 steps.
+- **The links lack what is needed. Yes, for the last part of the job.** A link names two classes, a relation and a sentence. It does not
+  state in a form code can read: which event drives it and which ends it, how much per event, at what level it acts,
+  how long it takes, and under what condition. The class records hold much of this as text: 778 of 880 have
+  parameter rows and 257 a time.
+
+**What a correct link could add now.** Told only the right mechanism, EIC needed 6, 7 and 8 steps against 8, 10 and 12 for the
+system that tires, and 17, 27 and 27 against 21, 24 and 27 for priming. So the most it can save there is about a third and
+about nothing. It would count for more where there are many possible mechanisms, or where steps are costly or forbidden.
+
+**What is missing for it.** EIC cannot yet tell which BCSO class a part of an unknown system belongs to. Until it can, no
+form of the links can help it choose.
 
 **Did revising its own framing help?** Yes, on practice. It first asked what a move does given the record itself, then given
 everything in sight, then given what happened before. Each change was made because the same view had led to different
@@ -130,7 +161,7 @@ on a problem EIC made from the first one, where it saved about a quarter of the 
 - Numbers are small whole ranges. Clocks, probabilities and continuous quantities are not in this form yet.
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
 - "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof.
-- A finding is written into a description only when there is one member of each kind.
+- A finding is written into a description for any number of members, unless one member's past depends on another's moves.
 - A rule is made only for what a move does. EIC does not yet recognize other sorts of missing ability by itself.
 - `EIC.operate` carries a finished design out one permitted step at a time and reads the result back. It has only run
   against simulated live systems written by the engineer. It trusts its readings: a sensor that is missing is handled, one

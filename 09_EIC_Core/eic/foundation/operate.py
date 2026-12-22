@@ -11,7 +11,8 @@ from heapq import heappop, heappush
 from itertools import count, product
 
 from .discovered import origin
-from .laws import PROOF, VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
+from .laws import VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
+from .rivals import Rivals
 from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Wish
 from .explore import Engine, TooLarge
 from .loop import Step, pursue
@@ -319,6 +320,8 @@ class Operation:
         self.trials, self.tried, self.doubt = trials, 0, doubt      # doubt: try the description itself, though nothing went wrong
         self.turned, self.way, self.queue, self.round = 0, 0, [], 0      # the way of finding out in use
         self.known, self.reframed = list(known), []    # ways of keeping something in mind that served before; questions posed anew
+        self.refuted = Counter()                       # how many rules for the same thing later results went against
+        self.rivals = {}                               # for each surprise, every simple explanation that still fits
         self.attempts = Counter()                      # each further attempt at the same rule may cost twice as much
         self.again = {}                                # how many steps of a move there must be before it is worth another attempt
         self.gaps, self.laws, self.wrong = {}, [], []  # what cannot be foreseen, the rules made for it, rules refuted
@@ -380,9 +383,22 @@ class Operation:
             if view[entry] not in forecast:
                 self.laws.remove(law)
                 self.wrong.append(law.source)
+                self.refuted[law.move, law.entry] += 1
                 self.model.foresee(self.laws)
-            elif view[entry] not in described:
-                law.foreseen += 1
+                continue
+            law.foreseen += view[entry] not in described
+            law.bears_out(self._usual(law, view[entry] in described))
+
+    def _usual(self, law, as_described):
+        """How often this move did, or did not do, what the description says, before now."""
+        told = [x["after"][k] in x["said"][k] for x in self.model.seen[:-1] if x["move"] == law.move
+                and (k := placed(law.entry, x["with"])) in x["after"] and k in x["said"]]
+        return (sum(t == as_described for t in told) + 1) / (len(told) + 2)
+
+    def _take_up(self, law):
+        """Use a rule from now on. The more that were refuted before it, the more it has to foresee before it counts."""
+        law.tries += self.refuted[law.move, law.entry]
+        self.laws.append(law)
 
     def _unforeseen(self, case, m, a, moved, view):
         """Write down what could not be foreseen, what could be seen at the time, and how an ability for it is to be judged."""
@@ -404,6 +420,15 @@ class Operation:
         for move, entry in self.gaps:
             if any(w.move == move and w.entry == entry for w in self.laws):
                 continue
+            law = self._told_apart(memory, move, entry)
+            if law:
+                self._take_up(law)
+                fresh = True
+                case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, held_back=0,
+                           told_apart=True), "proposed", "EIC")
+                continue
+            if self.rivals[move, entry].open:                  # the next step says more than a search would
+                continue
             n = sum(x["move"] == move for x in self.model.seen)
             if n < self.again.get((move, entry), 0):       # little has been added since the last attempt led to nothing
                 continue
@@ -413,7 +438,7 @@ class Operation:
             self.attempts[move, entry] += 1
             self.again[move, entry] = 0 if law else n + max(1, n // MORE)
             if law:
-                self.laws.append(law)
+                self._take_up(law)
                 fresh = True
                 case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, held_back=law.kept_back),
                            "proposed", "EIC")
@@ -422,6 +447,34 @@ class Operation:
             for x in self.model.seen:                     # what these rules account for no longer counts against the move
                 if any(w.move == x["move"] for w in self.laws):
                     x["as_said"] = True
+
+    def _told_apart(self, memory, move, entry):
+        """The explanation left when every result so far is set against all simple ones; None while a step would still decide."""
+        if (move, entry) not in self.rivals:
+            self.rivals[move, entry] = Rivals(Memory(self.model.told), move, entry, self.known)
+        rivals = self.rivals[move, entry]
+        if not rivals.fit(self.model.seen, self.wrong):
+            return None
+        s = self._now()
+        if not s or self._apart(frozenset([s])) is not None:
+            return None
+        law = rivals.law(self.model.seen)
+        rivals.open = []                                  # nothing is left to tell apart from here, so the search may go on
+        return law
+
+    def _now(self):
+        """One situation that fits what was seen last."""
+        fits = self.model.fitting(self.model.anywhere(self.model.seen[-1]["after"]), self.model.seen[-1]["after"])
+        return min(self.model.placed(fits), key=repr, default=None)
+
+    def _apart(self, belief):
+        """The first step towards the question that tells the most explanations apart."""
+        start = min(belief, key=repr)
+        for rivals in self.rivals.values():
+            step = rivals.step(self.model.seen, start, self._able, lambda i: self._harmless(belief, i))
+            if step is not None:
+                return step
+        return None
 
     def _reframed(self, case, move, entry, old, new, why):
         about = f"{move}:{entry[0]}{list(entry[1])}"
@@ -440,7 +493,7 @@ class Operation:
         seen = Counter((x["move"], tuple(sorted(x["with"].items())), tuple(sorted(map(repr, x["before"].items())))) for x in model.seen)
         runs = Counter(tuple(made[j:j + n]) for n in range(1, FAR + 1) for j in range(len(made) - n + 1))
         gaps, best = {m for m, _ in self.gaps}, None
-        rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in self.laws if w.foreseen < PROOF for t in w.rivals]
+        rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in self.laws if not w.supported() for t in w.rivals]
         s = min(belief, key=repr)
         for i, t in model.next(s).items():
             m, a = e.calls[i]
@@ -455,12 +508,17 @@ class Operation:
         return best and best[1]
 
     def _by_the_way_in_use(self, belief):
-        """Each way of finding out can show one sort of cause and is blind to others, so they take turns while no rule comes.
+        """Simple explanations come first, for as long as a step can rule some of them out. After that no form is assumed:
+        each way of finding out can show one sort of cause and is blind to others, so they take turns while no rule comes.
 
         A way is left when it has had its share of steps, or at once when it has nothing left to try.
         """
         if self.laws:                                     # there is a rule: what matters now is whether it holds where it says something new
             return self._to_prove(belief)
+        step = self._apart(belief)
+        if step is not None:
+            self.turned = self.tried
+            return step
         ways = {IN_SIGHT: self._in_sight, ORDERS: lambda b: None, BUILT_UP: self._built_up}
         for _ in WAYS:
             step = ways[WAYS[self.way]](belief) if self.tried - self.turned < PATIENT else None
@@ -508,7 +566,7 @@ class Operation:
         """The first step towards the nearest place where a rule not proven yet says something else than the description,
         or than the next best rule that fits as well."""
         e, width, model = self.model.engine, len(self.model.keys), self.model
-        open_ = [w for w in self.laws if w.foreseen < PROOF]
+        open_ = [w for w in self.laws if not w.supported()]
         if not open_:
             return None
         rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in open_ for t in w.rivals[:1]]
@@ -709,10 +767,10 @@ def operate(case, system, live, outside, aims, control, watch=0, trials=0, known
         why = "something it cannot foresee stands in the way" + (
             "; it would have to try steps only to find out, and was not allowed to" if not trials else "")
     abilities = [dict(move=w.move, says=w.says(), looked_at=w.level, together=together(w, [c for c, _ in Memory(work.model.engine).cases(
-        work.model.seen, w.move, w.entry, Frame(w.level, VALUE))]), foreseen=w.foreseen, standing="supported" if w.foreseen >= PROOF else "proposed",
+        work.model.seen, w.move, w.entry, Frame(w.level, VALUE))]), foreseen=w.foreseen, standing="supported" if w.supported() else "proposed",
         rivals=len(w.rivals), hidden=[dict(keeps=h[0], **origin(h)) for h in w.hidden]) for w in work.laws]
     case.learn("rules", [dict(move=w.move, entry=[w.entry[0], list(w.entry[1])], text=w.text, names=list(w.names), level=w.level,
-                              hidden=[list(h) for h in w.hidden], supported=w.foreseen >= PROOF) for w in work.laws], "inferred", "EIC")
+                              hidden=[list(h) for h in w.hidden], supported=w.supported()) for w in work.laws], "inferred", "EIC")
     case.learn("as_seen", dump(work.model.system), "inferred", "live")
     result = dict(trials=work.tried, reframed=work.reframed, missing=list(work.gaps.values()), abilities=abilities, met=met, why=why, steps=work.done, found=work.found, odd=work.odd, waiting_for=asks if not met else [],
                   still_to_check=[d["target"] for d in outside.duties(case)])

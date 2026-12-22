@@ -8,7 +8,7 @@ import unittest
 from eic.foundation import EIC, mechanisms
 from eic.foundation.discovered import form, origin, written
 from eic.foundation.explore import Engine
-from eic.foundation.laws import Law, Memory, learn
+from eic.foundation.laws import PAST, Law, Memory, learn
 from eic.foundation.loop import Control
 from eic.foundation.systems import Unfit, load
 from eic.ontology import load as graph
@@ -94,6 +94,14 @@ def operated(eic, id, description, live, aim, trials):
     return eic.operate(id, live, [dict(reach=aim, **ONE)], 400000, 40, 0, trials)
 
 
+def examined(eic, description, live, trials, seconds=20.0):
+    eic.outside.ports["move"] = live
+    eic.ask("rig", description)
+    for m in description["moves"]:
+        eic.outside.grant(m["name"], "owner", "move", m["name"], 1000, 1000)
+    return eic.examine("rig", live, trials=trials, seconds=seconds)
+
+
 class Discovering(unittest.TestCase):
     def test_what_could_not_be_foreseen_is_written_down_and_the_aim_is_still_reached(self):
         eic = EIC()
@@ -108,13 +116,31 @@ class Discovering(unittest.TestCase):
         for m in HOIST["moves"]:
             eic.outside.grant(m["name"], "owner", "move", m["name"], 1000, 1000)
         r = eic.examine("rig", live, trials=60)
-        self.assertTrue(r["reframed"])                          # what is in sight could not explain it
+        self.assertEqual([a["looked_at"] for a in r["abilities"]], [PAST])          # what is in sight could not explain it
         self.assertEqual([a["standing"] for a in r["abilities"]], ["supported"], r["abilities"])
         self.assertTrue([c for c in eic.own.claims() if c.name.startswith("mechanism:")])
         eic.build_on("rig", "hoist", limits=[dict(name="never torn", params=dict(u="unit"), holds="not torn[u]")],
                      purposes=[dict(name="can reach the top", each=dict(u="unit"), reach="h[u] == 4")])
         got = eic.pursue("hoist", seconds=40)
         self.assertTrue(got["met"], got)
+
+    def test_each_trial_is_chosen_to_tell_explanations_apart_so_few_are_needed(self):
+        r = examined(EIC(), HOIST, Odd(HOIST, wears), 36)
+        self.assertEqual([(a["standing"], a["looked_at"]) for a in r["abilities"]], [("supported", PAST)], r["abilities"])
+
+    def test_pure_chance_is_not_taken_for_a_rule(self):
+        for seed in range(6):
+            rng = random.Random(seed)
+            r = examined(EIC(), LIGHT, Odd(LIGHT, lambda b, a, m, k: a.update(on=rng.random() < 0.5) if m == "push" else None), 20, 4)
+            self.assertNotIn("supported", [a["standing"] for a in r["abilities"]], r["abilities"])
+
+    def test_the_question_is_posed_another_way_when_one_way_cannot_be_answered(self):
+        memory, on, seen, asked = Memory(Engine(load(LIGHT))), ("on", (0,)), [], []
+        for n in range(1, 21):
+            seen.append(dict(move="push", **{"with": dict(a=0)}, before={on: False}, after={on: n % 2 == 0}, said={on: [True]}))
+        law = learn(memory, seen, "push", on, Control(30000, 20), note=lambda old, new, why: asked.append(str(new)))
+        self.assertEqual(law.level, PAST)
+        self.assertTrue(asked)
 
     def test_nothing_is_tried_only_to_find_out_unless_the_owner_allows_it(self):
         r = operated(EIC(), "light", LIGHT, Odd(LIGHT, lambda b, a, m, k: a.update(on=False) if m == "push" else None), "on[a]", 0)

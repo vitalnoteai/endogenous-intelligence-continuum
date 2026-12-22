@@ -190,7 +190,7 @@ ROWS = {
  "RULES Cody's rules, December 22, 2026": [
   ("One loop of current state, underlying problem, desired state and route everywhere", p, "loop:pursue", (O, "test_from_a_request_to_a_design_to_the_live_system_and_back_when_the_world_differs"), "In the foundation. The numeric controller is not joined"),
   ("Causal reasoning in the search", v, "mechanics:blamed", (S, "test_changing_the_facts_shows_which_of_them_mattered"), ""),
-  ("Expected information gain", p, "operate:Operation._to_prove", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), "By whether rivals would differ, not by a calculated gain"),
+  ("Expected information gain", p, "rivals:Rivals.step", (L, "test_each_trial_is_chosen_to_tell_explanations_apart_so_few_are_needed"), "Counts explanations ruled out per step; they are not weighted by how likely they are"),
   ("Rational metareasoning and moving effort to where it pays", p, "search:Way.draw", (S, "test_free_ways_never_use_bcso_or_the_past_and_always_get_effort"), "Between ways and aims. The starting values are the engineer's"),
   ("Synthesis guided by running it", v, "procedure:make", (P, "test_a_rule_is_made_from_cases_and_holds_on_new_ones"), ""),
   ("Quality-diversity exploration", p, "growth:Growth._unfinished", (G, "test_changes_that_only_work_together_are_found_only_when_unfinished_ones_are_kept"), "Unfinished designs are spread over behaviours. Finished ones are not archived"),
@@ -202,7 +202,7 @@ ROWS = {
   ("Missing abilities without examples from engineers", p, "operate:Operation._develop", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), "For foreseeing what a move does. No other sort of ability yet"),
   ("Question and revise its own framing, with the reason, and take it back", p, "operate:Operation._reframed", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), "Question, evidence and description. It never proposes a change of the objective"),
   ("Operations beyond its vocabulary", p, "discovered:keep", (L, "test_what_bcso_states_is_told_apart_from_what_eic_put_together"), "New combinations of supplied operations only, and labelled so"),
-  ("Verified discoveries feed solving and inventing", v, "__init__:EIC.build_on", (L, "test_what_was_found_goes_into_a_new_design_that_keeps_track_of_it"), "One member of each kind"),
+  ("Verified discoveries feed solving and inventing", v, "__init__:EIC.build_on", (L, "test_it_holds_in_a_description_with_more_members_than_it_was_found_with"), "Refused when one member's past depends on another's moves"),
   ("Tell supplied foundations from EIC's own discoveries", v, "discovered:origin", (L, "test_what_bcso_states_is_told_apart_from_what_eic_put_together"), ""),
   ("Evaluation outside the search", v, "evaluate:verdict", (V, "test_nothing_in_eic_but_the_owners_runner_knows_the_evaluator"), "Same machine and same account. How a description is read is shared"),
   ("Works without an LLM at first", v, "__init__:EIC.pursue", (F, "test_each_request_ends_in_work_that_holds_by_two_separate_routes"), "")],
