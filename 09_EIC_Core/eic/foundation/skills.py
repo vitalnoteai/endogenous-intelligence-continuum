@@ -2,14 +2,18 @@
 
 The loop finds the gap; this only answers it. A claim nobody can settle is "wanted" with the claims it is to be worked
 out from and cases of what it should come to. A procedure kept from earlier work is tried first, by what it does and
-not by its name. Only if none fits is a new one made. What was made serves the case at once. It is kept for later work
-in this project, with where it worked, and taken out again if a later case shows it wrong.
+not by its name. Only if none fits is a new one made. What was made serves the case at once. For later work it is kept as
+provisional until cases that had no part in making it bear it out: some set aside here, or those of other work. While
+another way that fits every case would answer differently, it stays provisional. A case that shows it wrong takes it out,
+and everything that was built on it.
 """
 from .procedure import compiled, make, runner, sort_of
 from .rules import FALSE, TRUE
 from .work import Ability
 
 WANT, ABLE, SKILL = "want:", "able:", "skill:"
+MADE = "ways made"
+PROVISIONAL, BORNE_OUT = "provisional", "borne out by cases that had no part in making it"
 
 
 class Maker:
@@ -35,29 +39,54 @@ class Maker:
     def _make(self, case, name, control):
         want = case.value(WANT + name)
         cases = [(i, o) for i, o in want["cases"]]
+        self._shown_wrong(case, name, cases)
         for id, k in self.kept().items():
             text = self._fits(k, id, cases)
             if text:
-                self.own.learn(SKILL + id, k | dict(worked=sorted({*k["worked"], case.id})), "simulated", "EIC")
+                self.own.learn(SKILL + id, k | dict(worked=sorted({*k["worked"], case.id}), standing=BORNE_OUT if case.id not in k["worked"]
+                               else k["standing"]), "simulated", "EIC")
                 case.learn(ABLE + name, dict(text=text, came_from=f"kept ability {id}"), "simulated", "EIC", [WANT + name])
                 return
         part = control.part(self.share)
-        made = make(cases, part, self.kept())
+        made = make(cases, part, self.kept(), confirm=True)
         control.spend(part.spent)
         if made.text is None:
             case.learn(ABLE + name, None, "simulated", "EIC", [WANT + name])
             case.learn("question", dict(says=f"No way was found to work out {name}: {made.why}.", needs="more cases, or something else to work from",
                                         tried=made.tried), "inferred", "EIC", [WANT + name])
             return
-        case.learn(ABLE + name, dict(text=made.text, came_from="built here", tried=made.tried, held_back=made.held_back,
+        case.learn(ABLE + name, dict(text=made.text, came_from="built here", tried=made.tried, chosen_with=made.held_back, fresh=made.fresh,
                                      built_on=made.uses), "simulated", "EIC", [WANT + name])
         if made.ask is not None:
             case.learn("ask next", dict(about=name, input=made.ask, why="another way that fits every case gives something else here",
                                         rival=made.rival), "inferred", "EIC", [ABLE + name])
         names = sorted(cases[0][0])
-        self.own.learn(f"{SKILL}way{sum(c.name.startswith(SKILL) for c in self.own.claims()) + 1}",
+        self.own.learn(SKILL + self._free(),
                        dict(text=made.text, names=names, sorts=[sort_of(cases[0][0][n]) for n in names], gives=sort_of(cases[0][1]),
-                            worked=[case.id], built_on=made.uses, scope="this project"), "simulated", "EIC")
+                            worked=[case.id], made_for=[case.id, name], built_on=made.uses, scope="this project",
+                            standing=BORNE_OUT if made.fresh and made.ask is None else PROVISIONAL, rival=made.rival),
+                       "simulated", "EIC", [SKILL + u for u in made.uses])
+
+    def _free(self):
+        """A name never used before, so that nothing written with an old one can come to mean something else."""
+        n = self.own.value(MADE, 0) + 1
+        self.own.learn(MADE, n, "measured", "EIC")
+        return f"way{n}"
+
+    def _shown_wrong(self, case, name, cases):
+        """Take out what was made for this very claim when its cases now say otherwise. What was built on it falls with it."""
+        tools = compiled(self.kept())
+        for id, k in self.kept().items():
+            if k.get("made_for") != [case.id, name] or k["names"] != sorted(cases[0][0]):
+                continue
+            try:
+                f = runner(k["text"], k["names"], tools)
+                wrong = [i for i, o in cases if f(**i) != o]
+            except (OverflowError, TypeError, IndexError, KeyError):
+                wrong = [cases[0][0]]
+            if wrong:
+                self.own.withdraw(SKILL + id, "a later case shows it wrong")
+                self.own.learn(f"against:{id}", dict(text=k["text"], input=wrong[0], case=case.id), "measured", "EIC")
 
     def _fits(self, k, id, cases):
         """The kept procedure with its places filled from these inputs so that every case comes out right; or None."""

@@ -163,14 +163,27 @@ class Outside:
         with self.record.together():
             self.record.db.execute("UPDATE effects SET outcome=? WHERE key=?", (json.dumps(value), key))
             case.learn(f"outcome:{key}", value, "measured", source)
-            early = self.clock() < row["due"]
-            case.learn(f"review:{key}", dict(expected=expected, found=value, as_expected=value == expected, early=early,
-                                             reopen=holds("P017", dict(nonresponse=value != expected and not early,
+            early, good, unseen = self.clock() < row["due"], *agrees(expected, value)
+            case.learn(f"review:{key}", dict(expected=expected, found=value, as_expected=good, not_seen=unseen, early=early,
+                                             reopen=holds("P017", dict(nonresponse=None if good is None else not good and not early,
                                                                        outside_window=False, adverse_response=False,
                                                                        paradoxical_response=False, implementation_failure=False,
                                                                        material_evidence=False))),
                        "inferred", "EIC", [f"outcome:{key}"])
-        return value == expected
+        return good
+
+
+def agrees(expected, found):
+    """(whether it came out as forecast, what was not seen). Nothing seen is neither a yes nor a no.
+
+    A forecast is one value, or for each reading the values it may have.
+    """
+    if not (isinstance(expected, dict) and set(expected) == {"may_be"}):
+        return found == expected, []
+    unseen = [k for k in expected["may_be"] if k not in found]
+    if any(found[k] not in may for k, may in expected["may_be"].items() if k in found):
+        return False, unseen
+    return (None if unseen else True), unseen
 
 
 def outward(outside, name, gives, needs, wish, stage="12", cost=1.0):
