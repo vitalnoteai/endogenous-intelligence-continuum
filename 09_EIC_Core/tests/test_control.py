@@ -511,6 +511,31 @@ class Joined(Base):
         self.one = Coordinator(self.case, self.log, self.outside, self.rules, ways)
 
 
+class Limits(unittest.TestCase):
+    def eic(self, **guards):
+        from develop import STAKE
+        from eic.controller import Controller
+        return Controller(None, replace(STAKE, guards=guards), (), lambda plan: True)
+
+    def test_a_hard_limit_is_read_while_a_move_is_under_way(self):
+        from types import SimpleNamespace
+        from eic.contracts import Reading
+        told = []
+        port = SimpleNamespace(readings=[Reading(4, {}, busy=True)], brief=lambda: dict(ticks=60, moves={}), tell=told.append)
+        eic = self.eic(max_ticks=4)
+        eic(port)
+        self.assertFalse(eic.safe.stopped)
+        port.readings.append(Reading(5, {}, busy=True))
+        eic(port)
+        self.assertTrue(eic.safe.stopped and "max_ticks" in told[0] and "still under way" in told[0])
+
+    def test_what_is_only_imagined_does_not_count_against_a_limit(self):
+        eic = self.eic(max_ticks=4)
+        with eic._imagining():
+            self.assertTrue(eic.regulator.adjust(dict(ticks=50, tries=0)).stop)
+        self.assertIsNone(eic.regulator.adjust(dict(ticks=3, tries=0)).stop)
+
+
 class Apart(unittest.TestCase):
     def test_no_adviser_names_a_way_to_send(self):
         for name in ("shadow", "proposals", "events", "duties", "elapsed"):
