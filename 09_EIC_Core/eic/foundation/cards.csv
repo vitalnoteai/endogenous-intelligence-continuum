@@ -733,12 +733,12 @@ BCSO:0095,condition,has to hold,,,,,,class,,,,4,"It is a consequence: the underl
 BCSO:0095,condition,has to hold,,,,,,class,,,,4,"It is linked to at least one underlying state, mechanism or dysfunction.",necessary condition
 BCSO:0095,condition,has to hold,,,,,,class,,,,4,"It is observable or measurable in principle, with some declared procedure.",necessary condition
 BCSO:0095,condition,comes after,BCSO:0798,,,,,class,,,,link BCSO:0798 BCSOR:044 BCSO:0095,precedes: it acts before the condition produces manifestations,link
-BCSO:0096,ended by,ends by itself,,,,,,example,Its relevance,,,11,Its relevance decays with the freshness of the result it carries (BCSO:0110).,fades
+BCSO:0096,ended by,ends by itself,,,,,,class,,,,11,Its relevance decays with the freshness of the result it carries (BCSO:0110).,fades
 BCSO:0096,condition,has to hold,,,,,,class,,,,4,It carries a time or interval for the observation (A02).,necessary condition
 BCSO:0096,condition,has to hold,,,,,,class,,,,4,It carries enough provenance to say who or what observed and by what method (A13).,necessary condition
 BCSO:0096,condition,has to hold,,,,,,class,,,,4,It reports the result of an identifiable observation act (A41).,necessary condition
 BCSO:0096,condition,comes after,BCSO:0236,,,,,class,,,,link BCSO:0096 BCSOR:044 BCSO:0236,follows: the record is written after the observation act it reports,link
-BCSO:0097,amount,falls as something goes on,,,,,,example,its usefulness,,,11,its usefulness falls as the measured state changes (BCSO:0110).,runs down
+BCSO:0097,amount,falls as something goes on,,,,,,class,,,,11,its usefulness falls as the measured state changes (BCSO:0110).,runs down
 BCSO:0097,amount,is about,,2,2,dimensionless,,example,coverage factor for about 95 percent coverage,,"S7, high",16,"coverage factor for about 95 percent coverage | k | 2 | dimensionless | [S7, high]",parameter row
 BCSO:0097,amount,acts above,,2,2,mmol/L,about,example,upper limit of normal arterial lactate,,"S8, high",16,"upper limit of normal arterial lactate | Lac_uln | about 2 | mmol/L | [S8, high]",parameter row
 BCSO:0097,amount,is about,,5,5,mmHg,,example,validated cuff device mean difference from reference,,"S5, moderate",16,"validated cuff device mean difference from reference | d_max | 5 or less | mmHg | [S5, moderate]",parameter row
@@ -913,7 +913,7 @@ BCSO:0119,condition,has to hold,,,,,,class,,,,4,It follows a declared procedure 
 BCSO:0119,condition,has to hold,,,,,,class,,,,4,It is selected for a purpose: to discriminate among named hypotheses or to characterize severity or state.,necessary condition
 BCSO:0119,condition,has to hold,,,,,,class,,,,4,It produces an observation.,necessary condition
 BCSO:0119,condition,comes after,BCSO:0118,,,,,class,,,,link BCSO:0118 BCSOR:044 BCSO:0119,precedes: the question is formulated before a test is chosen to answer it,link
-BCSO:0120,ended by,ends by itself,,,,,,example,its relevance,,,11,its relevance decays as the state evolves.,fades
+BCSO:0120,ended by,ends by itself,,,,,,class,,,,11,its relevance decays as the state evolves.,fades
 BCSO:0120,amount,falls as something goes on,,,,,,example,"In active haemorrhage, haemoglobin",yes,"S1, high; S4, high",11,"In active haemorrhage, haemoglobin falls over hours as refill and fluids dilute the blood, while lactate can rise within minutes of hypoperfusion and fall over hours after it is corrected [S1, high] [S4, high].",runs down
 BCSO:0120,amount,acts above,,2,2,mmol/L,about,example,"adult blood lactate, commonly used upper normal limit",,"S4, high",16,"adult blood lactate, commonly used upper normal limit | lactate_ULN | about 2 | mmol/L | [S4, high]",parameter row
 BCSO:0120,amount,is about,,2,2,mmol/L,,example,"base deficit band, class I (registry-derived)",,"S2, moderate",16,"base deficit band, class I (registry-derived) | BD_I | 2 or less | mmol/L | [S2, moderate]",parameter row
@@ -2211,7 +2211,8 @@ BCSO:0317,condition,has to hold,,,,,,class,,,,4,"An input signal with components
 BCSO:0317,condition,has to hold,,,,,,class,,,,4,"Unequal treatment of those components (pass, attenuate, transform).",necessary condition
 BCSO:0318,driven by,put in by something else,,,,,,quantity,E,,authoring judgment,15,dE/dt = g_PE·P − d_E·E,equation
 BCSO:0318,driven by,put in by something else,,,,,,quantity,P,,authoring judgment,15,dP/dt = g_HP·H − k_E^P·E − d_P·P,equation
-BCSO:0318,ended by,taken away by something else,,,,,,quantity,E,,authoring judgment,15,dE/dt = g_PE·P − d_E·E,equation
+BCSO:0318,ended by,ends by itself,,,,,,quantity,E,,authoring judgment,15,dE/dt = g_PE·P − d_E·E,equation
+BCSO:0318,ended by,ends by itself,,,,,,quantity,P,,authoring judgment,15,dP/dt = g_HP·H − k_E^P·E − d_P·P,equation
 BCSO:0318,ended by,taken away by something else,,,,,,quantity,P,,authoring judgment,15,dP/dt = g_HP·H − k_E^P·E − d_P·P,equation
 BCSO:0318,amount,is about,,,1.8,microgram/dL,,example,"morning cortisol after 1 mg overnight dexamethasone, normal suppression",,"S3, high",16,"morning cortisol after 1 mg overnight dexamethasone, normal suppression | F_DST | below 1.8 | microgram/dL | [S3, high]",parameter row
 BCSO:0318,time,develops over,,3600,86400,s,unit only,example,Fast feedback within minutes (rate-sensitive cortisol feedback) and delayed feedback over,,,11,Fast feedback within minutes (rate-sensitive cortisol feedback) and delayed feedback over hours;,time in words
@@ -2259,7 +2260,6 @@ BCSO:0323,time,develops over,,2.6298e+06,3.15576e+07,s,unit only,example,decline
 BCSO:0323,condition,has to be declared,,,,,,class,,,,4,A defined resource or energy input over the same interval.,necessary condition
 BCSO:0323,condition,has to be declared,,,,,,class,,,,4,A defined useful output and its measure.,necessary condition
 BCSO:0323,condition,has to be declared,,,,,,class,,,,4,Stated conditions;,necessary condition
-BCSO:0324,driven by,put in by something else,,,,,,quantity,A,,,15,dA/dt = Σ_k J_prod,equation
 BCSO:0324,driven by,filled by,BCSO:0734,,,,,class,,,,link BCSO:0734 BCSOR:017 BCSO:0324,metabolism replenishes energy currency (ATP),link
 BCSO:0324,ended by,used up by,BCSO:0723,,,,,class,,,,link BCSO:0723 BCSOR:015 BCSO:0324,active transport consumes energy currency (ATP for primary pumps),link
 BCSO:0324,ended by,used up by,BCSO:0726,,,,,class,,,,link BCSO:0726 BCSOR:015 BCSO:0324,"quality control consumes energy currency (ATP for chaperones, proteasome and autophagy)",link
@@ -2268,7 +2268,6 @@ BCSO:0324,ended by,used up by,BCSO:0742,,,,,class,,,,link BCSO:0742 BCSOR:015 BC
 BCSO:0324,ended by,used up by,BCSO:0859,,,,,class,,,,link BCSO:0859 BCSOR:015 BCSO:0324,physical computation consumes free energy: neural signalling is paid for in ATP,link
 BCSO:0324,ended by,used up by,BCSO:0864,,,,,class,,,,link BCSO:0864 BCSOR:015 BCSO:0324,kinetic proofreading consumes free energy (GTP or ATP hydrolysis) to lower error rates below the equilibrium discrimination limit,link
 BCSO:0324,ended by,used up by,BCSO:0875,,,,,class,,,,link BCSO:0875 BCSOR:015 BCSO:0324,"in cells, dissipation consumes the free energy of ATP hydrolysis, released as heat when pumps, motors and signalling cascades run",link
-BCSO:0324,amount,only adds up,,,,,,quantity,A,,,15,dA/dt = Σ_k J_prod,equation
 BCSO:0324,amount,uses per time,,1,1,kg per day per kg body mass,about,example,"daily whole-body ATP turnover, adult",,"S3, moderate",16,"daily whole-body ATP turnover, adult | ATP_turn_day | about 1 body weight | kg per day per kg body mass | [S3, moderate]",parameter row
 BCSO:0324,amount,is about,,-50,-65,kJ/mol,about,example,in-cell free energy of ATP hydrolysis,,"S2, moderate",16,"in-cell free energy of ATP hydrolysis | dGp_ATP | about −50 to −65 | kJ/mol | [S2, moderate]",parameter row
 BCSO:0324,amount,is about,,-30.5,-30.5,kJ/mol,about,example,standard free energy of ATP hydrolysis,,"S2, high",16,"standard free energy of ATP hydrolysis | dG0_ATP | about −30.5 | kJ/mol | [S2, high]",parameter row
@@ -2434,9 +2433,7 @@ BCSO:0337,condition,has to hold,,,,,,class,,,,4,"An excursion of the regulated v
 BCSO:0337,condition,comes first,,,,,,class,,,,4,"Prior adaptation to the agent, demonstrated or inferred from exposure.",necessary condition
 BCSO:0337,condition,has to hold,,,,,,class,,,,4,"Transience, with a declared window;",necessary condition
 BCSO:0337,condition,has to hold,,,,,,class,,,,4,Withdrawal or substantial reduction of the agent.,necessary condition
-BCSO:0338,driven by,grows on itself,,,,,,quantity,q,,,15,dq/dt = s * q * (1 - q),equation
 BCSO:0338,ended by,ends by itself,,,,,,example,individual-level resistance after a primary-care course is greatest in the first month and,,"S2, high",11,"individual-level resistance after a primary-care course is greatest in the first month and wanes over about 12 months [S2, high].",fades
-BCSO:0338,amount,levels off,,,,,,quantity,q,,,15,dq/dt = s * q * (1 - q),equation
 BCSO:0338,level,individual,,,,,,class,,,"S2, high",11,"individual-level resistance after a primary-care course is greatest in the first month and wanes over about 12 months [S2, high].",level
 BCSO:0338,time,develops over,,60,3600,s,unit only,example,Bacterial generation times of tens of,,,11,Bacterial generation times of tens of minutes allow measurable enrichment within days of exposure;,time in words
 BCSO:0338,time,develops over,,86400,604800,s,unit only,example,Bacterial generation times of tens of minutes allow measurable enrichment within,,,11,Bacterial generation times of tens of minutes allow measurable enrichment within days of exposure;,time in words
@@ -2480,6 +2477,7 @@ BCSO:0340,condition,has to hold,,,,,,class,,,,4,"An increase in target number or
 BCSO:0340,condition,has to hold,,,,,,class,,,,4,"Reversibility on restoration of signalling, over a time course set by turnover.",necessary condition
 BCSO:0340,condition,goes on,,,,,,class,,,,4,"Sustained blockade of the target, or deprivation of its endogenous input: the driver is absence of signalling, not presence.",necessary condition
 BCSO:0341,ended by,ends by itself,,,,,,quantity,P,,authoring judgment,15,dP/dt = k_r(P_0 − P) − Σ_j α·P·δ(t − t_j),equation
+BCSO:0341,ended by,taken away by something else,,,,,,quantity,P,,authoring judgment,15,dP/dt = k_r(P_0 − P) − Σ_j α·P·δ(t − t_j),equation
 BCSO:0341,amount,aims at,,65,65,mmHg,,example,"mean arterial pressure target in septic shock, against which pressor response is judged",,"S7, high",16,"mean arterial pressure target in septic shock, against which pressor response is judged | MAP_target | 65 | mmHg | [S7, high]",parameter row
 BCSO:0341,amount,adds up with each,,,,,,class,,,,4,- Repeated or continuous exposure with short intervals between doses.,adds up with each
 BCSO:0341,level,system,,,,,,example,"Clinical ""catecholamine tachyphylaxis"" in prolonged shock is a",yes,,3,"Clinical ""catecholamine tachyphylaxis"" in prolonged shock is a system-level, multifactorial phenomenon and only partly this class: see field 24.",level
@@ -2517,10 +2515,8 @@ BCSO:0342,condition,has to be declared,,,,,,class,,,,4,A named bearer component.
 BCSO:0342,condition,has to hold,,,,,,class,,,,4,"An alteration of structure or encoded information, not merely of current activity.",necessary condition
 BCSO:0342,condition,goes on,,,,,,class,,,,4,Persistence after the perturbing influence has ended.,necessary condition
 BCSO:0342,condition,comes after,BCSO:0343,,,,,class,,,,link BCSO:0342 BCSOR:044 BCSO:0343,follows: damage is the product left after an injury process,link
-BCSO:0343,driven by,put in by something else,,,,,,quantity,D,,,15,"dD/dt = k · max(0, s(t) − τ(t))^n · (1 − D)",equation
 BCSO:0343,driven by,set off by,BCSO:0085,,,,,class,,,,link BCSO:0343 BCSOR:105 BCSO:0085,"triggered by: a precipitating event (vessel occlusion, impact, ingestion) starts the injury",link
 BCSO:0343,amount,adds up with time,,,,,,example,Damage expression lags: troponin,,"S2, high",11,"Damage expression lags: troponin rises over hours after myocardial injury and remains elevated for days [S2, high].",adds up with time
-BCSO:0343,amount,levels off,,,,,,quantity,D,,,15,"dD/dt = k · max(0, s(t) − τ(t))^n · (1 − D)",equation
 BCSO:0343,time,develops over,,3600,86400,s,unit only,example,Damage expression lags: troponin rises over,,"S2, high",11,"Damage expression lags: troponin rises over hours after myocardial injury and remains elevated for days [S2, high].",time in words
 BCSO:0343,time,lasts,,86400,604800,s,unit only,example,Damage expression lags: troponin rises over hours after myocardial injury and remains elevated for,,"S2, high",11,"Damage expression lags: troponin rises over hours after myocardial injury and remains elevated for days [S2, high].",time in words
 BCSO:0343,time,takes,,5400,5400,s,,example,door-to-balloon target for primary PCI,,"S3, high",16,"door-to-balloon target for primary PCI | t_DTB | 90 or less | min | [S3, high]",parameter row
@@ -2571,10 +2567,8 @@ BCSO:0346,condition,has to hold,,,,,,class,,,,4,A component with a declared assi
 BCSO:0346,condition,goes on,,,,,,class,,,,4,Establishment (survival and persistence) outside the compartment;,necessary condition
 BCSO:0346,condition,comes after,BCSO:0345,,,,,class,,yes,,link BCSO:0345 BCSOR:044 BCSO:0346,precedes: autonomous proliferation precedes invasion; invasion requires an expanded population that can breach its compartment,link
 BCSO:0346,condition,comes after,BCSO:0345,,,,,class,,,,link BCSO:0346 BCSOR:044 BCSO:0345,follows: invasion follows autonomous proliferation of the component,link
-BCSO:0347,driven by,put in by something else,,,,,,quantity,D_irr,,,15,"dD_irr/dt = κ(s, t) · D_rev",equation
 BCSO:0347,ended by,reversed by stopping,,,,,,class,,yes,,1,"Quality of damage indicating whether the component can return to prior structure and function once the stressor is removed, without replacement.",on stopping
 BCSO:0347,ended by,ends by itself,,,,,,class,,yes,"S4, high",11,"Reversibility is time-dependent and usually decays monotonically under continued stress: the stroke thrombolysis window (alteplase up to 4.5 h from onset in selected patients) is a population estimate of when reversibility is lost [S4, high].",fades
-BCSO:0347,amount,only adds up,,,,,,quantity,D_irr,,,15,"dD_irr/dt = κ(s, t) · D_rev",equation
 BCSO:0347,amount,is about,,0,1,dimensionless,,example,probability that damage is reversible at assessment,,authoring judgment,16,probability that damage is reversible at assessment | p_rev | 0 to 1 | dimensionless | [authoring judgment],parameter row
 BCSO:0347,time,starts after,,86400,604800,s,unit only,example,Functional recovery of reversible damage can lag stressor removal by,yes,"S3, high",11,"Functional recovery of reversible damage can lag stressor removal by days (stunning) [S3, high].",time in words
 BCSO:0347,time,recovers in,,16200,16200,s,about,example,Reversibility is time-dependent and usually decays monotonically under continued stress: the stroke thrombolysis window ,yes,"S4, high",11,"Reversibility is time-dependent and usually decays monotonically under continued stress: the stroke thrombolysis window (alteplase up to 4.5 h from onset in selected patients) is a population estimate of when reversibility is lost [S4, high].",time in words
@@ -3166,7 +3160,7 @@ BCSO:0419,amount,aims at,,65,65,mmHg,,example,initial MAP target guiding periphe
 BCSO:0419,condition,has to be declared,,,,,,class,,yes,,4,A declared system boundary or structure that the route may breach.,necessary condition
 BCSO:0419,condition,has to hold,,,,,,class,,,,4,A grade on a declared scale.,necessary condition
 BCSO:0419,condition,has to hold,,,,,,class,,,,4,An intervention with a route or access to its target.,necessary condition
-BCSO:0420,ended by,ends by itself,,,,,,example,Its effect,,,11,Its effect decays with the elimination half-life unless maintenance follows.,fades
+BCSO:0420,ended by,ends by itself,,,,,,class,,,,11,Its effect decays with the elimination half-life unless maintenance follows.,fades
 BCSO:0420,amount,is about,,20,20,microgram,about,example,"illustrative noradrenaline loading amount from the formula, not a label dose",,authoring judgment,16,"illustrative noradrenaline loading amount from the formula, not a label dose | D_L_NE_illustrative | about 20 | microgram | [authoring judgment]",parameter row
 BCSO:0420,amount,is about,,1,1,dimensionless,,example,intravenous bioavailability,,"S2, high",16,"intravenous bioavailability | F_iv | 1 | dimensionless | [S2, high]",parameter row
 BCSO:0420,amount,is about,,8.8,8.8,L,,example,noradrenaline volume of distribution,,"S3, high",16,"noradrenaline volume of distribution | Vd_NE | 8.8 | L | [S3, high]",parameter row
@@ -3784,7 +3778,6 @@ BCSO:0504,condition,has to hold,,,,,,class,,,,4,"A stability classification, bec
 BCSO:0504,condition,has to hold,,,,,,class,,,,4,Invariance: a trajectory starting there stays there.,necessary condition
 BCSO:0504,condition,has to hold,,,,,,class,,,,4,"Zero rate of change in every state variable at the point, which is the definitional test.",necessary condition
 BCSO:0505,driven by,added to by,BCSO:0728,,,,,class,,,,link BCSO:0728 BCSOR:025 BCSO:0505,differentiation contributes to forming specialized functional units,link
-BCSO:0505,ended by,taken away by something else,,,,,,quantity,N,,,15,dN/dt = -k * (D/N)^alpha,equation
 BCSO:0505,amount,is about,,36,36,weeks of gestation,about,example,completion of human nephrogenesis,,"S3, moderate",16,"completion of human nephrogenesis | T_nephrogenesis | about 36 | weeks of gestation | [S3, moderate]",parameter row
 BCSO:0505,level,holds at a scale,BCSO:0276,,,,,class,,,,link BCSO:0505 BCSOR:094 BCSO:0276,valid at scale: the unit defines the scale at which reserve and loss are counted,link
 BCSO:0505,time,develops over,,3600,604800,s,unit only,class,,yes,,11,"Per-unit capacity adapts within hours to days through recruitment and hypertrophy, which is why organ output changes faster than unit number ever could, and why the two must be tracked separately.",time in words
@@ -3840,11 +3833,10 @@ BCSO:0511,condition,has to hold,,,,,,class,,,,4,Boundedness: the trajectory rema
 BCSO:0511,condition,has to hold,,,,,,class,,,,4,"Deterministic dynamics, at least as modelled: without determinism, aperiodicity is only noise.",necessary condition
 BCSO:0511,condition,has to hold,,,,,,class,,,,4,"Sensitive dependence: nearby trajectories separate exponentially, formally a positive largest Lyapunov exponent.",necessary condition
 BCSO:0512,driven by,put in by something else,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β − αX,equation
-BCSO:0512,driven by,grows on itself,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β/(1 + (X/K)^n) − αX,equation
 BCSO:0512,driven by,put in by something else,,,,,,quantity,Z,,"S4, high",15,dZ/dt = β_Z·f(X)·f(Y) − α_Z·Z,equation
-BCSO:0512,ended by,taken away by something else,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β − αX,equation
-BCSO:0512,ended by,taken away by something else,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β/(1 + (X/K)^n) − αX,equation
-BCSO:0512,ended by,taken away by something else,,,,,,quantity,Z,,"S4, high",15,dZ/dt = β_Z·f(X)·f(Y) − α_Z·Z,equation
+BCSO:0512,ended by,ends by itself,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β − αX,equation
+BCSO:0512,ended by,ends by itself,,,,,,quantity,X,,"S4, high; S5, high",15,dX/dt = β/(1 + (X/K)^n) − αX,equation
+BCSO:0512,ended by,ends by itself,,,,,,quantity,Z,,"S4, high",15,dZ/dt = β_Z·f(X)·f(Y) − α_Z·Z,equation
 BCSO:0512,amount,is about,,1,,dimensionless,,example,Hill coefficient required for bistability in a mutual-repression switch,,"S4, high",16,"Hill coefficient required for bistability in a mutual-repression switch | n_hill | above 1 | dimensionless | [S4, high]",parameter row
 BCSO:0512,amount,acts below,,2,,dimensionless,,example,"motif significance score threshold, with a minimum occurrence count alongside it",,"S2, high",16,"motif significance score threshold, with a minimum occurrence count alongside it | z_motif | above 2 | dimensionless | [S2, high]",parameter row
 BCSO:0512,amount,is about,,3,4,nodes,,example,subgraph size conventionally enumerated in a motif census,,"S2, high",16,"subgraph size conventionally enumerated in a motif census | n_motif | 3 to 4 | nodes | [S2, high]",parameter row
@@ -4106,7 +4098,6 @@ BCSO:0541,condition,has to hold,,,,,,class,,,,4,"Binding at the target, inherite
 BCSO:0541,condition,has to hold,,,,,,class,,,"S1, moderate",4,"Demonstrable constitutive activity in the system, excluded as endogenous agonist (A03).",necessary condition
 BCSO:0541,condition,has to hold,,,,,,class,,,,4,"Preferential affinity for inactive states as the mechanism, as against sequestration of the agonist or a downstream block (A45).",necessary condition
 BCSO:0542,driven by,put in by something else,,,,,,quantity,q,,"S6, high; S8, high; S3, high",15,dq/dt = k_syn·(1 - q),equation
-BCSO:0542,ended by,taken away by something else,,,,,,quantity,q,,"S6, high; S8, high; S3, high",15,dq/dt = -k_inact·[B]/(K_I + [B])·q,equation
 BCSO:0542,amount,adds up with each,,,,,,example,Onset,,,11,"Onset accumulates with exposure, because each molecule of target inactivated stays inactivated: the effect integrates concentration over time rather than tracking it.",adds up with each
 BCSO:0542,amount,levels off,,,,,,quantity,q,,"S6, high; S8, high; S3, high",15,dq/dt = k_syn·(1 - q),equation
 BCSO:0542,amount,acts above,,1,1,dimensionless,,example,"apparent dose ratio in the first phase, before the maximum falls",,"S6, high",16,"apparent dose ratio in the first phase, before the maximum falls | DR | 1 + ... rising as q falls; unlike the competitive case it is not a function of antagonist concentration at equilibrium | dimensionless | [S6, high]",parameter row
@@ -4466,7 +4457,6 @@ BCSO:0583,condition,has to hold,,,,,,class,,,,4,Linear binding and distribution 
 BCSO:0584,driven by,put in by something else,,,,,,class,A,,,15,dA/dt = ka·A_a − k·A,equation
 BCSO:0584,driven by,added to by,BCSO:0625,,,,,class,,yes,,link BCSO:0625 BCSOR:025 BCSO:0584,contributes to: release sets the input rate to absorption and can be rate-limiting (flip-flop kinetics),link
 BCSO:0584,ended by,ends by itself,,,,,,class,A,,,15,dA/dt = ka·A_a − k·A,equation
-BCSO:0584,ended by,ends by itself,,,,,,quantity,A_a,,,15,dA_a/dt = −ka·A_a,equation
 BCSO:0584,amount,is about,,1,1,dimensionless,,example,IV bioavailability,,"S2, high",16,"IV bioavailability | F_iv | 1 | dimensionless | [S2, high]",parameter row
 BCSO:0584,amount,is about,,50,50,percent,about,example,metoprolol tartrate oral systemic availability,,"S4, moderate",16,"metoprolol tartrate oral systemic availability | F_metoprolol_po | about 50 | percent | [S4, moderate]",parameter row
 BCSO:0584,time,is of the order of,,60,3600,s,unit only,example,,,"S2, moderate",11,"Minutes for intramuscular and inhaled routes, about one to two hours to peak for immediate-release oral tablets, many hours for extended-release forms and depots [S2, moderate].",time in words
@@ -4575,7 +4565,6 @@ BCSO:0595,time,develops over,,3600,604800,s,unit only,class,,,"S1, moderate",11,
 BCSO:0595,condition,has to hold,,,,,,class,,,,4,"Restriction of passage relative to free diffusion, by low permeability or active efflux, for at least one agent.",necessary condition
 BCSO:0595,condition,has to hold,,,,,,class,,,,4,Selectivity: some agents cross more than others.,necessary condition
 BCSO:0595,condition,has to be declared,,,,,,class,,,,4,Two declared compartments it separates.,necessary condition
-BCSO:0596,ended by,ends by itself,,,,,,quantity,Ce,,,15,dCe/dt = ke0·(Cp(t) − Ce(t)),equation
 BCSO:0596,time,starts after,,1,60,s,unit only,example,Lags range from,,"S2, moderate",11,"Lags range from seconds to tens of minutes by agent [S2, moderate].",time in words
 BCSO:0596,time,starts after,,60,3600,s,unit only,example,Lags range from seconds to tens of,,"S2, moderate",11,"Lags range from seconds to tens of minutes by agent [S2, moderate].",time in words
 BCSO:0596,time,starts after a delay,BCSO:0227,,,,,class,,,,link BCSO:0596 BCSOR:071 BCSO:0227,the effect compartment has a latency: effect lags plasma concentration with time constant 1/ke0,link
@@ -4629,9 +4618,6 @@ BCSO:0601,amount,is about,,70,70,kg,,example,reference body weight used for scal
 BCSO:0601,condition,has to hold,,,,,,class,,,,4,Associated with a declared kinetic parameter in a declared model and population;,necessary condition
 BCSO:0601,condition,has to hold,,,,,,class,,,,4,Explains a non-trivial share of the parameter's between-subject variability in that model;,necessary condition
 BCSO:0601,condition,has to hold,,,,,,class,,,,4,"Measurable in the individual, in principle before or independently of the dose being chosen.",necessary condition
-BCSO:0602,ended by,taken away by something else,,,,,,quantity,A,,,15,dA/dt = -Vmax·C/(Km + C),equation
-BCSO:0602,ended by,taken away by something else,,,,,,quantity,A,,,15,dA/dt = -k_0,equation
-BCSO:0602,ended by,ends by itself,,,,,,quantity,A,,,15,dA/dt = -k·A,equation
 BCSO:0602,amount,uses per time,,10,20,mg/dL per hour,about,example,"ethanol adult elimination rate, a zero-order exemplar",,"S3, moderate",16,"ethanol adult elimination rate, a zero-order exemplar | k0_ethanol | about 10 to 20 | mg/dL per hour | [S3, moderate]",parameter row
 BCSO:0602,amount,aims at,,10,20,mg/L,,example,"phenytoin usual total serum target range, where order is mixed",,"S2, high",16,"phenytoin usual total serum target range, where order is mixed | C_target_phenytoin | 10 to 20 | mg/L | [S2, high]",parameter row
 BCSO:0602,time,develops over,,3600,86400,s,unit only,example,"The classification itself is static for a declared range, but the order governing a patient's current state can change w",yes,,11,"The classification itself is static for a declared range, but the order governing a patient's current state can change within hours as concentration crosses the saturation region, and over days as inhibition or induction change pathway capacity.",time in words
@@ -4700,7 +4686,6 @@ BCSO:0608,condition,needs first,BCSO:0589,,,,,class,,,,link BCSO:0608 BCSOR:041 
 BCSO:0609,driven by,added to by,BCSO:0302,,,,,class,,,,link BCSO:0302 BCSOR:025 BCSO:0609,selectivity of the interface in front of the target contributes to target-site exposure differing from plasma exposure,link
 BCSO:0609,driven by,added to by,BCSO:0594,,,,,class,,yes,,link BCSO:0594 BCSOR:025 BCSO:0609,"distribution contributes to target-site exposure, which may lag and differ from plasma exposure",link
 BCSO:0609,driven by,added to by,BCSO:0611,,,,,class,,,,link BCSO:0611 BCSOR:025 BCSO:0609,"contributes to: only the unbound agent crosses into the biophase, so the unbound fraction sets target-site exposure",link
-BCSO:0609,ended by,ends by itself,,,,,,quantity,C_e,,,15,dC_e/dt = ke0·(C_p - C_e),equation
 BCSO:0609,amount,aims at,,65,65,mmHg,,example,mean arterial pressure target used to titrate a pressor in septic shock,,"S4, moderate",16,"mean arterial pressure target used to titrate a pressor in septic shock | MAP_target | 65 | mmHg | [S4, moderate]",parameter row
 BCSO:0609,time,starts after,,60,86400,s,unit only,example,The lag is negligible for an intravascular target and,,,11,The lag is negligible for an intravascular target and minutes to hours for a tissue or central one.,time in words
 BCSO:0609,time,falls by half in,,144,144,s,about,example,"noradrenaline mean half-life, the plasma time scale the site follows",,"S1, high",16,"noradrenaline mean half-life, the plasma time scale the site follows | t_half_NE | about 2.4 | min | [S1, high]",parameter row
@@ -5051,7 +5036,6 @@ BCSO:0653,time,develops over,,3600,604800,s,unit only,class,,,"S2, high",11,"Sen
 BCSO:0653,time,develops over,,60,3600,s,unit only,class,,,"S2, high",11,"Sensitivity changes over minutes (desensitization), hours to days (receptor regulation) and with acute conditions such as acidosis and hypoxia, so it must be re-estimated rather than assumed stable [S2, high].",time in words
 BCSO:0653,condition,has to be declared,,,,,,class,,,,4,"A named messenger, receiver and response measure.",necessary condition
 BCSO:0653,condition,has to hold,,,,,,class,,,,4,Characterisation by the position (EC50 or threshold) and slope of the relation;,necessary condition
-BCSO:0654,ended by,ends by itself,,,,,,quantity,c,,,15,dc/dt = −V_max·c/(K_m + c),equation
 BCSO:0654,ended by,ends by itself,,,,,,quantity,c,,,15,dc/dt = −k_off·c,equation
 BCSO:0654,time,is of the order of,,0.001,1,s,unit only,example,,,,11,"Milliseconds for enzymatic hydrolysis at the synapse, seconds for reuptake, minutes for plasma catecholamine clearance, hours for hormones with carrier binding;",time in words
 BCSO:0654,time,falls by half in,,540,540,s,about,example,elimination half-life of esmolol,,"S3, high",16,"elimination half-life of esmolol | t_half_esmolol | about 9 | min | [S3, high]",parameter row
@@ -5234,9 +5218,7 @@ BCSO:0668,condition,has to hold,,,,,,class,,,,4,A selection that favours some in
 BCSO:0668,condition,has to hold,,,,,,class,,,,4,More available information than capacity.,necessary condition
 BCSO:0668,condition,needs some of,BCSO:0046,,,,,class,,,,link BCSO:0668 BCSOR:015 BCSO:0046,"consumes: selection allocates a limited processing resource (time, representational bandwidth, compute)",link
 BCSO:0669,driven by,put in by something else,,,,,,quantity,e_ij,,"S5, moderate",15,"de_ij/dt = −e_ij + H(pre_i, post_j)",equation
-BCSO:0669,driven by,put in by something else,,,,,,quantity,w_ij,,"S5, moderate",15,dw_ij/dt = η·M(t)·e_ij(t),equation
 BCSO:0669,ended by,ends by itself,,,,,,quantity,e_ij,,"S5, moderate",15,"de_ij/dt = −e_ij + H(pre_i, post_j)",equation
-BCSO:0669,amount,only adds up,,,,,,quantity,w_ij,,"S5, moderate",15,dw_ij/dt = η·M(t)·e_ij(t),equation
 BCSO:0669,amount,is about,,0,1,dimensionless,,example,trace-decay parameter in TD(λ),,"S3, high",16,"trace-decay parameter in TD(λ) | λ | 0 to 1 | dimensionless | [S3, high]",parameter row
 BCSO:0669,level,team,,,,,,example,"the explicit, documented",,,3,"the explicit, documented, team-level counterpart (mapped, not identical).",level
 BCSO:0669,time,develops over,,0.001,60,s,unit only,example,Eligibility traces decay over,,"S5, moderate",11,"Eligibility traces decay over milliseconds to seconds in synapses [S5, moderate];",time in words
@@ -5506,10 +5488,8 @@ BCSO:0701,time,lasts,,0.001,1,s,unit only,example,Hippocampal look-ahead sequenc
 BCSO:0701,condition,has to hold,,,,,,class,,,,4,An internal model that predicts consequences of actions.,necessary condition
 BCSO:0701,condition,has to hold,,,,,,class,,,,4,Evaluation before acting.,necessary condition
 BCSO:0701,condition,has to hold,,,,,,class,,,,4,"More than one candidate sequence, generated and compared.",necessary condition
-BCSO:0702,driven by,put in by something else,,,,,,quantity,w,,"S6, moderate",15,dw/dt = η·M(t)·z(t),equation
 BCSO:0702,driven by,put in by something else,,,,,,quantity,z,,"S6, moderate",15,"dz/dt = −z + f(pre, post)",equation
 BCSO:0702,ended by,ends by itself,,,,,,quantity,z,,"S6, moderate",15,"dz/dt = −z + f(pre, post)",equation
-BCSO:0702,amount,only adds up,,,,,,quantity,w,,"S6, moderate",15,dw/dt = η·M(t)·z(t),equation
 BCSO:0702,time,develops over,,0.02,0.02,s,about,example,STDP potentiation and depression time constants,,"S3, high",16,"STDP potentiation and depression time constants | τ₊, τ₋ | about 20 | ms | [S3, high]",parameter row
 BCSO:0702,time,develops over,,1,1,s,about,example,eligibility trace time constant in three-factor rules,,"S6, moderate",16,"eligibility trace time constant in three-factor rules | τ_z | about 1 to several seconds (rule- and system-dependent) | s | [S6, moderate]",parameter row
 BCSO:0702,condition,has to hold,,,,,,class,,,,4,A functional form precise enough to compute the change.,necessary condition
@@ -5761,8 +5741,8 @@ BCSO:0729,condition,has to hold,,,,,,class,,yes,,4,Replicability: it can be copi
 BCSO:0729,condition,has to hold,,,,,,class,,yes,,4,Specificity: changing it changes what the system can construct.,necessary condition
 BCSO:0730,driven by,put in by something else,,,,,,quantity,m,,,15,dm/dt = k_tx(c) − δ_m·m,equation
 BCSO:0730,driven by,put in by something else,,,,,,quantity,p,,,15,dp/dt = k_tl·m − δ_p·p,equation
-BCSO:0730,ended by,taken away by something else,,,,,,quantity,m,,,15,dm/dt = k_tx(c) − δ_m·m,equation
-BCSO:0730,ended by,taken away by something else,,,,,,quantity,p,,,15,dp/dt = k_tl·m − δ_p·p,equation
+BCSO:0730,ended by,ends by itself,,,,,,quantity,m,,,15,dm/dt = k_tx(c) − δ_m·m,equation
+BCSO:0730,ended by,ends by itself,,,,,,quantity,p,,,15,dp/dt = k_tl·m − δ_p·p,equation
 BCSO:0730,time,develops over,,60,3600,s,unit only,example,Transcription and translation of a typical gene take,,,11,Transcription and translation of a typical gene take minutes to an hour;,time in words
 BCSO:0730,time,falls by half in,,165600,165600,s,about,example,"in mammalian cells, median mRNA half-life was about 9 hours and median protein half-life about",,"S3, moderate",11,"in mammalian cells, median mRNA half-life was about 9 hours and median protein half-life about 46 hours in one large study [S3, moderate].",time in words
 BCSO:0730,time,falls by half in,,32400,32400,s,about,example,"in mammalian cells, median mRNA half-life was about",,"S3, moderate",11,"in mammalian cells, median mRNA half-life was about 9 hours and median protein half-life about 46 hours in one large study [S3, moderate].",time in words
@@ -5835,6 +5815,7 @@ BCSO:0736,condition,has to hold,,,,,,class,,,,4,A parent system with an encoded 
 BCSO:0736,condition,has to hold,,,,,,class,,,,4,"Inheritance of the specification, with or without variation.",necessary condition
 BCSO:0736,condition,has to hold,,,,,,class,,,,4,"Production of a new, separate system of the same kind.",necessary condition
 BCSO:0736,condition,needs some of,BCSO:0046,,,,,class,,,,link BCSO:0736 BCSOR:015 BCSO:0046,"reproduction consumes resources (maternal substrate, energy, oxygen)",link
+BCSO:0737,driven by,grows on itself,,,,,,quantity,x_i,,,15,dx_i/dt = x_i·(r_i + Σ_j a_ij·x_j) + u_i(t),equation
 BCSO:0737,driven by,put in by something else,,,,,,quantity,x_i,,,15,dx_i/dt = x_i·(r_i + Σ_j a_ij·x_j) + u_i(t),equation
 BCSO:0737,time,develops over,,86400,604800,s,unit only,example,Composition shifts within,,,11,Composition shifts within days of antibiotics;,time in words
 BCSO:0737,time,develops over,,604800,3.15576e+07,s,unit only,example,partial recovery over,yes,,11,"partial recovery over weeks to months, sometimes incomplete;",time in words
@@ -5856,6 +5837,7 @@ BCSO:0739,amount,is about,,0.05,0.1,fraction of population,about,example,"propor
 BCSO:0739,condition,has to hold,,,,,,class,,,,4,A content difference at stated coordinates.,necessary condition
 BCSO:0739,condition,has to be declared,,,,,,class,,,,4,A declared reference specification and coordinate system.,necessary condition
 BCSO:0739,condition,has to hold,,,,,,class,,,,4,Neutrality about consequence: function is asserted separately.,necessary condition
+BCSO:0740,driven by,grows on itself,,,,,,quantity,y,,,15,dy/dt = y·(r_y + β·x),equation
 BCSO:0740,time,is of the order of,,86400,604800,s,unit only,class,,,"S1, moderate; S3, high",11,"From days (transient colonization) to lifetimes (resident flora) to evolutionary time (mitochondria) [S1, moderate] [S3, high].",time in words
 BCSO:0740,condition,has to hold,,,,,,class,,,,4,"Effect on at least one partner's function or fitness, classified by sign.",necessary condition
 BCSO:0740,condition,goes on,,,,,,class,,,,4,Persistence of the association.,necessary condition
@@ -5913,7 +5895,6 @@ BCSO:0746,driven by,added to by,BCSO:0753,,,,,class,,,,link BCSO:0753 BCSOR:025 
 BCSO:0746,driven by,caused by,BCSO:0759,,,,,class,,,,link BCSO:0759 BCSOR:024 BCSO:0746,the response's effectors cause damage to the host's own components,link
 BCSO:0746,driven by,caused by,BCSO:0765,,,,,class,,,,link BCSO:0765 BCSOR:024 BCSO:0746,effectors acting on the system's own components cause defense-induced damage,link
 BCSO:0746,ended by,ends by itself,,,,,,class,D,,,15,dD/dt = k_T·T + k_u·u − r·D,equation
-BCSO:0746,ended by,taken away by something else,,,,,,quantity,T,,,15,dT/dt = −c·u·T,equation
 BCSO:0746,ended by,held back by,BCSO:0747,,,,,class,,,,link BCSO:0746 BCSOR:111 BCSO:0747,inhibited by: repair offsets the structural damage the defense caused,link
 BCSO:0746,ended by,held back by,BCSO:0754,,,,,class,,,,link BCSO:0754 BCSOR:111 BCSO:0746,inhibits: checkpoint signalling limits damage to the system's own components,link
 BCSO:0746,amount,is about,,6,6,mL/kg predicted body weight,,example,lung-protective tidal volume,,"S5, high",16,"lung-protective tidal volume | V_T | 6 | mL/kg predicted body weight | [S5, high]",parameter row
@@ -6074,7 +6055,7 @@ BCSO:0757,condition,has to hold,,,,,,class,,,,4,Retention of that change after t
 BCSO:0758,driven by,put in by something else,,,,,,class,I,,,15,dI/dt = a·P − d·I,equation
 BCSO:0758,driven by,caused by,BCSO:0755,,,,,class,,,,link BCSO:0755 BCSOR:024 BCSO:0758,insufficient defense capacity causes infection by organisms a competent system clears,link
 BCSO:0758,driven by,caused by,BCSO:0804,,,,,class,,,,link BCSO:0804 BCSOR:024 BCSO:0758,"in the infectious case, successful transmission causes infection of the recipient",link
-BCSO:0758,ended by,taken away by something else,,,,,,class,I,,,15,dI/dt = a·P − d·I,equation
+BCSO:0758,ended by,ends by itself,,,,,,class,I,,,15,dI/dt = a·P − d·I,equation
 BCSO:0758,ended by,taken away by something else,,,,,,quantity,P,,,15,dP/dt = r·P·(1 − P/P_max) − k·I·P,equation
 BCSO:0758,ended by,countered by,BCSO:0415,,,,,class,,,,link BCSO:0415 BCSOR:126 BCSO:0758,counteracts: antimicrobial de-escalation narrows therapy to the agent that opposes the identified infection,link
 BCSO:0758,ended by,countered by,BCSO:0545,,,,,class,,,,link BCSO:0545 BCSOR:126 BCSO:0758,counteracts: the CCR5 negative allosteric modulator maraviroc is chosen to oppose the entry step of HIV infection,link
@@ -6189,11 +6170,9 @@ BCSO:0764,time,recovers in,,7.8894e+06,3.15576e+07,s,about,example,time scale of
 BCSO:0764,condition,has to hold,,,,,,class,,,,4,"A resulting change in function, in either direction;",necessary condition
 BCSO:0764,condition,goes on,,,,,,class,,,,4,"A sustained stimulus: load, injury, or persistent mediator exposure;",necessary condition
 BCSO:0764,condition,has to hold,,,,,,class,,,,4,"Reorganization of architecture, not merely a change in size or in a state variable.",necessary condition
-BCSO:0765,driven by,put in by something else,,,,,,quantity,D_self,,,15,dD_self/dt = f_p·E·A_self,equation
 BCSO:0765,ended by,held back by,BCSO:0766,,,,,class,,,,link BCSO:0765 BCSOR:111 BCSO:0766,inhibited by: intact self-tolerance prevents it,link
 BCSO:0765,ended by,countered by,BCSO:0524,,,,,class,,,,link BCSO:0765 BCSOR:126 BCSO:0524,counteracted by: immunosuppressive mechanisms of action are chosen to oppose the self-directed effector programme,link
 BCSO:0765,ended by,held back by,BCSO:0766,,,,,class,,,,link BCSO:0766 BCSOR:111 BCSO:0765,inhibits: intact self-tolerance prevents defense from turning on own components,link
-BCSO:0765,amount,only adds up,,,,,,quantity,D_self,,,15,dD_self/dt = f_p·E·A_self,equation
 BCSO:0765,amount,is about,,0.5,,fraction of patients,,example,any-grade immune-related adverse events with combination checkpoint blockade,,"S2, moderate",16,"any-grade immune-related adverse events with combination checkpoint blockade | f_irAE_combo | above 0.50 | fraction of patients | [S2, moderate]",parameter row
 BCSO:0765,time,starts after,,604800,3.15576e+07,s,unit only,example,Immune-related adverse events after checkpoint blockade cluster in the first,yes,"S2, high",11,"Immune-related adverse events after checkpoint blockade cluster in the first weeks to months and can appear after the drug is stopped, because the released response outlasts the drug [S2, high].",time in words
 BCSO:0765,time,develops over,,3.15576e+07,3.15576e+08,s,unit only,example,"Preclinical autoimmunity for months to years before manifest disease (islet autoantibodies before type 1 diabetes, anti-",,"S1, high",11,"Preclinical autoimmunity for months to years before manifest disease (islet autoantibodies before type 1 diabetes, anti-citrullinated peptide antibodies before rheumatoid arthritis), then a relapsing-remitting or progressive course over years [S1, high].",time in words
@@ -6203,7 +6182,7 @@ BCSO:0765,condition,has to hold,,,,,,class,,,"S1, high",4,Resulting damage or dy
 BCSO:0766,driven by,put in by something else,,,,,,quantity,N_self,,,15,dN_self/dt = sigma − (d_del + d_sup + d_anergy)·N_self,equation
 BCSO:0766,driven by,added to by,BCSO:0754,,,,,class,,,,link BCSO:0754 BCSOR:025 BCSO:0766,contributes to: peripheral checkpoints help maintain self-tolerance,link
 BCSO:0766,ended by,holds only while,,,,,,example,Central tolerance is established during development and,,,11,"Central tolerance is established during development and continues while the thymus functions, declining with thymic involution.",only while
-BCSO:0766,ended by,taken away by something else,,,,,,quantity,N_self,,,15,dN_self/dt = sigma − (d_del + d_sup + d_anergy)·N_self,equation
+BCSO:0766,ended by,ends by itself,,,,,,quantity,N_self,,,15,dN_self/dt = sigma − (d_del + d_sup + d_anergy)·N_self,equation
 BCSO:0766,amount,is about,,0.17,0.17,fraction,about,example,"peanut allergy at age 5 with avoidance, in infants without baseline sensitization",,"S4, high",16,"peanut allergy at age 5 with avoidance, in infants without baseline sensitization | p_LEAP_avoid | about 0.17 | fraction | [S4, high]",parameter row
 BCSO:0766,amount,is about,,0.03,0.03,fraction,about,example,"peanut allergy at age 5 with early introduction, in infants without baseline sensitization",,"S4, high",16,"peanut allergy at age 5 with early introduction, in infants without baseline sensitization | p_LEAP_intro | about 0.03 | fraction | [S4, high]",parameter row
 BCSO:0766,amount,is about,,1,,dimensionless,,example,tolerance margin relating detector removal to detector generation,,authoring judgment,16,tolerance margin relating detector removal to detector generation | m_tol | above 1 means tolerance holds | dimensionless | [authoring judgment],parameter row
@@ -6537,7 +6516,6 @@ BCSO:0803,condition,has to hold,,,,,,class,,,,4,"The intervention aims at compli
 BCSO:0803,condition,comes after,BCSO:0095,,,,,class,,,,link BCSO:0803 BCSOR:044 BCSO:0095,follows: it is applied after the condition is established and manifest,link
 BCSO:0804,driven by,grows on itself,,,,,,quantity,I,,"S2, high",15,dI/dt = β S I / N − γ I,equation
 BCSO:0804,ended by,ends by itself,,,,,,quantity,I,,"S2, high",15,dI/dt = β S I / N − γ I,equation
-BCSO:0804,ended by,taken away by something else,,,,,,quantity,S,,"S2, high",15,dS/dt = −β S I / N,equation
 BCSO:0804,ended by,held back by,BCSO:0791,,,,,class,,,,link BCSO:0791 BCSOR:111 BCSO:0804,inhibits: a high enough protected share impedes transmission so that chains of infection die out,link
 BCSO:0804,level,population,,,,,,class,,,"S2, high",11,"population-level spread grows or declines depending on whether R exceeds one [S2, high].",level
 BCSO:0804,level,population,,,,,,example,"An instance names the agent or condition, source, recipient (or the",,,3,"An instance names the agent or condition, source, recipient (or the population-level pattern), route, and time.",level
@@ -7066,7 +7044,6 @@ BCSO:0875,condition,has to hold,,,,,,class,,,,4,"A free-energy source (chemical,
 BCSO:0875,condition,has to hold,,,,,,class,,,,4,Irreversible conversion of some of that free energy into heat at a stated temperature.,necessary condition
 BCSO:0875,condition,has to hold,,,,,,class,,,,4,Positive entropy production (σ > 0);,necessary condition
 BCSO:0875,condition,needs some of,BCSO:0324,,,,,class,,,,link BCSO:0875 BCSOR:015 BCSO:0324,"in cells, dissipation consumes the free energy of ATP hydrolysis, released as heat when pumps, motors and signalling cascades run",link
-BCSO:0876,driven by,grows on itself,,,,,,quantity,π,,"S5, high; S1, high",15,dπ/dt = π·Q,equation
 BCSO:0876,amount,is about,,0,1,dimensionless,,example,discount factor in a Markov decision process,,"S7, high",16,"discount factor in a Markov decision process | gamma_MDP | 0 to 1 (agent-specific) | dimensionless | [S7, high]",parameter row
 BCSO:0876,time,changes over,,2.6298e+06,3.15576e+08,s,unit only,example,Cycle length is chosen to be short relative to clinical change (days in acute care,,"S2, high",11,"Cycle length is chosen to be short relative to clinical change (days in acute care, months or years in chronic disease) [S2, high].",time in words
 BCSO:0876,time,changes over,,86400,604800,s,unit only,example,Cycle length is chosen to be short relative to clinical change (,,"S2, high",11,"Cycle length is chosen to be short relative to clinical change (days in acute care, months or years in chronic disease) [S2, high].",time in words
@@ -7074,7 +7051,6 @@ BCSO:0876,condition,has to be declared,,,,,,class,,,,4,A declared state space an
 BCSO:0876,condition,has to hold,,,,,,class,,,,4,"For a time-homogeneous model, transition probabilities that do not change with time;",necessary condition
 BCSO:0876,condition,has to hold,,,,,,class,,,,4,"Transition probabilities (or rates) from each state that do not depend on earlier states once the current state is known: P(X_{t+1} | X_t, X_{t−1}, …) = P(X_{t+1} | X_t).",necessary condition
 BCSO:0877,ended by,taken away by something else,,,,,,quantity,C,,"S2, high",15,dC/dt = −k0,equation
-BCSO:0877,ended by,ends by itself,,,,,,quantity,C,,"S2, high",15,dC/dt = −k·C,equation
 BCSO:0877,amount,falls as something goes on,,,,,,example,a zero-order law produces linear,,,11,a zero-order law produces linear decline with a half-life that shortens as concentration falls;,runs down
 BCSO:0877,amount,is about,,0.29,0.29,min⁻¹,about,example,first-order elimination rate constant of noradrenaline at t½ = 2.4 min,,authoring judgment,16,first-order elimination rate constant of noradrenaline at t½ = 2.4 min | k_NE | about 0.29 | min⁻¹ | [authoring judgment],parameter row
 BCSO:0877,amount,changes by,,4,5,half-lives,,example,time to about 94 to 97 % of steady state after a rate change,,"S2, high",16,"time to about 94 to 97 % of steady state after a rate change | t_ss | 4 to 5 half-lives | half-lives | [S2, high]",parameter row

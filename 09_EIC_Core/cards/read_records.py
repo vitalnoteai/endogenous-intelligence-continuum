@@ -197,7 +197,7 @@ def from_sentences(label, fields):
                 m = pattern.search(s) if f in where else None
                 if not m or NO.search(re.split(r"\bwithout [\w ]+ (?=it\b)", " ".join(s[:m.start()].split()[-6:]))[-1]) or re.search(r"\b(is not|are not) (this|the|a|an) (class|instance)", s):
                     continue
-                own = f == 1 or f == 4 and rule == "past a limit" or about_class(s[:m.start()], label)
+                own = f == 1 or bool(re.search(r"\bits (own )?\w+( only)?\s*$", s[:m.start()], re.I)) or f == 4 and rule == "past a limit" or about_class(s[:m.start()], label)
                 yield dict(base, slot=slot, says=says or LEVELS.get(m[1].lower(), m[1].lower()), scope="class" if own else "example", holds_for="" if own else s[:m.start()].strip(" -,;:")[:120], rule=rule)
             if f == 11:
                 for low, high, about, m in spans(s):
@@ -268,6 +268,8 @@ def from_equations(label, fields):
         named = re.search(rf"\b{re.escape(label.lower().split()[-1])}\w* (level |state |variable )?{re.escape(x)}\b", text, re.I) or label[0] == x and len(x) == 1
         base = dict(field=15, words=words, scope="class" if named else "quantity", holds_for=x, basis=grade(text[m.end():].split(".")[0]), rule="equation")
         ways = {w for sign, t in found for w in what(sign, t, x)}
+        if text[m.end() + len(right):m.end() + len(right) + 1] == "," and len(found) == 1:         # cut short by an index such as "J_a,b"
+            continue
         if ways == {"put in"}:
             yield dict(base, slot=AMOUNT, says="only adds up")
         for way, slot, says in (("back", ENDED, "ends by itself"), ("taken", ENDED, "taken away by something else"), ("put in", DRIVEN, "put in by something else"), ("itself", DRIVEN, "grows on itself"),
@@ -276,19 +278,20 @@ def from_equations(label, fields):
                 yield dict(base, slot=slot, says=says)
 
 
-RATE = re.compile(r"(k|r|b|c|lambda|λ|CL|V|tau|τ|alpha|β|μ|mu|gamma|γ|κ|K)(_?\w*)?$")
+RATE = re.compile(r"(k|r|b|c|d|m|g|δ|α|η|kout|k_out|lambda|λ|CL|V|tau|τ|alpha|β|μ|mu|gamma|γ|κ|K)(_?\w*)?$")
 
 
 def what(sign, term, x):
     """What one term does to the quantity x: "back" towards rest by itself, "taken" by something else, "put in" by something else, grows on "itself",
     or "full" when the rest of the room limits it. "unclear" when x stands only inside a function whose sign is not given."""
     term = re.sub(r"\(t\)", "", term)
-    me = rf"(?<!\w){re.escape(x)}(?![\w(])"
+    term = re.sub(rf"([α-ω]){re.escape(x)}(?!\w)", rf"\1·{x}", term)                      # "αX" is α times X
+    me = rf"(?<!\w){re.escape(x)}(?![\w(³])"
     if term.strip() in ("0", ""):
         return ["still"]
     if re.fullmatch(rf"{re.escape(x)}[A-Z]\w*", term.strip()):                      # "pQ", a product written without a sign between
         return ["unclear"]
-    outside = re.sub(r"[^\W\d][\w*·]*\([^()]*\)", "", term)                    # without the arguments of functions
+    outside = re.sub(r"[^\W\d]\w*\([^()]*\)", "", term)                    # without the arguments of functions
     if re.search(rf"\(\s*{me}\s*-", term):                                       # -(x - goal): pulled to a value
         return ["back" if sign == "-" else "unclear"]
     pulled = re.search(rf"\(([^()]*)-\s*{me}\s*\)", term)
@@ -297,11 +300,11 @@ def what(sign, term, x):
     if not re.search(me, outside):
         return ["unclear"] if re.search(rf"(?<!\w){re.escape(x)}(?!\w)", term) or "-" in term[1:] else ["put in" if sign == "+" else "taken"]
     if sign == "+":
-        return ["unclear"] if "-" in term else ["itself"]
+        return ["unclear"] if "-" in term or re.search(rf"/\s*\([^)]*{me}", term) else ["itself"]
     sums = re.search(r"^\(([^()]*\+[^()]*)\)", term)
     out = []
     for part in (sums[1].split("+") if sums else [re.sub(me, "", term)]):
-        letters = set(re.findall(r"[^\W\d_][\w]*", re.sub(me, "", part)))
+        letters = set(re.findall(r"[^\W\d_][\w]*", re.sub(rf"(?<=[α-ω]){re.escape(x)}(?!\w)", "", re.sub(me, "", part))))
         out.append("back" if all(RATE.match(w) for w in letters) and "(S" not in part else "taken")
     return out
 
