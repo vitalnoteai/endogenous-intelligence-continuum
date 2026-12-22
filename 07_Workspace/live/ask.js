@@ -131,18 +131,26 @@ function draw(v, focus) {
       <form data-form="answer" data-id="${esc(q.setting)}">${field(bank[q.setting], v.understood.find((e) => e.id === q.setting)?.value, 'q')}
       <div class="row"><button class="primary" type="submit">Answer</button>${bank[q.setting].section === 'authority' ? '' : '<button type="button" class="stroke" data-do="unsure">Not sure</button>'}</div></form></section>` : ''}
     ${v.clashes.filter((c) => !q || c.says !== q.why).map((c) => `<p class="warn">${icon('CircleAlert')}${esc(c.says)}</p>`).join('')}
-    ${v.offers.map((o) => `<div class="card"><p><b>EIC suggests:</b> ${esc(bank[o.id]?.name || o.id)}: ${esc(typeof o.value === 'string' ? o.value : JSON.stringify(o.value))}</p><p class="sub">${esc(o.basis)}</p>
+    ${v.offers.map((o) => `<div class="card"><p><b>EIC suggests:</b> ${esc(bank[o.id]?.name || o.id)}: ${esc(o.says || (typeof o.value === 'string' ? o.value : JSON.stringify(o.value)))}</p><p class="sub">${esc(o.basis)}. This is another way to the same end. EIC does not know that it is better.</p>
       <div class="row"><button class="primary" data-do="offer" data-id="${esc(o.id)}" data-source="${esc(o.by)}" data-yes="1">Yes</button><button class="stroke" data-do="offer" data-id="${esc(o.id)}" data-source="${esc(o.by)}">No</button></div></div>`).join('')}
-    <section class="card"><h2>${icon('Eye')}What EIC understood</h2><p class="gist">${sentence(v)}</p>
+    <section class="card"><h2>${icon('Eye')}What EIC understood</h2>${v.state !== 'open' ? `<p class="warn">${icon('CircleAlert')}<span>You ${v.state === 'paused' ? 'paused' : 'stopped'} this request. What was made is kept.</span> <button type="button" class="tiny stroke" data-do="goOn">Go on</button></p>` : ''}<p class="gist">${sentence(v)}</p>
+      ${v.tasks?.tasks.length ? `<h3>The tasks in it</h3><ol>${v.tasks.tasks.map((t) => `<li>${esc(t.do)}${t.needs.length ? ` <small>after ${t.needs.join(' and ')}</small>` : ''}</li>`).join('')}</ol>${v.tasks.shared.length ? `<p class="sub">For all of them: ${v.tasks.shared.map(esc).join('; ')}.</p>` : ''}` : ''}
+      ${v.changed ? `<p class="sub" id="changed">Your last change ${v.changed.new.length || v.changed.gone.length ? [v.changed.new.length ? `added: ${esc(v.changed.new.join('; ').toLowerCase())}` : '', v.changed.gone.length ? `took out: ${esc(v.changed.gone.join('; ').toLowerCase())}` : ''].filter(Boolean).join('. It ') : 'does not change what the result needs'}.</p>` : ''}
       ${fold('all', 'Understanding', `<ul class="entries">${v.understood.map(entry).join('')}</ul>
+        ${v.assumed?.length ? `<h3>Not said, so EIC works with a guess</h3><ul class="entries">${v.assumed.map((a) => `<li class="entryRow" data-setting="${esc(a.id)}"><b>${esc(a.name)}</b><div><span class="says">${esc(a.says)}</span><span class="origin implied">Usual, about ${Math.round(a.chance * 100)}% likely</span></div><button type="button" class="tiny stroke" data-do="edit" data-id="${esc(a.id)}" aria-label="Set ${esc(a.name)}">Set</button></li>`).join('')}</ul>` : ''}
         <div class="add"><label for="addSetting">Add something</label><select id="addSetting"><option value="">Choose</option>${sections.map((s) => { const l = addable.filter((x) => x.section === s.id); return l.length ? `<optgroup label="${esc(s.name)}">${l.map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></div>
-        <h3>Sides of reality it looks at</h3><ul class="chips">${v.reality.looked.map((d) => `<li title="${esc(d.considers)}">${esc(d.name)}${d.words.length ? ` <small>from ${esc(d.words.slice(0, 2).join(', '))}</small>` : ''}<button type="button" class="icon" data-do="dropSide" data-id="${esc(d.name)}" aria-label="Remove ${esc(d.name)}">${icon('X', 14)}</button></li>`).join('') || '<li>None stands out</li>'}</ul>
+        ${v.chart ? `<h3>The 28 dimensions EIC checks</h3><ul class="chart">${v.chart.filter((d) => d.state !== 'not touched').map((d) => `<li><b>${d.no}. ${esc(d.name)}</b><span class="origin ${d.state === 'known' ? 'direct' : 'implied'}">${esc(d.state)}</span><small>${esc(d.says.join('; ') || d.holds)}</small></li>`).join('')}</ul>
+        <p class="sub small">Not touched by this request: ${v.chart.filter((d) => d.state === 'not touched').map((d) => esc(d.name.toLowerCase())).join(', ')}.</p>` : ''}
+        <h3>Sides of reality around it</h3><ul class="chips">${v.reality.looked.map((d) => `<li title="${esc(d.considers)}">${esc(d.name)}${d.words.length ? ` <small>from ${esc(d.words.slice(0, 2).join(', '))}</small>` : ''}<button type="button" class="icon" data-do="dropSide" data-id="${esc(d.name)}" aria-label="Remove ${esc(d.name)}">${icon('X', 14)}</button></li>`).join('') || '<li>None stands out</li>'}</ul>
         <form data-form="side" class="row"><label class="hidden" for="side">Another side</label><input id="side" name="side" list="sides" maxlength="60" placeholder="Add another side, or your own" required><datalist id="sides">${v.reality.rest.map((n) => `<option value="${esc(n)}">`).join('')}</datalist><button class="stroke" type="submit">Add</button></form>
         ${v.rules.some((r) => r.applies !== 'this request') ? `<h3>Always holds</h3><ul>${v.rules.filter((r) => r.applies !== 'this request').map((r) => `<li>${esc(r.text)}</li>`).join('')}</ul>` : ''}
         <button type="button" class="stroke" data-do="confirm">${icon('Check', 16)}This is all right</button>`, `${v.understood.length} parts, all changeable`)}</section>
+    ${(v.challenges || []).map((c) => `<p class="warn">${icon('CircleAlert')}<span>${esc(c.name)} is &ldquo;${esc(c.held)}&rdquo;${c.open ? ', which is only a guess' : ''}. ${c.says ? `Something else points to &ldquo;${esc(c.says)}&rdquo;: ` : ''}${esc(c.why)}.</span></p>`).join('')}
     <section class="card"><h2>${icon('ListChecks')}What the result needs to be of use</h2><p class="sub">EIC rehearsed the result being received, used and failing. These are estimates. Where it knows too little, it plays it safe.</p>
       <ul class="parts">${v.parts.slice(0, open.has('~parts') ? 99 : 5).map((p) => `<li><div><b>${esc(p.part)}</b><small>Without it: ${esc(p.risk.toLowerCase())}.${p.known ? ` ${esc(p.because)}.` : ''}</small></div><button type="button" class="tiny stroke" data-do="spare" data-id="${esc(p.id)}" aria-label="Not needed: ${esc(p.part)}">Not needed</button></li>`).join('') || '<li>Nothing beyond what you asked for.</li>'}</ul>
-      ${v.parts.length > 5 && !open.has('~parts') ? `<button type="button" class="tiny" data-do="moreParts">Show ${v.parts.length - 5} more</button>` : ''}</section>
+      ${v.parts.length > 5 && !open.has('~parts') ? `<button type="button" class="tiny" data-do="moreParts">Show ${v.parts.length - 5} more</button>` : ''}
+      ${v.considered?.length ? `<p class="sub">Weighed and left out, because the rest matters more: ${v.considered.map((p) => esc(p.part.toLowerCase())).join('; ')}.</p>` : ''}
+      ${v.terms?.length ? `<h3>What your answers ask of it</h3><ul>${v.terms.map((t) => `<li>${esc(t.part)}</li>`).join('')}</ul>` : ''}</section>
     <section class="card"><h2>${icon('ArrowUpRight')}Next</h2>
       <p>EIC does not write texts itself yet. Take this understanding with you, or let EIC check a draft against it.</p>
       <div class="row wrap"><button type="button" class="stroke" data-do="copy">${icon('Copy', 16)}Copy the understanding</button></div>
@@ -151,8 +159,8 @@ function draw(v, focus) {
       ${fold('outcome', 'Tell EIC how it went', `<form data-form="outcome"><fieldset><legend>Did it do what it was for?</legend>${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([k, t]) => `<label class="tick"><input type="radio" name="worked" value="${k}" required${v.outcome?.worked === k ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
         <label for="note">What did you see happen?</label><textarea id="note" name="note" rows="2" maxlength="1000">${esc(v.outcome?.note)}</textarea>
         <label for="think">Why do you think it happened?</label><textarea id="think" name="think" rows="2" maxlength="1000">${esc(v.believed)}</textarea>
-        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${v.parts.map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
-        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc(v.parts.find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
+        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${[...v.parts, ...(v.considered || [])].map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
+        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc([...v.parts, ...(v.considered || [])].find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
     <form data-form="say" class="reply"><label class="hidden" for="say">Correct or add something</label><textarea id="say" name="say" rows="1" maxlength="20000" required placeholder="Correct it, or ask for something new"></textarea><button class="primary" type="submit" aria-label="Send">${icon('Send', 16)}</button></form>
   </article>`;
   if (focus) (main.querySelector(focus) || main).focus({ preventScroll: focus === '#main' });
@@ -265,11 +273,12 @@ main.addEventListener('click', (event) => {
   remember();
   const { id, source, yes } = b.dataset;
   const run = {
-    edit: () => { main.querySelector('.editor')?.remove(); editor(id, request.understood.find((e) => e.id === id).value, b.closest('.entryRow')); },
+    edit: () => { main.querySelector('.editor')?.remove(); editor(id, request.understood.find((e) => e.id === id)?.value, b.closest('.entryRow')); },
     cancel: () => b.closest('form').remove(),
     undo: () => step('correct', { id: b.closest('form').dataset.id, value: null }, '#main'),
     unsure: () => step('answer', { id: request.question.setting, value: UNSURE }, '#main'),
     confirm: () => step('confirm', {}, '#main').then(() => notice('Thank you. EIC keeps this for requests like it.')),
+    goOn: () => step('say', { text: 'Go on.' }, '#main'),
     dropSide: () => step('dimension', { name: id, matters: false }, '#side'),
     spare: () => step('spare', { need: id }, '#main'),
     tell: () => open.add('outcome'),

@@ -6,9 +6,14 @@ and for no class in particular: uncertainty is an effect that arrives in part, d
 disturbance is a record that falls back to how it began, a hazard is one member's records in another's hands.
 """
 from dataclasses import replace
+from functools import lru_cache
 from itertools import product
 
+from ..ontology import Link
+
 from .explore import Engine, TooLarge
+from . import uses
+from .binding import bind
 from .meaning import meanings, questions
 from .systems import BOOL, NOBODY, Move, Store, references, reference, tree
 
@@ -16,16 +21,36 @@ MOST = 60            # situations looked at for whether a happening strands anyb
 UNCERTAIN, HAZARD, DELAY, DISTURBED = "BCSOR:032", "BCSOR:098", "BCSOR:071", "BCSOR:019"
 
 
+def asked_of(system, name, more=()):
+    """The risks worth trying for one part. By parts: those its likely classes state more often than classes do on the whole."""
+    if uses.by(uses.CHECKS) == "all":
+        return {UNCERTAIN, HAZARD, DELAY, DISTURBED}
+    if uses.by(uses.CHECKS) == "pool":
+        return {r for r, _ in questions(system, name, more)}
+    b = _bound(system, uses.graph(uses.CHECKS))
+    v, read, out = b.odds[name][:-1], b.reading, set()
+    for r in (UNCERTAIN, HAZARD, DELAY, DISTURBED):
+        states = sorted({read.at[k.source] for k in (*read.graph.links, *(Link(*x) for x in more)) if k.relation == r and k.source in read.at})
+        if states and v[states].sum() / v.sum() > len(states) / len(read.ids):
+            out.add(r)
+    return out
+
+
+@lru_cache(maxsize=8)
+def _bound(system, graph):
+    return bind(system, (), graph)
+
+
 def happenings(system, more=()):
     """(relation, what may happen in words, the move for it, who must differ) for every open question that can be tried."""
     for s in system.stores:
-        if s.name in system.made and isinstance(s.held, int) and DISTURBED in {r for r, _ in questions(system, s.name, more)}:
+        if s.name in system.made and isinstance(s.held, int) and DISTURBED in asked_of(system, s.name, more):
             params = tuple((f"p{i}", k) for i, k in enumerate(s.index))
             entry = f"{s.name}[{','.join(p for p, _ in params)}]"
             for to in {repr(s.begins(w)) for w in product(*(range(dict(system.sizes)[k]) for k in s.index))} & {"True", "False", "None"}:
                 yield DISTURBED, f"what is kept in {s.name} is lost and reads {to}", Move(f"lost_{s.name}_{to}", params, (), (), ((entry, to),), (), False), ()
     for m in [x for x in system.moves if x.name in system.made or {x.kinds[p] for p in x.by} & set(system.made)]:
-        asked = {r for r, _ in questions(system, m.name, more)}
+        asked = asked_of(system, m.name, more)
         if UNCERTAIN in asked and len(m.by) > 1:
             for dropped in m.by:
                 kept = tuple(s for s in m.sets if _holder(system, s[0]) != dropped)

@@ -1,7 +1,16 @@
 """The foundation of EIC: one record, one loop, and the means to make abilities it does not have yet."""
+import time
+import uuid
+
+from . import discovered, mechanisms, uses
 from .advance import improve
-from . import discovered, mechanisms
+from .attending import Attending
+from .binding import bind
+from .coordinate import Coordinator
+from .duties import Duties
 from .effects import Outside
+from .events import Log
+from .forecasts import Believing
 from .keeping import Library, reflect
 from .laws import Law
 from .loop import Control
@@ -9,6 +18,7 @@ from .making import abilities
 from .modes import CANDIDATE, READ_ONLY, Run, release
 from .operate import operate
 from .order import Order
+from .proposals import Rules
 from .record import Record
 from .rules import TRUE, UNKNOWN
 from .skills import Maker, want
@@ -32,13 +42,30 @@ def stopped_by(case, why):
         and asked.get("proven") else why
 
 
+TRUST = "trust in BCSO's forecasts"
+
+
+def believing(system, own):
+    """How likely each explanation of a surprise is beforehand, when BCSO's links are read through what the parts may be; else None."""
+    if uses.by(uses.PROPOSALS) != "parts":
+        return None
+    return Believing(system, uses.graph(uses.PROPOSALS), (own.value(TRUST) or {}).get("bits", 0.0))
+
+
+def earned(own, case):
+    """Add what a finished case showed about BCSO's forecasts, once for each case."""
+    held, shown = own.value(TRUST) or dict(bits=0.0, cases=[]), sum(x.get("shown", 0.0) for x in case.value("rules") or () if x["supported"])
+    if shown and case.id not in held["cases"]:
+        own.learn(TRUST, dict(bits=round(held["bits"] + shown, 3), cases=[*held["cases"], case.id]), "measured", "EIC")
+
+
 class EIC:
     """What everything outside the foundation talks to."""
 
-    def __init__(self, path=":memory:", outside=None):
+    def __init__(self, path=":memory:", outside=None, clock=time.time):
         """outside: ports by action, for what EIC may be allowed to change (see effects.py)."""
         self.record = Record(path)
-        self.outside = Outside(self.record, outside or {})
+        self.outside = Outside(self.record, outside or {}, clock)
         self.own = self.record.open(OWN)
         self.library = Library(self.own)                 # for looking at; a run gets its own copy, see modes.py
 
@@ -133,11 +160,34 @@ class EIC:
         run = Run(self.own, mode)
         served = discovered.kept(run.own)
         known = [*served, *(k for k in mechanisms.known() if k not in served)]
-        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt)
+        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt, believe := believing(system, run.own))
+        if believe:
+            case.learn("classes", believe.said(got["events"]), "inferred", "EIC")
         for law in rules(case):
             discovered.keep(run.own, law, case.id)
+        earned(run.own, case)
         run.finish(got["met"], evidence=True)             # these rules foresaw what came later, whether or not the aim was reached
         return got
+
+    def attend(self, id, feeds, ways=(), limits=Rules(), units=None, near=None):
+        """Stay with a case while time goes by: `.run(seconds)` on what this returns, or `.turn()` for a single look.
+
+        feeds: the sources of readings, see attending.py. ways: functions that take the case's events and give a way of
+        thinking, see shadow.py; without any, only what is owed is followed up. limits: the owner's, see proposals.Rules.
+        Every step needs a grant from the owner.
+        """
+        case = self.record.open(id)
+        log = Log(case, [f.name for f in feeds], units, near)
+        return Attending(Coordinator(case, log, self.outside, limits, [w(log) for w in ways], uuid.uuid4().hex), feeds)
+
+    def owed(self):
+        """Every outcome that still has to be looked at, in any case, soonest first: what to go on with after a restart."""
+        return Duties(self.record, self.outside.clock).open()
+
+    def matched(self, id):
+        """Which BCSO classes the parts of a case may belong to, as plain data (binding.py): several each, with odds, and "none"."""
+        case = self.record.open(id)
+        return case.value("classes") or bind(load(case.value("asked"))).said()
 
     def build_on(self, id, new, limits=(), purposes=()):
         """Start a piece of work on the system of case `id` as it turned out to be, with what EIC found in it written in.

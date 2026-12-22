@@ -31,6 +31,41 @@ class Knowledge(unittest.TestCase):
         self.assertGreater(toward(content("wound infection of a patient"), harm), toward(content("a poem for the garden party"), harm) + 1)
 
 
+class CurrentWords(unittest.TestCase):
+    """What this message says comes before settings and before earlier requests."""
+
+    def held(self, message, settings=None, earlier=()):
+        mind = Mind(EIC(), EIC().record, "here", DAY)
+        mind.setup.base.state(settings or {})
+        for text, confirmed in earlier:
+            id = mind.hear(text)
+            for k, v in confirmed.items():
+                mind.correct(id, k, v)
+        return {k: e.value for k, e in mind.picture(mind.hear(message)).held().items()}
+
+    def test_letting_go_of_something_is_understood_and_is_no_prohibition(self):
+        for text in ("Give me a rough idea of the price of a week in Lisbon. No sources needed.", "Explain how a lock works, skip the references.",
+                     "Sketch a treehouse. It does not have to be tested."):
+            self.assertEqual(self.held(text, dict(proof="sources"))["proof"], "none", text)
+            self.assertNotIn("rules", self.held(text))
+        self.assertNotEqual(self.held("The app does not have to be tested on old phones.", dict(proof="sources"))["proof"], "none")
+
+    def test_what_is_usual_for_the_user_gives_way_to_this_request(self):
+        self.assertEqual(self.held("Usually I want everything in Dutch, but write this letter in English.", dict(language="Dutch"))["language"], "English")
+
+    def test_what_hung_on_an_earlier_receiver_is_not_carried_to_another(self):
+        old = [("Write a summary of the board meeting", dict(receiver="the board", level="expert"))]
+        self.assertEqual(self.held("Write a summary of the board meeting", (), old)["level"], "expert")
+        self.assertEqual(self.held("Write a summary of the board meeting for my grandfather.", (), old)["level"], "new")
+        self.assertNotIn("level", self.held("Write a summary of the board meeting, but not as usual.", (), old))
+
+    def test_each_part_has_to_be_worth_more_than_the_one_before(self):
+        mind = Mind(EIC(), EIC().record, "here", DAY)
+        v = mind.view(mind.hear("Plan a surprise party for my wife next Friday."))
+        self.assertLessEqual(len(v["parts"]), 6)
+        self.assertTrue(v["considered"])                       # the rest is shown and not dropped in silence
+
+
 class Reading(unittest.TestCase):
     def test_what_is_only_implied_is_assumed_and_never_called_stated(self):
         got = read("Write a eulogy for the ceremony.")

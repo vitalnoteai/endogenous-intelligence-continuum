@@ -16,7 +16,7 @@ ROWS = {
   ("Tell a new case from an old one and find its owner, revision and prior effects", p, "record:Record.open", None, "By the id it is given. It does not recognize a returning case itself"),
   ("Create a task that can be resumed, with its history", v, "record:Case.history", (F, "test_saved_and_read_back_the_same"), ""),
   ("Refuse access that is not allowed without showing data", m, "", None, "There are no users or access rights yet"),
-  ("Load the last valid context and open duties", p, "effects:Outside.duties", (E, "test_a_crash_between_intention_and_reply_is_found_later"), "Duties yes. Context is the whole case"),
+  ("Load the last valid context and open duties", p, "effects:Outside.duties", (E, "test_a_crash_between_intention_and_reply_is_found_later"), "Duties yes, and EIC.owed lists those of every case. Context is the whole case"),
   ("Pause, cancel or revoke stops dispatch and settles open effects", v, "effects:Outside.make", (E, "test_stop_blocks_the_next_effect_and_keeps_the_duty"), ""),
   ("Separate the user's instructions from content that cannot be trusted", m, "", None, "No free content is read yet"),
   ("Connect text, speech, images, video, files, code and tools", m, "", None, "Only structured descriptions and live ports"),
@@ -145,7 +145,7 @@ ROWS = {
   ("Record corrections and what to look at next", v, "record:Case.learn", (F, "test_a_new_fact_reopens_a_finished_answer_and_the_conflict_goes_to_the_owner"), "")],
  "13 Endogenous advancement": [
   ("Match later observations to the effect they belong to", p, "effects:Outside.duties", (E, "test_a_receipt_is_not_an_outcome"), ""),
-  ("Follow up an outcome that is due and missing", p, "effects:Outside.duties", None, "Listed as due. Nothing wakes up to look"),
+  ("Follow up an outcome that is due and missing", p, "attending:Attending.wake", ("test_attending", "test_it_wakes_for_what_is_due_and_not_only_when_it_happens_to_look"), "While attend runs. Steps made by EIC.operate are only listed as due"),
   ("Compare what came with the forecast and isolate causes", v, "operate:Operation.picture", (L, "test_what_could_not_be_foreseen_is_written_down_and_the_aim_is_still_reached"), ""),
   ("Reopen what later evidence undermines", v, "record:Case.withdraw", (F, "test_a_new_fact_reopens_a_finished_answer_and_the_conflict_goes_to_the_owner"), ""),
   ("Tell a local correction from a reusable fact and a skill", v, "discovered:keep", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), ""),

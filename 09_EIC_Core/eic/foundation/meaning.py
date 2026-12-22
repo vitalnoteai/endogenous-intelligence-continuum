@@ -8,7 +8,7 @@ from collections import Counter
 from functools import lru_cache
 from math import log
 
-from ..ontology import load
+from . import uses
 from .systems import FIXED
 
 AGENT, INVARIANT, NEED, STATE, VARIABLE, EFFECT = (
@@ -20,10 +20,14 @@ DRAWN, FILLED = "BCSOR:015", "BCSOR:017"                       # consumes; reple
 FLOW = 3.0                                                     # what being used that way weighs, about one telling link
 
 
-@lru_cache(maxsize=1)
 def _links():
+    return _links_in(uses.graph(uses.CHECKS))
+
+
+@lru_cache(maxsize=8)
+def _links_in(graph):
     """For every class, the (relation, label of target) pairs it states; and how telling each pair is."""
-    graph, out = load(), {}
+    out = {}
     for k in graph.links:
         if k.relation != "is_a":
             out.setdefault(k.source, set()).add((k.relation, graph.labels.get(k.target, k.target)))
@@ -31,11 +35,15 @@ def _links():
     return out, {pair: log(len(out) / n) for pair, n in often.items()}, graph.labels
 
 
-@lru_cache(maxsize=1)
 def _flows():
+    return _flows_in(uses.graph(uses.CHECKS))
+
+
+@lru_cache(maxsize=8)
+def _flows_in(graph):
     """The classes each relation is stated towards: what BCSO says is drawn on, and what it says is filled again."""
     out = {DRAWN: Counter(), FILLED: Counter()}
-    for k in load().links:
+    for k in graph.links:
         if k.relation in out:
             out[k.relation][k.target] += 1
     return out

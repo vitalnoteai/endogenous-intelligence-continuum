@@ -156,7 +156,40 @@ def _only(system, move):
 
 
 def recheck(system, sizes=None):
-    """Which limits and purposes hold, how many situations were looked at, and whether the check was complete."""
+    """Which limits and purposes hold, how many situations were looked at, and whether the check was complete.
+
+    A system too large to follow whole is followed in the parts that have nothing to do with each other.
+    """
+    whole = _recheck(system, sizes)
+    parts = [] if whole["complete"] else _separate(system)
+    if len(parts) < 2:
+        return whole
+    each = [_recheck(p, sizes) for p in parts]
+    out = dict(complete=all(x["complete"] for x in each), looked=whole["looked"] + sum(x["looked"] for x in each),
+               broken=sorted({b for x in each for b in x["broken"]}), lost=sorted({b for x in each for b in x["lost"]}), sizes=whole["sizes"], parts=len(parts))
+    return out if out["complete"] else out | dict(why=whole["why"])
+
+
+def _separate(system):
+    """The parts that share no record, found by reading which records each thing names. Only for systems without time or copies."""
+    if any(m.ticks or m.copies for m in system.moves):
+        return []
+    names = {s.name for s in system.stores}
+    named = lambda *texts: {n.id for t in texts for n in ast.walk(_read(t)) if isinstance(n, ast.Name) and n.id in names}
+    about = {("move", m.name): named(*m.needs, *(t for pair in m.sets for t in pair)) for m in system.moves}
+    about |= {("limit", x.name): named(x.holds) for x in system.limits} | {("purpose", p.name): named(p.reach) for p in system.purposes}
+    groups = [{n} for n in names]
+    for used in about.values():
+        if not used:
+            return []
+        meet = [g for g in groups if g & used]
+        groups = [g for g in groups if not g & used] + [set().union(*meet)]
+    inside = lambda what, xs, g: tuple(x for x in xs if about[what, x.name] <= g)
+    return [replace(system, stores=tuple(s for s in system.stores if s.name in g), moves=inside("move", system.moves, g), limits=inside("limit", system.limits, g),
+                    purposes=inside("purpose", system.purposes, g), keep=tuple(k for k in system.keep if about["move", k] <= g)) for g in groups]
+
+
+def _recheck(system, sizes=None):
     sizes = dict(sizes or system.sizes)
     broken, looked = set(), 0
     try:

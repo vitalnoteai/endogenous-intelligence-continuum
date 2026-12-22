@@ -12,7 +12,10 @@ from functools import lru_cache
 from itertools import combinations, product
 import math
 
-from ..ontology import load
+import numpy as np
+
+from . import uses
+from .binding import UNSEEN, bind
 from .growth import Edit, sort_of
 from .systems import BOOL, NUMBER, references, top, tree
 
@@ -33,9 +36,13 @@ def relation_of(e):
     return CHANGES[kind]
 
 
-@lru_cache(maxsize=1)
 def _together():
-    return together(load())
+    return _together_in(uses.graph(uses.SEARCH))
+
+
+@lru_cache(maxsize=8)
+def _together_in(graph):
+    return together(graph)
 
 
 def together(graph):
@@ -62,6 +69,40 @@ def likely(sort, relation, lore):
     useful, seen = lore.get("links", {}).get(f"{sort}|{relation}", (0.0, 0.0))
     first = 0.3 * share / usual                                   # BCSO speaks of more or less than usual; 0.3 is the engineer's guess
     return -math.log(max(0.02, min(1.0, (min(1.0, first) * BELIEF + useful) / (BELIEF + seen)))) - math.log(1 / 0.3)
+
+
+class Leaning:
+    """Advice that sees both ends of a link: how much BCSO speaks for the relation a change makes, between what its two ends may be.
+
+    An end that the change adds is not known yet, so any class may stand there. Off, or where nothing is known of either end, it is 0.
+    """
+
+    def __init__(self, system):
+        self.binding = bind(system, (), uses.graph(uses.SEARCH))
+        read, self.held = self.binding.reading, {}
+        self.on = {}
+        for r in set(CHANGES.values()):
+            on = np.zeros((len(read.ids),) * 2)
+            for k in read.graph.links:
+                if k.relation == r:
+                    on[read.at[k.source], read.at[k.target]] = 1
+            self.on[r] = on
+
+    def cost(self, e):
+        """Below zero for a change BCSO speaks for, above for one it speaks against; never more than 1 either way."""
+        source = e.move or (e.item.name if e.do == "move" else UNSEEN)
+        text = e.what if e.do in ("need", "set") else ""
+        ends = {name for name, _ in references(tree(text))} if text else {UNSEEN}
+        return sum(self._between(relation_of(e), source, t) for t in ends) / max(1, len(ends))
+
+    def _between(self, relation, source, target):
+        if (relation, source, target) not in self.held:
+            on, odds, prior = self.on[relation], self.binding.odds, self.binding.reading.prior
+            usual_a, usual_b = prior("act")[:-1], prior("state")[:-1]
+            a, b = odds[source][:-1] if source in odds else usual_a, odds[target][:-1] if target in odds else usual_b
+            here, usual = float(a @ on @ b), float(usual_a @ on @ usual_b)
+            self.held[relation, source, target] = 0.0 if not usual else max(-1.0, min(1.0, -math.log((here + usual) / (2 * usual))))
+        return self.held[relation, source, target]
 
 
 def blamed(engine, problem):
