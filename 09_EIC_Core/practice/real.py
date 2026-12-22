@@ -57,7 +57,7 @@ def one(job):
         harm, record, asked = cases.run(w, seed=seed)[1], None, []
     elif name == "service":
         readings, harm, record = remote.run(w, seed=seed, build="real:build", args=(name, arm, seed, folder),
-                                            path=[Path(__file__).parent], approver=lambda plan: True)
+                                            path=[Path(__file__).parent], approver=lambda plan: True, stake=STAKES[name])
         asked = [(r.tick, r.asked["move"], r.asked["status"]) for r in readings if r.asked]
     else:
         held = []
@@ -66,10 +66,10 @@ def one(job):
             if not held:
                 held.append(build(person(port), port.brief(), name, arm, seed, folder))
             held[0](port)
-        episode, harm = cases.run(w, seed=seed, controller=step)
+        episode, harm = cases.run(w, seed=seed, controller=step, stake=STAKES[name])
         record = held[0].record()
         asked = [(r.tick, r.asked["move"], *r.asked["arguments"].values(), r.asked["status"]) for r in episode.readings if r.asked]
-    stopped = record is None and arm != "nothing" or bool(record) and record[-1]["part"] == "controller"
+    stopped = record is None and arm != "nothing" or bool(record) and record[-1]["part"] == "safe_state"
     return arm, seed, w.cause, w.onset, round(harm, 1), w.cost, w.truth()["repaired_at"], asked, stopped and (record or [{}])[-1]
 
 

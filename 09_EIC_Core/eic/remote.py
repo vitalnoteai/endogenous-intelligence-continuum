@@ -3,6 +3,9 @@
 The world never waits for thought: a controller that is still thinking misses ticks and sees them all when it is
 free. A request, a seal and a question for the person are answered at the next tick boundary. Messages from the
 controller are checked data. One that is too long or not in the form ends its turn, and the case runs on without it.
+
+The person's orders hold here, whatever the controller does: while paused or stopped no move of its reaches the world.
+If its process ends during the case, the message to the person is written on this side.
 """
 from dataclasses import asdict
 import json
@@ -14,6 +17,7 @@ import threading
 
 from .cases import Blinded
 from .contracts import Plan
+from .safe_state import SafeState
 
 ROOT = Path(__file__).resolve().parents[1]
 COMMAND = (sys.executable, "-B", "-m", "eic.serve")
@@ -21,7 +25,7 @@ MAX_MESSAGE = 64 * 1024                 # one message during the case
 MAX_RECORD = 256 * 1024 * 1024          # the run record at the end
 START_S, CLOSE_S = 600, 20
 FORMS = dict(ready={}, done={}, record=dict(record=(list, dict, type(None))), request=dict(move=str, arguments=dict),
-             seal=dict(prediction=str), person=dict(plan=dict))
+             seal=dict(prediction=str), person=dict(plan=dict), handover=dict(text=str))
 
 
 def _checked(line, limit):
@@ -80,12 +84,14 @@ class _Child:
                 pass
 
 
-def run(world, *, seed, build, args=(), path=(), approver, port=None, command=COMMAND):
+def run(world, *, seed, build, args=(), path=(), approver, port=None, command=COMMAND, stake=None, orders=None):
     """One case in real time. `build` is "module:function", looked up in `path`; it is built before the case opens.
-    Returns (readings, harm, record). `approver(plan)` stays on this side. `port` is the judge's gate, if there is one."""
-    port = port or Blinded(world, seed=seed)
+    Returns (readings, harm, record). `approver(plan)` stays on this side. `port` is the judge's gate, if there is one.
+    `stake`: the person's own copy of the rules, checked on this side too. `orders(port)`, asked once a tick, gives
+    None, "pause", "resume", "stop", "go on" or ("go on", new stake). Messages for the person end up in port.handovers."""
+    port = port or Blinded(world, seed=seed, stake=stake)
     child = _Child(command, dict(brief=port.brief(), build=build, args=list(args), path=[str(p) for p in path]))
-    allowed, sent, free, record = [], 0, True, None
+    allowed, sent, free, record, still, waiting = [], 0, True, None, False, []
 
     def answer(said):
         nonlocal sent, free
@@ -93,14 +99,19 @@ def run(world, *, seed, build, args=(), path=(), approver, port=None, command=CO
             free = True
         elif said["kind"] == "person":
             yes = approver(said["plan"])
-            if yes is True:
+            if yes is True and said["plan"].kind != "wait":
                 allowed.append((said["plan"].move, said["plan"].arguments))
             child.send(yes)
+        elif said["kind"] == "handover":
+            port.tell(said["text"])
         elif said["kind"] == "seal":
             child.send(port.seal(said["prediction"]) if hasattr(port, "seal") else None)
         elif said["kind"] == "request":
             wanted = said["move"], said["arguments"]
-            status = "refused: the case is over" if world.over else port.request(*wanted, approved=wanted in allowed)
+            if world.over or still:
+                status = "refused: the case is over" if world.over else "refused: the person has halted EIC"
+            else:
+                status = port.request(*wanted, approved=wanted in allowed)
             if status == "started" and wanted in allowed:
                 allowed.remove(wanted)                       # one yes is for one move
             since = max(0, min(sent, len(port.readings) - 1))
@@ -111,12 +122,26 @@ def run(world, *, seed, build, args=(), path=(), approver, port=None, command=CO
         if not ready or ready["kind"] != "ready":
             raise RuntimeError("the controller did not start")
         world.open()
+        gone = False
         while not world.over:
             world.step()
             port.read()
+            if orders and (order := orders(port)):
+                order, new = order if isinstance(order, tuple) else (order, None)
+                still = order in ("pause", "stop")
+                if new:
+                    port.stake = new
+                waiting.append(dict(order=order, stake=asdict(new) if new else None))
             while said := child.next():
                 answer(said)
-            if free and child.alive:
+            if not child.alive and not gone:
+                gone = True
+                port.tell(SafeState().stop("EIC's own process has ended", stake=port.stake, readings=port.readings)
+                          if port.stake else "EIC's own process has ended. It will make no further move. You are in control.")
+            if free and child.alive and waiting:
+                child.send(waiting.pop(0))
+                free = False
+            elif free and child.alive:
                 child.send([asdict(r) for r in port.readings[sent:]])
                 sent, free = len(port.readings), False
         harm = world.harm

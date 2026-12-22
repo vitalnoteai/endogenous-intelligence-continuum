@@ -25,3 +25,32 @@ class Loud:
 
     def __call__(self, port):
         port._send("x" * 100_000)
+
+
+class Eager:
+    """Asks for the same move whenever it can, whatever it was told."""
+    def __init__(self, approver, brief):
+        self.orders = []
+
+    def __call__(self, port):
+        port.request("support")
+
+    def pause(self):
+        self.orders.append("pause")
+
+    def resume(self):
+        self.orders.append("resume")
+
+    def stop(self, port):
+        self.orders.append("stop")
+
+    def record(self):
+        return dict(orders=self.orders)
+
+
+class Dies:
+    def __init__(self, approver, brief):
+        pass
+
+    def __call__(self, port):
+        raise SystemExit(1)

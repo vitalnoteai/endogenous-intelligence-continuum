@@ -13,7 +13,7 @@ import json
 import math
 
 from . import permissions
-from .contracts import Outcome, Plan, pack
+from .contracts import Outcome, Plan, falls, pack
 from .safe_state import SafeState
 
 RANGE_Z = 1.645          # a forecast's (low, high) is read as its central 90% range
@@ -152,7 +152,11 @@ def label(value):
 
 def _same_result(expected, found):
     shared = [k for k in expected or {} if k in (found or {})]
-    return all(label(expected[k]) == label(found[k]) for k in shared) if shared else None
+    def same(said, value):
+        number = isinstance(value, (int, float)) and not isinstance(value, bool)
+        inside = falls(value, said) if number else None
+        return label(said) == label(value) if inside is None else inside
+    return all(same(expected[k], found[k]) for k in shared) if shared else None
 
 
 def _middle(span):

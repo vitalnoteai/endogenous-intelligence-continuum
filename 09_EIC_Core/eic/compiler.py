@@ -26,7 +26,7 @@ from scipy.special import log_ndtr, logsumexp, ndtri_exp, stdtr
 from scipy.stats import chi2, qmc
 
 from . import reserve as rules
-from .contracts import Forecast
+from .contracts import Forecast, between
 
 NONE, UNKNOWN = "none", "unknown cause"
 POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
@@ -540,7 +540,7 @@ class _Tests:
     """How often each test says what, by what was wrong at the time. Learned from practice only."""
 
     def __init__(self, learned, episodes):
-        self.repairs, self.told = learned.repairs, {}
+        self.repairs, self.told, self.cut = learned.repairs, {}, {}
         self.named = {str(v): c for c, r in learned.repairs.items() if r for v in r["arguments"].values()}
         self.named.update({c: c for c in learned.repairs if c != NONE})
         tests = {m for m, row in learned.brief["moves"].items() if row.get("kind") == "test"}
@@ -615,18 +615,34 @@ class _Tests:
         return math.exp(math.lgamma((v + 1) / 2) - math.lgamma(v / 2) - (v + 1) / 2 * math.log1p(z * z / v)) \
             / (scale * math.sqrt(v * math.pi))
 
+    def _under(self, groups, wrong, cuts):
+        middle, scale, v = self._spread(groups, wrong)
+        return [float(stdtr(v, (float(c) - middle) / scale)) for c in cuts]
+
+    def _cuts(self, move, item, groups):
+        """Up to two cuts that best tell apart what practice saw, so a number is reported by the difference it makes."""
+        if (move, item) not in self.cut:
+            middles = sorted({self._spread(groups, c)[0] for c in groups})
+            offers, cuts = [(a + b) / 2 for a, b in zip(middles, middles[1:])], []
+
+            def told(cuts):
+                rows = np.maximum(np.diff([[0.0, *self._under(groups, c, sorted(cuts)), 1.0] for c in sorted(groups, key=str)]), 1e-12)
+                return float((rows * np.log(rows / rows.mean(axis=0))).sum())
+            for _ in range(min(2, len(offers))):
+                cuts.append(max((c for c in offers if c not in cuts), key=lambda c: told([*cuts, c])))
+            self.cut[move, item] = sorted(map(float, cuts))
+        return self.cut[move, item]
+
     def outcomes(self, move, wrong):
         """Every report a test has given in practice, with its chance if `wrong` is what is wrong. {} if not learned."""
         out = {}
         for (m, item), groups in sorted(self.seen.items()):
             if m != move:
                 continue
-            values = [v for g in groups.values() for v in g if v is not None]
             if self.numeric(groups):
-                cuts = sorted(set(np.quantile(values, (1 / 3, 2 / 3))))
-                middle, scale, v = self._spread(groups, wrong)
-                below = [0.0, *(float(stdtr(v, (c - middle) / scale)) for c in cuts), 1.0]
-                rows = {f"part {i + 1} of {len(cuts) + 1}": b - a for i, (a, b) in enumerate(zip(below, below[1:]))}
+                cuts = self._cuts(m, item, groups)
+                rows = dict(zip([between(a, b) for a, b in zip((-math.inf, *cuts), (*cuts, math.inf))],
+                                np.diff([0.0, *self._under(groups, wrong, cuts), 1.0]).tolist()))
             else:
                 possible = sorted({v for g in groups.values() for v in g}, key=str)
                 rows = {v if isinstance(v, str) else json.dumps(v): self.chance(move, item, v, wrong) for v in possible}
@@ -857,7 +873,7 @@ class Model:
     def expects(self, move):
         """What a test would report if this model is right: {what it reports: {report: chance}}. {} if never practised.
 
-        A report that is a number is given as which third of the practice values it falls in.
+        A report that is a number is given as a range, cut where practice shows causes to differ.
         """
         return self._case.learned.tests.outcomes(move, self.cause)
 

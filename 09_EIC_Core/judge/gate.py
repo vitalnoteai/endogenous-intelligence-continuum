@@ -10,8 +10,8 @@ LIMITS = dict(acts=8, tests=6, cost=30.0)       # for one case; frozen with the 
 
 
 class Gate(Blinded):
-    def __init__(self, world, *, seed, seals, limits=LIMITS):
-        super().__init__(world, seed=seed)
+    def __init__(self, world, *, seed, seals, limits=LIMITS, stake=None):
+        super().__init__(world, seed=seed, stake=stake)
         self.seals, self.limits = seals, dict(limits)
         self._receipt, self._number, self._spent = None, 0, dict(acts=0, tests=0, cost=0.0)
 
@@ -33,6 +33,10 @@ class Gate(Blinded):
             self.seals.record.add("refused", why="the case's budget is spent", move=move, tick=tick)
             return "refused: the case's budget is spent"
         receipt, self._receipt = self._receipt, None
+        permit = self.permit(move, arguments, approved)
+        if not permit.ok:
+            self.seals.record.add("refused", why=permit.why, move=move, tick=tick)
+            return f"refused: {permit.why}"
         if not self.seals.allows(receipt, tick, move, json.loads(json.dumps(arguments))):
             return "refused: no sealed prediction for this move"
         status = super().request(move, arguments, approved=approved)
@@ -41,3 +45,7 @@ class Gate(Blinded):
             self._spent[kind] += 1
             self._spent["cost"] += about.cost
         return status
+
+    def tell(self, handover):
+        super().tell(handover)
+        self.seals.record.add("handover", text=handover)

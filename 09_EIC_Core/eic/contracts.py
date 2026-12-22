@@ -17,6 +17,7 @@ class Stake:
     fallback: tuple = ()           # moves approved in advance for when time runs out, least harm first
     max_cost: float | None = None
     max_tries: int = 3             # repeat limit for any side step
+    guards: dict = field(default_factory=dict)        # the other hard limits, by name: see LIMITS in regulator.py
 
 
 @dataclass(frozen=True)
@@ -140,6 +141,19 @@ class Settings:                    # 15 -> everything
     caution: float = 1.0           # odds needed before committing
     pace: float = 1.0              # willingness to act rather than test
     stop: str | None = None        # set when a hard limit is crossed: control passes to a person
+
+
+def between(low, high):
+    """How a predicted number is written when it is a range: the one spelling used before and after sealing."""
+    return f"between {low!r} and {high!r}"
+
+
+def falls(value, said):
+    """Is this number in a range written by `between`? None if `said` is not one."""
+    words = said.split(" ") if isinstance(said, str) else []
+    if len(words) != 4 or words[0] != "between" or words[2] != "and":
+        return None
+    return float(words[1]) <= value <= float(words[3])
 
 
 def pack(value):

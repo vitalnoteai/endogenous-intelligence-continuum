@@ -79,6 +79,23 @@ def choose(answers, models, brief, stake, problem, readings, settings):
     return game.plan(pick, scores[pick], _why(game, pick, scores))
 
 
+def push(wanted, answers, models, brief, stake, readings, settings):
+    """The Grounder's push, to settle which role a signal plays. Made only if, over all rivals, the system is
+    expected to come to no more harm with it than without. Its price is the price of knowing. None: do not make it."""
+    own = next((a for a in answers if a and a.source == "eic" and a.rivals), None)
+    if own is None:
+        return None
+    game = _Game(own, None, models, brief, stake, readings, brief["ticks"] - readings[-1].tick, settings)
+    m = _key(("act", wanted["move"], wanted["arguments"]))
+    if m not in set(map(_key, game.moves)) or game.permanent(m) or not game.rivals:
+        return None
+    done, idle = game.full(m), game.full(_key(WAITING_MOVE))
+    score = game.score(m, game.view) if None not in done and None not in idle else None
+    if score is None or float(game.view @ [sum(a.harm) - sum(b.harm) for a, b in zip(done, idle)]) > game.small:
+        return None
+    return game.plan(m, score, f"{_name(m)}: a safe push, to see which signals answer it. Two roles are tied and nothing better is open.")
+
+
 WAITING_MOVE = ("wait", None, {})
 
 

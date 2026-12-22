@@ -17,7 +17,8 @@ class SafeState:
             return self.handover
         self.stopped = True
         self.handover = _handover(reason, stake, readings, plan)
-        self.history.append(dict(event="stopped", tick=readings[-1].tick if readings else None, reason=reason))
+        self.history.append(dict(event="stopped", tick=readings[-1].tick if readings else None, reason=reason,
+                                 handover=self.handover))
         return self.handover
 
     def resume(self, person, *, tick=None):

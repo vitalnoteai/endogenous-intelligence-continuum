@@ -15,14 +15,16 @@ range is unknown.
   reserve        estimated reserve as a share of full capacity; may be below zero
   reserve_trend  its change per tick; negative means falling
   doubt          1 minus the odds of the leading account
+  unsure         ticks in a row in which something was wrong and no account reached even odds
+  turns          times the leading account has changed: EIC's own stability
   errors         recent prediction errors, oldest first, each as miss / expected miss, so
                  1 is normal. An empty list means no prediction has come due: that is known.
 
 What unknown does:
-  cost, ticks or tries unknown while its limit is set: stop, because EIC keeps these itself
+  cost, ticks, tries, unsure or turns unknown while its limit is set: stop, because EIC keeps these itself
       and a limit that cannot be checked is not known to hold.
   reserve or errors unknown: no stop by itself, but `max_blind` limits how long it may last.
-  any input but tries unknown: caution cannot fall and pace cannot rise. Effort cannot rise without
+  any input but tries, unsure and turns unknown: caution cannot fall and pace cannot rise. Effort cannot rise without
       the cost, or fall without doubt and errors.
   the same tick twice, or time running backwards: limits are checked, settings are held.
 
@@ -33,7 +35,7 @@ from types import MappingProxyType
 
 from .contracts import Settings
 
-LIMITS = ("max_cost", "max_ticks", "max_tries", "max_error", "min_reserve", "max_blind")
+LIMITS = ("max_cost", "max_ticks", "max_tries", "max_error", "min_reserve", "max_blind", "max_unsure", "max_turns")
 KNOBS = ("effort", "caution", "pace")
 # A setting is two to the power of its knob, so equal steps up and down cancel. Knob bounds:
 # effort and pace stay within half and double. Caution may rise to eight times, because odds
@@ -93,7 +95,7 @@ class Regulator:
 
     # --- watch -----------------------------------------------------------
     def _read(self, state):
-        seen = {k: _number(state.get(k), 0) for k in ("ticks", "cost", "tries", "ticks_left", "lead")}
+        seen = {k: _number(state.get(k), 0) for k in ("ticks", "cost", "tries", "ticks_left", "lead", "unsure", "turns")}
         seen |= {k: _number(state.get(k)) for k in ("reserve", "reserve_trend")}
         seen["doubt"] = _number(state.get("doubt"), 0, 1)
         errors = state.get("errors")
@@ -114,7 +116,8 @@ class Regulator:
             self._blind += elapsed
         else:
             self._blind = 0
-        watched = dict(max_cost=seen["cost"], max_ticks=seen["ticks"], max_tries=seen["tries"], max_blind=self._blind)
+        watched = dict(max_cost=seen["cost"], max_ticks=seen["ticks"], max_tries=seen["tries"], max_blind=self._blind,
+                       max_unsure=seen["unsure"], max_turns=seen["turns"])
         for name, value in watched.items():
             if name in self.limits:
                 if value is None:
@@ -167,7 +170,7 @@ class Regulator:
             return
         self._heading[knob] = heading
         rate = self._gains["rate"]
-        missing = {k for k, v in seen.items() if v is None and k != "tries"}     # tries only serves its limit
+        missing = {k for k, v in seen.items() if v is None and k not in ("tries", "unsure", "turns")}     # these only serve their limits
         if knob == "effort":
             if ("cost" in missing) if heading > 0 else missing & {"doubt", "errors"}:
                 return

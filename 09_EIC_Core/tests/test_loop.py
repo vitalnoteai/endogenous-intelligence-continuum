@@ -60,7 +60,7 @@ def test_a_fault_inside_a_part_hands_over_and_is_on_record(taught, monkeypatch):
     from eic import grounder
     monkeypatch.setattr(grounder, "ground", lambda *a: 1 / 0)
     _, eic, _, _ = play(taught, 61004, "alpha")
-    assert eic.safe.stopped and eic.steps[-1].part == "controller" and "ZeroDivisionError" in eic.steps[-1].output
+    assert eic.safe.stopped and eic.steps[-2].part == "controller" and "ZeroDivisionError" in eic.steps[-2].output
 
 
 def test_paused_means_no_thought_and_no_move(taught):
@@ -105,3 +105,52 @@ def test_an_accepted_link_changes_the_ontology_and_a_useless_one_does_not(taught
         loop = SlowLoop(load(), taught, Chart(tmp_path / f"{name}.db"), lambda c, n, s: [trial] * n, lambda what: True)
         loop.submit(claim)
         assert len(loop.knowledge().ontology.links) == len(load().links) + more
+
+
+def test_a_no_keeps_a_proven_belief_out_of_use(taught, tmp_path):
+    record = dict(links=[dict(source="BCSO:0042", relation="BCSOR:111", target="BCSO:0025", delay=1, falls=True)])
+    asked = []
+    loop = SlowLoop(load(), taught, Chart(tmp_path / "c.db"), lambda c, n, s: [(1.0, 2.0)] * n, asked.append)
+    _, verdict = loop.submit(Claim("rule", dict(form="link", record=record), None))
+    assert verdict.state == "accepted" and len(loop.chart.held()) == 1
+    assert loop.knowledge().ontology is loop.ontology and loop.knowledge() and len(asked) == 1
+
+
+def test_an_accepted_sign_moves_the_odds_of_a_real_case_and_never_past_its_record(taught):
+    from eic import instruments
+    from eic.contracts import Grounding, Role
+    _, eic, _, port = play(taught, 61008, "beta")
+    step = next(s for s in eic.steps if s.part == "compiler")
+    before = {m.cause: m.odds for m in step.output}
+    grounding = next(s.output for s in eic.steps if s.part == "grounder" and s.tick == step.tick)
+    sign = dict(form="class", tree=["label", "alpha"], evidence=dict(unseen=[95, 100]))
+    after = {m.cause: m.odds for m in instruments.weigh({"t": sign}, step.output, grounding, port.readings)}
+    assert abs(sum(after.values()) - 1) < 1e-9
+    ratio = (after["alpha"] / after["beta"]) / (before["alpha"] / before["beta"])
+    from eic.compiler import UNKNOWN
+    causes = sum(c != UNKNOWN for c in before)
+    assert ratio == pytest.approx((96 / 102) / ((6 / 102) / (causes - 1)))
+    for useless in (dict(sign, evidence={}), dict(sign, tree=["label", "nothing we know"]), dict(sign, tree=["const", 1.0])):
+        assert instruments.weigh({"t": useless}, step.output, grounding, port.readings) == step.output
+    used = Controller(load(), STAKE, taught, lambda p: True, tools={"t": sign})
+    cases.run(SyntheticWorld(seed=61008, cause="beta"), seed=61008, controller=used)
+    assert any(s.part == "instruments" for s in used.steps)
+
+
+def test_a_version_s_settings_reach_the_planner(taught):
+    from eic.contracts import Settings
+    _, eic, _, _ = play(taught, 61000, "alpha", base=Settings(effort=0.5, caution=2.0))
+    assert all(s.input[-1].caution == 2.0 for s in eic.steps if s.part == "planner")
+    _, tuned, _, _ = play(taught, 61000, "alpha", base=Settings(effort=0.5), tuning=True)
+    assert len({s.input[-1].effort for s in tuned.steps if s.part == "planner"}) > 1
+
+
+def test_a_replay_from_one_part_gives_the_same_outcome_when_nothing_is_changed(taught):
+    from eic.trials import Replay
+    world, eic, _, port = play(taught, 61009, "alpha")
+    action = next(a for a in eic.actions if a.outcome)
+    replay = Replay(lambda: SyntheticWorld(seed=61009, cause="alpha"), 61009,
+                    lambda **o: Controller(load(), STAKE, taught, lambda p: True, **o), STAKE, eic)
+    given = next(s.output for s in eic.steps if s.part == "grounder" and s.tick == action.asked)
+    same = replay(action.asked, "grounder", given)
+    assert same.plan == action.outcome.plan and same.matched == action.outcome.matched and same.actual == action.outcome.actual

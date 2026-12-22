@@ -264,8 +264,12 @@ class Chart:
         return 1 / (1 + exp(-proof)) if found["state"] == "held" and proof is not None else None
 
     def due(self, now):
-        """Held beliefs to test again at `now` cases. One without a date is always due."""
-        return [b["id"] for b in self.held() if b["recheck_at"] is None or b["recheck_at"] <= now]
+        """Beliefs to test again at `now` cases: held ones whose date has come or was never set, and every reopened
+        one, once all it rests on is held."""
+        def sound(b):
+            return all(self._beliefs[self._stands_for(d)]["state"] == "held" for d in b["depends_on"])
+        return [b["id"] for b in self.held() if b["recheck_at"] is None or b["recheck_at"] <= now] + \
+               [n for n, b in self._beliefs.items() if b["state"] == "reopened" and sound(b)]
 
     def history(self, claim=None):
         """Every action, or every action that touched one belief, oldest first."""
