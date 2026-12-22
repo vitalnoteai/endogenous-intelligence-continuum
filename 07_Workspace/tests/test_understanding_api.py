@@ -22,7 +22,7 @@ def test_a_request_is_understood_corrected_rehearsed_and_learned_from(client):
     v = post(client, "requests", {"text": "Write a leaflet for my patients by March 3, because many of them skip the last dose."})
     at = f"requests/{v['id']}/"
     got = {e["id"]: e for e in v["understood"]}
-    assert got["receiver"]["says"] == "my patients" and got["receiver"]["how"] == "stated"
+    assert got["receiver"]["says"] == "my patients" and got["receiver"]["how"] == "implied"      # "for" may also mean in honor of: a eulogy for my father
     v = post(client, at + "correct", {"id": "outcome", "value": "explain"})
     assert {e["id"]: e["how"] for e in v["understood"]}["outcome"] == "direct"
     v = post(client, at + "dimension", {"name": "Trust", "matters": True})
