@@ -6,7 +6,7 @@ local time can name two instants, or none. Where that makes no difference to the
 is refused.
 """
 from dataclasses import dataclass
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from fractions import Fraction
 import math
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
