@@ -41,6 +41,7 @@ class Law:
     chance: float = 1.0               # how likely its forecasts so far would have come true if the results followed no rule
     tries: int = 1                    # rules made for the same thing, this one included: the more, the sooner one fits by luck
 
+    shown: float = 0.0                # bits by which BCSO's forecasts did better than treating all explanations alike, if this one is right
     refusal: bool = False             # every time it did not do what it is said to, it was refused
 
     def bears_out(self, usual):

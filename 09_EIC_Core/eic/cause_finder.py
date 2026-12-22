@@ -145,8 +145,8 @@ def _swap_roles(output, _):
     for odds, change in sorted(single, key=lambda c: -c[0]):
         new = {n: Role(r, ranked[n].get(r, 0.0), roles[n].ranked) for n, r in change.items()}
         gone = {n: Role(None, 0.0, roles[n].ranked) for n in change}
-        yield (f"{change}", odds >= LIVE, replace(output, roles={**roles, **new}),
-               replace(output, roles={**roles, **gone}))
+        yield (f"{change}", odds >= LIVE, replace(output, roles={**roles, **new}, together=()),
+               replace(output, roles={**roles, **gone}, together=()))
 
 
 def _swap_leader(items):

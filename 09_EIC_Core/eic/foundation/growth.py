@@ -16,6 +16,7 @@ from itertools import product
 from .explore import MAKE, Engine, TooLarge, passes
 from .loop import Step
 from .rules import holds
+from .split import pieces
 from .systems import BOOL, FIXED, NUMBER, Move, Purpose, Store, System, Unfit, reference, references, seen, sketch, top, tree
 
 
@@ -120,6 +121,8 @@ class Problem:
     blind: bool = False       # the one who acted could not have known
 
     def __str__(self):
+        if isinstance(self.what, str):
+            return self.what
         if self.kind == "purpose":
             return f"{self.what[0]} can no longer happen for {dict(self.what[1])}"
         if getattr(self.what, "dead", False):
@@ -161,12 +164,33 @@ class Growth:
                 if broken or lost:
                     break
         except TooLarge:
-            return Picture("too many situations to check", ())
+            apart = self._in_pieces(design)
+            if apart is None:
+                return Picture("too many situations to check", ())
+            engine, broken, lost = apart
         if broken and broken.steps:
             failure = (tuple(x for x in engine.system.sizes if x[0] not in design.system.made), broken)
             if failure not in self.failures:
                 self.failures.append(failure)
         return Picture(broken, lost, engine)
+
+    @staticmethod
+    def _in_pieces(design):
+        """What is wrong with a system too large to follow whole, from following each part that has nothing to do with the
+        rest: (engine, broken, lost), or None when that is too much as well."""
+        parts, lost, engine = pieces(design.system), (), design.engine
+        if len(parts) < 2:
+            return None
+        try:
+            for part in parts:
+                for sizes in (part.sizes, *wider(part)):
+                    engine = Engine(replace(part, sizes=sizes))
+                    broken, lost = engine.breach(), tuple(engine.lost())
+                    if broken or lost:
+                        return engine, broken, lost
+        except TooLarge:
+            return None
+        return engine, None, ()
 
     @staticmethod
     def _lost(design):
@@ -606,6 +630,11 @@ def trim(design, control):
 def careful(system):
     """The system with what it could already do written down as purposes, so that a repair does not quietly take it away:
     every move someone can make stays of use, and what could always still happen goes on being so."""
+    parts = pieces(system)
+    if len(parts) > 1:                      # each by itself, which says the same and is far less to follow
+        each = [careful(p) for p in parts]
+        named = {p.name: p for x in each for p in x.purposes}
+        return replace(system, purposes=tuple(named[p.name] for p in system.purposes), keep=tuple(m.name for m in system.moves if any(m.name in x.keep for x in each)))
     free = replace(system, limits=())
     e = Engine(free)
     try:

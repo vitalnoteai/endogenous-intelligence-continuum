@@ -5,7 +5,7 @@ import random
 import time
 import unittest
 
-from eic.foundation import EIC, advance, contest, judging
+from eic.foundation import EIC, advance, contest, judging, order
 from eic.foundation.contest import Came, apart, both, by_chance, verdict
 from eic.foundation.growth import careful
 from eic.foundation.keeping import Library
@@ -36,6 +36,7 @@ class Language(unittest.TestCase):
             self.assertIsInstance(judging.rule(judging.both(r)[0])([1.0] * len(judging.NAMES)), (int, float))
             self.assertTrue(judging.reads(r))
             good = [r, *good][:4]
+            m.kept = tuple(p for g in good for p in judging.parts(g))[:6]              # pieces of any form are put into others
         self.assertGreater(len(set(good)), 1)
 
     def test_parts_are_what_the_rule_is_made_of(self):
@@ -90,10 +91,10 @@ class Comparing(unittest.TestCase):
 
 class Round(unittest.TestCase):
     def test_the_ways_part_from_one_state(self):
-        s = advance.State(400, 0, 3)
-        a, b = advance.start(s)[0], advance.start(s)[0]
+        s = order.State(400, 0, 3)
+        a, b = order.start(s)[0], order.start(s)[0]
         self.assertEqual(len(a.items), len(b.items))
-        came, used = advance.compared((s, [advance.HAND, advance.HAND], 1.0))
+        came, used = order.compared((s, [advance.HAND, advance.HAND], 1.0))
         self.assertEqual(came[0].said[:2], came[1].said[:2])
         self.assertGreaterEqual(used, sum(c.used for c in came))
 
@@ -120,12 +121,12 @@ class Round(unittest.TestCase):
 
     def test_a_kept_rule_reaches_later_work_and_can_be_withdrawn(self):
         e = EIC()
-        e.own.learn(advance.WAY, dict(rule="cost + lost * 4"), "inferred", "EIC")
+        e.own.learn(advance.WAY + order.Order.name, dict(rule="cost + lost * 4"), "inferred", "EIC")
         self.assertEqual(Library(e.own).lore()["rule"], "cost + lost * 4")
         got = search(careful(load(forks())), Library(e.own), Control(60000, 60), workers=1)
         self.assertTrue(got.course.met)
         self.assertIn("own rule", got.lore[0]["ways"])
-        e.own.withdraw(advance.WAY, "the owner said so")
+        e.own.withdraw(advance.WAY + order.Order.name, "the owner said so")
         self.assertNotIn("rule", Library(e.own).lore())
 
     def test_a_round_that_finds_nothing_better_keeps_nothing_and_says_so(self):
@@ -137,11 +138,11 @@ class Round(unittest.TestCase):
         finally:
             advance.PRACTISE, advance.FRESH, advance.CLASS = saved
         self.assertIsNone(got["kept"])                                              # six pieces of work cannot show it
-        self.assertIsNone(e.own.value(advance.WAY))
-        told = e.own.value("round:" + advance.WAY)
+        self.assertIsNone(e.own.value(advance.WAY + order.Order.name))
+        told = e.own.value("round:" + order.Order.name)
         self.assertEqual(told["why"], got["why"])
         self.assertGreater(told["used"], 0)
-        self.assertGreater(e.own.value(advance.DRAWN), advance.FIRST_DRAWN)        # what was drawn is not drawn again
+        self.assertGreater(e.own.value(advance.DRAWN + order.Order.name), advance.FIRST_DRAWN)        # what was drawn is not drawn again
 
 
 if __name__ == "__main__":

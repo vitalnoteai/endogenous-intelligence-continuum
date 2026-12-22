@@ -5,6 +5,7 @@ out of sight. The desired state is the aim with no limit broken. A route is work
 its first step is taken, and that step goes out through `effects`: with permission, once, and read back. When a move
 keeps doing something other than what the description says, the description is wrong and is corrected from what was seen.
 """
+import ast
 from collections import Counter
 from dataclasses import dataclass, replace
 from heapq import heappop, heappush
@@ -12,7 +13,7 @@ from itertools import count, product
 import json
 
 from .discovered import origin
-from .laws import VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
+from .laws import SIGHT, VALUE, WAITED, WHETHER, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
 from .rivals import Rivals
 from .effects import DONE, READY, REFUSED, UNCLEAR, Wish
 from .effects import WAITING as ASKED
@@ -312,8 +313,12 @@ class Model:
         return True
 
 
-def replace_law(law, text):
+def replace_law(law, text, memory, seen):
+    """The same law with another rule. One that goes by other records in sight is also given those to look at."""
     short, hidden = unfolded(text)
+    if law.level != SIGHT and any(isinstance(n, ast.Name) and n.id[0] == "v" for n in ast.walk(ast.parse(short))):
+        given = memory.cases(seen, law.move, law.entry, Frame(SIGHT, WHETHER))
+        law = replace(law, level=SIGHT, names=tuple(sorted({n for g, _ in given for n in g})))
     return replace(law, text=short, hidden=hidden, source=text)
 
 
@@ -324,7 +329,7 @@ class Operation:
     """The loop's words for a live system."""
     lasting = True
 
-    def __init__(self, system, live, outside, aims, watch=0, due=0.0, trials=0, known=(), doubt=False):
+    def __init__(self, system, live, outside, aims, watch=0, due=0.0, trials=0, known=(), doubt=False, believe=None):
         """live: `state()` -> {(record, members): value} for what can be seen now, and `wait()`.
 
         aims: (formula, {name: member}, {name: kind}) triples that must hold together.
@@ -336,6 +341,7 @@ class Operation:
         self.looks, self.done, self.found, self.odd = 0, [], [], 0
         self.trials, self.tried, self.doubt = trials, 0, doubt      # doubt: try the description itself, though nothing went wrong
         self.turned, self.way, self.queue, self.round = 0, 0, [], 0      # the way of finding out in use
+        self.believe = believe                         # how likely each explanation of a surprise is beforehand, see forecasts.py
         self.known, self.reframed = list(known), []    # ways of keeping something in mind that served before; questions posed anew
         self.waited = False                            # whether the last thing done was to wait
         self.stopped = None                            # a step that was refused although the description allows it
@@ -501,7 +507,7 @@ class Operation:
     def _told_apart(self, memory, move, entry):
         """The explanation left when every result so far is set against all simple ones; None while a step would still decide."""
         if (move, entry) not in self.rivals:
-            self.rivals[move, entry] = Rivals(Memory(self.model.told), move, entry, self.known)
+            self.rivals[move, entry] = Rivals(Memory(self.model.told), move, entry, self.known, self.believe)
         rivals = self.rivals[move, entry]
         if not rivals.fit(self.model.seen, self.wrong):
             return None
@@ -543,7 +549,7 @@ class Operation:
         seen = Counter((x["move"], tuple(sorted(x["with"].items())), tuple(sorted(map(repr, x["before"].items())))) for x in model.seen)
         runs = Counter(tuple(made[j:j + n]) for n in range(1, FAR + 1) for j in range(len(made) - n + 1))
         gaps, best = {m for m, _ in self.gaps}, None
-        rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in self.laws if not w.supported() for t in w.rivals]
+        rivals = [Foresight(told := Memory(e), [replace_law(w, t, told, self.model.seen)]) for w in self.laws if not w.supported() for t in w.rivals]
         s = min(belief, key=repr)
         for i, t in model.next(s).items():
             m, a = self.model.call(i)
@@ -619,7 +625,7 @@ class Operation:
         open_ = [w for w in self.laws if not w.supported()]
         if not open_:
             return None
-        rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in open_ for t in w.rivals[:1]]
+        rivals = [Foresight(told := Memory(e), [replace_law(w, t, told, model.seen)]) for w in open_ for t in w.rivals[:1]]
         about, start = {w.move for w in open_}, min(belief, key=repr)
         start = (start, tuple(r.tail(model.seen) for r in rivals))
         been, line, known = {start}, [(start, None, tuple((x["move"], tuple(sorted(x["with"].items()))) for x in model.seen[-FAR:]))], set(self._places())
@@ -810,9 +816,9 @@ def _fill(system, some):
     return members(system.sizes, tuple(some.items()))
 
 
-def operate(case, system, live, outside, aims, control, watch=0, trials=0, known=(), doubt=False):
+def operate(case, system, live, outside, aims, control, watch=0, trials=0, known=(), doubt=False, believe=None):
     """Bring a live system to its aims and keep it there for `watch` looks. Says what it learned on the way."""
-    work = Operation(system, live, outside, [(x["reach"], dict(x.get("with", {})), dict(x.get("some", {}))) for x in aims], watch, trials=trials, known=known, doubt=doubt)
+    work = Operation(system, live, outside, [(x["reach"], dict(x.get("with", {})), dict(x.get("some", {}))) for x in aims], watch, trials=trials, known=known, doubt=doubt, believe=believe)
     try:
         course = pursue(work, case, control)
         met, why = course.met, course.why
@@ -830,7 +836,7 @@ def operate(case, system, live, outside, aims, control, watch=0, trials=0, known
         work.model.seen, w.move, w.entry, Frame(w.level, VALUE))]), foreseen=w.foreseen, standing="supported" if w.supported() else "proposed",
         rivals=len(w.rivals), hidden=[dict(keeps=h[0], **origin(h)) for h in w.hidden]) for w in work.laws]
     case.learn("rules", [dict(move=w.move, entry=[w.entry[0], list(w.entry[1])], text=w.text, names=list(w.names), level=w.level,
-                              hidden=[list(h) for h in w.hidden], refusal=w.refusal, supported=w.supported()) for w in work.laws], "inferred", "EIC")
+                              hidden=[list(h) for h in w.hidden], refusal=w.refusal, supported=w.supported(), shown=round(w.shown, 3)) for w in work.laws], "inferred", "EIC")
     case.learn("as_seen", dump(work.model.system), "inferred", "live")
     events = [dict(move=x["move"], refused=bool(x.get("refused")), expected={shown(k): v for k, v in x.get("said", {}).items()},
                    **{"with": x["with"]}, before={shown(k): v for k, v in x["before"].items()}, after={shown(k): v for k, v in x["after"].items()})

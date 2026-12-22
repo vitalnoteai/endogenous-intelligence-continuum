@@ -41,6 +41,11 @@ class Verdict:
     differences: list = field(default_factory=list)
 
 
+def worth(done, share):
+    """What the owner is after: that the work is done at all counts half, how little of the means it took the other half."""
+    return 0.5 + 0.5 * max(0.0, 1.0 - share) if done else 0.0
+
+
 def both(ways, seconds, memory=None, rng=random):
     """Follow each way from here in a copy of this process. ways: functions that return a Came. In the order given."""
     order, out = list(range(len(ways))), [None] * len(ways)
