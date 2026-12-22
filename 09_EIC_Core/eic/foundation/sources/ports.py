@@ -7,7 +7,7 @@ source is ever run, put into a formula or followed as a link.
 from dataclasses import asdict, dataclass
 from decimal import Decimal, InvalidOperation
 from urllib.error import HTTPError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import unquote_plus, urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 import csv
 import io
@@ -17,8 +17,9 @@ import re
 
 MOST = 8_000_000                      # bytes one answer may have
 # Public question sets EIC is scored on. They stay unread whatever the owner permits (see "Score EIC against frontier models").
-SCORED = ("arc-agi", "arcprize", "re-arc", "terminal-bench", "tbench", "humanity", "lastexam", "omniscience", "gdp.pdf", "automationbench",
-          "briefcase")
+# Names are compared with every separator read as "-", so arc_agi, arc%2Dagi and ARC-AGI are one name. The short ones count as whole words.
+SCORED = re.compile(r"arc-?agi|arcprize|terminal-?bench|tbench|humanity|last-?exam|omniscience|gdp-pdf|automation-?bench|briefcase"
+                    r"|(?<![a-z0-9])(?:hle|re-arc)(?![a-z])")
 
 
 class Unavailable(RuntimeError):
@@ -75,7 +76,7 @@ def fetch(url, host, timeout=40):
     at = urlsplit(url)
     if at.scheme != "https" or at.hostname != host or at.username or at.port:
         raise PermissionError(f"only https://{host} may be read here")
-    if any(s in url.lower() for s in SCORED):
+    if SCORED.search(re.sub(r"[^a-z0-9]+", "-", unquote_plus(url).lower())):
         raise PermissionError("this is a set EIC is scored on")
     try:
         with build_opener(_Stay).open(Request(url, headers={"User-Agent": "fact-reader/0.1", "Accept": "*/*"}), timeout=timeout) as r:

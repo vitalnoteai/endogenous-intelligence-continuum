@@ -245,6 +245,11 @@ def test_only_the_named_host_is_read_and_no_scored_set_ever(monkeypatch):
     for url in ("http://a.org/x", "https://b.org/x", "https://a.org@b.org/x", "https://a.org:99/x", "https://a.org/ARC-AGI-2/data"):
         with pytest.raises(PermissionError):
             ports.fetch(url, "a.org")
+    for name in ("arc_agi_2", "arc%2Dagi", "ARCAGI1", "re_arc", "hle", "hle-diamond", "cais/HLE", "humanitys-last-exam", "Terminal_Bench", "GDP.pdf"):
+        with pytest.raises(PermissionError, match="scored on"):
+            ports.fetch("https://a.org/" + name, "a.org")
+    for name in ("athlete", "core_arc", "Kahler", "gdp"):               # ordinary words that only contain a short name
+        assert not ports.SCORED.search(name.lower())
 
 
 def test_a_busy_source_is_waited_for_and_a_broken_one_is_not_taken_for_an_empty_one(monkeypatch):
