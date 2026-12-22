@@ -194,9 +194,14 @@ class Engine:
 
     def replay(self, steps):
         """Make these moves in order. False when one is refused, else whether a limit is broken on the way."""
-        at, s = {(m.name, tuple(a.items())): i for i, (m, a) in enumerate(self.calls)}, self.start
-        for step in steps:
-            s = dict(self.after(s)).get(at.get(step))
+        made = {k for k, _ in self.system.sizes if k in self.system.made}      # one of each, so they need no saying
+        old = {m.name: {p for p, k in m.params if k not in made} for m in self.system.moves}
+        at = {(m.name, frozenset((p, v) for p, v in a.items() if p in old[m.name])): i
+              for i, (m, a) in enumerate(self.calls)}
+        s = self.start
+        for name, a in steps:
+            i = at.get((name, frozenset((p, v) for p, v in a if p in old.get(name, ()))))
+            s = dict(self.after(s)).get(i)
             if s is None:
                 return False
             if self.broken(s) >= 0:

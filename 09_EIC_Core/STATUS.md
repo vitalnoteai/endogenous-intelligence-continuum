@@ -1,21 +1,34 @@
-# World rebuild, stopped 2026-12-21 about 23:10 UTC
+# Status, December 22, 2026
 
-Written on Opus 5.6. Stopped by Cody's rule after a second safety-check stop. Saved on a work branch, unfinished. Practice measurements only: no stage 0 score.
+The design now follows Cody's flow map *EIC-Superintelligence-Runtime* (7 pages). The care pathway is the operating
+loop of the whole system: current state, underlying problem, desired state, route. No mechanism has been scored.
+Superintelligent performance remains unproven.
 
-## World B, the computer service: runs
-One run per cell, seed 3, repair requested one tick after the fault. Lower harm is better.
+## What runs
 
-| Fault | No repair | Right repair | Wrong repairs |
-| --- | ---: | ---: | ---: |
-| leak | 203.1 | 5.1 | 226.1 to 231.1 |
-| stuck | 166.5 | 5.1 | 179.0 to 215.1 |
-| slow | 242.4 | 6.6 | 237.5 to 258.5 |
-| evict | 1.8 | 6.0 | 18.3 to 26.1 |
-| none (healthy) | 0.0 | - | 5.1 to 6.0 |
-| surge (busy, healthy) | 0.0 | - | 3.3 to 4.2 |
+`eic/foundation/` takes a structured description of a system and its purposes and works on it until the result is built,
+checked by a second route, written as a Python module and run. In practice it does the following.
 
-Failed: "evict" is too mild. Repairing it costs more than leaving it alone, so it is not a fair fault yet.
-Not done: truth-told against best-blind comparison, automated tests, repeat runs.
+- It finds that a member who broke a limit could not have known, and makes the record that was missing.
+- It works backwards from a lost purpose to a new move, then repairs what that move breaks.
+- It places the new parts in BCSO by what they do. BCSO's links for those classes then raise things nobody checked.
+- It separates the method from the answer, tries it elsewhere with and without it, and keeps it for this project only.
+- It uses a kept method on another subject, and builds a further one on top of it.
+- A new fact withdraws everything that rested on the old one. If the purposes and limits can no longer all be kept,
+  it says which purpose stands in the way and what would work without it. The owner decides.
 
-## World A, the hidden bleed: not built
-Only the engine link (pulse_bridge/bridge.cpp) is written. It has not been compiled or run. The Pulse compile was about two thirds done. Commit c73bea4, all options on, pybind11 3.0.4 from PyPI because the GitHub download is refused here.
+`eic/` (the numeric controller) still runs on systems described by changing readings. It is not joined to the foundation.
+
+## Limits
+
+- The foundation reads structured descriptions. Free wording needs the LLM partner, and no LLM call has been made.
+- Systems have members, records and moves. Quantities, clocks and probabilities are not in this form yet.
+- A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
+- Two methods are known to have been kept so far, both from the same family of problems.
+- One trial of each method is on a problem EIC made from the first one. That is weaker evidence than a stranger's problem.
+- Actions outside the case are blocked without permission, but no outside connection is joined.
+
+## Failing tests
+
+`test_person` (2), `test_loop` (1) and `test_exam` (1) in the numeric controller. Two practice cases also hold support
+too long. The older notes on the test worlds are in Git history before this date.

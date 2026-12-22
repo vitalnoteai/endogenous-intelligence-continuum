@@ -2,6 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 import csv
+import re
 import sys
 
 WORKSPACE = Path(__file__).resolve().parents[3] / "07_Workspace"
@@ -39,5 +40,7 @@ def holds(rule, facts):
 
 def open_parts(rule, facts):
     """What still stands between the facts and the rule."""
-    names = logic.inputs(formulas()[rule])
-    return sorted(n for n in names if (judge(n, facts) if n in formulas() else logic.status(facts.get(n))) != TRUE)
+    formula = formulas()[rule]
+    unwanted = set(re.findall(r"~\s*(\w+)", formula))          # these have to be shown false
+    return sorted(n for n in logic.inputs(formula)
+                  if (judge(n, facts) if n in formulas() else logic.status(facts.get(n))) != (FALSE if n in unwanted else TRUE))

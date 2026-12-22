@@ -33,6 +33,8 @@ def signature(system, name):
     if name in {s.name for s in system.stores}:
         gates = any(name + "[" in f for m in system.moves for f in m.needs)
         return {(HAS_VARIABLE, VARIABLE)} | ({(CONSTRAINED, INVARIANT), (REQUIRES, NEED)} if gates else set())
+    if name in dict(system.sizes):
+        return set()
     m = system.move(name)
     out = {(HAS_STATE, STATE)} if m.sets else set()
     if len(m.by) > 1:

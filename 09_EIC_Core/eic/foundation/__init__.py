@@ -31,6 +31,7 @@ class EIC:
         if course.met:
             design = case.value("design")
             if learn and design["method"]:
-                reflect(self.own, design["method"], load(case.value("system")), Control(effort, seconds))
+                reflect(self.own, design["method"], load(case.value("system")), Control(effort, seconds),
+                        [k.split()[-1] for k in design["kept"]])
         return dict(met=course.met, why=course.why, steps=work.done, effort=control.spent,
                     answer=case.value("answer"), question=case.value("question"))

@@ -18,7 +18,7 @@ from .systems import BOOL, FIXED, Move, Store, System, Unfit, reference, referen
 @dataclass(frozen=True)
 class Edit:
     """One change to a system. Kept as data so that it can be explained, generalised and undone."""
-    do: str                      # "store", "need", "set" or "move"
+    do: str                      # "store", "need", "set", "move", "kind" or "join"
     move: str = ""
     what: str = ""               # the formula needed, or the entry set
     to: str = ""                 # the value it is set to
@@ -29,8 +29,14 @@ class Edit:
             return replace(system, stores=system.stores + (self.item,), made=system.made + (self.item.name,))
         if self.do == "move":
             return replace(system, moves=system.moves + (self.item,), made=system.made + (self.item.name,))
+        if self.do == "kind":         # a new sort of member, of which there is one
+            return replace(system, sizes=system.sizes + ((self.what, 1),), made=system.made + (self.what,))
         m = system.move(self.move)
-        if self.do == "need":
+        if self.do == "join":         # the move is now made together with another member
+            if not m.open or self.to in m.kinds.values():
+                raise Unfit(f"{m.name} cannot be shared with {self.to}")
+            new = replace(m, params=m.params + ((self.what, self.to),), by=m.by + (self.what,))
+        elif self.do == "need":
             if not m.open or self.what in m.needs:
                 raise Unfit(f"{m.name} cannot take that condition")
             new = replace(m, needs=m.needs + (self.what,))
@@ -45,6 +51,10 @@ class Edit:
         if self.do == "store":
             s = self.item
             return ("BCSOR:006", dict(state_time=True, state_owner=s.held == FIXED or 0 <= s.held < len(s.index)))
+        if self.do == "kind":
+            return ("BCSOR:001", dict(boundary=True, membership=True))
+        if self.do == "join":
+            return ("BCSOR:003", dict(participant_role=self.to in dict(system.sizes)))
         if self.do == "need":
             m = system.move(self.move)
             return ("BCSOR:010", dict(sensor_channel=all(seen(system, m, *r) for r in references(tree(self.what)))))
@@ -65,6 +75,10 @@ class Edit:
         if self.do == "move":
             return f"new move {self.item.name} by {' and '.join(self.item.by)}: " + \
                 "; ".join(f"{a} becomes {b}" for a, b in self.item.sets)
+        if self.do == "kind":
+            return f"add one {self.what}, which nothing can copy"
+        if self.do == "join":
+            return f"{self.move} is made together with the {self.to}, so it needs a connection"
         return f"{self.move} needs {self.what}" if self.do == "need" else f"{self.move} sets {self.what} to {self.to}"
 
 
@@ -121,8 +135,10 @@ class Growth:
                     break
         except TooLarge:
             return Picture("too many situations to check", ())
-        if broken and (engine.system.sizes, broken.steps) not in self.failures:
-            self.failures.append((engine.system.sizes, broken.steps))
+        if broken:
+            sizes = tuple(x for x in engine.system.sizes if x[0] not in design.system.made)
+            if (sizes, broken.steps) not in self.failures:
+                self.failures.append((sizes, broken.steps))
         return Picture(broken, lost, engine)
 
     @staticmethod
@@ -186,6 +202,7 @@ class Growth:
                     grown = Edit("store", item=new)
                     for atom in atoms(grown.apply(system), m, new):
                         yield _step("", 4 if last else 5, (grown, Edit("need", name, atom)))
+                yield from witnesses(system, m)
 
     def _enable(self, design, problem):
         """Work backwards from the purpose: which condition stands in the way, and what could bring it about?"""
@@ -210,6 +227,17 @@ class Growth:
                         for entry in entries(system, x, s):
                             for value in values(x, s):
                                 yield _step("", 2, (Edit("set", x.name, entry, value),))
+                        if s.index[s.held] in system.made and s.index[s.held] not in x.kinds.values() and x.open:
+                            yield from self._shared(system, x, s)
+
+    @staticmethod
+    def _shared(system, move, store):
+        """The move made together with the one who holds this record, so that it can change it."""
+        joined = Edit("join", move.name, "w", store.index[store.held])
+        m = joined.apply(system).move(move.name)
+        for entry in entries(system, m, store):
+            for value in values(m, store):
+                yield _step("", 3, (joined, Edit("set", move.name, entry, value)))
 
     def _blockers(self, design, purpose, each):
         """The conditions that stop the moves which could bring the purpose about."""
@@ -238,17 +266,17 @@ class Growth:
         system, edits = design.system, design.edits
         try:
             for e in step.do:
-                if e.do != "need" and e.do != "set" or e.move in {m.name for m in system.moves}:
-                    if not holds(*e.licence(system)):
-                        return None
+                if not holds(*e.licence(system)):
+                    return None
                 system, edits = e.apply(system), edits + (e,)
             new = Design(system, edits)
         except Unfit:
             return None
-        engines = {system.sizes: new.engine}
+        added = tuple(x for x in system.sizes if x[0] in system.made)
+        engines = {tuple(x for x in system.sizes if x not in added): new.engine}
         for i, (sizes, steps) in enumerate(self.failures):
             if sizes not in engines:
-                engines[sizes] = Engine(replace(system, sizes=sizes))
+                engines[sizes] = Engine(replace(system, sizes=sizes + added))
             if engines[sizes].replay(steps):                  # it breaks in a way already seen
                 self.failures.insert(0, self.failures.pop(i))      # what catches one candidate often catches the next
                 return None
@@ -319,6 +347,23 @@ def concepts(system, move):
                         yield Store(name, index, value, held, start)
 
 
+def witnesses(system, move):
+    """One new member that keeps a record of its own and takes part in the move: a place where the question is settled."""
+    if any(k in system.made for k, _ in system.sizes) or "w" in move.kinds:
+        return
+    kind, name = "keeper", f"mark{sum(x.startswith('mark') for x in system.made) + 1}"
+    first = (Edit("kind", what=kind), Edit("join", move.name, "w", kind))
+    for p, k in move.params:
+        if p in move.by:
+            continue
+        for value in [BOOL] + [move.kinds[a] for a in move.by]:
+            record = Edit("store", item=Store(name, (kind, k), value, 0))
+            entry = f"{name}[w,{p}]"
+            free = f"not {entry}" if value == BOOL else f"{entry} == None"
+            for to in ["True"] if value == BOOL else [a for a in move.by if move.kinds[a] == value]:
+                yield _step("", 6, (*first, record, Edit("need", move.name, free), Edit("set", move.name, entry, to)))
+
+
 def wanted(formula):
     """The entry values that would make a blocking condition true."""
     node = tree(formula)
@@ -343,7 +388,7 @@ def trim(design, control):
 
 def wider(system):
     """The same system with one more member of each kind in turn."""
-    return [tuple((k, n + (k == more)) for k, n in system.sizes) for more, _ in system.sizes]
+    return [tuple((k, n + (k == more)) for k, n in system.sizes) for more, _ in system.sizes if more not in system.made]
 
 
 def bare(design):
@@ -353,9 +398,12 @@ def bare(design):
         if m.name not in made:
             needs = {e.what for e in design.edits if e.do == "need" and e.move == m.name}
             sets = {e.what for e in design.edits if e.do == "set" and e.move == m.name}
-            moves.append(replace(m, needs=tuple(f for f in m.needs if f not in needs),
+            joined = {e.what for e in design.edits if e.do == "join" and e.move == m.name}
+            moves.append(replace(m, params=tuple(p for p in m.params if p[0] not in joined),
+                                 by=tuple(p for p in m.by if p not in joined), needs=tuple(f for f in m.needs if f not in needs),
                                  sets=tuple(x for x in m.sets if x[0] not in sets)))
     return replace(design.system, moves=tuple(moves), made=(),
+                   sizes=tuple(x for x in design.system.sizes if x[0] not in made),
                    stores=tuple(s for s in design.system.stores if s.name not in made))
 
 

@@ -14,7 +14,7 @@ UNCERTAIN, HAZARD = "BCSOR:032", "BCSOR:098"
 
 def happenings(system):
     """(relation, what may happen in words, the move for it) for every open question that can be tried."""
-    for m in [x for x in system.moves if x.name in system.made]:
+    for m in [x for x in system.moves if x.name in system.made or {x.kinds[p] for p in x.by} & set(system.made)]:
         asked = {r for r, _ in questions(system, m.name)}
         if UNCERTAIN in asked and len(m.by) > 1:
             for dropped in m.by:
@@ -106,4 +106,4 @@ def _reach(engine, s):
 
 def described(system):
     """Each part EIC added, with the BCSO classes it behaves like."""
-    return {name: meanings(system, name) for name in system.made}
+    return {name: meanings(system, name) for name in system.made if name not in dict(system.sizes)}

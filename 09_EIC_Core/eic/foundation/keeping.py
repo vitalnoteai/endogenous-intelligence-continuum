@@ -43,7 +43,7 @@ class Library:
                 yield f"kept method {id}", edits, 1.0
 
 
-def reflect(own, form, system, control):
+def reflect(own, form, system, control, start=()):
     """Work on EIC's own abilities after a piece of work produced a method. Returns how it went."""
     id = key(form)
     problem = "problem:" + hashlib.sha256(json.dumps(dump(system), sort_keys=True).encode()).hexdigest()[:10]
@@ -51,8 +51,36 @@ def reflect(own, form, system, control):
     if own.status("kept:" + id) == TRUE:
         own.learn("method:" + id, form, "simulated", "EIC")
         return None
-    own.learn("made:" + id, dict(form=form, where=problem), "measured", "past work")
+    same = known(Library(own), form, system)
+    if same:                    # an existing method does this already: what is new is one more place where it worked
+        places = own.value("used:" + same, [])
+        own.learn("used:" + same, sorted({*places, problem}), "measured", "past work")
+        return None
+    own.learn("made:" + id, dict(form=form, where=problem, built_on=list(start)), "measured", "past work")
     return Work(_abilities(id), ["kept:" + id]).go(own, control)
+
+
+def known(library, form, system):
+    """The kept method that makes the same changes to this system, whatever order its roles are written in."""
+    mine = {frozenset(map(str, plain(e))) for e in fits(form, system)}
+    for id, old in library.methods().items():
+        if any(frozenset(map(str, plain(e))) in mine for e in fits(old, system)):
+            return id
+    return None
+
+
+def plain(edits):
+    """Changes with the names of a new move's own members taken in order, so two spellings of one move compare equal."""
+    out = []
+    for e in edits:
+        text, own_names = str(e), []
+        for x in edits:
+            if x.do == "move" and x.item.name in text:
+                own_names = sorted(p for p, _ in x.item.params)
+        for i, p in enumerate(own_names):
+            text = re.sub(rf"\b{p}\b", f"p{i}", text)
+        out.append(text)
+    return out
 
 
 def _abilities(id):
@@ -86,8 +114,9 @@ def _elsewhere(own, control, n):
             control.spend(alone)
         out.append(dict(on=name, made_by_eic=own_made, met=use.met, effort=spent,
                         **(dict(without=alone, without_met=bare.met) if use.met else {})))
-    good = bool(out) and all(x["met"] and (not x["without_met"] or x["effort"] < x["without"]) for x in out if x["met"]) \
-        and any(x["met"] for x in out)
+    worked = [x for x in out if x["met"]]           # where its roles cannot be played it was not of use, and that is noted
+    good = all(not x["without_met"] or x["effort"] <= x["without"] for x in worked) and \
+        any(not x["without_met"] or x["effort"] < x["without"] for x in worked)
     own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
     if not good:
         own.learn(n["trial"].replace("trial", "held"), out, "simulated", "EIC", [n["method"]])
@@ -113,7 +142,7 @@ def _keep(own, n):
                  evidence_exists=True, fresh=True, evidence_scope=True, provenance=True, integrity=True,
                  dependence_policy=bool(outside) or None, uncertainty_policy=True, governance=None)
     own.learn(n["kept"], dict(says=says(form), needs=dict(kinds=form["kinds"], records=form["stores"]),
-                              scope="this project", saved=trial["runs"], sharing=judge("P012", facts),
+                              scope="this project", built_on=own.value(n["made"])["built_on"], saved=trial["runs"], sharing=judge("P012", facts),
                               before_sharing=open_parts("P012", facts)), "simulated", "EIC", [n["method"], n["trial"], n["undo"]])
 
 

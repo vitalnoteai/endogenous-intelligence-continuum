@@ -16,7 +16,7 @@ from .systems import Unfit, dump, load
 from .work import Ability
 from .write import module
 
-SHARE = 0.7          # of what is left, for growing a missing ability
+SHARE = 0.4          # of what is left, for growing a missing ability
 
 
 def abilities(library=None):
@@ -68,11 +68,12 @@ def _grow(case, control, library):
     case.learn("design", None, "simulated", "EIC", upon)
     freed = []
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?
-        part = control.part(0.5)
-        less = pursue(Growth(library), Design(replace(start, purposes=tuple(x for x in start.purposes if x != p))), part)
+        part, other = control.part(0.5), Growth(library)
+        other.failures = list(g.failures)          # what broke the limits before still does
+        less = pursue(other, Design(replace(start, purposes=tuple(x for x in start.purposes if x != p))), part)
         control.spend(part.spent)
         if less.met:
-            freed.append(p.name)
+            freed.append(dict(purpose=p.name, changes=[str(e) for e in trim(less.state, control).edits]))
     case.learn("question", dict(says="No way was found to keep every limit and every purpose together.", why=found.why,
                                 nearest=str(found.problems[0]) if found.problems else None,
                                 possible_without=freed), "simulated", "EIC", upon)

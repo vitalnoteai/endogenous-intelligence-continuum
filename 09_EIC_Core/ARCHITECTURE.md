@@ -1,5 +1,28 @@
 # EIC core architecture
 
+## The foundation
+
+Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everything new is built on `eic/foundation/`.
+
+| File | What it does | Stages |
+| --- | --- | --- |
+| `record.py` | Claims with their kind, source and what they rest on. When one falls, what rested on it falls. | 01, 03, 13 |
+| `loop.py` | The one loop, and the limits read before every move | all, CC |
+| `work.py` | The loop's words for a whole piece of work: targets, the first gap underneath, the ability that can close it | 02, 05, CA permission |
+| `systems.py` | A general description of any system: kinds, records, moves, limits, purposes, and who can see what | 04 |
+| `explore.py` | Every reachable situation, the shortest way to a broken limit, purposes that were lost | 04, 05, 08 |
+| `growth.py` | The loop's words for redesign: missing distinctions, new records, new moves, new members | 05 to 09 |
+| `shared.py` | A method as roles without names, and every place its roles can be played | 07, EV |
+| `meaning.py`, `probe.py` | BCSO classes by behavior, and what their links say has not been checked | 04, 08 |
+| `recheck.py` | A second check that shares no evaluation or search code with the first | 11 |
+| `making.py`, `write.py` | The starting abilities, and the finished module | 02 to 11 |
+| `keeping.py` | EIC's own abilities as a case, worked on by the same loop | 13, EV |
+
+A new ability is an `Ability`: the claims it needs, the claims it settles and a function. The loop picks it by those,
+so adding one changes no other file.
+
+The rest of this file describes the numeric controller, which predates the foundation.
+
 Source of the design: the EIC flow map (December 21, 2026). This file only says how
 its boxes are cut into code. Where the two differ, the map wins.
 

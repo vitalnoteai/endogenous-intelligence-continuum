@@ -35,10 +35,10 @@ def write(name, where, test, other, value):
 
 def generalise(system, edits):
     """The method in a set of changes, with every name of the system it was made in replaced by a role."""
-    kinds, stores, moves, made = {}, {}, {}, {}
+    kinds, stores, moves, made, added = {}, {}, {}, {}, {}
 
     def kind(k):
-        return k if k == BOOL else kinds.setdefault(k, f"K{len(kinds) + 1}")
+        return k if k == BOOL else added[k] if k in added else kinds.setdefault(k, f"K{len(kinds) + 1}")
 
     def shape(s):
         return dict(index=[kind(k) for k in s.index], held=s.held, value=kind(s.value))
@@ -47,7 +47,10 @@ def generalise(system, edits):
     new_moves = {e.item.name for e in edits if e.do == "move"}
     params = {}
     for e in edits:
-        if e.do == "store":
+        if e.do == "kind":
+            added[e.what] = f"W{len(added) + 1}"
+            out.append(dict(do="kind", role=added[e.what], name=e.what))
+        elif e.do == "store":
             made[e.item.name] = f"N{len(made) + 1}"
             out.append(dict(do="store", role=made[e.item.name], start=e.item.start, **shape(e.item)))
         else:
@@ -67,7 +70,9 @@ def generalise(system, edits):
 
             for p in m.by:
                 param(p)
-            if e.do == "need":
+            if e.do == "join":
+                out.append(dict(do="join", move=moves[m.name], param=param(e.what), kind=added[e.to], name=e.what))
+            elif e.do == "need":
                 name, where, test, other = told(e.what)
                 out.append(dict(do="need", move=moves[m.name], entry=entry(name, where), test=test,
                                 other=param(other) if other else None))
@@ -79,8 +84,10 @@ def generalise(system, edits):
     roles = []
     for name, role in moves.items():
         m = grown.move(name)
-        roles.append(dict(role=role, new=name in new_moves, params={v: kind(m.kinds[p]) for p, v in params[name].items()},
-                          by=[params[name][p] for p in m.by]))
+        joined = {e.what for e in edits if e.do == "join" and e.move == name}
+        roles.append(dict(role=role, new=name in new_moves,
+                          params={v: kind(m.kinds[p]) for p, v in params[name].items() if p not in joined},
+                          by=[params[name][p] for p in m.by if p not in joined]))
     return dict(kinds=list(kinds.values()), moves=roles, edits=out,
                 stores=[dict(role=r, filled="yes or no" if system.store(n).value == BOOL else "a member",
                              **{k: v for k, v in shape(system.store(n)).items() if k != "value"}) for n, r in stores.items()])
@@ -111,8 +118,10 @@ def _write(form, system, kinds, moves, stores):
     roles, made, out = {m["role"]: m for m in form["moves"]}, {}, []
     count = {w: sum(x.startswith(w) for x in system.made) for w in ("mark", "move")}
 
+    joined = {}
+
     def params(move):
-        return moves[move][1] if move in moves else {p: p for p in roles[move]["params"]}
+        return (moves[move][1] if move in moves else {p: p for p in roles[move]["params"]}) | joined.get(move, {})
 
     def entry(move, ref):
         role, where = ref
@@ -127,6 +136,13 @@ def _write(form, system, kinds, moves, stores):
 
     fresh = {}
     for e in form["edits"]:
+        if e["do"] == "kind":
+            name = e["name"]
+            while name in dict(system.sizes):
+                name += "_"
+            kinds = kinds | {e["role"]: name}
+            out.append(Edit("kind", what=name))
+            continue
         if e["do"] == "store":
             count["mark"] += 1
             made[e["role"]] = Store(f"mark{count['mark']}", tuple(kinds[k] for k in e["index"]), kinds[e["value"]],
@@ -138,6 +154,10 @@ def _write(form, system, kinds, moves, stores):
             count["move"] += 1
             fresh[role] = f"move{count['move']}"
         name = moves[role][0].name if role in moves else fresh[role]
+        if e["do"] == "join":
+            joined.setdefault(role, {})[e["param"]] = e["name"]
+            out.append(Edit("join", name, e["name"], kinds[e["kind"]]))
+            continue
         if e["do"] == "need":
             store, where, value = entry(role, e["entry"])
             out.append(Edit("need", name, write(store, where, e["test"], e["other"] and params(role)[e["other"]], value)))
@@ -159,7 +179,11 @@ def says(form):
     """The method in words that do not mention where it came from."""
     out = []
     for e in form["edits"]:
-        if e["do"] == "store":
+        if e["do"] == "kind":
+            out.append(f"{e['role']}: one new member, a {e['name']}")
+        elif e["do"] == "join":
+            out.append(f"{e['move']} made together with {e['kind']}")
+        elif e["do"] == "store":
             who = "agreed in advance" if e["held"] == FIXED else f"held by each {e['index'][e['held']]}"
             out.append(f"{e['role']}: a record for every {' and '.join(e['index'])}, {who}, starting {e['start']}")
         elif e["do"] == "need":
