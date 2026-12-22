@@ -17,8 +17,8 @@ OWN = "EIC itself"
 
 def rules(case):
     """The rules of a case that have foreseen what its description had wrong."""
-    return [Law(x["move"], (x["entry"][0], tuple(x["entry"][1])), x["text"], tuple(x["names"]), x["level"], tuple(map(tuple, x["hidden"])))
-            for x in case.value("rules") or () if x["supported"]]
+    return [Law(x["move"], (x["entry"][0], tuple(x["entry"][1])), x["text"], tuple(x["names"]), x["level"], tuple(map(tuple, x["hidden"])),
+                refusal=x.get("refusal", False)) for x in case.value("rules") or () if x["supported"]]
 
 
 class EIC:

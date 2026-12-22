@@ -18,7 +18,7 @@ from .laws import SIGHT, WAITED, Memory
 from .mechanisms import explained
 from .procedure import runner
 from .rules import TRUE
-from .systems import Unfit, dump, load
+from .systems import Move, Unfit, dump, load
 
 KEPT_AS, STATE = "mechanism:", "past"
 MODES, AHEAD, CHECKS = 12, 5, 400        # states of the past at most; steps by which two pasts are told apart; random pasts checked
@@ -146,6 +146,7 @@ def settle(node, values):
 
 def cases_of(node):
     """(conditions, result) for every way through a result that depends on something in sight."""
+    node = apart(node)
     if isinstance(node, ast.IfExp):
         test = ast.unparse(either(node.test))
         yes, no = test, f"not ({test})"
@@ -153,6 +154,25 @@ def cases_of(node):
     if any(isinstance(x, (ast.IfExp, ast.Call, ast.Mult)) for x in ast.walk(node)):
         raise Unfit(f"a description has no words for {ast.unparse(node)}")
     return [([], ast.unparse(node))]
+
+
+def apart(node):
+    """The same with every choice on the outside, the smaller or larger of two said as a choice."""
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in ("min", "max") and len(node.args) == 2:
+        a, b = node.args
+        return apart(ast.IfExp(ast.Compare(a, [ast.Lt() if node.func.id == "min" else ast.Gt()], [b]), a, b))
+    if isinstance(node, ast.IfExp):
+        return ast.IfExp(node.test, apart(node.body), apart(node.orelse))
+    if isinstance(node, ast.BinOp):
+        a, b = apart(node.left), apart(node.right)
+        for side, other in ((a, b), (b, a)):
+            if isinstance(side, ast.IfExp):
+                join = (lambda x: ast.BinOp(x, node.op, other)) if side is a else (lambda x: ast.BinOp(other, node.op, x))
+                return apart(ast.IfExp(side.test, join(side.body), join(side.orelse)))
+        if isinstance(node.op, ast.Sub) and ast.dump(a) == ast.dump(b):
+            return ast.Constant(0)
+        return ast.BinOp(a, node.op, b)
+    return node
 
 
 def written(system, laws):
@@ -182,9 +202,12 @@ def written(system, laws):
     if n > 1:
         d["stores"].append(dict(name=name, index=[keeper], value=f"0..{n - 1}", held=0, start=0))
     d["moves"], names = [m for m in d["moves"] if not m["by"]], {}
-    for m in acting:
-        me = f"{name}[{next(p for p in m.by if m.kinds[p] == keeper)}]"
-        told = next(x for x in dump(system)["moves"] if x["name"] == m.name)
+    kinds = dict.fromkeys([keeper, *(k for w in laws if w.move == WAITED for k in system.store(w.entry[0]).index)])
+    idle = Move(WAITED, tuple((f"k{i}", k) for i, k in enumerate(kinds)), (), sure=True)       # what happens while nobody does anything
+    for m in (*acting, idle):
+        me = f"{name}[{next(p for p in m.by or m.kinds if m.kinds[p] == keeper)}]"
+        told = next((x for x in dump(system)["moves"] if x["name"] == m.name), None) or dict(
+            name="time passes", params=dict(m.params), by=[], needs=[], sets={}, sure=True)
         mine, parts = [w for w in laws if w.move == m.name], {}
         for i, s in enumerate(past.states):
             ways = [([], dict(told["sets"]))]
@@ -193,7 +216,8 @@ def written(system, laws):
                 node = settle(ast.parse(law.text, mode="eval").body, {**{f"f{j}": s[0][past.hidden.index(tuple(h))] for j, h in enumerate(law.hidden)},
                                                                     **{f"a_{p}": 0 for p, _ in m.params}})
                 words = {"e": entry, "d": f"({told['sets'].get(entry, entry)})", **_sights(system, m, law)}
-                ways = [(cs + [_words(c, words) for c in more], {**sets, entry: _words(r, words)}) for cs, sets in ways for more, r in cases_of(node)]
+                ways = [(cs + [_words(c, words) for c in more], {**sets, entry: _words(r, words)}) for cs, sets in ways for more, r in cases_of(node)
+                        if not (law.refusal and r == "e")]           # refused there: it cannot be made
             to = past.goes[i, m.name]
             for cs, sets in ways:
                 if _never([*told["needs"], *cs]):
@@ -201,18 +225,16 @@ def written(system, laws):
                 sets = {k: v for k, v in sets.items() if _bare(v) != _bare(k)}
                 if n > 1 and to != i:
                     sets[me] = str(to)
+                if m is idle and not sets:
+                    continue
                 parts.setdefault((tuple(cs), tuple(sets.items())), []).append(i)
         for j, ((cs, sets), at) in enumerate(parts.items()):
             needs = [*told["needs"], *cs]
             if len(at) < n:
                 needs.append(" or ".join(f"{me} == {i}" for i in at))
-            new = m.name if len(parts) == 1 else f"{m.name}, case {j + 1}"
+            new = told["name"] if len(parts) == 1 else f"{told['name']}, case {j + 1}"
             names[new] = dict(move=m.name, when=needs[len(told["needs"]):], does=dict(sets))
             d["moves"].append({**told, "name": new, "needs": needs, "sets": dict(sets)})
-    for i in range(n):
-        if past.goes[i, WAITED] != i:
-            d["moves"].append(dict(name=f"time passes, case {i + 1}", params=dict(k=keeper), by=[], needs=[f"{name}[k] == {i}"],
-                                   sets={f"{name}[k]": str(past.goes[i, WAITED])}, sure=True))
     d["exact"] = sorted({*d["exact"], *(k for k in dict(system.sizes) if k not in many)})
     load(d)
     return d, dict(record=name if n > 1 else None, states=n, cases=names)

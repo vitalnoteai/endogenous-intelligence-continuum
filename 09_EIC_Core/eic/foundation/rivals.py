@@ -13,7 +13,7 @@ import ast
 import re
 from itertools import permutations
 
-from .laws import ITSELF, PAST, SIGHT, WHETHER, Frame, Law, _otherwise, placed, plain, telling, unfolded
+from .laws import ITSELF, NOTHING, PAST, SIGHT, WHETHER, Frame, Law, _otherwise, placed, plain, refusals, telling, unfolded
 from .procedure import runner
 
 REACH = 7             # steps a trial may take to get to a question
@@ -29,7 +29,7 @@ class Rivals:
         self.memory, self.move, self.role = memory, move, role
         self.width, self.other = len(memory.keys), None
         self.keeps, self.all = [], []
-        slots = range(len(memory.moves))
+        slots = range(len(memory.moves) + 1)              # every move, and doing nothing
         for body, start in known:
             parts = sorted(set(re.findall(r"@\d+", body)))
             if re.search(r"\bp\[", body):                     # looks at two steps at once: left to the search
@@ -46,14 +46,14 @@ class Rivals:
     def _starts(self):
         return tuple(k[1] == "True" if k[1] in ("True", "False") else int(k[1]) for k in self.keeps)
 
-    def _on(self, values, name, a, who):
-        row = self.memory.row(name, a, who)
+    def _after(self, values, row):
         return tuple(k[2](v, row) for k, v in zip(self.keeps, values))
 
     def fit(self, seen, wrong=()):
         """The explanations that still fit everything seen, simplest first."""
         self.other = _otherwise(self.memory, seen, self.move, self.role)
         cases = self.memory.cases(seen, self.move, self.role, Frame(PAST, WHETHER))
+        self.refused = refusals(seen, self.move, self.role)
         if self.other is None or all(o for _, o in cases):
             self.open = []
             return self.open
@@ -65,7 +65,7 @@ class Rivals:
         for g, _ in cases:
             values = self._starts()
             for x in g["h"]:
-                values = tuple(k[2](v, x) for k, v in zip(self.keeps, values))
+                values = self._after(values, x)
             held.append(values)
         self.open = [w for w in own + self.all if all(
             (self._says(w, sight[i], held[i])) == came for i, (_, came) in enumerate(cases)) and self.source(w) not in wrong]
@@ -85,15 +85,15 @@ class Rivals:
         what = f"fold(lambda s, x, p: {self.keeps[at][0]}, {self.keeps[at][1]}, h)" if level == PAST else at
         return f"(d if {test.format(what)} else {self.other})"
 
-    def step(self, seen, start, able, harmless):
+    def step(self, seen, start, able, harmless, call):
         """The first step towards the question that rules out the most for the steps it takes; None when nothing would."""
         if not self.open or len(self.open) < 2:
             return None
-        e, slot = self.memory.engine, self.memory.engine.slot
+        slot = self.memory.engine.slot
         entries = {self.memory.subject(k) for k in self.memory.keys if k[0] == self.role[0]}
         values = {who: self._starts() for who in entries}
         for x in seen:
-            values = {who: self._on(v, x["move"], x["with"], who) for who, v in values.items()}
+            values = {who: self._after(v, self.memory.told(x, who)) for who, v in values.items()}
         best, line, been = None, [(start, values, None, 1, self.open)], set()
         for s, values, first, n, left in line:
             if best and len(self.open) / 2 / n <= best[0]:      # nothing further off can be worth more
@@ -101,8 +101,8 @@ class Rivals:
             for i, t in able(s).items():
                 if first is None and not harmless(i):
                     continue
-                m, a = e.calls[i]
-                way, still = i if first is None else first, left
+                m, a = call(i)
+                way, still, made = i if first is None else first, left, m.name
                 if m.name == self.move:
                     at = placed(self.role, a)
                     who, before = self.memory.subject(at), {k: s[j] for k, j in slot.items()}
@@ -119,8 +119,9 @@ class Rivals:
                         t = list(t)
                         t[slot[at]] = s[slot[at]] if self.other == "e" else self._value(self.other)
                         t = tuple(t)
+                        made = NOTHING if self.refused else made
                 if n < REACH and len(line) < LOOKED:
-                    then = {who: self._on(v, m.name, a, who) for who, v in values.items()}
+                    then = {who: self._after(v, self.memory.row(made, a, who)) for who, v in values.items()}
                     there = t[:self.width], tuple(then.values())
                     if there not in been:
                         been.add(there)
@@ -139,5 +140,5 @@ class Rivals:
             return None
         text, hidden = unfolded(self.source(w))
         return Law(self.move, self.role, text, tuple(sorted({n for given, _ in cases for n in given})), w[0], hidden,
-                   tuple(map(self.source, self.open[1:4])), 0, source=self.source(w),
+                   tuple(map(self.source, self.open[1:4])), 0, source=self.source(w), refusal=self.refused,
                    value=self.memory.engine.system.store(self.role[0]).value)

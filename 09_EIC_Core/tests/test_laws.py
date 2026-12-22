@@ -8,7 +8,7 @@ import unittest
 from eic.foundation import EIC, mechanisms
 from eic.foundation.discovered import form, origin, written
 from eic.foundation.explore import Engine
-from eic.foundation.laws import PAST, Law, Memory, learn
+from eic.foundation.laws import PAST, SIGHT, Law, Memory, learn
 from eic.foundation.loop import Control
 from eic.foundation.systems import Unfit, load
 from eic.ontology import load as graph
@@ -62,6 +62,19 @@ class Crowd(Odd):
             t[i] = after[n]
         self.now(tuple(t))
         return dict(key=key)
+
+
+class Guarded(Odd):
+    """Refuses a step, although its description allows it, whenever `bar(before, move, memory)` says so."""
+
+    def __init__(self, said, bar, truth=lambda *a: None):
+        super().__init__(said, truth)
+        self.bar = bar
+
+    def send(self, key, target, body):
+        if self.bar({k[0]: self.s[i] for k, i in self.e.slot.items()}, target, self.memory):
+            raise PermissionError("not now")
+        return super().send(key, target, body)
 
 
 def second_push(before, after, move, memory):
@@ -154,6 +167,34 @@ class Discovering(unittest.TestCase):
             came = rng.random() < 0.5
             seen.append(dict(move="push", **{"with": dict(a=0)}, before={on: False}, after={on: came}, said={on: [True]}))
         self.assertIsNone(learn(memory, seen, "push", on, Control(30000, 20)))
+
+
+class Refused(unittest.TestCase):
+    """What a move does is one thing EIC can be wrong about; whether it can be made at all is another."""
+    LAMP = system([("h", "0..4"), ("lamp", "bool")], [
+        ("lift", ["h[a] < 4"], {"h[a]": "h[a] + 1"}), ("down", ["h[a] > 0"], {"h[a]": "h[a] - 1"}), ("vent", [], {}),
+        ("on", ["not lamp[a]"], {"lamp[a]": "True"}), ("off", ["lamp[a]"], {"lamp[a]": "False"})])
+
+    @staticmethod
+    def hot(before, after, move, memory):
+        memory["n"] = 0 if move == "vent" else memory.get("n", 0) + (move == "lift")
+
+    def test_it_finds_out_that_something_in_sight_has_to_be_so_first(self):
+        r = examined(EIC(), self.LAMP, Guarded(self.LAMP, lambda s, m, k: m == "lift" and not s["lamp"]), 30)
+        self.assertEqual([(a["standing"], a["looked_at"]) for a in r["abilities"]], [("supported", SIGHT)], r["abilities"])
+        self.assertIn("refused", r["abilities"][0]["says"])
+
+    def test_a_refusal_that_depends_on_the_past_is_worked_round_and_goes_into_a_design_as_a_condition(self):
+        bar = lambda s, m, k: m == "lift" and k.get("n", 0) >= 2
+        r = operated(EIC(), "r", self.LAMP, Guarded(self.LAMP, bar, self.hot), "h[a] == 4", 40)
+        self.assertTrue(r["met"], r)
+        eic = EIC()
+        r = examined(eic, self.LAMP, Guarded(self.LAMP, bar, self.hot), 45)
+        self.assertEqual([(a["standing"], a["looked_at"]) for a in r["abilities"]], [("supported", PAST)], r["abilities"])
+        eic.build_on("rig", "next", limits=[], purposes=[dict(name="can reach the top", each=dict(u="unit"), reach="h[u] == 4")])
+        d = eic.record.open("next").value("asked")
+        self.assertTrue(all("h[a] + 1" in m["sets"].values() for m in d["moves"] if m["name"].startswith("lift")), d["moves"])
+        self.assertTrue(eic.pursue("next", seconds=20)["met"])
 
 
 class Building(unittest.TestCase):

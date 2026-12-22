@@ -41,6 +41,8 @@ class Law:
     chance: float = 1.0               # how likely its forecasts so far would have come true if the results followed no rule
     tries: int = 1                    # rules made for the same thing, this one included: the more, the sooner one fits by luck
 
+    refusal: bool = False             # every time it did not do what it is said to, it was refused
+
     def bears_out(self, usual):
         """One more forecast came true; `usual` is how often that result comes anyway."""
         self.chance *= usual
@@ -49,7 +51,8 @@ class Law:
         return self.foreseen >= PROOF and self.chance * self.tries <= LUCK
 
     def says(self):
-        what = f"{self.move} leaves {self.entry[0]}{list(self.entry[1])} at {self.text}"
+        what = f"{self.move} leaves {self.entry[0]}{list(self.entry[1])} at {self.text}" + (
+            f", and is refused where that is not what it is said to do" if self.refusal else "")
         for i, (body, start) in enumerate(self.hidden):
             what += f"; f{i} is not in the description: it starts at {start} and each step makes it {body}"
         return what
@@ -77,7 +80,7 @@ class Memory:
     def __init__(self, engine):
         self.engine, self.moves = engine, [m.name for m in engine.system.moves if m.by]
         self.keys, self.sizes = list(engine.slot), dict(engine.system.sizes)
-        self.params = {m.name: m.params for m in engine.system.moves}
+        self.params = {WAITED: (), **{m.name: m.params for m in engine.system.moves}}
         self.rows, self.seen = {}, {}
         self.several = any(n > 1 for n in self.sizes.values())
 
@@ -91,6 +94,10 @@ class Memory:
         if key not in self.rows:
             self.rows[key] = self._row(name, a, subject)
         return self.rows[key]
+
+    def told(self, x, subject=()):
+        """A step from the record as a row. One that was refused is a step in which nothing was done, not even waiting."""
+        return self.row(NOTHING if x.get("refused") else x["move"], x["with"], subject)
 
     def _row(self, name, a, subject):
         there = {}
@@ -113,7 +120,7 @@ class Memory:
                 given = self.given(move, x["with"], x["before"], role, frame.sees, described)
                 if frame.sees == PAST:
                     who = self.subject(entry)
-                    given["h"] = [list(self.row(y["move"], y["with"], who)) for y in seen[:n]]
+                    given["h"] = [list(self.told(y, who)) for y in seen[:n]]
                 if frame.asks == WHETHER:
                     out.append((given, came == described))
                 else:
@@ -150,6 +157,7 @@ class Memory:
 ITSELF, SIGHT, PAST = "the record itself", "everything in sight", "what happened before"
 WHETHER, VALUE = "whether the description comes true", "what it will be"
 WAITED = "(waited)"
+NOTHING = "(refused)"
 
 
 @dataclass(frozen=True)
@@ -200,7 +208,7 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None, mos
         if rules:
             text, hidden = unfolded(rules[0])
             return Law(move, entry, text, tuple(sorted({n for given, _ in cases for n in given})), frame.sees, hidden, tuple(rules[1:]), made.held_back,
-                       source=rules[0], value=kind.value)
+                       source=rules[0], value=kind.value, refusal=refusals(seen, move, entry))
         why = made.why if not made.fits else "every rule found this way was refuted later"
     return None
 
@@ -213,6 +221,12 @@ def _otherwise(memory, seen, move, entry):
     if all(a == b for a, b in came):
         return "e"
     return repr(came[0][1]) if len({b for _, b in came}) == 1 else None
+
+
+def refusals(seen, move, role):
+    """Whether the move was refused each time the entry did not become what the description says."""
+    odd = [x for x in seen if x["move"] == move and (k := placed(role, x["with"])) in x["after"] and x["after"][k] not in x["said"].get(k, ())]
+    return bool(odd) and all(x.get("refused") for x in odd)
 
 
 def telling(cases, other):
@@ -255,6 +269,8 @@ class Foresight:
                         self.hidden.append(one)
                         self.keeps.append(runner(h[0], ["s", "x", "p"]))
         self.at = {one: i for i, one in enumerate(self.hidden)}
+        waited = len(memory.moves)                       # its place in a row
+        self.timed = any(w.move == WAITED for w in self.laws) or any(f"x[{waited}]" in body for (body, _), _ in self.hidden)
         self.needs_last = any("p[" in body for (body, _), _ in self.hidden)
         self.rules = {}
         for law in self.laws:
@@ -263,7 +279,7 @@ class Foresight:
 
     def tail(self, seen):
         """The hidden values after everything done so far."""
-        steps = [(x["move"], tuple(sorted(x["with"].items()))) for x in seen]
+        steps = [(NOTHING if x.get("refused") else x["move"], tuple(sorted(x["with"].items()))) for x in seen]
         out = tuple(fold(k, ast.literal_eval(start), [self.memory.row(m, dict(a), who) for m, a in steps])
                     for k, ((_, start), who) in zip(self.keeps, self.hidden))
         return (*out, steps[-1] if steps else None) if self.needs_last else out

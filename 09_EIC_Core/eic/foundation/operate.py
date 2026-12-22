@@ -13,10 +13,11 @@ from itertools import count, product
 from .discovered import origin
 from .laws import VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
 from .rivals import Rivals
-from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Wish
+from .effects import DONE, READY, REFUSED, UNCLEAR, Wish
+from .effects import WAITING as ASKED
 from .explore import Engine, TooLarge
 from .loop import Step, pursue
-from .systems import BOOL, NOBODY, NUMBER, Unfit, dump, reference, top, tree
+from .systems import BOOL, NOBODY, NUMBER, Move, Unfit, dump, reference, top, tree
 
 WIDEST = 3000         # situations kept in mind at once, and sets of them looked at for one route
 ROUNDS = 5            # times one step is taken from the same place before that is called going in circles
@@ -30,6 +31,8 @@ BUILT_UP = "one step again and again, then the one in question"
 WAYS = (IN_SIGHT, ORDERS, BUILT_UP)
 FAR = 5               # how many steps back a trial looks when it asks whether something like it was done before
 UNLIKELY = 0.2        # a move that works less often than this is no longer counted on
+WAIT = "wait"
+WAITING = Move(WAITED, (), ())        # doing nothing for once, as a step like any other
 ACTION = "move"       # the name of the port that carries out moves; the target of the effect is the move's name
 
 
@@ -50,12 +53,16 @@ class Model:
         self.told = told or self.engine                   # the owner's description, which a correction never replaces
         self.keys = list(self.engine.slot)
         self.after = {}                                   # where each step leads from each situation looked at
+        self.waits = False                                # whether doing nothing is looked at as a step of its own
         self.closed, self.foresight = {}, None            # what EIC learned to foresee beyond the description
 
     def foresee(self, laws):
         """Use these rules from now on. The hidden values they keep are worked out from everything done so far."""
         self.foresight = Foresight(Memory(self.engine), laws) if laws else None
         self.closed, self.after = {}, {}
+
+    def call(self, i):
+        return (WAITING, {}) if i == WAIT else self.engine.calls[i]
 
     def placed(self, belief):
         """The same situations with the values nobody can see filled in."""
@@ -165,8 +172,10 @@ class Model:
 
     def _next(self, s):
         there = dict(self.engine.after(s))
+        if self.waits:
+            there[WAIT] = self.foresight.after(WAITING, {}, s, s, len(self.keys)) if self.foresight else s
         if self.foresight:
-            there = {i: self.foresight.after(*self.engine.calls[i], s, t, len(self.keys)) if self.engine.calls[i][0].by else t
+            there = {i: self.foresight.after(*self.engine.calls[i], s, t, len(self.keys)) if i != WAIT and self.engine.calls[i][0].by else t
                      for i, t in there.items()}
         return there
 
@@ -178,6 +187,8 @@ class Model:
         """
         calls = {i: 1 / p for i, (m, a) in enumerate(self.engine.calls)
                  if m.by and (p := self.chance(m.name, a)) >= UNLIKELY and allowed(m)}
+        if self.foresight and self.foresight.timed:       # what doing nothing brings about can be counted on too
+            calls[WAIT] = 1
         i = self._sure(belief, good, calls)
         return i if i is not None else self._likely(belief, good, calls)
 
@@ -218,7 +229,7 @@ class Model:
             if first is not None and good(s):
                 return first
             for i, t in self.next(s).items():
-                m, _ = self.engine.calls[i]
+                m, _ = self.call(i)
                 if t in seen or self.harms(s, t):
                     continue
                 if i in calls:
@@ -300,7 +311,6 @@ def replace_law(law, text):
     return replace(law, text=short, hidden=hidden, source=text)
 
 
-WAIT = "wait"
 NOTHING = object()
 
 
@@ -315,11 +325,14 @@ class Operation:
         trials: how many steps the owner allows only to find something out.
         """
         self.model, self.live, self.outside, self.watch, self.due = Model(system), live, outside, watch, due
+        self.model.waits = doubt                       # to find out what is so, doing nothing is worth a try as well
         self.aims, self.belief, self.sent, self.view = aims, None, None, None
         self.looks, self.done, self.found, self.odd = 0, [], [], 0
         self.trials, self.tried, self.doubt = trials, 0, doubt      # doubt: try the description itself, though nothing went wrong
         self.turned, self.way, self.queue, self.round = 0, 0, [], 0      # the way of finding out in use
         self.known, self.reframed = list(known), []    # ways of keeping something in mind that served before; questions posed anew
+        self.waited = False                            # whether the last thing done was to wait
+        self.stopped = None                            # a step that was refused although the description allows it
         self.refuted = Counter()                       # how many rules for the same thing later results went against
         self.rivals = {}                               # for each surprise, every simple explanation that still fits
         self.attempts = Counter()                      # each further attempt at the same rule may cost twice as much
@@ -334,6 +347,11 @@ class Operation:
             self.outside.settle(case, key)
         unclear = [d for d in self.outside.duties(case) if d["phase"] == UNCLEAR]
         view = {k: v for k, v in self.live.state().items() if k in self.model.engine.slot}
+        if self.stopped:
+            (m, a), self.stopped = self.stopped, None
+            self._judge(m, a, self.view)
+            self._unforeseen(case, m, a, self.expected[1], self.view)
+            self._develop(case, control)
         if self.belief is None:
             self.belief = self.model.placed(self.model.known(view))
         else:
@@ -345,7 +363,7 @@ class Operation:
         sent, self.sent = self.sent, None
         said = self.model.spread(self.belief)
         if sent is not None:
-            m, a = self.model.engine.calls[sent]
+            m, a = self.model.call(sent)
             moved = self.model.step(self.belief, sent, careful=False)
             said = self.model.fitting(moved, view) if moved else frozenset()
             clean = all(self.model.closure(s) == {s} for s in self.belief)     # nothing else could have happened
@@ -358,6 +376,14 @@ class Operation:
                 self._correct(case, m.name)
             if not said and self._unforeseen(case, m, a, moved, view) or m.name in {g[0] for g in self.gaps}:
                 self._develop(case, control)
+        if sent is None and self.waited:                 # nothing was done, and what is seen now is what that led to
+            said = self.expected[0]
+            fits = self.model.fitting(said, view)
+            self.model.seen[-1] |= {"after": view, "said": self._said(view), "as_said": bool(fits)}
+            self._judge(WAITING, {}, view)
+            if not fits and self._unforeseen(case, WAITING, {}, said, view) or WAITED in {g[0] for g in self.gaps}:
+                self._develop(case, control)
+        self.waited = False
         said = self.model.placed(said)
         self.belief = self.model.fitting(said, view)
         if not self.belief:
@@ -387,7 +413,17 @@ class Operation:
                 self.model.foresee(self.laws)
                 continue
             law.foreseen += view[entry] not in described
-            law.bears_out(self._usual(law, view[entry] in described))
+            if self._new_place():                         # the same thing over again says nothing new
+                law.bears_out(self._usual(law, view[entry] in described))
+
+    def _places(self):
+        """Where each step so far was made: after which run of steps, in which situation, and which step it was."""
+        steps = [(x["move"], tuple(sorted(x["with"].items()))) for x in self.model.seen]
+        return [(tuple(steps[max(0, n - FAR):n]), tuple(x["before"].get(k) for k in self.model.keys), steps[n]) for n, x in enumerate(self.model.seen)]
+
+    def _new_place(self):
+        *before, last = self._places()
+        return last not in before
 
     def _usual(self, law, as_described):
         """How often this move did, or did not do, what the description says, before now."""
@@ -412,6 +448,8 @@ class Operation:
                     because=f"{m.name} was expected to leave it at {sorted({repr(s[slot[at]]) for s in moved or self.belief})} and left it at {v!r}")
                 case.learn(f"missing:{m.name}:{k[0]}{list(k[1])}", self.gaps[m.name, k], "measured", "EIC")
                 new = True
+        if new:
+            self.model.waits, self.model.after = True, {}
         return new or not moved
 
     def _develop(self, case, control):
@@ -471,7 +509,7 @@ class Operation:
         """The first step towards the question that tells the most explanations apart."""
         start = min(belief, key=repr)
         for rivals in self.rivals.values():
-            step = rivals.step(self.model.seen, start, self._able, lambda i: self._harmless(belief, i))
+            step = rivals.step(self.model.seen, start, self._able, lambda i: self._harmless(belief, i), self.model.call)
             if step is not None:
                 return step
         return None
@@ -496,10 +534,10 @@ class Operation:
         rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in self.laws if not w.supported() for t in w.rivals]
         s = min(belief, key=repr)
         for i, t in model.next(s).items():
-            m, a = e.calls[i]
-            if not m.by or not self.outside.permits(ACTION, m.name) or not self._harmless(belief, i):
+            m, a = self.model.call(i)
+            if i != WAIT and (not m.by or not self.outside.permits(ACTION, m.name)) or not self._harmless(belief, i):
                 continue
-            splits = sum(r.after(m, a, s[:len(model.keys)] + r.tail(model.seen), dict(e.after(s))[i], len(model.keys))[:len(model.keys)]
+            splits = sum(r.after(m, a, s[:len(model.keys)] + r.tail(model.seen), dict(e.after(s)).get(i, s), len(model.keys))[:len(model.keys)]
                          != t[:len(model.keys)] for r in rivals)
             new = sum(1 / (1 + runs[(*made[len(made) - n + 1:], m.name)]) for n in range(1, FAR + 1))      # a run of steps not made yet
             worth = 3 * splits + new + 1 / (1 + seen[m.name, tuple(sorted(a.items())), view]) + (m.name in gaps) / 2
@@ -533,11 +571,11 @@ class Operation:
 
     def _able(self, s):
         e = self.model.engine
-        return {i: t for i, t in self.model.next(s).items() if e.calls[i][0].by and self.outside.permits(ACTION, e.calls[i][0].name)}
+        return {i: t for i, t in self.model.next(s).items() if i == WAIT or self.model.call(i)[0].by and self.outside.permits(ACTION, self.model.call(i)[0].name)}
 
     def _asked(self):
         """The moves in question: those it could not foresee, or all of them while none has gone against its description."""
-        return {m for m, _ in self.gaps} or {m.name for m in self.model.system.moves if m.by}
+        return {m for m, _ in self.gaps} or {WAITED, *(m.name for m in self.model.system.moves if m.by)}
 
     def _in_sight(self, belief):
         """The first step towards the nearest situation in sight where a move in question has not been tried."""
@@ -549,7 +587,7 @@ class Operation:
         for s, first in line:
             here = tuple(s[e.slot[k]] for k in self.model.keys)
             for i, t in self._able(s).items():
-                m, a = e.calls[i]
+                m, a = self.model.call(i)
                 way = i if first is None else first
                 if first is None and not self._harmless(belief, i):
                     continue
@@ -563,7 +601,7 @@ class Operation:
         return None
 
     def _to_prove(self, belief):
-        """The first step towards the nearest place where a rule not proven yet says something else than the description,
+        """The first step towards the nearest place not tried yet where a rule not proven yet says something else than the description,
         or than the next best rule that fits as well."""
         e, width, model = self.model.engine, len(self.model.keys), self.model
         open_ = [w for w in self.laws if not w.supported()]
@@ -572,21 +610,23 @@ class Operation:
         rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in open_ for t in w.rivals[:1]]
         about, start = {w.move for w in open_}, min(belief, key=repr)
         start = (start, tuple(r.tail(model.seen) for r in rivals))
-        been, line = {start}, [(start, None)]
-        for (s, tails), first in line:
-            said = dict(e.after(s))
+        been, line, known = {start}, [(start, None, tuple((x["move"], tuple(sorted(x["with"].items()))) for x in model.seen[-FAR:]))], set(self._places())
+        for (s, tails), first, run in line:
+            here = tuple(s[e.slot[k]] if k in self.view else None for k in model.keys)
+            said = {WAIT: s[:width], **dict(e.after(s))}
             for i, t in self._able(s).items():
                 if first is None and not self._harmless(belief, i):
                     continue
-                m, a = e.calls[i]
+                m, a = self.model.call(i)
                 way = i if first is None else first
                 other = [r.after(m, a, s[:width] + tail, said[i], width) for r, tail in zip(rivals, tails)]
-                if m.name in about and (t[:width] != said[i][:width] or any(o[:width] != t[:width] for o in other)):
+                step = m.name, tuple(sorted(a.items()))
+                if m.name in about and (t[:width] != said[i][:width] or any(o[:width] != t[:width] for o in other)) and (run, here, step) not in known:
                     return way
                 there = (t, tuple(o[width:] for o in other))
                 if there not in been and len(been) < NEAR:
                     been.add(there)
-                    line.append((there, way))
+                    line.append((there, way, (*run, step)[-FAR:]))
         return None
 
     def _built_up(self, belief):
@@ -604,13 +644,13 @@ class Operation:
         while self.queue:
             want = self.queue.pop(0)
             for i in there:
-                if e.calls[i][0].name == want and self._harmless(belief, i):
+                if self.model.call(i)[0].name == want and self._harmless(belief, i):
                     return i
         return None
 
     def _harmless(self, belief, i):
         """No limit is broken if the step works as described, does nothing, or does anything it was seen to do before."""
-        m, _ = self.model.engine.calls[i]
+        m, _ = self.model.call(i)
         if self.model.step(belief, i) is None:
             return False
         results = {(k, x["after"][k]) for x in self.model.seen if x["move"] == m.name for k in x["after"] if x["before"].get(k) != x["after"][k]}
@@ -643,6 +683,7 @@ class Operation:
             harm = None
         fact = dict(move=name, sets=dict(m.sets), instead_of=dict(self.model.told.system.move(name).sets),
                     now_breaks=harm and dict(limit=harm.limit, steps=[[n, dict(a)] for n, a in harm.steps]))
+        fresh.waits = self.model.waits
         self.model = fresh
         self.model.foresee(self.laws)
         self.found = [f for f in self.found if f["move"] != name] + ([fact] if m != fresh.told.system.move(name) else [])
@@ -691,7 +732,7 @@ class Operation:
                 yield Step("to find out: " + self._says(i), 1, i, "learn")
 
     def _says(self, i):
-        m, a = self.model.engine.calls[i]
+        m, a = self.model.call(i)
         return f"{m.name}({', '.join(f'{p}={v}' for p, v in a.items())})"
 
     def act(self, case, step, picture, problem):
@@ -705,23 +746,27 @@ class Operation:
             self.live.wait()
             self.model.seen.append({"move": WAITED, "with": {}, "before": self.view, "after": self.view, "as_said": True, "clean": True, "said": {}})
             self.tried += step.expects == "learn"
-            self.belief = self.model.placed(self.belief)
+            self.waited = True
+            self.expected = (self.model.step(self.belief, WAIT, careful=False) or self.belief, self.model.spread(frozenset(s[:len(self.model.keys)] for s in self.belief)))
+            self.belief = self.model.placed(self.expected[0])
             return case
         self.looks = 0
         self.tried += step.expects == "learn"
-        m, a = self.model.engine.calls[step.do]
+        m, a = self.model.call(step.do)
         n = self.outside.count(case, ACTION)
         wish = Wish(ACTION, m.name, {"with": a, "n": n}, dict(m.sets), "look again and choose another route", self.due)
         described = {t for s in self.belief for j, t in self.model.told.after(s[:len(self.model.keys)]) if j == step.do}
         self.expected = (self.model.step(self.belief, step.do, careful=False) or self.belief, self.model.spread(described))
         phase = self.outside.make(case, wish)
-        if phase == WAITING:
+        if phase == ASKED:
             return None
         if phase in (DONE, REFUSED, READY):
             self.sent, self.key_sent = (step.do if phase == DONE else None), self.outside.key(case, wish)
             if phase != DONE:                             # it was not carried out: that counts against relying on it
                 self.model.seen.append({"move": m.name, "with": a, "before": self.view, "after": self.view, "as_said": False, "clean": phase == REFUSED,
-                                        "said": self._said(self.view)})
+                                        "said": self._said(self.view), "refused": phase == REFUSED})
+                if phase == REFUSED:                      # the description says it can be made here
+                    self.stopped = m, a
                 self.model.foresee(self.laws)
                 self.belief = self.model.placed(self.belief)
         else:
@@ -770,7 +815,7 @@ def operate(case, system, live, outside, aims, control, watch=0, trials=0, known
         work.model.seen, w.move, w.entry, Frame(w.level, VALUE))]), foreseen=w.foreseen, standing="supported" if w.supported() else "proposed",
         rivals=len(w.rivals), hidden=[dict(keeps=h[0], **origin(h)) for h in w.hidden]) for w in work.laws]
     case.learn("rules", [dict(move=w.move, entry=[w.entry[0], list(w.entry[1])], text=w.text, names=list(w.names), level=w.level,
-                              hidden=[list(h) for h in w.hidden], supported=w.supported()) for w in work.laws], "inferred", "EIC")
+                              hidden=[list(h) for h in w.hidden], refusal=w.refusal, supported=w.supported()) for w in work.laws], "inferred", "EIC")
     case.learn("as_seen", dump(work.model.system), "inferred", "live")
     result = dict(trials=work.tried, reframed=work.reframed, missing=list(work.gaps.values()), abilities=abilities, met=met, why=why, steps=work.done, found=work.found, odd=work.odd, waiting_for=asks if not met else [],
                   still_to_check=[d["target"] for d in outside.duties(case)])
