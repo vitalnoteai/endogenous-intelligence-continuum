@@ -54,8 +54,8 @@ def compiled(move, stores, sizes):
         tests = [source(tree(f), a, slot) for f in move.needs]
         tests += ranges(move, a, stores, slot)
         test = " and ".join(tests) or "True"
-        new = ",".join(f"({k},{v})" for k, v in changes(move, a, stores, slot).items())
-        body += [f" if {test}:", "  t=list(s)", f"  for k,v in ({new},): t[k]=v", f"  out.append((first+{i},tuple(t)))"]
+        new = "".join(f"({k},{v})," for k, v in changes(move, a, stores, slot).items())
+        body += [f" if {test}:", "  t=list(s)", f"  for k,v in ({new}): t[k]=v", f"  out.append((first+{i},tuple(t)))"]
     space = {}
     exec("\n".join(body) + "\n pass", space)      # built here from checked formulas, never taken from outside
     return calls, space["after"]
