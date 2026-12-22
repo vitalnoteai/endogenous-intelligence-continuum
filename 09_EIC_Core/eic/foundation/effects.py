@@ -173,6 +173,15 @@ class Outside:
         return good
 
 
+def reviewed(case):
+    """[(action, target, body, whether it came out as forecast or None)] for every effect of a case, in the order they were made."""
+    db = case.record.db
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='effects'").fetchone():
+        return []
+    return [(r["action"], r["target"], json.loads(r["body"]), (case.value(f"review:{r['key']}") or {}).get("as_expected"))
+            for r in db.execute('SELECT key, action, target, body FROM effects WHERE "case"=? AND phase<>? ORDER BY rowid', (case.id, REFUSED))]
+
+
 def agrees(expected, found):
     """(whether it came out as forecast, what was not seen). Nothing seen is neither a yes nor a no.
 

@@ -795,8 +795,10 @@ class _Part:
 
 
 class _Case:
-    def __init__(self, learned, roles, readings, settle=True, rebuild=False):
-        self.learned, self.roles, self.readings = learned, roles, readings
+    def __init__(self, learned, roles, readings, settle=True, rebuild=False, together=()):
+        """`roles`: signal -> ((role, chance), ...). `together`: [(chance, {signal: ((role, share), ...)})], which roles go
+        together. Without it the doubts about two signals are taken to have nothing to do with each other."""
+        self.learned, self.roles, self.readings, self.together = learned, roles, readings, together
         self.futures = {}
         self.now = readings[-1].tick if readings else 0
         self.acts = done_so_far(readings)
@@ -910,6 +912,9 @@ class _Case:
         for s in self.signals:
             tied = sum(w for w, *_ in self.forms(s, None))
             rest += np.logaddexp(math.log(max(tied, 1e-12)) + flat[s], math.log(max(1 - tied, 1e-12)) + loose[s])
+        if self.together:
+            sure = {s: float(np.logaddexp(math.log(TOP_SURE) + flat[s], math.log(1 - TOP_SURE) + loose[s])) for s in self.signals}
+            rest = float(self._whole(np.array([rest]), lambda s, role: np.array([sure[s]]), loose)[0])
         tables = []
         for causes, _, _, start, _, z, _ in self.groups if groups is None else groups:
             table, cache = {}, {}
@@ -923,9 +928,49 @@ class _Case:
                         logs = [math.log(w) + x.fit(z[e.shape], e.sign, g, keep)[0] for w, e, g in forms]
                         cache[key] = np.logaddexp.reduce(logs + [np.full(len(start), left)])
                     total += cache[key]
+                if self.together:
+                    def known(s, role, cause=cause):
+                        forms = self._if(s, role, cause)
+                        key = (s, role, tuple((w, e.shape, e.sign, g) for w, e, g in forms))
+                        if key not in cache:
+                            left = math.log(max(1 - sum(w for w, *_ in forms), 1e-12)) + loose[s]
+                            cache[key] = np.logaddexp.reduce([math.log(w) + self.signals[s].fit(z[e.shape], e.sign, g, keep)[0] for w, e, g in forms]
+                                                             + [np.full(len(start), left)])
+                        return cache[key]
+                    total = self._whole(total, known, loose)
                 table[cause] = total
             tables.append(table)
         return tables, rest, sum(loose.values())
+
+    def _if(self, name, role, cause):
+        """The equations open to a signal if this is its role, with their shares: like `forms`, without the doubt about the role."""
+        if name == self.learned.stated.get("harm", {}).get("signal"):       # what it shows was said, whatever its role is called
+            forms = self.forms(name, cause)
+            return [(TOP_SURE * w / sum(x for x, *_ in forms), e, g) for w, e, g in forms]
+        found = [(TOP_SURE * self.learned.share(role, e), e, self.learned.gain(cause, role, (e.shape, e.sign)))
+                 for e in equations(self.learned.ontology, role)]
+        return [f for f in found if f[0] > 5e-3]
+
+    def _whole(self, apart, known, loose):
+        """Log evidence of all signals at once, over the sets of roles that go together. [setting]
+
+        A fault that must show in some role is refuted when no signal shows it. Weighed one signal at a time it is not:
+        each could be the one with no role, and nothing says that they cannot all be. `apart` is the evidence weighed that
+        way, which stands for the assignments not handed over. `known`: (signal, role) -> its log evidence."""
+        n, words, rows = len(apart), {}, {s: [] for s in self.signals}
+        for s in self.signals:
+            for _, chosen in self.together:
+                word = chosen.get(s, ())
+                if (s, word) not in words:
+                    words[s, word] = len(rows[s])
+                    none = 1 - sum(k for _, k in word)
+                    parts = [math.log(k) + known(s, role) for role, k in word] + ([np.full(n, math.log(none) + loose[s])] if none > 1e-9 else [])
+                    rows[s].append(np.logaddexp.reduce(parts))
+        total = np.repeat(np.log([[chance] for chance, _ in self.together]), n, axis=1)
+        for s, table in rows.items():
+            total += np.array(table)[[words[s, chosen.get(s, ())] for _, chosen in self.together]]
+        left = 1 - sum(chance for chance, _ in self.together)
+        return np.logaddexp(logsumexp(total, axis=0), apart + math.log(left)) if left > 1e-9 else logsumexp(total, axis=0)
 
     def _explain(self):
         self.tables, self.rest, self.loose = self._log(lambda t: t >= self.since)
@@ -1053,7 +1098,7 @@ class Model:
             return case
         same = len(readings) >= len(case.readings) and all(
             a.tick == b.tick and a.signals == b.signals for a, b in zip(case.readings, readings))
-        return case if same else _Case(case.learned, case.roles, tuple(readings))
+        return case if same else _Case(case.learned, case.roles, tuple(readings), together=case.together)
 
     def heard(self, readings=None):
         """Log chance of every finished test result if this model is right. 0.0 when no accuracy has been learned."""
@@ -1433,7 +1478,11 @@ def compile_models(ontology, brief, grounding, readings, practice, settings):
         ranked = r.ranked or (((r.role, r.sure),) if r.role else ())
         roles[s] = tuple((c, float(p)) for c, p in ranked if c is not None and p > 0.05)
     # `rebuild` None: these readings are imagined, so they cannot show that the system itself has changed.
-    return _models(_Case(learned, roles, tuple(readings), grounding.rebuild is not None, bool(grounding.rebuild)))
+    together = defaultdict(float)
+    for chance, chosen in grounding.together:          # a role given up above as too unlikely is given up here as well
+        together[tuple((s, tuple((c, k) for c, k in chosen.get(s, ()) if any(c == kept for kept, _ in roles[s]))) for s in roles)] += chance
+    return _models(_Case(learned, roles, tuple(readings), grounding.rebuild is not None, bool(grounding.rebuild),
+                         [(chance, dict(chosen)) for chosen, chance in together.items()]))
 
 
 def believing(models, prior):
