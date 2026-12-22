@@ -355,6 +355,20 @@ class Methods(unittest.TestCase):
         self.assertFalse(say(rows((1, 0, 1), used=False)))
 
 
+class Trace(unittest.TestCase):
+    def test_every_line_of_the_trace_points_at_something_that_exists(self):
+        import csv
+        mine = Path(__file__).read_text(encoding="utf-8")
+        with (CORE / "assurance" / "judge_trace.csv").open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                self.assertTrue(all(r.values()), r["requirement"])
+                for part in r["code"].split(";"):
+                    path, name = part.split(":")
+                    self.assertRegex((CORE / path).read_text(encoding="utf-8"), rf"(?m)^(def|class) {name}\b")
+                for name in r["test"].split(";"):
+                    self.assertIn(f"def {name}(", mine)
+
+
 class RealArms(unittest.TestCase):
     def test_eic_runs_under_every_ready_arm_with_the_bcso_it_was_given(self):
         p = families.problem(["already_locked"], 3)
