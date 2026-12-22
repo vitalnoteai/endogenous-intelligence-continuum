@@ -82,6 +82,13 @@ class Regulator:
     def limits(self):
         return self.__limits
 
+    def copy(self):
+        """The same limits and the same standing, to think ahead with. What happens to the copy is not real."""
+        twin = Regulator(self.limits, self._gains)
+        twin._knobs, twin._heading, twin._damp = dict(self._knobs), dict(self._heading), dict(self._damp)
+        twin._stress, twin._tick, twin._blind, twin._stop = self._stress, self._tick, self._blind, self._stop
+        return twin
+
     def adjust(self, state):
         seen = self._read(state)
         elapsed = self._elapsed(seen["ticks"])

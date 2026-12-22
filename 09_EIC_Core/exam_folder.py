@@ -2,7 +2,7 @@
 
     python3 exam_folder.py <new folder>          then, from anywhere:  python3 <new folder>/run.py < question.json
 
-The files are whatever an answer really loads, found by asking for one, so nothing is listed by hand. The folder
+The files are whatever an answer really loads or reads, found by asking for one, so nothing is listed by hand. The folder
 keeps the repository's layout, because the code finds its neighbours by it. `bcso_graph.json` at the top is the only
 copy of BCSO, cut to the fields EIC reads.
 """
@@ -29,7 +29,12 @@ from eic.exam import main  # noqa: E402
 main(HERE / "bcso_graph.json")
 '''
 PROBE = """
-import json, sys
+import json, os, sys
+read = {}
+def note(event, args):
+    if event == "open" and isinstance(args[0], (str, os.PathLike)) and args[1] in ("r", "rb", None):
+        read[os.path.abspath(args[0])] = True
+sys.addaudithook(note)
 sys.path.insert(0, sys.argv[1])
 from eic import exam
 from eic.ontology import load
@@ -41,7 +46,7 @@ packet = dict(horizon_ticks=9, scoring=dict(harm_points_per_tick_of_total_loss=1
 answer, notes = exam.answer(json.dumps(dict(packet=packet, llm_reply=None)), load())
 if any("Error" in n for n in notes):
     sys.exit(str(notes))
-print(json.dumps([m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)]))
+print(json.dumps(dict(modules=[m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)], read=list(read))))
 """
 
 
@@ -49,8 +54,13 @@ def build(folder):
     folder = Path(folder)
     folder.mkdir(parents=True)                             # never over an older one
     found = subprocess.run([sys.executable, "-c", PROBE, str(HERE)], capture_output=True, text=True, check=True)
-    loaded = [Path(f).resolve() for f in json.loads(found.stdout)]
-    for file in loaded:
+    found = json.loads(found.stdout)
+    loaded = [Path(f).resolve() for f in found["modules"]]
+    sys.path.insert(0, str(HERE))
+    from eic.ontology import GRAPH
+    # The code also reads files of its own. BCSO is written below, cut down, and what Python compiled is made again.
+    data = [f for f in map(Path, found["read"]) if f.is_file() and f.resolve() != GRAPH.resolve() and f.suffix not in (".py", ".pyc")]
+    for file in dict.fromkeys(loaded + [f.resolve() for f in data]):
         if file.is_relative_to(ROOT):
             to = folder / file.relative_to(ROOT)
             to.parent.mkdir(parents=True, exist_ok=True)
@@ -60,8 +70,6 @@ def build(folder):
         for part in (home, home.with_name(f"{name}.libs")):      # the libraries a wheel brings with it
             if part.is_dir():
                 shutil.copytree(part, folder / "packages" / part.name, ignore=shutil.ignore_patterns("tests", "__pycache__", "*.pyi"))
-    sys.path.insert(0, str(HERE))
-    from eic.ontology import GRAPH
     graph = json.loads(GRAPH.read_text(encoding="utf-8"))
     kept = dict(nodes=[{k: n[k] for k in ("id", "label")} for n in graph["nodes"]],
                 edges=[{k: e[k] for k in ("source", "relation", "target")} for e in graph["edges"]])
