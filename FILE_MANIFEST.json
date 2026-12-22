@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4054,
+  "file_count": 4067,
   "files": [
     {
       "path": ".gitattributes",
@@ -20247,6 +20247,71 @@
       "path": "08_External_Replication/templates/WITNESSED_RUN.md",
       "sha256": "2d0071e6a572dc59f0485b227b8a3cb2ea1fa0cc3e1a8299220f1ee382355f6c",
       "bytes": 1706
+    },
+    {
+      "path": "10_Scoreboard/.gitignore",
+      "sha256": "a51104264729e7b362ea8c739de0ada29ba6e4f6047580ec3a3fd330ad20fd47",
+      "bytes": 28
+    },
+    {
+      "path": "10_Scoreboard/.pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "bytes": 37
+    },
+    {
+      "path": "10_Scoreboard/.pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "bytes": 191
+    },
+    {
+      "path": "10_Scoreboard/.pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302
+    },
+    {
+      "path": "10_Scoreboard/.pytest_cache/v/cache/nodeids",
+      "sha256": "37e217d22e68705877db53110af56621915f15047549caf7cb7e3a22c1f9a4df",
+      "bytes": 322
+    },
+    {
+      "path": "10_Scoreboard/README.md",
+      "sha256": "75ca780a9a3674caf08ee33047ac70def62402c060cfeb7df2ea7c5338538b49",
+      "bytes": 3987
+    },
+    {
+      "path": "10_Scoreboard/abilities.json",
+      "sha256": "241b3068c24f4e2323222bca38a84e0c1a14379a4261cb55da11fc9442426c71",
+      "bytes": 1299
+    },
+    {
+      "path": "10_Scoreboard/board.py",
+      "sha256": "ceda573b98735bbfc820973543183c41a244cd97e40be3e6187218cfe0580a86",
+      "bytes": 2375
+    },
+    {
+      "path": "10_Scoreboard/results.jsonl",
+      "sha256": "df63fdfd8196920bb5217cd01502fe69129d40e20f198286ee2bacc5c903d1d5",
+      "bytes": 985
+    },
+    {
+      "path": "10_Scoreboard/score.py",
+      "sha256": "e2488b91965ad9514fb4d5773b01c40b8db704e4364b6ac4d2d50a925f4db837",
+      "bytes": 7144
+    },
+    {
+      "path": "10_Scoreboard/sit.py",
+      "sha256": "70ab316bef452ed8dfc9e60388fe0525c1067eb558febfa13e09494ab0f5151b",
+      "bytes": 5243
+    },
+    {
+      "path": "10_Scoreboard/test_score.py",
+      "sha256": "97277e39fff5faeece6b35fb2dc805dd74a401b781ffb4c0214b44526927fb54",
+      "bytes": 2705
+    },
+    {
+      "path": "10_Scoreboard/tests.json",
+      "sha256": "99f2ce4ab6eb306817b1e25f99c6b7724dedf3ba7212e94467ca3a500b761f2b",
+      "bytes": 3395
     },
     {
       "path": "CHANGELOG.md",

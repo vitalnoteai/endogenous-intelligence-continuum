@@ -1,0 +1,9 @@
+[
+ {"ability": "Understand what a person wants", "result": "24% of needs named", "compared": "A fixed list gets 23%", "frontier": "Not measured", "on": "72 sealed requests, December 22", "version": "2a4a47b"},
+ {"ability": "Solve unfamiliar systems", "result": "16 of 25 right, no wrong claims", "compared": "No rival run", "frontier": "Not measured", "on": "25 sealed problems, December 22", "version": "4ed592a"},
+ {"ability": "Know what it doesn't know", "result": "7 of 7 impossible problems recognized", "compared": "No rival run", "frontier": "Not measured", "on": "The same 25 sealed problems", "version": "4ed592a"},
+ {"ability": "Build its own missing abilities", "result": "No gain shown", "compared": "8 of 65 with them, 9 without", "frontier": "Not measured", "on": "Practice only; a final test on 113 problems is waiting", "version": "Practice"},
+ {"ability": "Learn and keep what it learned", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "", "version": ""},
+ {"ability": "Carry work out in a live system", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "Practice only", "version": ""},
+ {"ability": "Discover and invent", "result": "Not tested yet", "compared": "", "frontier": "Not measured", "on": "", "version": ""}
+]

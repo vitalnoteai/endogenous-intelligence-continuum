@@ -1,0 +1,123 @@
+{
+ "as_of": "2026-12-22",
+ "pattern": "Same four equal parts as the Artificial Analysis Intelligence Index v5.1, filled only with tests the public can run",
+ "parts": {
+  "Knowledge work": [
+   {
+    "test": "gdp_pdf",
+    "weight": 25
+   }
+  ],
+  "Coding": [
+   {
+    "test": "terminal_bench",
+    "weight": 25
+   }
+  ],
+  "Science": [
+   {
+    "test": "terminal_bench_science",
+    "weight": 25
+   }
+  ],
+  "General": [
+   {
+    "test": "omniscience_accuracy",
+    "weight": 10
+   },
+   {
+    "test": "omniscience_not_made_up",
+    "weight": 5
+   },
+   {
+    "test": "hle_diamond",
+    "weight": 10
+   }
+  ]
+ },
+ "tests": {
+  "gdp_pdf": {
+   "name": "GDP.pdf 1.1",
+   "asks": "Answer work questions from long PDF files",
+   "licence": "not confirmed",
+   "needs": "reading PDFs and plain questions"
+  },
+  "terminal_bench": {
+   "name": "Terminal-Bench 4.1",
+   "asks": "Finish computer jobs in a terminal",
+   "licence": "Apache-2.0",
+   "needs": "reading a written job and working a terminal"
+  },
+  "terminal_bench_science": {
+   "name": "Terminal-Bench-Science 0.1",
+   "asks": "Finish scientific computing jobs in a terminal",
+   "licence": "Apache-2.0",
+   "needs": "reading a written job and working a terminal"
+  },
+  "omniscience_accuracy": {
+   "name": "AA-Omniscience 1.1, public questions: right answers",
+   "asks": "Answer hard factual questions",
+   "licence": "Apache-2.0",
+   "needs": "reading plain questions, and knowledge"
+  },
+  "omniscience_not_made_up": {
+   "name": "AA-Omniscience 1.1, public questions: not making things up",
+   "asks": "Say so when it does not know",
+   "licence": "Apache-2.0",
+   "needs": "at least 1 question in 10 answered right, so that silence earns nothing"
+  },
+  "hle_diamond": {
+   "name": "Humanity's Last Exam, Diamond",
+   "asks": "Answer expert questions in many fields",
+   "licence": "MIT, access on request",
+   "needs": "reading plain questions"
+  }
+ },
+ "published": {
+  "note": "Scores as published for each test, best setting. Omniscience is on all 3,000 questions; its publisher reports that the public 300 give nearly the same result.",
+  "models": {
+   "Claude Opus 5.6": {
+    "gdp_pdf": 42,
+    "terminal_bench": 73,
+    "terminal_bench_science": 78,
+    "omniscience_accuracy": 76,
+    "omniscience_not_made_up": 69,
+    "hle_diamond": 76,
+    "aa_index": 65
+   },
+   "GPT-6.3 Astra": {
+    "gdp_pdf": 48,
+    "terminal_bench": 66,
+    "terminal_bench_science": 83,
+    "omniscience_accuracy": 65,
+    "omniscience_not_made_up": 36,
+    "hle_diamond": 74,
+    "aa_index": 61
+   }
+  },
+  "sources": [
+   "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+   "https://emergent.sh/learn/claude-opus-5-6-vs-gpt-6-3-astra"
+  ]
+ },
+ "early": {
+  "easy": {
+   "name": "ARC-AGI-1, easier set",
+   "asks": "Find the hidden rule of a small grid puzzle from a few examples",
+   "frontier": null
+  },
+  "arc1": {
+   "name": "ARC-AGI-1",
+   "asks": "Find the hidden rule of a small grid puzzle from a few examples",
+   "frontier": 98.5
+  },
+  "arc2": {
+   "name": "ARC-AGI-2",
+   "asks": "The same, with harder rules",
+   "frontier": 95.8,
+   "people": 98.0
+  },
+  "source": "https://arcprize.org/leaderboard",
+  "note": "Published figures are on the organiser's semi-private puzzles with two tries. EIC sits public puzzles with one try, and gets them as numbers through an adapter written by the engineer."
+ }
+}
