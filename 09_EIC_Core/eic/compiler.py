@@ -960,8 +960,9 @@ class _Futures:
     def harms(self, many, first, last):
         key = tuple(map(self._same, many)), first, last
         if key not in self.played:
-            self.played[key] = self._harms(many, first, last)
-        return self.played[key]
+            self.played[key] = tuple(self._harms(many, first, last))
+        # Callers append the no-repair endpoint. Keep that local to each forecast.
+        return list(self.played[key])
 
     def _harms(self, many, first, last):
         k, now = len(many), self.case.now

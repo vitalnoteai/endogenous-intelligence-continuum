@@ -159,6 +159,36 @@ def test_a_repair_is_forecast_to_help_only_the_cause_it_mends():
     assert harm(beta, Plan("act", "support", {}, "", False, {})) < harm(beta, None)
 
 
+def test_forecast_cache_is_private(monkeypatch):
+    """A planner can extend one delay curve without changing later forecasts."""
+    e = case("unit-repair", cause="alpha")
+    model = next(m for m in compiled(e, 24) if m.cause == "alpha")
+    mend = Plan("act", "mend", dict(site="alpha"), "", False, {})
+    simulate = compiler._Futures._harms
+    calls = []
+
+    def counted(self, many, first, last):
+        calls.append((first, last))
+        return simulate(self, many, first, last)
+
+    monkeypatch.setattr(compiler._Futures, "_harms", counted)
+
+    def curve(ticks):
+        return model.delayed(e.readings[:24], mend, [0, 1, 3], ticks)
+
+    first = curve(12)
+    expected = first.copy()
+    assert len(expected) == 3
+    first.append(50.0)  # The planner appends the no-repair endpoint.
+    second = curve(12)
+    assert second == expected
+    second[0] = -1.0
+    assert curve(12) == expected
+    assert len(calls) == 1
+    assert len(curve(13)) == 3
+    assert len(calls) == 2
+
+
 def test_a_changed_system_is_noticed_and_rebuilt_and_a_steady_one_is_not():
     e = case("unit-change", cause="none")
     moved = [s for s, r in e.key["roles"].items() if r]
