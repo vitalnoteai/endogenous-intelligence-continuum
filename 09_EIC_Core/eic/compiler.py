@@ -1,0 +1,990 @@
+"""Box 3 of the flow map, the Compiler (stage 2): roles and BCSO links in, working models that predict out.
+
+  pull the links between the roles        equations()
+  turn each link into an equation         LAWS, _pass()
+  track pool, capacity and reserve        simulate(), by eic/reserve.py
+  fit the numbers, with a range of error  _Case (this case), _Learned (practice cases)
+  several fit equally well: keep them     one Model per cause, odds spread over them
+  the system itself has changed: rebuild  _Case._settle()
+
+What a relation says about its two ends comes from its type alone, never from a class.
+Four classes are named, because the reserve rule itself is written in them: pool,
+capacity, reserve and demand. Everything else a signal can do is read off the links.
+
+Input faults: a missing reading is skipped; a signal with under three readings, or no
+role, gets no equation and only a "stays near where it is, and may wander" forecast; a constant signal is
+never trusted beyond FLOOR; no practice leaves wide priors and tests that prove nothing yet.
+"""
+from collections import defaultdict
+from dataclasses import dataclass, field
+from functools import lru_cache
+import json
+import math
+
+import numpy as np
+from scipy.special import log_ndtr, logsumexp, ndtri_exp, stdtr
+from scipy.stats import chi2, qmc
+
+from . import reserve as rules
+from .contracts import Forecast
+
+NONE, UNKNOWN = "none", "unknown cause"
+POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
+# Each term of the reserve rule as (what is tracked, direction). The tracked amounts are zero at rest and
+# grow with trouble: `drawn` reserve called on, `emptied` pool lost, `demand` above normal.
+ANCHORS = {RESERVE: ("drawn", -1), POOL: ("emptied", -1), CAPACITY: ("emptied", -1), DEMAND: ("demand", 1)}
+
+REACH = 4              # links followed from a role to the reserve rule: BCSO needs 4 to tie performance to shortfall
+BANK = 512             # settings of the hidden numbers tried per kind of disturbance; a power of two for Sobol
+FLOOR = 0.002          # no signal is believed to better than 0.2% of its size, so a stuck one cannot look certain
+TOP_SURE = 0.98        # no role is held as certain, so a signal can always turn out not to follow its equation
+BORROW = (2.0, 10.0, 1000.0)     # cases it takes before a cause's own numbers outweigh all causes pooled; tried in turn
+NOISE_BORROW = 10.0    # readings' worth of trust in practice when judging this case's noise
+KEEP = 48              # settings carried into a case, best first by practice; unpractised, an evenly spread subset
+DRAWS = 200            # sampled futures per forecast; the 5% and 95% ends then rest on 10 draws each
+RANGE = (5, 50, 95)
+WANDER = np.array([0.0, 0.1, 0.3, 1.0, 3.0])     # drift per tick, in units of noise, for a signal with no equation
+FIRST_ERROR = 0.05     # how far an equation may miss, in resting sizes, until practice has measured it
+DELAY_CASES, LATEST = 16, 5      # practice cases used to learn how many ticks an onset takes to show, and the most tried
+TRUST_CASES = 24       # held-out practice cases replayed to set trust in the evidence; more changes little
+TEMPERS = (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.08)
+CHANGE_P = 1e-4        # misfit this unlikely by chance raises "has the system itself changed?"
+CHANGE_GAIN = 12.0     # and a break must then explain the readings e^12 times better, since many places are tried
+
+
+# --- links to equations ------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Law:
+    """What one relation type says. `read` turns what is known at one end into what follows at the other."""
+    says: str
+    delay: str          # "mobilises" (first-order lag, rate fitted) or "at once"
+    unit: str
+
+
+LAWS = {
+    **dict.fromkeys(("BCSOR:015", "BCSOR:016", "BCSOR:023"), Law("drains", "mobilises", "share of pool per tick")),
+    "BCSOR:017": Law("fills", "mobilises", "share of pool per tick"),
+    "BCSOR:018": Law("limits", "at once", "share of need"),
+    "BCSOR:021": Law("covers", "at once", "share of need"),
+    **dict.fromkeys(("BCSOR:022", "BCSOR:024", "BCSOR:025"), Law("adds", "at once", "signal units per share")),
+    "BCSOR:111": Law("subtracts", "at once", "signal units per share"),
+    "BCSOR:009": Law("holds", "at once", "signal units per share of need")}
+LAWS |= dict.fromkeys(("BCSOR:027", "BCSOR:064"), Law("varies with", "at once", "signal units per share"))
+
+
+def _pass(says, forward, shape, sign):
+    """Carry (shape, direction) across one link. Forward: the source is known. Direction 0: BCSO leaves it unstated."""
+    if says in ("drains", "fills"):
+        flow = "spent" if shape == "drawn" else shape
+        return flow, sign if says == "fills" else -sign
+    if says == "limits":                 # a ceiling bites only once it is reached, and says nothing about itself
+        return None if forward else ("lack" if shape != "demand" else shape, sign)
+    if says == "covers":                 # what the cover can no longer reach is what shows
+        if forward:
+            return ("lack", sign) if shape == "spent" else (shape, -sign)
+        return shape, sign
+    if says == "adds":
+        return (shape, sign) if forward else None
+    if says == "subtracts":
+        return (shape, -sign) if forward else None
+    if says == "holds":                  # held at target until what holds it runs out; which way it then goes is unstated
+        return None if forward else ("lack" if shape != "demand" else shape, 0)
+    return (shape, 0) if says == "varies with" and not (forward and shape == "drawn") else None
+
+
+@dataclass(frozen=True)
+class Equation:
+    """signal = base + direction * gain * shape, the gain never below zero. `path` is the links it stands on."""
+    shape: str
+    sign: int
+    prior: float
+    path: tuple
+    delay: str
+    unit: str
+
+
+@lru_cache(maxsize=4096)
+def _equations(links, role):
+    near = _neighbours(links)
+    found = {}
+
+    def walk(at, shape, sign, path, seen):
+        if at == role:
+            for s in ((sign,) if sign else (1, -1)):
+                old = found.get((shape, s))
+                if old is None or len(path) < len(old):
+                    found[shape, s] = path
+            return
+        if len(path) < REACH:
+            for link, forward in near.get(at, ()):
+                there = link.target if forward else link.source
+                if there not in seen:
+                    passed = _pass(LAWS[link.relation].says, forward, shape, sign)
+                    if passed:
+                        walk(there, *passed, path + (link,), seen | {there})
+
+    for anchor, (shape, sign) in ANCHORS.items():
+        walk(anchor, shape, sign, (), {anchor} | (ANCHORS.keys() - {role}))
+    total = sum(0.5 ** len(p) for p in found.values())          # each further link halves the prior weight
+    return tuple(Equation(shape, sign, 0.5 ** len(path) / total, path,
+                          "mobilises" if any(LAWS[k.relation].delay == "mobilises" for k in path) else "at once",
+                          LAWS[path[-1].relation].unit if path else "share")
+                 for (shape, sign), path in sorted(found.items()))
+
+
+@lru_cache(maxsize=8)
+def _neighbours(links):
+    near = defaultdict(list)
+    for link in links:
+        if link.relation in LAWS:
+            near[link.source].append((link, True))
+            near[link.target].append((link, False))
+    return dict(near)
+
+
+def equations(ontology, role):
+    """Every distinct equation the links allow between one role and the reserve rule, shortest path first in weight."""
+    return _equations(ontology.links, role) if role else ()
+
+
+# --- pool, capacity and reserve ----------------------------------------------------------------------
+def _spread():
+    """Evenly spread points for the hidden numbers. Rows 0..BANK-1 are ongoing losses, the rest changes of demand."""
+    return qmc.Sobol(7, seed=0).random(2 * BANK).T
+
+
+def _bank(u, ticks):
+    between = lambda x, low, high: np.exp(np.log(low) + x * np.log(high / low))
+    drain = np.arange(2 * BANK) < BANK
+    return dict(
+        drain=drain,
+        # A loss that matters empties the pool in between 3 ticks and 3 case lengths.
+        loss=np.where(drain, 1 / between(u[0], 3, 3 * max(ticks, 2)), 0.0),
+        most=between(u[1], 1.1, 6.0),                  # capacity at rest, in units of normal demand
+        lag=between(u[2], 0.1, 1.0),                   # share of the way effort moves toward its goal in a tick
+        use=between(u[3], 1e-4, 0.1),                  # share of the pool used per tick at rest, matched by refill
+        step=np.where(drain, 0.0, between(u[4], 0.1, 1.0)),
+        lasts=np.where(drain, np.inf, between(u[5], 3, 2 * max(ticks, 2))),
+        added=u[6] * 0.5)                              # what a move never practised may add to the pool
+
+
+def _capacity(pool_supports, can_deliver):
+    return np.minimum(pool_supports, can_deliver)      # rules.capacity, over arrays
+
+
+def simulate(theta, start, stop, added, ticks, state=None, begin=0):
+    """Pool, capacity, demand and reserve for many settings at once, as the shapes equations use: shape -> [n, tick].
+
+    Runs from tick `begin` through `ticks`, from rest or from an earlier (pool, effort). Returns the shapes and the last state.
+    """
+    n = len(start)
+    pool, effort = state or (np.ones(n), np.ones(n))
+    out = {k: np.empty((n, ticks + 1 - begin)) for k in ("drawn", "emptied", "demand", "spent", "lack")}
+    until = np.minimum(stop, start + theta["lasts"])
+    use, loss, most, lag, step = (theta[k] for k in ("use", "loss", "most", "lag", "step"))
+    for i, t in enumerate(range(begin, ticks + 1)):
+        active = (start <= t) & (t < until)
+        demand = 1 + step * active
+        refill = use + added[t] if t in added else use
+        pool = np.clip(rules.next_pool(pool, refill=refill, use=use * effort, loss=loss * active), 0, 1)
+        capacity = _capacity(most * pool, most)
+        effort = effort + lag * (np.minimum(most, demand / np.maximum(pool, 1e-9)) - effort)
+        out["drawn"][:, i] = (most - 1 - rules.reserve(capacity=capacity, demand=demand)) / most
+        out["emptied"][:, i] = 1 - pool
+        out["demand"][:, i] = demand - 1
+        out["spent"][:, i] = effort - 1
+        out["lack"][:, i] = np.maximum(0.0, 1 - effort * pool / demand)
+    return out, (pool, effort)
+
+
+# --- one signal ---------------------------------------------------------------------------------------
+class _Signal:
+    """One signal's readings in units of its own resting size, with its noise."""
+
+    def __init__(self, ticks, values, noise=None, error=0.0):
+        known = [(t, float(v)) for t, v in zip(ticks, values)
+                 if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)]
+        self.usable = len(known) >= 3
+        if not self.usable:
+            return
+        self.t = np.array([t for t, _ in known])
+        y = np.array([v for _, v in known])
+        self.unit = max(abs(np.median(y[:5])), 0.1 * np.max(np.abs(y))) or 1.0
+        self.centre = np.median(y)
+        self.y = (y - self.centre) / self.unit
+        size = np.maximum(np.abs([np.median(y[max(0, i - 2):i + 3]) for i in range(len(y))]) / self.unit, 0.1)
+        steps = np.diff(y / self.unit) / size[1:]
+        self.own = (np.median(np.abs(steps)) / 0.6745) ** 2 / 2      # robust variance of one reading
+        ours = self.own if noise is None else (NOISE_BORROW * noise + len(steps) * self.own) / (NOISE_BORROW + len(steps))
+        self.relative = max(math.sqrt(ours), FLOOR)
+        self.reading = self.relative * size
+        self.floor = np.mean(self.reading ** 2)
+        self.set_error(error)
+
+    def set_error(self, error):
+        self.error = error
+        self.sd = np.sqrt(self.reading ** 2 + error)
+
+    def window(self, keep):
+        w = np.where(keep(self.t), 1 / self.sd ** 2, 0.0)
+        return w, -0.5 * np.sum(w * self.y ** 2) + 0.5 * np.sum(np.log(w[w > 0] / (2 * np.pi)))
+
+    def fit(self, z, sign, gain, keep):
+        """Bayes for base and gain at once: log evidence, mean and spread of both. z is [n, tick]."""
+        w, constant = self.window(keep)
+        mu, sd = gain
+        z = z[:, self.t]
+        a, c, d = 1 + w.sum(), z @ w, (z * z) @ w + 1 / sd ** 2
+        p, q = np.sum(w * self.y), z @ (w * self.y) + sign * mu / sd ** 2
+        det = a * d - c * c
+        slope, base = (a * q - c * p) / det, (d * p - c * q) / det
+        spread = np.sqrt(a / det)
+        evidence = (constant - 0.5 * np.log(det) - math.log(sd) + 0.5 * (p * base + q * slope) - 0.5 * (mu / sd) ** 2
+                    + log_ndtr(sign * slope / spread) - log_ndtr(mu / sd))
+        return evidence, base, slope, spread, c / a, 1 / a
+
+    def wander(self, keep):
+        """No equation: a level that drifts. Log evidence, last level and its variance, for each drift tried."""
+        drift = (WANDER * np.median(self.sd)) ** 2
+        level, var, total, last = np.zeros(len(WANDER)), np.ones(len(WANDER)), np.zeros(len(WANDER)), None
+        for t, y, sd, use in zip(self.t, self.y, self.sd, keep(self.t)):
+            if not use:
+                continue
+            var = var + (drift * (t - last) if last is not None else 0)
+            last, s = t, var + sd ** 2
+            total -= 0.5 * ((y - level) ** 2 / s + np.log(2 * np.pi * s))
+            level, var = level + var / s * (y - level), var * sd ** 2 / s
+        return total - math.log(len(WANDER)), level, var, drift
+
+
+# --- what practice teaches ----------------------------------------------------------------------------
+def _repairs(brief):
+    """Every act the brief offers, with each way to fill in its options."""
+    for move, m in sorted(brief.get("moves", {}).items()):
+        if m.get("kind") == "act":
+            ways = [{}]
+            for option, values in sorted(m.get("options", {}).items()):
+                ways = [dict(w, **{option: v}) for w in ways for v in values]
+            yield from (dict(move=move, arguments=w) for w in ways)
+
+
+def _name(repair):
+    return ":".join([repair["move"], *(str(v) for _, v in sorted(repair["arguments"].items()))])
+
+
+def _known_repair(key, brief):
+    """The practice key's repair as a full move, or None if there is none or it cannot be filled in."""
+    if not key.get("repair"):
+        return None
+    ways = [r for r in _repairs(brief) if r["move"] == key["repair"]]
+    given = key.get("arguments")
+    fits = [r for r in ways if (r["arguments"] == given if given is not None
+                                else not r["arguments"] or key["cause"] in r["arguments"].values())]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _finished(readings):
+    return [(r.tick, x) for r in readings for x in r.results if isinstance(x, dict) and x.get("done") is not False]
+
+
+def _under_way(brief, readings):
+    """The move asked for and not finished yet, with the tick it is due."""
+    for r in reversed(readings):
+        if r.asked and r.asked.get("status") == "started":
+            move, now = brief["moves"].get(r.asked["move"]), readings[-1].tick
+            return [(r.tick + move["ticks"], r.asked)] if move and r.tick + move["ticks"] > now else []
+    return []
+
+
+class _Learned:
+    """Everything taken from practice. With no practice every number keeps its wide starting range."""
+
+    def __init__(self, ontology, brief, practice):
+        self.ontology, self.brief = ontology, brief
+        self.ticks = int(brief["ticks"])
+        self.points = _spread()
+        self.bank = _bank(self.points, self.ticks)
+        keyed = [e for e in practice if e.key and e.key.get("cause")]
+        self.repairs, counts = {}, defaultdict(int)
+        for e in keyed:
+            cause = e.key["cause"]
+            counts[cause] += 1
+            self.repairs[cause] = self.repairs.get(cause) or _known_repair(e.key, e.brief)
+        offered = list(_repairs(brief))
+        for cause, repair in self.repairs.items():
+            if repair not in offered:
+                self.repairs[cause] = None                       # not on offer in this case
+        unseen = [r for r in offered if r not in self.repairs.values()]
+        self.repairs = {NONE: None, **self.repairs, **{_name(r): r for r in unseen}}
+        # Good and Turing: causes seen once show how often the next case brings one never seen.
+        fresh = (sum(n == 1 for n in counts.values()) + 1) / (len(keyed) + 1)
+        blank = [c for c in self.repairs if not counts[c]] + [UNKNOWN]
+        self.prior = {c: (1 - fresh) * n / max(len(keyed), 1) for c, n in counts.items()}
+        self.prior.update({c: self.prior.get(c, 0) + fresh / len(blank) for c in blank})
+
+        drain = self.bank["drain"]
+        self.kind = {c: True for c in self.repairs if c != NONE}        # True: an ongoing loss. False: more demand.
+        flat = np.where(drain, 1.0, 0.0) / BANK
+        self.settings = {c: flat for c in self.kind}
+        self.noise, self.error, self.gains, self.shares, self.temper = {}, {}, {}, {}, 1.0
+        self.late, self.added = {True: 1, False: 1}, {}      # by kind: ticks before an onset shows
+        self.starts = np.ones(self.ticks + 1) / (self.ticks + 1)
+        self.tests = _Tests(self, keyed)
+        if keyed:
+            onsets = np.array([e.key["onset"] for e in keyed if e.key.get("onset") is not None and e.key["cause"] != NONE])
+            if len(onsets):
+                t = np.arange(self.ticks + 1)
+                width = max(1.0, 1.06 * onsets.std() * len(onsets) ** -0.2)        # Silverman's rule
+                bumps = np.exp(-0.5 * ((t[:, None] - onsets) / width) ** 2)
+                self.starts = (bumps / bumps.sum(0)).sum(1) + self.starts
+                self.starts /= self.starts.sum()
+            self._study([e for e in keyed if e.key.get("roles") and len(e.readings) >= 3
+                         and (e.key["cause"] == NONE or e.key.get("onset") is not None)])
+
+    def repair_of(self, cause):
+        return self.repairs.get(cause)
+
+    def gain(self, cause, role, form):
+        for key in ((cause, role, form), (None, role, form)):
+            if key in self.gains:
+                return self.gains[key]
+        return 0.0, 1.0
+
+    def share(self, role, e):
+        return self.shares.get((role, e.shape, e.sign), e.prior)
+
+    def effects(self, theta, cause, acts):
+        """When a finished or planned act shows: the tick the loss stops, and what is added to the pool."""
+        stop, added, repair = np.inf, {}, self.repair_of(cause)
+        lag = max(self.late[True] - 1, 0)            # onset is the last sound tick; an act counts in the tick it ends
+        for tick, x in acts:
+            move, shows = x.get("move"), tick + lag
+            if self.brief["moves"].get(move, {}).get("kind") != "act":
+                continue
+            if repair and move == repair["move"] and dict(x.get("arguments") or {}) == repair["arguments"]:
+                stop = min(stop, shows)
+            else:
+                added[shows] = added.get(shows, 0) + self.added.get(move, theta["added"])
+        return stop, added
+
+    def _study(self, episodes):
+        if not episodes:
+            return
+        cases = []
+        noise = defaultdict(list)
+        for e in episodes:
+            seen = [r.tick for r in e.readings]
+            for s, role in e.key["roles"].items():
+                signal = _Signal(seen, [r.signals.get(s) for r in e.readings])
+                if signal.usable:
+                    noise[role].append(signal.own)
+        self.noise = {role: float(np.median(v)) for role, v in noise.items()}
+        for e in episodes:
+            seen = [r.tick for r in e.readings]
+            signals = [(role, _Signal(seen, [r.signals.get(s) for r in e.readings], self.noise.get(role), FIRST_ERROR ** 2))
+                       for s, role in sorted(e.key["roles"].items()) if role]
+            cases.append((e, [(role, s) for role, s in signals if s.usable], _finished(e.readings)))
+        moved = [c for c in cases if c[0].key["cause"] != NONE]
+        if not moved:
+            return
+        # Which kind of disturbance a cause with no repair is, and how late an onset shows, are read from evidence.
+        for cause in {c[0].key["cause"] for c in moved}:
+            if self.repair_of(cause) is None and not any(e.key.get("repair") for e, *_ in moved if e.key["cause"] == cause):
+                own = [c for c in moved if c[0].key["cause"] == cause]
+                total = {k: sum(logsumexp(self._explain(c, k)[0]) for c in own) for k in (True, False)}
+                self.kind[cause] = total[True] >= total[False]
+        for last in (False, True):            # expectation, then maximisation; the second time with a finer bank
+            self._study_delay(moved)
+            self._study_moves(moved)
+            stats = [self._read_case(c) for c in moved]
+            self._set_numbers(stats, BORROW[1])
+            for _, signals, _ in cases:
+                for role, signal in signals:
+                    signal.set_error(self.error.get(role, 0.0))
+            if not last:
+                self._refine(stats)
+        self._study_trust(cases, stats)
+
+    def _explain(self, case, kind):
+        """How well each setting of the hidden numbers explains one practice case whose cause and onset are known."""
+        e, signals, acts = case
+        cause = e.key["cause"]
+        rows = np.flatnonzero(self.bank["drain"] == kind)
+        theta = {k: v[rows] for k, v in self.bank.items()}
+        stop, added = self.effects(theta, cause, acts)
+        start = np.full(len(rows), float(e.key["onset"] + self.late[kind]))
+        z = simulate(theta, start, np.where(stop > start, stop, np.inf), added, max(r.tick for r in e.readings))[0]
+        total, detail = np.zeros(len(rows)), []
+        everything = lambda t: np.ones(len(t), bool)
+        for role, signal in signals:
+            forms = equations(self.ontology, role)
+            if not forms:
+                continue
+            fits = [signal.fit(z[f.shape], f.sign, self.gain(cause, role, (f.shape, f.sign)), everything) for f in forms]
+            logs = np.array([np.log(self.share(role, f)) + fit[0] for f, fit in zip(forms, fits)])
+            total += logsumexp(logs, axis=0)
+            detail.append((role, signal, forms, fits, logs, z))
+        return total, rows, detail
+
+    def _study_delay(self, moved):
+        for kind in (True, False):
+            own, score = [c for c in moved if self.kind[c[0].key["cause"]] == kind][:DELAY_CASES], {}
+            for self.late[kind] in range(LATEST + 1):
+                score[self.late[kind]] = sum(logsumexp(self._explain(c, kind)[0]) for c in own)
+            self.late[kind] = max(score, key=score.get) if own else 1
+
+    def _study_moves(self, moved):
+        """What each act adds to the pool when it is not the repair."""
+        for move in sorted({x["move"] for _, _, acts in moved for _, x in acts}):
+            if self.brief["moves"].get(move, {}).get("kind") != "act":
+                continue
+            with_it = [c for c in moved if any(x["move"] == move and self.repair_of(c[0].key["cause"]) !=
+                                               dict(move=move, arguments=dict(x.get("arguments") or {})) for _, x in c[2])]
+            if with_it:
+                score = {}
+                for amount in (0.0, 0.05, 0.1, 0.2, 0.3, 0.5):
+                    self.added[move] = amount
+                    score[amount] = sum(logsumexp(self._explain(c, self.kind[c[0].key["cause"]])[0]) for c in with_it)
+                self.added[move] = max(score, key=score.get)
+
+    def _read_case(self, case):
+        """One practice case's say on the hidden numbers, the gains and which equation held."""
+        cause = case[0].key["cause"]
+        total, rows, detail = self._explain(case, self.kind[cause])
+        total = total + np.log(np.maximum(self.settings[cause][rows], 1e-12))
+        w = np.exp(total - logsumexp(total))
+        best, sums, excess = np.argmax(w), [], []
+        for role, signal, forms, fits, logs, z in detail:
+            duty = np.exp(logs - logsumexp(logs, axis=0)) * w
+            for f, fit, r in zip(forms, fits, duty):
+                size = np.maximum(f.sign * fit[2], 0)
+                sums.append(((role, (f.shape, f.sign)), np.array([r.sum(), r @ size, r @ (size ** 2 + fit[3] ** 2)])))
+            f, fit = max(zip(forms, fits), key=lambda pair: pair[1][0][best])
+            miss = signal.y - fit[1][best] - fit[2][best] * z[f.shape][best, signal.t]
+            excess.append((role, np.mean(miss ** 2) - signal.floor))
+        return cause, rows, w, sums, excess
+
+    def _refine(self, stats):
+        """Move half of the bank to where practice cases put the hidden numbers. The other half stays spread out."""
+        rng = np.random.default_rng(0)
+        for kind in (True, False):
+            weight = np.zeros(2 * BANK)
+            for cause, rows, w, *_ in stats:
+                if self.kind[cause] == kind:
+                    weight[rows] += w
+            if not weight.sum():
+                continue
+            weight /= weight.sum()
+            half = np.flatnonzero(self.bank["drain"] == kind)[BANK // 2:]
+            width = np.sqrt(np.cov(self.points, aweights=weight, ddof=0).diagonal()) * (BANK / 2) ** (-1 / 11)      # Silverman, 7 numbers
+            picks = self.points[:, rng.choice(2 * BANK, len(half), p=weight)]
+            self.points[:, half] = np.clip(picks + width[:, None] * rng.standard_normal(picks.shape), 0, 1)
+        self.bank = _bank(self.points, self.ticks)
+        self.settings = {c: np.where(self.bank["drain"] == k, 1.0, 0.0) / BANK for c, k in self.kind.items()}
+
+    def _set_numbers(self, stats, borrow):
+        weights = {c: np.zeros(2 * BANK) for c in self.kind}
+        sums, excess = defaultdict(lambda: np.zeros(3)), defaultdict(list)
+        for cause, rows, w, parts, misses in stats:
+            weights[cause][rows] += w
+            for (role, form), row in parts:
+                sums[cause, role, form] += row
+                sums[None, role, form] += row
+            for role, miss in misses:
+                excess[role].append(miss)
+        flat = {k: np.where(self.bank["drain"] == k, 1.0, 0.0) / BANK for k in (True, False)}
+        pooled = {k: flat[k] + sum((weights[c] for c in weights if self.kind[c] == k), np.zeros(2 * BANK)) for k in flat}
+        pooled = {k: v / v.sum() for k, v in pooled.items()}
+        self.settings = {c: (weights[c] + borrow * pooled[self.kind[c]]) / (weights[c].sum() + borrow) for c in weights}
+        # Pooled gains lean on the starting range (0, 1); a cause's own gains lean on the pooled ones.
+        self.gains = {}
+        for (cause, role, form), (n, m, s) in sorted(sums.items(), key=lambda kv: kv[0][0] is not None):
+            mu0, sd0 = (0.0, 1.0) if cause is None else self.gains[None, role, form]
+            lean = 1.0 if cause is None else borrow
+            mu = (m + lean * mu0) / (n + lean)
+            spread = math.sqrt(max((s + lean * (sd0 ** 2 + mu0 ** 2)) / (n + lean) - mu ** 2, 0))
+            self.gains[cause, role, form] = float(mu), max(spread, 0.05)
+        self.shares = {}
+        for role in {r for _, r, _ in sums}:
+            forms = equations(self.ontology, role)
+            n = np.array([sums[None, role, (f.shape, f.sign)][0] + f.prior for f in forms])
+            self.shares.update({(role, f.shape, f.sign): float(v) for f, v in zip(forms, n / n.sum())})
+        self.error = {role: max(0.0, float(np.mean(v))) for role, v in excess.items()}      # what equations miss beyond noise
+
+    def _study_trust(self, cases, stats):
+        """How far causes differ, and how far to trust the evidence: the pair giving held-out practice cases the best odds."""
+        ours = {id(c): i for i, c in enumerate([c for c in cases if c[0].key["cause"] != NONE])}
+        score = np.zeros((len(BORROW), len(TEMPERS)))
+        for half in (0, 1):
+            for b, borrow in enumerate(BORROW):
+                self._set_numbers([x for i, x in enumerate(stats) if i % 2 != half], borrow)
+                for c in [c for i, c in enumerate(cases) if ours.get(id(c), i) % 2 == half][:TRUST_CASES // 2]:
+                    score[b] += self._score(c[0])
+        b, t = np.unravel_index(np.argmax(score), score.shape)
+        self._set_numbers(stats, BORROW[b])
+        self.temper = TEMPERS[t]
+
+    def _score(self, e):
+        roles = {s: ((role, TOP_SURE),) if role else () for s, role in e.key["roles"].items()}
+        cause, score = e.key["cause"], np.zeros(len(TEMPERS))
+        onset = e.key["onset"] if cause != NONE else len(e.readings) // 4
+        for later in (5, 15):
+            shown = e.readings[:onset + later]
+            if len(shown) >= 5 and (e.key.get("repaired_at") or math.inf) > shown[-1].tick:
+                case = _Case(self, roles, shown, settle=False)
+                score += [math.log(max(case.weigh(power).get(cause, 0.0), 1e-9)) for power in TEMPERS]
+        return score
+
+
+class _Tests:
+    """How often each test says what, by what was wrong at the time. Learned from practice only."""
+
+    def __init__(self, learned, episodes):
+        self.repairs, self.told = learned.repairs, {}
+        self.named = {str(v): c for c, r in learned.repairs.items() if r for v in r["arguments"].values()}
+        self.named.update({c: c for c in learned.repairs if c != NONE})
+        tests = {m for m, row in learned.brief["moves"].items() if row.get("kind") == "test"}
+        self.seen = defaultdict(lambda: defaultdict(list))        # (move, what it reports) -> what was wrong -> values
+        for e in episodes:
+            key, over = e.key, e.key.get("repaired_at") or math.inf
+            for tick, x in _finished(e.readings):
+                if x.get("move") in tests:
+                    wrong = key["cause"] if key["cause"] != NONE and key.get("onset") is not None \
+                        and key["onset"] < tick <= over else NONE
+                    for item, value in self.items(x):
+                        self.seen[x["move"], item][wrong].append(value)
+
+    @staticmethod
+    def items(result):
+        return [(k, v) for k, v in sorted(result.items()) if k not in ("move", "arguments", "done")
+                and (v is None or isinstance(v, (str, bool)) or isinstance(v, (int, float)) and math.isfinite(v))]
+
+    @staticmethod
+    def numeric(groups):
+        values = [v for g in groups.values() for v in g if v is not None]
+        return bool(values) and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in values)
+
+    def _word(self, value, wrong):
+        """A report that names a cause is read as "this one" or "another", so accuracy is shared between causes."""
+        if isinstance(value, str) and value in self.named:
+            return "this" if self.named[value] == wrong else "another"
+        return value
+
+    def chance(self, move, item, value, wrong, before=()):
+        """Chance (or density) of this report if `wrong` is what is wrong. None: nothing learned, so no evidence.
+
+        `before` holds this case's earlier reports in the same state. They count as practice for the next one, because
+        a test whose accuracy is itself in doubt proves less each time it is repeated.
+        """
+        key = (move, item, value, type(value), wrong, before)
+        if key not in self.told:
+            self.told[key] = self._chance(move, item, value, wrong, before)
+        return self.told[key]
+
+    def _chance(self, move, item, value, wrong, before):
+        groups = self.seen.get((move, item))
+        if not groups:
+            return None
+        if self.numeric(groups):
+            return None if value is None or isinstance(value, (str, bool)) else self._density(groups, float(value), wrong, before)
+        word = self._word(value, wrong)
+        others = max(sum(self.named.get(n) != wrong for n in {n for r in self.repairs.values() if r
+                                                              for n in map(str, r["arguments"].values())}), 1)
+        words = {cause: [self._word(v, cause) for v in g] for cause, g in groups.items()}
+        kin = [w for cause, g in words.items() if (cause == NONE) == (wrong == NONE) for w in g]
+        kinds = {w for g in words.values() for w in g} | {word}
+        broad = (kin.count(word) + 1 / len(kinds)) / (len(kin) + 1)
+        own = words.get(wrong, []) + [self._word(v, wrong) for v in before]
+        return (own.count(word) + broad) / (len(own) + 1) / (others if word == "another" else 1)
+
+    @staticmethod
+    def _spread(groups, wrong, before=()):
+        """Student's t for a number a test reports: a cause's own values, leaning one case's worth on all values."""
+        every = np.array([v for g in groups.values() for v in g if v is not None], float)
+        own = np.array([v for v in (*groups.get(wrong, ()), *before) if v is not None], float)
+        broad = max(every.var(), (FLOOR * max(np.abs(every).max(), 1.0)) ** 2)
+        n = len(own)
+        middle = (own.sum() + every.mean()) / (n + 1)
+        square = broad + (((own - own.mean()) ** 2).sum() + n / (n + 1) * (own.mean() - every.mean()) ** 2 if n else 0.0)
+        freedom = 1 + n
+        return middle, math.sqrt(square / freedom * (n + 2) / (n + 1)), freedom
+
+    def _density(self, groups, value, wrong, before):
+        middle, scale, v = self._spread(groups, wrong, before)
+        z = (value - middle) / scale
+        return math.exp(math.lgamma((v + 1) / 2) - math.lgamma(v / 2) - (v + 1) / 2 * math.log1p(z * z / v)) \
+            / (scale * math.sqrt(v * math.pi))
+
+    def outcomes(self, move, wrong):
+        """Every report a test has given in practice, with its chance if `wrong` is what is wrong. {} if not learned."""
+        out = {}
+        for (m, item), groups in sorted(self.seen.items()):
+            if m != move:
+                continue
+            values = [v for g in groups.values() for v in g if v is not None]
+            if self.numeric(groups):
+                cuts = sorted(set(np.quantile(values, (1 / 3, 2 / 3))))
+                middle, scale, v = self._spread(groups, wrong)
+                below = [0.0, *(float(stdtr(v, (c - middle) / scale)) for c in cuts), 1.0]
+                rows = {f"part {i + 1} of {len(cuts) + 1}": b - a for i, (a, b) in enumerate(zip(below, below[1:]))}
+            else:
+                possible = sorted({v for g in groups.values() for v in g}, key=str)
+                rows = {v if isinstance(v, str) else json.dumps(v): self.chance(move, item, v, wrong) for v in possible}
+            total = sum(rows.values())
+            out[item] = {k: v / total for k, v in rows.items()}
+        return out
+
+
+# --- this case ------------------------------------------------------------------------------------------
+@dataclass
+class _Part:
+    """Weighted settings that share one cause: what is wrong, since when, until when."""
+    cause: str
+    theta: dict
+    start: np.ndarray
+    stop: np.ndarray
+    log: np.ndarray
+
+
+class _Case:
+    def __init__(self, learned, roles, readings, settle=True, rebuild=False):
+        self.learned, self.roles, self.readings = learned, roles, readings
+        self.futures = {}
+        self.now = readings[-1].tick if readings else 0
+        self.acts = _finished(readings)
+        ticks = [r.tick for r in readings]
+        self.signals = {}
+        for s in sorted({s for r in readings for s in r.signals}):
+            first = roles.get(s, ())[:1]
+            role = first[0][0] if first else None
+            signal = _Signal(ticks, [r.signals.get(s) for r in readings], learned.noise.get(role), learned.error.get(role, 0.0 if role is None else FIRST_ERROR ** 2))
+            if signal.usable:
+                signal.name, self.signals[s] = s, signal
+        self.since = 0                      # readings before this tick describe a system that is no longer there
+        self.groups = self._groups()
+        self._explain()
+        if settle:
+            self._settle(rebuild)
+        self.odds = self.weigh(learned.temper)
+
+    def _groups(self):
+        """One simulation serves every cause whose loss would have stopped at the same tick."""
+        L = self.learned
+        groups = {}
+        for cause, kind in L.kind.items():
+            stop, _ = L.effects(L.bank, cause, self.acts)
+            others = tuple((t, x["move"]) for t, x in self.acts if L.repair_of(cause) !=
+                           dict(move=x["move"], arguments=dict(x.get("arguments") or {})))
+            groups.setdefault((kind, stop, others), []).append(cause)
+        out = []
+        for (kind, stop, _), causes in groups.items():
+            weight = sum(L.settings[c] for c in causes)
+            rows = np.flatnonzero(L.bank["drain"] == kind)
+            rows = np.sort(rows[np.argsort(-weight[rows], kind="stable")[:KEEP]])
+            starts = np.arange(1, min(self.now + L.late[kind], L.ticks) + 1)
+            row, start = (g.ravel() for g in np.meshgrid(rows, starts, indexing="ij"))
+            if not len(row):
+                continue
+            theta = {k: v[row] for k, v in L.bank.items()}
+            _, added = L.effects(theta, causes[0], self.acts)
+            stops = np.where(stop > start, stop, np.inf)
+            out.append((causes, row, theta, start, stops, simulate(theta, start, stops, added, self.now)[0]))
+        return out
+
+    def forms(self, name, cause):
+        """The equations open to one signal: (weight, equation, gain range). Doubt about the role is shared out."""
+        out = []
+        for role, sure in self.roles.get(name, ()):
+            for e in equations(self.learned.ontology, role):
+                weight = min(sure, TOP_SURE) * self.learned.share(role, e)
+                if weight > 5e-3:
+                    out.append((weight, e, self.learned.gain(cause, role, (e.shape, e.sign))))
+        return out
+
+    def _log(self, keep):
+        """Log evidence of the readings: by group and cause for each setting, at rest, and with no equations at all."""
+        loose = {s: logsumexp(x.wander(keep)[0]) for s, x in self.signals.items()}
+        rest, still = 0.0, np.zeros((1, self.now + 1))
+        flat = {s: float(x.fit(still, 1, (0.0, 1.0), keep)[0][0]) for s, x in self.signals.items()}
+        for s in self.signals:
+            tied = sum(w for w, *_ in self.forms(s, None))
+            rest += np.logaddexp(math.log(max(tied, 1e-12)) + flat[s], math.log(max(1 - tied, 1e-12)) + loose[s])
+        tables = []
+        for causes, _, _, start, _, z in self.groups:
+            table, cache = {}, {}
+            for cause in causes:
+                total = np.zeros(len(start))
+                for s, x in self.signals.items():
+                    forms = self.forms(s, cause)
+                    key = (s, tuple((w, e.shape, e.sign, g) for w, e, g in forms))
+                    if key not in cache:
+                        left = math.log(max(1 - sum(w for w, *_ in forms), 1e-12)) + loose[s]
+                        logs = [math.log(w) + x.fit(z[e.shape], e.sign, g, keep)[0] for w, e, g in forms]
+                        cache[key] = np.logaddexp.reduce(logs + [np.full(len(start), left)])
+                    total += cache[key]
+                table[cause] = total
+            tables.append(table)
+        return tables, rest, sum(loose.values())
+
+    def _explain(self):
+        self.tables, self.rest, self.loose = self._log(lambda t: t >= self.since)
+
+    def _total(self, logs):
+        """Evidence of a stretch of readings under the equations, whatever the cause."""
+        tables, rest, _ = logs
+        best = [np.max(v) for table in tables for v in table.values()]
+        return max([rest, *best])
+
+    def _settle(self, rebuild):
+        """Has the system itself changed? If one break explains the readings far better, start again from it."""
+        if not self.signals or self.now < 10:
+            return
+        if not rebuild and not self._misfit():
+            return
+        whole = self._total((self.tables, self.rest, self.loose))
+        gains = {}
+        for cut in np.unique(np.linspace(4, self.now - 3, 10).astype(int)):
+            gains[int(cut)] = (self._total(self._log(lambda t: t < cut)) + self._total(self._log(lambda t: t >= cut)) - whole)
+        cut = max(gains, key=gains.get)
+        if rebuild or gains[cut] > CHANGE_GAIN * max(1, len(self.signals) / 2):
+            self.since = cut
+            self._explain()
+
+    def _misfit(self):
+        """Are the latest readings beyond what the best equations and the noise allow?"""
+        best = max(((np.max(v), i, c) for i, t in enumerate(self.tables) for c, v in t.items()), default=None)
+        if best is None:
+            return False
+        flat = self.rest >= best[0]
+        causes, _, _, _, _, z = self.groups[best[1]]
+        n = int(np.argmax(self.tables[best[1]][best[2]]))
+        for s, x in self.signals.items():
+            forms = self.forms(s, best[2])
+            if not forms:
+                continue
+            misses = []
+            for w, e, g in forms:
+                shape = np.zeros((1, self.now + 1)) if flat else z[e.shape][n:n + 1]
+                ev, base, slope, *_ = x.fit(shape, e.sign, g, lambda t: t >= self.since)
+                miss = (x.y - base[0] - slope[0] * shape[0, x.t]) / x.sd
+                misses.append((math.log(w) + ev[0], np.sum(miss ** 2)))
+            if chi2.sf(max(misses)[1], len(x.y)) < CHANGE_P / len(self.signals):
+                return True
+        return False
+
+    def weigh(self, power):
+        """Odds of what is wrong now, from practice counts and the signals. Finished tests are left to the Reasoner."""
+        L = self.learned
+        parts = {c: [] for c in L.repairs}
+        starts = np.log(L.starts)
+        quiet = L.prior.get(NONE, 0.0)
+        for (causes, row, theta, start, stop, _), table in zip(self.groups, self.tables):
+            late = L.late[L.kind[causes[0]]]
+            later = L.starts[min(self.now + late, L.ticks) + 1:].sum() + L.starts[0]
+            over = (stop <= self.now + late) | (start + theta["lasts"] <= self.now)
+            for cause in causes:
+                log = math.log(L.prior[cause]) + np.log(np.maximum(L.settings[cause][row], 1e-12)) + starts[start] \
+                    + power * table[cause]
+                quiet += L.prior[cause] * later
+                for state, keep in ((cause, ~over), (NONE, over)):
+                    if keep.any():
+                        parts[state].append(_Part(cause, {k: v[keep] for k, v in theta.items()}, start[keep], stop[keep], log[keep]))
+        never = np.full(1, np.inf)
+        rest = {k: v[:1] for k, v in L.bank.items()}
+        parts[NONE].append(_Part(NONE, rest, never, never, np.array([math.log(quiet) + power * self.rest])))
+        parts[UNKNOWN] = [_Part(UNKNOWN, rest, never, never, np.array([math.log(L.prior[UNKNOWN]) + power * self.loose]))]
+        self.parts = {c: p for c, p in parts.items() if p}
+        logs = {c: logsumexp(np.concatenate([p.log for p in ps])) for c, ps in self.parts.items()}
+        total = logsumexp(list(logs.values()))
+        return {c: float(np.exp(v - total)) for c, v in logs.items()}
+
+    def heard(self, part, acts):
+        """Log chance of every finished test under each setting of one part, given what was wrong when it was run."""
+        tests, late = self.learned.tests, self.learned.late[self.learned.kind.get(part.cause, True)]
+        told = [(tick + late - 1, x["move"], item, value) for tick, x in acts for item, value in tests.items(x)
+                if (x.get("move"), item) in tests.seen]
+        if not told:
+            return np.zeros(len(part.log))
+        shown = np.array([t for t, *_ in told])[:, None]
+        # An unknown cause has an unknown start, so it is taken as present throughout.
+        ill = (part.start <= shown) & (shown < np.minimum(part.stop, part.start + part.theta["lasts"])) \
+            if part.cause != UNKNOWN else np.ones((len(told), 1), bool)
+        states, which = np.unique(ill, axis=1, return_inverse=True)
+        total = np.zeros(states.shape[1])
+        for i, state in enumerate(states.T):
+            before = defaultdict(tuple)
+            for now, (_, move, item, value) in zip(state, told):
+                wrong = part.cause if now else NONE
+                chance = tests.chance(move, item, value, wrong, before[move, item, wrong])
+                if chance is not None:
+                    total[i] += math.log(chance)
+                before[move, item, wrong] += (value,)
+        return np.broadcast_to(total[which.ravel()], part.log.shape)
+
+
+# --- the way out -----------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Model:
+    """One rival account of what is wrong now. `odds` come from practice and the signals, before any test result."""
+    cause: str
+    repair: dict | None
+    odds: float
+    links: tuple
+    equations: dict = field(repr=False)              # signal -> Equations in use
+    rebuilt_at: int | None = None
+    _case: _Case = field(default=None, repr=False, compare=False)
+
+    def _at(self, readings):
+        """The case these readings belong to. Readings that run past the compiled ones are taken as what this model
+        expected: their finished moves count, their signals teach nothing. Compile again to learn from new signals."""
+        case = self._case
+        if readings is None or readings is case.readings:
+            return case
+        same = len(readings) >= len(case.readings) and all(
+            a.tick == b.tick and a.signals == b.signals for a, b in zip(case.readings, readings))
+        return case if same else _Case(case.learned, case.roles, tuple(readings))
+
+    def heard(self, readings=None):
+        """Log chance of every finished test result if this model is right. 0.0 when no accuracy has been learned."""
+        case = self._at(readings)
+        parts = case.parts.get(self.cause, ())
+        if not parts:
+            return -math.inf
+        acts = case.acts if readings is None else _finished(readings)
+        log = np.concatenate([p.log for p in parts])
+        return float(logsumexp(log + np.concatenate([case.heard(p, acts) for p in parts])) - logsumexp(log))
+
+    def expects(self, move):
+        """What a test would report if this model is right: {what it reports: {report: chance}}. {} if never practised.
+
+        A report that is a number is given as which third of the practice values it falls in.
+        """
+        return self._case.learned.tests.outcomes(move, self.cause)
+
+    def forecast(self, readings, plan, ticks):
+        """The signals from here on, with or without a move. `ticks` is how many to look ahead, or the ticks themselves.
+
+        Harm is the expected share of need left unmet in each tick, in percent.
+        """
+        case = self._at(readings)
+        if case is not self._case:
+            return Model(self.cause, self.repair, 0.0, (), {}, None, case).forecast(None, plan, ticks)
+        readings = case.readings if readings is None else readings
+        now = readings[-1].tick if readings else 0
+        ahead = tuple(range(now + 1, now + 1 + ticks)) if isinstance(ticks, int) else tuple(int(t) for t in ticks)
+        if not ahead:
+            return Forecast(self.cause, (), {s: () for s in case.signals}, ())
+        brief = case.learned.brief
+        due = _under_way(brief, readings)
+        acts = _finished(readings) + due
+        if plan is not None and plan.move is not None:
+            free = max([now, *(t for t, _ in due)])
+            acts = acts + [(free + brief["moves"][plan.move]["ticks"], dict(move=plan.move, arguments=plan.arguments))]
+        if self.cause not in case.futures:
+            case.futures[self.cause] = _Futures(case, self.cause)
+        harm, signals = case.futures[self.cause].play(acts, np.array(ahead))
+        return Forecast(self.cause, ahead, signals, harm)
+
+
+class _Futures:
+    """DRAWS ways the case may stand under one cause: hidden numbers, then for each signal its equation, base and gain."""
+
+    def __init__(self, case, cause):
+        self.case, L = case, case.learned
+        parts = case.parts.get(cause) or [case.parts[NONE][-1]]
+        logs = [p.log + case.heard(p, case.acts) for p in parts]
+        mass = np.exp(np.concatenate(logs) - logsumexp(np.concatenate(logs)))
+        self.rng = rng = np.random.default_rng(case.now)
+        picks = np.searchsorted(np.cumsum(mass), (np.arange(DRAWS) + rng.random()) / DRAWS).clip(max=len(mass) - 1)
+        rng.shuffle(picks)
+        join = lambda get: np.concatenate([get(p) for p in parts])[picks]
+        self.theta = {k: join(lambda p: p.theta[k]) for k in parts[0].theta}
+        self.start = join(lambda p: p.start)
+        causes = np.concatenate([np.full(len(p.log), i) for i, p in enumerate(parts)])[picks]
+        self.who = [(p.cause, np.flatnonzero(causes == i)) for i, p in enumerate(parts) if (causes == i).any()]
+        z, self.state = self._run(case.acts, case.now)
+        self.told = {s: self._read(x, z, rng) for s, x in case.signals.items()}
+
+    def _run(self, acts, until, state=None, begin=0):
+        stop, added = np.full(DRAWS, np.inf), {}
+        for cause, rows in self.who:
+            ends, more = self.case.learned.effects({"added": self.theta["added"][rows]}, cause, acts)
+            stop[rows] = ends
+            for t, amount in more.items():
+                added.setdefault(t, np.zeros(DRAWS))[rows] += amount
+        return simulate(self.theta, self.start, np.where(stop > self.start, stop, np.inf), added, until, state, begin)
+
+    def _read(self, x, z, rng):
+        """For each draw: shape used ("" for a signal left to wander), base, gain, and the walk's spread and direction."""
+        keep = lambda t: t >= self.case.since
+        shape, base, gain = np.full(DRAWS, "", object), np.empty(DRAWS), np.zeros(DRAWS)
+        ends, level, var, drift = x.wander(keep)
+        spread, pace = np.zeros(DRAWS), np.zeros(DRAWS)
+        for cause, rows in self.who:
+            forms = () if cause == UNKNOWN else self.case.forms(x.name, cause)
+            fits = [x.fit(z[e.shape][rows], e.sign, g, keep) for _, e, g in forms]
+            left = math.log(max(1 - sum(w for w, *_ in forms), 1e-12))
+            logs = np.array([math.log(w) + f[0] for (w, *_), f in zip(forms, fits)] + [np.full(len(rows), left + e) for e in ends])
+            choice = np.argmax(logs + rng.gumbel(size=logs.shape), axis=0)
+            for i in np.unique(choice):
+                here = choice == i
+                who, n = rows[here], here.sum()
+                if i < len(forms):
+                    _, middle, slope, wide, tilt, own = (v[here] if isinstance(v, np.ndarray) else v for v in fits[i])
+                    sign = forms[i][1].sign
+                    # A normal cut off at zero gain, drawn through its upper tail so a poor fit stays stable.
+                    tail = np.log(rng.random(n)) + log_ndtr(sign * slope / wide)
+                    gain[who] = np.maximum(sign * slope - wide * ndtri_exp(tail), 0) * sign
+                    base[who] = middle - tilt * (gain[who] - slope) + math.sqrt(own) * rng.standard_normal(n)
+                    shape[who] = forms[i][1].shape
+                else:
+                    j = i - len(forms)
+                    base[who], spread[who], pace[who] = level[j], var[j], drift[j]
+        return shape, base, gain, spread, pace, rng.standard_normal(DRAWS)
+
+    def play(self, acts, ahead):
+        now = self.case.now
+        z, _ = self._run(acts, max(now + 1, ahead.max()), self.state, now + 1)
+        columns, noise = (ahead - now - 1).clip(min=0), np.random.default_rng(now)
+        signals = {}
+        for s, x in self.case.signals.items():
+            shape, base, gain, spread, pace, side = self.told[s]
+            out = base[:, None] + (side[:, None] * np.sqrt(spread[:, None] + pace[:, None] * (ahead - x.t[-1]).clip(min=0)))
+            for name in set(shape) - {""}:
+                rows = np.flatnonzero(shape == name)
+                out[rows] += gain[rows, None] * z[name][rows][:, columns]
+            size = np.maximum(np.abs(out + x.centre / x.unit), 0.1)
+            out = out + np.sqrt((x.relative * size) ** 2 + x.error) * noise.standard_normal(out.shape)
+            low, middle, high = np.percentile(out, RANGE, axis=0) * x.unit + x.centre
+            signals[s] = tuple(zip(low.tolist(), middle.tolist(), high.tolist()))
+        return tuple((100 * z["lack"][:, columns].mean(0)).tolist()), signals
+
+
+_LEARNED = {}
+
+
+def _learn(ontology, brief, practice):
+    """Practice is studied once. The entries keep their inputs alive, so an id cannot be reused while it is a key."""
+    key = (id(ontology), repr(sorted(brief["moves"].items())), brief["ticks"], tuple(map(id, practice)))
+    if key not in _LEARNED:
+        while len(_LEARNED) >= 4:
+            _LEARNED.pop(next(iter(_LEARNED)))
+        _LEARNED[key] = (ontology, tuple(practice), _Learned(ontology, brief, tuple(practice)))
+    return _LEARNED[key][2]
+
+
+def compile_models(ontology, brief, grounding, readings, practice, settings):
+    """One Model per possible cause, most likely first. Odds add to 1 and leave finished tests to the Reasoner."""
+    learned = _learn(ontology, brief, practice)
+    roles = {}
+    for s, r in grounding.roles.items():
+        ranked = r.ranked or (((r.role, r.sure),) if r.role else ())
+        roles[s] = tuple((c, float(p)) for c, p in ranked if c is not None and p > 0.05)
+    case = _Case(learned, roles, tuple(readings), rebuild=bool(grounding.rebuild))
+    models = []
+    for cause, odds in case.odds.items():
+        used = {} if cause == UNKNOWN else {s: tuple(e for _, e, _ in case.forms(s, cause)) for s in case.signals}
+        links = {k for es in used.values() for e in es for k in e.path}
+        models.append(Model(cause, learned.repair_of(cause), odds, tuple(sorted(links, key=lambda k: (k.source, k.relation, k.target))),
+                            used, case.since or None, case))
+    return tuple(sorted(models, key=lambda m: -m.odds))
