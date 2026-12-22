@@ -51,12 +51,12 @@ def proposals(graph):
             body, start, says = f"({FALLS[b][1].format(RISES[a][1])})", "0", f"{RISES[a][0]}, and {FALLS[b][0]}"
         else:
             says, body, start = HOLDS[a]
-        if body in bodies:
-            bodies[body][3] += n
-            bodies[body][4].append((a, b))
+        if (body, start) in bodies:
+            bodies[body, start][3] += n
+            bodies[body, start][4].append((a, b))
             continue
-        bodies[body] = [body, start, says, n, [(a, b)]]
-        out.append(bodies[body])
+        bodies[body, start] = [body, start, says, n, [(a, b)]]
+        out.append(bodies[body, start])
     return sorted(out, key=lambda x: -x[3])
 
 

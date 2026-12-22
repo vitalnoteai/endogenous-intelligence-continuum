@@ -40,10 +40,13 @@ def origin(hidden):
 
 
 def keep(own, law, case):
-    """Remember each hidden value of a rule that has foreseen what the description had wrong."""
+    """Remember each hidden value of a rule that has foreseen what the description had wrong.
+
+    The same change from another start is another behavior, so the start is part of what it is.
+    """
     for hidden in law.hidden:
         shape = form(hidden[0])
-        old = next((c for c in own.claims() if c.name.startswith(KEPT_AS) and c.value["body"] == shape), None)
+        old = next((c for c in own.claims() if c.name.startswith(KEPT_AS) and (c.value["body"], c.value["start"]) == (shape, hidden[1])), None)
         name = old.name if old else f"{KEPT_AS}{sum(c.name.startswith(KEPT_AS) for c in own.claims()) + 1}"
         worked = sorted({*(old.value["worked"] if old else ()), case})
         own.learn(name, dict(body=shape, start=hidden[1], worked=worked, **origin(hidden)), "measured", "EIC")

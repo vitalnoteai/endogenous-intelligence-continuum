@@ -9,6 +9,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from heapq import heappop, heappush
 from itertools import count, product
+import json
 
 from .discovered import origin
 from .laws import VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
@@ -34,6 +35,11 @@ UNLIKELY = 0.2        # a move that works less often than this is no longer coun
 WAIT = "wait"
 WAITING = Move(WAITED, (), ())        # doing nothing for once, as a step like any other
 ACTION = "move"       # the name of the port that carries out moves; the target of the effect is the move's name
+
+
+def shown(entry):
+    """An entry as text, for what is written down."""
+    return f"{entry[0]}[{','.join(map(str, entry[1]))}]"
 
 
 @dataclass(frozen=True)
@@ -370,7 +376,8 @@ class Operation:
             self.model.seen.append({"move": m.name, "with": a, "before": self.view, "after": view, "as_said": bool(said), "clean": clean,
                                     "said": self._said(view)})
             case.learn(f"step:{len(self.model.seen)}", {"move": m.name, "with": a, "as_said": bool(said)}, "measured", "live")
-            self.outside.outcome(case, self.key_sent, dict(m.sets) if said else "something else", "live")
+            aimed = json.loads(self.outside.row(self.key_sent)["forecast"])["may_be"]
+            self.outside.outcome(case, self.key_sent, {shown(k): v for k, v in view.items() if shown(k) in aimed}, "live")       # only what was seen
             self._judge(m, a, view)
             if not said:
                 self._correct(case, m.name)
@@ -393,6 +400,11 @@ class Operation:
             self.belief = self.model.placed(self.model.fitting(self.model.known(view), view))
 
     # ---- an ability to foresee that is missing
+
+    @staticmethod
+    def _entry(m, target):
+        name, where = reference(tree(target))
+        return name, where
 
     def _said(self, view):
         """What the description alone led to expect of each entry, whatever EIC has learned since."""
@@ -444,7 +456,7 @@ class Operation:
             if v not in {s[slot[at]] for s in moved or self.belief} and (m.name, k) not in self.gaps:
                 self.gaps[m.name, k] = dict(
                     foresee=f"what {m.name} does to {k[0]}{list(k[1])}", from_what=[f"{n}{list(w)}" for n, w in self.view] + ["every step so far"],
-                    judged_by="every result seen, some of them held back while it is made, and then results that come later",
+                    judged_by="results that come after it was made; those seen before only served to find and choose it",
                     because=f"{m.name} was expected to leave it at {sorted({repr(s[slot[at]]) for s in moved or self.belief})} and left it at {v!r}")
                 case.learn(f"missing:{m.name}:{k[0]}{list(k[1])}", self.gaps[m.name, k], "measured", "EIC")
                 new = True
@@ -462,7 +474,7 @@ class Operation:
             if law:
                 self._take_up(law)
                 fresh = True
-                case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, held_back=0,
+                case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, chosen_with=0,
                            told_apart=True), "proposed", "EIC")
                 continue
             if self.rivals[move, entry].open:                  # the next step says more than a search would
@@ -478,7 +490,7 @@ class Operation:
             if law:
                 self._take_up(law)
                 fresh = True
-                case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, held_back=law.kept_back),
+                case.learn(f"ability:{move}:{entry[0]}{list(entry[1])}", dict(says=law.says(), level=law.level, chosen_with=law.kept_back),
                            "proposed", "EIC")
         if fresh:
             self.model.foresee(self.laws)
@@ -754,9 +766,12 @@ class Operation:
         self.tried += step.expects == "learn"
         m, a = self.model.call(step.do)
         n = self.outside.count(case, ACTION)
-        wish = Wish(ACTION, m.name, {"with": a, "n": n}, dict(m.sets), "look again and choose another route", self.due)
         described = {t for s in self.belief for j, t in self.model.told.after(s[:len(self.model.keys)]) if j == step.do}
         self.expected = (self.model.step(self.belief, step.do, careful=False) or self.belief, self.model.spread(described))
+        changes = [placed(self._entry(m, t), a) for t, _ in m.sets]
+        slot = self.model.engine.slot
+        wish = Wish(ACTION, m.name, {"with": a, "n": n}, dict(may_be={shown(k): sorted({s[slot[k]] for s in self.expected[0]}, key=repr) for k in changes if k in slot}),
+                    "look again and choose another route", self.due)
         phase = self.outside.make(case, wish)
         if phase == ASKED:
             return None
@@ -817,7 +832,10 @@ def operate(case, system, live, outside, aims, control, watch=0, trials=0, known
     case.learn("rules", [dict(move=w.move, entry=[w.entry[0], list(w.entry[1])], text=w.text, names=list(w.names), level=w.level,
                               hidden=[list(h) for h in w.hidden], refusal=w.refusal, supported=w.supported()) for w in work.laws], "inferred", "EIC")
     case.learn("as_seen", dump(work.model.system), "inferred", "live")
-    result = dict(trials=work.tried, reframed=work.reframed, missing=list(work.gaps.values()), abilities=abilities, met=met, why=why, steps=work.done, found=work.found, odd=work.odd, waiting_for=asks if not met else [],
+    events = [dict(move=x["move"], refused=bool(x.get("refused")), expected={shown(k): v for k, v in x.get("said", {}).items()},
+                   **{"with": x["with"]}, before={shown(k): v for k, v in x["before"].items()}, after={shown(k): v for k, v in x["after"].items()})
+              for x in work.model.seen]
+    result = dict(events=events, trials=work.tried, reframed=work.reframed, missing=list(work.gaps.values()), abilities=abilities, met=met, why=why, steps=work.done, found=work.found, odd=work.odd, waiting_for=asks if not met else [],
                   still_to_check=[d["target"] for d in outside.duties(case)])
     case.learn("operated", result, "measured" if met else "inferred", "EIC")
     return result
