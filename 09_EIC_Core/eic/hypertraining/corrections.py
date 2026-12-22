@@ -82,7 +82,7 @@ def lessons(dialog, name, only=""):
 
 def service(dialog):
     x = (dialog.get("instruction_id") or dialog.get("vertical") or "").lower()
-    return "pizza" if "pizza" in x else re.sub(r"-?(ordering|table|tickets?|finder|appt|\d)", "", x).strip("-") or x
+    return next((s for s in ("pizza", "hotel") if s in x), None) or re.sub(r"-?(ordering|table|tickets?|finder|appt|\d)", "", x).strip("-") or x
 
 
 def build(dialogs, name, out, plain=1.0, seed=0, where=service, only="", most=None):
@@ -99,7 +99,7 @@ def build(dialogs, name, out, plain=1.0, seed=0, where=service, only="", most=No
     rng.shuffle(rows)
     out.mkdir(parents=True, exist_ok=False)
     hidden = {id: hashlib.sha256(f"{seed}:{id}".encode()).hexdigest()[:16] for *_, item, _ in rows for id in [item["id"]]}
-    write = lambda file, lines: (out / file).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8")
+    write = lambda file, lines: (out / file).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8", newline="\n")
     write("items.jsonl", [dict(item, id=hidden[item["id"]]) for *_, item, _ in rows])
     write("answers.jsonl", [dict(id=hidden[item["id"]], answer=a, service=s, conversation=c, origin=item["id"]) for s, c, item, a in rows])
     about = dict(ABOUT[name], changed="exchanges joined, marks removed, items sampled", by="person",
@@ -114,3 +114,10 @@ def review(folder, n=40, seed=1):
     items = {r["id"]: r for r in map(json.loads, (folder / "items.jsonl").read_text(encoding="utf-8").splitlines())}
     answers = [json.loads(x) for x in (folder / "answers.jsonl").read_text(encoding="utf-8").splitlines()]
     return [(items[a["id"]], a) for a in rng.sample(answers, n)]
+
+
+if __name__ == "__main__":           # python -m eic.hypertraining.corrections out woz-dialogs.json self-dialogs.json
+    import sys
+    talks = [d for f in sys.argv[2:] for d in json.loads(Path(f).read_text(encoding="utf-8"))]
+    print(json.dumps(build(talks, "TM-1", sys.argv[1])["counts"]))
+    print(*(f"{f} {hashlib.sha256((Path(sys.argv[1]) / f).read_bytes()).hexdigest()}" for f in ("items.jsonl", "answers.jsonl")), sep="\n")

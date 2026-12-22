@@ -7,6 +7,7 @@ from .views import NONE, Sense, look
 
 HOLD, STEPS = 4.0, 40             # pull of the weights towards zero, and the most steps of one fit
 OFTEN = 15                        # lessons a feature must appear in before it gets a weight; what is seen once teaches nothing
+COMMON = .05                      # a link between two words met in more than this share of the lessons is left out: it tells little and costs most
 
 
 class Table:
@@ -30,7 +31,8 @@ class Table:
                     r += 1
             rows, cols, amounts = np.array(rows, int), np.array(cols, int), np.array(amounts, float)
             lessons = np.unique(np.stack([cols, self.of[rows]]), axis=1)[0] if len(rows) else cols
-            keep = np.bincount(lessons, minlength=len(names)) >= OFTEN
+            count = np.bincount(lessons, minlength=len(names))
+            keep = (count >= OFTEN) & ((v[0] != "link") | (count <= COMMON * len(self.items)))
             new, inside = np.cumsum(keep) - 1, keep[cols]
             self.seen[v] = [f for f, k in zip(names, keep) if k], rows[inside], new[cols[inside]], amounts[inside]
         return self.seen[v]
