@@ -6,8 +6,10 @@ import sys
 import tempfile
 import unittest
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from eic.hypertraining import corrections, grounded, judge, programs, wanted  # noqa: E402
+from eic.hypertraining import corrections, foresight, grounded, judge, programs, wanted  # noqa: E402
 from eic.hypertraining.amend import STATES, Amends  # noqa: E402
 from eic.hypertraining.views import NONE, Sense, every_view, look  # noqa: E402
 
@@ -130,6 +132,33 @@ class Grounded(unittest.TestCase):
         rows = [dict(group=g) for g in "aabb"]
         self.assertEqual(grounded.ahead(rows, [1, 1, 1, 1], [0, 0, 0, 0])["low"], 1)
         self.assertLess(grounded.ahead(rows, [1, 1, 0, 0], [0, 0, 1, 1])["low"], 0)
+
+
+class Foresight(unittest.TestCase):
+    def world(self, n=3000):
+        rng = np.random.default_rng(0)
+        beat = np.sin(np.arange(n) * 2 * np.pi / 37)                 # a rhythm of 37 steps, which nobody tells
+        return np.column_stack([beat + .3 * rng.normal(size=n), rng.normal(size=n)])
+
+    def test_it_finds_a_rhythm_nobody_told_it_of(self):
+        w = foresight.World(self.world(), 0, 5)
+        best, score, _ = foresight.search(w, 2000, 150)
+        self.assertLess(score, .25)
+        self.assertTrue(any(b.what == 0 for b in best))
+
+    def test_nothing_later_than_what_is_known_is_looked_at(self):
+        x = self.world()
+        later = x.copy()
+        later[2000:] = 99
+        a, b = (foresight.World(t, 0, 5) for t in (x, later))
+        self.assertEqual(foresight.search(a, 2000, 40)[:2], foresight.search(b, 2000, 40)[:2])
+        windows = [foresight.Window(0, 0, 3, "level"), foresight.Window(1, 7, 2, "rise")]
+        cut = 2004                                                  # five steps ahead: known up to 1999
+        self.assertTrue(np.allclose(foresight.follow(a, windows, 1990, 2100)[0][:cut - 1990 + 1], foresight.follow(b, windows, 1990, 2100)[0][:cut - 1990 + 1]))
+
+    def test_a_gap_takes_the_last_known_value_and_not_the_next(self):
+        w = foresight.World([[1.0], [float("nan")], [5.0]], 0, 1)
+        self.assertEqual(list(w.raw), [1, 1, 5])
 
 
 TRIP = [("Hello, what can I do?", "I need a table at an Italian place"), ("For what time?", "7 pm please"), ("How many people?", "There are 4 of us")]

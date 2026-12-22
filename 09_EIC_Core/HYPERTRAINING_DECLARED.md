@@ -111,3 +111,26 @@ most common in the lessons, whatever the sentence says (`usual step`). Three run
 **Known limits.** The rooms are new, the kinds of objects and actions mostly are not. A right answer here means that a word is tied to
 the right observed thing, not that EIC understands a request. The learner itself was built by the thread that owns
 `eic/understanding`.
+
+# Fifth test: finding out what foretells a measured world. Declared before three of the four worlds were downloaded
+
+**Question.** EIC gets a record of measured quantities, hour by hour, and has to say the next value (1 hour ahead, and 24 hours
+ahead) before it is shown (`foresight.py`). Does it find out by itself what to look at?
+
+**Practice.** Household power, UCI 235 (CC BY 4.0), its first 17,500 hours. The program was written on these, and nowhere else.
+
+**Final test.** The later hours of the power record, and three worlds that nobody here has looked at: bike hire (UCI 275), air
+quality in Beijing (UCI 381) and road traffic (UCI 492), all CC BY 4.0 as listed by UCI, to be confirmed. In each, EIC searches
+the first half (three searches of 400 attempts, the best on practice is kept) and foretells the second half once, learning on each week
+from what has been shown. The program is not changed for them. Missing hours are filled with the last known value. For traffic, hours
+that are missing from the record are put in as gaps.
+
+**Compared**, with the same learning from week to week: windows drawn by lot with as many attempts (`by lot`), and the windows
+of an engineer who knows of days and weeks (`by hand`, 30 windows; EIC may use 12). Without learning: the value stays as it is, and
+the value of a day ago.
+
+**It counts** only if over the eight cases `built` has less squared error than `by lot` in at least 7, and less than "as it is" and
+"a day ago" in all 8. **It counts as better than the engineer** only if it is below `by hand` in at least 6 of 8 with the 95% range,
+whole weeks drawn anew, above zero, and nowhere above it with the range below zero.
+
+**Known limits.** Least squares, windows and the ways of changing them were supplied. A pattern that foretells is not a cause.
