@@ -17,11 +17,18 @@ checked by a second route, written as a Python module and run. In practice it do
 - A new fact withdraws everything that rested on the old one. If the purposes and limits can no longer all be kept,
   it says which purpose stands in the way and what would work without it. The owner decides.
 
+- It operates a finished design in a live system, one permitted step at a time, and corrects its description of it.
+- When a move does what the description cannot explain, it writes down what it was unable to foresee, gathers its own
+  evidence with steps the owner allowed, and makes a rule. A rule may rest on something nobody described.
+- It writes such a finding into the description, and a new design can be built on it (`EIC.examine`, `EIC.build_on`).
+- It shows for some requests that no design can exist, and names what cannot be had together.
+- An evaluator in its own process judges finished answers and keeps a ledger that EIC never reads.
+
 `eic/` (the numeric controller) still runs on systems described by changing readings. It is not joined to the foundation.
 
 ## Whose result this is
 
-None of the results below count as EIC's own. The engineer wrote every problem, had read the flow map's worked answer
+None of the practice results below count as EIC's own. The engineer wrote every problem, had read the flow map's worked answer
 (page 5) before writing the building blocks, and changed the code after seeing results on these same problems.
 
 Three building blocks were too close to the answer and are gone: a record that starts true for one holder, a new move by
@@ -40,6 +47,63 @@ Handoff, and the two risks that are tried (a half-finished handoff and copying) 
 
 What the search does is choose, join and order the blocks and find missing conditions from its own failures.
 
+## Run on problems the engineer had not seen
+
+Version 8b8a913, 35 problems written and judged in another thread, 300 seconds each: 25 right, no wrong claims. That is
+18 of 23 with a solution, 4 of 9 without one, and 3 of 3 where nothing was wrong. Seven misses used up the search and
+three were crashes. Only these totals and two fault descriptions with invented examples were given to the engineer.
+
+Version 4ed592a repairs both faults and adds the proofs of impossibility, because that run showed the need. A better
+result on the same problems is therefore a repair, not an unseen result. Only the second set can be that.
+
+## What EIC does without examples from an engineer
+
+Four practice systems were written whose live behaviour differs from their description. EIC was given the description
+and 60 permitted trial steps, and nothing about the difference. Its rule was then compared with the description on
+the same move over fresh random steps. Three runs each.
+
+| Practice system | Description right | EIC's rule right, without BCSO | With BCSO's mechanisms |
+| --- | --- | --- | --- |
+| Works every second time | 100 of 200 | 200 of 200, all runs | the same |
+| Two switches together | 9 to 15 of 51 to 53 | all, all runs | the same |
+| Needs priming | 18 to 20 of 125 to 137 | 81% to 92% | the same |
+| Tires out | 70% to 77% | 91% to 96% | all, all runs |
+
+With BCSO's links scrambled the last column does not change. The help comes from the mechanisms the engineer wrote from
+the meaning of BCSO's relations (used up, made whole again, held back). That BCSO's own links help is not shown.
+
+**Did revising its own framing help?** Yes, on practice. It first asked what a move does given the record itself, then given
+everything in sight, then given what happened before. Each change was made because the same view had led to different
+results, or too few cases differed. All but the two-switch system can only be explained in the third way. It also
+changes how it gathers evidence. With only two of its three ways, the two-switch system was not solved in three
+runs out of three; with all three taking turns it was solved in all. The set of framings is the engineer's; the choice is EIC's.
+
+**Origin.** Every operation a rule is made from was supplied. The combinations are EIC's, and are labelled "composed from
+operations the engineer supplied". It has not found an operation outside its vocabulary, and has not proposed a change of the objective.
+
+## The adaptive search, on practice
+
+Effort until an answer, middle of five runs with one worker, against one run of the four fixed searches it replaced.
+
+| Problem | Before | All ways | Only the free ways | After learning on 207 small random problems |
+| --- | --- | --- | --- | --- |
+| Shared tools | 708 | 469 | 317 | 458 |
+| Tank | 3137 | 918 | 464 | 415 |
+| Confirmations | 4062 | 1380 | 627 | 815 |
+| Hidden budget, 10 s | not met | met 4 of 5 | met 4 of 5 | met 3 of 5 |
+
+The free ways, which use neither BCSO nor the past, needed less than the full mix on the first three. Learning helps on two of
+four. BCSO's advice on the order of search shows no benefit: without it or with scrambled links the effort is the same
+within the noise. These are small samples on problems the engineer knew.
+
+The engineer's starting values are at the top of `search.py` and `mechanics.py`: the mixes, a free share of 0.3, first beliefs,
+fading by 0.8, a lesser answer worth 0.6, and half as much effort again after a first answer.
+
+## When something cannot be done
+
+On 250 random requests it said 184 were impossible and solved 49. None were both. 17 were left undecided. The argument
+is written at the top of `proof.py`. It has not been reviewed by anyone outside.
+
 ## Practice results
 
 Each was solved from an empty start unless noted, and each answer was checked against the original description.
@@ -49,7 +113,7 @@ Each was solved from an empty start unless noted, and each answer was checked ag
 | Telescopes shared by sites | Met |
 | Dispatch board, then documents, with the method kept from telescopes | Met, at a small part of the search effort |
 | Deadlock over shared tools; overfilling a tank; order of loading a ship; one confirmation per crew | Met |
-| Hidden budget shared by buyers | Met in about 30 s with 300 s allowed. Not met with 60 s allowed, because time is divided between stages |
+| Hidden budget shared by buyers | Met. The old search needed about 30 s; the new one 3 to 12 s |
 | Two members must each be able to act alone, but never both | Shown to be impossible |
 | Dispatch board with copied devices | Reports that the purposes and limits conflict, and names the purpose to give up |
 
@@ -65,10 +129,21 @@ on a problem EIC made from the first one, where it saved about a quarter of the 
 - The foundation reads structured descriptions. Free wording needs the LLM partner, and no LLM call has been made.
 - Numbers are small whole ranges. Clocks, probabilities and continuous quantities are not in this form yet.
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
-- "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof, and that covers one kind of conflict: things that must each be possible alone and may never both happen.
+- "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof.
+- A finding is written into a description only when there is one member of each kind.
+- A rule is made only for what a move does. EIC does not yet recognize other sorts of missing ability by itself.
 - `EIC.operate` carries a finished design out one permitted step at a time and reads the result back. It has only run
   against simulated live systems written by the engineer. It trusts its readings: a sensor that is missing is handled, one
   that lies is not. A correction to a wrong description needs two matching observations and a simple effect.
+
+## Traceability
+
+`assurance/RUNTIME_MATRIX.csv` ties the 160 steps of the map and 18 of Cody's later rules to code and tests. Of the map's
+steps 98 are verified, 51 partial and 11 missing. `tests/test_traceability.py` checks that every link exists. Verified means
+a test covers the step for structured systems. It is not a pass mark, and no stage has been scored.
+
+NASA NPR 7123.1D guides the method, INCITS/ISO/IEC 25059:2023 names the qualities, NIST guides assurance, and only independent
+experiments speak about intelligence. None of these bodies has reviewed or approved anything here.
 
 ## Failing tests
 

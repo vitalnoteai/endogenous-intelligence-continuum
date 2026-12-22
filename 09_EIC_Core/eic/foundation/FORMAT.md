@@ -57,6 +57,17 @@ eic.ask("case 1", description)
 result = eic.pursue("case 1", effort=2_000_000, seconds=300)   # met, why, answer, question
 ```
 
+To find out what a description leaves out, connect the live system, allow the steps, and let EIC try them:
+
+```python
+eic.outside.ports["move"] = live                              # send(key, target, body), look(key, target), state(), wait()
+eic.outside.grant("g1", "owner", "move", "lift", 3600, 50)    # one grant for each move: an id of its own, seconds, uses
+found = eic.examine("case 1", live, trials=60)                # abilities, reframed, missing
+eic.build_on("case 1", "case 2", limits=[...], purposes=[...])   # a new design on what was found
+```
+
+When a result has `question["proven"]`, no design can exist, and `limits` and `purposes` name what cannot be had together.
+
 To run a folder of descriptions, one JSON file each, and check every answer against its description:
 
 ```

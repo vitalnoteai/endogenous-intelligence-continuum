@@ -12,14 +12,20 @@ Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everyt
 | `systems.py` | A general description of any system: kinds, records, moves, limits, purposes, and who can see what | 04 |
 | `explore.py` | Every reachable situation, the shortest way to a broken limit, purposes that were lost | 04, 05, 08 |
 | `growth.py` | The loop's words for redesign: missing distinctions, new records, new moves, new members | 05 to 09 |
-| `search.py` | Several searches at once, in rounds, sharing the failures they find | 06, 07, 09 |
-| `proof.py` | Shows that a request contradicts itself, for things that must each be possible alone but never together | 05, 11 |
+| `search.py` | One pool of open designs. Ways of judging compete for the effort; some never learn. Workers share what was tried and every failure found | 06, 07, 09, CC |
+| `mechanics.py` | What caused a failure, by changing facts singly and in pairs; what BCSO says goes with a constraint | 05, 07, 08 |
+| `procedure.py`, `skills.py` | Makes a procedure from cases, keeps it, and builds on it | 06, 07, EV |
+| `laws.py` | Rules for what a move does that the description cannot explain, with values nobody can see | 04 to 08 |
+| `mechanisms.py` | BCSO relations as ways a hidden value can change, each a forecast that can fail | 04, 07 |
+| `discovered.py` | Keeps what was found, says whose it is, and writes it into a description | 06, 13, EV |
+| `proof.py` | Shows that no design can exist: even with everything known and every step steered, or when two act alone | 05, 11 |
 | `shared.py` | A method as roles without names, and every place its roles can be played | 07, EV |
 | `meaning.py`, `probe.py` | BCSO classes by behavior, and what their links say has not been checked | 04, 08 |
 | `recheck.py` | A second check that shares no evaluation or search code with the first | 11 |
 | `making.py`, `write.py` | The starting abilities, and the finished module | 02 to 11 |
 | `effects.py` | Actions outside the case: permission, one send, read back. Used by `operate.py` | 10, CA |
 | `operate.py` | Carries a design out in a live system: looks, takes one permitted step, looks again, changes its route, corrects the description | 08, 09, 12, CA |
+| `evaluate.py` | The owner's evaluator: its own process, its own ledger, never read by EIC | 11 |
 | `run.py` | Runs a folder of unseen descriptions and checks each answer against the original | 11 |
 | `keeping.py` | EIC's own abilities as a case, worked on by the same loop | 13, EV |
 
