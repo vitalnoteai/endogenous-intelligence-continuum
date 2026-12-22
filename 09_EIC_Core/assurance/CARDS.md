@@ -42,3 +42,6 @@ statements, not one said from both sides. The reader reads them rightly by itsel
    To be turned round: Regenerative reserve "depletes" Ageing; Detectable preclinical phase "observes" Screening; Outbreak "observes" Surveillance; Detectable preclinical phase "requires
    precondition" Secondary prevention. To be removed, because the right one is there already: Virulence "contributes to" Defense evasion; Structural determinant "targets" Primordial prevention.
    Only notes that start with a passive verb, or with the other class, were checked.
+
+
+The next use tried, committing before anything can be observed, is in `COMMIT.md`.
