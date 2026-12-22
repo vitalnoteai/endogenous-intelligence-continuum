@@ -170,3 +170,19 @@ the river a day ahead it did worse than "it stays as it is". Both come from trus
 The repair (`foresight.together`) keeps rival explanations side by side and leans to those that foretold best of late. On the
 worlds now known, the river a day ahead goes from 1.02 to 0.76 and the house from 0.71 to 0.65. Windows drawn by lot gain as
 much from it. So a gain of EIC's own search is so far seen in worlds with a rhythm and not in the others. The next test needs new worlds.
+
+# What came of the second test
+
+It was not run, and its folder stays unopened. `EIC.advance` used 4,086 processor seconds on one round, wrote 24 operations of its own and
+kept none: the best, a remainder made by taking away until less is left, did no better on 140 fresh pieces of work than going without
+(43 done either way). With nothing kept, "before" and "after" would be the same EIC.
+
+# Seventh test: foretelling with rivals side by side, on four other worlds. Declared before any of them was downloaded
+
+Air in an Italian city (UCI 360, the first sensor for CO) and bikes in Seoul (UCI 560), both CC BY 4.0 as listed, to be confirmed. Water temperature
+at San Francisco (NOAA station 9414290) and air pressure at Key West (NOAA station 8724580), hourly, 2021 to 2023, works of the United
+States government. If a file cannot be had, its two cases fall away and the numbers asked for fall in proportion, rounded up.
+
+Every way now keeps rival explanations side by side (`foresight.together`), in the same manner: EIC's three sets, the three drawn by lot, and the
+engineer's set, each with "it stays as it is". The rules stay those of the sixth test: below `by lot` in at least 7 of 8, below "as it is" and "a day
+ago" in all 8. Better than the engineer only if below `by hand` in at least 6 of 8 with the range above zero, and nowhere above it with the range below zero.
