@@ -1,6 +1,8 @@
 """The foundation of EIC: one record, one loop, and the means to make abilities it does not have yet."""
+from . import discovered, mechanisms
 from .effects import Outside
 from .keeping import Library, reflect
+from .laws import Law
 from .loop import Control
 from .making import abilities
 from .operate import operate
@@ -11,6 +13,12 @@ from .systems import load
 from .work import Work
 
 OWN = "EIC itself"
+
+
+def rules(case):
+    """The rules of a case that have foreseen what its description had wrong."""
+    return [Law(x["move"], (x["entry"][0], tuple(x["entry"][1])), x["text"], tuple(x["names"]), x["level"], tuple(map(tuple, x["hidden"])))
+            for x in case.value("rules") or () if x["supported"]]
 
 
 class EIC:
@@ -77,4 +85,31 @@ class EIC:
         if case.status("answer") != TRUE:
             return dict(met=False, why="there is no finished design to carry out", steps=[], found=[], waiting_for=[])
         system = load(case.value("as_found") or case.value("design")["system"])
-        return operate(case, system, live, self.outside, aims, Control(effort, seconds), watch, trials)
+        return self._carry_out(case, system, live, aims, Control(effort, seconds), watch, trials)
+
+    def examine(self, id, live, trials, effort=400000, seconds=120.0):
+        """Try the description of a live system, though nothing has gone against it yet, and find rules for what it leaves out.
+
+        Makes no design and has no aim but to find out. It makes at most `trials` steps, each under a grant from the owner.
+        """
+        case = self.record.open(id)
+        return self._carry_out(case, load(case.value("asked")), live, [dict(reach="False")], Control(effort, seconds), 0, trials, True)
+
+    def _carry_out(self, case, system, live, aims, control, watch, trials, doubt=False):
+        known = [*discovered.kept(self.own), *(k for k in mechanisms.known() if k not in discovered.kept(self.own))]
+        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt)
+        for law in rules(case):
+            discovered.keep(self.own, law, case.id)
+        return got
+
+    def build_on(self, id, new, limits=(), purposes=()):
+        """Start a piece of work on the system of case `id` as it turned out to be, with what EIC found in it written in.
+
+        Only rules that foresaw what the description had wrong are used. The limits and purposes are the owner's.
+        """
+        found = self.record.open(id)
+        description, about = discovered.written(load(found.value("as_seen")), rules(found))
+        description |= dict(limits=[*description["limits"], *limits], purposes=[*description["purposes"], *purposes])
+        case = self.ask(new, description, source="EIC")
+        case.learn("built_on", dict(case=id, **about), "inferred", "EIC")
+        return about

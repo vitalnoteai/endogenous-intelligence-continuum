@@ -204,6 +204,8 @@ def _pieces(names, sorts, work, skills, tools, control, size, known=()):
     for n in names:
         if sorts[n] != ROW:
             add(Piece(n, sorts[n], 1))
+    for v in ("True", "False"):
+        add(Piece(v, YES, 1))
     for n in range(4):
         add(Piece(str(n), INT, 1 + (n > 1)))
     for skill, k in skills.items():                          # what was made before is one more thing to build with

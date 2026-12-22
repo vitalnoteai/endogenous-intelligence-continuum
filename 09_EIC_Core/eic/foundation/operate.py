@@ -10,6 +10,7 @@ from dataclasses import dataclass, replace
 from heapq import heappop, heappush
 from itertools import count, product
 
+from .discovered import origin
 from .laws import PROOF, VALUE, WAITED, Foresight, Frame, Memory, learn, together, unfolded
 from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Wish
 from .explore import Engine, TooLarge
@@ -295,7 +296,7 @@ class Operation:
     """The loop's words for a live system."""
     lasting = True
 
-    def __init__(self, system, live, outside, aims, watch=0, due=0.0, trials=0, known=()):
+    def __init__(self, system, live, outside, aims, watch=0, due=0.0, trials=0, known=(), doubt=False):
         """live: `state()` -> {(record, members): value} for what can be seen now, and `wait()`.
 
         aims: (formula, {name: member}, {name: kind}) triples that must hold together.
@@ -304,7 +305,7 @@ class Operation:
         self.model, self.live, self.outside, self.watch, self.due = Model(system), live, outside, watch, due
         self.aims, self.belief, self.sent, self.view = aims, None, None, None
         self.looks, self.done, self.found, self.odd = 0, [], [], 0
-        self.trials, self.tried = trials, 0
+        self.trials, self.tried, self.doubt = trials, 0, doubt      # doubt: try the description itself, though nothing went wrong
         self.turned, self.way, self.queue, self.round = 0, 0, [], 0      # the way of finding out in use
         self.known, self.reframed = list(known), []    # ways of keeping something in mind that served before; questions posed anew
         self.gaps, self.laws, self.wrong = {}, [], []  # what cannot be foreseen, the rules made for it, rules refuted
@@ -437,8 +438,8 @@ class Operation:
 
         A way is left when it has had its share of steps, or at once when it has nothing left to try.
         """
-        if any(w.foreseen >= 0 for w in self.laws):
-            return None                                   # there is a rule: what matters now is telling it from its rivals
+        if self.laws:                                     # there is a rule: what matters now is whether it holds where it says something new
+            return self._to_prove(belief)
         ways = {IN_SIGHT: self._in_sight, ORDERS: lambda b: None, BUILT_UP: self._built_up}
         for _ in WAYS:
             step = ways[WAYS[self.way]](belief) if self.tried - self.turned < PATIENT else None
@@ -455,10 +456,14 @@ class Operation:
         e = self.model.engine
         return {i: t for i, t in self.model.next(s).items() if e.calls[i][0].by and self.outside.permits(ACTION, e.calls[i][0].name)}
 
+    def _asked(self):
+        """The moves in question: those it could not foresee, or all of them while none has gone against its description."""
+        return {m for m, _ in self.gaps} or {m.name for m in self.model.system.moves if m.by}
+
     def _in_sight(self, belief):
         """The first step towards the nearest situation in sight where a move in question has not been tried."""
         e, width = self.model.engine, len(self.model.keys)
-        asked = {m for m, _ in self.gaps}
+        asked = self._asked()
         done = {(x["move"], tuple(sorted(x["with"].items())), tuple(x["before"].get(k) for k in self.model.keys)) for x in self.model.seen}
         start = min(belief, key=repr)
         been, line = {start[:width]}, [(start, None)]
@@ -478,10 +483,37 @@ class Operation:
                     line.append((t, way))
         return None
 
+    def _to_prove(self, belief):
+        """The first step towards the nearest place where a rule not proven yet says something else than the description,
+        or than the next best rule that fits as well."""
+        e, width, model = self.model.engine, len(self.model.keys), self.model
+        open_ = [w for w in self.laws if w.foreseen < PROOF]
+        if not open_:
+            return None
+        rivals = [Foresight(Memory(e), [replace_law(w, t)]) for w in open_ for t in w.rivals[:1]]
+        about, start = {w.move for w in open_}, min(belief, key=repr)
+        start = (start, tuple(r.tail(model.seen) for r in rivals))
+        been, line = {start}, [(start, None)]
+        for (s, tails), first in line:
+            said = dict(e.after(s))
+            for i, t in self._able(s).items():
+                if first is None and not self._harmless(belief, i):
+                    continue
+                m, a = e.calls[i]
+                way = i if first is None else first
+                other = [r.after(m, a, s[:width] + tail, said[i], width) for r, tail in zip(rivals, tails)]
+                if m.name in about and (t[:width] != said[i][:width] or any(o[:width] != t[:width] for o in other)):
+                    return way
+                there = (t, tuple(o[width:] for o in other))
+                if there not in been and len(been) < NEAR:
+                    been.add(there)
+                    line.append((there, way))
+        return None
+
     def _built_up(self, belief):
         """One thing over and over, one time more each round, and then the move in question."""
         e, there = self.model.engine, self._able(min(belief, key=repr))
-        asked = {m for m, _ in self.gaps}
+        asked = self._asked()
         if not self.queue:
             others = [m.name for m in self.model.system.moves if m.by and m.name not in asked]
             pairs = [(o, g) for g in sorted(asked) for o in others]
@@ -574,7 +606,7 @@ class Operation:
                 yield Step(WAIT if i == WAIT else self._says(i), 1, i)
         if any(m.sure for m in self.model.system.moves):
             yield Step("wait and look again", 1, WAIT)
-        if self.gaps and self.tried < self.trials:         # nothing known leads on, and something that is not known might
+        if (self.gaps or self.doubt) and self.tried < self.trials:         # nothing known leads on, and something that is not known might
             i = self._trial(picture["belief"])
             if i is not None:
                 yield Step("to find out: " + self._says(i), 1, i, "learn")
@@ -639,9 +671,9 @@ def _fill(system, some):
     return members(system.sizes, tuple(some.items()))
 
 
-def operate(case, system, live, outside, aims, control, watch=0, trials=0, known=()):
+def operate(case, system, live, outside, aims, control, watch=0, trials=0, known=(), doubt=False):
     """Bring a live system to its aims and keep it there for `watch` looks. Says what it learned on the way."""
-    work = Operation(system, live, outside, [(x["reach"], dict(x.get("with", {})), dict(x.get("some", {}))) for x in aims], watch, trials=trials, known=known)
+    work = Operation(system, live, outside, [(x["reach"], dict(x.get("with", {})), dict(x.get("some", {}))) for x in aims], watch, trials=trials, known=known, doubt=doubt)
     try:
         course = pursue(work, case, control)
         met, why = course.met, course.why
@@ -657,7 +689,10 @@ def operate(case, system, live, outside, aims, control, watch=0, trials=0, known
             "; it would have to try steps only to find out, and was not allowed to" if not trials else "")
     abilities = [dict(move=w.move, says=w.says(), looked_at=w.level, together=together(w, [c for c, _ in Memory(work.model.engine).cases(
         work.model.seen, w.move, w.entry, Frame(w.level, VALUE))]), foreseen=w.foreseen, standing="supported" if w.foreseen >= PROOF else "proposed",
-        rivals=len(w.rivals)) for w in work.laws]
+        rivals=len(w.rivals), hidden=[dict(keeps=h[0], **origin(h)) for h in w.hidden]) for w in work.laws]
+    case.learn("rules", [dict(move=w.move, entry=[w.entry[0], list(w.entry[1])], text=w.text, names=list(w.names), level=w.level,
+                              hidden=[list(h) for h in w.hidden], supported=w.foreseen >= PROOF) for w in work.laws], "inferred", "EIC")
+    case.learn("as_seen", dump(work.model.system), "inferred", "live")
     result = dict(trials=work.tried, reframed=work.reframed, missing=list(work.gaps.values()), abilities=abilities, met=met, why=why, steps=work.done, found=work.found, odd=work.odd, waiting_for=asks if not met else [],
                   still_to_check=[d["target"] for d in outside.duties(case)])
     case.learn("operated", result, "measured" if met else "inferred", "EIC")
