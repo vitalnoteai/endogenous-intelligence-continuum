@@ -89,7 +89,14 @@ def load(path=GRAPH):
 
 
 def _oriented(edge):
-    """BCSO writes both orders with one relation and says which in the note. Here the source always comes first."""
-    said = re.search(r"\b(follow|preced)", edge.get("note") or "") if edge["relation"] == ORDER else None
-    ends = (edge["target"], edge["source"]) if said and said[1] == "follow" else (edge["source"], edge["target"])
-    return Link(ends[0], edge["relation"], ends[1])
+    """A relation named both ways, as in "inhibits / inhibited by", stands for either, and the note says which. Here the
+    source is always the one the first name is about: "A inhibited by B" becomes "B inhibits A"."""
+    source, target = edge["source"], edge["target"]
+    first, _, second = (edge.get("relation_label") or "").lower().partition(" / ")
+    note = (edge.get("note") or "").lower()
+    if edge["relation"] == ORDER:
+        said = re.search(r"\b(follow|preced)", note)
+        turned = bool(said) and said[1] == "follow"
+    else:
+        turned = bool(second) and second in note and (first not in note or note.startswith(second))
+    return Link(target, edge["relation"], source) if turned else Link(source, edge["relation"], target)
