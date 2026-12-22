@@ -18,7 +18,7 @@ named in `untrusted`. If too few signals are left, or the case is too short, `pr
 import math
 
 import numpy as np
-from scipy.stats import chi2
+from scipy.special import chdtri
 
 from . import permissions
 from .contracts import Problem, Reading
@@ -111,7 +111,7 @@ def _alarm_level(peaks):
 
     A few cases understate how much cases differ, so the upper 90% limit of their spread is used."""
     free = len(peaks) - 1
-    scale = float(np.std(peaks, ddof=1)) * math.sqrt(free / chi2.ppf(0.1, free)) * math.sqrt(6) / math.pi
+    scale = float(np.std(peaks, ddof=1)) * math.sqrt(free / chdtri(free, 0.9)) * math.sqrt(6) / math.pi
     place = float(np.mean(peaks)) - 0.5772 * scale
     return max(place - scale * math.log(-math.log(1 - FALSE_ALARM / 2)), float(np.max(peaks)))
 

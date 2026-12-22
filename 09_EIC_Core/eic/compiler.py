@@ -49,6 +49,7 @@ FIRST_ERROR = 0.05     # how far an equation may miss, in resting sizes, until p
 DELAY_CASES, LATEST = 16, 5      # practice cases used to learn how many ticks an onset takes to show, and the most tried
 TRUST_CASES = 24       # held-out practice cases replayed to set trust in the evidence; more changes little
 TEMPERS = (1.0, 0.7, 0.5, 0.35, 0.25, 0.15, 0.08)
+BREAK = 3              # ticks after a move ends in which it may still interrupt the system
 AGREED = 2.0           # standard errors by which practice cases must agree that a move does something of its own
 CHANGE_P = 1e-4        # misfit this unlikely by chance raises "has the system itself changed?"
 CHANGE_GAIN = 12.0     # and a break must then explain the readings e^12 times better, since many places are tried
@@ -332,6 +333,7 @@ class _Learned:
         flat = np.where(drain, 1.0, 0.0) / BANK
         self.settings = {c: flat for c in self.kind}
         self.noise, self.error, self.gains, self.shares, self.temper = {}, {}, {}, {}, 1.0
+        self.breaks = defaultdict(dict)                      # move -> (role, ticks after it ended) -> share of its level
         self.relief = {}                                     # move -> best amount, its gain in log chance per case, and error
         self.late, self.added = {True: 1, False: 1}, {}      # by kind: ticks before an onset shows
         self.starts = np.ones(self.ticks + 1) / (self.ticks + 1)
@@ -378,6 +380,7 @@ class _Learned:
             return
         cases = []
         noise = defaultdict(list)
+        self._study_breaks(episodes)
         for e in episodes:
             seen = [r.tick for r in e.readings]
             for s, role in e.key["roles"].items():
@@ -387,7 +390,9 @@ class _Learned:
         self.noise = {role: float(np.median(v)) for role, v in noise.items()}
         for e in episodes:
             seen = [r.tick for r in e.readings]
-            signals = [(role, _Signal(seen, [r.signals.get(s) for r in e.readings], self.noise.get(role), FIRST_ERROR ** 2))
+            broken = self.broken(_finished(e.readings))
+            signals = [(role, _Signal(seen, [None if (role, r.tick) in broken else r.signals.get(s) for r in e.readings],
+                                      self.noise.get(role), FIRST_ERROR ** 2))
                        for s, role in sorted(e.key["roles"].items()) if role]
             cases.append((e, [(role, s) for role, s in signals if s.usable], _finished(e.readings)))
         moved = [c for c in cases if c[0].key["cause"] != NONE]
@@ -410,6 +415,39 @@ class _Learned:
             if not last:
                 self._refine(stats)
         self._study_trust(cases, stats)
+
+    def _study_breaks(self, episodes):
+        """What carrying out a move does to each role for a moment, right or wrong repair alike: a restart interrupts.
+        Kept only where practice shows it beyond doubt, as many moves, roles and ticks are looked at."""
+        found = defaultdict(list)
+        for e in episodes:
+            acts, by_tick = _finished(e.readings), {r.tick: r.signals for r in e.readings}
+            ends = {t for t, _ in acts}
+            for t, x in acts:
+                for s, role in e.key["roles"].items():
+                    before = [v for k in range(t - 3, t) if (v := by_tick.get(k, {}).get(s)) is not None]
+                    if role is None or len(before) < 2 or not np.mean(before) > 0:
+                        continue
+                    for lag in range(BREAK):
+                        now = by_tick.get(t + lag, {}).get(s)
+                        if now is not None and not any(t < k <= t + lag for k in ends):
+                            found[x["move"], role, lag].append(now / np.mean(before) - 1)
+        for (move, role, lag), v in found.items():
+            middle = float(np.median(v))
+            if len(v) >= 8 and abs(middle) > max(0.1, 2 * AGREED * 1.25 * np.std(v) / math.sqrt(len(v))):
+                self.breaks[move][role, lag] = max(middle, -1.0)
+
+    def broken(self, acts):
+        """(role, tick) -> share by which a move's own interruption shifts it. Such a reading says nothing about the cause."""
+        return {(role, t + lag): share for t, x in acts for (role, lag), share in self.breaks.get(x.get("move"), {}).items()}
+
+    def interrupted(self, acts):
+        """tick -> share of the need left unmet by our own moves: what they take from a quantity that falls when need is."""
+        out = {}
+        for (role, t), share in self.broken(acts).items():
+            if share < 0 and any(f.shape == "lack" and f.sign < 0 for f in equations(self.ontology, role)):
+                out[t] = max(out.get(t, 0.0), -share)
+        return out
 
     def _explain(self, case, kind):
         """How well each setting of the hidden numbers explains one practice case whose cause and onset are known."""
@@ -957,7 +995,10 @@ class _Futures:
         theta = {name: np.tile(v, k) for name, v in self.theta.items()}
         z, _ = simulate(theta, np.tile(self.start, k), np.concatenate([stop for stop, _ in runs]), added, last,
                         tuple(np.tile(v, k) for v in self.state), now + 1)
-        return (100 * z["lack"][:, first - now - 1:].sum(axis=1).reshape(k, DRAWS).mean(axis=1)).tolist()
+        lack = z["lack"][:, first - now - 1:].reshape(k, DRAWS, -1).mean(axis=1)
+        cuts = [self.case.learned.interrupted(acts) for acts in many]
+        cut = np.array([[c.get(t, 0.0) for t in range(first, last + 1)] for c in cuts])
+        return (100 * (lack + (1 - lack) * cut).sum(axis=1)).tolist()
 
     def _effects(self, acts):
         stop, added = np.full(DRAWS, np.inf), {}
@@ -1003,10 +1044,15 @@ class _Futures:
     def play(self, acts, ahead):
         now = self.case.now
         z, _ = self._run(acts, max(now + 1, ahead.max()), self.state, now + 1)
+        L = self.case.learned
+        cut = L.interrupted(acts)
+        cut = np.array([cut.get(int(t), 0.0) for t in ahead])
         columns = (ahead - now - 1).clip(min=0)
-        return tuple((100 * z["lack"][:, columns].mean(0)).tolist()), _Later(self.case.signals, lambda: self._signals(z, ahead, columns))
+        lack = z["lack"][:, columns].mean(0)
+        return tuple((100 * (lack + (1 - lack) * cut)).tolist()), \
+            _Later(self.case.signals, lambda: self._signals(z, ahead, columns, L.broken(acts)))
 
-    def _signals(self, z, ahead, columns):
+    def _signals(self, z, ahead, columns, broken):
         noise, signals = np.random.default_rng(self.case.now), {}
         for s, x in self.case.signals.items():
             shape, base, gain, spread, pace, side = self.told[s]
@@ -1017,6 +1063,9 @@ class _Futures:
             size = np.maximum(np.abs(out + x.centre / x.unit), 0.1)
             out = out + np.sqrt((x.relative * size) ** 2 + x.error) * noise.standard_normal(out.shape)
             low, middle, high = np.percentile(out, RANGE, axis=0) * x.unit + x.centre
+            role = max(self.case.roles.get(s, ()), key=lambda r: r[1], default=(None,))[0]
+            moved = np.array([1 + broken.get((role, int(t)), 0.0) for t in ahead])
+            low, middle, high = low * moved, middle * moved, high * moved
             signals[s] = tuple(zip(low.tolist(), middle.tolist(), high.tolist()))
         return signals
 

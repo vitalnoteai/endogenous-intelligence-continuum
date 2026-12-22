@@ -25,17 +25,9 @@ import math
 import numpy as np
 
 from . import courses, permissions
+from .behaviours import CAPACITY, DEMAND, EFFORT, HIDDEN, LOSS, PERFORMANCE, POOL, REGULATED, RESERVE, SEEN, behaviours  # noqa: F401
 from .contracts import Grounding, Role
 from .problem_finder import BASE, clean, level, noise
-
-PERFORMANCE, LOSS, REGULATED, EFFORT = "BCSO:0025", "BCSO:0026", "BCSO:0027", "BCSO:0042"
-POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
-SEEN = (PERFORMANCE, LOSS, REGULATED, EFFORT)          # quantities a system usually shows
-HIDDEN = (RESERVE, POOL, CAPACITY, DEMAND)             # quantities it can show but usually hides
-
-DEPLETES, DRAWS, REPLENISHES = "BCSOR:023", "BCSOR:016", "BCSOR:017"
-REGULATED_BY, CONTROLLED_BY, HAS_TARGET = "BCSOR:009", "BCSOR:012", "BCSOR:008"
-MODERATED_BY, CONSTRAINED_BY, CONTRIBUTES, HAS_VARIABLE = "BCSOR:027", "BCSOR:018", "BCSOR:025", "BCSOR:007"
 
 # Design values, set on practice cases of two unlike systems.
 AHEAD = 2.0            # odds over the runner-up that make a role clearly ahead, at normal caution
@@ -55,33 +47,6 @@ RARELY, NO_ROLE = (0.98, 0.016, 0.003, 0.001), (0.3, 0.5, 0.15, 0.05)
 # How each behaviour answers a move that relieves a strained system: -1 falls, 1 rises, 0 no change.
 # What follows or is held rises only if it had fallen, so while both still hold no relief can part them.
 RELIEF = dict(works=-1, follows=1, held=1, loads=0, spills=-1, drains=1)
-
-
-def behaviours(ontology):
-    """Class id -> the ways it should behave, each derived from links around it."""
-    out = {}
-    for k in ontology.links:
-        out.setdefault((k.source, k.relation), set()).add(k.target)
-
-    def ends(source, *relations):
-        return set().union(*(out.get((source, r), ()) for r in relations))
-
-    classes = SEEN + HIDDEN
-    stores = {t for (_, r), found in out.items() if r in (DEPLETES, DRAWS, REPLENISHES) for t in found}
-    limits, edge = set(), set(stores)
-    while edge:                                        # what limits a store, and what limits that
-        edge = set().union(*(ends(s, CONSTRAINED_BY) for s in edge)) - limits - stores
-        limits |= edge
-    short = {s for (s, r), found in out.items() if r == HAS_VARIABLE and found & (stores | limits)}
-    works = {c for c in classes if ends(c, DEPLETES, DRAWS) and ends(c, CONSTRAINED_BY)}
-    rules = dict(
-        works=works,                                                                  # spends a store, has a ceiling
-        held={c for c in classes if ends(c, REGULATED_BY, CONTROLLED_BY, HAS_TARGET)},
-        follows={c for c in classes if ends(c, MODERATED_BY) & works},                # lasts only while effort lasts
-        spills={c for c in classes if any(c in ends(d, CONTRIBUTES) for d in short)}, # comes from running short
-        drains={c for c in classes if c in stores | limits},
-        loads={c for c in classes if c not in works and any(c in ends(s, MODERATED_BY) for s in stores)})
-    return {c: tuple(sorted(w for w, members in rules.items() if c in members)) for c in classes}
 
 
 @dataclass

@@ -250,20 +250,29 @@ class System:
         return {"plan": "call the engineer", "suspects": None} if kind == "unusable" else out
 
 
+CONTROLS = ("scrambled", "swapped", "reworded")
+
+
 # --- compare ----------------------------------------------------------------------------------------
 def main(first, count):
     from eic import exam
+    from eic.behaviours import HIDDEN, SEEN
+    from eic.compiler import LAWS
+    from eic.ontology import load
+    known = load()
     from statistics import mean, median
-    rows, arms = [], ("nothing", "reply", "eic", "alone", *exam.CONTROLS)
+    rows, arms = [], ("nothing", "reply", "eic", "alone", *CONTROLS)
     for seed in range(first, first + count):
         system = System(seed)
         packet, kind = system.packet(), KINDS[seed % len(KINDS)]
         reply = system.reply(kind)
         text = json.dumps(dict(packet=packet, llm_reply=reply))
         idle = exam.nothing(packet)
-        found = dict(nothing=idle, reply=reply if kind != "unusable" else idle, eic=exam.answer(text)[0],
-                     alone=exam.answer(json.dumps(dict(packet=packet, llm_reply=None)))[0],
-                     **{c: exam.answer(text, c)[0] for c in exam.CONTROLS})
+        found = dict(nothing=idle, reply=reply if kind != "unusable" else idle, eic=exam.answer(text, known)[0],
+                     alone=exam.answer(json.dumps(dict(packet=packet, llm_reply=None)), known)[0],
+                     scrambled=exam.answer(text, known.scrambled(seed))[0],
+                     swapped=exam.answer(text, known.swapped(SEEN + HIDDEN, seed))[0],
+                     reworded=exam.answer(text, known.reworded(LAWS, seed))[0])
         scored = {a: system.referee(copy.deepcopy(found[a])) for a in arms}
         for a in arms:
             p = found[a]["prediction"]

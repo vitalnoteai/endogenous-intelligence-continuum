@@ -79,7 +79,7 @@ class Ontology:
 
 
 @lru_cache(maxsize=1)
-def load():
-    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
-    return Ontology({n["id"]: n["label"] for n in graph["nodes"]},
+def load(path=GRAPH):
+    graph = json.loads(Path(path).read_text(encoding="utf-8"))
+    return Ontology({n["id"]: n.get("label", n["id"]) for n in graph.get("nodes", ())},
                     tuple(Link(e["source"], e["relation"], e["target"]) for e in graph["edges"]))

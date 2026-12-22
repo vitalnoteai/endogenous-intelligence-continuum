@@ -42,6 +42,6 @@ if __name__ == "__main__":
     rows = [r for r in rows if r[1] not in void]
     for a in ("told", "nothing", *order):
         print(a, [(r[3], round(r[2], 1)) for r in rows if r[0] == a])
-    print(json.dumps(compare([(r[0], r[1], r[2], r[4]) for r in rows], "told", order, Marks(0.25)), indent=1), "void", sorted(void))
     if file:
         Path(file[0]).write_text(json.dumps(tuned + rows))
+    print(json.dumps(compare([(r[0], r[1], r[2], r[4]) for r in rows if r[0] != "nothing"], "told", order, Marks(0.25)), indent=1), "void", sorted(void))

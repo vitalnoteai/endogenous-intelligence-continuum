@@ -17,10 +17,11 @@ import math
 import re
 
 import numpy as np
-from scipy.stats import norm
+from scipy.special import ndtri
 
 from . import permissions, reserve
 from .contracts import Reading, Settings, Stake
+from .exam import number
 from .grounder import CAPACITY, EFFORT, POOL, REGULATED, RESERVE, ground
 from .problem_finder import BASE, UNKNOWN_NOISE, find
 
@@ -35,6 +36,7 @@ RECOVERS = 4.0        # ticks for a repaired signal to come back by 63%: unknown
 LAG = 4               # ticks between the two groundings whose reserves are compared
 DOUBT = 0.5           # a measured runway is good to about a factor of e^0.5: one trend, two estimates
 DRAWS = 16            # noisy runs of a plan in each rival
+DIGITS = 6            # figures kept of an expected loss, so the last bits of a processor's arithmetic decide nothing
 IRREVERSIBLE = re.compile(r"irreversib|(cannot|can't|can not) be (undone|reversed)", re.I)
 LIMIT = re.compile(r"\b(below|under|less than|above|over|exceeds?|exceeding|more than|greater than)\s+(?:about |around )?"
                    r"(-?\d+(?:\.\d+)?)", re.I)
@@ -43,13 +45,6 @@ FALLS, RISES = re.compile(r"below|under|less|short|run dry|run out", re.I), re.c
 
 class Unusable(ValueError):
     """The packet cannot be read well enough to act on."""
-
-
-def number(value, low=-1e15, high=1e15):
-    """A finite number in range, or None."""
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        return None
-    return float(value) if low <= value <= high else None
 
 
 def _rows(value, words):
@@ -400,7 +395,7 @@ class Rivals:
             chance, place = (d + 0.5) / DRAWS, (d * 7 % DRAWS + 0.5) / DRAWS         # 7 has no factor in DRAWS: spread evenly
             for odds, ticks, share in seen.runways:
                 if chance < odds:
-                    f = math.exp(DOUBT * norm.ppf(place))
+                    f = math.exp(DOUBT * ndtri(place))
                     lives.append((ticks * f, share / f))
                     break
                 chance -= odds
@@ -418,4 +413,4 @@ class Rivals:
                 total += odds * loss / DRAWS
                 ends.append(end)
                 weights.append(odds / DRAWS)
-        return total, np.array(ends), np.array(weights)
+        return float(f"{total:.{DIGITS}g}"), np.array(ends), np.array(weights)
