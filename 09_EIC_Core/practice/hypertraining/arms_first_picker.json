@@ -1,0 +1,1173 @@
+{
+ "schema": "eic-arms-1",
+ "gap": {
+  "skill": "what a message changes",
+  "failure": "misses plain changes of mind: HYPERTRAINING_DECLARED.md, first test",
+  "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+  "metric": "bits over guessing on families of MultiWOZ set aside",
+  "gain": 0.05,
+  "lessons": 2000,
+  "block": 200
+ },
+ "runs": [
+  {
+   "arm": "unaided",
+   "seed": 0,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.0,
+   "lessons": 0,
+   "charged": 0,
+   "seconds": 0.0,
+   "blocks": [],
+   "state": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.7796,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 14.9,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.5654,
+     "gain": 0.5654
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6589,
+     "gain": 0.0935
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6883,
+     "gain": 0.0294
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7002,
+     "gain": 0.0119
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7146,
+     "gain": 0.0144
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7407,
+     "gain": 0.0261
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7591,
+     "gain": 0.0184
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7739,
+     "gain": 0.0148
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7918,
+     "gain": 0.0179
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7796,
+     "gain": -0.0121
+    }
+   ],
+   "state": "ff0ff5fcb7877d1a7e9ead6bc8ba7d13a4469e31bfc1183a3b726e33b3bd1d6b"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3269,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 19.8,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.9463,
+     "gain": 0.9463
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0456,
+     "gain": 0.0993
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1288,
+     "gain": 0.0831
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1791,
+     "gain": 0.0503
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2237,
+     "gain": 0.0445
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2456,
+     "gain": 0.0219
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2519,
+     "gain": 0.0063
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2678,
+     "gain": 0.0159
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2816,
+     "gain": 0.0138
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3269,
+     "gain": 0.0453
+    }
+   ],
+   "state": "fbb82674e8b0a06b92aa86f788bf5c229cdd70befdf86d8f74bb24b86f974ef8"
+  },
+  {
+   "arm": "uniform",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.215,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 17.2,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.8845,
+     "gain": 0.8845
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9117,
+     "gain": 0.0272
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9303,
+     "gain": 0.0186
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9509,
+     "gain": 0.0205
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0586,
+     "gain": 0.1078
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0679,
+     "gain": 0.0092
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1519,
+     "gain": 0.084
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1853,
+     "gain": 0.0334
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1931,
+     "gain": 0.0078
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.215,
+     "gain": 0.022
+    }
+   ],
+   "state": "75d70a6ae668ff252b66f7b7013fba02ccbe3b28c8adbf62542978aa06299426"
+  },
+  {
+   "arm": "adaptive",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3288,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 19.7,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 0.335,
+     "lessons": 200,
+     "development": 0.8408,
+     "gain": 0.8408
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0552,
+     "gain": 0.2144
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1311,
+     "gain": 0.076
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1871,
+     "gain": 0.0559
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2017,
+     "gain": 0.0146
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2372,
+     "gain": 0.0356
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2861,
+     "gain": 0.0488
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2892,
+     "gain": 0.0031
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2849,
+     "gain": -0.0043
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3288,
+     "gain": 0.0439
+    }
+   ],
+   "state": "d8a83d78bdad2e049723e05df3b994b070b7347a5ae70ad764c25250b4407844"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.8082,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 14.8,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.623,
+     "gain": 0.623
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6756,
+     "gain": 0.0526
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7376,
+     "gain": 0.062
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7481,
+     "gain": 0.0105
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7616,
+     "gain": 0.0135
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7743,
+     "gain": 0.0126
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7493,
+     "gain": -0.025
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7699,
+     "gain": 0.0206
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7762,
+     "gain": 0.0063
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.8082,
+     "gain": 0.032
+    }
+   ],
+   "state": "f2146f7a2888209366c456e1ce4afce1a4aff354b21d74aeed9c5695aa6594c6"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3179,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 21.7,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.8973,
+     "gain": 0.8973
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0638,
+     "gain": 0.1665
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1436,
+     "gain": 0.0798
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.179,
+     "gain": 0.0355
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.206,
+     "gain": 0.027
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2442,
+     "gain": 0.0381
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.277,
+     "gain": 0.0329
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2846,
+     "gain": 0.0076
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2826,
+     "gain": -0.0019
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3179,
+     "gain": 0.0352
+    }
+   ],
+   "state": "79fec432235d48f089e3aed2e2fe67f7d95901cc5f52b94b867cb902881ba088"
+  },
+  {
+   "arm": "uniform",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.2286,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 20.0,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9428,
+     "gain": 0.9428
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0658,
+     "gain": 0.123
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0735,
+     "gain": 0.0077
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1332,
+     "gain": 0.0597
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1953,
+     "gain": 0.0621
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.188,
+     "gain": -0.0073
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2364,
+     "gain": 0.0484
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2513,
+     "gain": 0.015
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2523,
+     "gain": 0.001
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2286,
+     "gain": -0.0237
+    }
+   ],
+   "state": "2e584628c245a7cce89be8a1fa3a04015206458e88d70c63841dc528e461fcbe"
+  },
+  {
+   "arm": "adaptive",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.7768,
+   "lessons": 1800,
+   "charged": 2000,
+   "seconds": 13.1,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "none",
+     "chance": 0.33,
+     "lessons": 0,
+     "development": 0.0,
+     "gain": 0.0
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 0.355,
+     "lessons": 200,
+     "development": 0.5984,
+     "gain": 0.5984
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6575,
+     "gain": 0.0591
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7252,
+     "gain": 0.0677
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7335,
+     "gain": 0.0083
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7487,
+     "gain": 0.0152
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7249,
+     "gain": -0.0238
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7757,
+     "gain": 0.0508
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.795,
+     "gain": 0.0193
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7768,
+     "gain": -0.0182
+    }
+   ],
+   "state": "b1b4649e35c7749c51daa780e88d51a3a45909315f06d3366ed370871326807c"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.802,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 15.3,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6205,
+     "gain": 0.6205
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6862,
+     "gain": 0.0657
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7017,
+     "gain": 0.0155
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7244,
+     "gain": 0.0228
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7495,
+     "gain": 0.0251
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7807,
+     "gain": 0.0312
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7906,
+     "gain": 0.0098
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7869,
+     "gain": -0.0037
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7872,
+     "gain": 0.0004
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.802,
+     "gain": 0.0148
+    }
+   ],
+   "state": "514c597af7135b3d4dca61926d67a53889e9fea1759d90cecf27a5ba514f00d4"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3101,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 21.1,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.936,
+     "gain": 0.936
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0459,
+     "gain": 0.1099
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1334,
+     "gain": 0.0875
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1769,
+     "gain": 0.0434
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1979,
+     "gain": 0.021
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2399,
+     "gain": 0.0421
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2795,
+     "gain": 0.0396
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2835,
+     "gain": 0.004
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3173,
+     "gain": 0.0338
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3101,
+     "gain": -0.0073
+    }
+   ],
+   "state": "7226e49170e00dc63960f4a380e456387e297712be6819ce4fde4c292c843315"
+  },
+  {
+   "arm": "uniform",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.1307,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 17.0,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.593,
+     "gain": 0.593
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9827,
+     "gain": 0.3897
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0898,
+     "gain": 0.1071
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1121,
+     "gain": 0.0222
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0949,
+     "gain": -0.0171
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1073,
+     "gain": 0.0124
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1505,
+     "gain": 0.0432
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1191,
+     "gain": -0.0314
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1386,
+     "gain": 0.0196
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1307,
+     "gain": -0.008
+    }
+   ],
+   "state": "e0d6ab43bc32f83455fabcce154085fbfe60f627df27206779fb3a12d6f807b0"
+  },
+  {
+   "arm": "adaptive",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.7978,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 15.7,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "chance": 0.385,
+     "lessons": 200,
+     "development": 0.5709,
+     "gain": 0.5709
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7087,
+     "gain": 0.1378
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7312,
+     "gain": 0.0225
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7539,
+     "gain": 0.0227
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7739,
+     "gain": 0.02
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.774,
+     "gain": 0.0001
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7664,
+     "gain": -0.0076
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7624,
+     "gain": -0.004
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7762,
+     "gain": 0.0138
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7978,
+     "gain": 0.0216
+    }
+   ],
+   "state": "dc29e08d117026b27ed9c735ca9e0a3c634c7b8c105980846ec6f57d119f2c85"
+  }
+ ],
+ "frozen": {
+  "unaided": {
+   "file": "unaided.json",
+   "state": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "seed": 0
+  },
+  "single:Taskmaster-1": {
+   "file": "single-taskmaster-1.json",
+   "state": "f2146f7a2888209366c456e1ce4afce1a4aff354b21d74aeed9c5695aa6594c6",
+   "seed": 2
+  },
+  "single:MultiWOZ": {
+   "file": "single-multiwoz.json",
+   "state": "fbb82674e8b0a06b92aa86f788bf5c229cdd70befdf86d8f74bb24b86f974ef8",
+   "seed": 1
+  },
+  "uniform": {
+   "file": "uniform.json",
+   "state": "2e584628c245a7cce89be8a1fa3a04015206458e88d70c63841dc528e461fcbe",
+   "seed": 2
+  },
+  "adaptive": {
+   "file": "adaptive.json",
+   "state": "d8a83d78bdad2e049723e05df3b994b070b7347a5ae70ad764c25250b4407844",
+   "seed": 1
+  }
+ },
+ "cost": {
+  "lessons": 24000,
+  "seconds": 210.3
+ }
+}
