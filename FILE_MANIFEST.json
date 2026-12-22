@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4141,
+  "file_count": 4215,
   "files": [
     {
       "path": ".gitattributes",
@@ -20250,8 +20250,8 @@
     },
     {
       "path": "09_EIC_Core/ARCHITECTURE.md",
-      "sha256": "bca5cc15ad340bfbb0dba05b7cedc5d16cc6451f9321e28ebc8b2a4f1b86c7f3",
-      "bytes": 3400
+      "sha256": "7e0c478a01e509f224729c43d7ea98235805325b5d33050cb1f10b432597f5b4",
+      "bytes": 6652
     },
     {
       "path": "09_EIC_Core/EXAM_DECLARED.md",
@@ -20260,13 +20260,13 @@
     },
     {
       "path": "09_EIC_Core/STATUS.md",
-      "sha256": "19a47f42ef5aac3c9e94572794cee568b546bf14954e745185eb1bbfdca1996a",
-      "bytes": 1146
+      "sha256": "2956ba731bd88eb4127a84877dcefa60168f8f632a80709f2317ba287abd8fe0",
+      "bytes": 14386
     },
     {
       "path": "09_EIC_Core/assurance/GAPS.md",
-      "sha256": "4d93b3e512efd275c46bc02ad7c64ff072e6f455c3b344f50ac17929e4cff767",
-      "bytes": 12679
+      "sha256": "96c0972add1c02fe14cbea459a36b6c17910c127ceb77d0087925dc48a961d85",
+      "bytes": 13349
     },
     {
       "path": "09_EIC_Core/assurance/QUALITY.md",
@@ -20279,9 +20279,19 @@
       "bytes": 4582
     },
     {
+      "path": "09_EIC_Core/assurance/RUNTIME_MATRIX.csv",
+      "sha256": "9a1e01afc44b6733fede98b5ca225f54b53f24fc58a825c83a1a5c2738b83c41",
+      "bytes": 37252
+    },
+    {
       "path": "09_EIC_Core/assurance/VERIFICATION_MATRIX.csv",
-      "sha256": "bbe30cf67c0b5a53bc25d35e730180ff73c42683a331521f7526fb58fa287e93",
-      "bytes": 43935
+      "sha256": "6b0f6b1d0cc4a1453bb5cf7ea386a3f4ccac57e68838cf7c41235c0f0bde74f1",
+      "bytes": 43613
+    },
+    {
+      "path": "09_EIC_Core/assurance/build_runtime_matrix.py",
+      "sha256": "d1d8a397b13af550bf8ddc0cda4bc28da55f28a33526b9c6a247862856b4812d",
+      "bytes": 29535
     },
     {
       "path": "09_EIC_Core/eic/__init__.py",
@@ -20290,8 +20300,8 @@
     },
     {
       "path": "09_EIC_Core/eic/act.py",
-      "sha256": "6a7eca878ced2046c12e257fd6acec662d88cb6dddeec4f5f1e1b9659921edf7",
-      "bytes": 8607
+      "sha256": "0f88901e849940057f5e7187fec00b5dfa60f346bfc864dc34bfbf201f4605d4",
+      "bytes": 10594
     },
     {
       "path": "09_EIC_Core/eic/behaviours.py",
@@ -20315,18 +20325,18 @@
     },
     {
       "path": "09_EIC_Core/eic/compiler.py",
-      "sha256": "901e89ae2c8d6451f21ad49654838839c160306d8690df097483b749b40c1a22",
-      "bytes": 67142
+      "sha256": "8d66904b2cfb612ebaf3a6b995e65f8009cfd6876d5b203a6324f72a31818600",
+      "bytes": 85075
     },
     {
       "path": "09_EIC_Core/eic/contracts.py",
-      "sha256": "dbaa428280aebd6eae013ed04cfc1dbed165b368fc52fef3ef7b915c6e0d2a37",
-      "bytes": 6829
+      "sha256": "c26975ca0cc45902588228e1fcce8d97bbdf1689b9e6872e2991cbcb57a3652a",
+      "bytes": 9974
     },
     {
       "path": "09_EIC_Core/eic/controller.py",
-      "sha256": "03ef02fd2bdef2e2e98bcd68c86b9bf3cc6f3c69e79410e04af071e3b7f22546",
-      "bytes": 18208
+      "sha256": "3b2ecae3495ec643f92a6ec2eadb3a769416cd2dcb6daa7629a38439303e0161",
+      "bytes": 19854
     },
     {
       "path": "09_EIC_Core/eic/courses.py",
@@ -20335,8 +20345,8 @@
     },
     {
       "path": "09_EIC_Core/eic/equations.py",
-      "sha256": "5aa6188864736d94c9cbebe514d42a8dbff0b4069e95df0435dce84926dda453",
-      "bytes": 5292
+      "sha256": "4d91534b4b529c45b4c4acb2daa17535392ede3774f4afde2d46f3b023e76217",
+      "bytes": 4957
     },
     {
       "path": "09_EIC_Core/eic/evidence_gate.py",
@@ -20364,6 +20374,161 @@
       "bytes": 23582
     },
     {
+      "path": "09_EIC_Core/eic/foundation/FORMAT.md",
+      "sha256": "31263840bdb36c2401d1081a106c9b57c10287eafdb7d87199709ebcfeb9c1f5",
+      "bytes": 5102
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/__init__.py",
+      "sha256": "147cdfbb2a95a610595f6cc9b74128fa7b305714454cb6e28952931290050e2e",
+      "bytes": 6253
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/discovered.py",
+      "sha256": "ac9da40c6c1f67f906c930e692dc03c15f081c9faa2bd3bebe96a9eb91a1fd65",
+      "bytes": 14168
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/effects.py",
+      "sha256": "3b975d4d2423262a140b03af54f4c5a9db9e4f80f9e7101e78c4ed6a593d5ae9",
+      "bytes": 11004
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/evaluate.py",
+      "sha256": "2446f58b1549fe49781265e8491ae1909398a3f38f937ebd97369a527bad41cf",
+      "bytes": 4927
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/explore.py",
+      "sha256": "ed76bcccf291c4acc962c6c8781ca6f5bd7411997e0e7f014121ba34440d5479",
+      "bytes": 16813
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/growth.py",
+      "sha256": "8c5267ccf1f45865aaef3ca6292a5077ffecac9c89e0b36c63ebb3e11a1aad16",
+      "bytes": 33384
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/keeping.py",
+      "sha256": "cee61afb5166cd368d9620c2dd1c024a1870d445322df4c7a270ce6cd01db76c",
+      "bytes": 12131
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/laws.py",
+      "sha256": "0f5fa7d25965b2714e58ebbcb13aacb343c5f95a7fdfa9cc12e194b01c8b1a86",
+      "bytes": 16839
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/loop.py",
+      "sha256": "4b098d4f1a6d8bb7bc9e1870049e2e0a4bced3f52ba72ee1c398e9e229ca9b2a",
+      "bytes": 5872
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/making.py",
+      "sha256": "86e050f575ddfa8801d9a29259e4d61f8acdc0f719ba207dd53f72103b40b702",
+      "bytes": 11013
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/matching.py",
+      "sha256": "7e8721d09e34a6ae5b62686534d95ea1e70c9baeccd2741b0ece52ae710b4899",
+      "bytes": 8251
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/meaning.py",
+      "sha256": "df4d2bdc0d5582d9d42a9fa865ed9c4cbbdcf08373013c086d731ca36334c9f4",
+      "bytes": 5062
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/mechanics.py",
+      "sha256": "2c22b02ad84703e5e8855479e3e3c39a419a48fdd50cacafa008245ab55a2d1a",
+      "bytes": 5182
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/mechanisms.py",
+      "sha256": "de607710f6e896e402330cbfd5802b9c4b0eaf81a84f37f75c0c72df413a004b",
+      "bytes": 3758
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/memory.py",
+      "sha256": "2e469c072857e05a4849c03767a4df35ddd3414e6529cd5f97f70f53fb37976f",
+      "bytes": 1901
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/operate.py",
+      "sha256": "d729ebcad7601ddc94e4457b1750c37f91d2f40a2287a14aa1b620327c1ca9f3",
+      "bytes": 44077
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/probe.py",
+      "sha256": "6aa06c70c41644e7399f75c7da211cdd11a02b7821f05f1541dcff1948444e0c",
+      "bytes": 7075
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/procedure.py",
+      "sha256": "853544df7f5f2161efe76ffc8bb300c00a0eeb36b422d9904ed7bdb9c1efe615",
+      "bytes": 16778
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/proof.py",
+      "sha256": "978828c159ddb5776f5c5685b5b5777cd6c95ecd6914e714c2c7b02532593776",
+      "bytes": 13388
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/recheck.py",
+      "sha256": "9c4d6f1f548bd9b8f43f83e43ccee000c0b5ddcb887534d9e632834915e1e4eb",
+      "bytes": 8297
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/record.py",
+      "sha256": "79e37b82b4129bac1442b8f8984af0a65eee06623f4c6e5362181e8d85a24c8e",
+      "bytes": 7225
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/rivals.py",
+      "sha256": "1da41f04ddf1f66132a9497622c5750c5aa22eb39339a75759f64b78210f1fa1",
+      "bytes": 8209
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/rules.py",
+      "sha256": "7a7048d0786142b702cbd3ef7c7372e41b7e259a89a1f728ad87805228eaf9fd",
+      "bytes": 1691
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/run.py",
+      "sha256": "ff693e0cdf12796ec24754c6c8007455947625a971348ec4d9463e6997d545a2",
+      "bytes": 4574
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/search.py",
+      "sha256": "bcb3e057e650dbe588597dbfc00c56a4f1b7f88260552b0dce4086a2880f22ce",
+      "bytes": 25296
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/shared.py",
+      "sha256": "b88a9a561df596114d652030573e24681f2ba2e0aca75469a6fd0814172c7fad",
+      "bytes": 12056
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/skills.py",
+      "sha256": "9a561ac3d1bd79f384b562d2b348a27b6cca29a1b14e49cc9ce22e9d2dad3867",
+      "bytes": 5235
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/systems.py",
+      "sha256": "3673b6a73968ea89be749cdc2be01422fdaf63710101d0bc64da416be3025e9c",
+      "bytes": 13577
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/work.py",
+      "sha256": "1a68c9350e7009221853b8190ceab3dfbdc3e5211ab76151c8a8ed62e299bbd0",
+      "bytes": 5344
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/write.py",
+      "sha256": "8b33fa7d12d61eb2b1f7d89321f57d078e4448066cc91f13d885cb2fded84021",
+      "bytes": 7172
+    },
+    {
       "path": "09_EIC_Core/eic/grounder.py",
       "sha256": "bf741dccad110db68463d325eecf2ce2d30db166fc394427127229406e0f2a7e",
       "bytes": 17354
@@ -20385,8 +20550,13 @@
     },
     {
       "path": "09_EIC_Core/eic/ontology.py",
-      "sha256": "383594e36ad260bb87fe76fa9c32db2a3c3f3027baf5bf7b3c928d734c8fdc18",
-      "bytes": 3911
+      "sha256": "0f7a46b98292cbaea99c0c1e6e62ad28026d1266e738479d20757a5924da345c",
+      "bytes": 4715
+    },
+    {
+      "path": "09_EIC_Core/eic/pathway.py",
+      "sha256": "680fee4b8bf26e343e88165d4b406dc3a07286148521f5c3af82706ef2b28f1e",
+      "bytes": 22407
     },
     {
       "path": "09_EIC_Core/eic/permissions.py",
@@ -20394,19 +20564,24 @@
       "bytes": 5141
     },
     {
+      "path": "09_EIC_Core/eic/picture.py",
+      "sha256": "f7d4efc050da3bdd140524ccceb8142f4f0ba53978695ee43b682ede7dc7126a",
+      "bytes": 10070
+    },
+    {
       "path": "09_EIC_Core/eic/planner.py",
-      "sha256": "2a0f43b2744a2ca3f8bde97374b826caad7dfb5535cfae6ee9739ace10f56c19",
-      "bytes": 31246
+      "sha256": "da759c91231b63680a9f968d90e8adee2a2f262bc5cc6d214b6fcfcba91ce168",
+      "bytes": 33278
     },
     {
       "path": "09_EIC_Core/eic/problem_finder.py",
-      "sha256": "8bcc8d2986260976388c21f895e8c47b7ab9b59702af5e6336c0668770e4c8ab",
-      "bytes": 13019
+      "sha256": "6af74596aa9cd582f52aa2928690505da0cde3b98231af0aea41ab824cc12bbd",
+      "bytes": 14172
     },
     {
       "path": "09_EIC_Core/eic/reasoner.py",
-      "sha256": "025eb17efc876596d06e94c1acff52f35cbd9970504a36bee9c3229a2b832d2d",
-      "bytes": 9508
+      "sha256": "08aafea5980c3aa79216d355389267c8dc0736b35296f385b15666e5f530d09b",
+      "bytes": 9993
     },
     {
       "path": "09_EIC_Core/eic/rebuilder.py",
@@ -20449,14 +20624,94 @@
       "bytes": 4430
     },
     {
+      "path": "09_EIC_Core/eic/understanding/WORDNET_LICENSE.txt",
+      "sha256": "15aff7ec2af32811700f0ed91e0e13ed868548887b1ea12b1b01ba3fb58ea236",
+      "bytes": 1680
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/__init__.py",
+      "sha256": "fc3495f808101f11a147a85636cc48c780b27e05ecbb4dd80cd9b5ec6d3f0874",
+      "bytes": 365
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/application.py",
+      "sha256": "a1603b72cabb2461458898893d36dfdf756ae1d041dae6edce7d722e8ec30821",
+      "bytes": 18246
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/dimensions.json",
+      "sha256": "98318be03c77c6697ae16463406f13e81feab0774fe8f80b9372820776371100",
+      "bytes": 7676
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/experience.py",
+      "sha256": "6ebe562fa964437cebd0f052a7db2dfa5ffa1fd624100a9bad07ff896bdd4a19",
+      "bytes": 5817
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/mind.py",
+      "sha256": "a3df1fadc21057eb8d6114422af123d8338836c2c41602a829ddca22a1c25efa",
+      "bytes": 19301
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/questions.py",
+      "sha256": "08d8ce52c54103bdf4d7d5334ef22c1f0958e17c66a7606d41895695b6cf5650",
+      "bytes": 31513
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/reader.py",
+      "sha256": "aef46b6871d3bec0a275967d683e794c8de0df7e1a27ef99e5f70c7d57dfbbc3",
+      "bytes": 18049
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/reality.py",
+      "sha256": "05cc9a95b4321f7f9ebcbfc966e27fc087b94335ab07fdeae517b6d746a47d94",
+      "bytes": 6167
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/shared.py",
+      "sha256": "3a11f791da392269de506a3996b25d77d73f079f92ea7fb7bf4f4588b89df1bd",
+      "bytes": 8784
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/store.py",
+      "sha256": "64113b478f44ff6b0984f08f58ad31329dc9911a87dfa6b26a060ac7472a1959",
+      "bytes": 14572
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/track.json",
+      "sha256": "2328232f206588d75cd8cae84f707db3aa4e9508306bc636156625bab66e455d",
+      "bytes": 820
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/words.bin.gz",
+      "sha256": "e283fbee2cf2571b92c1ab9da825b6ac7140bd6c028d4605a2af52ddd3098980",
+      "bytes": 3328316
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/words.py",
+      "sha256": "f4f14e3afdc5164ada13aed9f95cc7e581e7ab25dbd3b78b29e6341771ed9a5f",
+      "bytes": 4760
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/words.tsv.gz",
+      "sha256": "3ed6257aa12414d5601e3469472a6bf20b568456f9dbfb6523a9db71e771e942",
+      "bytes": 280937
+    },
+    {
+      "path": "09_EIC_Core/eic/understanding/work.py",
+      "sha256": "be19503b30da3c4f657e40631113cfa62cc9d73c37f1cbc56b05338c43c945c1",
+      "bytes": 10083
+    },
+    {
       "path": "09_EIC_Core/eic/worlds/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
     },
     {
       "path": "09_EIC_Core/eic/worlds/base.py",
-      "sha256": "37991135c71e1d48e390cdc019a7aa9f8b77401c31be0e23cb2a738c666ece96",
-      "bytes": 5128
+      "sha256": "28b1096751e15d443c05047d8ef878cedeea1c1ac2170698ef31ca28fbf50edf",
+      "bytes": 5290
     },
     {
       "path": "09_EIC_Core/eic/worlds/hemorrhage_world.py",
@@ -20499,6 +20754,16 @@
       "bytes": 3336
     },
     {
+      "path": "09_EIC_Core/practice/course.py",
+      "sha256": "5471101bfa67babbbb093fdf23d8f230dcf207722fffb4f058ff7d4c3c721780",
+      "bytes": 3732
+    },
+    {
+      "path": "09_EIC_Core/practice/course_world.py",
+      "sha256": "63bfdb0699a3ac023ac26eb44ebfe9e1fa06e977b2dfbf81f13c1ba7e53d8cd5",
+      "bytes": 2824
+    },
+    {
       "path": "09_EIC_Core/practice/develop.py",
       "sha256": "b300eb50a32cee79dab18f56559c4baf52db3ec4c15967c53413b9dbfacbd9a3",
       "bytes": 3073
@@ -20537,6 +20802,26 @@
       "path": "09_EIC_Core/practice/synthetic.py",
       "sha256": "61eec291aca7653b9e5dcfc87297a7bbc648b7ae80904252854df89166a0fb12",
       "bytes": 4087
+    },
+    {
+      "path": "09_EIC_Core/practice/understanding/develop.json",
+      "sha256": "0dd3c3b60f2f4c7e203ae61009a5236c6aeb7a0d9b4c664b4d6781b18197a556",
+      "bytes": 6145
+    },
+    {
+      "path": "09_EIC_Core/practice/understanding/held.json",
+      "sha256": "e33d6798607b9ad530f0ba2074edb74ddb10dbad3a8d3281dc5eb6b143be41a3",
+      "bytes": 7949
+    },
+    {
+      "path": "09_EIC_Core/practice/understanding/make_cases.py",
+      "sha256": "381bf525357868d34332b91d2e329f152bf55c80742f4d357e4edc9ade9875bd",
+      "bytes": 9355
+    },
+    {
+      "path": "09_EIC_Core/practice/understanding/score.py",
+      "sha256": "f6135784067dafd8e52cf5d8619dd693e2f09503c41dfab9ebfef7d1c57eab3b",
+      "bytes": 2459
     },
     {
       "path": "09_EIC_Core/pulse_bridge/bridge.cpp",
@@ -20590,13 +20875,23 @@
     },
     {
       "path": "09_EIC_Core/tests/test_compiler.py",
-      "sha256": "1f03c2f42c19e91623142858681a3466884e962ce458b0badee580ca8ea852cf",
-      "bytes": 11328
+      "sha256": "8635601c96634da9a10d49c94938d866b985ecfe2451ee20e0b190837d399870",
+      "bytes": 11347
     },
     {
       "path": "09_EIC_Core/tests/test_container.py",
       "sha256": "46445bc2efe37ca473dafa6cdf2b2ffc92d71cbc6cb9dd57e200af593919a2cc",
       "bytes": 2925
+    },
+    {
+      "path": "09_EIC_Core/tests/test_effects.py",
+      "sha256": "935ec333cc6efa7c05f15d277e2113c4de368b5e5fd130385eae867b86550c22",
+      "bytes": 6131
+    },
+    {
+      "path": "09_EIC_Core/tests/test_evaluate.py",
+      "sha256": "592f0bdc8532ba121979a7fcdce965f020aa581471fffa901ace43cbbcbd23f4",
+      "bytes": 2272
     },
     {
       "path": "09_EIC_Core/tests/test_evidence_gate.py",
@@ -20609,9 +20904,24 @@
       "bytes": 13254
     },
     {
+      "path": "09_EIC_Core/tests/test_foundation.py",
+      "sha256": "14697e56835d90bb39239d525b84d9981a4a1903484f2bc4d9748d4d6912c254",
+      "bytes": 15167
+    },
+    {
+      "path": "09_EIC_Core/tests/test_foundation_run.py",
+      "sha256": "6c0a4531bbc0b45740dec2a6d9ff7b31e3287532d99aae276e35c285d23bdab9",
+      "bytes": 1730
+    },
+    {
       "path": "09_EIC_Core/tests/test_grounder.py",
       "sha256": "b474aeacca4d94dcaa1c7bc5f94148c9470d0bccd55483787a870867b7d72e16",
       "bytes": 7895
+    },
+    {
+      "path": "09_EIC_Core/tests/test_growth.py",
+      "sha256": "52acc7a56b12b8134cebbbed29d519da362d361ed92cb70d4073bc9c1c1f5e6e",
+      "bytes": 6500
     },
     {
       "path": "09_EIC_Core/tests/test_inventor.py",
@@ -20624,14 +20934,19 @@
       "bytes": 4686
     },
     {
+      "path": "09_EIC_Core/tests/test_laws.py",
+      "sha256": "0242b9a52206a719c89e574283b0ba6d759c4f3d12c8a1c0de336f859ce21d9e",
+      "bytes": 14126
+    },
+    {
       "path": "09_EIC_Core/tests/test_llm_partner.py",
       "sha256": "853cbfeb80e16d1fd28ee74d0f3f4922e94d98d8f6ab8bac8e988f952cce4f55",
       "bytes": 16093
     },
     {
       "path": "09_EIC_Core/tests/test_loop.py",
-      "sha256": "c06ca913c28143cb011b45f02349a55687367ca336900263fc9a06964ef5d07d",
-      "bytes": 7585
+      "sha256": "68087f9e9404ca7b0602b33c9f43979643b144c45b3f9761a1b3c5cde86b7cb0",
+      "bytes": 7760
     },
     {
       "path": "09_EIC_Core/tests/test_ontology.py",
@@ -20639,9 +20954,24 @@
       "bytes": 1136
     },
     {
+      "path": "09_EIC_Core/tests/test_operate.py",
+      "sha256": "f75995f7d944a4ca5e4440ad5dd2ec92ffba77f8ca914b077bd6b0998abc7c1f",
+      "bytes": 13098
+    },
+    {
+      "path": "09_EIC_Core/tests/test_pathway.py",
+      "sha256": "9dcc0b49d8535f370666630297a6013adbef757825fb6d4f4be72acbb8be6d82",
+      "bytes": 4011
+    },
+    {
       "path": "09_EIC_Core/tests/test_person.py",
       "sha256": "e910d3579e0962fb2c31b9992d9a7e0ef41a8ecf62b6792dc860e8ff5e05aa10",
       "bytes": 5983
+    },
+    {
+      "path": "09_EIC_Core/tests/test_picture.py",
+      "sha256": "56aa8ac0330ceedba5d18f69398368e90ab10d175b8b75b4801e5868b83ad696",
+      "bytes": 5774
     },
     {
       "path": "09_EIC_Core/tests/test_planner.py",
@@ -20652,6 +20982,16 @@
       "path": "09_EIC_Core/tests/test_problem_finder.py",
       "sha256": "150433394ed1479a32f5394765e391cbe47bc653deec248a718bf3336615a3d2",
       "bytes": 4309
+    },
+    {
+      "path": "09_EIC_Core/tests/test_procedure.py",
+      "sha256": "ca6fc64809771c490f815a34e9c77f7377fdb0d8341b183dcc24b75fee66302b",
+      "bytes": 4777
+    },
+    {
+      "path": "09_EIC_Core/tests/test_proof.py",
+      "sha256": "a111497f4e3339afedb3192145d6d63491a61f3b352a720fe2d6759875b8b8d6",
+      "bytes": 4531
     },
     {
       "path": "09_EIC_Core/tests/test_reasoner.py",
@@ -20682,6 +21022,36 @@
       "path": "09_EIC_Core/tests/test_scoring.py",
       "sha256": "b3ecf02631a697995cd8768916d3ba2d184ca8086bfdf8f1d13490031f154d64",
       "bytes": 1774
+    },
+    {
+      "path": "09_EIC_Core/tests/test_search.py",
+      "sha256": "2b341938bb750652d5f3de8984de4e8e769065c0f6f3ce545a807e135ba7145c",
+      "bytes": 4502
+    },
+    {
+      "path": "09_EIC_Core/tests/test_setup.py",
+      "sha256": "886ae20756f3f9e6f4d30d35158e35e6c258103977c7381ad91582b3c15f9193",
+      "bytes": 18787
+    },
+    {
+      "path": "09_EIC_Core/tests/test_time.py",
+      "sha256": "d2f583ac53791e076aeb16e4a30d45807278edd622b3aa174cc467a3a6c14091",
+      "bytes": 5394
+    },
+    {
+      "path": "09_EIC_Core/tests/test_traceability.py",
+      "sha256": "5dedba4bd6e3dd3fab66a599f81cda65e37bd534fe5ef3cc68fe793499aa0574",
+      "bytes": 1544
+    },
+    {
+      "path": "09_EIC_Core/tests/test_understanding.py",
+      "sha256": "35646c2b9a2372957a442fe8d008e3027c0bd72fe0746823b4c1bb3cac206139",
+      "bytes": 20825
+    },
+    {
+      "path": "09_EIC_Core/tools/build_lexicon.py",
+      "sha256": "78a5c0260a9fe6583a0d710e845f2988b686e75d8d9cb15f63c253ae348caa0a",
+      "bytes": 6324
     },
     {
       "path": "CHANGELOG.md",

@@ -1,0 +1,262 @@
+[
+ {
+  "text": "Find a way for two clinics to share one ultrasound machine without double bookings, even when the network is down.",
+  "kind": "instruct",
+  "outcome": "invent",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Temporal Technological Operational Biological Organizational"
+ },
+ {
+  "text": "Why does bread go stale faster in the fridge?",
+  "kind": "ask",
+  "outcome": "explain",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Biological Scientific"
+ },
+ {
+  "text": "Write release notes for the engineers. Keep them under 200 words.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Informational Technological"
+ },
+ {
+  "text": "Not that file, the other one.",
+  "kind": "correct",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": ""
+ },
+ {
+  "text": "FYI, the supplier raised prices by 8 percent.",
+  "kind": "inform",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Economic"
+ },
+ {
+  "text": "We could rent out the roof for solar panels.",
+  "kind": "propose",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Economic Physical Engineering Technological"
+ },
+ {
+  "text": "Fix the leak under the sink before the guests arrive tonight.",
+  "kind": "instruct",
+  "outcome": "fix",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Temporal Engineering"
+ },
+ {
+  "text": "Which of these two vaccines should we stock, given that our freezer only reaches minus 20?",
+  "kind": "ask",
+  "outcome": "decide",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 0,
+  "dimensions": "Biological Physical Technological Resource"
+ },
+ {
+  "text": "Forecast next year's rainfall for the farmers' cooperative so they can choose their crops.",
+  "kind": "instruct",
+  "outcome": "predict",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 1,
+  "dimensions": "Environmental Biological Temporal"
+ },
+ {
+  "text": "Plan a funeral that respects both Hindu and Catholic customs.",
+  "kind": "instruct",
+  "outcome": "plan",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Cultural Social"
+ },
+ {
+  "text": "Cut the energy use of the data center by a third. Uptime must stay above 99.9 percent.",
+  "kind": "instruct",
+  "outcome": "improve",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Computational Technological Resource Mathematical"
+ },
+ {
+  "text": "I wonder if octopuses dream.",
+  "kind": "explore",
+  "outcome": "discover",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Biological Psychological"
+ },
+ {
+  "text": "How can I prevent falls in the nursing home bathroom?",
+  "kind": "ask",
+  "outcome": "prevent",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Safety Biological Physical Spatial Human"
+ },
+ {
+  "text": "Sounds good, do it.",
+  "kind": "approve",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": ""
+ },
+ {
+  "text": "Explain inflation to my grandmother, because she thinks the bank is stealing from her.",
+  "kind": "instruct",
+  "outcome": "explain",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 1,
+  "dimensions": "Economic Psychological Social Human"
+ },
+ {
+  "text": "Send the invoice to the client on the first of each month.",
+  "kind": "instruct",
+  "outcome": "run",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Economic Temporal Operational"
+ },
+ {
+  "text": "Is it legal to record phone calls in Texas?",
+  "kind": "ask",
+  "outcome": "answer",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Legal Social Technological"
+ },
+ {
+  "text": "Teach the volunteers to use the defibrillator by Saturday.",
+  "kind": "instruct",
+  "outcome": "learn",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Biological Safety Temporal Human"
+ },
+ {
+  "text": "Actually, use kilograms.",
+  "kind": "correct",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Mathematical"
+ },
+ {
+  "text": "Build an app that helps blind people cross the street. It should never tell anyone to walk when a car is coming.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Safety Technological Biological Human Spatial Computational"
+ },
+ {
+  "text": "Help my brother and me agree on who keeps the house.",
+  "kind": "instruct",
+  "outcome": "agree",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Social Economic Legal"
+ },
+ {
+  "text": "How much paint do I need for a wall of 4 by 3 meters?",
+  "kind": "ask",
+  "outcome": "answer",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Mathematical Spatial"
+ },
+ {
+  "text": "Investigate whether the new shift schedule causes more medication errors.",
+  "kind": "instruct",
+  "outcome": "discover",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Safety Biological Causal Temporal Human Organizational"
+ },
+ {
+  "text": "Compose a lullaby in Welsh for my newborn niece.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Cultural Human Psychological"
+ },
+ {
+  "text": "What if patients scored their own triage nurses?",
+  "kind": "propose",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Social Biological Psychological Organizational"
+ },
+ {
+  "text": "The report is too long and too technical for the board. Shorten it.",
+  "kind": "instruct",
+  "outcome": "improve",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 1,
+  "dimensions": "Informational Organizational Psychological"
+ }
+]

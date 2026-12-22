@@ -1,0 +1,302 @@
+[
+ {
+  "text": "Can you find out why our greenhouse tomatoes keep splitting after heavy rain? I need to know before we replant on March 3.",
+  "kind": "ask",
+  "outcome": "explain",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Biological Environmental Temporal"
+ },
+ {
+  "text": "Write a one-page letter to my landlord asking to fix the boiler, because my mother is 82 and the flat drops to 12 degrees at night.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 1,
+  "dimensions": "Physical Legal Human Biological Safety"
+ },
+ {
+  "text": "No, I meant the second version, not the first.",
+  "kind": "correct",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": ""
+ },
+ {
+  "text": "What if we let the drones charge each other in the air instead of landing?",
+  "kind": "propose",
+  "outcome": "invent",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Engineering Technological Spatial"
+ },
+ {
+  "text": "Compare these three savings accounts and tell me which one is best for my daughter. The money must never be locked for more than a year.",
+  "kind": "instruct",
+  "outcome": "decide",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Economic Temporal Mathematical"
+ },
+ {
+  "text": "Just so you know, the council approved the bridge budget yesterday.",
+  "kind": "inform",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Economic Organizational Legal"
+ },
+ {
+  "text": "Predict how many patients will arrive at the emergency department next weekend so that we can schedule enough nurses.",
+  "kind": "instruct",
+  "outcome": "predict",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 0,
+  "dimensions": "Temporal Human Operational Biological Mathematical Resource"
+ },
+ {
+  "text": "How do I translate this contract into Portuguese without changing its legal meaning?",
+  "kind": "ask",
+  "outcome": "plan",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Legal Cultural Informational"
+ },
+ {
+  "text": "Yes, go ahead with that.",
+  "kind": "approve",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": ""
+ },
+ {
+  "text": "The login page crashes whenever someone uses an emoji in their password. Fix it by Friday.",
+  "kind": "instruct",
+  "outcome": "fix",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Computational Technological Security Informational"
+ },
+ {
+  "text": "I've been wondering whether grief changes how people remember music.",
+  "kind": "explore",
+  "outcome": "discover",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Psychological Cultural Scientific Human"
+ },
+ {
+  "text": "Design a playground for children in wheelchairs. It has to survive salt air and must not cost more than 90,000 euros.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Physical Economic Human Environmental Engineering Safety Spatial Biological"
+ },
+ {
+  "text": "Is it safe to store lithium batteries in a wooden shed?",
+  "kind": "ask",
+  "outcome": "answer",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Safety Physical Engineering Technological"
+ },
+ {
+  "text": "Reduce the time it takes to load our trucks, since drivers are quitting over the long shifts.",
+  "kind": "instruct",
+  "outcome": "improve",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 1,
+  "receiver": 0,
+  "dimensions": "Temporal Operational Human Physical Organizational"
+ },
+ {
+  "text": "Prepare a lesson about volcanoes for ten-year-olds with no reading homework.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Informational Human Psychological Environmental Scientific"
+ },
+ {
+  "text": "Our two clubs both claim the field on Sundays. Help us reach an agreement everyone can live with.",
+  "kind": "instruct",
+  "outcome": "agree",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Social Temporal Spatial Organizational"
+ },
+ {
+  "text": "Should I take the job in Oslo or stay near my parents?",
+  "kind": "ask",
+  "outcome": "decide",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Social Spatial Economic Human"
+ },
+ {
+  "text": "Stop the irrigation pump tonight if the tank falls below 20 percent.",
+  "kind": "instruct",
+  "outcome": "run",
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Temporal Resource Engineering Technological Environmental"
+ },
+ {
+  "text": "Invent a way to purify water with nothing but sunlight and waste plastic, so villages without power can use it.",
+  "kind": "instruct",
+  "outcome": "invent",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 1,
+  "receiver": 0,
+  "dimensions": "Physical Environmental Scientific Resource Engineering"
+ },
+ {
+  "text": "Actually the deadline moved to June 12.",
+  "kind": "correct",
+  "outcome": null,
+  "deadline": 1,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Temporal"
+ },
+ {
+  "text": "Teach me enough statistics to read medical papers. I'm a paramedic.",
+  "kind": "instruct",
+  "outcome": "learn",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Mathematical Scientific Informational Biological Human"
+ },
+ {
+  "text": "How can we keep teenagers from vaping at school without punishing them?",
+  "kind": "ask",
+  "outcome": "prevent",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Psychological Social Biological Human Organizational"
+ },
+ {
+  "text": "I think the museum should lend its duplicates to small towns.",
+  "kind": "propose",
+  "outcome": null,
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Cultural Social Organizational Spatial"
+ },
+ {
+  "text": "Draft the evacuation plan for the hospital for the fire marshal by next Tuesday. Nobody on a ventilator may be moved by elevator.",
+  "kind": "instruct",
+  "outcome": "plan",
+  "deadline": 1,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Safety Biological Spatial Temporal Legal Operational"
+ },
+ {
+  "text": "What does \"dew point\" mean?",
+  "kind": "ask",
+  "outcome": "answer",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Environmental Scientific Informational"
+ },
+ {
+  "text": "Make our checkout faster but never store the card number.",
+  "kind": "instruct",
+  "outcome": "improve",
+  "deadline": 0,
+  "rule": 1,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Security Computational Economic Temporal Technological"
+ },
+ {
+  "text": "My tractor won't start in the cold. It was fine until I changed the filter.",
+  "kind": "inform",
+  "outcome": "fix",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Causal Engineering Technological Environmental Historical"
+ },
+ {
+  "text": "Let's explore how a city could run on tidal power.",
+  "kind": "explore",
+  "outcome": "discover",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Physical Environmental Engineering Resource Systemic"
+ },
+ {
+  "text": "Give the nurses a checklist for hanging blood that works when the scanner is down.",
+  "kind": "instruct",
+  "outcome": "make",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 1,
+  "dimensions": "Safety Biological Technological Operational Human"
+ },
+ {
+  "text": "Prove or disprove that every even number above two is the sum of two primes.",
+  "kind": "instruct",
+  "outcome": "discover",
+  "deadline": 0,
+  "rule": 0,
+  "reason": 0,
+  "receiver": 0,
+  "dimensions": "Mathematical"
+ }
+]

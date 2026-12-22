@@ -1,0 +1,119 @@
+"""What working with this user has shown: how often each reading was right, what was said before, what went wrong in use.
+
+Nothing here changes the user's permanent settings. When the same answer keeps coming back it is offered as one, and the
+user says yes or no. Everything is a claim in EIC's own case, so it can be read, traced and taken back.
+"""
+from datetime import date, timedelta
+from functools import lru_cache
+import json
+
+from .application import Need
+from .questions import BY_ID, PROFILE
+from .words import HOME, content, meaning, near
+
+BEFORE = 4                        # how many cases the starting record of a rule counts for at most
+KEEP, LIKE = 180, 0.55            # days a remembered request counts, and how alike one has to be
+AGAIN = 3                         # the same answer in this many requests is offered as a permanent setting
+LASTING = {id for id, q in BY_ID.items() if q.section in {s[0] for s in PROFILE}} | {"level", "operator", "access", "fits", "bound", "lasts", "use"}
+
+
+@lru_cache(1)
+def starting():
+    """rule -> [right, wrong] on the engineer's practice requests. See practice/understanding/score.py."""
+    path = HOME / "track.json"
+    return json.loads(path.read_text(encoding="utf-8"))["rules"] if path.exists() else {}
+
+
+class Experience:
+    def __init__(self, own, today=None):
+        self.own, self.today = own, today or date.today()
+
+    def _get(self, name, empty):
+        return self.own.value(name) or empty
+
+    def _put(self, name, value):
+        self.own.learn(name, value, "measured", "experience")
+
+    # ---- how far to trust a reading
+
+    def trust(self, rule):
+        """The chance that what this rule reads is right: its record in practice, counted lightly, and its record here."""
+        right, wrong = starting().get(rule, (0, 0))
+        scale = min(1.0, BEFORE / (right + wrong)) if right + wrong else 0
+        here = self._get("track", {}).get(rule, (0, 0))
+        return round((1 + scale * right + here[0]) / (2 + scale * (right + wrong) + sum(here)), 3)
+
+    def mark(self, rule, right):
+        if rule:
+            track = dict(self._get("track", {}))
+            a, b = track.get(rule, (0, 0))
+            track[rule] = [a + bool(right), b + (not right)]
+            self._put("track", track)
+
+    # ---- earlier requests
+
+    def remember(self, id, text, confirmed):
+        """Keep what the user confirmed about a request, by what the request is about."""
+        kept = [r for r in self._get("requests", []) if r["id"] != id]
+        if confirmed:
+            kept.append(dict(id=id, about=content(text), settings=confirmed, at=self.today.isoformat()))
+        self._put("requests", kept[-200:])
+
+    def recall(self, text, id=None):
+        """Settings that held for requests like this one: (setting, value, how alike, the request, its last day)."""
+        r, found = meaning(text), {}
+        for old in self._get("requests", []):
+            last = date.fromisoformat(old["at"]) + timedelta(KEEP)
+            like = near(r, meaning(old["about"]))
+            if old["id"] != id and last >= self.today and like >= LIKE:
+                for k, v in old["settings"].items():
+                    if k not in found or like > found[k][1]:
+                        found[k] = (v, like, old["id"], last.isoformat())
+        return [(k, *v) for k, v in found.items()]
+
+    def lasting(self, answered):
+        """Answers that keep coming back and could become permanent settings: (setting, value, how often)."""
+        seen = {}
+        for r in self._get("requests", []):
+            for k, v in r["settings"].items():
+                if k in LASTING:
+                    seen.setdefault(k, []).append(json.dumps(v, sort_keys=True))
+        return [(k, json.loads(v[-1]), len(v)) for k, v in seen.items() if k not in answered and len(v) >= AGAIN and len(set(v[-AGAIN:])) == 1]
+
+    # ---- outcomes
+
+    def outcome(self, text, worked, failed_need="", note=""):
+        """What happened when a result was used. A failure nobody had a need for becomes a need of its own."""
+        if failed_need or worked:
+            turned = dict(self._get("needs", {}))
+            for id in ([failed_need] if failed_need else []):
+                a, b = turned.get(id, (0, 0))
+                turned[id] = [a + 1, b]
+            self._put("needs", turned)
+        if not worked and note and not failed_need:
+            own = [n for n in self._get("own needs", []) if n["note"] != note]
+            own.append(dict(note=note, about=content(text), hits=1 + sum(n["hits"] for n in self._get("own needs", []) if n["note"] == note)))
+            self._put("own needs", own[-60:])
+
+    def factor(self, need):
+        """A need weighs more after it was the reason something failed, and less after the user said it was not needed."""
+        failed, spared = self._get("needs", {}).get(need, (0, 0))
+        return (1 + .5 * failed) / (1 + .5 * spared)
+
+    def spared(self, need):
+        """The user said a part was not needed after all."""
+        turned = dict(self._get("needs", {}))
+        a, b = turned.get(need, (0, 0))
+        turned[need] = [a, b + 1]
+        self._put("needs", turned)
+
+    def needs(self, picture):
+        """Needs EIC added itself from failures, where the request is like the one that failed."""
+        r, out = meaning(str(picture.value("want") or picture.case.words)), []
+        for n in self._get("own needs", []):
+            like = near(r, meaning(n["about"]))
+            if like >= LIKE:
+                cost = min(.9, like * (1 - .5 ** n["hits"]) + .2)
+                out.append(Need("learned: " + n["note"], 7, "An answer to what went wrong before: " + n["note"], "The same thing happens again", (),
+                                lambda v, c=cost: c, "|".join(content(n["note"])[:4]), .06))
+        return out
