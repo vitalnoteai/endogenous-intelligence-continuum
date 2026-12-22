@@ -5,13 +5,14 @@ from uuid import uuid4
 from playwright.sync_api import expect, sync_playwright
 
 from practice_browser import isolated_server
+from signed_in import enter
 
 
 def exercise(browser, origin, project, width):
     page = browser.new_page(viewport=dict(width=width, height=800), has_touch=width < 800)
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
-    page.goto(origin)
+    enter(page, origin)
     page.locator('#header [data-action="search"]').click()
     page.locator('#query').fill("eic.reason")
     page.locator('dialog [data-value="eic.reason"]').click()

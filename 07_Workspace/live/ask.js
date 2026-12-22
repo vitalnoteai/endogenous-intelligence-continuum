@@ -99,14 +99,15 @@ const field = (q, value, uid, extra = '') => `<div class="field" data-setting="$
 
 async function start() {
   request = null;
-  const past = await api('requests'), used = past.filter((r) => r.waiting).slice(0, 3);
+  const past = await api('requests');
   main.innerHTML = `<section class="hero"><h1>What do you want to get done?</h1>
     <p class="sub">Say it your way. EIC works out what it is for, and shows you what it understood.</p>
     <form id="newRequest"><label class="hidden" for="words">Your request</label>
     <textarea id="words" name="words" rows="4" maxlength="20000" required placeholder="Write a leaflet for my patients, because many of them skip the last dose"></textarea>
     <div class="between"><small>Everything stays on this computer.</small><button class="primary" type="submit">${icon('Send', 16)}Send</button></div></form></section>
-    ${used.length ? `<section class="card"><h2>What happened when you used it?</h2><p class="sub">You see what EIC cannot. What you tell it decides what it learns.</p><ul class="past">${used.map((r) => `<li><a href="#${esc(r.id)}" data-do="tell">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}
+    <div id="useDue"></div>
     ${past.length ? `<section><h2>Earlier requests</h2><ul class="past">${past.map((r) => `<li><a href="#${esc(r.id)}">${esc(r.title)}</a></li>`).join('')}</ul></section>` : ''}`;
+  use.start(document.getElementById('useDue'), past);
   document.getElementById('words').focus();
 }
 
@@ -155,23 +156,15 @@ function draw(v, focus) {
       <p>EIC does not write texts itself yet. Take this understanding with you, or let EIC check a draft against it.</p>
       <div class="row wrap"><button type="button" class="stroke" data-do="copy">${icon('Copy', 16)}Copy the understanding</button></div>
       ${fold('draft', 'Check a draft', `<form data-form="draft"><label for="draft">Paste the draft</label><textarea id="draft" name="draft" rows="6" maxlength="200000" required></textarea><button class="primary" type="submit">Rehearse it</button></form>${last ? review(last) : ''}`)}
-      ${fold('work', 'Let EIC design a system', `<p class="sub">For systems written down as records, moves, limits and purposes. EIC proves that the design holds or says that none can.</p><label for="system">Description file</label><input id="system" type="file" accept="application/json,.json"><div id="worked" role="status"></div>`)}
-      ${fold('outcome', 'Tell EIC how it went', `<form data-form="outcome"><fieldset><legend>Did it do what it was for?</legend>${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([k, t]) => `<label class="tick"><input type="radio" name="worked" value="${k}" required${v.outcome?.worked === k ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
-        <label for="note">What did you see happen?</label><textarea id="note" name="note" rows="2" maxlength="1000">${esc(v.outcome?.note)}</textarea>
-        <label for="think">Why do you think it happened?</label><textarea id="think" name="think" rows="2" maxlength="1000">${esc(v.believed)}</textarea>
-        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${[...v.parts, ...(v.considered || [])].map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
-        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc([...v.parts, ...(v.considered || [])].find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
+</section>
+    <div id="usePlace"></div>
     <form data-form="say" class="reply"><label class="hidden" for="say">Correct or add something</label><textarea id="say" name="say" rows="1" maxlength="20000" required placeholder="Correct it, or ask for something new"></textarea><button class="primary" type="submit" aria-label="Send">${icon('Send', 16)}</button></form>
   </article>`;
+  use.draw(document.getElementById('usePlace'), v);
   if (focus) (main.querySelector(focus) || main).focus({ preventScroll: focus === '#main' });
 }
 const review = (r) => `<div class="review" tabindex="-1" id="review"><h3>${r.back.length ? 'Go back to these first' : 'Nothing stands out as missing'}</h3><ul>${r.back.slice(0, 8).map((b) => `<li><b>${esc(b.do)}</b><small>${esc(b.because)}</small></li>`).join('')}</ul>
   <p class="sub">${r.ease.words} words, ${r.ease.a_sentence} in a sentence.${r.ease.hard.length ? ' Words a newcomer may not know: ' + esc(r.ease.hard.join(', ')) + '.' : ''} EIC looks for signs of each part. It does not judge whether the content is true.</p></div>`;
-
-function result(r) {
-  const says = { finished: 'Finished. Both checks passed.', waiting: 'The design holds. It is finished when you say so.', impossible: 'No design can do this.', 'not found': 'EIC found no design in the time it had.', 'fails in use': 'The design holds, but not when what you expect in use happens.', 'fails the check': 'The separate checker does not agree.', unchecked: 'The design still has to be checked.' };
-  return `<h3>${esc(says[r.state] || r.state)}</h3>${r.question?.says && r.state !== 'waiting' && r.state !== 'finished' ? `<p>${esc(r.question.says)}</p>` : ''}${r.cannot ? `<p>${esc(r.cannot.says)}</p>` : ''}${(r.fails || []).map((f) => `<p>${esc(f.says)}</p>`).join('')}${r.changes ? `<ul>${[].concat(r.changes).map((c) => `<li>${esc(typeof c === 'string' ? c : JSON.stringify(c))}</li>`).join('')}</ul>` : ''}`;
-}
 
 // ---- the settings page
 
@@ -301,14 +294,6 @@ main.addEventListener('change', (event) => {
     main.querySelector('.editor')?.remove();
     return editor(t.value, undefined, t.closest('.add'));
   }
-  if (t.id === 'system' && t.files[0])
-    return act(async () => {
-      let description;
-      try { description = JSON.parse(await t.files[0].text()); } catch { throw new Error('This file is not a JSON description.'); }
-      document.getElementById('worked').textContent = 'EIC is working on it. This can take as long as you allowed.';
-      const v = await api(`requests/${request.id}/work`, { description });
-      document.getElementById('worked').innerHTML = result(v.result);
-    });
   const f = t.closest('.field');
   if (!f) return;
   const q = bank[f.dataset.setting];

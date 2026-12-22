@@ -435,7 +435,8 @@ def _whole(aims, library, control, failures=(), workers=None, start=(), seed=Non
     `aims` is a system or a list of them. Effort goes to the aim that promises most for it: how much its answer is
     worth against how long it has been looked for, since what was not found in n steps is seldom found in the next few.
     """
-    workers = workers or (1 if multiprocessing.current_process().daemon else min(4, os.cpu_count() or 1))
+    alone = multiprocessing.current_process().daemon or "fork" not in multiprocessing.get_all_start_methods()      # Windows cannot copy a process
+    workers = 1 if alone else workers or min(4, os.cpu_count() or 1)
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
     seed = (lore.get("works", 0) if seed is None else seed) * 101
     first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0), start=start)

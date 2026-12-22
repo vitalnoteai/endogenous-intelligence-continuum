@@ -2,7 +2,7 @@
 depends on holds, an outcome that is missing stays owed, and what really happened changes the next result."""
 import csv
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import random
@@ -28,6 +28,7 @@ from test_setup import LAMP
 KEYS = dict(cody=b"a", sam=b"b", eve=b"c")
 START = datetime(2026, 12, 22, 12, tzinfo=timezone.utc).timestamp()
 DAY = 86400
+SEEN_AT = "2026-12-22T12:00:00+00:00"
 TELESCOPES = shared("telescope", "site", "observing", "point", "finish")
 MACHINES = shared("machine", "nurse", "using", "take", "give back")
 
@@ -265,13 +266,13 @@ class After(Case):
         mark = self.do("send", id, place="desk", to="sam")["result"]
         self.time += DAY
         self.assertTrue(self.do("report", id, "sam", result=mark, worked="no", saw=dict(copies=True))["settled"])
-        self.assertEqual(self.use.lessons.known("read-only")["copies"], dict(happened=1, of=1, failed_then=1))
+        self.assertEqual(self.use.lessons.known("read-only")["copies"], dict(happened=1, of=1, failed_then=1, review="2027-12-23"))
         self.time += DAY
         self.assertFalse(self.do("report", id, result=mark, worked="yes", saw=dict(copies=False))["settled"])
         self.assertEqual(self.use.lessons.known("read-only"), {})
         self.time += DAY
         self.assertTrue(self.do("report", id, "sam", result=mark, worked="yes", saw=dict(copies=False))["settled"])
-        self.assertEqual(self.use.lessons.known("read-only")["copies"], dict(happened=0, of=1, failed_then=0))
+        self.assertEqual(self.use.lessons.known("read-only")["copies"], dict(happened=0, of=1, failed_then=0, review="2027-12-25"))
 
     def test_an_instrument_can_tell_as_well(self):
         id = self.finished()
@@ -304,6 +305,84 @@ class After(Case):
         self.assertIn("copies", self.do("state", id)["from_use"])                      # for this very case it does count
 
 
+class Reached(Case):
+    """That it arrived, that it can be used, that it was used and how it did are four things. Silence is none of them."""
+
+    def sent(self, **said):
+        id = self.finished()
+        return id, self.do("send", id, place="home", **said)["result"]
+
+    def row(self, id):
+        return self.do("state", id)["results"][0]
+
+    def test_a_receipt_says_nothing_about_use_and_silence_stays_unknown(self):
+        id, mark = self.sent()
+        self.assertEqual([self.row(id)[k] for k in ("arrived", "usable", "used", "outcome")], [True, None, None, None])
+        self.do("reached", id, result=mark, usable=True)
+        self.assertEqual([self.row(id)[k] for k in ("arrived", "usable", "used", "outcome")], [True, True, None, None])
+        self.time += 30 * DAY
+        self.use.wake()
+        self.assertEqual([self.row(id)[k] for k in ("used", "outcome")], [None, None])
+        self.do("report", id, result=mark, worked="no")
+        self.assertEqual([self.row(id)[k] for k in ("usable", "used", "outcome")], [True, True, "no"])
+
+    def test_not_used_yet_moves_the_question_and_settles_nothing(self):
+        id, mark = self.sent()
+        self.time += 2 * DAY
+        self.assertEqual([q["result"] for q in self.use.wake()["ask"]], [mark])
+        self.do("reached", id, result=mark, used=False, ask_in=5)
+        found = self.use.wake()
+        self.assertEqual((found["ask"], found["waiting"], found["next"].timestamp()), ([], 0, self.time + 5 * DAY))
+        self.assertIsNone(self.row(id)["outcome"])
+        self.time += 5 * DAY + 1
+        self.assertEqual([q["result"] for q in self.use.wake()["ask"]], [mark])
+
+    def test_what_cannot_be_used_is_sent_again_only_if_it_is_certainly_gone(self):
+        id, mark = self.sent()
+        self.assertFalse(self.do("reached", id, result=mark, usable=False)["gone"])           # it is there, so nothing is sent a second time
+        self.assertEqual(self.outside_tries(), [1])
+        next(self.out.rglob("*.py")).unlink()
+        self.assertTrue(self.do("reached", id, result=mark, usable=False)["gone"])
+        self.assertEqual(self.do("state", id)["results"], [])
+        self.assertEqual(self.do("send", id, place="home")["state"], DONE)
+        self.assertEqual((self.outside_tries(), len(self.use.duties.open())), ([2], 1))
+        self.assertIsNone(self.row(id)["usable"])
+
+    def outside_tries(self):
+        return [r["tries"] for r in self.use.record.db.execute("SELECT tries FROM effects")]
+
+    def test_only_who_received_it_can_say_how_far_it_got(self):
+        id, mark = self.sent()
+        with self.assertRaises(NotAllowed):
+            self.do("reached", id, "eve", result=mark, usable=True)
+        for wrong in (dict(usable="yes"), dict(used=1), dict(ask_in=0), dict(ask_in="soon")):
+            with self.assertRaises(Refused):
+                self.do("reached", id, result=mark, **wrong)
+
+    def test_a_stop_accounts_for_what_was_already_sent(self):
+        id = self.finished()
+        port = self.use.places["home"].port
+        with mock.patch.object(type(port), "look", side_effect=OSError("no answer")):
+            self.assertEqual(self.do("send", id, place="home")["state"], "unclear")
+        self.assertFalse(self.do("state", id)["results"][0]["arrived"])
+        self.assertTrue(self.do("pause", id, state="stopped")["results"][0]["arrived"])
+        self.assertEqual(self.outside_tries(), [1])
+        self.assertEqual(self.do("send", self.finished(), place="home")["state"], DONE)       # another case is not touched
+
+    def test_two_requests_about_two_systems_do_not_change_each_other(self):
+        one = self.finished()
+        other = self.finished(TELESCOPES, "Make sharing the telescopes work.")
+        self.assertEqual([self.do("state", x)["report"]["state"] for x in (one, other)], ["finished", "finished"])
+
+    def test_the_result_is_written_as_steps_that_say_what_the_design_says(self):
+        id = self.finished(TELESCOPES, "Make sharing the telescopes work.")
+        steps, design = self.do("state", id)["steps"], self.use.record.open(id).value("design")["system"]
+        self.assertEqual([len(m["only_if"]) for m in steps["moves"]], [len(m["needs"]) for m in design["moves"]])
+        self.assertEqual([len(m["then"]) for m in steps["moves"]], [len(m["sets"]) for m in design["moves"]])
+        self.assertEqual(len(steps["notes"]) + sum(m["new"] for m in steps["moves"]), len(design["made"]))
+        self.assertFalse([x for m in steps["moves"] for x in m["only_if"] + m["then"] if "[" in x])
+
+
 class Learning(Case):
     def test_what_happened_to_one_result_decides_about_the_next(self):
         """The whole way round, against the same EIC that is kept from reading what it was told. Two different subjects."""
@@ -320,24 +399,31 @@ class Learning(Case):
         self.assertTrue(any("1 of 1 earlier uses" in w for w in ends["read-only"]["why"]))
         use, id = ends["read-only"]["use"], ends["read-only"]["id"]
         self.do("correct", id, setting="events", value=["rush"], use=use)                      # the person knows better: nothing is copied here
-        self.assertEqual(self.do("state", id, use=use)["you_said_otherwise"], dict(copies=dict(happened=1, of=1, failed_then=1)))
+        self.assertEqual(self.do("state", id, use=use)["you_said_otherwise"], dict(copies=dict(happened=1, of=1, failed_then=1, review="2027-12-22")))
         self.do("work", id, use=use)
         self.do("accept", id, yes=True, use=use)
         self.assertEqual(self.do("send", id, place="home", use=use)["state"], DONE)
 
     def test_a_lesson_the_owner_drops_stays_away(self):
         lessons = self.use.lessons
-        lessons.note("a", dict(worked="no", saw=dict(copies=True), rests_on=[]), "person:cody")
+        lessons.note("a", dict(worked="no", saw=dict(copies=True), rests_on=[], at=SEEN_AT), "person:cody")
         lessons.forget("copies")
-        lessons.note("b", dict(worked="no", saw=dict(copies=True), rests_on=[]), "person:cody")
+        lessons.note("b", dict(worked="no", saw=dict(copies=True), rests_on=[], at=SEEN_AT), "person:cody")
         self.assertNotIn("copies", lessons.known("read-only"))
         with self.assertRaises(ValueError):
-            lessons.note("c", dict(worked="yes", saw={}, rests_on=[]), "EIC")
+            lessons.note("c", dict(worked="yes", saw={}, rests_on=[], at=SEEN_AT), "EIC")
+
+    def test_a_lesson_nobody_has_seen_again_for_a_year_is_not_used(self):
+        lessons = self.use.lessons
+        lessons.note("a", dict(worked="no", saw=dict(copies=True), rests_on=[], at=SEEN_AT), "person:cody")
+        self.assertIn("copies", lessons.expected("read-only", "many", date(2027, 12, 22)))
+        self.assertEqual(lessons.expected("read-only", "many", date(2027, 12, 23)), {})
+        self.assertIn("copies", lessons.known("read-only"))
 
     def test_a_failure_nothing_accounts_for_is_an_open_question(self):
-        self.use.lessons.note("a", dict(worked="no", saw=dict(copies=False), rests_on=["copies"]), "person:cody")
+        self.use.lessons.note("a", dict(worked="no", saw=dict(copies=False), rests_on=["copies"], at=SEEN_AT), "person:cody")
         self.assertEqual(self.use.lessons.known("read-only")[OTHER]["happened"], 1)
-        self.assertEqual(self.use.lessons.expected("read-only", "many"), {})            # not one time that copies happened
+        self.assertEqual(self.use.lessons.expected("read-only", "many", date(2026, 12, 23)), {})            # not one time that copies happened
 
     def test_the_worth_of_an_answer_is_what_it_saves_on_average(self):
         """Against drawing the true rate and the answers by lot."""
@@ -353,8 +439,8 @@ class Learning(Case):
     def test_a_question_that_can_change_nothing_is_worth_nothing(self):
         self.assertEqual(gain(0, 60, bearable("little"), 1), 0)
         for i in range(60):
-            self.use.lessons.own.learn(f"used:{i}", dict(worked="yes", saw=dict(copies=False, halfway=i % 10 < 3), rests_on=["copies", "halfway"]), "measured", "person:cody")
-        self.use.lessons.note("last", dict(worked="yes", saw=dict(copies=False, halfway=True), rests_on=["copies", "halfway"]), "person:cody")
+            self.use.lessons.own.learn(f"used:{i}", dict(worked="yes", saw=dict(copies=False, halfway=i % 10 < 3), rests_on=["copies", "halfway"], at=SEEN_AT), "measured", "person:cody")
+        self.use.lessons.note("last", dict(worked="yes", saw=dict(copies=False, halfway=True), rests_on=["copies", "halfway"], at=SEEN_AT), "person:cody")
         ranked = self.use.lessons.rank("read-only", [dict(name="x", rests_on=["copies"], worst="little"), dict(name="y", rests_on=["halfway"], worst="waste")])
         worth = {q["about"]: q["worth"] for q in ranked}
         self.assertGreater(worth["halfway"], 0)
@@ -412,10 +498,13 @@ class Traced(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertTrue(rows)
         for r in rows:
-            path, name = r["code"].split(":")
-            self.assertIn(f"def {name.split('.')[-1]}(", (root / path).read_text(encoding="utf-8"))
-            path, names = r["test"].split("::")
-            for name in names.split("; "):
+            path = None
+            for code in r["code"].split("; "):
+                path, name = code.split(":")
+                self.assertIn(f"def {name.split('.')[-1]}(", (root / path).read_text(encoding="utf-8"))
+            path = None
+            for name in r["test"].split("; "):
+                path, name = name.split("::") if "::" in name else (path, name)      # a name alone is in the file named before it
                 self.assertIn(f"def {name}(", (root / path).read_text(encoding="utf-8"))
             self.assertTrue(r["limitation"] and None not in r)
 

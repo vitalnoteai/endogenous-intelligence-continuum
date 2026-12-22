@@ -8,6 +8,7 @@ next result is made or held back with it in mind.
 An open question is worth what its answer could change. If no answer that can come would lead to another choice, it is
 worth nothing, however little is known about it.
 """
+from datetime import datetime, timedelta
 from functools import lru_cache
 import json
 
@@ -22,6 +23,7 @@ SEEN, NOT = 1, 4                                       # the starting guess: as 
 # These numbers and the starting guess are the engineer's, and no outcome has confirmed them.
 BEAR = dict(little=.5, waste=.3, loss=.1, injury=.02, many=.01)
 AHEAD = 10                                             # answers looked ahead when one question is weighed
+LASTS = 365                                            # days without another report after which a lesson is not used until it is seen again
 UNSAID = .1                                            # nobody said how bad it would be
 
 
@@ -87,9 +89,14 @@ class Lessons:
             told = [x for x in told if x[1] is not None]
             hit = [w for _, seen, w in told if seen]
             if told and own.value(OFF + LESSON + what) is not True:
-                own.learn(LESSON + what, dict(happened=len(hit), of=len(told), failed_then=sum(w != "yes" for w in hit)), "inferred", "EIC", [n for n, _, _ in told])
+                own.learn(LESSON + what, dict(happened=len(hit), of=len(told), failed_then=sum(w != "yes" for w in hit), review=Lessons._review(c.value for c in uses if c.name in {n for n, _, _ in told})), "inferred", "EIC", [n for n, _, _ in told])
             elif own.claims(LESSON + what):
                 own.withdraw(LESSON + what, "nothing is known of it any more")
+
+    @staticmethod
+    def _review(uses):
+        """The day after which this is too old to go by, counted from the last report it rests on."""
+        return (max(datetime.fromisoformat(u["at"]) for u in uses) + timedelta(days=LASTS)).date().isoformat()
 
     def forget(self, what):
         """The owner does not want this lesson used. It stays away until the owner says otherwise."""
@@ -106,9 +113,10 @@ class Lessons:
         own = Run(self.own, mode).own
         return {c.name[len(LESSON):]: c.value for c in own.claims() if c.name.startswith(LESSON)}
 
-    def expected(self, mode, worst):
-        """What a new result has to stand, going by earlier ones. Without a single time it happened, nothing is claimed."""
-        return {k: v for k, v in self.known(mode).items() if k != OTHER and v["happened"] and chance(v["happened"], v["of"]) >= bearable(worst)}
+    def expected(self, mode, worst, today):
+        """What a new result has to stand, going by earlier ones. Without a single time it happened, nothing is claimed.
+        What nobody has seen again for too long is not used either. It stays on record."""
+        return {k: v for k, v in self.known(mode).items() if k != OTHER and v["review"] >= today.isoformat() and v["happened"] and chance(v["happened"], v["of"]) >= bearable(worst)}
 
     def rank(self, mode, in_use):
         """The open questions, the one worth most first.

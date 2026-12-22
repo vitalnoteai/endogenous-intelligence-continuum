@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4357,
+  "file_count": 4347,
   "files": [
     {
       "path": ".gitattributes",
@@ -17,6 +17,11 @@
       "path": ".github/workflows/release-integrity.yml",
       "sha256": "a61b9895977bcb2a9d1bb84b8c89043f2b09296661f62baaef97fb1f343ceeef",
       "bytes": 419
+    },
+    {
+      "path": ".github/workflows/workspace.yml",
+      "sha256": "844f5752f62c7e27d66684fefd801fc09147e055ab95df6ac85f2a1cb096b980",
+      "bytes": 2384
     },
     {
       "path": ".gitignore",
@@ -5025,8 +5030,8 @@
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
-      "sha256": "a06c23be24354c72623685b5166385e4e19ac162af414d0cdff8d72638bc96d6",
-      "bytes": 7199
+      "sha256": "ca6084aa97f8df9706ae845d32aa8ab873358c614c3246631e98c4967e0b23e4",
+      "bytes": 7742
     },
     {
       "path": "07_Workspace/DOMAIN_PLAN.md",
@@ -5062,6 +5067,11 @@
       "path": "07_Workspace/NATIVE.md",
       "sha256": "338366cd214f465ff492211c111e32458a2c8cb537cb0b51d08ab3396a64dfee",
       "bytes": 8813
+    },
+    {
+      "path": "07_Workspace/Open EIC.cmd",
+      "sha256": "278f18436f6626e0baa7e2c5df576b94e50d82f4f2fc916ecaf068ac92ca9662",
+      "bytes": 755
     },
     {
       "path": "07_Workspace/README.md",
@@ -5659,6 +5669,16 @@
       "bytes": 818
     },
     {
+      "path": "07_Workspace/bridge/describe.py",
+      "sha256": "d1cad991779c71a3271fdaf1582ddd7a881a6c7832435fecc031e99cbf6ec554",
+      "bytes": 5053
+    },
+    {
+      "path": "07_Workspace/bridge/door.py",
+      "sha256": "a492f40f4deb4d1a44ffda86049dee20e04e7dda5448a38f93d97b260c1d263c",
+      "bytes": 3287
+    },
+    {
       "path": "07_Workspace/bridge/kit/connections.py",
       "sha256": "8bd4b792712bc70c99afbb5f5fe67ec5d41ebf3477efbf8f9c87a14cf740c027",
       "bytes": 9349
@@ -5740,13 +5760,18 @@
     },
     {
       "path": "07_Workspace/bridge/server.py",
-      "sha256": "2d742c225425217a775f9f9250ca84e2e3eac984df5756a9b72ed89854a8ae4b",
-      "bytes": 4347
+      "sha256": "d981f0b97c8e1ccb25243c55ef3b6ef1b389135a385814741c770c16f24691d8",
+      "bytes": 6863
     },
     {
       "path": "07_Workspace/bridge/understanding.py",
-      "sha256": "906246dd79b9a9a7221a6950552d32e218e062b62873c33523ccf8460c37c3d4",
-      "bytes": 6212
+      "sha256": "5af597eab11ee7754f71e7d7a8805d734772a476ef66048006ef8cba4a2e1827",
+      "bytes": 5868
+    },
+    {
+      "path": "07_Workspace/bridge/use.py",
+      "sha256": "3c920d6297c5dc9cd47c229d0a09a5f8fd062b71d932354fec56685fac06b4e2",
+      "bytes": 6901
     },
     {
       "path": "07_Workspace/bridge/workflow.py",
@@ -5780,13 +5805,13 @@
     },
     {
       "path": "07_Workspace/live/ask.html",
-      "sha256": "1ce0d5372af2fc12cb7af1d6266770bcdfe9dae53ad8469ce88996e67f430b05",
-      "bytes": 1172
+      "sha256": "0ffd319d48b994a2b73a3c55af3759a5606ac69c1fe997559bf24e62f4eaf216",
+      "bytes": 1270
     },
     {
       "path": "07_Workspace/live/ask.js",
-      "sha256": "dd5db9bdec3618b748dfc8f87caeb83efa72d7b1806fb987db5d21ca7d0d125b",
-      "bytes": 30156
+      "sha256": "62bfa0f5247a30524a5a191f430c317f46c87af05b570b368ac7ac03fa625957",
+      "bytes": 27039
     },
     {
       "path": "07_Workspace/live/evolution.js",
@@ -5822,6 +5847,21 @@
       "path": "07_Workspace/live/reasoning.js",
       "sha256": "8b506bf8a3570df29b88a217342520142b2e88f563065da85d1b60c8c5bbf0ca",
       "bytes": 5733
+    },
+    {
+      "path": "07_Workspace/live/shut.html",
+      "sha256": "cd25b70b154a378deeeaf9e4f9bed41008a4b9c2a4ccc112689e9a3792310e66",
+      "bytes": 1035
+    },
+    {
+      "path": "07_Workspace/live/use.css",
+      "sha256": "bb46283856a0e386a5245e8995bc1ba99922434a18f4788fd4c512d4bac49948",
+      "bytes": 2000
+    },
+    {
+      "path": "07_Workspace/live/use.js",
+      "sha256": "ac80d6f9bd6e27c55086262b3a3cbef4e926cfb042ef2fa3d37b102098385c2a",
+      "bytes": 25245
     },
     {
       "path": "07_Workspace/pilot_contract.py",
@@ -5900,33 +5940,38 @@
     },
     {
       "path": "07_Workspace/tests/invention_browser.py",
-      "sha256": "4ca1da4f7048a6d57f416528d8c2e47cec78f6a74834d43c0c21a6a7c349ca1e",
-      "bytes": 3619
+      "sha256": "a47dbb5045d5bd86d1e5b6219f14712aa8a22f8e5cc426aa00631c08f28fd047",
+      "bytes": 3649
     },
     {
       "path": "07_Workspace/tests/language_browser.py",
-      "sha256": "442ebfe43275a80d2c9bc02570b305e8d4326511d09b06041e6434f7463d6181",
-      "bytes": 3855
+      "sha256": "122452ba740bf4dbdcf42c57fcd848f20bcfa96a6cf3d3b755fa3f05a21df062",
+      "bytes": 3885
     },
     {
       "path": "07_Workspace/tests/native_browser.py",
-      "sha256": "847c7ac4950c848446cf5f38141eabb6c307272f599aa1ca1d90c6630dc864f3",
-      "bytes": 4453
+      "sha256": "0268e37b1156375faad6e0b4b97693bf45ba28104876581c0c036c00de867064",
+      "bytes": 4485
     },
     {
       "path": "07_Workspace/tests/phases_browser.py",
-      "sha256": "3e3a82d722408872835964f5c30c4a462cf0f039e058238c540e9fcc86365ae9",
-      "bytes": 13220
+      "sha256": "7c074d81c444c8743faf16792c6669c359d7d84aa1d70df5c6f1551ed3fe645b",
+      "bytes": 13250
     },
     {
       "path": "07_Workspace/tests/practice_browser.py",
-      "sha256": "0ccf6c86e09b9b0b144c8492982c2cd08f022ecf50e51197889eafc41f54cd66",
-      "bytes": 4823
+      "sha256": "d60a886459936908b9f406a68c25836bbd942084c028f55dab7dc8b87bd5d41b",
+      "bytes": 4931
     },
     {
       "path": "07_Workspace/tests/reasoning_browser.py",
-      "sha256": "8a7521e90fe19309425779b0adea080fb00091238f1c8a17e51b790ab40d41ea",
-      "bytes": 3649
+      "sha256": "baa8873af0a19a267683cf727cc0a2da7fb49a5f9997f44e04ee79f8119e4203",
+      "bytes": 3679
+    },
+    {
+      "path": "07_Workspace/tests/signed_in.py",
+      "sha256": "913f783b8fe19d71d76177d12414deb90c5eab2f71ad8579d84fd1cba2ec127f",
+      "bytes": 457
     },
     {
       "path": "07_Workspace/tests/test_artifacts.py",
@@ -5955,8 +6000,8 @@
     },
     {
       "path": "07_Workspace/tests/test_continuum.py",
-      "sha256": "fe256b4e5e3e9cbf1a689bf1c1b649ddedb560f3ff9ef2770f6a401395c4c0af",
-      "bytes": 13246
+      "sha256": "ab60b2850f0b135e750522e83ed6ee1cca87ce4c77a7985159e61c10bb53f712",
+      "bytes": 13283
     },
     {
       "path": "07_Workspace/tests/test_diagnosis.py",
@@ -5972,6 +6017,11 @@
       "path": "07_Workspace/tests/test_discovery_review.py",
       "sha256": "cc488ceaa8b91c05510f2415624f61f6d775c43180a38e5e4aa736f667f5a964",
       "bytes": 4301
+    },
+    {
+      "path": "07_Workspace/tests/test_door.py",
+      "sha256": "b243c54147f950282b997bbc638acb37388c597f270961b52939670253e5c1c7",
+      "bytes": 3530
     },
     {
       "path": "07_Workspace/tests/test_finite_decisions.py",
@@ -6060,13 +6110,13 @@
     },
     {
       "path": "07_Workspace/tests/test_public.py",
-      "sha256": "8a8797323d287af7e0211cf47f1a8adab4c5a29e79e8085faea51d99bcc68ca8",
-      "bytes": 1906
+      "sha256": "406448fac5515f20fc5341edad5c2f8cd23b6525b15208bf8b6edc31bd28a823",
+      "bytes": 2180
     },
     {
       "path": "07_Workspace/tests/test_reasoning.py",
-      "sha256": "9bb3cdac6283eac2d1d24739a5c5a344329435d790d6bd99cb7ddc6c2fe04cba",
-      "bytes": 14751
+      "sha256": "09c51c8c8e1905b29d18fcc101ad076cdf51daeda1d1b252e3db1f17f5c693c9",
+      "bytes": 14788
     },
     {
       "path": "07_Workspace/tests/test_research.py",
@@ -6100,8 +6150,13 @@
     },
     {
       "path": "07_Workspace/tests/test_understanding_api.py",
-      "sha256": "4206da4d87ab4754b0cdfe29f1be617fb92d20e3f99df90b3d3f519030c964b0",
-      "bytes": 3891
+      "sha256": "fe00abba403d96a74424de98f5391e01e68d94aa7c0363f48a42d675406cd50e",
+      "bytes": 3993
+    },
+    {
+      "path": "07_Workspace/tests/test_use_api.py",
+      "sha256": "fbc50a48931837fba37cc1f8820741cc886fc6cd53dc3bd58b371affd7f44f10",
+      "bytes": 6666
     },
     {
       "path": "07_Workspace/tests/test_workflow.py",
@@ -6114,14 +6169,19 @@
       "bytes": 2464
     },
     {
+      "path": "07_Workspace/tests/use_browser.py",
+      "sha256": "e449e0a3a089ee29c9c77585645b6d140c406be362a71f9522ecfe6ca7c3308c",
+      "bytes": 5030
+    },
+    {
       "path": "07_Workspace/tests/visual.py",
       "sha256": "9fa227bc559df5657119959552dc5d186e835c1e38d342997b0950e388df91e3",
       "bytes": 8834
     },
     {
       "path": "07_Workspace/tests/workspace.py",
-      "sha256": "7dde360390693b6a5f206624de972db0de943c60a353672a64f1ef61c1b6436b",
-      "bytes": 3446
+      "sha256": "18ef9e17c6657a239a237e529bb58dcb4f7b4a260739adc6b6b6777fb69ca182",
+      "bytes": 3788
     },
     {
       "path": "07_Workspace/translator/BASELINE.json",
@@ -20284,16 +20344,6 @@
       "bytes": 5283
     },
     {
-      "path": "09_EIC_Core/HYPERTRAINING.md",
-      "sha256": "c39b9d533c7f39a5b4e1ea5f674d6776753d594caf35f0fbd48463a88cb975b0",
-      "bytes": 3479
-    },
-    {
-      "path": "09_EIC_Core/HYPERTRAINING_DECLARED.md",
-      "sha256": "dfa9b8b46ac2ca6e283aa24723d32abc11b665ffff4f76f65187c017ff173f7c",
-      "bytes": 14098
-    },
-    {
       "path": "09_EIC_Core/STATUS.md",
       "sha256": "599653f9d04f0f5f311cf512fc244c12528e45fbfa183befaa14de641052c1de",
       "bytes": 15736
@@ -20302,6 +20352,11 @@
       "path": "09_EIC_Core/UNDERSTANDING.md",
       "sha256": "7a5544b8d4f9e2d12036c8804cae84c00c44c8bb0d19aebff6edad4cb3c0c5a8",
       "bytes": 18070
+    },
+    {
+      "path": "09_EIC_Core/USE.md",
+      "sha256": "9cd8d79dc3365e6b4f0cb64108afaf28244df092c15b3fb4f860bae60ce595f0",
+      "bytes": 5695
     },
     {
       "path": "09_EIC_Core/assurance/BCSO_USE.md",
@@ -20327,11 +20382,6 @@
       "path": "09_EIC_Core/assurance/RUNTIME_MATRIX.csv",
       "sha256": "0d6f2fa37cbaaea78e012fe7319336dd967a26c8f2c4f94e07db550123fb3a5b",
       "bytes": 37415
-    },
-    {
-      "path": "09_EIC_Core/assurance/SOURCES.csv",
-      "sha256": "f7e2bc0d4d6cf1089aee2116ee013b9952993bacadbfe68d19bb91f851def621",
-      "bytes": 6192
     },
     {
       "path": "09_EIC_Core/assurance/UNDERSTANDING_MATRIX.csv",
@@ -20382,6 +20432,11 @@
       "path": "09_EIC_Core/assurance/judge_trace.csv",
       "sha256": "aff63060de90c2a25bd79e54cef797c62f197d647cc55be36d4b039758f64514",
       "bytes": 4772
+    },
+    {
+      "path": "09_EIC_Core/assurance/use_trace.csv",
+      "sha256": "75440ded8f6eb552a522d388517efbf2091872ec35f1890ca9f21ecd85681567",
+      "bytes": 5476
     },
     {
       "path": "09_EIC_Core/eic/__init__.py",
@@ -20495,8 +20550,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/contest.py",
-      "sha256": "fa5720e39949e25d588d91e96c2f1727a936f57126fa5016ebf81dc62df4ab86",
-      "bytes": 5675
+      "sha256": "adb23b446ce8c83e280eb9f4ce1e30e073393c79c9c395433a8cec211a6d3a60",
+      "bytes": 5942
     },
     {
       "path": "09_EIC_Core/eic/foundation/coordinate.py",
@@ -20605,8 +20660,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/memory.py",
-      "sha256": "2e469c072857e05a4849c03767a4df35ddd3414e6529cd5f97f70f53fb37976f",
-      "bytes": 1901
+      "sha256": "31b599606934013b6bba7319066b89ddadaf9ff032960c5c0ab05dc58ec6627a",
+      "bytes": 3365
     },
     {
       "path": "09_EIC_Core/eic/foundation/modes.py",
@@ -20675,8 +20730,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/search.py",
-      "sha256": "9b555fd5743b077244a2d16f3f6438b46c10776003bad933173222e92c9b22e8",
-      "bytes": 35239
+      "sha256": "2662498265744f7aa48f4c73287cc9de9f004dfe4d26d5f56bd5a304ff35ed6d",
+      "bytes": 35349
     },
     {
       "path": "09_EIC_Core/eic/foundation/shadow.py",
@@ -20727,86 +20782,6 @@
       "path": "09_EIC_Core/eic/grounder.py",
       "sha256": "d1301d52d22be4778e37aa0c1823a29d2039e2fe535b34b3dfdccbeba2e9fa24",
       "bytes": 17818
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/abilities.py",
-      "sha256": "7079ddb08b27ec02c40ea8cbb05f57426810febbf069b2ba4f3b63a5815dc58c",
-      "bytes": 2906
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/amend.py",
-      "sha256": "cf5ff2eb838bf04c05e98d0cf9e93d3179e2c144820a1fcf04277af2561f9064",
-      "bytes": 1623
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/arms.py",
-      "sha256": "61dfaff171ccfa35e4d8d47b677a7b329888ebf0e5ae903efc452a7ca71f9794",
-      "bytes": 7861
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/corrections.py",
-      "sha256": "8b18aa78483b6249ac5748af9793f72225e5670c5f3772ea1ddb1b65530d7d01",
-      "bytes": 7314
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/fitting.py",
-      "sha256": "7967719c1cf8379fc513a377ead2f6f42fc4c9cf4d4c1650a0b136958cd9e5d3",
-      "bytes": 7497
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/foresight.py",
-      "sha256": "fcd6747352b241612dcb8717de53b266be78d94b7a15d3bf3465e98c91c13906",
-      "bytes": 11311
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/grounded.py",
-      "sha256": "49c0b00f683e359167d46fdff419f8233a9a2f26bbad977f7de9ac5306455da4",
-      "bytes": 5954
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/judge.py",
-      "sha256": "977f7d6364d10b09c5179a6abe2381b81b8fd5885b68917551f6bdfce1364acd",
-      "bytes": 7860
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/net.py",
-      "sha256": "a614adbef64337c9f2d25133f58153cabf1e5e100118791b7774e89ecf677a84",
-      "bytes": 10453
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/programs.py",
-      "sha256": "8dc2acb7599cfe25fb311a9b87c7089a975f38df5426a12f106d4ebca5d3664b",
-      "bytes": 6244
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/release.py",
-      "sha256": "36c663e862280143f1e5590ac5f84fd0dd7f6cba05604864bbe20a562e103b65",
-      "bytes": 3091
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/states/amend.json",
-      "sha256": "88ebf766323c2f5d03448fffb6ddbf59c807d8a380ec8169094b5d79a0fa1bcf",
-      "bytes": 68962
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/states/words_alfred.json",
-      "sha256": "2f9b6ae5864d1b45e42c46123c7cff1a89180aacfd1df5ac5aa3327795aa6b83",
-      "bytes": 264628
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/trial.py",
-      "sha256": "92bd0d0d0193e8d71154a3338b4c52edba7c6714277b69717398117c0831ed19",
-      "bytes": 6898
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/views.py",
-      "sha256": "09840a400d49c717741da75e82bbe405ee34003ed1cba55634ec62f7808e6d51",
-      "bytes": 4980
-    },
-    {
-      "path": "09_EIC_Core/eic/hypertraining/wanted.py",
-      "sha256": "583fecf3030ecaee3391bee18d8e6811d6cbe65b965c77244398ecfd8047f90e",
-      "bytes": 5524
     },
     {
       "path": "09_EIC_Core/eic/instruments.py",
@@ -21104,6 +21079,36 @@
       "bytes": 10083
     },
     {
+      "path": "09_EIC_Core/eic/use/__init__.py",
+      "sha256": "7af3919105e163b777e997b540a48ff018146355370efdf453fbedd0008534c3",
+      "bytes": 29216
+    },
+    {
+      "path": "09_EIC_Core/eic/use/brief.py",
+      "sha256": "3833ebcb5a616aba12a9b1e8cc7e742cef442d68bbac91f85b21c619a533c905",
+      "bytes": 4544
+    },
+    {
+      "path": "09_EIC_Core/eic/use/door.py",
+      "sha256": "791a401a1322f65ea1fc2f20faf26faed13eb85065647c137bf0ca481e4b3389",
+      "bytes": 5659
+    },
+    {
+      "path": "09_EIC_Core/eic/use/lessons.py",
+      "sha256": "6504e71cc4d41a1d716811affbc4ebcb749d880cd07f36b2659ad02d161d1d8b",
+      "bytes": 8420
+    },
+    {
+      "path": "09_EIC_Core/eic/use/out.py",
+      "sha256": "aec465c69d7c49afa7499ff1355403eff61c97b31b574df6d486e7db2167fa0f",
+      "bytes": 5262
+    },
+    {
+      "path": "09_EIC_Core/eic/use/steps.py",
+      "sha256": "42c07cb030e38265ad97068a0acaf5714c6aebf1ee180add9dc8b8196b048ccf",
+      "bytes": 5993
+    },
+    {
       "path": "09_EIC_Core/eic/worlds/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
@@ -21244,51 +21249,6 @@
       "bytes": 3222
     },
     {
-      "path": "09_EIC_Core/practice/hypertraining/PC_JOB.md",
-      "sha256": "4431f7da966487b9d6a8cc7a735409e78e0a9ee5ebe3219fd4f5ec4827c2797f",
-      "bytes": 1469
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/amend_attempts.jsonl",
-      "sha256": "5aeb745823217583056b9a4e237795f0afc28fa336cedcf5d79c94c14991ca09",
-      "bytes": 542434
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/amend_test.json",
-      "sha256": "a737f9f6836cfbf7185e7c34965e7380e79297d42f370027456adfc4c278b231",
-      "bytes": 4576
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/arms_changes.json",
-      "sha256": "2d6a29663fd68f7e86eb1e2a37ae79dcb8799b72d43bb01539f8dd089f6728c9",
-      "bytes": 28280
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/arms_first_picker.json",
-      "sha256": "b32fd33b0ed70a1de1203a809e7935b0a7fc2ef12b7e2e3de03cedb526e8616a",
-      "bytes": 23150
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/foresight_again.json",
-      "sha256": "9c4aae32fbbdbde2b01be91311d4b1215b36730c458b652f9809c02fb71bf79b",
-      "bytes": 12642
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/foresight_sixth.json",
-      "sha256": "f2ab79ac610d4f8360fa9a33f905ef99248240cf1176b01d443f5be5b5e44134",
-      "bytes": 12291
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/foresight_test.json",
-      "sha256": "b7cbd5cafc4ca070e6d3dee2f4450b7402677f1ecc24211957829b87f25aeccd",
-      "bytes": 11361
-    },
-    {
-      "path": "09_EIC_Core/practice/hypertraining/grounded_test.json",
-      "sha256": "7beb5c9de54f116efbe22c5179d66c4ffd08810324302f9f797958ed77f1f0ed",
-      "bytes": 10418
-    },
-    {
       "path": "09_EIC_Core/practice/labelled.py",
       "sha256": "6541dbcc5764f63183a2b62f3ed258fa342ab040dadc2e8144b0b21b034125ed",
       "bytes": 8554
@@ -21412,6 +21372,11 @@
       "path": "09_EIC_Core/practice/understanding/words_from_events.py",
       "sha256": "14eec10bf4319fcd0f03b36cdc51b4e208c74099d4483f23c29d9c318f6a166c",
       "bytes": 8108
+    },
+    {
+      "path": "09_EIC_Core/practice/use_check.py",
+      "sha256": "fb7bc4823df9837882d734367b986643a18e1787389882ae2eafb9b18ec7eacb",
+      "bytes": 3316
     },
     {
       "path": "09_EIC_Core/proposals/bcso_fields.csv",
@@ -21557,16 +21522,6 @@
       "path": "09_EIC_Core/tests/test_growth.py",
       "sha256": "52acc7a56b12b8134cebbbed29d519da362d361ed92cb70d4073bc9c1c1f5e6e",
       "bytes": 6500
-    },
-    {
-      "path": "09_EIC_Core/tests/test_hypertraining.py",
-      "sha256": "d439fd6a9a45f5d0811fde03541ab64b34d6f1a83f49f332fc4ae2666a70b82d",
-      "bytes": 13033
-    },
-    {
-      "path": "09_EIC_Core/tests/test_hypertraining_release.py",
-      "sha256": "146e32e6a1218610dc7c37fb8708d7db0aac95c9c452c757afb61d83c70e8579",
-      "bytes": 6213
     },
     {
       "path": "09_EIC_Core/tests/test_intake.py",
@@ -21734,6 +21689,11 @@
       "bytes": 23694
     },
     {
+      "path": "09_EIC_Core/tests/test_use.py",
+      "sha256": "9d6aba623e347c3a749f926e721f87c507c8c05af539f2976cc1516eb9696e5f",
+      "bytes": 30023
+    },
+    {
       "path": "09_EIC_Core/tests/test_words.py",
       "sha256": "2971380ee0b4244c9b06d097db8bde9b80b7b9a7632e72044dbf548f51564e21",
       "bytes": 4272
@@ -21752,16 +21712,6 @@
       "path": "09_EIC_Core/tools/build_lexicon.py",
       "sha256": "78a5c0260a9fe6583a0d710e845f2988b686e75d8d9cb15f63c253ae348caa0a",
       "bytes": 6324
-    },
-    {
-      "path": "09_EIC_Core/tools/check_sources.py",
-      "sha256": "ddb5257b9f0700f59a7b90909e7f9a5c06ce688b215e5b9e32727d6b38f3189c",
-      "bytes": 3340
-    },
-    {
-      "path": "09_EIC_Core/tools/foresight_test.py",
-      "sha256": "e2fd7ac509660e9fb1a65d73120c851c7664f42e158f01ae659968b7fb6629eb",
-      "bytes": 4582
     },
     {
       "path": "CHANGELOG.md",

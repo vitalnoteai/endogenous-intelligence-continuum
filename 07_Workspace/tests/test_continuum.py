@@ -18,6 +18,7 @@ from bridge.continuum.sources import Evidence, evidence
 from bridge.kit.engine import digest
 from bridge.registry import execute
 from bridge.server import app
+from signed_in import signed
 
 
 def call(skill, **args):
@@ -161,7 +162,7 @@ class ContinuumTests(unittest.TestCase):
         self.assertEqual(m["schema"]["features"], ["x", "x:lag1", "x:lag2"])
 
     def test_http_practice_stop_at_objective_and_no_workflow_bypass(self):
-        client = TestClient(app, base_url="http://localhost")
+        client = signed(TestClient(app, base_url="http://localhost"))
         response = client.post("/api/skills/eic.develop", json={"rounds": 1})
         self.assertEqual(response.status_code, 200, response.text)
         self.assertEqual(response.json()["result"]["data"]["state"], "budget reached")

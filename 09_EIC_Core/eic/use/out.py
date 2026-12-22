@@ -13,6 +13,7 @@ import re
 
 from ..foundation import rules  # noqa: F401  (puts 07_Workspace on the import path)
 from translator.logic import TRUE, evaluate
+from .steps import steps, told
 
 RULE = "live & finished & ~forbidden & receiver_may_see & place_fits & sources_may_go & opens"
 WHY = dict(live="the case is paused, stopped or closed", finished="it is not finished", forbidden="it comes close to something you told EIC never to do",
@@ -73,11 +74,11 @@ def comment(text=""):
     return "\n".join(("# " + re.sub(r"[^\S ]|[\x00-\x1f\x7f]", " ", line)).rstrip() for line in str(text).splitlines() or [""])
 
 
-def package(name, report, conditions, sources):
+def package(design, report, conditions, sources):
     """(the mark this result goes by, the file as it is delivered). It names no words of the request, which may be private."""
     checked = "; ".join(", ".join(f"{n} {k}" for k, n in c["sizes"].items()) for c in report.get("checked") or ())
-    parts = [f"{name}, made and checked by EIC."]
-    parts += ["", "It holds only if:", *(f"- {x}" for x in report["only_if"])] if report.get("only_if") else []
+    parts = [f"{design['name']}, made and checked by EIC.", "", *told(design)]
+    parts += ["", "It holds only if:", *(f"- {x}" for x in steps(design, report["only_if"])["only_if"])] if report.get("only_if") else []
     parts += ["", "Given up to get here:", *(f"- {x}" for x in [*(report.get("lost") or ()), *report["gone"]])] if report.get("lost") or report.get("gone") else []
     parts += ["", "Checked in every situation with " + checked + ". Larger ones are not proven."] if checked else []
     parts += ["You said there will be more than was checked: " + ", ".join(f"{n:,} {k}" for k, n in report["beyond"].items())] if report.get("beyond") else []

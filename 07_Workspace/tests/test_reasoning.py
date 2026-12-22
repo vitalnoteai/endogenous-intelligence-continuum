@@ -20,6 +20,7 @@ from bridge.continuum.reasoning.induction import evaluate, learn, mask, structur
 from bridge.kit.engine import digest
 from bridge.registry import execute
 from bridge.server import app
+from signed_in import signed
 
 
 def call(skill, **kwargs):
@@ -118,7 +119,7 @@ class ReasoningTests(unittest.TestCase):
         self.assertNotEqual([r["order"] for r in baseline], [1, 2, 3, 4])
 
     def test_domain_replay_filtered_meter_and_new_comparison(self):
-        client = TestClient(app, base_url="http://127.0.0.1")
+        client = signed(TestClient(app, base_url="http://127.0.0.1"))
         args = dict(project="panel", method=self.study["run"])
         data = client.post("/api/skills/eic.infer", json=dict(**args, domain="D17")).json()["result"]["data"]
         self.assertEqual(data["fold"], self.study["domains"][16]["fold"])
