@@ -1,7 +1,8 @@
 """Runs a controller in its own process beside a world that keeps real time. See serve.py for the other side.
 
 The world never waits for thought: a controller that is still thinking misses ticks and sees them all when it is
-free. A request, a seal and a question for the person are answered at the next tick boundary. Messages from the
+free. A request, a seal and a question for the person are answered at the next tick boundary, and what the controller
+says at once, after a reading or an answer, is heard at the same boundary: a seal must not cost it a tick. Messages from the
 controller are checked data. One that is too long or not in the form ends its turn, and the case runs on without it.
 
 The person's orders hold here, whatever the controller does: while paused or stopped no move of its reaches the world.
@@ -14,6 +15,7 @@ import queue
 import subprocess
 import sys
 import threading
+import time
 
 from .cases import Blinded
 from .contracts import Plan
@@ -24,6 +26,7 @@ COMMAND = (sys.executable, "-B", "-m", "eic.serve")
 MAX_MESSAGE = 64 * 1024                 # one message during the case
 MAX_RECORD = 256 * 1024 * 1024          # the run record at the end
 START_S, CLOSE_S = 600, 20
+FOLLOW_S = 0.05                         # longest wait in one tick for what the controller says at once
 FORMS = dict(ready={}, done={}, record=dict(record=(list, dict, type(None))), request=dict(move=str, arguments=dict),
              seal=dict(prediction=str), person=dict(plan=dict), handover=dict(text=str))
 
@@ -117,6 +120,10 @@ def run(world, *, seed, build, args=(), path=(), approver, port=None, command=CO
             since = max(0, min(sent, len(port.readings) - 1))
             child.send(dict(status=status, readings=[asdict(r) for r in port.readings[since:]]))
             sent = len(port.readings)
+
+    def hear(until):
+        while not free and (said := child.next(max(0.0, until - time.monotonic()))):
+            answer(said)
     try:
         ready = child.next(START_S)
         if not ready or ready["kind"] != "ready":
@@ -132,8 +139,10 @@ def run(world, *, seed, build, args=(), path=(), approver, port=None, command=CO
                 if new:
                     port.stake = new
                 waiting.append(dict(order=order, stake=asdict(new) if new else None))
-            while said := child.next():
+            until = time.monotonic() + FOLLOW_S
+            if said := child.next():
                 answer(said)
+                hear(until)
             if not child.alive and not gone:
                 gone = True
                 port.tell(SafeState().stop("EIC's own process has ended", stake=port.stake, readings=port.readings)
@@ -144,6 +153,7 @@ def run(world, *, seed, build, args=(), path=(), approver, port=None, command=CO
             elif free and child.alive:
                 child.send([asdict(r) for r in port.readings[sent:]])
                 sent, free = len(port.readings), False
+                hear(until)
         harm = world.harm
         while not free and child.alive and (said := child.next(CLOSE_S)):
             answer(said)

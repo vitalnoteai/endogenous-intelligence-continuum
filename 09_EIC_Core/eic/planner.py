@@ -21,6 +21,7 @@ import numpy as np
 from . import permissions, reserve
 from .act import RANGE_Z, label
 from .contracts import Plan, Reading
+from .reasoner import INFORMS
 
 ROOM = 12          # rivals played out at effort 1: each adds a forecast for every pair of moves
 SAMPLES = 64       # imagined signal readings per rival at effort 1
@@ -57,9 +58,13 @@ def choose(answers, models, brief, stake, problem, readings, settings):
             return _approved_first(game, "No rival can be played out and time is out")
         return _hold("No account of what is wrong can be played out.", True)
 
-    acts_ok = problem.present is not None and not game.unplayed_lead
+    shown = problem.present is not None or problem.surprise == "slight" and own and own.state == "commit"      # else only look
+    acts_ok = shown and not game.unplayed_lead
     options = [m for m in game.moves if m[0] != "act" or acts_ok]
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
+    if not shown and problem.surprise == "slight" and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
+        # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
+        scores = {m: s for m, s in scores.items() if m[0] != "wait" and s.bits >= INFORMS}
     if other and own:      # an unproven answer may raise a doubt but not carry an action
         still = game.score(_key(WAITING_MOVE), game.own)
         for m in [m for m in scores if m[0] == "act"]:

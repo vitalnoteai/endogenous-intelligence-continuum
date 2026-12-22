@@ -3,6 +3,8 @@
 Kept apart from grounder.py so that it can be asked for without loading anything else: `rules` names every
 conclusion with the links it stands on, so another program can check that changing a link changes the conclusion.
 """
+from functools import lru_cache
+
 PERFORMANCE, LOSS, REGULATED, EFFORT = "BCSO:0025", "BCSO:0026", "BCSO:0027", "BCSO:0042"
 POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
 SEEN = (PERFORMANCE, LOSS, REGULATED, EFFORT)          # quantities a system usually shows
@@ -20,6 +22,7 @@ MEANS = dict(works="does the work: it rises under strain, spends a store and sto
              loads="is a load on a store")
 
 
+@lru_cache(maxsize=64)
 def rules(ontology):
     """{(class id, way it should behave): the links that say so}."""
     leaving = {}

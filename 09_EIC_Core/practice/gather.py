@@ -1,9 +1,10 @@
 """Collects practice cases from a real world: known answers, and moves tried at random.
 
-    python3 practice/gather.py <service|hemorrhage> <first seed> <cases> <at once> <folder>
+    python3 practice/gather.py <service|hemorrhage> <first seed> <cases> <at once> <folder> [watch]
 
 Causes are taken in turn so each is seen equally often. In half the cases the right repair is also
-given at a random time, so its effect is seen. Seeds from 10,000 to 19,999 are practice, never scored.
+given at a random time, so its effect is seen. With `watch` nothing is done, and two cases in three have nothing
+wrong: that is what teaches how far a healthy system wanders. Seeds from 10,000 to 19,999 are practice, never scored.
 """
 import pickle, random, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -32,7 +33,7 @@ def causes(name):
 
 
 def gather(job):
-    name, seed, cause, path = job
+    name, seed, cause, path, watch = job
     if path.exists():
         return seed, "already there"
     rng, w = random.Random(f"{seed}/teacher"), world(name, seed=seed, cause=cause)
@@ -40,7 +41,7 @@ def gather(job):
 
     def teacher(port):
         now = port.readings[-1]
-        if now.busy or now.tick < 4:
+        if watch or now.busy or now.tick < 4:
             return
         key = w.truth()
         if right and now.tick >= right and key["repair"] and not key["repaired_at"] and not given:
@@ -54,15 +55,19 @@ def gather(job):
         episode, harm = run(w, seed=seed, controller=teacher, answer_key=True)
     except RuntimeError as fault:
         return seed, cause, f"void: {fault}"
+    episode.key["watched"] = watch                 # causes were picked to teach, so they say nothing of how common each is
     path.write_bytes(pickle.dumps(episode))
     return seed, cause, round(harm, 1)
 
 
 if __name__ == "__main__":
-    name, first, count, at_once, folder = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), Path(sys.argv[5])
+    name, first, count, at_once, folder, *watch = sys.argv[1:]
+    first, count, at_once, folder = int(first), int(count), int(at_once), Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     turn = causes(name)
-    jobs = [(name, first + i, turn[i % len(turn)], folder / f"{first + i}.pickle") for i in range(count)]
+    if watch:
+        turn = [c for fault in dict.fromkeys(turn[:-1]) for c in ("none", fault, "none")]
+    jobs = [(name, first + i, turn[i % len(turn)], folder / f"{first + i}.pickle", bool(watch)) for i in range(count)]
     with ProcessPoolExecutor(at_once) as pool:
         for row in pool.map(gather, jobs):
             print(*row, flush=True)

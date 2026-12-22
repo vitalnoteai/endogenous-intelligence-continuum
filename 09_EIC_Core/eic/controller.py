@@ -17,19 +17,25 @@ causes. The slow loop reads it between cases.
 The LLM is asked at most `llm_calls` times, only while something is wrong and EIC cannot commit alone.
 It is asked without EIC's answer. A missing LLM changes nothing but the number of answers.
 
+With `ahead`, for a world that does not wait: while a move runs, EIC thinks through what it would do next if the
+likeliest result came back. If that result does come, and the signals still say what was expected, the next move goes
+out at once. Otherwise the thought is dropped and EIC thinks again from what it sees.
+
 A fault inside a mechanism (any exception) is not hidden: it is recorded and a person takes over.
 """
+from copy import deepcopy
 from dataclasses import dataclass
 import math
 
 from . import act, compiler, grounder, planner, problem_finder, reasoner
-from .contracts import Settings, pack
+from .contracts import Reading, Settings, falls, pack
 from . import instruments
 from .regulator import Regulator
 from .safe_state import SafeState
 
 RESERVE, CAPACITY = "BCSO:0050", "BCSO:0048"
 RANGE_Z = 1.645          # a prediction's range is its central 90%
+NOTES = ("settings", "needs", "_lead", "_turns", "_unsure", "_seen", "_reserve", "_trend", "_doubt")     # what thinking changes
 
 
 @dataclass(frozen=True)
@@ -43,7 +49,7 @@ class Step:
 
 class Controller:
     def __init__(self, ontology, stake, practice, approver, *, ask_llm=None, llm_calls=1, tuning=False, swap=None,
-                 tools=None, base=Settings(), past=None):
+                 tools=None, base=Settings(), past=None, ahead=False):
         """`ask_llm(brief, stake, readings)` gives an Answer or None. It is never handed
         this arm's ontology, so scrambling BCSO for EIC cannot change what the LLM is asked. `tuning` turns on the smart half
         of the Regulator, which is stage 6; the hard limits always hold. `swap(part, tick, output)` lets the
@@ -56,6 +62,7 @@ class Controller:
         self.regulator = self._limits()
         self.safe, self.steps, self.actions = SafeState(), [], []
         self.paused = False
+        self.ahead, self._next = ahead, None
         self.settings = base
         self.needs, self._asked, self._told = {}, set(), None
         self._lead, self._turns, self._unsure = None, 0, 0
@@ -104,10 +111,10 @@ class Controller:
     def _turn(self, port):
         self._recheck(port)
         now = port.readings[-1]
-        if self.safe.stopped or now.busy or now.tick >= port.brief()["ticks"]:
+        if self.safe.stopped or _busy(now) or now.tick >= port.brief()["ticks"]:
             return
         try:
-            plan = self._think(port)
+            plan = self._prepared(port) or self._think(tuple(port.readings), port.brief())
         except Exception as error:
             self._record(port.readings[-1].tick, "controller", (), f"{type(error).__name__}: {error}")
             self.safe.stop(f"a part of EIC failed ({type(error).__name__})", stake=self.stake, readings=port.readings)
@@ -121,6 +128,8 @@ class Controller:
             self.actions.append(action)
             if action.status == "started":
                 self._pending.append(action)
+                if self.ahead and not self.llm_left:
+                    self._think_ahead(plan, port)
 
     def _ask(self, plan, port):
         """EIC cannot settle this alone. The numbers in a reason change from tick to tick; the reason does not."""
@@ -133,14 +142,63 @@ class Controller:
         if said is not True:
             self.safe.stop(plan.reason.rstrip("."), stake=self.stake, readings=port.readings, plan=plan)
 
-    def _think(self, port):
-        readings, brief, stake = tuple(port.readings), port.brief(), self.stake
-        tick = readings[-1].tick
+    def _think_ahead(self, plan, port):
+        """The next plan, if this move reports what the leading account expects."""
+        planned = next((s for s in reversed(self.steps) if s.part == "planner"), None)
+        if planned is None or planned.output is not plan or not isinstance(planned.input[0], tuple):
+            return                                     # a push, or a plan put in its place: nothing to think on from
+        answer, models, readings, brief = planned.input[0][0], planned.input[1], tuple(port.readings), port.brief()
+        said = compiler.likeliest(models, answer.rivals, plan.move) if plan.kind == "test" else {}
+        lead = next((m for m in models if m.cause == answer.rivals[0].cause), None)
+        if said is None or lead is None:
+            return
+        ticks, now = max(1, brief["moves"][plan.move]["ticks"]), readings[-1].tick
+        if now + ticks >= brief["ticks"]:
+            return
+        seen = lead.forecast(planned.input[5], plan, now + ticks - planned.tick).signals
+        done = dict(move=plan.move, arguments=dict(plan.arguments), **({k: v for k, (_, v) in said.items()} or dict(done=True)))
+        imagined = readings + tuple(
+            Reading(now + t, {s: v[now + t - planned.tick - 1][1] for s, v in seen.items()}, (done,) if t == ticks else (), t < ticks)
+            for t in range(1, ticks + 1))
+        steps, notes = self.steps, {k: deepcopy(getattr(self, k)) for k in NOTES}
+        self.steps = []
+        try:
+            follow = self._think(imagined, brief)
+            if follow and follow.kind != "wait" and not self.settings.stop:
+                found = next(s.output for s in self.steps if s.part == "problem_finder")
+                self._next = now + ticks, {k: r for k, (r, _) in said.items()}, found, follow, self.steps, \
+                    {k: getattr(self, k) for k in NOTES}
+        except Exception as error:                     # the real thought that follows meets the same fault, and stops EIC
+            steps.append(Step(now, "controller", (), f"thinking ahead: {type(error).__name__}: {error}"))
+        finally:
+            self.steps = steps
+            for k, v in notes.items():
+                setattr(self, k, v)
+
+    def _prepared(self, port):
+        """The plan thought through while the last move ran, if what was expected is what came."""
+        ready, self._next, readings = self._next, None, tuple(port.readings)
+        if not ready or ready[0] != readings[-1].tick:
+            return None
+        _, said, expected, plan, steps, notes = ready
+        result = next(iter(readings[-1].results), {})
+        problem = problem_finder.find(port.brief(), self.stake, readings, self.practice, self.settings)
+        if (problem.present, problem.surprise == "slight") != (expected.present, expected.surprise == "slight") \
+                or any(not _agrees(result.get(k), report) for k, report in said.items()):
+            return None
+        self.steps += steps
+        for k, v in notes.items():
+            setattr(self, k, v)
+        return plan
+
+    def _think(self, readings, brief):
+        stake, tick = self.stake, readings[-1].tick
         self.settings = self._regulate(brief, readings)
         settings = self.settings
         problem = self._part(tick, "problem_finder", problem_finder.find, brief, stake, readings, self.practice, settings)
-        self._seen = self._seen or problem.present is True
-        # Unknown before anything was ever seen wrong is "keep watching". Unknown after that goes on, but only to a test.
+        self._seen = self._seen or problem.present is True or problem.surprise == "slight"
+        # Signals that cannot be trusted, before anything was ever seen wrong, are "keep watching". After that EIC goes
+        # on, but only to a test.
         if settings.stop or problem.present is False or not self._seen:
             return None
         grounding = self._part(tick, "grounder", grounder.ground, self.ontology, brief, stake, readings, settings,
@@ -230,6 +288,18 @@ class Controller:
     def record(self):
         """Every handoff as text, with the seals. Models hold fitted arrays, so each is given by its account."""
         return [dict(tick=s.tick, part=s.part, output=_text(s.output)) for s in self.steps]
+
+
+def _busy(now):
+    """A move is under way, or was started after this reading."""
+    return now.busy or bool(now.asked) and now.asked["status"] == "started"
+
+
+def _agrees(value, report):
+    """Did a test report what was expected: a number in the expected range, or the same word."""
+    number = isinstance(value, (int, float)) and not isinstance(value, bool)
+    inside = falls(value, report) if number else None
+    return inside if inside is not None else value == report
 
 
 def _miss(outcome):

@@ -41,8 +41,8 @@ class Episode:
 
 @dataclass(frozen=True)
 class Problem:                     # 1 -> 4, 6, 13
-    present: bool | None           # is something wrong? None: the signals cannot be trusted
-    surprise: str | None           # "level", "trend", "effort", "spread", "loss" ...
+    present: bool | None           # is something wrong? None: cannot be said (signals not trusted, or a "slight" gap)
+    surprise: str | None           # "level", "trend", "effort", "spread", "loss", "slight"
     stuck: str | None              # "missing_facts", "missing_answer", "missing_tool", "impossible", or None
     since: int | None              # tick at which it is thought to have begun
     gap: float | None              # size, in units of normal noise

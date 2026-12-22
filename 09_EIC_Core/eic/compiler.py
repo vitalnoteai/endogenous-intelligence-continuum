@@ -31,7 +31,7 @@ from scipy.special import log_ndtr, logsumexp, ndtri_exp, stdtr
 from scipy.stats import chi2, qmc
 
 from . import reserve as rules
-from .contracts import Forecast, between
+from .contracts import Forecast, between, falls
 from .equations import LAWS, equations  # noqa: F401
 
 NONE, UNKNOWN = "none", "unknown cause"
@@ -227,7 +227,7 @@ class _Learned:
         self.repairs, counts = {}, defaultdict(int)
         for e in keyed:
             cause = e.key["cause"]
-            counts[cause] += 1
+            counts[cause] += not e.key.get("watched")
             self.repairs[cause] = self.repairs.get(cause) or _known_repair(e.key, e.brief)
         # What wears off can relieve a lasting fault and never repair it.
         offered = [r for r in _repairs(brief) if brief["moves"][r["move"]].get("lasts", math.inf) == math.inf]
@@ -237,9 +237,9 @@ class _Learned:
         unseen = [r for r in offered if r not in self.repairs.values()]
         self.repairs = {NONE: None, **self.repairs, **{_name(r): r for r in unseen}}
         # Good and Turing: causes seen once show how often the next case brings one never seen.
-        fresh = (sum(n == 1 for n in counts.values()) + 1) / (len(keyed) + 1)
+        fresh = (sum(n == 1 for n in counts.values()) + 1) / (sum(counts.values()) + 1)
         blank = [c for c in self.repairs if not counts[c]] + [UNKNOWN]
-        self.prior = {c: (1 - fresh) * n / max(len(keyed), 1) for c, n in counts.items()}
+        self.prior = {c: (1 - fresh) * n / max(sum(counts.values()), 1) for c, n in counts.items()}
         self.prior.update({c: self.prior.get(c, 0) + fresh / len(blank) for c in blank})
 
         drain = self.bank["drain"]
@@ -1105,6 +1105,24 @@ def _learn(ontology, brief, practice):
             _LEARNED.pop(next(iter(_LEARNED)))
         _LEARNED[key] = (ontology, tuple(practice), _Learned(ontology, brief, tuple(practice)))
     return _LEARNED[key][2]
+
+
+def likeliest(models, rivals, move):
+    """{what a test reports: (likeliest report, a value of that kind seen in practice)} over all rivals. None if unknown."""
+    tests, out = models[0]._case.learned.tests, {}
+    for item in {i for h in rivals for i in h.predicts.get(move, {})}:
+        chance = defaultdict(float)
+        for h in rivals:
+            for report, p in h.predicts.get(move, {}).get(item, {}).items():
+                chance[report] += h.odds * p
+        report = max(chance, key=chance.get)
+        values = [v for g in tests.seen[move, item].values() for v in g if v is not None] if (move, item) in tests.seen else []
+        inside = sorted(v for v in values if isinstance(v, (int, float)) and falls(v, report))
+        same = [v for v in values if v == report or json.dumps(v) == report]
+        if not inside and not same:
+            return None
+        out[item] = (report, inside[len(inside) // 2]) if inside else (same[0], same[0])
+    return out or None
 
 
 def compile_models(ontology, brief, grounding, readings, practice, settings):

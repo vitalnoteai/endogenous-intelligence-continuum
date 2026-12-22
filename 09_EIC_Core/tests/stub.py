@@ -54,3 +54,17 @@ class Dies:
 
     def __call__(self, port):
         raise SystemExit(1)
+
+
+class Sealer:
+    """Seals and asks at every reading, and notes the tick each request was written on."""
+    def __init__(self, approver, brief):
+        self.asked = []
+
+    def __call__(self, port):
+        port.seal("{}")
+        port.request("support")
+        self.asked.append(port.readings[-1].tick)
+
+    def record(self):
+        return dict(asked=self.asked)

@@ -11,7 +11,7 @@ Odds are for what is wrong now, so a loss already repaired counts as "none". Wha
 unimportant keeps its odds under "unknown cause": odds never vanish and still add to 1.
 
 Input faults: no models, or none with usable odds: revise with no rivals. Signals that cannot be trusted
-(problem.present is None): never commit. A test whose accuracy practice has not shown leaves the odds alone.
+(problem.present is None, and not for a "slight" gap): never commit. A test whose accuracy practice has not shown leaves the odds alone.
 """
 import math
 
@@ -172,7 +172,7 @@ def _state(rivals, models, odds, harm, tests, brief, problem, left, settings):
     lead = next(m for m in models if m.cause == rivals[0].cause)
     if lead.cause == UNKNOWN:
         return "revise"
-    if problem.present is not None and odds[lead.cause] >= _needed(lead, odds, harm, brief, left, settings):
+    if (problem.present is not None or problem.surprise == "slight") and odds[lead.cause] >= _needed(lead, odds, harm, brief, left, settings):
         return "commit"
     telling = [m for m, says in tests.items() if _gain(says, odds) >= INFORMS]
     repairs = [brief["moves"][m.repair["move"]]["ticks"] for m in models if m.repair]

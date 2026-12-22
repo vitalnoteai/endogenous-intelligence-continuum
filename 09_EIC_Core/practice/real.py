@@ -36,7 +36,7 @@ def build(approver, brief, name, arm, seed, folder):
     """Runs inside EIC's own process, before the case opens, so practice is studied by then."""
     taught = tuple(pickle.loads(p.read_bytes()) for p in sorted(Path(folder).glob("*.pickle")))
     known = ontology(arm, world(name, seed=0), seed)
-    eic = Controller(known, STAKES[name], taught, approver)
+    eic = Controller(known, STAKES[name], taught, approver, ahead=name == "service")       # the service does not wait
     _learn(known, brief, eic.practice)
     return eic
 

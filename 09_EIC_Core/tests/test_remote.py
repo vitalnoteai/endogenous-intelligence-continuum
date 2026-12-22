@@ -43,3 +43,9 @@ def test_the_judges_gate_holds_the_seal_when_eic_is_in_its_own_process(tmp_path)
     events = read_record(record.path, record.close())
     assert world.cost == 0 and [e["event"] for e in events] == ["refused"] * 2      # it asked without sealing
     assert judge_run(events, dict(x=True), True)["state"] == "clean"
+
+
+def test_what_is_said_at_once_costs_no_tick():
+    """Sealing first and asking after, as EIC does, must start a move as soon as asking alone would."""
+    readings, _, record = remote.run(Timed(seed=1, ticks=20), seed=1, build="stub:Sealer", path=[HERE / "tests"], approver=lambda plan: True)
+    assert record["asked"] == list(range(1, len(record["asked"]) + 1)) and len(record["asked"]) > 15
