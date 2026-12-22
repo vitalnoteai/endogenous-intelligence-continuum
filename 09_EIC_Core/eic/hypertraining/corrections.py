@@ -85,9 +85,9 @@ def service(dialog):
     return next((s for s in ("pizza", "hotel") if s in x), None) or re.sub(r"-?(ordering|table|tickets?|finder|appt|\d)", "", x).strip("-") or x
 
 
-def build(dialogs, name, out, plain=1.0, seed=0, where=service, only="", most=None):
+def build(dialogs, name, out, plain=1.0, seed=0, where=service, only="", most=None, lessons=lessons):
     """Writes items.jsonl (what a learner may see), answers.jsonl (for the judge) and source.json. plain: how many
-    messages that change nothing are kept for each one that does. most: no more changes than this, drawn by lot."""
+    messages that change nothing are kept for each one that does. most: no more changes than this, drawn by lot. lessons: how a conversation is read."""
     out, rng, rows = Path(out), random.Random(seed), []
     for d in dialogs:
         rows += [(where(d), d["conversation_id"], item, answer) for item, answer in lessons(d, name, only)]

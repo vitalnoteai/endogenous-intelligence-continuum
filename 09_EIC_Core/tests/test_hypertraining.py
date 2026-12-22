@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from eic.hypertraining import corrections, judge, programs  # noqa: E402
+from eic.hypertraining import corrections, judge, programs, wanted  # noqa: E402
 from eic.hypertraining.amend import STATES, Amends  # noqa: E402
 from eic.hypertraining.views import NONE, Sense, every_view, look  # noqa: E402
 
@@ -82,6 +82,33 @@ class Judged(unittest.TestCase):
             (Path(d) / "items.jsonl").write_text(json.dumps(dict(ITEM, answer=1)) + "\n")
             with self.assertRaises(ValueError):
                 judge.judge(d, dict(blank=Sense().saved()), [])
+
+
+def wants(*turns):
+    """(what is heard, what the user says, what they want after it) in the form of MultiWOZ."""
+    out = []
+    for heard, message, state in turns:
+        out += [dict(speaker="SYSTEM", utterance=heard, frames=[]), dict(speaker="USER", utterance=message, frames=[dict(service="hotel", state=dict(slot_values=state))])]
+    return dict(dialogue_id="d1", services=["hotel"], turns=out)
+
+
+class Wanted(unittest.TestCase):
+    start = [("Hello", "A cheap hotel please", dict(price=["cheap"])), ("Which day?", "Friday, 2 nights", dict(price=["cheap"], day=["friday"], stay=["2"]))]
+
+    def last(self, message, state):
+        return list(wanted.lessons(wants(*self.start, ("Nothing is free.", message, state)), "MultiWOZ"))[-1:]
+
+    def test_a_new_value_points_to_the_statement_that_gave_the_old_one(self):
+        self.assertEqual(self.last("An expensive one then", dict(price=["expensive"], day=["friday"], stay=["2"]))[0][1], 0)
+        self.assertEqual(self.last("Then 1 night", dict(price=["cheap"], day=["friday"], stay=["1"]))[0][1], 1)
+
+    def test_a_value_that_is_new_or_worded_otherwise_changes_nothing(self):
+        self.assertIsNone(self.last("In the north", dict(price=["cheap"], day=["friday"], stay=["2"], area=["north"]))[0][1])
+        self.assertIsNone(self.last("Yes, Friday", dict(price=["cheap"], day=["fri", "friday"], stay=["2"]))[0][1])
+
+    def test_where_the_record_cannot_say_the_message_is_left_out(self):
+        self.assertEqual(self.last("Another one", dict(price=["expensive"], day=["friday"], stay=["2"])), [])       # not in the message
+        self.assertEqual(self.last("Expensive, 1 night", dict(price=["expensive"], day=["friday"], stay=["1"])), [])   # two statements at once
 
 
 class Amending(unittest.TestCase):
