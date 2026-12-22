@@ -2,13 +2,14 @@
 import re
 from playwright.sync_api import sync_playwright, expect
 from practice_browser import isolated_server
+from signed_in import enter
 
 
 def run(browser, origin, width):
     page = browser.new_page(viewport={"width":width,"height":840})
     errors = []
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto(origin)
+    enter(page, origin)
     for skill,title in (("problem","Service decisions"),("investigate","Measurement decisions"),
                         ("construct","Building a new program")):
         page.locator('#header [data-action="search"]').click()

@@ -1,0 +1,56 @@
+name: Workspace on Linux and Windows
+on:
+  push:
+    paths:
+      - .github/workflows/workspace.yml
+      - 07_Workspace/bridge/**
+      - 07_Workspace/live/**
+      - 07_Workspace/tests/**
+      - 09_EIC_Core/eic/**
+      - 09_EIC_Core/tests/test_use.py
+permissions:
+  contents: read
+jobs:
+  use:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Make an environment with the pinned packages
+        shell: bash
+        run: |
+          python3 --version || python --version
+          (python3 -m venv ../env || python -m venv ../env)
+          ls ../env/bin ../env/Scripts 2>/dev/null | head -5 || true
+          PY=$(ls -d ../env/bin/python ../env/Scripts/python.exe 2>/dev/null | head -1)
+          echo "PY=$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")" >> "$GITHUB_ENV"
+          "$PY" -m pip install --quiet -r 07_Workspace/requirements.txt pytest==9.1.1
+      - name: From a request to a used result and back
+        shell: bash
+        working-directory: 09_EIC_Core
+        run: '"$PY" -m pytest -q tests/test_use.py'
+      - name: The workspace, its sign-in and its reminder
+        shell: bash
+        working-directory: 07_Workspace
+        run: '"$PY" -m pytest -q tests/test_door.py tests/test_use_api.py tests/test_understanding_api.py tests/test_public.py'
+      - name: Start it the way a person does
+        shell: bash
+        working-directory: 07_Workspace
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then cmd //c "Open EIC.cmd" --quiet > ../server.txt 2>&1 &
+          else "$PY" -B -m bridge.server --quiet > ../server.txt 2>&1 & fi
+          for i in $(seq 180); do grep -q /open/ ../server.txt && break; sleep 1; done
+          LINK=$(grep -o 'http://127.0.0.1:8714/open/[^[:space:]]*' ../server.txt | tr -d '\r')
+          cat ../server.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8714/ask)" = 401
+          test "$(curl -s -L -c ../jar -b ../jar -o /dev/null -w '%{http_code}' "$LINK")" = 200
+          test "$(curl -s -b ../jar -o /dev/null -w '%{http_code}' http://127.0.0.1:8714/api/use/due)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$LINK")" = 401

@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS turned_away(at REAL, person TEXT, act TEXT, known INT
 """
 NO = "there is nothing here for this person"          # the same words whatever the reason is
 SEE, REPORT = "see", "report"                         # to see, and to say how any result did; whoever received one may always say so
-OPEN = {"see": (SEE, REPORT), "report": (SEE, REPORT)}      # act -> what somebody other than the owner needs for it
+OPEN = {"see": (SEE, REPORT), "report": (SEE, REPORT), "reached": (SEE, REPORT)}      # act -> what somebody other than the owner needs for it
 FRESH = 600                                           # seconds a sealed word may take to arrive
 MOST = 1000                                           # refusals kept, so that nobody can fill the disk with them
 
@@ -103,4 +103,4 @@ class Door:
         return [dict(at=r["at"], person=r["person"], act=r["act"]) for r in self.record.db.execute("SELECT * FROM turned_away ORDER BY rowid")]
 
 
-ACTS = ("ask", "say", "correct", "attach", "work", "accept", "send", "share", "unshare", "state", "see", "report", "forget", "open", "pause")
+ACTS = ("ask", "say", "correct", "attach", "work", "accept", "send", "share", "unshare", "state", "see", "report", "reached", "forget", "open", "pause")

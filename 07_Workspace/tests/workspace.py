@@ -1,9 +1,15 @@
 """Exercise the running workspace at loopback. --live explicitly enables a public query."""
 import argparse
 import json
-from urllib.request import urlopen
+from pathlib import Path
+import sys
+from urllib.request import Request, urlopen
 
 from playwright.sync_api import expect, sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from bridge import door  # noqa: E402
+from signed_in import enter  # noqa: E402
 
 ORIGIN = "http://127.0.0.1:8714"
 
@@ -12,7 +18,7 @@ def check(page, live):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(20000)
-    page.goto(ORIGIN)
+    enter(page, ORIGIN)
     expect(page.locator("h1")).to_have_text("Autonomous research")
     page.locator('#ribbon [data-value="Research"]').click()
     page.locator("#field-query").fill("coastal erosion satellite imagery")
@@ -61,9 +67,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    with urlopen(ORIGIN + "/openapi.json", timeout=5) as response:
+    mine = {"Authorization": "Bearer " + door.give(door.PASS)}       # the running server has the same key
+    with urlopen(Request(ORIGIN + "/openapi.json", headers=mine), timeout=5) as response:
         paths = json.load(response)["paths"]
-    with urlopen(ORIGIN + "/api/skills", timeout=5) as response:
+    with urlopen(Request(ORIGIN + "/api/skills", headers=mine), timeout=5) as response:
         catalog = json.load(response)
     assert all("post" in paths["/api/skills/" + skill["name"]] for skill in catalog)
     with sync_playwright() as p:
