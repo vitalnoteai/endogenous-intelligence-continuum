@@ -15,7 +15,7 @@ answer 11, and 7.0 agree. Whole cards dealt to classes of the same kind agree on
 less. With the same slots and shuffled values it is 5.3 (17%). So a difference made by the content itself is not shown. Eleven answers are too few to show a modest one.
 
 **Does it help EIC?** No. `practice/live_cards.py`, 18 systems at 15 steps: absent, real, and nine sets of dealt cards all give 10 of 18 with EIC's own
-matches, and all give 9 of 18 with the right classes given. That run was made before links to limits were added to the cards; the count below was made after.
+matches, and all give 9 of 18 with the right classes given. Every arm was the same within its group.
 
 **Why not?** `practice/cards_steps.py` counts the steps until the rule is right for good, for the 11 systems with a labelled part:
 
