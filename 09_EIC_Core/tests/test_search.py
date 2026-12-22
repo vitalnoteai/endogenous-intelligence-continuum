@@ -7,7 +7,7 @@ from eic.foundation.growth import careful
 from eic.foundation.keeping import Library
 from eic.foundation.loop import Control
 from eic.foundation.mechanics import blamed, likely, together
-from eic.foundation.search import BCSO, FREE_SHARE, HABIT, START, Found, Pool, _own_claims, learned, search
+from eic.foundation.search import BCSO, BEDS, FREE_SHARE, HABIT, START, Found, Pool, _own_claims, learned, search
 from eic.foundation.systems import load
 from eic.ontology import load as graph
 from test_foundation import forks
@@ -17,20 +17,34 @@ from test_proof import tank
 class Memory(unittest.TestCase):
     def test_a_search_that_has_no_memory_left_says_so_and_does_not_die(self):
         for workers in (1, 2):
-            with mock.patch.object(memory, "free", lambda: 1.0):                  # one byte
+            with mock.patch.object(memory, "free", lambda: -1.0):                 # less than nothing
                 got = search(careful(load(forks())), None, Control(20000, 20), workers=workers)
             self.assertFalse(got.course.met)
             self.assertEqual(got.course.why, memory.FULL)
 
-    def test_what_is_given_up_is_the_less_promising_and_an_answer_is_still_found(self):
-        p, c = Pool(load(forks()), None, {}, 3, _own_claims(), []), Control(60000, 40)
+    def test_what_is_packed_away_can_be_called_back_and_an_answer_is_still_found(self):
+        p, c, turns = Pool(load(forks()), None, {}, 3, _own_claims(), []), Control(60000, 40), 0
         while p.met is None and not c.refuses():
             p.turn(c)
-            open_ = sum(x is not None for x in p.items)
-            if open_ > 3000:
+            waiting = [n for n, x in enumerate(p.items) if x is not None]
+            if len(waiting) > 40 and c.spent > 150 * (turns + 1):
+                turns += 1
                 self.assertGreater(p.shed(), 0)
-                self.assertLess(sum(x is not None for x in p.items), open_)
+                self.assertEqual([n for n, x in enumerate(p.items) if x is not None], waiting)      # none is lost
+                self.assertEqual({p.items[n][2] for n in waiting} - BEDS, {"waits", "chart"})
         self.assertIsNotNone(p.met)
+        self.assertGreater(p.called, 0)
+        self.assertEqual(p.left_out, 0)
+
+    def test_an_idea_is_the_same_after_it_was_packed_away(self):
+        def run(pack):
+            p, c = Pool(load(forks()), None, {}, 3, _own_claims(), []), Control(60000, 60)
+            while p.met is None and not c.refuses():
+                p.turn(c)
+                if pack:
+                    p.shed()
+            return p.met[1], p.met[0].edits
+        self.assertEqual(run(True), run(False))
 
 
 class Sharing(unittest.TestCase):

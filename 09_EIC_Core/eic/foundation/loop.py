@@ -85,7 +85,7 @@ def pursue(work, start, control):
                 refused += 1
                 continue
             known.add(work.key(state))
-            steps += (step.says,)
+            steps += (step.says or work.told(step),)
         if picture is None:
             picture = work.picture(state, control)
             tried += 1

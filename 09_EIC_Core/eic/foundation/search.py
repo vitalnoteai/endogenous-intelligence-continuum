@@ -13,7 +13,7 @@ by a mix of two that did well.
 """
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
-from heapq import heapify, heappop, heappush, nsmallest
+from heapq import heappop, heappush, nsmallest
 from multiprocessing import connection
 import gc
 import math
@@ -25,11 +25,14 @@ import time
 
 from . import memory
 from .explore import TooLarge
-from .growth import Design, Growth, build, sort_of, trim
+from .beds import Charts, opened, packed
+from .growth import Design, Growth, build, sort_of, told, trim
+from .judging import NAMES, rule
 from .loop import Control, Course
 from .mechanics import blamed, likely, mentions, relation_of
 
 COST, MENDED, HOPE, OWED, HABIT, BCSO, CAUSE, RARE, CHANCE = range(9)
+CHANGES, RECORDS, ALIKE = NAMES.index("changes"), NAMES.index("records"), NAMES.index("alike")
 FEATURES = ("what it adds", "mending what EIC added", "purposes missing", "unfinished", "helped before", "BCSO", "cause", "seldom tried", "chance")
 
 # The engineer's starting values. `free` ways never learn, never use BCSO or the past, and always get a share.
@@ -51,8 +54,9 @@ LESSER = 0.6              # what an answer is worth that gives up something nobo
 GRACE = 0.5               # after a first answer, this share of the effort it took goes into finding a better one
 AFTER = 1.0               # once there is such an answer, the full aim still gets this many times the effort spent so far
 SLOTS = 1 << 20
+BEDS = {"open", "steps"}      # ready to work on; the others are packed away, see beds.py
 ALL_TRIED, LOST = "no step is left to try", "a search process was lost"
-ROOMY = 0.6               # of its memory a worker uses before it gives up the less promising half of what is open
+ROOMY = 0.6               # of its memory a worker uses before the less promising half of what is open is packed away
 SPARE = 1.5               # and how far past its memory it can go in one move before it is refused more
 
 
@@ -71,25 +75,30 @@ class Way:
 
     def __init__(self, name, spec, events, effort):
         self.name, self.free, self.order, self.read = name, spec["free"], [], 0
-        w = spec["w"]
+        w = spec.get("w") or (0.0,) * 9          # a rule sees what is unfinished and may take it up
         self.patient = w[OWED] is not None
         self.w = [(i, x) for i, x in enumerate(w) if x]
+        if spec.get("rule"):
+            self.value = rule(spec["rule"])          # a formula EIC wrote itself, see judging.py
         self.events, self.effort = events, effort
         self.here = [0.0, 0]
 
     def value(self, f):
         return sum(x * f[i] for i, x in self.w)
 
-    def next(self, items, taken):
+    def next(self, pool):
+        items, taken = pool.items, pool.taken
         for n in range(self.read, len(items)):
             if items[n] is None:
                 continue
             f, needs_patience = items[n][0], items[n][1]
+            if f is None:                                 # a new way looks at old charts too
+                f = pool.read(n)[0]
             if self.patient or not needs_patience:
-                heappush(self.order, (self.value(f), n))
+                heappush(self.order, (self.value(f), items[n][4], n))
         self.read = len(items)
         while self.order:
-            _, n = heappop(self.order)
+            _, _, n = heappop(self.order)
             if not taken[n]:
                 return n
         return None
@@ -105,38 +114,79 @@ class Pool:
         self.growth = Growth(library, seed=0, patience=2)
         self.growth.failures = failures
         self.rng = random.Random(seed)
-        self.claim, self.lore = claim, lore
+        self.claim, self.lore, self.system = claim, lore, system
+        self.charts, self.called = Charts(), 0                    # called: ideas that were made again from what was kept of them
         self.habits = lore.get("habits") or {}
         self.items, self.taken, self.ways = [], bytearray(), []
         self.best, self.nearest, self.met, self.sort = None, None, None, None
         self.mets, self.until, self.left_out = [], 0, 0           # left_out: open designs given up without having been followed
         self.spent, self.problems, self.forward = 0, set(), Counter()
-        self.add((0.0,) * 9, False, "open", (Design(system), (), (), None))
+        self.add((0.0,) * len(NAMES), False, "open", (Design(system), (), (), None))
 
-    def add(self, f, needs_patience, kind, what):
-        self.items.append((f, needs_patience, kind, what))
+    def add(self, f, needs_patience, kind, what, born=None):
+        """born: when it first came, which decides between equals."""
+        self.items.append((f, needs_patience, kind, what, len(self.items) if born is None else born))
         self.taken.append(0)
 
     def shed(self):
-        """Give up the less promising half of what is open. What any one way ranks high enough stays, so none loses its own view."""
-        open_ = [n for n, x in enumerate(self.items) if x is not None]
+        """Make room: the less promising half of what is ready to work on goes to the waiting room, and the less promising half
+        of the waiting room to the charts. What any one way ranks high enough stays, so none loses its own view. Nothing is lost."""
+        moved = 0
+        for n in self._less(BEDS):
+            f, needs, kind, what, born = self.items[n]
+            design, steps, line = what[:3]
+            self.items[n] = f, needs, "waits", packed((kind, design.edits, design.origin, design.owed, steps, line, what[3])), born
+            moved += 1
+        for n in self._less({"waits"}):
+            f, needs, _, text, born = self.items[n]
+            where = self.charts.put(pickle.dumps((f, text)))
+            if where is None:                            # the disk is full: it stays in the waiting room
+                break
+            self.items[n] = None, needs, "chart", where, born
+            moved += 1
+        return moved
+
+    def _less(self, kinds):
+        open_ = [n for n, x in enumerate(self.items) if x is not None and x[2] in kinds]
         keep, share = set(), max(1, len(open_) // 2 // max(1, len(self.ways)))
         for w in self.ways:
             keep.update(nsmallest(share, open_, key=lambda n: w.value(self.items[n][0])))
-        for n in open_:
-            if n not in keep:
-                self.items[n], self.taken[n] = None, 1
-        for w in self.ways:
-            w.order = [x for x in w.order if not self.taken[x[1]]]
-            heapify(w.order)
-        self.left_out += len(open_) - len(keep)
-        return len(open_) - len(keep)
+        return [n for n in open_ if n not in keep]
+
+    def read(self, n):
+        """What is known of an idea wherever it waits."""
+        f, needs, kind, what, born = self.items[n]
+        if kind == "chart":
+            f, what = pickle.loads(Charts.get(what))
+            kind = "waits"
+        return f, needs, kind, what, born
+
+    def _back(self, what, control):
+        """Make a design again from its changes, and look at it again."""
+        kind, edits, origin, owed, steps, line, waiting = opened(what)
+        design = Design(build(self.system, edits), edits, None, owed, origin)
+        self.called += 1
+        if kind == "open":
+            return kind, (design, steps, line, None)
+        picture = self.growth.picture(design, control)
+        return kind, (design, steps, line, waiting, picture, self.growth.problem(design, picture))
 
     def begin(self, sort):
         """The ways, with what is known about each from earlier work that started with this sort of problem."""
         self.sort = sort
-        past = self.lore.get("ways", {}).get(sort, {})
-        self.ways = [Way(n, s, *past.get(n, (0.0, 0.0))) for n, s in {**START, **self.lore.get("mixes", {})}.items() if n not in self.lore.get("without", ())]
+        self.ways = self.known_ways()
+
+    def known_ways(self):
+        """The free ways, and beside them EIC's own rule where it has one, or else the hand-set ways."""
+        past, own = self.lore.get("ways", {}).get(self.sort, {}), self.lore.get("rule")
+        ways = {n: s for n, s in START.items() if s["free"]} | {"own rule": dict(free=False, rule=own)} if own else {**START, **self.lore.get("mixes", {})}
+        return [Way(n, s, *past.get(n, (0.0, 0.0))) for n, s in ways.items() if n not in self.lore.get("without", ())]
+
+    def judge_by(self, text):
+        """Go on from here with this rule (None: the hand-set ways). Everything that waits is judged again."""
+        self.lore = {**{k: v for k, v in self.lore.items() if k != "rule"}, **({"rule": text} if text else {})}
+        if self.sort is not None:
+            self.ways = self.known_ways()
 
     def turn(self, control):
         """Let one way make a few choices. False when nothing is left."""
@@ -148,7 +198,7 @@ class Pool:
         group = free if not others or self.rng.random() < FREE_SHARE else others
         way = max(group, key=lambda w: w.draw(self.rng))
         for _ in range(TURN):
-            n = way.next(self.items, self.taken)
+            n = way.next(self)
             if n is None:
                 if way.patient or not any(w.patient for w in self.ways):
                     return False
@@ -164,9 +214,17 @@ class Pool:
     def _take(self, n, way, control):
         """Look at an open design, or try a change. Returns how far that brought the work."""
         self.taken[n] = 1
-        f, _, kind, what = self.items[n]
+        f, needs, kind, what, born = self.read(n)
+        start = control.spent
+        if kind == "waits":
+            kind, what = self._back(what, control)
         self.items[n] = None                             # done with, and its picture of a whole system can go
-        name, start = way.name if way else "", control.spent
+        if kind == "steps":
+            design, steps, line, waiting, picture, problem = what
+            what = design, steps, line, waiting[0], picture, problem
+            if len(waiting) > 1:                         # the others like it wait on
+                self.add((*f[:CHANCE], self.rng.random(), *f[CHANGES:ALIKE], len(waiting) - 1.0, *f[ALIKE + 1:]), needs, kind, (design, steps, line, waiting[1:], picture, problem), born)
+        name = way.name if way else ""
         came = self._look(f, name, *what, control) if kind == "open" else self._try(f, name, *what, control)
         self.spent += control.spent - start
         return came
@@ -203,19 +261,36 @@ class Pool:
         except TooLarge:                                  # too much to follow to see what stands in the way: leave this one
             self.left_out += 1
             return
+        groups, far = {}, float(g.distance(picture))
+        trace = float(len(problem.what.steps)) if hasattr(problem.what, "steps") else 0.0
+        fresh, known = [], {}                                        # many changes are of the same sorts, and those are judged alike
         for step in steps_there:
             sorts = tuple(map(sort_of, step.do))
+            if sorts not in known:
+                known[sorts] = (self._helped(sorts), sum(likely(sort, relation_of(s), self.lore) for s in sorts) / len(sorts),
+                                math.log1p(max(g.tried[s] for s in sorts)))
+            mentioned = blame is not None and mentions(step.do, blame)
+            alike = sorts, step.cost, step.mends, mentioned      # nothing that is judged tells these apart, so they wait as one
+            if alike in groups:
+                groups[alike].append(step)
+                continue
+            groups[alike] = waiting = [step]
+            helped, stated, rare = known[sorts]
             new = list(f)
             new[COST] += step.cost
             new[MENDED] += step.mends
             new[HOPE] = 0.0
             new[OWED] = float(design.owed)
-            new[HABIT] += self._helped(sorts)
-            new[BCSO] += sum(likely(sort, relation_of(e), self.lore) for e in step.do) / len(step.do)
-            new[CAUSE] += 0.0 if blame is None else -0.5 if mentions(step.do, blame) else 0.5
-            new[RARE] = math.log1p(max(g.tried[s] for s in sorts))
+            new[HABIT] += helped
+            new[BCSO] += stated
+            new[CAUSE] += 0.0 if blame is None else -0.5 if mentioned else 0.5
+            new[RARE] = rare
             new[CHANCE] = self.rng.random()
-            self.add(tuple(new), design.owed > 0, "step", (design, steps, line, step, picture, problem))
+            new[CHANGES:] = _read(design, step, new, far, trace, len(self.items))
+            fresh.append((new, waiting))
+        for new, waiting in fresh:
+            new[ALIKE] = float(len(waiting))
+            self.add(tuple(new), design.owed > 0, "steps", (design, steps, line, waiting, picture, problem))
 
     def _helped(self, sorts):
         """How much more seldom than usual changes of this sort ended up in an answer, as a cost."""
@@ -237,7 +312,7 @@ class Pool:
             return 0.0
         lost = g.hope(picture)
         self.add((*f[:HOPE], 0.0 if new.owed else lost if problem.kind == "purpose" else self._missing(new), float(new.owed), *f[HABIT:]),
-                 new.owed > 0, "open", (new, steps + (step.says,), line + (name,), None))
+                 new.owed > 0, "open", (new, steps + (told(step),), line + (name,), None))
         return 0.1 if new.owed == 0 else 0.0
 
     def _missing(self, design):
@@ -252,6 +327,14 @@ class Pool:
                 if n in out:
                     out[n][0] += 3.0 / len(line)
         return out
+
+
+def _read(design, step, so_far, far, trace, age):
+    """The rest of what can be read off a change, in the order of judging.NAMES."""
+    count = lambda *kinds: float(sum(e.do in kinds for e in step.do))
+    texts = sum(t.count("[") for e in step.do for t in (e.what, e.to) if t)
+    return [float(len(design.edits)), float(len(step.do)), so_far[RECORDS] + count("store"), so_far[RECORDS + 1] + count("move"),
+            so_far[RECORDS + 2] + count("join", "act", "kind"), so_far[RECORDS + 3] + texts, far, trace, 1.0, math.log1p(age)]
 
 
 def sort_of_problem(p):
@@ -365,7 +448,7 @@ class _Worker:
         n = sum(len(p.items) for p in self.pools)
         if n >= self.again:                              # what is let go is used again by the program, not given back
             self.dropped += sum(p.shed() for p in self.pools)
-            self.again = n + sum(sum(x is not None for x in p.items) for p in self.pools)
+            self.again = n + sum(sum(x is not None and x[2] in BEDS for x in p.items) for p in self.pools)
             gc.collect()
         return None
 
@@ -376,7 +459,7 @@ class _Worker:
             d, steps = (p.met[0], p.met[1]) if p.met else (p.nearest[0], p.nearest[1]) if p.nearest else (None, ())
             out.append(dict(met=bool(p.met), others=others, edits=d.edits if d else (), origin=d.origin if d else (), steps=steps, far=p.best if p.best is not None else 99,
                             problem=str(p.nearest[2]) if p.nearest else "", tried=p.growth.tried, looked=len(p.problems), lesson=p.lesson(), sort=p.sort,
-                            left_out=p.left_out))
+                            left_out=p.left_out, called=p.called, kept=p.charts.kept))
         return dict(aims=out, failures=self.failures, spent=self.control.spent, why=self.why, dropped=self.dropped)
 
 
