@@ -23,6 +23,8 @@ import random
 import shutil
 import time
 
+os.environ.setdefault("USE_HUB_KERNELS", "NO")          # the library would ask for optional code from outside in the middle of a run
+
 import torch
 from transformers import AutoConfig, AutoModel, AutoTokenizer
 
@@ -107,7 +109,7 @@ def load(path, print_):
     return None
 
 
-def train(folder, out, start="borrowed", part="all", passes=4, batch=8, rate=None, seed=0, minutes=60, stop_after=None):
+def train(folder, out, start="borrowed", part="all", passes=2, batch=8, rate=None, seed=0, minutes=60, stop_after=None):
     folder, out = Path(folder), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     items, answers = {x["id"]: x for x in lines(folder / "items.jsonl")}, lines(folder / "answers.jsonl")
