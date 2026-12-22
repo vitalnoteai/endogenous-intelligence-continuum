@@ -186,3 +186,12 @@ States government. If a file cannot be had, its two cases fall away and the numb
 Every way now keeps rival explanations side by side (`foresight.together`), in the same manner: EIC's three sets, the three drawn by lot, and the
 engineer's set, each with "it stays as it is". The rules stay those of the sixth test: below `by lot` in at least 7 of 8, below "as it is" and "a day
 ago" in all 8. Better than the engineer only if below `by hand` in at least 6 of 8 with the range above zero, and nowhere above it with the range below zero.
+
+## Result of the seventh test (written after it)
+
+It did not count, by one case of eight. `built` was below `by lot` in 7 of 8, as asked, and below "a day ago" in all 8. It was below "as it is" in 7 of 8:
+air pressure one hour ahead came out 1% above it. It was below the engineer's windows in 6 of 8, with the range above zero in 4. On the bikes of
+Seoul a day ahead the engineer's windows were better beyond doubt, so EIC is not shown to be better than the engineer.
+
+Most of what sets EIC's own search apart from drawing by lot is in three cases with a strong rhythm of people an hour ahead. In the other cases the two are
+within about 1% of each other. The part stays a candidate and is not proposed for release.
