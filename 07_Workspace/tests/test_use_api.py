@@ -32,7 +32,6 @@ def test_the_whole_way_round(client, tmp_path):
     assert call(client, at + "report", {"result": sent["result"], "worked": "yes", "saw": {"copies": False}})["settled"]
     assert call(client, "wake", {}) == {"looked": [], "ask": [], "waiting": 0, "next": None}
     assert client.get("/api/use/requests/" + id).json()["results"][0]["outcome"] == "yes"
-    assert (tmp_path / "understanding/owner.key").stat().st_mode & 0o77 == 0
 
 
 KEY = dict(name="One key", things=[dict(name="person", count=5), dict(name="key", count=1)], facts=[dict(name="has", of=["person", "key"])],

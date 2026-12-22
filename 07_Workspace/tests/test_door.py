@@ -4,7 +4,7 @@ import time
 from fastapi.testclient import TestClient
 import pytest
 
-from signed_in import signed
+from signed_in import private, signed
 
 
 @pytest.fixture
@@ -65,7 +65,7 @@ def test_another_site_cannot_use_the_browser_that_is_in(client):
 def test_another_key_opens_nothing_and_the_key_is_the_owners_alone(client, tmp_path, monkeypatch):
     from bridge import door
     word = door.give(door.PASS)
-    assert (tmp_path / "understanding/owner.key").stat().st_mode & 0o77 == 0
+    assert private(tmp_path / "understanding/owner.key")
     assert door.key() == door.key() and len(door.key()) == 32
     monkeypatch.setenv("EIC_STATE_DIR", str(tmp_path / "other"))
     assert not door.good(door.PASS, word)

@@ -5970,8 +5970,8 @@
     },
     {
       "path": "07_Workspace/tests/signed_in.py",
-      "sha256": "913f783b8fe19d71d76177d12414deb90c5eab2f71ad8579d84fd1cba2ec127f",
-      "bytes": 457
+      "sha256": "d32c57a4541167b672c9353b55c87ef279150d835a3ce5a416d6ce742247275e",
+      "bytes": 941
     },
     {
       "path": "07_Workspace/tests/test_artifacts.py",
@@ -6020,8 +6020,8 @@
     },
     {
       "path": "07_Workspace/tests/test_door.py",
-      "sha256": "b243c54147f950282b997bbc638acb37388c597f270961b52939670253e5c1c7",
-      "bytes": 3530
+      "sha256": "c28c5a4c47913518b0963baefe69085309c196b71940800306ae86006e8ba3e7",
+      "bytes": 3519
     },
     {
       "path": "07_Workspace/tests/test_finite_decisions.py",
@@ -6155,8 +6155,8 @@
     },
     {
       "path": "07_Workspace/tests/test_use_api.py",
-      "sha256": "fbc50a48931837fba37cc1f8820741cc886fc6cd53dc3bd58b371affd7f44f10",
-      "bytes": 6666
+      "sha256": "692ae3d7271eaf9c4a454b5a0ad33d7deae3aeeefa72191c40542d9fdfe1cf4d",
+      "bytes": 6589
     },
     {
       "path": "07_Workspace/tests/test_workflow.py",
