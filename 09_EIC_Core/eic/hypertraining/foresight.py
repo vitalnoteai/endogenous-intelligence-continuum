@@ -140,6 +140,25 @@ def follow(world, windows, first, last, every=168, memory=24 * 365, keep_learnin
     return said, width
 
 
+def together(world, sets, first, last, memory=24 * 28, sharp=2.0, **k):
+    """Keeps rival explanations side by side, "it stays as it is" among them, and leans to those that foretold best of late.
+    How well each did is only known `ahead` steps later. Returns the forecasts, the expected error of each, and the mean weights."""
+    rivals = [follow(world, s, first, last, **k)[0] for s in sets] + [world.raw[np.arange(first, last) - world.ahead]]
+    said, real, known = np.array(rivals), world.raw[first:last], world.known[first:last]
+    fade, wrong, seen = .5 ** (1 / memory), np.full(len(said), 0.0), 0.0
+    out, width, lean, off = np.zeros(last - first), np.zeros(last - first), np.zeros(len(said)), 0.0
+    for i in range(last - first):
+        j = i - world.ahead                                    # the newest forecast whose result is known by now
+        if j >= 0 and known[j]:
+            wrong, seen, off = fade * wrong + (said[:, j] - real[j]) ** 2, fade * seen + 1, fade * off + (out[j] - real[j]) ** 2
+        share = wrong / max(seen, 1e-9)
+        w = np.ones(len(said)) if seen < 24 else (share.min() / np.maximum(share, 1e-12)) ** (sharp * 2)
+        w /= w.sum()
+        out[i], width[i] = w @ said[:, i], np.sqrt(off / seen) if seen >= 24 else np.inf
+        lean += w / (last - first)
+    return out, width, lean
+
+
 def usual(world, ahead):
     """What an engineer who knows of days and weeks would look at: every hour of the last day, and this hour on each day of the last week."""
     back = [d * 24 - ahead for d in range(1, 8) if d * 24 >= ahead]

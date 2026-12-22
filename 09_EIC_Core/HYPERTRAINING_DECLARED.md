@@ -153,3 +153,14 @@ of people's habits is of little use, and EIC has to find another rhythm. The fir
 Same program as in the last repeat, same comparisons, same rules: below `by lot` in at least 7 of 8, below "as it is" and "a day ago" in all 8. Better than
 the engineer only if below `by hand` in at least 6 of 8 with the range above zero, and nowhere above it with the range below
 zero. The reader of the files may be corrected if a file has another form than expected; the program may not.
+
+## Result of the sixth test (written after it)
+
+It did not count. `built` was below `by lot` in 5 of 8 and below "as it is" in 7 of 8, where 7 and 8 were asked for. It was
+below the engineer's windows in 4 of 8. Where a world has a strong rhythm and a long record it did well: on the tide it was below all others at both
+distances, with a rhythm nobody had told it of. On the short record of a house (3,290 hours) it learned chance patterns, and on
+the river a day ahead it did worse than "it stays as it is". Both come from trusting one explanation.
+
+The repair (`foresight.together`) keeps rival explanations side by side and leans to those that foretold best of late. On the
+worlds now known, the river a day ahead goes from 1.02 to 0.76 and the house from 0.71 to 0.65. Windows drawn by lot gain as
+much from it. So a gain of EIC's own search is so far seen in worlds with a rhythm and not in the others. The next test needs new worlds.

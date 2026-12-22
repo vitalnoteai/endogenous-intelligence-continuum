@@ -1,0 +1,929 @@
+{
+ "schema": "eic-foresight-1",
+ "cases": [
+  {
+   "world": "power of a city",
+   "hours": 8736,
+   "ahead": 1,
+   "practice": 4368,
+   "test": 4368,
+   "windows": [
+    [
+     0,
+     95,
+     2,
+     "level"
+    ],
+    [
+     0,
+     0,
+     1,
+     "level"
+    ],
+    [
+     0,
+     46,
+     1,
+     "level"
+    ],
+    [
+     0,
+     0,
+     6,
+     "level"
+    ],
+    [
+     0,
+     24,
+     1,
+     "level"
+    ],
+    [
+     7,
+     0,
+     8,
+     "level"
+    ],
+    [
+     0,
+     1,
+     1,
+     "level"
+    ],
+    [
+     0,
+     96,
+     1,
+     "level"
+    ],
+    [
+     0,
+     23,
+     1,
+     "level"
+    ],
+    [
+     0,
+     23,
+     3,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.0848,
+    "by lot": 0.1042
+   },
+   "share_of_error": {
+    "built": 0.0673,
+    "by lot": 0.0851,
+    "by hand": 0.17,
+    "built, not learning on": 0.0702,
+    "as it is": 1.0,
+    "a day ago": 0.4351
+   },
+   "within_its_95_percent": 0.9606,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.2089,
+     "low": 0.18,
+     "high": 0.2314,
+     "weeks": 26
+    },
+    "by hand": {
+     "less_error": 0.6042,
+     "low": 0.5481,
+     "high": 0.6577,
+     "weeks": 26
+    },
+    "built, not learning on": {
+     "less_error": 0.0419,
+     "low": 0.0266,
+     "high": 0.0643,
+     "weeks": 26
+    },
+    "as it is": {
+     "less_error": 0.9327,
+     "low": 0.9158,
+     "high": 0.9465,
+     "weeks": 26
+    },
+    "a day ago": {
+     "less_error": 0.8453,
+     "low": 0.8181,
+     "high": 0.8672,
+     "weeks": 26
+    }
+   }
+  },
+  {
+   "world": "power of a city",
+   "hours": 8736,
+   "ahead": 24,
+   "practice": 4368,
+   "test": 4368,
+   "windows": [
+    [
+     0,
+     143,
+     1,
+     "level"
+    ],
+    [
+     5,
+     55,
+     154,
+     "level"
+    ],
+    [
+     0,
+     1,
+     1,
+     "level"
+    ],
+    [
+     0,
+     72,
+     2,
+     "level"
+    ],
+    [
+     0,
+     24,
+     1,
+     "level"
+    ],
+    [
+     0,
+     0,
+     1,
+     "level"
+    ],
+    [
+     2,
+     253,
+     87,
+     "level"
+    ],
+    [
+     3,
+     63,
+     7,
+     "rise"
+    ],
+    [
+     3,
+     264,
+     41,
+     "level"
+    ],
+    [
+     7,
+     42,
+     4,
+     "rise"
+    ],
+    [
+     3,
+     81,
+     4,
+     "level"
+    ],
+    [
+     7,
+     42,
+     19,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.7635,
+    "by lot": 0.8733
+   },
+   "share_of_error": {
+    "built": 0.8437,
+    "by lot": 1.1286,
+    "by hand": 0.7472,
+    "built, not learning on": 1.1665,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9524,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.2525,
+     "low": 0.0633,
+     "high": 0.4032,
+     "weeks": 26
+    },
+    "by hand": {
+     "less_error": -0.1291,
+     "low": -0.2432,
+     "high": -0.017,
+     "weeks": 26
+    },
+    "built, not learning on": {
+     "less_error": 0.2767,
+     "low": 0.1351,
+     "high": 0.4156,
+     "weeks": 26
+    },
+    "as it is": {
+     "less_error": 0.1563,
+     "low": 0.0234,
+     "high": 0.2694,
+     "weeks": 26
+    },
+    "a day ago": {
+     "less_error": 0.1563,
+     "low": 0.0234,
+     "high": 0.2694,
+     "weeks": 26
+    }
+   }
+  },
+  {
+   "world": "appliances of a house",
+   "hours": 3290,
+   "ahead": 1,
+   "practice": 1645,
+   "test": 1645,
+   "windows": [
+    [
+     0,
+     166,
+     2,
+     "level"
+    ],
+    [
+     0,
+     23,
+     2,
+     "level"
+    ],
+    [
+     0,
+     92,
+     3,
+     "level"
+    ],
+    [
+     0,
+     46,
+     3,
+     "level"
+    ],
+    [
+     19,
+     164,
+     1,
+     "level"
+    ],
+    [
+     11,
+     124,
+     76,
+     "level"
+    ],
+    [
+     0,
+     192,
+     1,
+     "level"
+    ],
+    [
+     8,
+     8,
+     18,
+     "level"
+    ],
+    [
+     25,
+     26,
+     25,
+     "rise"
+    ],
+    [
+     2,
+     60,
+     112,
+     "rise"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.6862,
+    "by lot": 0.7514
+   },
+   "share_of_error": {
+    "built": 0.8068,
+    "by lot": 0.7985,
+    "by hand": 0.7485,
+    "built, not learning on": 0.902,
+    "as it is": 1.0,
+    "a day ago": 1.7639
+   },
+   "within_its_95_percent": 0.9362,
+   "built_against": {
+    "by lot": {
+     "less_error": -0.0191,
+     "low": -0.1095,
+     "high": 0.0659,
+     "weeks": 9
+    },
+    "by hand": {
+     "less_error": -0.0874,
+     "low": -0.1672,
+     "high": -0.0147,
+     "weeks": 9
+    },
+    "built, not learning on": {
+     "less_error": 0.0901,
+     "low": 0.0302,
+     "high": 0.1615,
+     "weeks": 9
+    },
+    "as it is": {
+     "less_error": 0.1861,
+     "low": 0.1047,
+     "high": 0.2591,
+     "weeks": 9
+    },
+    "a day ago": {
+     "less_error": 0.548,
+     "low": 0.4925,
+     "high": 0.5906,
+     "weeks": 9
+    }
+   }
+  },
+  {
+   "world": "appliances of a house",
+   "hours": 3290,
+   "ahead": 24,
+   "practice": 1645,
+   "test": 1645,
+   "windows": [
+    [
+     16,
+     104,
+     1,
+     "level"
+    ],
+    [
+     0,
+     23,
+     3,
+     "level"
+    ],
+    [
+     0,
+     97,
+     2,
+     "level"
+    ],
+    [
+     1,
+     23,
+     32,
+     "level"
+    ],
+    [
+     0,
+     126,
+     12,
+     "level"
+    ],
+    [
+     0,
+     169,
+     2,
+     "level"
+    ],
+    [
+     0,
+     264,
+     1,
+     "level"
+    ],
+    [
+     16,
+     14,
+     18,
+     "level"
+    ],
+    [
+     0,
+     147,
+     1,
+     "level"
+    ],
+    [
+     0,
+     144,
+     1,
+     "level"
+    ],
+    [
+     0,
+     51,
+     2,
+     "level"
+    ],
+    [
+     6,
+     10,
+     78,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.4381,
+    "by lot": 0.5471
+   },
+   "share_of_error": {
+    "built": 0.7069,
+    "by lot": 0.6433,
+    "by hand": 0.6269,
+    "built, not learning on": 1.0103,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9313,
+   "built_against": {
+    "by lot": {
+     "less_error": -0.0967,
+     "low": -0.1993,
+     "high": -0.0118,
+     "weeks": 9
+    },
+    "by hand": {
+     "less_error": -0.1224,
+     "low": -0.1846,
+     "high": -0.0507,
+     "weeks": 9
+    },
+    "built, not learning on": {
+     "less_error": 0.2947,
+     "low": 0.1247,
+     "high": 0.4536,
+     "weeks": 9
+    },
+    "as it is": {
+     "less_error": 0.2906,
+     "low": 0.1884,
+     "high": 0.3621,
+     "weeks": 9
+    },
+    "a day ago": {
+     "less_error": 0.2906,
+     "low": 0.1884,
+     "high": 0.3621,
+     "weeks": 9
+    }
+   }
+  },
+  {
+   "world": "tide at New York",
+   "hours": 26280,
+   "ahead": 1,
+   "practice": 13140,
+   "test": 13140,
+   "windows": [
+    [
+     0,
+     23,
+     12,
+     "level"
+    ],
+    [
+     0,
+     0,
+     1,
+     "rise"
+    ],
+    [
+     0,
+     0,
+     20,
+     "rise"
+    ],
+    [
+     0,
+     0,
+     16,
+     "rise"
+    ],
+    [
+     0,
+     10,
+     9,
+     "level"
+    ],
+    [
+     0,
+     0,
+     4,
+     "level"
+    ],
+    [
+     0,
+     1,
+     11,
+     "rise"
+    ],
+    [
+     0,
+     25,
+     1,
+     "level"
+    ],
+    [
+     0,
+     1,
+     12,
+     "rise"
+    ],
+    [
+     0,
+     16,
+     2,
+     "level"
+    ],
+    [
+     0,
+     1,
+     4,
+     "level"
+    ],
+    [
+     0,
+     17,
+     4,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.0388,
+    "by lot": 0.0489
+   },
+   "share_of_error": {
+    "built": 0.0319,
+    "by lot": 0.0429,
+    "by hand": 0.0369,
+    "built, not learning on": 0.0316,
+    "as it is": 1.0,
+    "a day ago": 1.1539
+   },
+   "within_its_95_percent": 0.9558,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.2556,
+     "low": 0.2306,
+     "high": 0.283,
+     "weeks": 78
+    },
+    "by hand": {
+     "less_error": 0.1332,
+     "low": 0.099,
+     "high": 0.1619,
+     "weeks": 78
+    },
+    "built, not learning on": {
+     "less_error": -0.01,
+     "low": -0.0141,
+     "high": -0.006,
+     "weeks": 78
+    },
+    "as it is": {
+     "less_error": 0.9681,
+     "low": 0.9645,
+     "high": 0.9714,
+     "weeks": 78
+    },
+    "a day ago": {
+     "less_error": 0.9723,
+     "low": 0.9698,
+     "high": 0.9743,
+     "weeks": 78
+    }
+   }
+  },
+  {
+   "world": "tide at New York",
+   "hours": 26280,
+   "ahead": 24,
+   "practice": 13140,
+   "test": 13140,
+   "windows": [
+    [
+     0,
+     7,
+     1,
+     "level"
+    ],
+    [
+     0,
+     0,
+     2,
+     "level"
+    ],
+    [
+     0,
+     290,
+     4,
+     "level"
+    ],
+    [
+     0,
+     154,
+     2,
+     "level"
+    ],
+    [
+     0,
+     243,
+     1,
+     "level"
+    ],
+    [
+     0,
+     249,
+     6,
+     "level"
+    ],
+    [
+     0,
+     25,
+     3,
+     "level"
+    ],
+    [
+     0,
+     263,
+     1,
+     "level"
+    ],
+    [
+     0,
+     65,
+     57,
+     "rise"
+    ],
+    [
+     0,
+     72,
+     3,
+     "level"
+    ],
+    [
+     0,
+     286,
+     2,
+     "level"
+    ],
+    [
+     0,
+     293,
+     4,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.3466,
+    "by lot": 0.3853
+   },
+   "share_of_error": {
+    "built": 0.3119,
+    "by lot": 0.3447,
+    "by hand": 0.352,
+    "built, not learning on": 0.3123,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9409,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.0984,
+     "low": 0.0644,
+     "high": 0.1368,
+     "weeks": 78
+    },
+    "by hand": {
+     "less_error": 0.1161,
+     "low": 0.0845,
+     "high": 0.1533,
+     "weeks": 78
+    },
+    "built, not learning on": {
+     "less_error": 0.0012,
+     "low": -0.0093,
+     "high": 0.0111,
+     "weeks": 78
+    },
+    "as it is": {
+     "less_error": 0.6889,
+     "low": 0.6438,
+     "high": 0.7357,
+     "weeks": 78
+    },
+    "a day ago": {
+     "less_error": 0.6889,
+     "low": 0.6438,
+     "high": 0.7357,
+     "weeks": 78
+    }
+   }
+  },
+  {
+   "world": "flow of the Potomac",
+   "hours": 26280,
+   "ahead": 1,
+   "practice": 13140,
+   "test": 13123,
+   "windows": [
+    [
+     0,
+     4,
+     1,
+     "rise"
+    ],
+    [
+     0,
+     0,
+     1,
+     "rise"
+    ],
+    [
+     0,
+     177,
+     153,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.2305,
+    "by lot": 0.2367
+   },
+   "share_of_error": {
+    "built": 0.3906,
+    "by lot": 0.3912,
+    "by hand": 1.644,
+    "built, not learning on": 0.3896,
+    "as it is": 1.0,
+    "a day ago": 163.9587
+   },
+   "within_its_95_percent": 0.9877,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.0013,
+     "low": -0.0215,
+     "high": 0.0404,
+     "weeks": 78
+    },
+    "by hand": {
+     "less_error": 0.7625,
+     "low": 0.6541,
+     "high": 0.8103,
+     "weeks": 78
+    },
+    "built, not learning on": {
+     "less_error": -0.0027,
+     "low": -0.0113,
+     "high": 0.0042,
+     "weeks": 78
+    },
+    "as it is": {
+     "less_error": 0.6096,
+     "low": 0.4669,
+     "high": 0.7494,
+     "weeks": 78
+    },
+    "a day ago": {
+     "less_error": 0.9976,
+     "low": 0.9937,
+     "high": 0.9991,
+     "weeks": 78
+    }
+   }
+  },
+  {
+   "world": "flow of the Potomac",
+   "hours": 26280,
+   "ahead": 24,
+   "practice": 13140,
+   "test": 13123,
+   "windows": [
+    [
+     0,
+     25,
+     9,
+     "level"
+    ],
+    [
+     0,
+     18,
+     26,
+     "level"
+    ],
+    [
+     0,
+     2,
+     1,
+     "rise"
+    ],
+    [
+     0,
+     0,
+     1,
+     "rise"
+    ],
+    [
+     0,
+     189,
+     142,
+     "level"
+    ],
+    [
+     0,
+     134,
+     3,
+     "level"
+    ],
+    [
+     0,
+     0,
+     4,
+     "rise"
+    ],
+    [
+     0,
+     350,
+     55,
+     "rise"
+    ],
+    [
+     0,
+     7,
+     81,
+     "rise"
+    ],
+    [
+     0,
+     335,
+     12,
+     "rise"
+    ],
+    [
+     0,
+     289,
+     8,
+     "rise"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.738,
+    "by lot": 0.7544
+   },
+   "share_of_error": {
+    "built": 1.0193,
+    "by lot": 1.0121,
+    "by hand": 0.9673,
+    "built, not learning on": 1.1245,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9841,
+   "built_against": {
+    "by lot": {
+     "less_error": -0.0073,
+     "low": -0.0378,
+     "high": 0.0253,
+     "weeks": 78
+    },
+    "by hand": {
+     "less_error": -0.0541,
+     "low": -0.2527,
+     "high": 0.082,
+     "weeks": 78
+    },
+    "built, not learning on": {
+     "less_error": 0.0937,
+     "low": 0.049,
+     "high": 0.1794,
+     "weeks": 78
+    },
+    "as it is": {
+     "less_error": -0.0204,
+     "low": -0.724,
+     "high": 0.2443,
+     "weeks": 78
+    },
+    "a day ago": {
+     "less_error": -0.0204,
+     "low": -0.724,
+     "high": 0.2443,
+     "weeks": 78
+    }
+   }
+  }
+ ]
+}

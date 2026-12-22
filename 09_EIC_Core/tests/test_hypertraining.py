@@ -160,6 +160,15 @@ class Foresight(unittest.TestCase):
         w = foresight.World([[1.0], [float("nan")], [5.0]], 0, 1)
         self.assertEqual(list(w.raw), [1, 1, 5])
 
+    def test_a_rival_that_foretells_badly_loses_its_say_and_only_known_results_count(self):
+        x = self.world()
+        w = foresight.World(x, 0, 5)
+        good, bad = [foresight.Window(0, 32, 1, "level"), foresight.Window(0, 69, 1, "level")], [foresight.Window(1, 3, 1, "level")]
+        out, _, lean = foresight.together(w, [good, bad], 1500, 2500)
+        self.assertGreater(lean[0], .8)
+        x[2000:] = 50
+        self.assertTrue(np.allclose(out[:505], foresight.together(foresight.World(x, 0, 5), [good, bad], 1500, 2500)[0][:505]))
+
     def test_what_was_not_measured_is_no_evidence(self):
         x = self.world(4000)
         x[1200:2300, 0] = np.nan                                    # nothing was measured for a long time
