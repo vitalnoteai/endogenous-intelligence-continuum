@@ -75,6 +75,48 @@ class Forecast:                    # from 3, used by 4, 6, 7
 
 
 @dataclass(frozen=True)
+class Picture:                     # 3 -> 4, 6: the whole system as the proof shows it, before anyone says what is wrong
+    tick: int
+    parts: dict                    # class id -> (low, middle, high) now, in units of rest
+    ahead: dict                    # class id -> (low, middle, high) if nothing more is done, `within` ticks on
+    within: int
+    states: dict                   # class id of a state (stabilized, recovered, deteriorating) -> chance that it holds now
+    proof: dict                    # signal -> (role, how sure, noise as a share of its resting size)
+    unknown: tuple                 # signals and class ids nothing can be said about
+
+
+@dataclass(frozen=True)
+class Target:                      # what has to improve, set before treating
+    what: str                      # class id
+    now: float
+    goal: tuple                    # ("at least" or "at most", value)
+    by: int | None                 # tick by which this course is expected to reach it. None: it is not
+
+
+@dataclass(frozen=True)
+class Stage:                       # one step of a course
+    does: str                      # class id of what the step is for: support, correction, prevention, weaning
+    move: str
+    arguments: dict
+    start: int
+    needs: tuple                   # class ids of the states that must hold first, from BCSO
+    shows: dict                    # signal -> (low, high) expected at the check
+    check: int                     # tick of the check
+    otherwise: str                 # class id of what follows if the check fails
+
+
+@dataclass(frozen=True)
+class Pathway:                     # 6: the whole course one diagnosis calls for
+    cause: str
+    odds: float
+    targets: tuple
+    stages: tuple
+    watch: tuple                   # (class id looked out for, from tick, to tick)
+    harm: float                    # expected on this course
+    untreated: float
+
+
+@dataclass(frozen=True)
 class Hypothesis:                  # 4 or 5
     cause: str                     # what is wrong, named by the move that would correct it, or "none"
     repair: dict | None            # {"move", "arguments"} or None
@@ -99,6 +141,7 @@ class Plan:                        # 6 -> 7
     reason: str
     needs_person: bool
     prediction: dict               # {"cause", "horizon", "signals": {name: (low, high)}, "result"}
+    course: tuple = ()             # the Pathway of each rival diagnosis this move belongs to, likeliest first
 
 
 @dataclass(frozen=True)

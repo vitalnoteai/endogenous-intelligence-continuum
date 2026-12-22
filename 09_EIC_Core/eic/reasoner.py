@@ -4,7 +4,7 @@
   constrain: remove what cannot be (UBSRL)   CANNOT_BE, by translator/logic.py: only `true` removes
   too many left? keep those that change      _narrow()
     the action or threaten the stake
-  weigh: odds, and the cost of being wrong   _odds(), _needed()
+  weigh: odds, and the cost of being wrong   weigh_proof(), _needed()
   what is left?                              none: revise. several: distinguish. one: commit. no time: out_of_time
 
 Odds are for what is wrong now, so a loss already repaired counts as "none". What is dropped as
@@ -33,7 +33,7 @@ def reason(ontology, models, brief, problem, stake, readings, settings):
     readings = tuple(readings)
     left = brief["ticks"] - (readings[-1].tick if readings else 0)
     models = [m for m in models if m.odds is not None and math.isfinite(m.odds) and m.odds > 0]
-    odds = _odds(models, readings)
+    odds = weigh_proof(models, readings)
     models, odds = _constrain(ontology, models, odds)
     if not models:
         return Answer("eic", (), "revise")
@@ -54,7 +54,7 @@ def _share(logs):
     return {c: v / total for c, v in raw.items()}
 
 
-def _odds(models, readings):
+def weigh_proof(models, readings):
     """Bayes: the Compiler's odds, then every finished test at the accuracy practice has shown."""
     return _share({m.cause: math.log(m.odds) + m.heard(readings) for m in models})
 

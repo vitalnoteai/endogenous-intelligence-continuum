@@ -4,8 +4,11 @@ from functools import lru_cache
 import json
 from pathlib import Path
 import random
+import re
 
 GRAPH = Path(__file__).resolve().parents[2] / "08_BCSO_Class_Baseline" / "graph" / "bcso_graph.json"
+
+ORDER = "BCSOR:044"        # "precedes / follows"
 
 
 @dataclass(frozen=True)
@@ -82,4 +85,11 @@ class Ontology:
 def load(path=GRAPH):
     graph = json.loads(Path(path).read_text(encoding="utf-8"))
     return Ontology({n["id"]: n.get("label", n["id"]) for n in graph.get("nodes", ())},
-                    tuple(Link(e["source"], e["relation"], e["target"]) for e in graph["edges"]))
+                    tuple(_oriented(e) for e in graph["edges"]))
+
+
+def _oriented(edge):
+    """BCSO writes both orders with one relation and says which in the note. Here the source always comes first."""
+    said = re.search(r"\b(follow|preced)", edge.get("note") or "") if edge["relation"] == ORDER else None
+    ends = (edge["target"], edge["source"]) if said and said[1] == "follow" else (edge["source"], edge["target"])
+    return Link(ends[0], edge["relation"], ends[1])

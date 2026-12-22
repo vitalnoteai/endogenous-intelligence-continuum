@@ -1,59 +1,41 @@
-"""The Compiler's first steps: which equation the BCSO links allow between a role and the reserve rule.
+"""The Compiler's first steps: the one mechanism the BCSO links describe, and where each role sits in it.
 
-Kept apart from compiler.py, as behaviours.py is from grounder.py, so that it can be asked for without loading any
-arithmetic. What a relation says about its two ends comes from its type alone, never from a class.
+  a demand is met by effort -> effort draws on a store that is limited -> what is regulated is held while that lasts ->
+  once it runs out, what was held slips, what depended on the effort falls, and losses appear
+
+A role gets an equation only for the place its own links give it in that mechanism (behaviours.py reads the place). The
+Grounder uses the same reading to recognise a signal, so both boxes stand on the same links. A link that only says two
+things vary together gives no equation: until December 2026 it did, any path of four links would do, and BCSO then
+allowed performance every equation there was, which is the same as knowing nothing.
+
+Kept apart from compiler.py so that it can be asked for without loading any arithmetic.
 """
-from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 
-POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
-# Each term of the reserve rule as (what is tracked, direction). The tracked amounts are zero at rest and
-# grow with trouble: `drawn` reserve called on, `emptied` pool lost, `demand` above normal.
-ANCHORS = {RESERVE: ("drawn", -1), POOL: ("emptied", -1), CAPACITY: ("emptied", -1), DEMAND: ("demand", 1)}
-REACH = 4              # links followed from a role to the reserve rule: BCSO needs 4 to tie performance to shortfall
+from .behaviours import CAPACITY, DEMAND, POOL, REGULATED_BY, REPLENISHES, RESERVE, SEEN, rules  # noqa: F401
 
+CONSUMES, DEPLETES, DRAWS = "BCSOR:015", "BCSOR:023", "BCSOR:016"
 MEANS = dict(drawn="how far the reserve is called on", emptied="how far the store is run down", demand="the load",
              spent="the effort being spent", lack="the share of need left unmet")
 
 
 @dataclass(frozen=True)
 class Law:
-    """What one relation type says. `read` turns what is known at one end into what follows at the other."""
+    """What one relation type says about its two ends."""
     says: str
     delay: str          # "mobilises" (first-order lag, rate fitted) or "at once"
     unit: str
 
 
 LAWS = {
-    **dict.fromkeys(("BCSOR:015", "BCSOR:016", "BCSOR:023"), Law("drains", "mobilises", "share of pool per tick")),
-    "BCSOR:017": Law("fills", "mobilises", "share of pool per tick"),
+    **dict.fromkeys((CONSUMES, DRAWS, DEPLETES), Law("drains", "mobilises", "share of pool per tick")),
+    REPLENISHES: Law("fills", "mobilises", "share of pool per tick"),
     "BCSOR:018": Law("limits", "at once", "share of need"),
-    "BCSOR:021": Law("covers", "at once", "share of need"),
-    **dict.fromkeys(("BCSOR:022", "BCSOR:024", "BCSOR:025"), Law("adds", "at once", "signal units per share")),
-    "BCSOR:111": Law("subtracts", "at once", "signal units per share"),
-    "BCSOR:009": Law("holds", "at once", "signal units per share of need")}
-LAWS |= dict.fromkeys(("BCSOR:027", "BCSOR:064"), Law("varies with", "at once", "signal units per share"))
-
-
-def _pass(says, forward, shape, sign):
-    """Carry (shape, direction) across one link. Forward: the source is known. Direction 0: BCSO leaves it unstated."""
-    if says in ("drains", "fills"):
-        flow = "spent" if shape == "drawn" else shape
-        return flow, sign if says == "fills" else -sign
-    if says == "limits":                 # a ceiling bites only once it is reached, and says nothing about itself
-        return None if forward else ("lack" if shape != "demand" else shape, sign)
-    if says == "covers":                 # what the cover can no longer reach is what shows
-        if forward:
-            return ("lack", sign) if shape == "spent" else (shape, -sign)
-        return shape, sign
-    if says == "adds":
-        return (shape, sign) if forward else None
-    if says == "subtracts":
-        return (shape, -sign) if forward else None
-    if says == "holds":                  # held at target until what holds it runs out; which way it then goes is unstated
-        return None if forward else ("lack" if shape != "demand" else shape, 0)
-    return (shape, 0) if says == "varies with" and not (forward and shape == "drawn") else None
+    "BCSOR:025": Law("adds", "at once", "signal units per share"),
+    "BCSOR:007": Law("is made of", "at once", "signal units per share"),
+    "BCSOR:027": Law("changes", "at once", "signal units per share"),
+    **dict.fromkeys(("BCSOR:008", REGULATED_BY, "BCSOR:012"), Law("holds", "at once", "signal units per share of need"))}
 
 
 @dataclass(frozen=True)
@@ -67,45 +49,53 @@ class Equation:
     unit: str
 
 
+@lru_cache(maxsize=64)
+def _mechanism(ontology):
+    """{class id: {(shape, direction): (weight, links)}}"""
+    found = rules(ontology)
+    stores = {role for (role, way) in found if way == "drains"} | {RESERVE, POOL}
+    spends = {}
+    for k in ontology.links:
+        if k.relation in (CONSUMES, DRAWS, DEPLETES) and k.target in stores:
+            spends.setdefault(k.source, []).append(k)
+    out = {}
+
+    def add(role, shape, sign, weight, links):
+        out.setdefault(role, {})[shape, sign] = weight, tuple(dict.fromkeys(links))
+    for (role, way), links in sorted(found.items()):
+        if way == "works":
+            add(role, "spent", 1, 1.0, links)
+        elif way == "held":                      # held by something that uses a store up. Which way it then goes BCSO leaves open
+            holders = [k for k in links if k.relation == REGULATED_BY and k.target in spends]
+            for sign in (1, -1) if holders else ():
+                add(role, "lack", sign, 0.5, [*holders, *(x for k in holders for x in spends[k.target])])
+        elif way == "follows":                   # it is what the effort is for: it grows with the need served, and falls with what is not
+            add(role, "lack", -1, 0.8, links)
+            load = [x for (_, w), ks in found.items() if w == "loads" for x in ks if x.source in {k.target for k in links} or x.target in stores]
+            if load:
+                add(role, "demand", 1, 0.2, [*links, *load])
+        elif way == "spills":
+            add(role, "lack", 1, 1.0, links)
+        elif way == "drains":
+            add(role, "drawn" if role == RESERVE else "emptied", -1, 1.0, links)
+        elif way == "loads":
+            add(role, "demand", 1, 1.0, links)
+    for k in ontology.links:                     # what fills a store instead of spending it is let up as the store runs down
+        if k.relation == REPLENISHES and k.target in stores and (k.source, "works") not in found and k.source in SEEN:
+            add(k.source, "spent", -1, 1.0, [k])
+    return out
+
+
 @lru_cache(maxsize=4096)
 def _equations(ontology, role):
-    near = _neighbours(ontology)
-    found = {}
-
-    def walk(at, shape, sign, path, seen):
-        if at == role:
-            for s in ((sign,) if sign else (1, -1)):
-                old = found.get((shape, s))
-                if old is None or len(path) < len(old):
-                    found[shape, s] = path
-            return
-        if len(path) < REACH:
-            for link, forward in near.get(at, ()):
-                there = link.target if forward else link.source
-                if there not in seen:
-                    passed = _pass(LAWS[link.relation].says, forward, shape, sign)
-                    if passed:
-                        walk(there, *passed, path + (link,), seen | {there})
-
-    for anchor, (shape, sign) in ANCHORS.items():
-        walk(anchor, shape, sign, (), {anchor} | (ANCHORS.keys() - {role}))
-    total = sum(0.5 ** len(p) for p in found.values())          # each further link halves the prior weight
-    return tuple(Equation(shape, sign, 0.5 ** len(path) / total, path,
-                          "mobilises" if any(LAWS[k.relation].delay == "mobilises" for k in path) else "at once",
-                          LAWS[path[-1].relation].unit if path else "share")
-                 for (shape, sign), path in sorted(found.items()))
-
-
-@lru_cache(maxsize=8)
-def _neighbours(ontology):
-    near = defaultdict(list)
-    for link in ontology.links:
-        if link.relation in LAWS:
-            near[link.source].append((link, True))
-            near[link.target].append((link, False))
-    return dict(near)
+    found = _mechanism(ontology).get(role, {})
+    total = sum(w for w, _ in found.values())
+    return tuple(Equation(shape, sign, w / total, links,
+                          "mobilises" if any(LAWS[k.relation].delay == "mobilises" for k in links) else "at once",
+                          LAWS[links[0].relation].unit)
+                 for (shape, sign), (w, links) in sorted(found.items()))
 
 
 def equations(ontology, role):
-    """Every distinct equation the links allow between one role and the reserve rule, shortest path first in weight."""
+    """Every equation the links give this role, or none."""
     return _equations(ontology, role) if role else ()

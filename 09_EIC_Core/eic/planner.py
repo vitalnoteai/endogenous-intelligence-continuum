@@ -14,6 +14,7 @@ Pricing the whole path matters: a repair that must come anyway is not made cheap
 Hypothesis.predicts says what a test would show: {move: {field: value or {value: chance}}}.
 Unusable input never becomes a guess: with no playable rival the plan is to wait for a person.
 """
+from dataclasses import replace
 import math
 
 import numpy as np
@@ -35,7 +36,7 @@ SHOWN = 0.8        # the check is made once the two forecast ranges part, or at 
 WAITING = Plan("wait", None, {}, "", False, {})
 
 
-def choose(answers, models, brief, stake, problem, readings, settings):
+def choose(answers, models, brief, stake, problem, readings, settings, courses=None):
     now = readings[-1].tick if readings else 0
     left = brief["ticks"] - now
     if settings.stop:
@@ -44,7 +45,8 @@ def choose(answers, models, brief, stake, problem, readings, settings):
         return _hold(f"The problem cannot be solved as stated. {problem.why}", True)
     if left <= 0 or (readings and readings[-1].busy):
         return _hold("A move is still under way." if left > 0 else "No time is left.")
-    if problem.present is False:
+    quiet = problem.present is False
+    if quiet and courses is None:
         return _hold("Nothing is wrong beyond normal noise. Keep watching.")
 
     own = next((a for a in answers if a and a.source == "eic" and a.rivals), None)
@@ -61,6 +63,8 @@ def choose(answers, models, brief, stake, problem, readings, settings):
     shown = problem.present is not None or problem.surprise == "slight" and own and own.state == "commit"      # else only look
     acts_ok = shown and not game.unplayed_lead
     options = [m for m in game.moves if m[0] != "act" or acts_ok]
+    if quiet:                       # nothing looks wrong, so the only question is whether a course already begun has a next step
+        return _on_course(game, courses, _key(WAITING_MOVE), None) or _hold("Nothing is wrong beyond normal noise. The course goes on as planned.")
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
     if not shown and problem.surprise == "slight" and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
         # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
@@ -83,7 +87,20 @@ def choose(answers, models, brief, stake, problem, readings, settings):
     best = min(s.total for s in scores.values())
     close = [m for m, s in scores.items() if s.total <= best + game.small]
     pick = min(close, key=lambda m: (game.permanent(m), round(game.alone(m) / game.small), -round(scores[m].bits, 2), game.cost(m), str(m)))
-    return game.plan(pick, scores[pick], _why(game, pick, scores))
+    plan = game.plan(pick, scores[pick], _why(game, pick, scores))
+    return (_on_course(game, courses, pick, plan) or plan) if courses and acts_ok else plan
+
+
+def _on_course(game, courses, pick, plan):
+    """The Planner's move as part of the whole course each diagnosis calls for, or the step of a course that should come first."""
+    courses = courses(game)
+    lead = game._ticks(pick) if pick[0] != "act" else 0
+    step = courses.advance(lead) if pick[0] != "act" or pick in game.cures else None
+    if step:
+        move, loss, plain = step
+        plan = game.plan(("act", move, ()), None, f"{move}: the next step of the course. Expected loss {loss:.3g}, {plain:.3g} if it is left for later.")
+        lead = game._ticks(("act", move, ()))
+    return replace(plan, course=courses.pathways(lead, step and step[0])) if plan else None
 
 
 def push(wanted, answers, models, brief, stake, readings, settings):

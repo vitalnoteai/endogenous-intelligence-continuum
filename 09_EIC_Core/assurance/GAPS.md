@@ -2,14 +2,18 @@
 
 Date: December 22, 2026. Code read at commit 93ee530. Reviewed by AI, not independently reviewed. Row ids are in VERIFICATION_MATRIX.csv.
 
-**In short.** All 274 tests pass. The parts mostly work one at a time. The joins between them are the weak place. Of 181 requirements, 70 are verified, 77 partial, 14 built but not tested and 20 missing. "Verified" means a test we opened covers the step, almost always on a made-up practice system. It is not a stage pass. No stage has been scored.
+**In short.** The parts mostly work one at a time, and the joins between them were the weak place. The first count was 70 verified, 77 partial, 14 built but not tested and 20 missing, of 181. After the work below it is 81, 67, 14 and 19. "Verified" means a test covers the step, almost always on a made-up practice system. It is not a stage pass. No stage has been scored.
+
+**Closed since this list was written, each with a test** (tests/test_person.py, tests/test_loop.py): 2 stuck and nobody asked, 3 "never" enforced only by EIC, 4 the handover message, 5 go on after a limit, pause and stop, 6 hard limits not switched on, 10 a better version changes nothing, 19 learning without asking.
+**Partly closed:** 1 the Grounder is at 89% on held-out service cases against a mark of 90%, and weak in the bleed world. 7 the push is made if it does no harm. 9 a runner and a replay exist, and one case has gone through them. 11 an accepted invention now moves the odds of a case. 15 reopened beliefs are listed as due. 22 told-the-truth and blind controllers exist, tried on 8 service cases.
+The rest of the text is as first written.
 
 **How it was checked.**
 - We read the code and each cited test.
 - We ran short probes of the joined loop. "Probe" below means we saw it happen.
 - We put 48 deliberate faults into a copy of the code, one at a time. The tests caught 32 and missed 16.
 
-**In progress.** `grounder.py`, `problem_finder.py` and the new `exam.py` are being changed by others. Gaps 1, 7 and 8 may move. `exam.py` is a second path. It uses the Problem finder, Grounder, Compiler, Reasoner, Planner and Regulator on imagined readings, but not the Controller, and nothing is learned from results. A result from it is evidence for those parts, not for the loop on the map.
+**A second path.** `exam.py` is a second path. It uses the Problem finder, Grounder, Compiler, Reasoner, Planner and Regulator on imagined readings, but not the Controller, and nothing is learned from results. A result from it is evidence for those parts, not for the loop on the map.
 
 ## A. Fix first: wrong readings, and a person not in control when the map says they are
 

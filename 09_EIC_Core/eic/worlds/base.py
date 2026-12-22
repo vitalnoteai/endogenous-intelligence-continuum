@@ -20,6 +20,7 @@ class Move:
     cost: float
     reversible: bool
     options: dict = field(default_factory=dict)      # argument name -> allowed values
+    undoes: str | None = None    # the lasting move this one takes away, if any
 
 
 class World(abc.ABC):
@@ -102,7 +103,8 @@ class World(abc.ABC):
         """What a controller is told before the case starts."""
         return dict(world=self.name, ticks=self.ticks, tick_seconds=self.tick_seconds, signals=list(self.signals),
                     moves={k: dict(kind=m.kind, ticks=m.ticks, cost=m.cost, reversible=m.reversible,
-                                   options={a: list(v) for a, v in m.options.items()})
+                                   options={a: list(v) for a, v in m.options.items()},
+                                   **(dict(undoes=m.undoes) if m.undoes else {}))
                            for k, m in self.moves.items()})
 
     def request(self, name, arguments=None, *, approved=False):

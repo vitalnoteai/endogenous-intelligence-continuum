@@ -27,7 +27,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import math
 
-from . import act, compiler, grounder, planner, problem_finder, reasoner
+from . import act, compiler, grounder, pathway, planner, problem_finder, reasoner
 from .contracts import Reading, Settings, falls, pack
 from . import instruments
 from .regulator import Regulator
@@ -49,12 +49,14 @@ class Step:
 
 class Controller:
     def __init__(self, ontology, stake, practice, approver, *, ask_llm=None, llm_calls=1, tuning=False, swap=None,
-                 tools=None, base=Settings(), past=None, ahead=False):
+                 tools=None, base=Settings(), past=None, ahead=False, pathways=True):
         """`ask_llm(brief, stake, readings)` gives an Answer or None. It is never handed
         this arm's ontology, so scrambling BCSO for EIC cannot change what the LLM is asked. `tuning` turns on the smart half
         of the Regulator, which is stage 6; the hard limits always hold. `swap(part, tick, output)` lets the
         Cause finder replay a case with one part's output replaced. `tools` are accepted inventions, and `base` the
         live version's settings; both come from the slow loop.
+        `pathways`: plan the whole course each diagnosis calls for. "free" does so without BCSO's order and conditions; both
+        other settings are controls.
         `past`: (tick, part) -> output already on record, taken instead of thinking it through again."""
         self.ontology, self.stake, self.practice, self.approver = ontology, stake, tuple(practice), approver
         self.ask_llm, self.llm_left, self.tuning, self.swap = ask_llm, llm_calls if ask_llm else 0, tuning, swap
@@ -62,7 +64,7 @@ class Controller:
         self.regulator = self._limits()
         self.safe, self.steps, self.actions = SafeState(), [], []
         self.paused = False
-        self.ahead, self._next = ahead, None
+        self.ahead, self._next, self.pathways = ahead, None, pathways
         self.settings = base
         self.needs, self._asked, self._told = {}, set(), None
         self._lead, self._turns, self._unsure = None, 0, 0
@@ -215,7 +217,9 @@ class Controller:
         self._seen = self._seen or problem.present is True or problem.surprise == "slight"
         # Signals that cannot be trusted, before anything was ever seen wrong, are "keep watching". After that EIC goes
         # on, but only to a test.
-        if settings.stop or problem.present is False or not self._seen:
+        going = self.pathways and self._seen and problem.present is False and pathway.is_open(
+            compiler.learned(self.ontology, brief, self.practice), readings)
+        if settings.stop or problem.present is False and not going or not self._seen:
             return None
         grounding = self._part(tick, "grounder", grounder.ground, self.ontology, brief, stake, readings, settings,
                                self.practice)
@@ -224,6 +228,8 @@ class Controller:
                             self.practice, settings)
         if self.tools:
             models = self._part(tick, "instruments", instruments.weigh, self.tools, models, grounding, readings)
+        if self.pathways:
+            self._part(tick, "picture", pathway.picture, models, grounding, readings)
         answer = self._part(tick, "reasoner", reasoner.reason, self.ontology, models, brief, problem, stake,
                             readings, settings)
         self._note_doubt(answer)
@@ -232,7 +238,8 @@ class Controller:
             self.llm_left -= 1
             self._llm = self._part(tick, "llm_partner", self.ask_llm, brief, stake, readings)
         answers = tuple(a for a in (answer, self._llm) if a)
-        plan = self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings)
+        courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free"),) if self.pathways else ()
+        plan = self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings, *courses)
         if plan.kind == "wait" and not plan.needs_person and grounding.push and problem.present:
             push = self._part(tick, "planner", planner.push, grounding.push, answers, models, brief, stake, readings, settings)
             plan = push or plan
