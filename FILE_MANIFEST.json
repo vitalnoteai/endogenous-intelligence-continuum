@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4343,
+  "file_count": 4333,
   "files": [
     {
       "path": ".gitattributes",
@@ -5022,31 +5022,6 @@
       "path": "07_Development_Program/workflow.py",
       "sha256": "135ad5594da172f70ecac59c7f064198d8757f3853f47ae0cb8fc0ccc713ea4e",
       "bytes": 7702
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
-      "bytes": 37
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/CACHEDIR.TAG",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
-      "bytes": 191
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
-      "bytes": 302
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/v/cache/lastfailed",
-      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "bytes": 2
-    },
-    {
-      "path": "07_Workspace/.pytest_cache/v/cache/nodeids",
-      "sha256": "6aa4f48600d7432b0c729d50d3dc78a5c7565455e3e9d083f289985f1069d6d1",
-      "bytes": 613
     },
     {
       "path": "07_Workspace/CONNECTIONS.md",
@@ -20307,31 +20282,6 @@
       "path": "08_External_Replication/templates/WITNESSED_RUN.md",
       "sha256": "2d0071e6a572dc59f0485b227b8a3cb2ea1fa0cc3e1a8299220f1ee382355f6c",
       "bytes": 1706
-    },
-    {
-      "path": "09_EIC_Core/.pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
-      "bytes": 37
-    },
-    {
-      "path": "09_EIC_Core/.pytest_cache/CACHEDIR.TAG",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
-      "bytes": 191
-    },
-    {
-      "path": "09_EIC_Core/.pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
-      "bytes": 302
-    },
-    {
-      "path": "09_EIC_Core/.pytest_cache/v/cache/lastfailed",
-      "sha256": "35ad702a4d67232bc89d6b46a1788d90c2817d42cc1a9a595d0ac9c321065458",
-      "bytes": 99
-    },
-    {
-      "path": "09_EIC_Core/.pytest_cache/v/cache/nodeids",
-      "sha256": "00ba0c8ac353ae42e144cf0e06b17800d353d8362db618a242d78dbeba0d5775",
-      "bytes": 13615
     },
     {
       "path": "09_EIC_Core/ARCHITECTURE.md",
