@@ -1,4 +1,5 @@
 """Fits the weights of a set of views to lessons. Only training needs this; it uses numpy."""
+import copy
 import math
 
 import numpy as np
@@ -142,6 +143,12 @@ class Learner:
 
     def _fit(self):
         self.fitted = fit(self.table, self.views, self.taken) if self.taken.any() else None
+
+    def fork(self):
+        """Another learner in the same state. The table is shared; it does not change."""
+        new = copy.copy(self)
+        new.taken = self.taken.copy()
+        return new
 
     def learn(self, rows):
         self.taken[[r["at"] for r in rows]] = True

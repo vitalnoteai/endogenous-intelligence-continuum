@@ -3,7 +3,7 @@
     unaided     no source. The learner stays as it was; whatever another arm gains is measured from here
     single      one source alone, for each source
     uniform     each block of practice comes from a source drawn evenly
-    adaptive    EIC picks the source of each block from what each has brought so far for its cost, "none of them" among them
+    adaptive    EIC compares the sources from the same state, goes on with the one that leads, and stops when none helps
 
 Every arm starts from the same checkpoint and may spend the same number of lessons. Blocks that brought nothing are charged and
 kept in the record. An arm sees development results only. The final cases are never handed to this module: it writes
@@ -65,63 +65,76 @@ def reserve(rows, share=.2, salt="eic", **k):
     return [aside[f] for f in of]
 
 
-class Picker:
-    """Learns which source brings most for its cost. Each block's gain is one sighting; less is made of old ones, since what helps
-    changes as the learner grows. The chance of every pick is recorded, so that the record can be used again."""
+class Leader:
+    """Decides when to compare the sources again and when to go on with the one that leads.
 
-    def __init__(self, sources, rng, fade=.8, spread=.02):
-        self.rng, self.fade, self.spread = rng, fade, spread
-        self.seen = {s: [0.0, 0.0] for s in sources}           # sum of gains for each 1,000 lessons, and how many sightings stand behind it
+    What a block brings depends on how far the learner is: the first block helps most, whatever it holds. Gains of different moments
+    therefore say little about the sources. So the sources are compared from one and the same state, one block each, and only the best
+    of these branches is kept; the others are charged. As long as the same source wins, the next comparison waits twice as long.
+    (An earlier version compared gains across moments. It settled on whichever source it met first; see practice/hypertraining.)"""
 
-    def _drawn(self):
-        return {s: g / (n + .5) + self.rng.gauss(0, self.spread / (n + .25) ** .5) for s, (g, n) in self.seen.items()}
+    def __init__(self):
+        self.now, self.wait, self.since = None, 1, 0
 
-    def pick(self, open_):
-        won = defaultdict(int)
-        for _ in range(200):
-            d = self._drawn()
-            won[max(open_, key=d.get)] += 1
-        pick = self.rng.choices(list(won), list(won.values()))[0]
-        return pick, won[pick] / 200
+    def compares(self):
+        return self.now is None or self.since >= self.wait
 
-    def learn(self, source, gain, cost):
-        for s in self.seen.values():
-            s[0], s[1] = s[0] * self.fade, s[1] * self.fade
-        self.seen[source][0] += 1000 * gain / max(1, cost)
-        self.seen[source][1] += 1
+    def won(self, source):
+        self.wait = self.wait * 2 if source == self.now else 1
+        self.now, self.since = source, 0
 
 
 def practise(start, pools, arm, gap, look, seed=0):
-    """One arm. start() gives a fresh learner from the checkpoint, with learn(rows) and saved(). pools: source -> rows it may learn from.
+    """One arm. start() gives a fresh learner from the checkpoint, with learn(rows), fork() and saved(). pools: source -> rows it may learn from.
     look(learner): the development result. Returns the learner and the record of every block."""
     rng, learner = random.Random(f"{arm}:{seed}"), start()
     if fingerprint(learner.saved()) != gap.parent:
         raise ValueError("this arm does not start from the checkpoint of the gap")
+    if arm not in ("unaided", "uniform", "adaptive") and arm.split(":", 1)[1:] not in [[s] for s in pools]:
+        raise ValueError(f"no such arm: {arm}")
     left = {s: rng.sample(rows, len(rows)) for s, rows in sorted(pools.items())}
-    picker, spent, record, began = Picker([*left, NONE], rng), 0, [], time.process_time()
+    leader, spent, record, began = Leader(), 0, [], time.process_time()
     now = first = look(learner)
+
+    def block(source, size, why, chance=1.0):
+        """One branch from the present state. Nothing is taken from the source yet."""
+        nonlocal spent
+        rows, new = left[source][-size:], learner.fork()
+        new.learn(rows)
+        after = look(new)
+        spent += len(rows)
+        record.append(dict(block=len(record) + 1, source=source, why=why, chance=round(chance, 3), lessons=len(rows), development=round(after, 4), gain=round(after - now, 4), kept=False))
+        return after, new, source, rows, record[-1]
+
+    def keep(branch):
+        nonlocal now, learner
+        now, learner, source, rows, entry = branch
+        del left[source][len(left[source]) - len(rows):]
+        entry["kept"] = True
+
     while arm != "unaided" and spent < gap.lessons:
-        open_ = [s for s in left if left[s]]
+        open_, size = [s for s in left if left[s]], min(gap.block, gap.lessons - spent)
         if arm.startswith("single:"):
-            source, chance = arm.split(":", 1)[1], 1.0
-            if source not in open_:
+            open_ = [s for s in open_ if s == arm.split(":", 1)[1]]
+        if not open_:
+            break
+        if arm != "adaptive":
+            source = rng.choice(open_)
+            keep(block(source, size, "its turn", 1 / len(open_)))
+        elif leader.compares() or leader.now not in open_:
+            if gap.lessons - spent < len(open_):
                 break
-        elif arm == "uniform":
-            source, chance = (rng.choice(open_), 1 / len(open_)) if open_ else (NONE, 1.0)
-        elif arm == "adaptive":
-            source, chance = picker.pick([*open_, NONE])
+            size = min(size, (gap.lessons - spent) // len(open_))
+            best = max((block(s, size, "compared") for s in open_), key=lambda b: b[0])
+            if best[0] <= now:                                 # no source helps from here: none is the best teacher
+                record.append(dict(block=len(record) + 1, source=NONE, why="no source helped", chance=1.0, lessons=0, development=round(now, 4), gain=0.0, kept=True))
+                break
+            keep(best)
+            leader.won(best[2])
         else:
-            raise ValueError(f"no such arm: {arm}")
-        size = min(gap.block, gap.lessons - spent)
-        rows = [left[source].pop() for _ in range(min(size, len(left[source])))] if source != NONE else []
-        if rows:
-            learner.learn(rows)
-        after = look(learner) if rows else now
-        picker.learn(source, after - now, len(rows) or size)
-        spent += len(rows) or size                             # doing nothing uses up its turn as well, or it would be free
-        record.append(dict(block=len(record) + 1, source=source, chance=round(chance, 3), lessons=len(rows), development=round(after, 4), gain=round(after - now, 4)))
-        now = after
-    return learner, dict(arm=arm, seed=seed, parent=gap.parent, start=round(first, 4), end=round(now, 4), lessons=sum(r["lessons"] for r in record), charged=spent,
+            keep(block(leader.now, size, "it leads"))
+            leader.since += 1
+    return learner, dict(arm=arm, seed=seed, parent=gap.parent, start=round(first, 4), end=round(now, 4), lessons=sum(r["lessons"] for r in record if r["kept"]), charged=spent,
                          seconds=round(time.process_time() - began, 1), blocks=record, state=fingerprint(learner.saved()))
 
 

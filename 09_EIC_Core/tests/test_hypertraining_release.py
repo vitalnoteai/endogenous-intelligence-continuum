@@ -1,4 +1,5 @@
 """The four arms from one checkpoint, families that stay together, and release only with the owner's approval."""
+import copy
 import json
 from pathlib import Path
 import random
@@ -17,6 +18,9 @@ class Counts:
 
     def learn(self, rows):
         self.good += sum(r["good"] for r in rows)
+
+    def fork(self):
+        return copy.copy(self)
 
     def saved(self):
         return dict(good=self.good)
@@ -37,19 +41,32 @@ class Arms(unittest.TestCase):
         with self.assertRaises(ValueError):
             arms.practise(lambda: started, POOLS, "uniform", GAP, look)
 
-    def test_no_arm_spends_more_than_the_others_and_wasted_blocks_are_charged(self):
-        for arm in ("single:bad", "uniform", "adaptive"):
+    def test_no_arm_spends_more_than_the_others_and_discarded_branches_are_charged(self):
+        for arm in ("single:bad", "uniform"):
             self.assertEqual(self.run_(arm)[1]["charged"], 400)
+        r = self.run_("adaptive")[1]
+        self.assertLessEqual(r["charged"], 400)
+        self.assertEqual(r["charged"], sum(b["lessons"] for b in r["blocks"]))
+        self.assertLess(r["lessons"], r["charged"])
         self.assertEqual(self.run_("unaided")[1]["lessons"], 0)
 
-    def test_the_adaptive_arm_finds_the_source_that_helps(self):
-        ends = {arm: sum(self.run_(arm, s)[1]["end"] for s in range(5)) for arm in ("adaptive", "uniform")}
-        self.assertGreater(ends["adaptive"], ends["uniform"] + 1)
+    def test_the_adaptive_arm_finds_the_source_that_helps_whatever_it_meets_first(self):
+        for seed in range(5):
+            r = self.run_("adaptive", seed)[1]
+            self.assertEqual({b["source"] for b in r["blocks"] if b["kept"]}, {"good"})
+            self.assertGreater(r["end"], self.run_("uniform", seed)[1]["end"])
 
-    def test_when_every_source_harms_it_learns_to_leave_them_alone(self):
-        only = {"worse": POOLS["worse"]}
-        got = arms.practise(Counts, only, "adaptive", GAP, look)[1]
-        self.assertGreater(got["end"], arms.practise(Counts, only, "uniform", GAP, look)[1]["end"] / 2)
+    def test_it_changes_over_when_another_source_helps_more_later(self):
+        class Two(Counts):                                         # the bad source helps once 150 good lessons are learned
+            def learn(self, rows):
+                self.good += sum(r["good"] if self.good < 150 else 1 - r["good"] for r in rows)
+        pools = {k: POOLS[k] for k in ("good", "bad")}
+        r = arms.practise(Two, pools, "adaptive", GAP, look)[1]
+        self.assertEqual([b["source"] for b in r["blocks"] if b["kept"]][-1], "bad")
+
+    def test_when_every_source_harms_it_stops_and_stays_as_it_was(self):
+        r = arms.practise(Counts, {"worse": POOLS["worse"]}, "adaptive", GAP, look)[1]
+        self.assertEqual((r["end"], r["blocks"][-1]["source"]), (0, "none"))
 
     def test_what_is_frozen_is_the_best_in_development_with_all_runs_beside_it(self):
         with tempfile.TemporaryDirectory() as d:
