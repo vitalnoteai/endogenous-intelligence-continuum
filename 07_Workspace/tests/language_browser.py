@@ -6,6 +6,7 @@ from uuid import uuid4
 from playwright.sync_api import expect, sync_playwright
 
 from practice_browser import isolated_server
+from signed_in import enter
 
 
 def fixture(project):
@@ -38,7 +39,7 @@ def check(browser, url, width):
     page = browser.new_page(viewport=dict(width=width, height=844))
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(url)
+    enter(page, url)
     page.locator('#header [data-action="search"]').click()
     page.locator("#query").fill("eic.evolve")
     page.locator('dialog [data-value="eic.evolve"]').click()

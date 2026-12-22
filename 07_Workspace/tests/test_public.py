@@ -1,14 +1,22 @@
 """Verify public reads are scoped to the user's choice without contacting a provider."""
+import os
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from bridge.server import app
+from signed_in import signed
 
 
 class PublicReads(unittest.TestCase):
     def setUp(self):
-        self.client = TestClient(app, base_url="http://127.0.0.1:8714")
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        state = patch.dict(os.environ, EIC_STATE_DIR=folder.name)
+        state.start()
+        self.addCleanup(state.stop)
+        self.client = signed(TestClient(app, base_url="http://127.0.0.1:8714"))
         self.url = "/api/skills/public.literature"
         self.request = {"query": "wave absorption"}
 

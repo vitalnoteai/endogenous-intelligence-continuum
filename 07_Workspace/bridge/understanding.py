@@ -4,7 +4,6 @@ Permanent settings and what was learned with the user live in one file, the requ
 this computer. Nothing here calls a language model or any other service.
 """
 from contextlib import contextmanager
-import os
 from pathlib import Path
 import sys
 
@@ -16,6 +15,7 @@ from eic.foundation import EIC  # noqa: E402
 from eic.foundation.record import Record  # noqa: E402
 from eic.understanding import Mind, Refused  # noqa: E402
 from eic.understanding.questions import PROFILE, QUESTIONS, SECTIONS  # noqa: E402
+from .door import folder  # noqa: E402
 
 router = APIRouter(prefix="/api/understanding", include_in_schema=False)
 PERMANENT = {s[0] for s in PROFILE}
@@ -56,16 +56,6 @@ class Outcome(BaseModel):
 
 class Need(BaseModel):
     need: str = Field(min_length=1, max_length=1100)
-
-
-class System(BaseModel):
-    description: dict
-
-
-def folder():
-    base = Path(os.environ.get("EIC_STATE_DIR", Path.home() / ".eic" / "continuum")) / "understanding"
-    base.mkdir(parents=True, exist_ok=True)
-    return base
 
 
 @contextmanager
@@ -210,9 +200,3 @@ def rehearse(m, id, word):
 def outcome(m, id, word):
     made = m.outcome(id, word.worked, word.note, word.need, word.think)
     return dict(new_dimension=made["name"]) if made else None
-
-
-@_on("work", System)
-def work(m, id, word):
-    m.setup.attach(word.description)
-    return dict(result=m.work(id, folder() / "checks.jsonl"))

@@ -14,6 +14,9 @@ from uuid import uuid4
 import uvicorn
 from playwright.sync_api import expect, sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from signed_in import enter  # noqa: E402
+
 
 @contextmanager
 def isolated_server():
@@ -40,7 +43,7 @@ def run(page, origin, project, captures):
     page.set_default_timeout(25000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(origin)
+    enter(page, origin)
     page.locator('#ribbon [data-value="Invent"]').click()
     page.locator("#field-project").fill(project)
     page.get_by_text("Simulator and objectives", exact=True).click()
@@ -91,7 +94,7 @@ if __name__ == "__main__":
             run(page, origin, uuid4().hex, args.captures)
             page.close()
         page = browser.new_page()
-        page.goto(origin)
+        enter(page, origin)
         page.locator('#ribbon [data-value="Invent"]').click()
         page.locator("#field-rounds").fill("8")
         page.get_by_text("Simulator and objectives", exact=True).click()

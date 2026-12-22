@@ -1,0 +1,31 @@
+/* Working out a situation, and what came of a result. */
+#usePlace { display: grid; gap: 16px; min-width: 0; }
+#usePlace:empty { display: none; }
+#usePlace h3 { margin: 6px 0 10px; }
+#usePlace h4 { margin: 14px 0 6px; font-size: 15px; }
+.situation .part { border: 0; border-top: 1px solid var(--edge); padding: 14px 0 4px; margin: 0; min-width: 0; display: grid; gap: 9px; }
+.situation .part legend { font-weight: 600; font-size: 15px; padding: 0 8px 0 0; }
+.situation .part > button { justify-self: start; }
+.situation .line { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.situation .line > :is(input, select) { flex: 1 1 0; min-width: 0; }
+.situation .line > input[type='number'] { flex: 0 0 96px; width: 96px; }
+.situation .line > span { flex: 0 0 52px; color: var(--muted); font-size: 14px; }
+.situation .deed { display: grid; gap: 7px; flex: 1; min-width: 0; padding: 10px; border-radius: 12px; background: var(--wash); }
+.situation .icon { flex: none; }
+.steps { padding-left: 22px; display: grid; gap: 12px; }
+.steps small { display: block; color: var(--muted); }
+.steps ul { margin: 4px 0 0; padding-left: 18px; }
+.reached { display: grid; grid-template-columns: max-content 1fr; gap: 5px 18px; margin: 4px 0 14px; }
+.reached dt { color: var(--muted); }
+.reached dd { margin: 0; overflow-wrap: anywhere; }
+.path { overflow-wrap: anywhere; }
+.ask label.ask { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+.ask label.ask input[type='number'] { width: 76px; }
+.ask a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--mint); border-radius: 10px; text-decoration: none; font-weight: 600; }
+#usePlace ul { margin: 0; }
+@media (max-width: 560px) {
+  .situation .line { flex-wrap: wrap; }
+  .situation .line > :is(input, select) { flex: 1 1 130px; }
+  .situation .deed .line > span ~ select { flex: 1 1 calc(100% - 62px); }
+  .situation .deed .line > span ~ select ~ select { margin-left: 60px; }
+}

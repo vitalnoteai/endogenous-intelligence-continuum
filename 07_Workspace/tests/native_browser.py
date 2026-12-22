@@ -8,6 +8,7 @@ from uuid import uuid4
 from playwright.sync_api import expect, sync_playwright
 
 from practice_browser import isolated_server
+from signed_in import enter
 
 
 def exercise(browser, origin, width):
@@ -15,7 +16,7 @@ def exercise(browser, origin, width):
     page = browser.new_page(viewport=dict(width=width, height=844), has_touch=width < 800)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(origin)
+    enter(page, origin)
     expect(page.locator("h1")).to_have_text("Autonomous research")
     expect(page.locator("#field-rounds")).to_have_value("3")
     expect(page.locator("#field-cycles")).to_have_value("1")
@@ -53,7 +54,7 @@ def check_series(browser, origin):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     project = uuid4().hex
-    page.goto(origin)
+    enter(page, origin)
     page.locator("#field-project").fill(project)
     page.locator("#field-cycles").fill("2")
     panel = page.locator(".canvasBody")

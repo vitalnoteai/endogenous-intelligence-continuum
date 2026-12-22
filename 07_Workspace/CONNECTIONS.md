@@ -6,6 +6,10 @@ This is a single-user, local workspace. It shares the Vector Cut signature, font
 
 ## Start or restart
 
+On Windows, double-click **Open EIC.cmd** in this folder. The first time it sets up its own Python environment. Elsewhere run `python -m bridge.server`.
+
+A link opens in the browser and signs it in for 30 days. Each link works once and lasts ten minutes. If the page says that the browser is not signed in, start EIC again, even while it is running, and a new link opens. A program of your own gets a pass from `python -m bridge.door --pass` and sends it as `Authorization: Bearer <pass>`. The links in these documents work in a browser that is signed in.
+
 On the current Windows machine, run the following from the repository root if the server is stopped.
 
 ```powershell
@@ -13,7 +17,7 @@ Set-Location 07_Workspace
 & "$env:LOCALAPPDATA\EIC\workspace-venv\Scripts\python.exe" -B -m bridge.server
 ```
 
-On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 51 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md), [language expansion and its follow-up](EVOLUTION.md) also need the registered ZIP. [Procedure transfer](RESEARCH_LOOP.md) also uses the ZIP. Learning how to search and [testing a repair](verification/p11/WORKSPACE.md) need the scientific environment. The remaining skills use `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is no multiuser authentication or remote deployment.
+On a new machine, use Python 3.14 and a virtual environment. From `07_Workspace`, run `python -m pip install -r requirements-native.txt` for all 51 skills, then `python -B -m bridge.server`. [Autonomous research](NATIVE.md), [language expansion and its follow-up](EVOLUTION.md) also need the registered ZIP. [Procedure transfer](RESEARCH_LOOP.md) also uses the ZIP. Learning how to search and [testing a repair](verification/p11/WORKSPACE.md) need the scientific environment. The remaining skills use `requirements.txt`. Keep the server on loopback. Stop with Ctrl+C. There is one owner and no remote deployment.
 
 ## Use a source
 

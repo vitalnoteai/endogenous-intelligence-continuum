@@ -11,10 +11,14 @@ from dataclasses import dataclass, field
 import os
 import pickle
 import random
-import resource
 import select
 import signal
 import time
+
+try:
+    import resource
+except ImportError:            # Windows
+    resource = None
 
 SURE = 0.05                    # how often a verdict of "better" may come about by chance alone, for everything tried together
 DRAWS = 4000
@@ -56,7 +60,11 @@ def both(ways, seconds, memory=None, rng=random):
 
 
 def apart(work, seconds, memory=None):
-    """What `work()` returns, done in a copy of this process that cannot outlast its time or change anything here."""
+    """What `work()` returns, done in a copy of this process that cannot outlast its time or change anything here.
+
+    Where a process cannot be copied, as on Windows, nothing is compared and so nothing is concluded."""
+    if resource is None or not hasattr(os, "fork"):
+        return Came(0.0, said="stopped")
     back, there = os.pipe()
     pid = os.fork()
     if pid == 0:

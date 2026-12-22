@@ -4,12 +4,14 @@ import json
 from fastapi.testclient import TestClient
 import pytest
 
+from signed_in import signed
+
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("EIC_STATE_DIR", str(tmp_path))
     from bridge import server
-    return TestClient(server.app, base_url="http://127.0.0.1:8714")
+    return signed(TestClient(server.app, base_url="http://127.0.0.1:8714"))
 
 
 def post(client, path, body, code=200):
@@ -48,8 +50,9 @@ def test_eic_works_on_an_attached_system_for_the_request(client):
                 limits=[dict(name="nothing odd", params=dict(a="lamp"), holds="lit[a] or not lit[a]")],
                 purposes=[dict(name="it can be lit", each=dict(a="lamp"), reach="lit[a]")])
     v = post(client, "requests", {"text": "Make the lamps work."})
-    assert post(client, f"requests/{v['id']}/work", {"description": lamp})["result"]["state"] == "waiting"
-    post(client, f"requests/{v['id']}/work", {"description": {"name": "x"}}, 422)
+    r = client.post(f"/api/use/requests/{v['id']}/work", json={"description": lamp})
+    assert r.json()["report"]["state"] == "waiting"
+    assert client.post(f"/api/use/requests/{v['id']}/work", json={"description": {"name": "x"}}).status_code == 422
 
 
 def test_what_is_unknown_or_foreign_is_turned_away(client):
