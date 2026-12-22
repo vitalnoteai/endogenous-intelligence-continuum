@@ -62,13 +62,14 @@ def other(a, b):
     return bool(a and b) and not a & b
 
 
-def lessons(dialog, name):
+def lessons(dialog, name, only=""):
+    """only: the beginning of the labels that count, where others name offers instead of what the user wants."""
     turns = dialog["utterances"]
     ex, held = exchanges(turns), {}
     for n, e in enumerate(ex):
         now = {}
         for i in e["turns"]:
-            now.update(marks(turns[i]))
+            now.update({k: v for k, v in marks(turns[i]).items() if k.startswith(only or '')})
         hit = sorted({held[k][1] for k, v in now.items() if k in held and other(held[k][0], v)})
         same = any(k in held and not other(held[k][0], v) for k, v in now.items())
         low = max(0, n - MOST)
@@ -84,13 +85,15 @@ def service(dialog):
     return "pizza" if "pizza" in x else re.sub(r"-?(ordering|table|tickets?|finder|appt|\d)", "", x).strip("-") or x
 
 
-def build(dialogs, name, out, plain=1.0, seed=0, where=service):
+def build(dialogs, name, out, plain=1.0, seed=0, where=service, only="", most=None):
     """Writes items.jsonl (what a learner may see), answers.jsonl (for the judge) and source.json. plain: how many
-    messages that change nothing are kept for each one that does."""
+    messages that change nothing are kept for each one that does. most: no more changes than this, drawn by lot."""
     out, rng, rows = Path(out), random.Random(seed), []
     for d in dialogs:
-        rows += [(where(d), d["conversation_id"], item, answer) for item, answer in lessons(d, name)]
+        rows += [(where(d), d["conversation_id"], item, answer) for item, answer in lessons(d, name, only)]
     change = [r for r in rows if r[3] is not None]
+    if most and len(change) > most:
+        change = rng.sample(change, most)
     rest = [r for r in rows if r[3] is None]
     rows = change + rng.sample(rest, min(len(rest), int(plain * len(change))))
     rng.shuffle(rows)

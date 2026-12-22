@@ -19,6 +19,9 @@ their own with connections blocked.
 state with views picked by the engineer (`by hand`), and three without training: always the latest, most shared words, guessing.
 Of three runs of the search, the state with the best score on services left out of its lessons goes to the test.
 
+To be fair in bits, the two that do not say how sure they are get chances that fit the lessons: half for "changes none".
+(This sentence was added after the first commit of this file and before the test folder was built.)
+
 **It counts as learned** only if both hold for `built`:
 1. it names the right earlier statement more often than "always the latest", by at least 3 points, and the 95% range
    of the difference stays above zero;

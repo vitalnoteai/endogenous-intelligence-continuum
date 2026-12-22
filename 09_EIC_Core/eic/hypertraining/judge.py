@@ -9,8 +9,8 @@ writes `spent.json` into it, and refuses a second run unless it is told that thi
 
 Always beside the trained states, so that a gain means something:
     guessing    every exchange alike
-    latest      the change is always about the last exchange, and never none
-    same words  the exchange that shares the most telling words with the message
+    latest      half the chance for no change, a quarter for the last exchange, the rest shared: about what the lessons show
+    same words  half for no change, the rest leaning to the exchanges that share telling words with the message
 """
 from collections import defaultdict
 import argparse
@@ -39,10 +39,10 @@ with disconnected():
         for name, s in states.items():
             out[name].append(s.chances(x))
         out["guessing"].append([1 / (n + 1)] * (n + 1))
-        out["latest"].append([.4 / n] * (n - 1) + [.4 / n + .6] + [0.0])
+        out["latest"].append([.25 / (n - 1)] * (n - 1) + [.25, .5])
         amount = [sum(look(("share", now, "both", "word"), x, i)["amount"] for now in ("message", "heard")) for i in range(n)]
         total = sum(amount) or 1
-        out["same words"].append([(.999 * a / total if any(amount) else .999 / n) + 1e-9 * i for i, a in enumerate(amount)] + [.001])
+        out["same words"].append([.25 / n + .25 * (a / total if any(amount) else 1 / n) for a in amount] + [.5])
 json.dump(out, sys.stdout)
 """
 
