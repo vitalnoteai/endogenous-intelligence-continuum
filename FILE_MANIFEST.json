@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4325,
+  "file_count": 4357,
   "files": [
     {
       "path": ".gitattributes",
@@ -20284,6 +20284,16 @@
       "bytes": 5283
     },
     {
+      "path": "09_EIC_Core/HYPERTRAINING.md",
+      "sha256": "c39b9d533c7f39a5b4e1ea5f674d6776753d594caf35f0fbd48463a88cb975b0",
+      "bytes": 3479
+    },
+    {
+      "path": "09_EIC_Core/HYPERTRAINING_DECLARED.md",
+      "sha256": "dfa9b8b46ac2ca6e283aa24723d32abc11b665ffff4f76f65187c017ff173f7c",
+      "bytes": 14098
+    },
+    {
       "path": "09_EIC_Core/STATUS.md",
       "sha256": "599653f9d04f0f5f311cf512fc244c12528e45fbfa183befaa14de641052c1de",
       "bytes": 15736
@@ -20317,6 +20327,11 @@
       "path": "09_EIC_Core/assurance/RUNTIME_MATRIX.csv",
       "sha256": "0d6f2fa37cbaaea78e012fe7319336dd967a26c8f2c4f94e07db550123fb3a5b",
       "bytes": 37415
+    },
+    {
+      "path": "09_EIC_Core/assurance/SOURCES.csv",
+      "sha256": "f7e2bc0d4d6cf1089aee2116ee013b9952993bacadbfe68d19bb91f851def621",
+      "bytes": 6192
     },
     {
       "path": "09_EIC_Core/assurance/UNDERSTANDING_MATRIX.csv",
@@ -20712,6 +20727,86 @@
       "path": "09_EIC_Core/eic/grounder.py",
       "sha256": "d1301d52d22be4778e37aa0c1823a29d2039e2fe535b34b3dfdccbeba2e9fa24",
       "bytes": 17818
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/abilities.py",
+      "sha256": "7079ddb08b27ec02c40ea8cbb05f57426810febbf069b2ba4f3b63a5815dc58c",
+      "bytes": 2906
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/amend.py",
+      "sha256": "cf5ff2eb838bf04c05e98d0cf9e93d3179e2c144820a1fcf04277af2561f9064",
+      "bytes": 1623
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/arms.py",
+      "sha256": "61dfaff171ccfa35e4d8d47b677a7b329888ebf0e5ae903efc452a7ca71f9794",
+      "bytes": 7861
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/corrections.py",
+      "sha256": "8b18aa78483b6249ac5748af9793f72225e5670c5f3772ea1ddb1b65530d7d01",
+      "bytes": 7314
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/fitting.py",
+      "sha256": "7967719c1cf8379fc513a377ead2f6f42fc4c9cf4d4c1650a0b136958cd9e5d3",
+      "bytes": 7497
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/foresight.py",
+      "sha256": "fcd6747352b241612dcb8717de53b266be78d94b7a15d3bf3465e98c91c13906",
+      "bytes": 11311
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/grounded.py",
+      "sha256": "49c0b00f683e359167d46fdff419f8233a9a2f26bbad977f7de9ac5306455da4",
+      "bytes": 5954
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/judge.py",
+      "sha256": "977f7d6364d10b09c5179a6abe2381b81b8fd5885b68917551f6bdfce1364acd",
+      "bytes": 7860
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/net.py",
+      "sha256": "a614adbef64337c9f2d25133f58153cabf1e5e100118791b7774e89ecf677a84",
+      "bytes": 10453
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/programs.py",
+      "sha256": "8dc2acb7599cfe25fb311a9b87c7089a975f38df5426a12f106d4ebca5d3664b",
+      "bytes": 6244
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/release.py",
+      "sha256": "36c663e862280143f1e5590ac5f84fd0dd7f6cba05604864bbe20a562e103b65",
+      "bytes": 3091
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/states/amend.json",
+      "sha256": "88ebf766323c2f5d03448fffb6ddbf59c807d8a380ec8169094b5d79a0fa1bcf",
+      "bytes": 68962
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/states/words_alfred.json",
+      "sha256": "2f9b6ae5864d1b45e42c46123c7cff1a89180aacfd1df5ac5aa3327795aa6b83",
+      "bytes": 264628
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/trial.py",
+      "sha256": "92bd0d0d0193e8d71154a3338b4c52edba7c6714277b69717398117c0831ed19",
+      "bytes": 6898
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/views.py",
+      "sha256": "09840a400d49c717741da75e82bbe405ee34003ed1cba55634ec62f7808e6d51",
+      "bytes": 4980
+    },
+    {
+      "path": "09_EIC_Core/eic/hypertraining/wanted.py",
+      "sha256": "583fecf3030ecaee3391bee18d8e6811d6cbe65b965c77244398ecfd8047f90e",
+      "bytes": 5524
     },
     {
       "path": "09_EIC_Core/eic/instruments.py",
@@ -21149,6 +21244,51 @@
       "bytes": 3222
     },
     {
+      "path": "09_EIC_Core/practice/hypertraining/PC_JOB.md",
+      "sha256": "4431f7da966487b9d6a8cc7a735409e78e0a9ee5ebe3219fd4f5ec4827c2797f",
+      "bytes": 1469
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/amend_attempts.jsonl",
+      "sha256": "5aeb745823217583056b9a4e237795f0afc28fa336cedcf5d79c94c14991ca09",
+      "bytes": 542434
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/amend_test.json",
+      "sha256": "a737f9f6836cfbf7185e7c34965e7380e79297d42f370027456adfc4c278b231",
+      "bytes": 4576
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/arms_changes.json",
+      "sha256": "2d6a29663fd68f7e86eb1e2a37ae79dcb8799b72d43bb01539f8dd089f6728c9",
+      "bytes": 28280
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/arms_first_picker.json",
+      "sha256": "b32fd33b0ed70a1de1203a809e7935b0a7fc2ef12b7e2e3de03cedb526e8616a",
+      "bytes": 23150
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/foresight_again.json",
+      "sha256": "9c4aae32fbbdbde2b01be91311d4b1215b36730c458b652f9809c02fb71bf79b",
+      "bytes": 12642
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/foresight_sixth.json",
+      "sha256": "f2ab79ac610d4f8360fa9a33f905ef99248240cf1176b01d443f5be5b5e44134",
+      "bytes": 12291
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/foresight_test.json",
+      "sha256": "b7cbd5cafc4ca070e6d3dee2f4450b7402677f1ecc24211957829b87f25aeccd",
+      "bytes": 11361
+    },
+    {
+      "path": "09_EIC_Core/practice/hypertraining/grounded_test.json",
+      "sha256": "7beb5c9de54f116efbe22c5179d66c4ffd08810324302f9f797958ed77f1f0ed",
+      "bytes": 10418
+    },
+    {
       "path": "09_EIC_Core/practice/labelled.py",
       "sha256": "6541dbcc5764f63183a2b62f3ed258fa342ab040dadc2e8144b0b21b034125ed",
       "bytes": 8554
@@ -21419,6 +21559,16 @@
       "bytes": 6500
     },
     {
+      "path": "09_EIC_Core/tests/test_hypertraining.py",
+      "sha256": "d439fd6a9a45f5d0811fde03541ab64b34d6f1a83f49f332fc4ae2666a70b82d",
+      "bytes": 13033
+    },
+    {
+      "path": "09_EIC_Core/tests/test_hypertraining_release.py",
+      "sha256": "146e32e6a1218610dc7c37fb8708d7db0aac95c9c452c757afb61d83c70e8579",
+      "bytes": 6213
+    },
+    {
       "path": "09_EIC_Core/tests/test_intake.py",
       "sha256": "1772bb46e488cc7fbfcd5e38202fdf833a0b9533c11bacb210c1a93fd135b7cd",
       "bytes": 41079
@@ -21602,6 +21752,16 @@
       "path": "09_EIC_Core/tools/build_lexicon.py",
       "sha256": "78a5c0260a9fe6583a0d710e845f2988b686e75d8d9cb15f63c253ae348caa0a",
       "bytes": 6324
+    },
+    {
+      "path": "09_EIC_Core/tools/check_sources.py",
+      "sha256": "ddb5257b9f0700f59a7b90909e7f9a5c06ce688b215e5b9e32727d6b38f3189c",
+      "bytes": 3340
+    },
+    {
+      "path": "09_EIC_Core/tools/foresight_test.py",
+      "sha256": "e2fd7ac509660e9fb1a65d73120c851c7664f42e158f01ae659968b7fb6629eb",
+      "bytes": 4582
     },
     {
       "path": "CHANGELOG.md",
