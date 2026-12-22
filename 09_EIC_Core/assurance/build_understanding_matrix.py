@@ -77,10 +77,10 @@ ROWS = [
  ("D4", "02 13", "A change reopens only what it touches, and finished work stays", ME, p, "mind:Mind._reopen", (X, "test_a_change_reopens_only_what_it_touches"), "", "For the understanding, a rehearsed draft and a design. Not yet for the single tasks of a request"),
  ("D11", "01", "01, 03 The original words and a history of revisions are kept", ME, b, "mind:Mind.hear", (U, "test_a_message_is_enough_and_its_words_stay_exact"), "", ""),
  ("D11", "01", "02, 05 New case or an open one, with its context", ME, b, "situation:follows", (W, "test_a_few_words_change_what_they_name"), "", "Goes by the last request, or the one that is open on the page. It does not look for an older one"),
- ("D11", "01 12", "04 Whether access to the case is allowed", "results into use thread", p, "", None, "", "One sign-in for the whole workspace is being built there"),
+ ("D11", "01 12", "04 Whether access to the case is allowed", "results into use thread", n, "", None, OUT, "One sign-in for the whole workspace is being built there"),
  ("D11", "01 CA", "06 A word pauses, stops or takes up work, or takes a permission back", ME, p, "tasks:halt", (X, "test_stopped_work_does_not_start_and_keeps_what_was_made"), "", "Ends the permissions and starts nothing new. A design run that is already going finishes its time"),
  ("D11", "01", "07 The user's instructions are told apart from other text", ME, b, "reader:own_words", (W, "test_words_quoted_from_someone_else_are_no_order"), "", "Quotes and forwarded lines. Attached files are read by eic/intake"),
- ("D11", "01", "08 Speech, images and video join the text", BUILD, n, "", None, "", "Text and files only"),
+ ("D11", "01", "08 Speech, images and video join the text", BUILD, n, "", None, OUT, "Text and files only"),
  ("D11", "01", "09, 10 A changed goal or permission retires what rested on it", ME, b, "work:standing", (U, "test_a_correction_changes_the_open_request"), "", ""),
  ("D12", "02", "01 to 03 Objective, user, horizon, consequence, hard limits apart from preferences and assumptions", ME, p, "reader:Grammar", (U, "test_reason_receiver_date_and_rules_come_with_the_words_they_rest_on"), "", "What is only implied is often missed"),
  ("D12", "02", "04 A conflict in the goals is put before the owner", ME, b, "mind:Mind._clashes", (U, "test_what_is_forbidden_holds_for_every_request"), "", "Conflicts between answers. Two goals in free words that cannot both hold are not found"),
@@ -90,7 +90,7 @@ ROWS = [
  ("D12", "02", "08 Time, tools, budget and when to stop", ME, p, "work:begin", (S, "test_the_working_time_is_what_the_owner_set"), "", "Working time and deadline steer EIC's own work. Money and tools are only asked of the result"),
  ("D12", "02", "09 How it is done now, and what would improve it", ME, p, "reader:Grammar", (X, "test_how_it_is_now_is_read_and_forbids_nothing"), "", "Reads what is said about now and what was tried. What would improve it is left to stage 05"),
  ("D12", "02 12", "10 Form, authority and prohibited effects", ME, b, "shared:AUTHORITY", (U, "test_only_the_user_can_give_permission"), "", ""),
- ("D35", "02 13", "Predicts the next correction, and is tried on the same words with another purpose", BOTH, n, "", None, "", "Belongs with the learned reader of the hypertraining thread"),
+ ("D35", "02 13", "Predicts the next correction, and is tried on the same words with another purpose", BOTH, n, "", None, OUT, "Belongs with the learned reader of the hypertraining thread"),
 ]
 
 

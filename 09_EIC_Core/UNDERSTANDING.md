@@ -114,7 +114,7 @@ What the second test found wrong, and what was changed after it. None of it has 
   when what it was held against has changed.
 
 Both numbers above are supplied, not learned. On the engineer's own requests, which are no evidence, the new rule asked in 17 of
-24 and 14 of 20 cases, and one answer moved the choice of parts from 0.51 to 0.55 and from 0.47 to 0.48.
+24 and 14 of 20 cases, and one answer moved the choice of parts from 0.52 to 0.56 and from 0.47 to 0.48.
 
 ## What the settings do
 
