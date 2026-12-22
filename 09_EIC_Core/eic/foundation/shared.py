@@ -5,6 +5,7 @@ It fits another system wherever that system has parts that can play every role, 
 in whatever order they are listed.
 """
 import ast
+import re
 from itertools import permutations, product
 
 from .growth import Edit
@@ -26,6 +27,39 @@ def told(formula):
     return (*reference(node.left), "is" if same else "isnt", other)
 
 
+def simple(formula):
+    """Whether it is a test on one entry, which carries over to a record that holds something else."""
+    node = tree(formula)
+    if isinstance(node, ast.Compare):
+        return isinstance(node.left, ast.Subscript) and not isinstance(node.comparators[0], (ast.Subscript, ast.BinOp))
+    return True
+
+
+def outline(formula, entry, param, kinds):
+    """A formula with every entry and param replaced by its role: a pattern and what goes in its places."""
+    node, places = ast.parse(formula, mode="eval").body, []
+
+    class Roles(ast.NodeTransformer):
+        def visit_Subscript(self, n):
+            places.append(entry(*reference(n)))
+            return ast.Name(f"_{len(places) - 1}")
+
+        def visit_Name(self, n):
+            if n.id not in kinds:
+                return n
+            places.append(param(n.id))
+            return ast.Name(f"_{len(places) - 1}")
+    return dict(pattern=ast.unparse(Roles().visit(node)), places=places)
+
+
+def filled(form, entry, param):
+    """The formula an outline stands for here."""
+    def place(found):
+        x = form["places"][int(found[1])]
+        return param(x) if isinstance(x, str) else entry(x)
+    return re.sub(r"\b_(\d+)\b", place, form["pattern"])
+
+
 def write(name, where, test, other, value):
     ref = f"{name}[{','.join(where)}]"
     if value == BOOL:
@@ -35,11 +69,6 @@ def write(name, where, test, other, value):
     if test not in ("is", "isnt"):
         return f"{ref} {test}"
     return f"{ref} {'==' if test == 'is' else '!='} {other}"
-
-
-def amount(entry, value):
-    """What an entry is set to, without naming the entry: "+ 1", "- 1", or the value itself."""
-    return value[len(entry):].strip() if value.startswith(entry) else value
 
 
 def generalise(system, edits):
@@ -84,12 +113,16 @@ def generalise(system, edits):
             elif e.do == "act":
                 out.append(dict(do="act", move=moves[m.name], param=param(e.what), kind=kind(e.to)))
             elif e.do == "need":
+                if not simple(e.what):
+                    out.append(dict(do="need", move=moves[m.name], test=outline(e.what, entry, param, m.kinds)))
+                    grown = e.apply(grown)
+                    continue
                 name, where, test, other = told(e.what)
                 out.append(dict(do="need", move=moves[m.name], entry=entry(name, where), test=test,
                                 other=param(other) if other else None))
             else:
                 pairs = e.item.sets if e.do == "move" else ((e.what, e.to),)
-                sets = [[entry(*reference(tree(a))), param(b) if b in m.kinds else amount(a, b)] for a, b in pairs]
+                sets = [[entry(*reference(tree(a))), outline(b, entry, param, m.kinds)] for a, b in pairs]
                 out.append(dict(do=e.do, move=moves[m.name], sets=sets))
         grown = e.apply(grown)
     roles = []
@@ -147,6 +180,10 @@ def _write(form, system, kinds, moves, stores):
             placed[at] = here[i]
         return s.name, placed, s.value
 
+    def here(move, ref):
+        store, where, _ = entry(move, ref)
+        return f"{store}[{','.join(where)}]"
+
     fresh = {}
     for e in form["edits"]:
         if e["do"] == "kind":
@@ -175,14 +212,15 @@ def _write(form, system, kinds, moves, stores):
             out.append(Edit("act", name, params(role)[e["param"]], kinds[e["kind"]]))
             continue
         if e["do"] == "need":
+            if isinstance(e["test"], dict):
+                out.append(Edit("need", name, filled(e["test"], lambda r: here(role, r), lambda p: params(role)[p])))
+                continue
             store, where, value = entry(role, e["entry"])
             out.append(Edit("need", name, write(store, where, e["test"], e["other"] and params(role)[e["other"]], value)))
             continue
         sets = []
         for ref, to in e["sets"]:
-            store, where, _ = entry(role, ref)
-            here = f"{store}[{','.join(where)}]"
-            sets.append((here, f"{here} {to}" if to[0] in "+-" else params(role).get(to, to)))
+            sets.append((here(role, ref), filled(to, lambda r: here(role, r), lambda p: params(role)[p])))
         if e["do"] == "move":
             shape = roles[role]
             out.append(Edit("move", item=Move(name, tuple((p, kinds[k]) for p, k in shape["params"].items()),
@@ -190,6 +228,10 @@ def _write(form, system, kinds, moves, stores):
         else:
             out += [Edit("set", name, a, b) for a, b in sets]
     return tuple(out)
+
+
+def words(outlined):
+    return filled(outlined, lambda r: f"{r[0]}[{', '.join(r[1])}]", str)
 
 
 def says(form):
@@ -205,9 +247,11 @@ def says(form):
         elif e["do"] == "store":
             who = "agreed in advance" if e["held"] == FIXED else f"held by each {e['index'][e['held']]}"
             out.append(f"{e['role']}: a record for every {' and '.join(e['index'])}, {who}, starting {e['start']}")
+        elif e["do"] == "need" and isinstance(e["test"], dict):
+            out.append(f"{e['move']} only when {words(e['test'])}")
         elif e["do"] == "need":
             out.append(f"{e['move']} only when {e['entry'][0]}[{', '.join(e['entry'][1])}] is {e['test']}"
                        + (f" {e['other']}" if e["other"] else ""))
         else:
-            out.append(f"{e['move']} makes " + ", ".join(f"{r[0]}[{', '.join(r[1])}] {to}" for r, to in e["sets"]))
+            out.append(f"{e['move']} makes " + ", ".join(f"{r[0]}[{', '.join(r[1])}] {words(to)}" for r, to in e["sets"]))
     return out

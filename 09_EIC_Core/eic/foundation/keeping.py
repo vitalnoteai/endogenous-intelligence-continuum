@@ -8,7 +8,7 @@ from dataclasses import replace
 import hashlib
 import json
 
-from .growth import Design, Growth
+from .growth import Design, Growth, sort_of
 from .loop import Control
 from .rules import TRUE, judge, open_parts
 from .search import search
@@ -27,11 +27,26 @@ def key(form):
 class Library:
     """The kept methods, offered to a search wherever their roles can be played."""
 
-    def __init__(self, own, trying=None, methods=None):
-        self.own, self.trying, self.held = own, trying, methods
+    def __init__(self, own, trying=None, methods=None, habits=None):
+        self.own, self.trying, self.held, self._habits = own, trying, methods, habits
 
     def copy(self):
-        return Library(None, methods=self.methods())
+        return Library(None, methods=self.methods(), habits=self.habits())
+
+    def habits(self):
+        """What earlier work showed about which sorts of change end up in an answer."""
+        return self._habits if self.own is None else self.own.value("search habits") or {}
+
+    def practise(self, tried, edits):
+        """Add one piece of work, finished or not, to what is known about searching."""
+        if self.own is None:
+            return
+        now = {k: list(v) for k, v in self.habits().items()}
+        for sort, n in tried.items():
+            now.setdefault(sort, [0, 0])[1] += n
+        for sort in {sort_of(e) for e in edits}:
+            now.setdefault(sort, [0, 0])[0] += 1
+        self.own.learn("search habits", now, "measured", "past work")
 
     def methods(self):
         if self.held is not None:
@@ -41,11 +56,13 @@ class Library:
                 if c.name.startswith("kept:") and self.own.status(c.name) == TRUE}
 
     def fits(self, design, problem):
-        if problem.kind != "limit" or design.edits:
-            return
+        """Wherever a method's roles can be played, at any point in the work. Whether it helps here is then tried, not assumed."""
+        later = bool(design.edits) or problem.kind != "limit"
         for id, form in self.methods().items():
+            if f"kept method {id}" in design.origin:
+                continue
             for edits in fits(form, design.system):
-                yield f"kept method {id}", edits, 1.0
+                yield f"kept method {id}", edits, 1.0 + later
 
 
 def reflect(own, form, system, control, start=()):

@@ -53,7 +53,7 @@ def _examine(case, control):
 
 
 def _keep(case, control):
-    case.learn("design", dict(system=case.value("system"), changes=[], method=None, given_up=[]), "simulated", "EIC", ["system", "sound"])
+    case.learn("design", dict(system=case.value("system"), changes=[], method=None, given_up=[], origin=[]), "simulated", "EIC", ["system", "sound"])
 
 
 def _grow(case, control, library):
@@ -77,10 +77,14 @@ def _grow(case, control, library):
     upon = ["system", "sound"]
     if found.met:
         d = trim(found.state, control)
+        if library:
+            library.practise(got.tried, d.edits)
         case.learn("design", dict(system=dump(d.system), changes=[str(e) for e in d.edits],
                                   method=generalise(bare(d), d.edits), kept=[s for s in found.steps if s.startswith("kept method")],
-                                  effort=spent.spent, tried=found.tried, failures=len(got.failures), given_up=given_up), "simulated", "EIC", upon)
+                                  effort=spent.spent, tried=found.tried, failures=len(got.failures), given_up=given_up, origin=list(d.origin)), "simulated", "EIC", upon)
         return
+    if library:
+        library.practise(got.tried, ())
     case.learn("design", None, "simulated", "EIC", upon)
     freed = []
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?
@@ -174,7 +178,7 @@ def _use(case, control):
 def _answer(case, control):
     d, looks, conditions = case.value("design"), case.value("checks"), case.value("conditions")
     case.learn("answer", dict(
-        changes=d["changes"], given_up=d["given_up"], module=case.value("work")["module"],
+        changes=d["changes"], made_from=[dict(change=a, came_from=b) for a, b in zip(d["changes"], d["origin"])], given_up=d["given_up"], module=case.value("work")["module"],
         checked=[dict(sizes=x["sizes"], situations=x["looked"]) for x in looks],
         holds_only_if=[x["says"] + " never happens" for x in conditions["tried"] if x["keeps"] is False],
         can_strand=[dict(when=x["says"], purposes=x["costs"]) for x in conditions["tried"] if x.get("costs")],
