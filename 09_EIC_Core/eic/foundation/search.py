@@ -29,6 +29,7 @@ from .beds import Charts, opened, packed
 from .growth import Design, Growth, build, sort_of, told, trim
 from .judging import NAMES, both, rule
 from .loop import Control, Course
+from .pieces import WHOLE, begun
 from .mechanics import blamed, likely, mentions, relation_of
 
 COST, MENDED, HOPE, OWED, HABIT, BCSO, CAUSE, RARE, CHANCE = range(9)
@@ -128,6 +129,11 @@ class Pool:
         """born: when it first came, which decides between equals."""
         self.items.append((f, needs_patience, kind, what, len(self.items) if born is None else born))
         self.taken.append(0)
+
+    def begin_with(self, edits):
+        """Look early at a design that was put together from pieces."""
+        design = Design(build(self.system, edits), edits, origin=("built here",) * len(edits))
+        self.add((0.0,) * len(NAMES), False, "open", (design, tuple(map(str, edits)), (), None))
 
     def shed(self):
         """Make room: the less promising half of what is ready to work on goes to the waiting room, and the less promising half
@@ -401,31 +407,45 @@ def hash_of(what):
     return hash(what) & (1 << 63) - 1 or 1
 
 
-def search(aims, library, control, failures=(), workers=None):
+def search(aims, library, control, failures=(), workers=None, frame=None):
+    """Work on one aim, or on several of which the first is worth most, taken up in the way EIC found to pay (see pieces.py)."""
+    aims = [aims] if not isinstance(aims, (list, tuple)) else list(aims)
+    frame, start, before = frame or (library.lore() if library else {}).get("frame") or WHOLE, (), []
+    if frame != WHOLE:
+        start, _, before = begun(aims[-1], frame, lambda a, s, c: _whole(a, library, c, (), workers, s), control)
+    got = _whole(aims, library, control, failures, workers, start)
+    for f in before:                                          # work on the pieces was work, and taught something about searching
+        got.tried.update(f.tried)
+        got.effort, got.lore = got.effort + f.effort, got.lore + f.lore
+    return got
+
+
+def _whole(aims, library, control, failures=(), workers=None, start=()):
     """Work on one aim, or on several of which the first is worth most, until one is reached or a limit is.
 
     `aims` is a system or a list of them. Effort goes to the aim that promises most for it: how much its answer is
     worth against how long it has been looked for, since what was not found in n steps is seldom found in the next few.
     """
-    aims = [aims] if not isinstance(aims, (list, tuple)) else list(aims)
     workers = workers or (1 if multiprocessing.current_process().daemon else min(4, os.cpu_count() or 1))
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
     seed = lore.get("works", 0) * 101
-    first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0))
+    first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0), start=start)
     first.careful(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
     if first.over or workers == 1:
         got = [first.report()]
     else:
-        got = _together(workers, first, aims, bare_library, lore, seed, control)
+        got = _together(workers, first, aims, bare_library, lore, seed, control, start)
     control.spend(max(1, sum(g["spent"] for g in got)))
     return _joined(got, aims, control)
 
 
 class _Worker:
-    def __init__(self, n, aims, library, lore, seed, shared, failures, control, spent=None, room=None):
+    def __init__(self, n, aims, library, lore, seed, shared, failures, control, spent=None, room=None, start=()):
         self.n, self.control, self.failures, self.total = n, control, failures, spent
         claims = [Claims(shared[i]) if shared else _own_claims() for i in range(len(aims))]
         self.pools = [Pool(s, library, lore, seed + n * 7 + i, claims[i], failures) for i, s in enumerate(aims)]
+        for p in self.pools if start else ():
+            p.begin_with(start)
         self.room, self.held, self.again, self.dropped = room or memory.free() * memory.SHARE, memory.used(), 0, 0
         self.open, self.over, self.why, self.lesser = [True] * len(aims), False, "", None
 
@@ -501,7 +521,7 @@ def _own_claims():
     return lambda what: what not in seen and (seen.add(what) or True)
 
 
-def _together(workers, first, aims, library, lore, seed, control):
+def _together(workers, first, aims, library, lore, seed, control, start=()):
     """More workers go on from what the first one learned. New failures are passed on to all as soon as one is found."""
     ctx = multiprocessing.get_context("fork")
     shared = [ctx.RawArray("Q", SLOTS) for _ in aims]
@@ -510,7 +530,7 @@ def _together(workers, first, aims, library, lore, seed, control):
     for n in range(workers):
         mine, theirs = ctx.Pipe()
         own = Control(max(1, (allowed.effort - first.control.spent) // workers), allowed.seconds, 0)
-        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, room), daemon=True)
+        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, room, start), daemon=True)
         try:
             p.start()
         except OSError:                                   # the machine has no room for another one
@@ -566,7 +586,7 @@ def _send(pipe, what):
         pass
 
 
-def _work(pipe, n, aims, library, lore, seed, shared, failures, control, room):
+def _work(pipe, n, aims, library, lore, seed, shared, failures, control, room, start=()):
     told = [len(failures)]
 
     def news(worker):
@@ -585,7 +605,7 @@ def _work(pipe, n, aims, library, lore, seed, shared, failures, control, room):
 
     known = list(failures)
     memory.bound(room * SPARE)
-    w = _Worker(n, aims, library, lore, seed, shared, failures, control, room=room)
+    w = _Worker(n, aims, library, lore, seed, shared, failures, control, room=room, start=start)
     w.careful(None, news)                                 # one worker's fault must not cost the others their work
     pipe.send(("report", w.report()))
     pipe.close()

@@ -153,7 +153,9 @@ def invent(task, practice, seconds, means, rng, told, say=lambda *_: None, known
     while not generation or told.used - began < means:
         generation += 1
         fresh = [r for r, _ in good]
-        while len(fresh) < CLASS:
+        for _ in range(20 * CLASS):                       # there may be fewer ways than that
+            if len(fresh) == CLASS:
+                break
             r = maker.next([r for r, _ in good])
             if r not in fresh:
                 fresh.append(r)
