@@ -5,10 +5,15 @@ with the same means, and nothing outside is touched. What is drawn here is struc
 description can say: who holds what, who can see it, what each move needs and changes, what must never be, and what
 must stay possible. No answer comes with a problem, and many have none.
 
+Such a problem is either solved at once or, most often, has no answer, so little can be learned from how long it took.
+Several that can be solved are therefore put together into one: the same people act in all of them, and nothing is met
+until everything is. That can be done for sure, and it grows as hard as wanted.
+
 The generator is the engineer's. So a way of working that does well here is only known to do well on such problems,
 and every past case of EIC's own is set beside them.
 """
 import random
+import re
 
 from .systems import Unfit, load
 
@@ -26,6 +31,27 @@ def drawn(seed):
             continue
         return d
     raise RuntimeError("no description could be drawn")
+
+
+def together(seeds):
+    """Several drawn problems as one system. Those who act are the same in all; everything else keeps to itself."""
+    out = dict(name="exercise", kinds={"who": 2}, exact=[], stores=[], moves=[], limits=[], purposes=[])
+    for n, seed in enumerate(seeds):
+        d = drawn(seed)
+        actor = next(iter(d["kinds"]))
+        new = {x: f"{x}{n}" for x in [*d["kinds"], *(s["name"] for s in d["stores"])]} | {actor: "who"}
+        text = lambda t: re.sub(r"[A-Za-z_]\w*", lambda m: new.get(m[0], m[0]), t) if isinstance(t, str) else t
+        out["kinds"] |= {new[k]: v for k, v in d["kinds"].items()}
+        for s in d["stores"]:
+            out["stores"].append(s | dict(name=new[s["name"]], index=[new[k] for k in s["index"]], value=text(s["value"])))
+        for m in d["moves"]:
+            out["moves"].append(m | dict(name=f"{m['name']}_{n}", params={p: new[k] for p, k in m["params"].items()}, needs=[text(x) for x in m["needs"]],
+                                         sets={text(k): text(v) for k, v in m["sets"].items()}))
+        for x in d["limits"]:
+            out["limits"].append(x | dict(name=f"{x['name']}_{n}", params={p: new[k] for p, k in x["params"].items()}, holds=text(x["holds"])))
+        for x in d["purposes"]:
+            out["purposes"].append(x | dict(name=f"{x['name']}_{n}", each={p: new[k] for p, k in x["each"].items()}, reach=text(x["reach"])))
+    return out
 
 
 def _draw(rng):

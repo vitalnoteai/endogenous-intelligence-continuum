@@ -93,10 +93,11 @@ class Maker:
     several good rules, which from then on are used like words of the language."""
     rng: random.Random
     kept: tuple = ()
+    used: float = 0.0
 
     def word(self):
         if self.kept and self.rng.random() < 0.3:
-            return self.rng.choice(self.kept)
+            return f"({self.rng.choice(self.kept)})"
         return self.rng.choice(NAMES)
 
     def some(self, deep=2):
@@ -116,7 +117,7 @@ class Maker:
         """The rule with one of its parts replaced, taken out, or joined to something new."""
         r = self.rng.random()
         if r < 0.35:
-            return f"({text} {self.rng.choice('++-')} {self.some(1)})"
+            return f"(({text}) {self.rng.choice('++-')} {self.some(1)})"
         tree = ast.parse(text, mode="eval")
         spots = [x for x in ast.walk(tree) if isinstance(x, (ast.BinOp, ast.Call, ast.IfExp, ast.Name, ast.Constant))
                  and not (isinstance(x, ast.Name) and x.id in CALLS)]
@@ -134,7 +135,7 @@ class Maker:
         return ast.unparse(Put().visit(tree).body)
 
     def joined(self, a, b):
-        return f"({a} + {b})" if self.rng.random() < 0.6 else f"{self.rng.choice(CALLS)}({a}, {b})"
+        return f"(({a}) + ({b}))" if self.rng.random() < 0.6 else f"{self.rng.choice(CALLS)}({a}, {b})"
 
     def next(self, good):
         """One way that can be used: from the good ones so far, or out of nothing."""
