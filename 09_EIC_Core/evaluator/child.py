@@ -32,6 +32,9 @@ def links(how):
     """Give EIC another BCSO than its own, before any of it has read one: with no links, or with every link's ends dealt out again."""
     if how == "as it is":
         return
+    if isinstance(how, dict) and "scrambled" not in how:         # each use of BCSO by itself: {"search": "off", "checks": {"by": "all"}}
+        importlib.import_module("eic.foundation.uses").switch(**how)
+        return
     ontology = importlib.import_module("eic.ontology")
     whole = ontology.load()
     other = ontology.Ontology(whole.labels, ()) if how == "off" else whole.scrambled(how["scrambled"])

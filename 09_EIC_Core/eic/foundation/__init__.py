@@ -1,6 +1,8 @@
 """The foundation of EIC: one record, one loop, and the means to make abilities it does not have yet."""
-from . import discovered, mechanisms
+from . import discovered, mechanisms, uses
+from .binding import bind
 from .effects import Outside
+from .forecasts import Belief, Forecasts
 from .keeping import Library, reflect
 from .laws import Law
 from .loop import Control
@@ -28,6 +30,24 @@ def stopped_by(case, why):
     asked = case.value("question")
     return asked["why"] if isinstance(asked, dict) and asked.get("why") else "it was shown that it cannot be done" if isinstance(asked, dict) \
         and asked.get("proven") else why
+
+
+TRUST = "trust in BCSO's forecasts"
+
+
+def believing(system, own):
+    """How likely each explanation of a surprise is beforehand, when BCSO's links are read through what the parts may be; else None."""
+    if uses.by(uses.PROPOSALS) != "parts":
+        return None
+    forecasts, bits = Forecasts(bind(system, (), uses.graph(uses.PROPOSALS))), (own.value(TRUST) or {}).get("bits", 0.0)
+    return lambda move, explanations: Belief(forecasts, move, explanations, bits)
+
+
+def earned(own, case):
+    """Add what a finished case showed about BCSO's forecasts, once for each case."""
+    held, shown = own.value(TRUST) or dict(bits=0.0, cases=[]), sum(x.get("shown", 0.0) for x in case.value("rules") or () if x["supported"])
+    if shown and case.id not in held["cases"]:
+        own.learn(TRUST, dict(bits=round(held["bits"] + shown, 3), cases=[*held["cases"], case.id]), "measured", "EIC")
 
 
 class EIC:
@@ -120,9 +140,10 @@ class EIC:
         run = Run(self.own, mode)
         served = discovered.kept(run.own)
         known = [*served, *(k for k in mechanisms.known() if k not in served)]
-        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt)
+        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt, believing(system, run.own))
         for law in rules(case):
             discovered.keep(run.own, law, case.id)
+        earned(run.own, case)
         run.finish(got["met"], evidence=True)             # these rules foresaw what came later, whether or not the aim was reached
         return got
 

@@ -13,7 +13,7 @@ import ast
 import re
 from itertools import permutations
 
-from .laws import ITSELF, NOTHING, PAST, SIGHT, WHETHER, Frame, Law, _otherwise, placed, plain, refusals, telling, unfolded
+from .laws import ITSELF, NOTHING, PAST, SIGHT, WAITED, WHETHER, Frame, Law, _otherwise, placed, plain, refusals, telling, unfolded
 from .procedure import runner
 
 REACH = 7             # steps a trial may take to get to a question
@@ -25,8 +25,11 @@ AT_ONCE = 6000        # explanations kept in mind for one surprise
 class Rivals:
     """What may be behind one move's surprises."""
 
-    def __init__(self, memory, move, role, known=()):
+    def __init__(self, memory, move, role, known=(), believe=None):
+        """believe(move, explanations) gives a Belief: how likely each explanation is beforehand. Without it all are alike."""
         self.memory, self.move, self.role = memory, move, role
+        self.believe, self.belief, self.told = believe, None, {}          # told: for each hidden value, how it is kept and by which moves
+        self.names = (*memory.moves, WAITED)
         self.width, self.other = len(memory.keys), None
         self.keeps, self.all = [], []
         slots = range(len(memory.moves) + 1)              # every move, and doing nothing
@@ -38,6 +41,7 @@ class Rivals:
                 text = re.sub(r"@\d+", lambda m: str(chosen[parts.index(m[0])]), body)
                 here = len(self.keeps)
                 self.keeps.append((text, start, runner(text, ["s", "x"])))
+                self.told[here] = body, start, tuple(self.names[i] for i in chosen)
                 tests = ("{}", "not {}") if start in ("True", "False") else [f"{o.format(n)}" for n in range(1, MOST + 1) for o in ("{{}} >= {}", "{{}} < {}")]
                 self.all += [(PAST, here, t) for t in tests]
         self.all = self.all[:AT_ONCE]
@@ -61,6 +65,8 @@ class Rivals:
         cases = telling(cases, self.other)
         own = [(ITSELF if n == "e" else SIGHT, n, f"{{}} {o} {int(v)}") for n in sight[0] if n == "e" or n[0] == "v"
                for v in sorted({g[n] for g in sight if n in g}) for o in ("==", "!=")]
+        if self.believe and self.belief is None:
+            self.belief = self.believe(self.move, [self.about(w) for w in own + self.all])
         held = []                                              # what each hidden value was at each case
         for g, _ in cases:
             values = self._starts()
@@ -70,6 +76,15 @@ class Rivals:
         self.open = [w for w in own + self.all if all(
             (self._says(w, sight[i], held[i])) == came for i, (_, came) in enumerate(cases)) and self.source(w) not in wrong]
         return self.open
+
+    def about(self, w):
+        """An explanation as what it claims: how the unseen thing is kept, by which moves, and the test; or the record in sight."""
+        level, at, test = w
+        return (*self.told[at], test) if level == PAST else self.role[0] if at == "e" else self.memory.sights(self.move)[int(at[1:])][0]
+
+    def worth(self, group):
+        """How likely it is, before looking, that one of these is right. A plain count when nothing speaks for any of them."""
+        return sum(self.belief.weight(self.about(w)) for w in group) if self.belief else len(group)
 
     @staticmethod
     def _says(w, given, held):
@@ -94,9 +109,9 @@ class Rivals:
         values = {who: self._starts() for who in entries}
         for x in seen:
             values = {who: self._after(v, self.memory.told(x, who)) for who, v in values.items()}
-        best, line, been = None, [(start, values, None, 1, self.open)], set()
+        best, line, been, total = None, [(start, values, None, 1, self.open)], set(), self.worth(self.open)
         for s, values, first, n, left in line:
-            if best and len(self.open) / 2 / n <= best[0]:      # nothing further off can be worth more
+            if best and total / 2 / n <= best[0]:      # nothing further off can be worth more
                 break
             for i, t in able(s).items():
                 if first is None and not harmless(i):
@@ -110,10 +125,11 @@ class Rivals:
                     sides = {True: [], False: []}
                     for w in left if telling([(given, None)], self.other) else ():       # else any result would say nothing
                         sides[self._says(w, given, values[who])].append(w)
-                    worth = min(map(len, sides.values())) / n
+                    heavy = {k: self.worth(v) for k, v in sides.items()}
+                    worth = min(heavy.values()) / n
                     if worth and (best is None or worth > best[0]):
                         best = worth, way
-                    likely = not any(sides.values()) or len(sides[True]) >= len(sides[False])            # further on, as most of them would have it
+                    likely = not any(sides.values()) or heavy[True] >= heavy[False]            # further on, as most of them would have it
                     still = sides[likely] or left
                     if not likely:
                         t = list(t)
@@ -133,12 +149,14 @@ class Rivals:
         return bool(v) if kind.value == "bool" else v if ".." in kind.value or v >= 0 else None
 
     def law(self, seen):
-        """The simplest explanation left as a proposal, with the others as its rivals; None before both results were seen."""
+        """The likeliest explanation left as a proposal, the simplest of those alike, with the others as its rivals; None before both results were seen."""
+        if self.belief:
+            self.open.sort(key=lambda w: -self.belief.weight(self.about(w)))
         w = self.open[0]
         cases = self.memory.cases(seen, self.move, self.role, Frame(w[0], WHETHER))
         if len({o for _, o in cases}) < 2:
             return None
         text, hidden = unfolded(self.source(w))
         return Law(self.move, self.role, text, tuple(sorted({n for given, _ in cases for n in given})), w[0], hidden,
-                   tuple(map(self.source, self.open[1:4])), 0, source=self.source(w), refusal=self.refused,
+                   tuple(map(self.source, self.open[1:4])), 0, source=self.source(w), refusal=self.refused, shown=self.belief.shown(self.about(w)) if self.belief else 0.0,
                    value=self.memory.engine.system.store(self.role[0]).value)

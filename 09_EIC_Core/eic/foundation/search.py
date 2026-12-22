@@ -23,11 +23,11 @@ import pickle
 import random
 import time
 
-from . import memory
+from . import memory, uses
 from .explore import TooLarge
 from .growth import Design, Growth, build, sort_of, trim
 from .loop import Control, Course
-from .mechanics import blamed, likely, mentions, relation_of
+from .mechanics import Leaning, blamed, likely, mentions, relation_of
 
 COST, MENDED, HOPE, OWED, HABIT, BCSO, CAUSE, RARE, CHANCE = range(9)
 FEATURES = ("what it adds", "mending what EIC added", "purposes missing", "unfinished", "helped before", "BCSO", "cause", "seldom tried", "chance")
@@ -111,6 +111,7 @@ class Pool:
         self.best, self.nearest, self.met, self.sort = None, None, None, None
         self.mets, self.until, self.left_out = [], 0, 0           # left_out: open designs given up without having been followed
         self.spent, self.problems, self.forward = 0, set(), Counter()
+        self.system, self.leaning = system, None
         self.add((0.0,) * 9, False, "open", (Design(system), (), (), None))
 
     def add(self, f, needs_patience, kind, what):
@@ -211,11 +212,18 @@ class Pool:
             new[HOPE] = 0.0
             new[OWED] = float(design.owed)
             new[HABIT] += self._helped(sorts)
-            new[BCSO] += sum(likely(sort, relation_of(e), self.lore) for e in step.do) / len(step.do)
+            new[BCSO] += self._advice(sort, step.do)
             new[CAUSE] += 0.0 if blame is None else -0.5 if mentions(step.do, blame) else 0.5
             new[RARE] = math.log1p(max(g.tried[s] for s in sorts))
             new[CHANCE] = self.rng.random()
             self.add(tuple(new), design.owed > 0, "step", (design, steps, line, step, picture, problem))
+
+    def _advice(self, sort, edits):
+        """What BCSO says of these changes: over all classes at once, or through what the parts they touch may be."""
+        if uses.by(uses.SEARCH) == "pool":
+            return sum(likely(sort, relation_of(e), self.lore) for e in edits) / len(edits)
+        self.leaning = self.leaning or Leaning(self.system)
+        return sum(map(self.leaning.cost, edits)) / len(edits)
 
     def _helped(self, sorts):
         """How much more seldom than usual changes of this sort ended up in an answer, as a cost."""
