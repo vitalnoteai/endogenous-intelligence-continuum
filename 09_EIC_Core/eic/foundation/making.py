@@ -144,7 +144,9 @@ class View:
         if self.s["held"] == "nobody": return getattr(self.people["world"], "get_" + self.s["name"])(*key)
         me = self.people[self.s["index"][self.s["held"]], key[self.s["held"]]]
         return getattr(me, "get_" + self.s["name"])(*[k for i, k in enumerate(key) if i != self.s["held"]])
-def called(m): return __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower()
+def called(m):
+    name = __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower()
+    return name + "_" if __import__("keyword").iskeyword(name) else name
 def given(m): return made.RECORDS[called(m)]
 def fill(params): return {p: rng.randrange(kinds[k]) for p, k in params.items()}
 import itertools

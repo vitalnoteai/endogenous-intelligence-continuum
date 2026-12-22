@@ -2,6 +2,7 @@
 import ast
 from dataclasses import replace
 import json
+import keyword
 import re
 
 from .systems import BOOL, FIXED, NOBODY, SIGNS, dump, reference, references, top, tree
@@ -11,7 +12,9 @@ WORLD = "world"
 
 
 def words(name):
-    return re.sub(r"\W+", "_", name.strip()).strip("_").lower()
+    """A name Python can use. One that Python keeps for itself, such as "return", gets a mark behind it."""
+    name = re.sub(r"\W+", "_", name.strip()).strip("_").lower()
+    return name + "_" if keyword.iskeyword(name) else name
 
 
 def module(system, titles=None):
