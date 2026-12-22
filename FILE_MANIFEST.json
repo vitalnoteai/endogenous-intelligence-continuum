@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4063,
+  "file_count": 4065,
   "files": [
     {
       "path": ".gitattributes",
@@ -20267,6 +20267,16 @@
       "path": "10_Scoreboard/board.py",
       "sha256": "ceda573b98735bbfc820973543183c41a244cd97e40be3e6187218cfe0580a86",
       "bytes": 2375
+    },
+    {
+      "path": "10_Scoreboard/docs.py",
+      "sha256": "483377c3c562787ac669ad68deed17a4b8dced11685fff9b021e4cf871993db1",
+      "bytes": 1236
+    },
+    {
+      "path": "10_Scoreboard/page.html",
+      "sha256": "271f566cc07d69fb38fd071e8a296ab134c7e82b2867931c39e365ec5adc357b",
+      "bytes": 9547
     },
     {
       "path": "10_Scoreboard/results.jsonl",
