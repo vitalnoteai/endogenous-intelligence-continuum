@@ -25,6 +25,7 @@ Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everyt
 | `meaning.py`, `probe.py` | BCSO classes by behavior, and what their links say has not been checked | 04, 08 |
 | `recheck.py` | A second check that shares no evaluation or search code with the first | 11 |
 | `making.py`, `write.py` | The starting abilities, and the finished module | 02 to 11 |
+| `sources/` | Which missing facts could change a choice, which permitted source to ask, what to believe, and what falls when a source proves wrong | 03, 05 |
 | `effects.py` | Actions outside the case: permission, one send, read back. Used by `operate.py` | 10, CA |
 | `operate.py` | Carries a design out in a live system: looks, takes one permitted step, looks again, changes its route, corrects the description | 08, 09, 12, CA |
 | `evaluate.py` | The owner's evaluator: its own process, its own ledger, never read by EIC | 11 |

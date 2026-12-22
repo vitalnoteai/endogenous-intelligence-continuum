@@ -23,14 +23,14 @@ import pickle
 import random
 import time
 
-from . import memory
-from .explore import TooLarge
+from . import memory, uses
 from .beds import Charts, opened, packed
+from .explore import TooLarge
 from .growth import Design, Growth, build, sort_of, told, trim
 from .judging import NAMES, both, rule
 from .loop import Control, Course
+from .mechanics import Leaning, blamed, likely, mentions, relation_of
 from .pieces import WHOLE, begun
-from .mechanics import blamed, likely, mentions, relation_of
 
 COST, MENDED, HOPE, OWED, HABIT, BCSO, CAUSE, RARE, CHANCE = range(9)
 CHANGES, RECORDS, ALIKE = NAMES.index("changes"), NAMES.index("records"), NAMES.index("alike")
@@ -123,6 +123,7 @@ class Pool:
         self.best, self.nearest, self.met, self.sort = None, None, None, None
         self.mets, self.until, self.left_out = [], 0, 0           # left_out: open designs given up without having been followed
         self.spent, self.problems, self.blame, self.judged_again = 0, set(), None, 0
+        self.leaning = None
         self.add((0.0,) * len(NAMES), False, "open", (Design(system), (), (), None))
 
     def add(self, f, needs_patience, kind, what, born=None):
@@ -302,14 +303,15 @@ class Pool:
             return
         groups, far = {}, float(g.distance(picture))
         trace = float(len(problem.what.steps)) if hasattr(problem.what, "steps") else 0.0
-        fresh, known = [], {}                                        # many changes are of the same sorts, and those are judged alike
+        fresh, known, pooled = [], {}, uses.by(uses.SEARCH) == "pool"        # many changes are of the same sorts, and those are judged alike
         for step in steps_there:
             sorts = tuple(map(sort_of, step.do))
             if sorts not in known:
                 known[sorts] = (self._helped(sorts), sum(likely(sort, relation_of(s), self.lore) for s in sorts) / len(sorts),
                                 math.log1p(max(g.tried[s] for s in sorts)))
             mentioned = blame is not None and mentions(step.do, blame)
-            alike = sorts, step.cost, step.mends, mentioned      # nothing that is judged tells these apart, so they wait as one
+            advice = 0.0 if pooled else self._advice(step.do)
+            alike = sorts, step.cost, step.mends, mentioned, advice      # nothing that is judged tells these apart, so they wait as one
             if alike in groups:
                 groups[alike].append(step)
                 continue
@@ -321,7 +323,7 @@ class Pool:
             new[HOPE] = 0.0
             new[OWED] = float(design.owed)
             new[HABIT] += helped
-            new[BCSO] += stated
+            new[BCSO] += stated if pooled else advice
             new[CAUSE] += 0.0 if blame is None else -0.5 if mentioned else 0.5
             new[RARE] = rare
             new[CHANCE] = self.rng.random()
@@ -330,6 +332,11 @@ class Pool:
         for new, waiting in fresh:
             new[ALIKE] = float(len(waiting))
             self.add(tuple(new), design.owed > 0, "steps", (design, steps, line, waiting, picture, problem))
+
+    def _advice(self, edits):
+        """What BCSO says of these changes through what the parts they touch may be."""
+        self.leaning = self.leaning or Leaning(self.system)
+        return sum(map(self.leaning.cost, edits)) / len(edits)
 
     def _helped(self, sorts):
         """How much more seldom than usual changes of this sort ended up in an answer, as a cost."""
@@ -407,20 +414,22 @@ def hash_of(what):
     return hash(what) & (1 << 63) - 1 or 1
 
 
-def search(aims, library, control, failures=(), workers=None, frame=None):
-    """Work on one aim, or on several of which the first is worth most, taken up in the way EIC found to pay (see pieces.py)."""
+def search(aims, library, control, failures=(), workers=None, frame=None, seed=None):
+    """Work on one aim, or on several of which the first is worth most, taken up in the way EIC found to pay (see pieces.py).
+
+    seed: which draw of chance to go by; without it the number of pieces of work done so far decides."""
     aims = [aims] if not isinstance(aims, (list, tuple)) else list(aims)
     frame, start, before = frame or (library.lore() if library else {}).get("frame") or WHOLE, (), []
     if frame != WHOLE:
-        start, _, before = begun(aims[-1], frame, lambda a, s, c: _whole(a, library, c, (), workers, s), control)
-    got = _whole(aims, library, control, failures, workers, start)
+        start, _, before = begun(aims[-1], frame, lambda a, s, c: _whole(a, library, c, (), workers, s, seed), control)
+    got = _whole(aims, library, control, failures, workers, start, seed)
     for f in before:                                          # work on the pieces was work, and taught something about searching
         got.tried.update(f.tried)
         got.effort, got.lore = got.effort + f.effort, got.lore + f.lore
     return got
 
 
-def _whole(aims, library, control, failures=(), workers=None, start=()):
+def _whole(aims, library, control, failures=(), workers=None, start=(), seed=None):
     """Work on one aim, or on several of which the first is worth most, until one is reached or a limit is.
 
     `aims` is a system or a list of them. Effort goes to the aim that promises most for it: how much its answer is
@@ -428,7 +437,7 @@ def _whole(aims, library, control, failures=(), workers=None, start=()):
     """
     workers = workers or (1 if multiprocessing.current_process().daemon else min(4, os.cpu_count() or 1))
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
-    seed = lore.get("works", 0) * 101
+    seed = (lore.get("works", 0) if seed is None else seed) * 101
     first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0), start=start)
     first.careful(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
     if first.over or workers == 1:

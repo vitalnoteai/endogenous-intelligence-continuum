@@ -212,7 +212,7 @@ class Operations(Task):
     """The making of operations, as advance.py needs a task to be. A way is the list of operations made so far."""
     name, usual = "operations of its own", 4.0
     supplied = ("repeat, settle and count", "the first operations", "the sort of work it sets itself", "what an outcome is worth")
-    others = (HAND,)
+    others, unsolved = (HAND,), 1.0                           # all of it has an answer, and what is missed is what to learn from
 
     def __init__(self, source=None):
         """source: number -> (cases to work from, cases to judge by), or None where there is none. Without it EIC sets itself work.

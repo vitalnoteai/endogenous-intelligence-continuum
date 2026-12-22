@@ -512,7 +512,7 @@ class RealArms(unittest.TestCase):
     def test_the_two_controls_change_the_links_and_only_the_links(self):
         import subprocess
         code = ("import sys, json; sys.path[:0] = [sys.argv[1], sys.argv[2]]; import child, eic.ontology as o; before = o.load(); child.links(json.loads(sys.argv[3]));"
-                "import eic.foundation.mechanics as m; n = m.load(); r = lambda g: sorted(k.relation for k in g.links if k.relation != 'is_a');"
+                "import eic.foundation.mechanics as m; n = m.uses.graph(m.uses.SEARCH); r = lambda g: sorted(k.relation for k in g.links if k.relation != 'is_a');"
                 "print(json.dumps([len(r(before)), len(r(n)), r(n) == r(before), n.links == before.links, n.labels == before.labels]))")
         def look(how):
             return json.loads(subprocess.run([sys.executable, "-c", code, str(CORE), str(CORE / "evaluator"), json.dumps(how)], capture_output=True, text=True, check=True).stdout)

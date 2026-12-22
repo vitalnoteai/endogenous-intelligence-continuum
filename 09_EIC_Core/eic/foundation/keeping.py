@@ -7,7 +7,10 @@ be taken back.
 from dataclasses import replace
 import hashlib
 import json
+import math
+import random
 
+from .contest import SURE, by_chance
 from .growth import Design, Growth, sort_of
 from .loop import Control
 from .rules import TRUE, judge, open_parts
@@ -17,6 +20,7 @@ from .systems import BOOL, NUMBER, Limit, Move, Purpose, Store, System, dump, lo
 from .work import Ability, Work
 import re
 
+LEAST_PAIRS, MOST_PAIRS = 5, 12      # five that all say the same are the fewest that chance does not explain
 TIMES = 12          # going without gets this many times the effort the method needed, before it counts as not found
 
 
@@ -151,15 +155,7 @@ def _elsewhere(own, control, n):
     for name, system, own_made in past[-2:] + mine:
         if Growth().problem(Design(system), Growth().picture(Design(system), control)) is None:
             continue                                                       # nothing is wrong there to solve
-        use, spent = pursue_on(system, Library(own, form), control.part(0.3))
-        control.spend(spent)
-        used = "kept method trial" in use.steps
-        if used:
-            allowed = Control(max(300, TIMES * spent), 25.0, stopped=control.stopped)
-            bare, alone = pursue_on(system, Library(own) if Library(own).methods() else None, allowed)
-            control.spend(alone)
-        out.append(dict(on=name, made_by_eic=own_made, met=use.met, used=used, effort=spent,
-                        **(dict(without=alone, without_met=bare.met) if used else {})))
+        out.append(dict(on=name, made_by_eic=own_made, **_compared(own, form, system, control.part(0.5), control)))
     worked = [x for x in out if x["used"]]           # where its roles cannot be played it was not of use, and that is noted
     good = helped(worked)
     own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
@@ -167,15 +163,51 @@ def _elsewhere(own, control, n):
         own.learn(n["trial"].replace("trial", "held"), out, "simulated", "EIC", [n["method"]])
 
 
+def _compared(own, form, system, part, control):
+    """The same problem with the method and without it, again and again from different draws of chance, until it is clear
+    which takes less or the means are used. One such pair says little: how long a search takes depends on luck as well."""
+    ours, without = Library(own, form), Library(own) if Library(own).methods() else None
+    pairs = []
+    for seed in range(MOST_PAIRS):
+        use, spent = pursue_on(system, ours, part.part(0.5), seed)
+        for c in (part, control):
+            c.spend(spent)
+        if "kept method trial" not in use.steps and not pairs:
+            return dict(met=use.met, used=False, effort=spent)
+        bare, alone = pursue_on(system, without, Control(max(300, TIMES * spent), 25.0, stopped=control.stopped), seed)
+        for c in (part, control):
+            c.spend(alone)
+        pairs.append((use.met, spent, bare.met, alone))
+        found = judged(pairs)
+        if found["better"] or found["worse"] or part.refuses():
+            break
+    return dict(used=True, pairs=[list(p) for p in pairs], **found)
+
+
+def judged(pairs):
+    """What pairs of (reached with it, effort with it, reached without it, effort without it) say about a method."""
+    ahead, middle = [_saved(*p) for p in pairs], lambda n: sorted(p[n] for p in pairs)[len(pairs) // 2]
+    sure = lambda xs: len(pairs) >= LEAST_PAIRS and by_chance(xs, random.Random(0)) <= SURE
+    return dict(met=sum(p[0] for p in pairs) * 2 > len(pairs), effort=middle(1), without=middle(3), without_met=sum(p[2] for p in pairs) * 2 > len(pairs),
+                better=sure(ahead), worse=sure([-x for x in ahead]))
+
+
+def _saved(met, effort, without_met, without):
+    """What the method saved in one pair, as a ratio. One that found nothing took all it was given and more."""
+    if not met and not without_met:
+        return 0.0
+    return math.log(max(1, without) * (1 if without_met else 2)) - math.log(max(1, effort) * (1 if met else 2 * TIMES))
+
+
 def helped(runs):
-    """Whether a method earned its place: it must have reached the answer itself. That going without it failed as well
-    earns nothing, and failing where going without it succeeds is held against it."""
-    return all((x["met"] and x["effort"] <= x["without"]) if x["without_met"] else True for x in runs) and \
-        any(x["met"] and (not x["without_met"] or x["effort"] < x["without"]) for x in runs)
+    """Whether a method earned its place: it reached the answer with less, more surely than chance explains, on one problem at
+    least, and took more on none. That going without it failed as well earns nothing."""
+    return any(x["met"] and x["better"] for x in runs) and not any(x["worse"] for x in runs)
 
 
-def pursue_on(system, library, control):
-    return search(system, library, control).course, control.spent
+def pursue_on(system, library, control, seed=None):
+    """seed: alone and from this draw of chance, so that the same call gives the same course."""
+    return search(system, library, control, workers=None if seed is None else 1, seed=seed).course, control.spent
 
 
 def _undo(own, n):

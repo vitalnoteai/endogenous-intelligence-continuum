@@ -9,6 +9,7 @@ from pathlib import Path
 
 F, O, E, G, L, P, R, S, V, M = ("test_foundation", "test_operate", "test_effects", "test_growth", "test_laws", "test_procedure",
                                 "test_proof", "test_search", "test_evaluate", "test_foundation_run")
+Q = "test_sources"
 v, p, m = "verified", "partial", "missing"
 ROWS = {
  "01 User input": [
@@ -16,7 +17,7 @@ ROWS = {
   ("Tell a new case from an old one and find its owner, revision and prior effects", p, "record:Record.open", None, "By the id it is given. It does not recognize a returning case itself"),
   ("Create a task that can be resumed, with its history", v, "record:Case.history", (F, "test_saved_and_read_back_the_same"), ""),
   ("Refuse access that is not allowed without showing data", m, "", None, "There are no users or access rights yet"),
-  ("Load the last valid context and open duties", p, "effects:Outside.duties", (E, "test_a_crash_between_intention_and_reply_is_found_later"), "Duties yes. Context is the whole case"),
+  ("Load the last valid context and open duties", p, "effects:Outside.duties", (E, "test_a_crash_between_intention_and_reply_is_found_later"), "Duties yes, and EIC.owed lists those of every case. Context is the whole case"),
   ("Pause, cancel or revoke stops dispatch and settles open effects", v, "effects:Outside.make", (E, "test_stop_blocks_the_next_effect_and_keeps_the_duty"), ""),
   ("Separate the user's instructions from content that cannot be trusted", m, "", None, "No free content is read yet"),
   ("Connect text, speech, images, video, files, code and tools", m, "", None, "Only structured descriptions and live ports"),
@@ -34,13 +35,13 @@ ROWS = {
   ("Identify the present approach and what would improve it", v, "growth:Growth.problem", (F, "test_each_was_broken_before"), ""),
   ("Record format, authority and forbidden effects", p, "effects:Outside.grant", (E, "test_without_a_live_grant_nothing_is_sent"), "Authority only")],
  "03 Knowledge acquisition": [
-  ("List the facts that could change the decision", p, "work:Work._down", None, "Claims a target rests on, and the missing records it finds"),
-  ("Retrieve eligible memory and check scope and expiry", p, "keeping:Library.methods", (F, "test_a_kept_method_serves_a_subject_it_never_saw_for_far_less"), "No expiry"),
-  ("Gather missing facts from permitted sources", p, "operate:Operation._trial", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), "From a live system by trying. Not from files or services"),
+  ("List the facts that could change the decision", v, "sources/weigh:View._matters", (Q, "test_only_facts_that_can_change_the_choice_are_asked_for"), "For a choice whose worth the owner writes as a formula over numbers. Elsewhere: the claims a target rests on"),
+  ("Retrieve eligible memory and check scope and expiry", p, "sources/seek:Heard.fresh", (Q, "test_what_was_read_serves_later_work_until_it_is_too_old"), "Facts read earlier, with an age limit the owner sets. Kept methods have no expiry"),
+  ("Gather missing facts from permitted sources", v, "sources/seek:Question.act", (Q, "test_the_loop_finds_a_missing_fact_and_goes_on_with_it"), "Numbers only, from tables, Wikidata and the World Bank, one grant for each request. No documents"),
   ("Decide whether an LLM can help", m, "", None, "By the owner's order, not used yet"),
   ("Pass only the permitted context to it", m, "", None, "A partner exists in eic/llm_partner.py, not joined"),
   ("Label its suggestions as suggestions", p, "record:Case.learn", (F, "test_disputes_stay_visible_and_a_proposal_is_not_knowledge"), "The rule is there. No LLM uses it"),
-  ("Check dates, versions, origin and independence of sources", p, "record:Case.learn", None, "Kind and source are kept with every claim. Independence is not judged"),
+  ("Check dates, versions, origin and independence of sources", p, "sources/weigh:copies", (Q, "test_what_copies_say_counts_once"), "By the origins sources name, else by their digits. A version is a mark of the page read. A copy that alters digits and names nobody is not found"),
   ("Keep each verified observation", v, "record:Case.learn", (F, "test_saved_and_read_back_the_same"), ""),
   ("Keep a conflict or gap in sight", v, "record:Case.status", (F, "test_disputes_stay_visible_and_a_proposal_is_not_knowledge"), ""),
   ("Separate measured, inferred, simulated and proposed", v, "record:Case.learn", (F, "test_disputes_stay_visible_and_a_proposal_is_not_knowledge"), "")],
@@ -59,9 +60,9 @@ ROWS = {
   ("Read what methods, tools and abilities there are", v, "work:Work.picture", (P, "test_the_gap_is_found_the_ability_made_and_the_same_step_taken_again"), ""),
   ("Build the best present answer", v, "making:_keep", (F, "test_a_system_with_nothing_wrong_is_left_alone"), ""),
   ("Find where it falls short", v, "growth:Growth.problem", (F, "test_each_was_broken_before"), ""),
-  ("Tell whether closing the gap would change the result", p, "work:Work._down", None, "Only gaps that a target rests on are worked on"),
+  ("Tell whether closing the gap would change the result", p, "sources/seek:Question._foreseen", (Q, "test_nothing_is_asked_when_the_choice_is_settled_whatever_the_facts_are"), "For missing facts. For other gaps: only those a target rests on are worked on"),
   ("Name the missing fact, wrong model or missing ability", v, "operate:Operation._unforeseen", (L, "test_what_could_not_be_foreseen_is_written_down_and_the_aim_is_still_reached"), ""),
-  ("Fetch the fact if a source has it", m, "", None, "No sources joined"),
+  ("Fetch the fact if a source has it", v, "sources/seek:Question.problem", (Q, "test_looking_stops_where_it_costs_more_than_it_can_save"), "When it could change the choice and is worth the look"),
   ("Repair a wrong assumption or link", v, "operate:Model.corrected", (O, "test_a_move_that_does_something_else_is_corrected_and_then_used_for_what_it_does"), "Can be taken back"),
   ("Judge whether more effort still helps", p, "search:_Worker.aim", (R, "test_two_who_cannot_tell_each_other_and_a_thing_neither_holds"), "Proves some requests impossible. Otherwise stops at the budget and gives no odds"),
   ("Use a skill it has if that gives a better answer", v, "keeping:Library.fits", (F, "test_a_kept_method_serves_a_subject_it_never_saw_for_far_less"), ""),
@@ -145,7 +146,7 @@ ROWS = {
   ("Record corrections and what to look at next", v, "record:Case.learn", (F, "test_a_new_fact_reopens_a_finished_answer_and_the_conflict_goes_to_the_owner"), "")],
  "13 Endogenous advancement": [
   ("Match later observations to the effect they belong to", p, "effects:Outside.duties", (E, "test_a_receipt_is_not_an_outcome"), ""),
-  ("Follow up an outcome that is due and missing", p, "effects:Outside.duties", None, "Listed as due. Nothing wakes up to look"),
+  ("Follow up an outcome that is due and missing", p, "attending:Attending.wake", ("test_attending", "test_it_wakes_for_what_is_due_and_not_only_when_it_happens_to_look"), "While attend runs. Steps made by EIC.operate are only listed as due"),
   ("Compare what came with the forecast and isolate causes", v, "operate:Operation.picture", (L, "test_what_could_not_be_foreseen_is_written_down_and_the_aim_is_still_reached"), ""),
   ("Reopen what later evidence undermines", v, "record:Case.withdraw", (F, "test_a_new_fact_reopens_a_finished_answer_and_the_conflict_goes_to_the_owner"), ""),
   ("Tell a local correction from a reusable fact and a skill", v, "discovered:keep", (L, "test_from_trials_on_a_rig_to_a_design_that_never_tears"), ""),

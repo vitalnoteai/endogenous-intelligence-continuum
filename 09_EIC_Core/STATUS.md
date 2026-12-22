@@ -24,7 +24,10 @@ checked by a second route, written as a Python module and run. In practice it do
 - It shows for some requests that no design can exist, and names what cannot be had together.
 - An evaluator in its own process judges finished answers and keeps a ledger that EIC never reads.
 
-`eic/` (the numeric controller) still runs on systems described by changing readings. It is not joined to the foundation.
+`eic/` (the numeric controller) still runs on systems described by changing readings. `EIC.attend` joins it to the foundation
+for a case with live readings: it takes them in, lets the controller propose, makes at most one permitted step a look, and
+follows up every outcome when it is due, also after a pause, a stop or a crash. This has run on one artificial system only.
+See `assurance/attending_trace.csv`.
 
 ## Whose result this is
 
@@ -141,6 +144,39 @@ within the noise. These are small samples on problems the engineer knew.
 The engineer's starting values are at the top of `search.py` and `mechanics.py`: the mixes, a free share of 0.3, first beliefs,
 fading by 0.8, a lesser answer worth 0.6, and half as much effort again after a first answer.
 
+## Looking up missing facts
+
+Stage 03 and stage 05, steps 04 and 05 of *The complete EIC architecture*. Code in `eic/foundation/sources/`, checks in
+`assurance/sources_trace.csv`. Off unless the owner passes sources in, and each request uses up a grant.
+
+    eic = EIC(sources=[Wikidata(), WorldBank(), Table.of("mine", "file.csv", "my own")])
+    eic.outside.grant("a", "owner", "read", "wikidata", seconds=3600, uses=20)
+    eic.decide("job", "metal", dict(silver="40 if s > 1500 else 0", iron="25"), dict(s=dict(of="silver", what="boiling point", unit="degree Celsius")))
+
+The owner says what each option is worth, as a formula over facts. EIC works out which facts could change the best option,
+values each possible look by how the choice would stand after the answers it may bring, and asks the source that brings most
+for what it costs. It tries sources on facts already settled, counts copies once, and leaves a conflict in sight.
+
+**On practice** (`practice/sources.py`, made-up sources with known faults, 135 cases drawn after the last change to the method):
+
+| Way of looking | Right choice | Requests per case |
+| --- | --- | --- |
+| EIC | 121 of 135 | 3.5 |
+| Ask every source everything, weigh the same way | 118 of 135 | 16 |
+| Ask at random, as often as EIC | 95 of 135 | 3.5 |
+| Ask one source and believe it | 98 of 135 | 2.8 |
+| Ask nothing | 87 of 135 | 0 |
+
+It said it would be wrong in 14 of 100 cases and was in 10. An earlier 120 cases gave 104 right against 107 for asking everything, so
+the two are level and the gain is in the requests. The engineer wrote the cases and the sources: practice, not evidence.
+
+**Supplied by the engineer, not learned:** a new source is right one time in two until tried; every value starts out as likely as
+the others; 8 things at least to match a field, and luck below 0.02 (as in `laws.py`); 60 things compared; 40 imagined outcomes per
+look. Which of these pays is a candidate for the equal comparisons in `advance.py`.
+
+**Not there yet:** numbers only; no documents; one track record per source and not per subject; the owner has to say what the
+missing fact is about, so EIC does not yet think of a fact nobody named; BCSO plays no part.
+
 ## When something cannot be done
 
 On 250 random requests it said 184 were impossible and solved 49. None were both. 17 were left undecided. The argument
@@ -191,5 +227,16 @@ experiments speak about intelligence. None of these bodies has reviewed or appro
 
 ## Failing tests
 
-`test_person` (2), `test_loop` (1) and `test_exam` (1) in the numeric controller. Two practice cases also hold support
-too long. The older notes on the test worlds are in Git history before this date.
+`test_person` (1), `test_a_person_can_go_on_after_a_limit_but_only_past_it_by_changing_it`. It failed before this work too. The test expects a
+move after tick 25, but in its case EIC makes the same moves with no limits set, the last at tick 20. With cause alpha
+it does move on after the same stops. The fault of the test's case is repaired at tick 22, so nothing is left to do: the test is
+mistaken, not the controller. It is unchanged.
+
+`test_foundation::test_a_later_method_is_built_on_an_earlier_one` comes and goes: with four tests at once it failed in 3 of 6 runs
+at b734d1a and in 4 of 6 with the controller work merged. The test shows a fault in
+`keeping._elsewhere` and `helped`: one search with a method and one without it decide whether it is kept. How much effort a
+search needs depends on which of four worker processes gets to a change first, and on what earlier searches taught. With one
+worker three runs were identical. Judged again over 40 search seeds, a method that was kept saved nothing (29.8 against 29.0 steps) and
+one that was refused saved about a third (24.2 against 16.8). So what EIC keeps partly depends on luck.
+
+Two practice cases also hold support too long. The older notes on the test worlds are in Git history before this date.
