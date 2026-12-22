@@ -89,3 +89,21 @@ wrote before seeing any result (`PLAIN` in `tests/test_hypertraining.py`). That 
 **Known limits.** In the lessons a change mostly follows "nothing is free" or "that is booked out", so a sudden change of
 mind is rarer than in life. Messages that change two statements at once are left out. Half of the test messages are changes,
 far more than in life, so its share of right answers does not carry over to ordinary talk.
+
+# Fourth test: words tied to what was observed. Declared before the rooms set aside were opened
+
+**Question.** From ALFRED: a person's sentence and the steps of a task as codes (`grounded.py`). Which step is it about?
+
+**Lessons and final test.** `understanding/training.py` sets whole rooms aside by fingerprint. The 9,590 sentences of the rooms
+in its `held` part are asked once. On 1,500 sentences of the practice rooms a first run got 79% right where guessing gets 25%;
+nothing was changed after that.
+
+**Compared.** The same learner whose lessons name a step drawn by lot from the same task (`shuffled`), and the steps that are
+most common in the lessons, whatever the sentence says (`usual step`). Three runs with other seeds, up to 20,000 lessons each.
+
+**It counts as learned** only if the worst of the three runs gets more right than the best of either comparison by at least
+10 points, with the 95% range, rooms drawn anew, above zero.
+
+**Known limits.** The rooms are new, the kinds of objects and actions mostly are not. A right answer here means that a word is tied to
+the right observed thing, not that EIC understands a request. The learner itself was built by the thread that owns
+`eic/understanding`.

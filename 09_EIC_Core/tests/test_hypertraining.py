@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from eic.hypertraining import corrections, judge, programs, wanted  # noqa: E402
+from eic.hypertraining import corrections, grounded, judge, programs, wanted  # noqa: E402
 from eic.hypertraining.amend import STATES, Amends  # noqa: E402
 from eic.hypertraining.views import NONE, Sense, every_view, look  # noqa: E402
 
@@ -109,6 +109,27 @@ class Wanted(unittest.TestCase):
     def test_where_the_record_cannot_say_the_message_is_left_out(self):
         self.assertEqual(self.last("Another one", dict(price=["expensive"], day=["friday"], stay=["2"])), [])       # not in the message
         self.assertEqual(self.last("Expensive, 1 night", dict(price=["expensive"], day=["friday"], stay=["1"])), [])   # two statements at once
+
+
+class Grounded(unittest.TestCase):
+    task = dict(scene=dict(floor_plan="Room1"), plan=dict(high_pddl=[dict(discrete_action=dict(action=a, args=x)) for a, x in
+                [("GotoLocation", ["mug"]), ("PickupObject", ["mug"]), ("PutObject", ["mug", "sink"]), ("NoOp", [])]]),
+                turk_annotations=dict(anns=[dict(high_descs=["walk over", "take the mug", "drop it in the sink"]), dict(high_descs=["one step short"])]))
+
+    def test_each_sentence_points_to_its_step_and_no_name_is_handed_over(self):
+        events, rows = grounded.lessons(self.task)
+        self.assertEqual([r["text"] for r in rows], ["walk over", "take the mug", "drop it in the sink"])
+        self.assertEqual(len({r["event"] for r in rows}), 3)
+        self.assertNotRegex(json.dumps(events), "(?i)mug|sink|pickup")
+
+    def test_a_thing_keeps_its_code_from_step_to_step(self):
+        steps = [grounded.step(p) for p in self.task["plan"]["high_pddl"][:3]]
+        self.assertEqual(len(set.intersection(*({tuple(c) for c in s} for s in steps))), 1)
+
+    def test_the_range_goes_by_rooms(self):
+        rows = [dict(group=g) for g in "aabb"]
+        self.assertEqual(grounded.ahead(rows, [1, 1, 1, 1], [0, 0, 0, 0])["low"], 1)
+        self.assertLess(grounded.ahead(rows, [1, 1, 0, 0], [0, 0, 1, 1])["low"], 0)
 
 
 TRIP = [("Hello, what can I do?", "I need a table at an Italian place"), ("For what time?", "7 pm please"), ("How many people?", "There are 4 of us")]
