@@ -5,7 +5,7 @@ every situation it can reach, and purposes that must stay possible. An actor see
 the ones fixed in advance, so a rule that needs knowledge the actor cannot have is refused.
 """
 import ast
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from functools import lru_cache
 from itertools import product
 
@@ -254,11 +254,24 @@ def check(system):
     if not set(system.keep) <= {m.name for m in system.moves}:
         raise Unfit("a move to keep is missing")
     for x in system.limits:
-        if _typed(system, tree(x.holds), dict(x.params)) != BOOL:
+        if _sort(x.holds, x.params, system.stores) != BOOL:
             raise Unfit(f"{x.name} is neither true nor false")
     for p in system.purposes:
-        if _typed(system, tree(p.reach), dict(p.each + p.some)) != BOOL:
+        if _sort(p.reach, p.each + p.some, system.stores) != BOOL:
             raise Unfit(f"{p.name} is neither true nor false")
+
+
+@lru_cache(maxsize=20000)
+def _sort(formula, params, stores):
+    return _typed(_Around(stores, ()), tree(formula), dict(params))
+
+
+def sketch(system, **new):
+    """The system with something changed and not checked yet: for looking at what could be said about it, never for use."""
+    out = object.__new__(System)
+    for f in fields(System):
+        object.__setattr__(out, f.name, new.get(f.name, getattr(system, f.name)))
+    return out
 
 
 def members(sizes, params):
