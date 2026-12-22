@@ -61,11 +61,7 @@ class Using(unittest.TestCase):
 
     def test_what_is_missing_is_found_from_the_work_that_was_missed(self):
         found = list(words.candidates(Control(10 ** 6, 30)))
-        saved, words.wanted = words.wanted, lambda n: ([(dict(a=a, b=b), 2 ** b + a) for a in range(4) for b in range(1, 5)], [])
-        try:
-            got = words.missing(0, found, {}, 30)
-        finally:
-            words.wanted = saved
+        got = words.missing([(dict(a=a, b=b), 2 ** b + a) for a in range(4) for b in range(1, 5)], found, {}, 30)
         self.assertTrue(got)
         for text in got:                                          # each can make 2, 4, 8, 16 out of something simple
             f = runner(text, ["a", "b"])

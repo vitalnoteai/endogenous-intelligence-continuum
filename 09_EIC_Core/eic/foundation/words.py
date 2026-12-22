@@ -155,9 +155,9 @@ def wanted(seed, shown=16, hidden=24):
     return cases[:shown], cases[shown:]
 
 
-def settled(work, words, seconds):
+def settled(got, words, seconds):
     """Whether what was made from the cases shown also gives those that were not shown, and what it took."""
-    cases, hidden = wanted(work)
+    cases, hidden = got
     t = time.process_time()
     made = make(cases, Control(10 ** 9, seconds), words)
     took = time.process_time() - t
@@ -173,9 +173,8 @@ def settled(work, words, seconds):
 
 # ---- finding what is missed
 
-def missing(work, found, words, seconds):
+def missing(cases, found, words, seconds):
     """Which of these operations would settle this piece of work, joined with a little of what there is."""
-    cases, _ = wanted(work)
     names, goal = sorted(cases[0][0]), [o for _, o in cases]
     have = compiled(words)
     small = [*names, "1", "2", "0", *(f"({x} {op} {y})" for op in "+-*" for x in names for y in (*names, "1") if x != y)][:18]
@@ -215,8 +214,10 @@ class Operations(Task):
     supplied = ("repeat, settle and count", "the first operations", "the sort of work it sets itself", "what an outcome is worth")
     others = (HAND,)
 
-    def __init__(self):
-        self.missed = []
+    def __init__(self, source=None):
+        """source: number -> (cases to work from, cases to judge by), or None where there is none. Without it EIC sets itself work.
+        The cases to judge by are read only after an answer was made."""
+        self.missed, self.source = [], source or wanted
 
     def words(self, way):
         return {called(t): as_ability(t, s) for t, s in json.loads(way)} if way != HAND else {}
@@ -236,13 +237,14 @@ class Operations(Task):
         return Finder(rng, self, self.present(own) if own else HAND)
 
     def fit(self, work, seconds, now):
-        if wanted(work) is None:
+        got = self.source(work)
+        if got is None:
             return work, "nothing to foresee", 0, 0.0, 0.0
         if not seconds:
             return work, "open", 0, 0.0, 0.0
 
         def look():
-            right, took, made = settled(work, self.words(now), seconds)
+            right, took, made = settled(got, self.words(now), seconds)
             return Came(took, said="done" if right else "wrong" if made.text else "not done")
         came = apart(look, seconds + 5)
         if came.said != "done":
@@ -250,10 +252,10 @@ class Operations(Task):
         return work, "small" if came.said == "done" and came.value < 0.2 else "not done" if came.said != "done" else "done", 0, came.value, came.used
 
     def compared(self, work, ways, seconds):
-        out = []
+        out, got = [], self.source(work)
         for way in ways:
             def follow(words=self.words(way)):
-                right, took, made = settled(work, words, seconds)
+                right, took, made = settled(got, words, seconds)
                 return Came(worth(right, took / seconds), float(right and took < seconds / 4), said=(right, made.text))
             out.append(apart(follow, seconds + 5))
         return out, sum(c.used for c in out)
@@ -274,7 +276,7 @@ class Finder:
         found = came.said if isinstance(came.said, list) else []
         self.sorts, self.settles = dict(found), {}
         with ThreadPoolExecutor(CORES) as ex:
-            for work, c in zip(self.task.missed, ex.map(lambda w: apart(lambda: Came(0.0, said=missing(w, found, words, 20)), 25), self.task.missed)):
+            for work, c in zip(self.task.missed, ex.map(lambda w: apart(lambda: Came(0.0, said=missing(self.task.source(w)[0], found, words, 20)), 25), self.task.missed)):
                 self.used += c.used
                 for text in c.said if isinstance(c.said, list) else ():
                     self.settles.setdefault(text, set()).add(work)
