@@ -1,0 +1,12 @@
+[
+ {"id": "leaflet", "messages": ["Write a leaflet for my patients, because many of them skip the last dose."],
+  "truth": {"kind": "instruct", "outcome": "make", "receiver": "my patients", "form": ["document"]}, "absent": ["deadline"],
+  "needed": ["everyday words", "stands alone", "ready to use", "safe fallback"], "unneeded": ["connections", "upkeep", "rush"], "answers": {"level": "new"}},
+ {"id": "pump", "messages": ["Build a pump that waters my greenhouse while I am away, even when the power fails."],
+  "truth": {"kind": "instruct", "outcome": "make", "form": ["object"]}, "absent": ["receiver", "deadline"],
+  "needed": ["parts", "safe fallback", "instructions", "trial", "upkeep"], "unneeded": ["stands alone", "sources"],
+  "answers": {"events": ["parts", "weather"], "operator": "itself"}},
+ {"id": "meeting", "messages": ["Should we hold the staff meeting on Mondays or on Fridays?", "No, only the night shift."],
+  "truth": {"kind": "ask", "outcome": "decide"}, "absent": ["deadline", "events"], "needed": ["ready to use"], "unneeded": ["parts", "trial", "recipe", "offline"],
+  "answers": {"use": "decide"}}
+]

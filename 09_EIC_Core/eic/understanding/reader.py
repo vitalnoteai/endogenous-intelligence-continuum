@@ -201,8 +201,8 @@ def receiver(sentence, v):
     return None
 
 
-def thing(sentence):
-    """What sort of thing is asked for, from the first noun after the verb: its form and the word."""
+def named(sentence):
+    """The dictionary's sort of the first plain noun after the verb, and the word."""
     for w in re.findall(r"[a-z'-]+", POLITE.sub("", sentence).lower())[1:8]:
         b = base(w)
         if w in ("for", "to", "that", "so", "because", "with"):
@@ -210,7 +210,7 @@ def thing(sentence):
         s = sorts(b, "n") if b and content(w) else {}
         if s and sum(s.values()) > .3:
             top = max(s, key=s.get)
-            return dict(communication=("document", w), cognition=("theory", w)).get(top) if s[top] > .4 * sum(s.values()) else None
+            return (top, w) if s[top] > .4 * sum(s.values()) else None
     return None
 
 
@@ -237,9 +237,9 @@ class Grammar:
         if kind not in ("approve", "inform"):
             out.append(Found("want", main, STATED, "the request itself", main))
         if got and got[0] in ("make", "invent", "improve"):
-            what = thing(main)
-            if what:
-                out.append(Found("form", [what[0]], IMPLIED, "form from the thing named", what[1]))
+            what = named(main)
+            if what and what[0] in ("communication", "cognition"):
+                out.append(Found("form", ["document" if what[0] == "communication" else "theory"], IMPLIED, "form from the thing named", what[1]))
         for rule in DUE:
             m = rule.search(message)
             if m:

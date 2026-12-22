@@ -1,8 +1,8 @@
 """The understanding behind every request: what is said stands, what is guessed is marked, and what is learned moves it."""
+import csv
 from datetime import date
-import json
 from pathlib import Path
-import re
+import sys
 import tempfile
 import unittest
 
@@ -379,6 +379,26 @@ class Working(Case):
         id = self.mind.hear("Make the lamps work by 2026-12-01.")
         with self.assertRaises(Refused):
             self.mind.work(id, self.ledger)
+
+
+class Traced(unittest.TestCase):
+    def test_every_requirement_points_at_code_and_tests_that_exist(self):
+        root = Path(__file__).parents[1]
+        sys.path.insert(0, str(root / "assurance"))
+        from build_understanding_matrix import rows
+        for r in rows():
+            with self.subTest(r["id"]):
+                self.assertEqual(bool(r["code"]), r["state"] != "planned")
+                self.assertTrue(r["test"] or r["state"] != "built")
+                self.assertTrue(r["check"] or r["state"] != "planned")
+                if r["code"]:
+                    path, name = r["code"].split(":")
+                    self.assertRegex((root / path).read_text(encoding="utf-8"), rf"(?m)^\s*(def|class|function|async function) {name.split('.')[-1]}\b|^{name}\b.*=|^[A-Z, ]*\b{name}\b.* = ")
+                if r["test"]:
+                    path, name = r["test"].split("::")
+                    self.assertIn(f"def {name}(", (root / path).read_text(encoding="utf-8"))
+        with (root / "assurance/UNDERSTANDING_MATRIX.csv").open(encoding="utf-8") as f:
+            self.assertEqual(list(csv.DictReader(f)), rows())
 
 
 if __name__ == "__main__":

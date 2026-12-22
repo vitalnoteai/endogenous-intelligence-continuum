@@ -95,6 +95,17 @@ class Experience:
             own.append(dict(note=note, about=content(text), hits=1 + sum(n["hits"] for n in self._get("own needs", []) if n["note"] == note)))
             self._put("own needs", own[-60:])
 
+    def summary(self):
+        """What has been learned with this user, in numbers and words they can judge."""
+        track = self._get("track", {})
+        return dict(requests=len(self._get("requests", [])), readings_right=sum(t[0] for t in track.values()), readings_wrong=sum(t[1] for t in track.values()),
+                    went_wrong=[n["note"] for n in self._get("own needs", [])], dimensions=[d["name"] for d in self.own.value("dimensions") or []])
+
+    def forget(self):
+        """The user takes back everything learned. Permanent settings are theirs and stay."""
+        for name in {c.name for c in self.own.claims()}:
+            self.own.withdraw(name, "forgotten at the user's request")
+
     def factor(self, need):
         """A need weighs more after it was the reason something failed, and less after the user said it was not needed."""
         failed, spared = self._get("needs", {}).get(need, (0, 0))

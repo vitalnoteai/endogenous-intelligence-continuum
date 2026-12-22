@@ -15,6 +15,7 @@ from itertools import product
 import re
 
 from .questions import BY_ID
+from .reader import named
 from .store import UNSURE
 from .words import TOKEN, common, content, base, meaning, near
 
@@ -92,6 +93,8 @@ USUAL = dict(level=dict(new=.25, some=.5, expert=.25), use=dict(act=.35, build=.
              proof=dict(none=.6, sources=.25, tested=.12, repeat=.03), lasts=dict(once=.45, weeks=.25, years=.25, decades=.04, centuries=.01),
              receiver=dict(me=.75, other=.25), language=dict(same=.97, other=.03), access={False: .85, True: .15}, tools={False: .7, True: .3})
 READ = frozenset("answer explain decide predict discover agree".split())      # outcomes that are read, not put to work
+GUESS = "Not known, so EIC plays it safe"
+MAYBE = 0.4                       # that a thing to make is a text, picture or idea, when nothing says what it is
 STILL = .15                       # how much a need of working results counts for one that is only read
 USE = dict(answer=dict(know=.6, act=.2, decide=.2), explain=dict(know=.6, give=.2, act=.2), decide=dict(decide=.8, act=.2), predict=dict(decide=.6, act=.2, know=.2),
            discover=dict(know=.5, publish=.2, build=.2, decide=.1), learn=dict(act=.7, give=.3), agree=dict(act=.7, decide=.3),
@@ -144,17 +147,20 @@ class Rehearsal:
         form = picture.best("form")
         read = wanted.confidence if wanted and isinstance(wanted.value, str) and wanted.value in READ else \
             form.confidence if form and isinstance(form.value, list) and set(map(str, form.value)) <= {"document", "media", "theory"} else 0.0
+        self.open_form = bool(form is None and wanted and isinstance(wanted.value, str) and wanted.value in ("make", "invent", "improve")
+                              and (named(str(picture.value("want") or "")) or ("",))[0] != "artifact")
+        read = MAYBE if self.open_form else read
         self.works = 1 - read * (1 - STILL)                  # how far the result is something that is put to work
         self.dare = dict(enumerate((.4, .7, 1, 1.6, 2.5), 1)).get(picture.value("risk"), 1)      # how much risk the user accepts
 
     def _price(self, need):
         return need.price * self.dare
 
-    def _cost(self, need, known=None):
+    def _cost(self, need, known=None, works=None):
         """What leaving the part out costs on average, with some settings taken as known."""
         spreads = [{(known or {}).get(s): 1.0} if s in (known or {}) else self.chances[s] for s in need.on]
         total = sum(_product(p for _, p in combo) * need.cost(dict(zip(need.on, (v for v, _ in combo)))) for combo in product(*(s.items() for s in spreads)))
-        total *= self.works if need.runs else 1
+        total *= (self.works if works is None else works) if need.runs else 1
         return min(1.0, total * (self.experience.factor(need.id) if self.experience else 1))
 
     def parts(self):
@@ -162,7 +168,7 @@ class Rehearsal:
         found = [(self._cost(n), n) for n in self.needs]
         less = {min((c, n.id) for c, n in found if n.id in pair)[1] for pair in EITHER}
         found = [(c, n) for c, n in found if n.id not in less]
-        return [dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n))
+        return [dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n), known=self._because(n) != GUESS)
                 for c, n in sorted(found, key=lambda x: -x[0]) if c > self._price(n)]
 
     def _because(self, need):
@@ -173,7 +179,11 @@ class Rehearsal:
             e = self.picture.best(id) or (self.picture.best("fits") if id == "tools" else None)
             if e and e.value != UNSURE and e.id in BY_ID and (not s.startswith("event:") or _any(e.value, s[6:])):
                 out.append(f"{BY_ID[e.id].short}: {self.picture.words(e)}")
-        return "; ".join(out) or "Not known, so EIC plays it safe"
+        return "; ".join(out) or GUESS
+
+    def harm(self):
+        """What a mistake is expected to cost beyond the usual, 0 to 1."""
+        return max(0.0, sum(HARM[v] * (p - USUAL["worst"][v]) for v, p in self.chances["worst"].items()))
 
     def worth_asking(self):
         """What knowing each setting would save on average, dearest first. 0 when no answer would change the result."""
@@ -184,6 +194,9 @@ class Rehearsal:
                 then = sum(p * min(self._cost(need, {s: v}), self._price(need)) for v, p in self.chances[s].items())
                 id = "events" if s.startswith("event:") else ASK[s]
                 out[id] = out.get(id, 0) + max(0.0, now - then)
+            if need.runs and self.open_form:
+                then = sum(p * min(self._cost(need, works=w), self._price(need)) for w, p in ((STILL, MAYBE), (1.0, 1 - MAYBE)))
+                out["form"] = out.get("form", 0) + max(0.0, now - then)
         return sorted(((round(x, 3), id) for id, x in out.items() if x > 1e-6), reverse=True)
 
     def run(self, has=None):

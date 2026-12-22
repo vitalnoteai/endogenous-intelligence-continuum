@@ -21,6 +21,7 @@ from . import work
 
 MATTERS = dict(matters=1.0, often=.3, never=99.0)       # how much more an answer has to save than it costs to give
 TROUBLE = dict(choice=.1, scale=.1, date=.1, number=.1, text=.2, many=.35, pick=.35)      # what it costs the user to answer, by kind of question
+STAKES = 8                        # how much readier EIC is to ask when a mistake could do harm
 CLOSE = .5                        # how close a request comes to a forbidden thing before EIC stops and asks
 MOST_ASKED = 2                    # questions about one request that are not about permission or meaning
 BLANK = "it that this them these those one".split()
@@ -220,7 +221,7 @@ class Mind:
         tokens = re.findall(r"[a-z']+", str(picture.value("want") or "").lower())
         if len(tokens) <= 5 and any(t in BLANK for t in tokens) and not picture.entries("about"):
             return ask("about", "Nothing so far says what this refers to.")
-        limit = MATTERS.get(picture.value("asking"), MATTERS["matters"])
+        limit = MATTERS.get(picture.value("asking"), MATTERS["matters"]) / (1 + STAKES * rehearsal.harm())
         answered = picture.case.value("answered") or []
         if len(answered) >= MOST_ASKED and picture.value("asking") != "often":
             return None
