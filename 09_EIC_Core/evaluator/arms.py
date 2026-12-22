@@ -2,7 +2,8 @@
 
 An arm is data. `name`; `maker`, what to build ("module:class"); `constructor` and `pursue`, the arguments, in which "{folder}", "{state}",
 "{snapshot}", "{seed}", "{effort}" and "{seconds}" are filled in; `snapshot`, a file of learned state to start from, or None; `frozen`, whether
-nothing learned may change; and `bcso`: "as it is", "off" or {"scrambled": seed}. A new arm needs no code.
+nothing learned may change; and `bcso`: "as it is", "off" or {"scrambled": seed}, for
+all of BCSO, or a setting for each use as eic/foundation/uses.py takes it, {"search": "off"}. A new arm needs no code.
 """
 from functools import lru_cache
 import hashlib

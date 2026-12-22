@@ -9,7 +9,8 @@ what was seen before a rule is searched for from nothing, and it falls with the 
 from collections import Counter
 from functools import lru_cache
 
-from ..ontology import load
+from .. import ontology
+from . import uses
 
 # relation -> how one step changes the hidden value `s`; @0 is the step that works on it, @1 the one that answers
 RISES = {"BCSOR:023": ("used up a little by each such step", "s + x[@0]"),
@@ -25,9 +26,13 @@ HOLDS = {"BCSOR:111": ("held back by one step until another frees it", "(True if
          "BCSOR:121": ("turned over by each such step", "((not s) if 0 < x[@0] else s)", "False")}
 
 
-@lru_cache(maxsize=4)
 def _known():
-    return proposals(load())
+    return _known_in(uses.graph(uses.PROPOSALS))
+
+
+@lru_cache(maxsize=8)
+def _known_in(graph):
+    return proposals(graph)
 
 
 def proposals(graph):
@@ -67,7 +72,7 @@ def known(graph=None):
 def explained(hidden):
     """What a hidden value a rule keeps means in BCSO's terms, when it is one of these mechanisms; else None."""
     import re
-    for body, start, says, n, relations in _known():
+    for body, start, says, n, relations in _known_in(ontology.load()):         # where a form comes from does not depend on what is switched off
         form = re.escape(body.strip("()").replace(" ", "")).replace("@0", r"\d+").replace("@1", r"\d+")
         if re.fullmatch(form, hidden[0].strip("()").replace(" ", "")) and hidden[1] == start:
             return dict(says=says, relations=[r for pair in relations for r in pair if r], stated_by=n)
