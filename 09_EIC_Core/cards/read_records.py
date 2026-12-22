@@ -58,6 +58,7 @@ def grade(words):
     return "; ".join(dict.fromkeys(found))
 
 
+OPENS = r"(appears|begins|starts|develops|persists|accumulates|increases|decreases|progresses|follows|arises|lasts|changes|varies|fluctuates|grows|falls|rises|recurs|acts|occurs|runs|builds|emerges|evolves)\b"
 PLAIN = {"a", "an", "the", "this", "that", "each", "any", "every", "such", "and", "usually", "often"}
 
 
@@ -66,6 +67,11 @@ def about_class(before, label):
     before = re.sub(r"\[[^\]]*\]|\([^)]*\)", "", before).strip(" -,:").lower()
     if not before or re.fullmatch(r"((it|this|these|they|usually|often|typically|then|and|an? (instance|episode|state|value)|the (state|class|process|response|effect|value|condition)|which|that|can|may|only|also|is|are|be|has|have)\s*)+", before):
         return True
+    if re.match(OPENS, before):                              # "Appears after onset, and persists ...": the subject left out is the class
+        return len(before.split()) <= 25 and not re.search(r"[;:]", before)
+    *_, last = before.split(",")
+    if len(last.split()) <= 6 and re.match(r"\s*(and|but|or|then)\b", last):
+        before = before.split(",")[0]                       # "X does this, and ...": still about X
     head = re.escape(label.lower().split()[-1].rstrip("s"))
     if len(before.split()) > 9 or re.search(r"[,;:=]", before):          # far from its subject, or in another clause
         return False
@@ -80,9 +86,9 @@ def about_class(before, label):
 # ---- rules on sentences: (rule, slot, says, pattern, fields)
 
 RULES = [
-    ("fades", ENDED, "ends by itself", r"\b(spontaneous(ly)? (resol|recover|return|revers|remi)\w*|resolv\w+ (spontaneously|by itself|on its own)|self-limit\w+|wanes?\b|fades?\b|decays?\b(?! rate)|relax(es)? (back|toward)|dissipates?\b)", (1, 4, 11)),
+    ("fades", ENDED, "ends by itself", r"\b(spontaneous(ly)? (resol|recover|return|revers|remi)\w*|resolv\w+ (spontaneously|by itself|on its own)|self-limit\w+|wanes?\b|fades?\b|decays\b|(may|can|will|and|or|they|to) decay\b|relax(es)? (back|toward)|dissipates?\b)", (1, 4, 11)),
     ("permanent", ENDED, "does not end", r"\b((is|are|be|often|usually|essentially) (irreversible|permanent|lifelong)|irreversibly|permanently|lifelong|does not (resolve|recover|reverse)|(irreversible|permanent) (loss|change|cessation|arrest|destruction|conversion))\b", (1, 4, 11)),
-    ("on stopping", ENDED, "reversed by stopping", r"\b((after|on|upon|with) (withdrawal|removal|cessation|discontinuation)|once the [\w\- ]{2,40} (is|are) (removed|withdrawn|stopped)|(ends?|stops?) (when|with|once) [\w\- ]{2,50})", (1, 4, 11)),
+    ("on stopping", ENDED, "reversed by stopping", r"\b((after|on|upon|with) (withdrawal|removal|cessation|discontinuation)|once the [\w\- ]{2,40} (is|are) (removed|withdrawn|stopped)|(ends?|stops?) (when|once) [\w\- ]{2,50})", (1, 4, 11)),
     ("until", ENDED, "goes on until", r"\b(?<!not )(persists?|continues?|lasts?|remains?|stays?|holds?|open|active|valid|active|runs?)\b[^.;,]{0,40}\buntil\b[^.;]+", (1, 4, 11)),
     ("only while", ENDED, "holds only while", r"\b(only (while|as long as|so long as)|(persists?|lasts?|holds?|continues?|remains?)( only)? (while|as long as|for as long as|so long as))\b[^.;]+", (1, 4, 11)),
     ("adds up with time", AMOUNT, "adds up with time", r"\b((accumulat|accru|grow|ris|increas|build)\w* (up )?(with|over) (the )?(\w+ )?(time|duration|interval|minutes|hours|days|weeks|months|years))\b", (1, 4, 11)),
@@ -90,7 +96,7 @@ RULES = [
     ("runs down", AMOUNT, "falls as something goes on", r"\b((shrinks?|falls?|declines?|decreases?|depletes?|is (used up|depleted|spent|consumed)) (with|by|as|over|during) [\w\- ]{2,40})", (1, 4, 11)),
     ("past a limit", CONDITION, "past a limit", r"\b(exceed(s|ed|ing)?|(above|below|beyond|crosses|reaches) (a|an|the|its|some)( \w+)? (threshold|limit|ceiling|floor|capacity|level|point|criterion|margin))\b", (1, 4, 15)),
     ("needs", CONDITION, "comes first", r"\b(requires? (a |an )?(prior|previous|preceding|earlier) [\w\- ]+)", (11,)),
-    ("level", LEVEL, None, r"\b(molecular|cellular|cell|tissue|organ|organism|whole-body|component|subsystem|system|individual|person|patient|team|organi[sz]ation|organi[sz]ational|population|societal|community)([- ](level|scale)\b)", (2, 3, 4, 5, 11)),
+    ("level", LEVEL, None, r"\b(molecular|cellular|cell|tissue|organ|organism|whole-body|component|subsystem|system|individual|person|patient|team|organi[sz]ation|organi[sz]ational|population|societal|community)([- ](level|scale)\b)(?! intervention)", (2, 3, 4, 5, 11)),
 ]
 RULES = [(a, b, c, re.compile(d, re.I), e) for a, b, c, d, e in RULES]
 LEVELS = {"molecular": "molecule", "cellular": "cell", "organisational": "organization", "organizational": "organization", "organisation": "organization", "whole-body": "organism", "person": "individual",
@@ -100,11 +106,12 @@ LEVELS = {"molecular": "molecule", "cellular": "cell", "organisational": "organi
 
 RANGE = re.compile(rf"(?P<a>{NUM})\s*(?P<ua>{LONG})?s?\s*(?:to|-|–|and|or)\s*(?P<b>{NUM})\s*(?P<ub>{LONG}|ms|min|h|s)(?:s|es)?\b|(?P<c>{NUM})\s*(?P<uc>{LONG}|ms|min|h)(?:s|es)?\b"
                    rf"|\b(?P<ud>{LONG})s?\s*(?:to|or|and)\s*(?:\w+ )?(?P<ue>{LONG})s\b|\b(?P<uf>{LONG})s\b", re.I)
-WAYS = [("starts after", r"\b(latency|lag|lags|delay(ed)?|onset|begins?|starts?|starting|appears?|time to (effect|start)|before (the )?(effect|onset|response))\b"),
+WAYS = [("starts after", r"\b(latenc(y|ies)|lag|lags|delay(ed)?|onset|begins?|starts?|starting|appears?|time to (effect|start)|before (the )?(effect|onset|response))\b"),
         ("recovers in", r"\b(recover(s|y|ed)?|restor\w+|offset|returns?|resolv\w+|resolution|revers\w+|wash-?out|resynthes\w+|replenish\w+)\b"),
         ("lasts", r"\b(lasts?|lasting|persist\w*|duration|sustained|remains?|refractory period|holds? for|for up to|outlasts?)\b"),
         ("repeats every", r"\b(every|interval|period(ic|icity)?|cycle|frequency|per)\b"),
         ("falls by half in", r"\b(half-li(fe|ves)|half-time)\b"),
+        ("changes over", r"\b(changes?|var(y|ies)|drifts?|fluctuat\w+|alter)\b"),
         ("develops over", r"\b(develops?|develop(ing|ment)|builds?|time constant|over|evolves?|grows?|accrues?|matur\w+|progress\w*|within|takes?|acts?|time scale)\b")]
 WAYS = [(a, re.compile(b, re.I)) for a, b in WAYS]
 
@@ -177,7 +184,7 @@ def from_links(labels):
 
 def definition(identity):
     """The definition of the release, which the record quotes."""
-    return identity.partition('definition: "')[2].partition('"')[0]
+    return (re.search(r'[Dd]efinition[^\n"]*: "(.+)"\s*(?:\n|$)', identity) or ["", ""])[1]
 
 
 def from_sentences(label, fields):
@@ -188,7 +195,7 @@ def from_sentences(label, fields):
             base = {"field": f, "words": s, "basis": grade(s), "hedged": "yes" if MAYBE.search(s) else ""}
             for rule, slot, says, pattern, where in RULES:
                 m = pattern.search(s) if f in where else None
-                if not m or NO.search(" ".join(s[:m.start()].split()[-6:])) or re.search(r"\b(is not|are not) (this|the|a|an) (class|instance)", s):
+                if not m or NO.search(re.split(r"\bwithout [\w ]+ (?=it\b)", " ".join(s[:m.start()].split()[-6:]))[-1]) or re.search(r"\b(is not|are not) (this|the|a|an) (class|instance)", s):
                     continue
                 own = f == 1 or f == 4 and rule == "past a limit" or about_class(s[:m.start()], label)
                 yield dict(base, slot=slot, says=says or LEVELS.get(m[1].lower(), m[1].lower()), scope="class" if own else "example", holds_for="" if own else s[:m.start()].strip(" -,;:")[:120], rule=rule)
@@ -202,17 +209,101 @@ def from_sentences(label, fields):
                                holds_for="" if own else s[:m.start()].strip(" -,;:")[:120], rule="time in words")
     for bullet in re.findall(r"(?m)^- (.*)$", fields.get(4, "")):
         head = re.split(r"(?<=[.;])\s", bullet)[0]
-        if NO.match(head):
+        if re.match(r"(no|absence of|not (?!all|only|by))\b", head, re.I):
             says = "must not be"
         elif re.match(r"(an? |the |its |all )?(\w+ )?(declared|named|stated|defined|specified|identified|recorded|registered|documented)\b", head, re.I):
             says = "has to be declared"                  # what has to be known about a case, not what makes it happen
-        elif re.search(r"\b(prior|preceding|previous|earlier|initiating|antecedent|already|since then)\b", head, re.I) or re.match(r"(an? |the )?depleted\b", head, re.I):
+        elif re.search(r"\b(?<!without a )(?<!without )(?<!its )(prior(?! (state|selection))|preceding|previous|earlier (?!states)|initiating|antecedent|already|since then)\b", head, re.I) or re.match(r"(an? |the )?depleted\b", head, re.I):
             says = "comes first"
-        elif re.search(r"\b(continued|continuing|repeated|sustained|ongoing|persists?|persistence|persisting|actively|over (an|the|a) (\w+ )?interval|maintained)\b", head, re.I):
+        elif not re.search(r"contribut\w+ to persist", head, re.I) and re.search(r"\b(continued|continuing|repeated|sustained|ongoing|persists?|persistence|persisting|actively|over (an|the|a) (\w+ )?interval|maintained)\b", head, re.I):
             says = "goes on"
         else:
             says = "has to hold"
         yield dict(slot=CONDITION, says=says, field=4, words=head, basis=grade(bullet), scope="class", hedged="yes" if MAYBE.search(head) else "", rule="necessary condition")
+
+
+# ---- equations: how a quantity changes, read by the signs and factors of its terms, whatever its letters stand for
+
+CHANGE = re.compile(r"(?<![\w/])d\[?(?P<x>[^\W\d][\w₀-₉θμτ]*)\]?\s?/\s?dt\s*=\s*")
+
+
+def terms(right):
+    """(sign, factors as text) for each term of a sum, brackets kept whole; None when a bracket is left open."""
+    out, depth, sign, now = [], 0, "+", ""
+    for c in right.replace("−", "-") + "+":
+        depth += (c in "([{") - (c in ")]}")
+        if depth < 0:
+            return None
+        if c in "+-" and depth == 0 and not re.search(r"[·*/^=(]\s*$", now):
+            if now.strip():
+                out.append((sign, now.strip()))
+            sign, now = c, ""
+        else:
+            now += c
+    return out if depth == 0 else None
+
+
+def right_side(text):
+    """The rest of an equation up to where its sentence or clause ends."""
+    depth = 0
+    for i, c in enumerate(text):
+        depth += (c in "([{") - (c in ")]}")
+        if depth == 1 and re.match(r"\[S\d|\[auth", text[i:]) or depth == 1 and text[i - 1:i] == " " and re.match(r"\((the|no|k0|master|[a-z]{4,}) ", text[i:]):
+            return text[:i]
+        if depth == 0 and (c in ",;" or c == "." and not text[i + 1:i + 2].isdigit()) or depth < 0:
+            return text[:i]
+        if depth == 0 and re.match(r"\s(where|with|and|when|once|for|or|so|in|as|from|plus|which|after|until|while|if|is|integrated|give|gives|has|under|once|supports|≤|over)\b", text[i:]):
+            return text[:i]
+    return text
+
+
+def from_equations(label, fields):
+    text = fields.get(15, "")
+    for m in CHANGE.finditer(text):
+        right = right_side(text[m.end():]).rstrip()
+        found = terms(re.sub(r"\((no|zero|k0|at)[^)]*\)", "", right))
+        if not found or re.fullmatch(r"\s*-?\s*[fg]_?\w*\(.*", right):              # "= f(x, u)" says only that something changes it
+            continue
+        x, words = m["x"], text[m.start():m.end() + len(right)]
+        named = re.search(rf"\b{re.escape(label.lower().split()[-1])}\w* (level |state |variable )?{re.escape(x)}\b", text, re.I) or label[0] == x and len(x) == 1
+        base = dict(field=15, words=words, scope="class" if named else "quantity", holds_for=x, basis=grade(text[m.end():].split(".")[0]), rule="equation")
+        ways = {w for sign, t in found for w in what(sign, t, x)}
+        if ways == {"put in"}:
+            yield dict(base, slot=AMOUNT, says="only adds up")
+        for way, slot, says in (("back", ENDED, "ends by itself"), ("taken", ENDED, "taken away by something else"), ("put in", DRIVEN, "put in by something else"), ("itself", DRIVEN, "grows on itself"),
+                                ("full", AMOUNT, "levels off")):
+            if way in ways:
+                yield dict(base, slot=slot, says=says)
+
+
+RATE = re.compile(r"(k|r|b|c|lambda|λ|CL|V|tau|τ|alpha|β|μ|mu|gamma|γ|κ|K)(_?\w*)?$")
+
+
+def what(sign, term, x):
+    """What one term does to the quantity x: "back" towards rest by itself, "taken" by something else, "put in" by something else, grows on "itself",
+    or "full" when the rest of the room limits it. "unclear" when x stands only inside a function whose sign is not given."""
+    term = re.sub(r"\(t\)", "", term)
+    me = rf"(?<!\w){re.escape(x)}(?![\w(])"
+    if term.strip() in ("0", ""):
+        return ["still"]
+    if re.fullmatch(rf"{re.escape(x)}[A-Z]\w*", term.strip()):                      # "pQ", a product written without a sign between
+        return ["unclear"]
+    outside = re.sub(r"[^\W\d][\w*·]*\([^()]*\)", "", term)                    # without the arguments of functions
+    if re.search(rf"\(\s*{me}\s*-", term):                                       # -(x - goal): pulled to a value
+        return ["back" if sign == "-" else "unclear"]
+    pulled = re.search(rf"\(([^()]*)-\s*{me}\s*\)", term)
+    if pulled and sign == "+":                                                    # k (goal - x), or (1 - x): the room that is left
+        return ["full", *(["itself"] if re.search(me, term.replace(pulled[0], "")) else ["put in"])] if pulled[1].strip() == "1" else ["back"]
+    if not re.search(me, outside):
+        return ["unclear"] if re.search(rf"(?<!\w){re.escape(x)}(?!\w)", term) or "-" in term[1:] else ["put in" if sign == "+" else "taken"]
+    if sign == "+":
+        return ["unclear"] if "-" in term else ["itself"]
+    sums = re.search(r"^\(([^()]*\+[^()]*)\)", term)
+    out = []
+    for part in (sums[1].split("+") if sums else [re.sub(me, "", term)]):
+        letters = set(re.findall(r"[^\W\d_][\w]*", re.sub(me, "", part)))
+        out.append("back" if all(RATE.match(w) for w in letters) and "(S" not in part else "taken")
+    return out
 
 
 TESTS = [("aims at", r"\b(target|goal|set ?point)\b"), ("acts below", r"\b(below which|lower (bound|limit)|minimum|floor)\b"), ("acts above", r"\b(above which|upper (bound|limit)|maximum|ceiling|limit|capacity)\b"),
@@ -253,7 +344,7 @@ def rows():
     labels = {k: v[0] for k, v in there.items()}
     found = [r for r in from_links(labels)]
     for id, (label, fields) in there.items():
-        for r in (*from_sentences(label, fields), *from_parameters(fields)):
+        for r in (*from_sentences(label, fields), *from_parameters(fields), *from_equations(label, fields)):
             if r["words"] not in fields[r["field"]]:
                 raise ValueError(f"{id}, field {r['field']}: these words are not in the record: {r['words']}")
             found.append(dict(r, **{"class": id}))
