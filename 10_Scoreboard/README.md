@@ -27,7 +27,7 @@ With the published results for each test this gives Claude Opus 5.6 66.9 and GPT
 - Builders get totals. Which questions failed is not told to them, and these tests stay out of all training and practice.
 - Asking the same questions many times wears them out. A rise on the panel is a sign of progress, not proof.
 
-## The two bars (proposed, not in force until Cody approves them)
+## The two bars (approved by Cody, December 22, 2026)
 
 **Past the frontier**, all of:
 1. EIC sits every test of the index.

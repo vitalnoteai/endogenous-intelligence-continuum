@@ -20255,8 +20255,8 @@
     },
     {
       "path": "10_Scoreboard/README.md",
-      "sha256": "75ca780a9a3674caf08ee33047ac70def62402c060cfeb7df2ea7c5338538b49",
-      "bytes": 3987
+      "sha256": "6c0fba418e42b9305a46a08508d6281b12476b16464f52b36392ed682f90d93a",
+      "bytes": 3975
     },
     {
       "path": "10_Scoreboard/abilities.json",
@@ -20275,8 +20275,8 @@
     },
     {
       "path": "10_Scoreboard/page.html",
-      "sha256": "271f566cc07d69fb38fd071e8a296ab134c7e82b2867931c39e365ec5adc357b",
-      "bytes": 9547
+      "sha256": "272bed7feefcf0f155fa7a9991a78493b4db39590a2a5a41ec68f07ab7054fe1",
+      "bytes": 9543
     },
     {
       "path": "10_Scoreboard/results.jsonl",
