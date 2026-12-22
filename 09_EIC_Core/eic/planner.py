@@ -23,7 +23,6 @@ from . import permissions, reserve
 from .act import RANGE_Z, label
 from .compiler import NONE
 from .contracts import Plan, Reading
-from .problem_finder import WINDOWS
 from .reasoner import INFORMS
 
 ROOM = 12          # rivals played out at effort 1: each adds a forecast for every pair of moves
@@ -67,8 +66,7 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
     # Too slight a gap for an act, unless the Reasoner commits to a cause. That nothing is wrong is no cause.
     shown = problem.present is not None or settled and own.rivals[0].cause != NONE
     acts_ok = shown and not game.unplayed_lead
-    asked = _just_answered(brief, readings) if slight and not shown else []
-    options = [m for m in game.moves if (acts_ok if m[0] == "act" else (m[1], m[2]) not in asked)]
+    options = [m for m in game.moves if m[0] != "act" or acts_ok]
     if quiet or settled and not shown and not game.disagree:       # nothing is wrong, so the only question is whether a course already begun has a next step
         return courses and _on_course(game, courses, _key(WAITING_MOVE), None) or \
             _hold("Nothing is wrong beyond normal noise. " + ("The course goes on as planned." if quiet else "Keep watching."))
@@ -78,9 +76,8 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
         options = [m for m in options if m[0] != "act" or m[1] not in plans.staged and plans.again(_key(m), readings)
                    and plans.grounds(_key(m)) == dict(P007=reserve.TRUE, P018=reserve.TRUE)]
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
-    if slight and not shown and not asked and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
-        # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer. Once one
-        # has been made, a further one has to be worth more than going on watching.
+    if slight and not shown and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
+        # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
         scores = {m: s for m, s in scores.items() if m[0] != "wait" and s.bits >= INFORMS}
     if other and own:      # an unproven answer may raise a doubt but not carry an action
         still = game.score(_key(WAITING_MOVE), game.own)
@@ -102,13 +99,6 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
     pick = min(close, key=lambda m: (game.permanent(m), round(game.alone(m) / game.small), -round(scores[m].bits, 2), game.cost(m), str(m)))
     plan = game.plan(pick, scores[pick], _why(game, pick, scores))
     return (_on_course(game, courses, pick, plan) or plan) if courses and acts_ok else plan
-
-
-def _just_answered(brief, readings):
-    """Looks answered while the gap still rests on the same readings. Asking one again is then not news: a gap that is real
-    grows past "slight" and opens every move, and one that is not would be looked at for as long as it lasts."""
-    return [(x["move"], dict(x.get("arguments") or {})) for r in readings if r.tick > readings[-1].tick - WINDOWS[-1]
-            for x in r.results if brief["moves"].get(x["move"], {}).get("kind") == "test"]
 
 
 def _on_course(game, courses, pick, plan):

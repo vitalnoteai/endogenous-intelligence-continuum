@@ -125,9 +125,3 @@ def deadline(given, zone=None):
     found = sorted({when.replace(tzinfo=there, fold=f).astimezone(timezone.utc) for f in (0, 1)})
     real = found[0].astimezone(there).replace(tzinfo=None) == when
     return Deadline(given, zone, tuple(found), "" if len(found) == 1 else "comes twice that day" if real else "is skipped that day")
-
-
-def about(when, error):
-    """(earliest, latest) of a moment whose clock may be off by `error` seconds either way."""
-    when, off = instant(when), timedelta(seconds=float(error))
-    return when - off, when + off

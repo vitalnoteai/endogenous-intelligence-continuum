@@ -14,7 +14,7 @@ import hashlib
 import json
 import math
 
-from .elapsed import Unmeasured, about, exact, instant
+from .elapsed import Unmeasured, exact, instant
 from .record import Stale
 
 GOOD, SUSPECT, BAD, MISSING = "good", "suspect", "bad", "missing"
