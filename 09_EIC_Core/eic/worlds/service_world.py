@@ -42,15 +42,17 @@ REPAIR = dict(leak="restart_connections", stuck="recycle_workers", evict="rebuil
 class ServiceWorld(World):
     name = "service"
     tick_seconds = 0.5
-    signals = ("response_ms_p50", "response_ms_p95", "lost_per_s", "served_per_s", "workers_in_use")
-    noise = dict(response_ms_p50=0.05, response_ms_p95=0.05, lost_per_s=0.05, served_per_s=0.05, workers_in_use=0.05)
+    # What the service's own defence holds steady is the wait for a worker. Response time is left out: every fault but
+    # one changes the work itself, so it moves before anything is spent and fits no single role.
+    signals = ("wait_ms", "lost_per_s", "served_per_s", "workers_in_use", "memory_mb")
+    noise = dict.fromkeys(signals, 0.05)
     dropout = 0.05
     moves = dict(
         inspect_connections=Move("test", 2, 1.0, True), inspect_workers=Move("test", 2, 1.0, True),
         inspect_cache=Move("test", 2, 1.0, True), inspect_dependency=Move("test", 2, 1.0, True),
         **{repair: Move("act", 1, 2.0, True) for repair in REPAIR.values()})
-    roles = dict(response_ms_p50="BCSO:0027", response_ms_p95="BCSO:0027", lost_per_s="BCSO:0026",
-                 served_per_s="BCSO:0025", workers_in_use="BCSO:0042")
+    roles = dict(wait_ms="BCSO:0027", lost_per_s="BCSO:0026", served_per_s="BCSO:0025", workers_in_use="BCSO:0042",
+                 memory_mb=None)
 
     def __init__(self, *, seed, ticks=48, cause=None):
         super().__init__(seed=seed, ticks=ticks)
@@ -163,6 +165,7 @@ class ServiceWorld(World):
         self._asked_at = then                  # cache readings cover the last whole tick
         times = sorted(t * 1000 for t, _ in done)
         finished = now["finished"] - then["finished"]
+        started = now["started"] - then["started"]
         hold = (now["held_s"] - then["held_s"]) / finished if finished else None
         demand = self._rate * hold if hold is not None else None
         capacity = rules.capacity(pool_supports=now["workers"] + now["credit"] / WINDOW_S - now["stuck"],
@@ -174,7 +177,9 @@ class ServiceWorld(World):
                     response_ms_p95=times[int(0.95 * (len(times) - 1))] if times else None,
                     lost_per_s=sum(o == "lost" for _, o in done) * per_s,
                     served_per_s=sum(o != "lost" for _, o in done) * per_s,
-                    workers_in_use=now["busy"] + now["stuck"],
+                    workers_in_use=(now["busy_s"] - then["busy_s"]) / (now["clock"] - then["clock"]),
+                    wait_ms=1000 * (now["waited_s"] - then["waited_s"]) / started if started else None,
+                    memory_mb=now["memory_mb"],
                     pool=now["credit"], pool_error=now["credit"] - expected, capacity=capacity, demand=demand,
                     reserve=rules.reserve(capacity=capacity, demand=demand), stuck=now["stuck"],
                     free_connections=now["free_connections"], harm=harm, permanent=now["lost"] * HARM["lost"])

@@ -20,6 +20,7 @@ import argparse
 import asyncio
 from collections import deque
 import json
+import os
 import random
 import time
 
@@ -50,7 +51,7 @@ class Service:
         self.open_connections()
         self.leak = self.evict = self.sticking = False
         self.paused_until = 0.0
-        self.count = dict(served=0, lost=0, credit_used=0.0, credit_refilled=0.0, hits=0, lookups=0,
+        self.count = dict(served=0, lost=0, busy_s=0.0, waited_s=0.0, started=0, credit_used=0.0, credit_refilled=0.0, hits=0, lookups=0,
                           finished=0, held_s=0.0)
 
     def open_connections(self):
@@ -73,6 +74,7 @@ class Service:
             refilled = 0.0 if self.burst else min(self.args.credit - self.credit, self.args.refill * step)
             self.credit += refilled - used
             self.count["credit_used"] += used
+            self.count["busy_s"] += (self.busy + self.stuck) * step
             self.count["credit_refilled"] += refilled
             if self.credit <= 1e-9:
                 self.burst = 0
@@ -95,11 +97,13 @@ class Service:
         if len(self.queue) >= QUEUE_LIMIT:
             self.count["lost"] += 1
             return 503, {}
-        turn = asyncio.get_running_loop().create_future()
+        asked, turn = time.monotonic(), asyncio.get_running_loop().create_future()
         self.queue.append(turn)
         self.wake()
         await turn
         started = time.monotonic()
+        self.count["started"] += 1
+        self.count["waited_s"] += started - asked
         try:
             pause = self.paused_until - time.monotonic()
             if pause > 0:
@@ -176,7 +180,8 @@ class Service:
         if path == "/work":
             return await self.work(query["id"])
         if path == "/state":
-            return 200, dict(self.count, credit=self.credit, burst=self.burst, busy=self.busy, stuck=self.stuck,
+            pages = int(open("/proc/self/statm", encoding="ascii").read().split()[1])
+            return 200, dict(self.count, clock=time.monotonic(), memory_mb=pages * os.sysconf("SC_PAGE_SIZE") / 1e6, credit=self.credit, burst=self.burst, busy=self.busy, stuck=self.stuck,
                              queue=len(self.queue), free_connections=len(self.pool), workers=self.workers)
         if path == "/repair":
             return self.repair(query["name"])

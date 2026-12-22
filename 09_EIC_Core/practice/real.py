@@ -5,7 +5,6 @@
 Arms: nothing, eic, scrambled, swapped, reworded. The person is a script that says yes to surgery only after a
 test has shown bleeding inside, and yes to anything else asked for.
 """
-from functools import partial
 import pickle, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -33,7 +32,7 @@ def ontology(arm, world, seed):
                 swapped=lambda: known.swapped(filter(None, world.roles.values()), seed)).get(arm, lambda: known)()
 
 
-def build(name, arm, seed, folder, approver, brief):
+def build(approver, brief, name, arm, seed, folder):
     """Runs inside EIC's own process, before the case opens, so practice is studied by then."""
     taught = tuple(pickle.loads(p.read_bytes()) for p in sorted(Path(folder).glob("*.pickle")))
     known = ontology(arm, world(name, seed=0), seed)
@@ -57,14 +56,15 @@ def one(job):
     if arm == "nothing":
         harm, record, asked = cases.run(w, seed=seed)[1], None, []
     elif name == "service":
-        readings, harm, record = remote.run(w, seed=seed, build=partial(build, name, arm, seed, folder), approver=lambda plan: True)
+        readings, harm, record = remote.run(w, seed=seed, build="real:build", args=(name, arm, seed, folder),
+                                            path=[Path(__file__).parent], approver=lambda plan: True)
         asked = [(r.tick, r.asked["move"], r.asked["status"]) for r in readings if r.asked]
     else:
         held = []
 
         def step(port):
             if not held:
-                held.append(build(name, arm, seed, folder, person(port), port.brief()))
+                held.append(build(person(port), port.brief(), name, arm, seed, folder))
             held[0](port)
         episode, harm = cases.run(w, seed=seed, controller=step)
         record = held[0].record()

@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from eic.cases import run
 
-TRY = 0.12          # chance per free tick of trying some move
+TEST, ACT = 0.35, 0.08      # chance per free tick of a test, and of some act
 
 
 def world(name, **options):
@@ -46,8 +46,8 @@ def gather(job):
         if right and now.tick >= right and key["repair"] and not key["repaired_at"] and not given:
             options = w.moves[key["repair"]].options
             given.append(port.request(key["repair"], {k: key["cause"] for k in options}, approved=True))
-        elif rng.random() < TRY:
-            move = rng.choice(list(w.moves))
+        elif (draw := rng.random()) < TEST + ACT:
+            move = rng.choice([m for m, about in w.moves.items() if about.kind == ("test" if draw < TEST else "act")])
             port.request(move, {k: rng.choice(v) for k, v in w.moves[move].options.items()}, approved=True)
     given = []
     try:

@@ -75,6 +75,8 @@ def begin(plan, port, stake, approver, safe=None):
         action.status = "started"
         action.note("waiting", tick)
         return action
+    if hasattr(port, "seal"):                 # under a judge, the judge holds the seal too
+        port.seal(action.sealed)
     status = port.request(plan.move, dict(plan.arguments), approved=approved is True)
     if status != "started":
         return stop(status, f"{plan.move} did not start: {status}")

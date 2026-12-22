@@ -57,7 +57,7 @@ def choose(answers, models, brief, stake, problem, readings, settings):
 
     acts_ok = problem.present is not None and not game.unplayed_lead
     options = [m for m in game.moves if m[0] != "act" or acts_ok]
-    scores = {m: s for m in map(_key, options) if (s := game.score(m, game.view)) is not None}
+    scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
     if other and own:      # an unproven answer may raise a doubt but not carry an action
         still = game.score(_key(WAITING_MOVE), game.own)
         for m in [m for m in scores if m[0] == "act"]:
@@ -382,6 +382,16 @@ class _Game:
         delay, regret = informed - floor, max(0.0, loss - informed)
         return _Score(floor + self.settings.pace * delay + self.settings.caution * regret, loss, regret,
                       self._bits(after, chance, weights))
+
+    def helps(self, m):
+        """An act must be expected to do better by itself than leaving things alone, its price included. Otherwise
+        its only use would be to rule it out, which is how a repair that has already been done gets done again."""
+        if m[0] != "act":
+            return True
+        rows, idle = self._table(m), self._table(_key(WAITING_MOVE))
+        if rows is None or idle is None:
+            return rows is not None
+        return float(self.view @ np.array([a[1] - b[1] for a, b in zip(rows, idle)])) < 0
 
     def _bits(self, after, chance, weights):
         """Expected drop in doubt, in bits: between the two answers if they disagree, else among all rivals."""

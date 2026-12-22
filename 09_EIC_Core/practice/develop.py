@@ -14,7 +14,7 @@ from eic.controller import Controller
 from eic.ontology import load
 from synthetic import SyntheticWorld
 
-ARMS = ("nothing", "eic", "scrambled", "swapped", "reworded")
+ARMS = ("nothing", "eic")
 STAKE = Stake("BCSO:0025", "the output must not fail", permissions=dict(
     look_ab="free", look_cd="free", look_deep="free", support="free", mend="free", rebuild="ask"))
 
