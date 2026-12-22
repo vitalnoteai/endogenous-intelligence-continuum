@@ -76,7 +76,7 @@ def test_a_person_can_go_on_after_a_limit_but_only_past_it_by_changing_it(taught
         if now == 25:
             assert eic.safe.stopped                       # the same limit, still crossed
             assert eic.go_on(lambda text: True, stake=wide)
-    eic, port = play(taught, tight, before=person, cause="beta")
+    eic, port = play(taught, tight, before=person, cause="alpha")
     assert [h["event"] for h in eic.safe.history] == ["stopped", "resumed"] * 2 + ["stopped"]
     assert [h["tick"] for h in eic.safe.history if h["event"] == "stopped"][::2] == [21, 51]
     assert any(r.asked for r in port.readings if r.tick > 25) and len(port.handovers) == 3
