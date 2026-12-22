@@ -25,6 +25,7 @@ A fault inside a mechanism (any exception) is not hidden: it is recorded and a p
 """
 from copy import deepcopy
 from dataclasses import dataclass
+from functools import partial
 import math
 
 from . import act, compiler, grounder, pathway, picture, planner, problem_finder, reasoner
@@ -80,10 +81,11 @@ class Controller:
         if not known:
             return
         case, notes, steps = max(known, key=looks), {k: deepcopy(getattr(self, k)) for k in NOTES}, self.steps
-        asks, self.llm_left, self._seen = self.llm_left, 0, True
+        asks, self.llm_left, self._seen, limits = self.llm_left, 0, True, self.regulator
+        self.regulator = limits.copy()                 # what is only imagined may not count against the real limits
         for end in (case.key["onset"] + 4, len(case.readings) - 1):
             self._think(case.readings[:end], case.brief)
-        self.steps, self.llm_left = steps, asks
+        self.steps, self.llm_left, self.regulator = steps, asks, limits
         for k, v in notes.items():
             setattr(self, k, v)
 
@@ -128,9 +130,14 @@ class Controller:
     def _turn(self, port):
         self._recheck(port)
         now = port.readings[-1]
-        if self.safe.stopped or _busy(now) or now.tick >= port.brief()["ticks"]:
+        if self.safe.stopped or now.tick >= port.brief()["ticks"]:
             return
         try:
+            if stop := self._regulate(port.brief(), tuple(port.readings)).stop:      # also while a move is under way
+                self.safe.stop(stop, stake=self.stake, readings=port.readings)
+                return
+            if _busy(now):
+                return
             plan = self._prepared(port) or self._think(tuple(port.readings), port.brief())
         except Exception as error:
             self._record(port.readings[-1].tick, "controller", (), f"{type(error).__name__}: {error}")
@@ -178,7 +185,8 @@ class Controller:
             Reading(now + t, {s: v[now + t - planned.tick - 1][1] for s, v in seen.items()}, (done,) if t == ticks else (), t < ticks)
             for t in range(1, ticks + 1))
         steps, notes = self.steps, {k: deepcopy(getattr(self, k)) for k in NOTES}
-        self.steps = []
+        self.steps, limits = [], self.regulator
+        self.regulator = limits.copy()                 # what is only imagined may not count against the real limits
         try:
             follow = self._think(imagined, brief)
             if follow and follow.kind != "wait" and not self.settings.stop:
@@ -188,7 +196,7 @@ class Controller:
         except Exception as error:                     # the real thought that follows meets the same fault, and stops EIC
             steps.append(Step(now, "controller", (), f"thinking ahead: {type(error).__name__}: {error}"))
         finally:
-            self.steps = steps
+            self.steps, self.regulator = steps, limits
             for k, v in notes.items():
                 setattr(self, k, v)
 
@@ -242,8 +250,9 @@ class Controller:
             self.llm_left -= 1
             self._llm = self._part(tick, "llm_partner", self.ask_llm, brief, stake, readings)
         answers = tuple(a for a in (answer, self._llm) if a)
-        courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free"),) if self.pathways else ()
-        plan = self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings, *courses)
+        # How courses are worked out is a way of planning, not something handed over, so the record keeps only the forms.
+        courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free")) if self.pathways else None
+        plan = self._part(tick, "planner", partial(planner.choose, courses=courses), answers, models, brief, stake, problem, readings, settings)
         known = compiler.learned(self.ontology, brief, self.practice)
         staged = {*known.undoes, *known.undoes.values(), *known.secures}       # a step of a course is no way to try out a role
         if plan.kind == "wait" and not plan.needs_person and grounding.push and problem.present and grounding.push["move"] not in staged:
