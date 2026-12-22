@@ -13,6 +13,7 @@ import subprocess
 import time
 
 from . import EIC
+from .evaluate import evaluate
 from .growth import wider
 from .recheck import recheck
 from .systems import NOBODY, Unfit, dump, load
@@ -72,7 +73,9 @@ def main():
             if r["met"]:
                 design = eic.record.open(path.stem).value("design")
                 row |= dict(changes=design["changes"], given_up=design["given_up"], kept=design.get("kept"),
-                            check=judge(d, design))
+                            check=evaluate(d, r, design["system"], Path(a.out).with_suffix(".ledger.jsonl")))
+            else:
+                evaluate(d, r, None, Path(a.out).with_suffix(".ledger.jsonl"))
         except Unfit as e:
             row |= dict(met=False, why=f"description refused: {e}")
         except Exception as e:                      # a crash is a result too, and the next problem still gets its turn
