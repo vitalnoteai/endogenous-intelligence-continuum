@@ -81,18 +81,19 @@ class Numeric:
         """watch: (entity, field) of the signal that tells how a move did. uses: move -> ((resource, amount), ...)."""
         self.controller, self.log, self.signals, self.origin, self.brief = controller, log, signals, origin, brief
         self.same, self.moves, self.watch, self.uses, self.version = tuple(same), moves, watch, dict(uses), version
-        self.models, self.odds, self.seen, self.changes = (), (), (), {}
+        self.models, self.odds, self.seen, self.changes, self.stopped = (), (), (), {}, ""
 
     def propose(self, revision, at):
         every = self.brief["tick_seconds"]
-        self.models, self.odds, self.changes = (), (), {}
+        self.models, self.odds, self.changes, self.stopped = (), (), {}, ""
         self.seen = readings(self.log, self.signals, self.origin, every, at, self.moves)
         idle = nothing(self.log.case.id, revision, (instant(at) + timedelta(seconds=every)).isoformat())
         if not self.seen or self.seen[-1].tick >= self.brief["ticks"] or self.seen[-1].busy or self.seen[-1].asked:
             return [idle]
         plan, handoffs, self.changes = self.controller.propose(self.seen, self.brief)
         if self.changes.get("settings", self.controller.settings).stop:
-            raise RuntimeError(self.changes["settings"].stop)              # past a hard limit it has no more say
+            self.stopped = self.changes["settings"].stop                   # past a hard limit nobody acts, whoever proposes it
+            raise RuntimeError(self.stopped)
         planned = next((s for s in reversed(handoffs) if s.part == "planner"), None)
         if plan is None or planned is None:
             return [idle]
@@ -140,11 +141,16 @@ class Numeric:
         return tuple(out)
 
     def rivals(self):
-        return [Rival(self.name, m.cause, float(o), lambda p, m=m: self._judge(m, p)) for m, o in zip(self.models, self.odds)]
+        """Its accounts of what is wrong. When it has none, the person's limits still speak through it."""
+        return [Rival(self.name, m.cause, float(o), lambda p, m=m: self._judge(m, p)) for m, o in zip(self.models, self.odds)] or \
+            [Rival(self.name, "the limits", 1.0, lambda p: self._judge(None, p))]
 
     def _judge(self, model, p):
         """What this account expects of any course, whoever proposed it."""
-        acts, begun, now, left = [], instant(self.origin), self.seen[-1].tick, self.brief["ticks"] - self.seen[-1].tick
+        if p.steps and self.stopped:
+            return Judged(veto=self.stopped)
+        now = self.seen[-1].tick if self.seen else 0
+        acts, begun, left = [], instant(self.origin), self.brief["ticks"] - now
         for s in p.steps:
             same = next((x for x in self.same if x.fits(s)), None)
             if same is None:
@@ -157,6 +163,8 @@ class Numeric:
             end = tick + max(1, self.brief["moves"][move]["ticks"])
             if end <= now + left:
                 acts.append((end, dict(move=move, arguments=arguments)))
+        if model is None:
+            return Judged()
         run = model.course((tuple(acts),), left)[0]
         return Judged(min(1.0, max(0.0, float((1 - run.parts[pathway.FUNCTION])[:, 1:].mean()))))
 

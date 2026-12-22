@@ -122,6 +122,12 @@ def nothing(case, revision, expires):
     return Proposal(case, revision, "none", (), {}, {}, "look again", expires, 0.0, "do nothing")
 
 
+def restored(plain):
+    """A Proposal read back from the record, where it was kept as plain data."""
+    steps = tuple(Step(**{**s, "needs": tuple(Need(**n) for n in s["needs"]), "uses": tuple(map(tuple, s["uses"]))}) for s in plain["steps"])
+    return Proposal(**{**plain, "steps": steps})
+
+
 def barred(p, rules, log, revision, at, reserved=()):
     """Every reason why this course may not be taken. What is not known counts against it. `reserved`: (resource, from,
     until, amount) already given to something else."""

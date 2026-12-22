@@ -136,7 +136,7 @@ class Log:
             other = twin or next((x for _, x in held if (x.source, x.sequence) == (e.source, e.sequence)), None)
             before = {p: self._line(p) for p in self._touched(e)}
             if other:                                     # one name for two different things: neither can be believed
-                before[other.place] = self._line(other.place)
+                before |= {p: self._line(p) for p in self._touched(other)}
                 self.case.learn(f"disputed:{e.source}:{e.sequence}:{len(self._disputes())}", asdict(e), "measured", e.source)
                 sort = DISPUTED
             else:
@@ -193,11 +193,13 @@ class Log:
         heard = lambda i, e: known_by is None or (i <= known_by if type(known_by) is int else instant(e.received_utc) <= instant(known_by))
         mine = [e for i, e in self.events() if heard(i, e)]
         disputes = [d for i, d in self._disputes() if heard(i, d)]
-        clocks = [e for e in mine if e.field == CLOCK and e.quality == GOOD]
-        doubted = {(d.source, d.sequence) for d in disputes}
+        doubted = {(d.source, d.sequence) for d in disputes}, {(d.source, d.event_id) for d in disputes}
+        unsure = lambda e: (e.source, e.sequence) in doubted[0] or (e.source, e.event_id) in doubted[1]
+        clocks = [replace(e, quality=SUSPECT) if unsure(e) else e for e in mine if e.field == CLOCK and e.quality == GOOD]
         latest = {}
         for e in (e for e in mine if e.place == place):
-            if (e.source, e.sequence) in doubted or any((d.source, d.event_id) == (e.source, e.event_id) for d in disputes):
+            word = self._word(e, clocks)
+            if unsure(e) or word and word.quality != GOOD:      # when it happened is as doubtful as the word on its clock
                 e = replace(e, quality=SUSPECT)
             if instant(e.event_time_utc) > instant(e.received_utc) + timedelta(seconds=e.clock_error) and e.field != CLOCK and \
                     self._offset(e, clocks) is None:
@@ -208,14 +210,16 @@ class Log:
         return sorted(((instant(e.event_time_utc) - timedelta(seconds=self._offset(e, clocks) or 0), e) for e in latest.values()),
                       key=lambda x: (x[0], x[1].source, x[1].sequence))
 
-    def _offset(self, e, clocks):
-        """Seconds this source's clock was ahead then, by the latest word on it, or None if nobody said."""
+    def _word(self, e, clocks):
+        """The latest word on this source's clock as it was then, or None."""
         said = [c for c in clocks if c.entity == e.source and instant(c.valid_interval[0]) <= instant(e.event_time_utc)
                 and (c.valid_interval[1] is None or instant(e.event_time_utc) <= instant(c.valid_interval[1]))]
-        if not said:
-            return None
-        last = max(said, key=lambda c: (c.received_utc, c.sequence))
-        return float(exact(last.value) * self.units[last.unit][1]) if last.unit in SECONDS else None
+        return max(said, key=lambda c: (c.received_utc, c.sequence), default=None)
+
+    def _offset(self, e, clocks):
+        """Seconds this source's clock was ahead then, or None if nobody said so soundly."""
+        last = self._word(e, clocks)
+        return float(exact(last.value) * self.units[last.unit][1]) if last and last.quality == GOOD and last.unit in SECONDS else None
 
     def base(self, e):
         """(value, unit) in the base unit. A unit nobody declared stays as it is and compares with nothing else."""

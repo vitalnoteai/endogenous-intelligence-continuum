@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 import json
 
 from .duties import Duties
-from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Outside, Wish
+from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Outside, Wish, agrees
 from .elapsed import instant
-from .proposals import Choice, choose, crowded
+from .proposals import Choice, barred, choose, restored
 from .rules import holds, open_parts
 
 TABLES = """
@@ -68,9 +68,12 @@ class Coordinator:
         for engine in self.engines:
             try:
                 proposals += engine.propose(rev, at)
-                rivals += engine.rivals()
             except Exception as e:                      # one that fails has no say, and that is on record
                 silent[engine.name] = f"{type(e).__name__}: {e}"
+            try:
+                rivals += engine.rivals()               # asked even then: what it knows to be ruled out stays ruled out
+            except Exception as e:
+                silent.setdefault(engine.name, f"{type(e).__name__}: {e}")
         if self.case.rev != rev:
             return None, Choice(None, {"any": ["the case changed while it was being thought about"]}, {}, ())
         choice = choose(proposals, rivals, self.rules, self.log, rev, at, self._reserved())
@@ -161,8 +164,9 @@ class Coordinator:
         made = self.outside.row(key)
         if made and made["phase"] != READY:
             return "this very action was sent before"
-        uses = [(n, now, now + timedelta(seconds=float(step["lasts"][1])), a) for n, a in step["uses"]]
-        return "; ".join(crowded(uses, self.rules.capacity, self._reserved())) or None
+        # Time alone can undo a choice: a reading gets too old, a deadline comes too near. So the whole course is judged again.
+        course = restored(self.case.value(f"choice:{row['id']}")["chosen"])
+        return "; ".join(barred(course, self.rules, self.log, course.revision, now, self._reserved())) or None
 
     @staticmethod
     def _wish(step):
@@ -212,26 +216,45 @@ class Coordinator:
     # ---- what came of it
 
     def follow_up(self):
-        """Look at every outcome that is due. Runs for a paused or stopped case as well: {effect: Found}."""
+        """Look at every outcome that is due. Runs for a paused or stopped case as well: {effect: Found}.
+
+        One that was settled is looked at again if a later reading took away or changed what it was settled on."""
         out = {}
+        for d in self.duties.met(self.case):
+            with self.case.record.together():
+                found = self.duties.again(d["id"], self.log)
+                if found is None:
+                    continue
+                if made := self.outside.row(d["operation"]) if d["operation"] else None:
+                    self.db.execute("UPDATE effects SET outcome=NULL WHERE key=?", (made["key"],))
+                    self.case.withdraw(f"outcome:{made['key']}", "what it was read from has changed")
+                    if found.met:
+                        self._review(made, found, d)
+            out[d["id"]] = found
         for d in self.duties.open(self.case, self.now()):
             if not self.duties.lease(d["id"], self.who, 60):
                 continue
             made = self.outside.row(d["operation"]) if d["operation"] else None
-            found = self.duties.check(d["id"], self.log, self.who, self.now())
-            if found.met and made:
-                self._review(made, found)
+            with self.case.record.together():            # settled and reviewed at once, so a crash cannot part the two
+                found = self.duties.check(d["id"], self.log, self.who, self.now())
+                if found.met and made:
+                    self._review(made, found, d)
             out[d["id"]] = found
         return out
 
-    def _review(self, made, found):
+    def _review(self, made, found, duty):
         """The reading set beside the forecast that was saved before anything was sent. Only a reading comes this far."""
         expected, value = json.loads(made["forecast"]), found.value
         ranged = isinstance(expected, list) and len(expected) == 2 and isinstance(value, (int, float)) and not isinstance(value, bool)
-        fits = expected[0] <= value <= expected[1] if ranged else value == expected
+        fits, unseen = (expected[0] <= value <= expected[1], []) if ranged else agrees(
+            expected, {f"{duty['entity']}.{duty['field']}": value} if isinstance(expected, dict) and set(expected) == {"may_be"} else value)
+        early = self.outside.clock() < made["due"]
         with self.case.record.together():
             self.db.execute("UPDATE effects SET outcome=? WHERE key=?", (json.dumps(value), made["key"]))
             self.case.learn(f"outcome:{made['key']}", value, "measured", found.source, [f"event:{found.source}:{found.event}"])
-            facts = dict(nonresponse=not fits, outside_window=False, implementation_failure=made["phase"] != DONE)
-            self.case.learn(f"review:{made['key']}", dict(expected=expected, found=value, as_expected=fits, reopen=holds("P017", facts)),
+            # Whether it was carried out at all may still be unclear, and that is no failure yet.
+            facts = dict(nonresponse=None if fits is None else not fits and not early, outside_window=False, adverse_response=False,
+                         paradoxical_response=False, implementation_failure=False if made["phase"] == DONE else None, material_evidence=False)
+            self.case.learn(f"review:{made['key']}", dict(expected=expected, found=value, as_expected=fits, not_seen=unseen, early=early,
+                                                             reopen=holds("P017", facts)),
                             "inferred", "EIC", [f"outcome:{made['key']}"])

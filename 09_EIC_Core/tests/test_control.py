@@ -310,6 +310,100 @@ class Afterwards(Base):
         self.assertTrue(self.case.value(f"review:{self.world.did[0][0]}")["as_expected"])
 
 
+class Later(Base):
+    """What was right when it was chosen or settled, and is not any more."""
+
+    def sent(self):
+        self.one.send(self.one.consider()[0])
+        return self.world.did[0][0]
+
+    def test_a_reading_that_got_too_old_or_a_deadline_too_near_stops_a_choice(self):
+        short = (at(0).isoformat(), at(5).isoformat())
+        for needs, rules, why in (((Need("x", "level", low=1),), Rules(), "not known"), ((), Rules(deadline=deadline(at(10).isoformat())), "too late")):
+            with self.subTest(why):
+                self.setUp()
+                self.rules, self.ways[0].steps = rules, [[step(needs=needs)]]
+                self.start()
+                self.log.take(said(1, 0, 3, valid_interval=short))
+                id, choice = self.one.consider()
+                self.assertTrue(choice.chosen.steps)
+                self.time += 30                                      # nothing new was heard, so the case is the same
+                found = self.one.send(id)
+                self.assertEqual((found.state, self.world.calls), (CANCELLED, 0))
+                self.assertIn(why, found.why)
+
+    def test_a_silence_after_a_contradiction_does_not_settle_it(self):
+        key = self.sent()
+        for one in (said(1, 4, 5), said(1, 4, 9, source="b"), said(2, 6, None)):
+            self.log.take(one)
+        self.time += 70
+        found = self.one.follow_up()[key]
+        self.assertEqual((found.met, self.outside.row(key)["outcome"]), (False, None))
+        self.assertIn("contradict", found.why)
+
+    def test_a_later_correction_changes_the_outcome_and_a_contradiction_takes_it_away(self):
+        key = self.sent()
+        self.log.take(said(1, 4, 5))
+        self.time += 70
+        self.assertTrue(self.one.follow_up()[key].met)
+        rev = self.case.rev
+        self.assertEqual((self.one.follow_up(), self.case.rev), ({}, rev))      # nothing new, nothing done
+        self.log.take(said(2, 4, 99, received_utc=at(70).isoformat()))
+        self.one.follow_up()
+        review = self.case.value(f"review:{key}")
+        self.assertEqual((review["found"], review["as_expected"], self.outside.row(key)["outcome"]), (99, False, "99"))
+        self.log.take(said(1, 4, 5, source="b", received_utc=at(70).isoformat()))
+        self.start()
+        self.assertFalse(self.one.follow_up()[key].met)
+        self.assertEqual((self.outside.row(key)["outcome"], self.case.claims(f"outcome:{key}"), len(self.one.duties.open())), (None, [], 1))
+
+    def test_a_crash_between_settling_and_reviewing_loses_neither(self):
+        key = self.sent()
+        self.log.take(said(1, 4, 5))
+        self.time += 70
+        with mock.patch.object(Coordinator, "_review", side_effect=Died), self.assertRaises(Died):
+            self.one.follow_up()
+        self.start()
+        self.assertTrue(self.one.follow_up()[key].met)
+        self.assertEqual(self.case.value(f"outcome:{key}"), 5)
+
+    def test_an_action_that_was_refused_is_no_rival_cause(self):
+        self.world.trouble = "no"
+        self.one.send(self.one.consider()[0])
+        self.ways[0].steps = [[step("s2")]]
+        self.one.send(self.one.consider()[0])
+        self.log.take(said(1, 4, 5))
+        self.time += 70
+        self.assertTrue(self.one.follow_up()[self.world.did[0][0]].met)
+
+    def test_a_forecast_of_several_values_is_read_as_the_way_out_reads_it(self):
+        for may, fits in (((4, 5), True), ((6, 7), False)):
+            with self.subTest(may):
+                self.setUp()
+                self.ways[0].steps = [[step(expects=dict(may_be={"x.level": list(may)}))]]
+                key = self.sent()
+                self.log.take(said(1, 4, 5))
+                self.time += 70
+                self.one.follow_up()
+                self.assertIs(self.case.value(f"review:{key}")["as_expected"], fits)
+
+    def test_a_disputed_word_on_a_clock_leaves_its_readings_doubted(self):
+        for ahead in (100.0, 0.0):
+            self.log.take(said(1, 4, ahead, entity="a", field="clock offset", source="b", unit="s"))
+        self.log.take(said(1, 200, 5))
+        self.assertFalse(self.log.see("x", "level").known)
+
+    def test_a_way_that_stops_still_says_what_is_ruled_out(self):
+        class Stops(Way):
+            def propose(self, revision, at):
+                raise RuntimeError("limit crossed")
+
+            def rivals(self):
+                return [Rival(self.name, "the limits", 1.0, lambda p: Judged(veto="limit crossed" if p.steps else ""))]
+        self.ways.append(Stops("two", [], {}))
+        self.assertEqual(self.one.consider()[1].chosen.steps, ())
+
+
 class Choosing(Base):
     def pick(self, *proposals, rules=Rules(), rivals=(), reserved=()):
         return choose(proposals, rivals, rules, self.log, self.case.rev, at(0), reserved)
@@ -506,6 +600,14 @@ class Joined(Base):
         if choice.chosen.steps:
             self.assertEqual(self.one.send(id).state, DONE)
             self.assertEqual(len(self.world.did), 1)
+        controller.stake = replace(self.stake, permissions={**self.stake.permissions, "mend": "never"})
+        numeric.models = ()                                        # it has no account, and yet the person's rule holds
+        mend = next(p for p in proposals if p.steps and p.first.action == "move" and p.first.target == "mend")
+        self.assertTrue(all(r.judge(mend).veto for r in numeric.rivals()))
+        controller.stake, controller.regulator = self.stake, type(controller.regulator)(dict(max_ticks=5))
+        choice = self.one.consider()[1]
+        self.assertEqual(choice.chosen.steps, ())
+        self.assertIn("max_ticks", str(choice.refused))
 
     def start_with(self, *ways):
         self.one = Coordinator(self.case, self.log, self.outside, self.rules, ways)

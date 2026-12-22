@@ -16,7 +16,8 @@ TABLES = """
 CREATE TABLE IF NOT EXISTS owed(id TEXT PRIMARY KEY, "case" TEXT, entity TEXT, field TEXT, opens TEXT, closes TEXT, due TEXT,
   operation TEXT, review_by TEXT, held_by TEXT, held_until REAL, looked INTEGER DEFAULT 0, state TEXT, evidence TEXT, why TEXT);
 """
-OPEN, MET = "open", "met"
+OPEN, MET, NEVER = "open", "met", "never made"
+SEVERAL = "several actions could have caused what was read"
 
 
 @dataclass(frozen=True)
@@ -57,6 +58,22 @@ class Duties:
                                       (OPEN, case and case.id, case and case.id))
         return [dict(r) for r in rows if at is None or r["due"] <= instant(at).isoformat()]
 
+    def met(self, case):
+        return [dict(r) for r in self.record.db.execute('SELECT * FROM owed WHERE state=? AND "case"=? ORDER BY due, id', (MET, case.id))]
+
+    def again(self, id, log):
+        """Whether what settled a duty still does, now that more was heard: None if so, else what is found instead. If
+        that is nothing sound the duty is open again."""
+        with self.record.together():
+            row = self.row(id)
+            was, found = json.loads(row["evidence"]), self._look(row, log)
+            now = dict(value=found.value, source=found.source, event=found.event)
+            if found.met and now == was or found.why == SEVERAL:     # an action made since does not undo what was settled
+                return None
+            self.record.db.execute("UPDATE owed SET state=?, evidence=?, why=? WHERE id=?",
+                                   (MET, json.dumps(now), "", id) if found.met else (OPEN, None, found.why, id))
+            return found
+
     def lease(self, id, who, seconds):
         """Take the duty for a while, so two workers do not both follow it up. If the holder dies it comes free by itself."""
         with self.record.together():
@@ -70,7 +87,7 @@ class Duties:
             r = self.record.db.execute("SELECT phase FROM effects WHERE key=?", (self.row(id)["operation"],)).fetchone()
             if r and r["phase"] not in ("refused", "ready"):
                 raise ValueError("it was made, or may have been, so its outcome is still owed")
-            self.record.db.execute("UPDATE owed SET state='never made', why=? WHERE id=?", (why, id))
+            self.record.db.execute("UPDATE owed SET state=?, why=? WHERE id=?", (NEVER, why, id))
 
     def check(self, id, log, who, at):
         """Look among the readings for the one this duty waits for. `at`: the moment now."""
@@ -109,14 +126,14 @@ class Duties:
                          "it cannot be told whether a reading falls in the window" if edge else "no reading")
         named = [x for x in good if x[1].operation_id is not None]
         if not named and row["operation"] and self._rivals(row):
-            return Found(False, why="several actions could have caused what was read")
-        _, last = (named or good)[-1]
-        if log.see(*place, at=closes).status == CONFLICT:
+            return Found(False, why=SEVERAL)
+        when, last = (named or good)[-1]
+        if CONFLICT in (log.see(*place, at=t).status for t in (when, closes)):       # a later silence does not settle it
             return Found(False, why="the sources contradict each other")
         return Found(True, log.base(last)[0], last.source, last.event_id)
 
     def _rivals(self, row):
         """Other actions whose effect on the same thing was to show in an overlapping window."""
         return self.record.db.execute("""SELECT 1 FROM owed WHERE id<>? AND "case"=? AND entity=? AND field=? AND operation IS NOT NULL
-            AND operation<>? AND opens<=? AND closes>=?""",
-                                      (row["id"], row["case"], row["entity"], row["field"], row["operation"], row["closes"], row["opens"])).fetchone()
+            AND operation<>? AND state<>? AND opens<=? AND closes>=?""",
+                                      (row["id"], row["case"], row["entity"], row["field"], row["operation"], NEVER, row["closes"], row["opens"])).fetchone()
