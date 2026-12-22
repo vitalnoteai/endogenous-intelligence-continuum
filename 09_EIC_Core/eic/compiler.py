@@ -933,7 +933,7 @@ class _Futures:
     """DRAWS ways the case may stand under one cause: hidden numbers, then for each signal its equation, base and gain."""
 
     def __init__(self, case, cause):
-        self.case, L = case, case.learned
+        self.case, L, self.played = case, case.learned, {}
         parts = case.parts.get(cause) or [case.parts[NONE][-1]]
         logs = [p.log + case.heard(p, case.acts) for p in parts]
         mass = np.exp(np.concatenate(logs) - logsumexp(np.concatenate(logs)))
@@ -951,7 +951,19 @@ class _Futures:
         if L.measured(case.acts):                # what they took off the load is known only once the equations are fitted
             self.state = self._run(case.acts, case.now)[1]
 
+    def _same(self, acts):
+        """What tells two futures apart: the acts, and any test that disturbs. Waiting and looking lead to the same one."""
+        L = self.case.learned
+        return tuple((t, x["move"], tuple(sorted((x.get("arguments") or {}).items()))) for t, x in acts
+                     if L.brief["moves"].get(x.get("move"), {}).get("kind") == "act" or L.breaks.get(x.get("move")))
+
     def harms(self, many, first, last):
+        key = tuple(map(self._same, many)), first, last
+        if key not in self.played:
+            self.played[key] = self._harms(many, first, last)
+        return self.played[key]
+
+    def _harms(self, many, first, last):
         k, now = len(many), self.case.now
         runs, added = [self._effects(acts) for acts in many], {}
         for i, (_, more) in enumerate(runs):
@@ -1057,6 +1069,12 @@ class _Futures:
         return shape, base, gain, spread, pace, rng.standard_normal(DRAWS)
 
     def play(self, acts, ahead):
+        key = self._same(acts), tuple(ahead.tolist())
+        if key not in self.played:
+            self.played[key] = self._play(acts, ahead)
+        return self.played[key]
+
+    def _play(self, acts, ahead):
         now = self.case.now
         z, _ = self._run(acts, max(now + 1, ahead.max()), self.state, now + 1)
         return tuple((100 * self._lost(z, acts, ahead).mean(0)).tolist()), \

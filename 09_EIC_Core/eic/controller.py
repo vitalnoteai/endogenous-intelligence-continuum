@@ -18,7 +18,7 @@ The LLM is asked at most `llm_calls` times, only while something is wrong and EI
 It is asked without EIC's answer. A missing LLM changes nothing but the number of answers.
 
 With `ahead`, for a world that does not wait: while a move runs, EIC thinks through what it would do next if the
-likeliest result came back. If that result does come, and the signals still say what was expected, the next move goes
+likeliest result came back. If that result does come, and the signals look no better than expected, the next move goes
 out at once. Otherwise the thought is dropped and EIC thinks again from what it sees.
 
 A fault inside a mechanism (any exception) is not hidden: it is recorded and a person takes over.
@@ -69,6 +69,21 @@ class Controller:
         self._pending, self._llm = [], None
         self._seen = False
         self._reserve, self._trend, self._doubt, self._errors, self._tries = None, None, None, [], 0
+
+    def drill(self):
+        """Think through one practice case and forget it, so nothing is worked out for the first time in an emergency."""
+        def looks(e):
+            return sum(e.brief["moves"][x["move"]]["kind"] == "test" for r in e.readings for x in r.results)
+        known = [e for e in self.practice if e.key and e.key.get("onset") is not None and e.key.get("repair")]
+        if not known:
+            return
+        case, notes, steps = max(known, key=looks), {k: deepcopy(getattr(self, k)) for k in NOTES}, self.steps
+        asks, self.llm_left, self._seen = self.llm_left, 0, True
+        for end in (case.key["onset"] + 4, len(case.readings) - 1):
+            self._think(case.readings[:end], case.brief)
+        self.steps, self.llm_left = steps, asks
+        for k, v in notes.items():
+            setattr(self, k, v)
 
     def pause(self):
         self.paused = True
@@ -183,7 +198,8 @@ class Controller:
         _, said, expected, plan, steps, notes = ready
         result = next(iter(readings[-1].results), {})
         problem = problem_finder.find(port.brief(), self.stake, readings, self.practice, self.settings)
-        if (problem.present, problem.surprise == "slight") != (expected.present, expected.surprise == "slight") \
+        # Looking worse than expected is no reason to wait. Looking better is one not to act, though a look stays open.
+        if _alarm(problem) < min(_alarm(expected), 1 if plan.kind == "test" else 2) or problem.stuck == "impossible" \
                 or any(not _agrees(result.get(k), report) for k, report in said.items()):
             return None
         self.steps += steps
@@ -293,6 +309,10 @@ class Controller:
 def _busy(now):
     """A move is under way, or was started after this reading."""
     return now.busy or bool(now.asked) and now.asked["status"] == "started"
+
+
+def _alarm(problem):
+    return 2 if problem.present else 1 if problem.surprise == "slight" else 0
 
 
 def _agrees(value, report):

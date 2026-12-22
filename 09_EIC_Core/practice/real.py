@@ -38,6 +38,7 @@ def build(approver, brief, name, arm, seed, folder):
     known = ontology(arm, world(name, seed=0), seed)
     eic = Controller(known, STAKES[name], taught, approver, ahead=name == "service")       # the service does not wait
     _learn(known, brief, eic.practice)
+    eic.drill()
     return eic
 
 
