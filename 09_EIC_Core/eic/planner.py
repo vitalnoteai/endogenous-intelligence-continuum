@@ -27,6 +27,7 @@ SAMPLES = 64       # imagined signal readings per rival at effort 1
 LAPSE = 0.02       # no test is taken as certain: chance kept back for a result a rival calls impossible
 WORTH = 0.01       # the dearest move is worth making only to save this share of the harm at stake
 TIE = 1e-4         # loss differences under this share of the harm at stake are rounding, not reasons
+NEGLIGIBLE = 1.0   # percent of need unmet per tick: forecasts are no finer than this, so less is not worth a move
 SHOWN = 0.8        # the check is made once the two forecast ranges part, or at this share of the clearest effect
 WAITING = Plan("wait", None, {}, "", False, {})
 
@@ -293,7 +294,8 @@ class _Game:
     def _side(self, j, c):
         """Harm repair c adds in rival j, when it is not what rival j needs."""
         idle, done = self.full(_key(WAITING_MOVE))[j], self.full(c)[j]
-        return 0.0 if done is None else sum(done.harm) - sum(idle.harm)
+        # A benefit is not carried over: past the cure it would be counted twice.
+        return 0.0 if done is None else max(0.0, sum(done.harm) - sum(idle.harm))
 
     def _imagine(self, readings, m, forecast, k):
         """The readings this rival expects while the move runs, so the next move starts from the later state."""
@@ -360,7 +362,8 @@ class _Game:
         """What the best single move saves in the rival where leaving things alone does most harm."""
         alone = [[sum(f.harm) for f in self.full(m)] for m in map(_key, self.moves) if None not in self.full(m)]
         idle = [sum(f.harm) for f in self.full(_key(WAITING_MOVE))]
-        return float(np.max(np.array(idle) - np.min(alone, axis=0))) if alone and idle else 0.0
+        saved = float(np.max(np.array(idle) - np.min(alone, axis=0))) if alone and idle else 0.0
+        return max(saved, NEGLIGIBLE * self.left)
 
     def score(self, m, weights):
         table = self._table(m)
