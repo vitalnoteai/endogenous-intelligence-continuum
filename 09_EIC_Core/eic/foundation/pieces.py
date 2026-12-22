@@ -68,7 +68,6 @@ def begun(system, frame, find, control):
             wide = careful(stage)
             part = control.part(SHARE / (len(todo) - n) / (len(ordered) + 1 - m))
             got = find([wide, stage] if wide != stage else [stage], edits, part)
-            control.spend(part.spent)
             all_.append(got)
             if not got.course.met:
                 break

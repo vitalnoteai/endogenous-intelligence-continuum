@@ -67,7 +67,6 @@ def _grow(case, control, library):
         return
     wall = beyond(start, wider(start), spent)
     if wall:
-        control.spend(spent.spent)
         names = ", ".join(f'"{n}"' for n in wall["limits"] + wall["purposes"])
         case.learn("design", None, "inferred", "EIC", ["system", "sound"])
         case.learn("question", dict(says=f"No design can do this. Even if everyone knew all that anyone can see and steered every step, "
@@ -77,7 +76,6 @@ def _grow(case, control, library):
     got = search([whole, start] if whole != start else start, library, spent)
     given_up = taken_away(start, got.course.state.system) if got.course.met and got.aim else []
     found = got.course
-    control.spend(spent.spent)
     upon = ["system", "sound"]
     if found.met:
         d = trim(found.state, control)
@@ -94,7 +92,6 @@ def _grow(case, control, library):
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?
         part, known = control.part(0.5), [f for f in got.failures if f[1].limit != p.name]
         less = search(replace(start, purposes=tuple(x for x in start.purposes if x != p)), library, part, known).course
-        control.spend(part.spent)
         if less.met:
             freed.append(dict(purpose=p.name, changes=[str(e) for e in trim(less.state, control).edits]))
     case.learn("question", dict(says="No way was found to keep every limit and every purpose together.", proven=False, why=found.why,

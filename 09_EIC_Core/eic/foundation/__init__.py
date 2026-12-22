@@ -92,7 +92,6 @@ class EIC:
             if design["method"]:
                 rest = control.part(1.0)
                 reflect(run.own, design["method"], load(case.value("system")), rest, [k.split()[-1] for k in design["kept"]])
-                control.spend(rest.spent)
         kept = run.finish(course.met)
         return dict(met=course.met, why=course.why if course.met else stopped_by(case, course.why), steps=work.done, effort=spent, learning_effort=control.spent - spent,
                     mode=run.mode, learned=list(kept.learned), not_kept=list(kept.conflicts), answer=case.value("answer"), question=case.value("question"))

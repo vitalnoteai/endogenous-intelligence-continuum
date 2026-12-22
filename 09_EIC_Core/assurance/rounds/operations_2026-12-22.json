@@ -1,0 +1,82 @@
+{
+ "kept": "[[\"repeat(lambda s, k: (1 - s), a, b)\", \"number\"], [\"repeat(lambda s, k: (s - k), a, a)\", \"number\"], [\"repeat(lambda s, k: (b * s), 1, a)\", \"number\"], [\"count(lambda s: (b + s), b, lambda s: (s + b) < a)\", \"number\"]]",
+ "why": "it did better than the present way on work drawn after it was chosen",
+ "gap": {
+  "looked": 48,
+  "done": 0,
+  "only_with_more": 0,
+  "not_even_then": 48,
+  "seen": {
+   "not done": 59,
+   "nothing to foresee": 46,
+   "small": 23
+  }
+ },
+ "tried": 81,
+ "used": 3235.124471053999,
+ "confirmed": {
+  "the ways the engineer set": {
+   "better": true,
+   "gain": 0.0933,
+   "chance": 0.00425,
+   "states": 140,
+   "soon": 0.0286,
+   "why": "better than chance explains"
+  },
+  "done": {
+   "[[\"repeat(lambda s, k: (1 - s), a, b)\", \"number\"], [\"repeat(lambda s, k: (s - k), a, a)\", \"number\"], [\"repeat(lambda s, k: (b * s), 1, a)\", \"number\"], [\"count(lambda s: (b + s), b, lambda s: (s + b) < a)\", \"number\"]]": [
+    53,
+    140
+   ],
+   "the ways the engineer set": [
+    34,
+    140
+   ]
+  }
+ },
+ "learned": [
+  "practice drawn:operations of its own",
+  "round:operations of its own",
+  "way:operations of its own",
+  "skill:op_0fe36bc1",
+  "skill:op_341d1569",
+  "skill:op_462d3a41",
+  "skill:op_c0aa14e5"
+ ],
+ "generations": [
+  {
+   "generation": 1,
+   "best": "[[\"repeat(lambda s, k: (k + s), a, a)\", \"number\"]]",
+   "score": 0.095,
+   "states": 48,
+   "tried": 24,
+   "used": 1086
+  },
+  {
+   "generation": 2,
+   "best": "[[\"repeat(lambda s, k: (1 - s), a, b)\", \"number\"], [\"repeat(lambda s, k: (k + s), a, b)\", \"number\"]]",
+   "score": 0.163,
+   "states": 48,
+   "tried": 44,
+   "used": 1816
+  },
+  {
+   "generation": 3,
+   "best": "[[\"repeat(lambda s, k: (1 - s), a, b)\", \"number\"], [\"repeat(lambda s, k: (s - k), a, a)\", \"number\"], [\"repeat(lambda s, k: (b * s), 1, a)\", \"number\"]]",
+   "score": 0.197,
+   "states": 48,
+   "tried": 62,
+   "used": 2354
+  },
+  {
+   "generation": 4,
+   "best": "[[\"repeat(lambda s, k: (1 - s), a, b)\", \"number\"], [\"repeat(lambda s, k: (s - k), a, a)\", \"number\"], [\"repeat(lambda s, k: (b * s), 1, a)\", \"number\"], [\"count(lambda s: (b + s), b, lambda s: (s + b) < a)\", \"number\"]]",
+   "score": 0.204,
+   "states": 48,
+   "tried": 81,
+   "used": 2861
+  }
+ ],
+ "commit": "34108ef",
+ "command": "EIC(path).advance(4000, Operations())"
+}

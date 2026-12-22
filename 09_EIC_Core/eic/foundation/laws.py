@@ -203,7 +203,6 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None, mos
         part = control.part(0.35)
         part.effort = min(part.effort, most or part.effort)
         made = make(cases, part, deepest=4 if frame.sees != PAST else 5, known=known)
-        control.spend(part.spent)
         rules = [f"(d if {t} else {other})" if other else t for t in made.fits]
         rules = [t for t in rules if t not in wrong]
         if rules:

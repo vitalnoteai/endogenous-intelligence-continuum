@@ -217,7 +217,6 @@ def make(cases, control, skills=None, deepest=5, seed=0, known=(), confirm=False
             if aside and not judge(best.text, aside):        # seen once and wrong: they are ordinary cases from now on
                 part = control.part(1.0)
                 again = make(cases + aside, part, skills, deepest, seed + 1, known)
-                control.spend(part.spent)
                 again.tried += tried
                 return again
             ask, rival = _apart(best, good[1:], names, tools, cases + aside, rng)

@@ -155,7 +155,7 @@ def _elsewhere(own, control, n):
     for name, system, own_made in past[-2:] + mine:
         if Growth().problem(Design(system), Growth().picture(Design(system), control)) is None:
             continue                                                       # nothing is wrong there to solve
-        out.append(dict(on=name, made_by_eic=own_made, **_compared(own, form, system, control.part(0.5), control)))
+        out.append(dict(on=name, made_by_eic=own_made, **_compared(own, form, system, control.part(0.5))))
     worked = [x for x in out if x["used"]]           # where its roles cannot be played it was not of use, and that is noted
     good = helped(worked)
     own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
@@ -163,20 +163,16 @@ def _elsewhere(own, control, n):
         own.learn(n["trial"].replace("trial", "held"), out, "simulated", "EIC", [n["method"]])
 
 
-def _compared(own, form, system, part, control):
+def _compared(own, form, system, part):
     """The same problem with the method and without it, again and again from different draws of chance, until it is clear
     which takes less or the means are used. One such pair says little: how long a search takes depends on luck as well."""
     ours, without = Library(own, form), Library(own) if Library(own).methods() else None
     pairs = []
     for seed in range(MOST_PAIRS):
         use, spent = pursue_on(system, ours, part.part(0.5), seed)
-        for c in (part, control):
-            c.spend(spent)
         if "kept method trial" not in use.steps and not pairs:
             return dict(met=use.met, used=False, effort=spent)
-        bare, alone = pursue_on(system, without, Control(max(300, TIMES * spent), 25.0, stopped=control.stopped), seed)
-        for c in (part, control):
-            c.spend(alone)
+        bare, alone = pursue_on(system, without, part.allow(max(300, TIMES * spent), 25.0), seed)
         pairs.append((use.met, spent, bare.met, alone))
         found = judged(pairs)
         if found["better"] or found["worse"] or part.refuses():

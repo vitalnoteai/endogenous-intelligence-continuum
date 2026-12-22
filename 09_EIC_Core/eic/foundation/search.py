@@ -444,7 +444,8 @@ def _whole(aims, library, control, failures=(), workers=None, start=(), seed=Non
         got = [first.report()]
     else:
         got = _together(workers, first, aims, bare_library, lore, seed, control, start)
-    control.spend(max(1, sum(g["spent"] for g in got)))
+    if not any(g["spent"] for g in got):
+        control.spend()                                       # looking and seeing nothing to do is a step as well
     return _joined(got, aims, control)
 
 
@@ -534,20 +535,22 @@ def _together(workers, first, aims, library, lore, seed, control, start=()):
     """More workers go on from what the first one learned. New failures are passed on to all as soon as one is found."""
     ctx = multiprocessing.get_context("fork")
     shared = [ctx.RawArray("Q", SLOTS) for _ in aims]
-    allowed = control.part(1.0)
-    pipes, running, room, lost = [], [], memory.free() * memory.SHARE / workers, 0
-    for n in range(workers):
+    allowed = control.part(1.0)                           # all of them together keep off the reserve for finishing
+    allowed.effort, allowed.seconds = int(allowed.effort * (1 - allowed.reserve)), allowed.seconds * (1 - allowed.reserve)
+    pipes, running, lost, whose = [], [], 0, {}
+    for n, own in allowed.lend(range(workers), memory.free() * memory.SHARE).items():
         mine, theirs = ctx.Pipe()
-        own = Control(max(1, (allowed.effort - first.control.spent) // workers), allowed.seconds, 0)
-        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, room, start), daemon=True)
+        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, own.room, start), daemon=True)
         try:
             p.start()
         except OSError:                                   # the machine has no room for another one
             lost += 1
+            allowed.settle(n, 0, "could not be started")
             mine.close()
             theirs.close()
             continue
         theirs.close()
+        whose[mine] = n
         pipes.append(mine)
         running.append(p)
     got, live = [first.report()], list(pipes)
@@ -559,6 +562,7 @@ def _together(workers, first, aims, library, lore, seed, control, start=()):
                 except (EOFError, OSError, pickle.UnpicklingError):       # it ended without a report: what it was looking at is not known
                     live.remove(pipe)
                     lost += 1
+                    allowed.settle(whose[pipe])
                     continue
                 if kind == "failure":
                     for other in live:
@@ -567,6 +571,7 @@ def _together(workers, first, aims, library, lore, seed, control, start=()):
                 else:
                     got.append(what)
                     live.remove(pipe)
+                    allowed.settle(whose[pipe], what["spent"], what["why"])
                     if what["aims"][0]["met"] or any(a["met"] for a in what["aims"]) and what["why"] == "every target is met":
                         for other in live:
                             _send(other, None)
@@ -578,6 +583,9 @@ def _together(workers, first, aims, library, lore, seed, control, start=()):
             p.join(5)
             if p.is_alive():
                 p.terminate()
+        for n in list(allowed.lent):
+            allowed.settle(n)
+        control.account += allowed.account
     if lost:
         got.append(first.report() | dict(aims=[blank(a) for a in first.report()["aims"]], failures=[], spent=0, why=LOST, dropped=0))
     return got

@@ -49,7 +49,6 @@ class Maker:
                 return
         part = control.part(self.share)
         made = make(cases, part, self.kept(), confirm=True)
-        control.spend(part.spent)
         if made.text is None:
             case.learn(ABLE + name, None, "simulated", "EIC", [WANT + name])
             case.learn("question", dict(says=f"No way was found to work out {name}: {made.why}.", needs="more cases, or something else to work from",
