@@ -7,6 +7,8 @@ from pathlib import Path
 import secrets
 import time
 
+from .judge import CORRECT, RIGHTLY_NOT
+
 HERE = Path(__file__).resolve().parent
 FIRST = "0" * 64
 # primary: which outcomes count as success, in words of judge.py. worthwhile: the smallest gain that counts. critical: family -> loss allowed.
@@ -110,12 +112,18 @@ def _complete(plan):
         raise Refused("the sample needs a number of families and the reason for it")
     if not 0 <= plan["worthwhile"] <= 1 or not 0.5 < plan["sure"] < 1 or not plan["primary"]:
         raise Refused("the smallest worthwhile gain, the certainty or the primary measure is missing")
+    if not set(plan["primary"]) <= {CORRECT, RIGHTLY_NOT}:
+        raise Refused("only a right answer, or being right that there is none, can count as success")
     if any(set(x) != {"family", "reason"} for x in plan["exclusions"]):
         raise Refused("an exclusion names a family and a reason, and is made before anything is run")
 
 
-def declared(folder):
-    """The declaration and the problems, if neither they, the ledger nor the evaluator were changed since. Otherwise it is refused."""
+def declared(folder, mark=None):
+    """The declaration and the problems, if neither they, the ledger nor the evaluator were changed since. Otherwise it is refused.
+
+    mark: the ledger's mark as it was printed when the declaration was made. Whoever holds the folder holds its key too and could
+    seal another declaration in it. Only a mark that was written down elsewhere shows that.
+    """
     folder, ledger = Path(folder), Ledger(folder)
     bad = ledger.fault()
     if bad:
@@ -123,6 +131,8 @@ def declared(folder):
     lines = ledger.lines()
     if not lines or lines[0]["what"] != "declared":
         raise Refused("nothing was declared here")
+    if mark and lines[0]["mark"] != mark:
+        raise Refused("this is not the declaration whose mark was written down")
     try:
         whole = json.loads((folder / "declaration.json").read_text(encoding="utf-8"))
         problems = json.loads((folder / "problems.json").read_text(encoding="utf-8"))

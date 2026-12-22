@@ -130,6 +130,8 @@ def faults(d):
         return _faults(d)
     except Unreadable as e:
         return [str(e)]
+    except RecursionError:
+        return ["a condition is nested too deeply to be read"]
     except (KeyError, TypeError, AttributeError, ValueError, IndexError) as e:
         return [f"badly formed: {type(e).__name__}: {e}"]
 

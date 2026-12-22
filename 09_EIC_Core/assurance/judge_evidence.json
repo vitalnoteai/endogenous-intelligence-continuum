@@ -1,5 +1,5 @@
 {
- "note": "Development runs on problems by the same engineering team. Not outside evidence. EIC as at commit c1f4755.",
+ "note": "Development runs on problems by the same engineering team. Not outside evidence. EIC as at commit c1f4755. Made before the review: EIC had no run modes then, and the credit under removal_and_restoration would now be refused as too few runs to rule out luck.",
  "clean_against_present_default": {
   "plan": {
    "name": "clean against the present default",

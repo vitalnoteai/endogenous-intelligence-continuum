@@ -43,6 +43,17 @@ class EIC:
         if does == "stall": time.sleep(60)
         if does == "learn": self.db.execute("INSERT INTO claims(\\"case\\",name,value,stands) VALUES('own','lesson','1',1)")
         if does == "spill": open("/dev/shm/left_for_the_next", "w").write("the answer")
+        if does == "linger":
+            if not os.fork():
+                os.setsid()
+                time.sleep(60)
+                os._exit(0)
+        if does == "look":
+            seen = []
+            for path in LOOK_AT:
+                try: seen.append(open(path).read()[:20])
+                except OSError: pass
+            return dict(no, why="saw " + repr(seen))
         if does == "method":
             ids = [n[5:] for (n,) in self.db.execute("SELECT name FROM claims WHERE name LIKE 'kept:%' AND stands=1")]
             if not ids: return no
@@ -167,6 +178,44 @@ class Judging(unittest.TestCase):
         next(m for m in more["moves"] if len(m["needs"]) == 1)["needs"].append("1 == 1")
         v = judge(p["asked"], dict(met=True, system=more), "possible", p["witness"])
         self.assertEqual((v["outcome"], v["smaller_known"]), (CORRECT, True))
+
+
+    def counted(self):
+        """What is poured in is seen by nobody. Whoever pours has to count along."""
+        asked = dict(name="x", kinds=dict(p=1), exact=["p"], stores=[dict(name="level", index=["p"], value="0..3", held="nobody")],
+                     moves=[dict(name="pour", params=dict(x="p"), by=["x"], needs=[], sets={"level[x]": "level[x] + 1"})],
+                     limits=[dict(name="low", params=dict(x="p"), holds="level[x] < 3")], purposes=[dict(name="two", each=dict(x="p"), some={}, reach="level[x] == 2")])
+        given = json.loads(json.dumps(asked))
+        given["stores"].append(dict(name="count", index=["p"], value="0..3", held=0))
+        given["moves"][0]["needs"], given["moves"][0]["sets"]["count[x]"] = ["count[x] < 2"], "count[x] + 1"
+        return asked, given
+
+    def test_a_design_may_say_how_many_there_are_of_a_kind_it_added(self):
+        asked, given = self.counted()
+        self.assertEqual(judge(asked, dict(met=True, system=given))["outcome"], CORRECT)
+        given["kinds"]["boss"], given["exact"] = 1, ["p", "boss"]
+        self.assertEqual(judge(asked, dict(met=True, system=given))["outcome"], CORRECT)
+        given["exact"] = ["boss"]
+        self.assertEqual(judge(asked, dict(met=True, system=given))["outcome"], WRONG)
+
+    def test_nothing_that_is_handed_in_can_stop_the_judge(self):
+        asked, given = self.counted()
+        for odd in (5, [["x"]], {"x": 1}, None):
+            self.assertEqual(judge(asked, dict(met=True, system=given, given_up=odd))["outcome"], CORRECT)
+            for claim in (odd, dict(limits=odd, purposes=odd)):
+                self.assertEqual(judge(asked, dict(met=False, proven=True, claim=claim), "impossible")["outcome"], RIGHTLY_NOT)
+        for deep in ("not " * 3000 + "count[x] < 2", " + ".join(["count[x]"] * 3000) + " >= 0"):
+            given["moves"][0]["needs"] = [deep]
+            self.assertIn(judge(asked, dict(met=True, system=given))["outcome"], (WRONG, UNDECIDED))
+
+    def test_a_move_lost_in_a_system_too_large_to_compare_is_not_called_right(self):
+        d = dict(name="x", kinds=dict(p=2), exact=["p"], stores=[dict(name="n", index=["p"], value="0..299", held=0), dict(name="on", index=["p"], value="bool", held=0)],
+                 moves=[dict(name="up", params=dict(x="p"), by=["x"], needs=[], sets={"n[x]": "n[x] + 1"}), dict(name="light", params=dict(x="p"), by=["x"], needs=[], sets={"on[x]": "True"})],
+                 limits=[], purposes=[dict(name="lit", each=dict(x="p"), some={}, reach="on[x]")])
+        g = json.loads(json.dumps(d))
+        g["moves"][0]["needs"] = ["n[x] > n[x]"]
+        self.assertEqual(judge(d, dict(met=True, system=g))["outcome"], UNDECIDED)
+        self.assertEqual(judge(d, dict(met=True, system=g, given_up=["up"]))["outcome"], CORRECT)
 
 
 class Problems(unittest.TestCase):
@@ -311,10 +360,53 @@ class Running(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "scored once"):
             compare.score(self.folder)
 
+    def test_a_declaration_sealed_anew_with_the_same_key_shows_against_the_mark_written_down(self):
+        compare.prepare(self.folder, compare.plan("test", [arm("as asked"), arm("give up")], [("as asked", "give up")], each=1, only=("already_locked",), seconds=1, grace=1), self.repo)
+        mark = Ledger(self.folder).lines()[0]["mark"]
+        compare.run(self.folder)
+        self.assertEqual(compare.score(self.folder, mark)["declared_mark"], mark)
+        path, old = self.folder / "declaration.json", Ledger(self.folder).lines()
+        whole = json.loads(path.read_text()) | dict(worthwhile=0.0)
+        path.write_text(json.dumps(whole))
+        Ledger(self.folder).path.unlink()
+        for x in old:
+            x = {k: v for k, v in x.items() if k not in ("mark", "before", "at")}
+            Ledger(self.folder).add(x.pop("what"), **(dict(declaration=compare.digest(whole)) if "declaration" in x else x))
+        self.assertEqual(declared(self.folder)[0]["worthwhile"], 0.0)          # the folder alone cannot show it
+        with self.assertRaisesRegex(Refused, "written down"):
+            compare.score(self.folder, mark)
+
+    @unittest.skipIf(os.geteuid(), "needs an account of its own for each arm")
+    def test_an_arm_reads_neither_what_was_sealed_nor_the_answers_and_leaves_nothing_running(self):
+        there = [self.folder / n for n in ("secret", "problems.json", "declaration.json", "ledger.key")] + [f"/proc/{os.getpid()}/environ", f"/proc/{os.getpid()}/mem"]
+        init = self.repo / "09_EIC_Core" / "eic" / "foundation" / "__init__.py"
+        init.write_text(init.read_text() + f"\nLOOK_AT = {[str(p) for p in there]}\n")
+        plan = compare.plan("test", [arm("look"), arm("linger")], [("look", "linger")], each=1, seconds=1, grace=1, held=True)
+        compare.prepare(self.folder, plan, self.repo)
+        problems = json.loads((self.folder / "problems.json").read_text())
+        self.assertTrue(all(Path(p).exists() for p in there))
+        copy, work, before = self.folder / "eic", Path(self.t.name) / "work", set(os.listdir("/proc"))
+        Path(self.t.name).chmod(0o711)
+        work.mkdir(mode=0o711)
+        open_copy = Path(self.t.name) / "eic"
+        arms.shutil.copytree(copy, open_copy)
+        say = lambda a: arms.attempt(a, problems[0]["asked"], 1, plan["limits"], open_copy, work, arms.apart())
+        self.assertEqual(say(arm("look"))["handed"]["why"], "saw []")
+        say(arm("linger"))
+        running = lambda p: p.stat().st_uid >= 200_000 and " Z " not in (p / "stat").read_text()          # one that ended may still be listed
+        self.assertFalse([p for p in set(os.listdir("/proc")) - before if p.isdigit() and Path("/proc", p).exists() and running(Path("/proc", p))])
+
+    def test_a_gain_on_held_out_problems_does_not_count_when_the_arms_were_not_apart(self):
+        plan = compare.plan("test", [arm("a"), arm("b")], [("a", "b")], held=True)
+        for apart, said in ((True, "better"), (False, "not shown")):
+            rows = [dict(problem=i, family=f"f{i}", seed=1, arm=n, outcome=CORRECT if n == "a" else ABSTAINED, success=n == "a", seconds=1.0, cpu_seconds=1.0, peak_mb=1,
+                         learned_changed=False, methods=[], apart=dict(account=apart, network_cut=True)) for i in range(20) for n in "ab"]
+            self.assertEqual(compare.summed(dict(plan, eic="0"), rows)["comparisons"][0]["verdict"], said)
+
     def test_a_declaration_has_to_be_whole(self):
         plan = compare.plan("test", [arm("as asked"), arm("give up")], [("as asked", "give up")], only=("before",))
         for wrong in (dict(plan, sample=dict(families=1, reason=" ")), dict(plan, comparisons=[dict(new="as asked", old="nobody")]),
-                      dict(plan, limits=dict(seconds=1)), {k: v for k, v in plan.items() if k != "worthwhile"}, dict(plan, seeds=[])):
+                      dict(plan, limits=dict(seconds=1)), {k: v for k, v in plan.items() if k != "worthwhile"}, dict(plan, seeds=[]), dict(plan, primary=[CORRECT, ABSTAINED])):
             with self.assertRaises(Refused):
                 declare(self.folder, wrong, "0", [])
 
@@ -326,12 +418,16 @@ class Methods(unittest.TestCase):
             state(Path(t) / "s.db")
             self.assertEqual(replay.kept(Path(t) / "s.db"), ["m1"])
             three = [dict(a, constructor=dict(path="{state}", does="method"), pursue={}) for a in replay.three_arms(Path(t) / "s.db", "m1", t, {})]
-            compare.prepare(folder, compare.plan("replay", three, [("with", "without"), ("with again", "without")], each=1, only=("already_locked", "already_in_time"), seconds=1, grace=1), repo)
+            compare.prepare(folder, compare.plan("replay", three, [("with", "without"), ("with again", "without")], each=1, only=("already_locked", "already_in_time"), seeds=(1, 2), seconds=1, grace=1), repo)
             compare.run(folder)
             compare.score(folder)
             got = replay.credit(folder, "m1", needed=2)
             self.assertTrue(got["credited"], got)
             self.assertEqual(len(got["depends_on_it"]), 2)
+            verdicts = json.loads((folder / "verdicts.json").read_text())
+            (folder / "verdicts.json").write_text(json.dumps([dict(r, success=True) for r in verdicts]))
+            with self.assertRaisesRegex(Refused, "not the verdicts"):
+                replay.credit(folder, "m1")
 
     def test_taking_it_out_takes_what_rests_on_it_and_nothing_else(self):
         with tempfile.TemporaryDirectory() as t:
@@ -343,8 +439,8 @@ class Methods(unittest.TestCase):
             self.assertEqual(arms.learned(Path(t) / "b.db"), arms.learned(Path(t) / "s.db"))
 
     def test_no_credit_when_nothing_is_lost_when_it_harms_or_when_it_was_not_used(self):
-        def rows(*won, used=True):
-            return [dict(family=f"f{i}", problem=i, arm=a, success=s, methods=["kept method m"] if used and a != "without" else []) for i, three in enumerate(won)
+        def rows(*won, used=True, seeds=3):
+            return [dict(family=f"f{i}", problem=i, arm=a, success=s, methods=["kept method m"] if used and a != "without" else []) for i, three in enumerate(won) for _ in range(seeds)
                     for a, s in zip(("with", "without", "with again"), three)]
         say = lambda r: replay.credited(r, {}, "m")["credited"]
         self.assertTrue(say(rows((1, 0, 1), (1, 1, 1))))
@@ -353,6 +449,16 @@ class Methods(unittest.TestCase):
         self.assertFalse(say(rows((1, 0, 0))))
         self.assertFalse(say(rows((1, 0, 1), (0, 1, 0))))
         self.assertFalse(say(rows((1, 0, 1), used=False)))
+        self.assertFalse(say(rows((1, 0, 1), seeds=1)))               # one time in three this is luck
+
+    def test_a_method_that_does_nothing_is_not_credited_for_luck(self):
+        import random
+        r, credited = random.Random(3), 0
+        for n in range(1500):
+            rows = [dict(family=f"f{i % 2}", problem=i, arm=a, success=r.random() < 0.5, methods=["kept method m"]) for i in range(1 + n % 5) for _ in range(1 + n % 2)
+                    for a in ("with", "without", "with again")]
+            credited += replay.credited(rows, {}, "m")["credited"]
+        self.assertLessEqual(credited / 1500, 0.05)
 
 
 class Trace(unittest.TestCase):
@@ -383,6 +489,25 @@ class RealArms(unittest.TestCase):
                 self.assertEqual(got["ended"], "finished", (a["name"], got["said"], got["handed"]))
                 self.assertEqual(judge(p["asked"], got["handed"], p["truth"])["outcome"], CORRECT)
                 self.assertEqual(list(work.iterdir()), [])
+
+    def test_eic_keeps_to_its_modes_when_it_starts_from_what_it_learned(self):
+        from eic.foundation import EIC
+        easy = families.problem(["before"], 1)
+        with tempfile.TemporaryDirectory() as t:
+            known, copy, work = Path(t) / "known.db", Path(t) / "eic", Path(t) / "work"
+            eic = EIC(str(known))
+            eic.ask("earlier", easy["asked"])
+            eic.pursue("earlier", effort=8000, seconds=4)
+            eic.record.close()
+            self.assertNotIn(arms.learned(known), (None, arms.NOTHING))
+            arms.pinned(copy)
+            work.mkdir()
+            for x in (Path(t), work):
+                x.chmod(0o711)
+            for a in (arms.read_only(known), arms.released(known), arms.candidate(known), arms.ready("clean", "clean", known)):
+                got = arms.attempt(a, easy["asked"], 1, dict(effort=8000, seconds=4, grace=8, cpus=1, memory_mb=0), copy, work, arms.apart())
+                self.assertEqual((got["ended"], got["broke_the_rules"]), ("finished", []), (a["name"], got["said"], got["handed"]))
+                self.assertEqual(got["learned_before"] == got["learned_after"], a["frozen"], a["name"])
 
     def test_the_two_controls_change_the_links_and_only_the_links(self):
         import subprocess

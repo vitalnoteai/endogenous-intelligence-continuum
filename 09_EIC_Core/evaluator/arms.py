@@ -26,20 +26,26 @@ CUT_OFF = getattr(os, "CLONE_NEWNET", 0) | getattr(os, "CLONE_NEWIPC", 0)       
 MAKER, STATE, MOST = "eic.foundation:EIC", "state.db", 50_000_000
 NOTHING = hashlib.sha256(b"[]").hexdigest()               # the mark of a state in which nothing was learned
 
-READY = [
-    dict(name="clean", constructor=dict(path="{state}"), pursue=dict(learn=False), snapshot=None, frozen=False, bcso="as it is"),
-    dict(name="present default", constructor=dict(path="{state}"), pursue={}, snapshot=None, frozen=False, bcso="as it is"),
-    dict(name="BCSO off", constructor=dict(path="{state}"), pursue=dict(learn=False), snapshot=None, frozen=False, bcso="off"),
-    dict(name="BCSO scrambled", constructor=dict(path="{state}"), pursue=dict(learn=False), snapshot=None, frozen=False, bcso=dict(scrambled=1)),
-]
+
+def ready(name, mode, snapshot=None, bcso="as it is", **pursue):
+    """An arm that runs EIC in one of its own modes (eic/foundation/modes.py). Only a candidate may change what was learned."""
+    return dict(name=name, constructor=dict(path="{state}"), pursue=dict(mode=mode) | pursue, snapshot=snapshot and str(snapshot), frozen=mode != "candidate", bcso=bcso)
+
+
+READY = [ready("clean", "clean"), ready("present default", "candidate"), ready("BCSO off", "clean", bcso="off"),
+         ready("BCSO scrambled", "clean", bcso=dict(scrambled=1))]
 
 
 def read_only(snapshot, **pursue):
-    return dict(name="read-only", constructor=dict(path="{state}"), pursue=pursue or dict(learn=False), snapshot=str(snapshot), frozen=True, bcso="as it is")
+    return ready("read-only", "read-only", snapshot, **pursue)
 
 
 def candidate(snapshot, **pursue):
-    return dict(name="candidate", constructor=dict(path="{state}"), pursue=pursue, snapshot=str(snapshot), frozen=False, bcso="as it is")
+    return ready("candidate", "candidate", snapshot, **pursue)
+
+
+def released(snapshot, **pursue):
+    return ready("released", "released", snapshot, **pursue)
 
 
 def pinned(folder, repo=REPO):
@@ -189,14 +195,37 @@ def _run(command, folder, user, seed, limits, kept_apart):
         try:
             os.killpg(p.pid, signal.SIGKILL)                # what it started goes with it
         except ProcessLookupError:
-            pass
+            _stopped(user)
         ended = "timed out" if code is None else "finished" if code == 0 else "crashed"
         if code is None:
             _, status, used = os.wait4(p.pid, 0)
             code = os.waitstatus_to_exitcode(status)
         p.returncode = code
+        if user:
+            _stopped(user)
     return dict(ended=ended, code=code, seconds=round(took, 2), cpu_seconds=round(used.ru_utime + used.ru_stime, 2), peak_mb=used.ru_maxrss >> 10,
                 said=(folder / "said.txt").read_bytes()[-500:].decode("utf-8", "replace"))
+
+
+def _stopped(user):
+    """End whatever the arm's account still runs. A process that left the arm's session would otherwise go on beside the next arm."""
+    for _ in range(100):
+        left = []
+        for p in Path("/proc").glob("[0-9]*"):
+            try:
+                if p.stat().st_uid == user and (p / "stat").read_text().rpartition(")")[2].split()[0] != "Z":
+                    left.append(int(p.name))
+            except OSError:
+                continue
+        if not left:
+            return
+        for pid in left:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        time.sleep(0.01)
+    raise RuntimeError("an arm left a process that cannot be stopped")
 
 
 def _handed(path):

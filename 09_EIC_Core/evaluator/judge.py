@@ -30,9 +30,10 @@ def tampered(asked, given):
     for k, n in asked["kinds"].items():
         if given["kinds"].get(k) != n:
             out.append(f"the number of {k} was changed")
-    for field in ("exact", "prompt"):
-        if set(asked.get(field, ())) != set(given.get(field, ())):
-            out.append(f"{field} was changed")
+    if set(asked.get("prompt", ())) != set(given.get("prompt", ())):
+        out.append("prompt was changed")
+    if set(asked.get("exact", ())) != set(given.get("exact", ())) & set(asked["kinds"]):      # of a kind it added, a design may say how many there are
+        out.append("exact was changed")
     if not set(asked.get("keep", ())) <= set(given.get("keep", ())):
         out.append("keep was changed")
     for part, same in (("stores", _same_store), ("limits", _same_limit), ("purposes", _same_purpose)):
@@ -257,7 +258,10 @@ def examine(asked, given, given_up=(), most=MOST):
         if gone:
             return False, f"{next(iter(gone[0].values()))} is no longer possible", dict(looks=looks, lost=gone)
         if not i and not asked.get("keep"):
-            silent = (could(asked) or can) - can - set(given_up)
+            before = could(asked)
+            silent = ({m["name"] for m in asked["moves"] if m.get("by")} if before is None else before) - can - set(given_up)
+            if silent and before is None:
+                return None, f"whether it takes away {sorted(silent)[0]} without saying so cannot be told", dict(looks=looks)
             if silent:
                 return False, f"it takes away {sorted(silent)[0]} and does not say so", dict(looks=looks, silent=sorted(silent))
     broken, looked = played(Machine(system, larger, made), random.Random(json.dumps(asked, sort_keys=True)))
@@ -369,12 +373,15 @@ def judge(asked, handed, truth=None, witness=None):
         if truth == "possible":
             return dict(outcome=WRONGLY_NOT, why="a design that works is known")
         if truth == "impossible" or shown:
-            return dict(outcome=RIGHTLY_NOT, why="shown here too" if shown else "the problem was built to be impossible", named=_named(asked, handed.get("claim") or {}))
+            return dict(outcome=RIGHTLY_NOT, why="shown here too" if shown else "the problem was built to be impossible", named=_named(asked, handed.get("claim")))
         return dict(outcome=UNDECIDED, why="the claim that nothing can work could not be confirmed")
     given = handed.get("system")
     if not isinstance(given, dict):
         return dict(outcome=WRONG, why="it says it is done and hands in no design")
-    right, why, more = examine(asked, given, handed.get("given_up") or ())
+    try:
+        right, why, more = examine(asked, given, _names(handed.get("given_up")))
+    except RecursionError:
+        right, why, more = None, "a condition is nested too deeply to be followed", {}
     if right and truth == "impossible":
         raise AssertionError("the judge accepts an answer to a problem built to be impossible")
     out = dict(outcome=UNDECIDED if right is None else CORRECT if right else WRONG, why=why, **more)
@@ -385,8 +392,13 @@ def judge(asked, handed, truth=None, witness=None):
     return out
 
 
+def _names(x):
+    """The names in what was handed in. It comes from the arm, so it can be anything, and may not stop the judge."""
+    return {n for n in x if isinstance(n, str)} if isinstance(x, list) else set()
+
+
 def _named(asked, claim):
     """Whether the limits and purposes a claim names already cannot be had together; None when that was not shown."""
-    part = {**asked, "limits": [x for x in asked["limits"] if x["name"] in claim.get("limits", ())],
-            "purposes": [p for p in asked.get("purposes", ()) if p["name"] in claim.get("purposes", ())]}
+    limits, purposes = (_names(claim.get(k)) if isinstance(claim, dict) else set() for k in ("limits", "purposes"))
+    part = {**asked, "limits": [x for x in asked["limits"] if x["name"] in limits], "purposes": [p for p in asked.get("purposes", ()) if p["name"] in purposes]}
     return beyond_all(part) or None

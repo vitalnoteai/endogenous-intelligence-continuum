@@ -17,7 +17,7 @@ import tempfile
 import time
 
 from . import arms, families, stats
-from .declare import Refused, declare, declared, digest
+from .declare import Ledger, Refused, declare, declared, digest
 from .judge import ABSTAINED, CORRECT, RIGHTLY_NOT, UNDECIDED, WRONG, WRONGLY_NOT, judge
 
 CRASHED, TIMED_OUT, STOPPED, BROKE_RULES = "crashed", "timed out", "stopped with the evaluator", "changed what it may not"
@@ -127,10 +127,10 @@ def outcome(problem, got):
     return judge(problem["asked"], got["handed"], problem["truth"], problem["witness"])
 
 
-def score(folder):
+def score(folder, mark=None):
     """Judge everything that was handed in, against the declaration as it was sealed, once every planned attempt is there."""
     folder = Path(folder)
-    whole, problems, ledger = declared(folder)
+    whole, problems, ledger = declared(folder, mark)
     lines = ledger.lines()
     held = whole["problems"]["set"] == "held out"
     if held and any(x["what"] == "scored" for x in lines):
@@ -151,7 +151,8 @@ def score(folder):
                          seconds=got["seconds"], cpu_seconds=got["cpu_seconds"], peak_mb=got["peak_mb"], effort_it_reports=got["handed"].get("effort"),
                          learned_changed=got.get("learned_before") != got.get("learned_after"), methods=got["handed"].get("methods", []), apart=got.get("apart")))
     report = summed(whole, rows)
-    report["ledger_head"] = ledger.add("scored", report=digest(report))["mark"]
+    report["declared_mark"] = lines[0]["mark"]
+    report["ledger_head"] = ledger.add("scored", report=digest(report), verdicts=digest(rows))["mark"]
     (folder / "verdicts.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
     (folder / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report
@@ -183,6 +184,8 @@ def summed(whole, rows):
         more = Counter(r["outcome"] for r in new.values() if r["outcome"] in CRITICAL).total() - Counter(r["outcome"] for r in old.values() if r["outcome"] in CRITICAL).total()
         if got["verdict"] == "better" and more > 0:
             got |= dict(verdict="not shown", why="it was wrong, or broke a rule, more often than the other arm")
+        if got["verdict"] == "better" and held and not all(all((r["apart"] or {"": False}).values()) for r in rows):
+            got |= dict(verdict="not shown", why="the arms could not be kept apart here, so they could have read the held-out problems")
         out["comparisons"].append(dict(c, **got, more_incidents=more, says=f"{c['new']} against {c['old']}: {got['verdict']}, on {'held-out' if held else 'development'} problems only"))
     return out
 
@@ -205,6 +208,7 @@ def main():
     p.add_argument("folder", nargs="?")
     p.add_argument("--example", action="store_true")
     p.add_argument("--held-out", action="store_true", help="with --example: a plan for the held-out set")
+    p.add_argument("--mark", help="the mark that was printed when the declaration was made; nothing is scored under another one")
     p.add_argument("--most-seconds", type=float, help="stop between two attempts after this long; the same command goes on later")
     a = p.parse_args()
     if a.example:
@@ -214,8 +218,9 @@ def main():
         p.error("a plan and a folder are needed")
     if not (Path(a.folder) / "declaration.json").exists():
         prepare(a.folder, json.loads(Path(a.plan).read_text(encoding="utf-8")))
+        print("declared; write this mark down somewhere else:", Ledger(a.folder).lines()[0]["mark"])
     left = run(a.folder, a.most_seconds, print)
-    print(f"{left} attempts are still to be made" if left else json.dumps(score(a.folder), indent=1))
+    print(f"{left} attempts are still to be made" if left else json.dumps(score(a.folder, a.mark), indent=1))
 
 
 if __name__ == "__main__":
