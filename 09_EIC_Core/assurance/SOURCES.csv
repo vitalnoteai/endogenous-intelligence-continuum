@@ -1,0 +1,46 @@
+number,name,stages,license as listed,license seen at the source,revision,where it was seen,date
+1,"Gemma 4 12B IT, QAT 4-bit",01 02 12,Apache-2.0,apache-2.0,29d097773436b69ff9feafd636ab4cf873786537,https://huggingface.co/api/models/google/gemma-4-12B-it-qat-q4_0-gguf,2026-12-22
+2,Qwen3.5-9B,01 02 04,Apache-2.0,apache-2.0,c202236235762e1c871ad0ccb60c8ee5ba337b9a,https://huggingface.co/api/models/Qwen/Qwen3.5-9B,2026-12-22
+3,Ministral 3 3B Instruct,02 05 08,Apache-2.0,apache-2.0,d07744a1b69c36ce86636d90ac03c7ca710d40d4,https://huggingface.co/api/models/mistralai/Ministral-3-3B-Instruct-2512,2026-12-22
+4,SmolLM3 3B,02 05 11,Apache-2.0,apache-2.0,fcdab600285a1a9288ed2b08a38e2499bb9cca79,https://huggingface.co/api/models/HuggingFaceTB/SmolLM3-3B,2026-12-22
+5,OLMo 3 7B Instruct,05 07 08,Apache-2.0,apache-2.0,6e5971d9eba42665f5bd5a0fcf047f299ce1dccc,https://huggingface.co/api/models/allenai/Olmo-3-7B-Instruct,2026-12-22
+6,Taskmaster-1,01 02 13,CC BY 4.0,CC-BY-4.0,,https://raw.githubusercontent.com/google-research-datasets/Taskmaster/master/TM-1-2019/README.md,2026-12-22
+7,OpenAssistant OASST1,02 10 12,Apache-2.0,apache-2.0,fdf72ae0827c1cda404aff25b6603abec9e3399b,https://huggingface.co/api/datasets/OpenAssistant/oasst1,2026-12-22
+8,TEACh,01 04 08 12,"MIT code and weights, Apache-2.0 images, CDLA-Sharing-1.0 other data",CDLA-Sharing-1.0; MIT,,https://raw.githubusercontent.com/alexa/teach/main/DATALICENSE,2026-12-22
+9,WebLINX,01 10 12,CC BY-NC-SA 4.0 on listed dataset,cc-by-nc-sa-4.0,a30ff2cbecb75f2d04fac75a2b92721c6c9e3f13,https://huggingface.co/api/datasets/McGill-NLP/WebLINX,2026-12-22
+10,NeMo Data Designer,01 05 13,Apache-2.0 for code,Apache-2.0,,https://raw.githubusercontent.com/NVIDIA-NeMo/DataDesigner/HEAD/LICENSE,2026-12-22
+11,Molmo2-4B,01 04 08,Apache-2.0,apache-2.0,042abfa7a38879a376cec03d949eff0aefaa0600,https://huggingface.co/api/models/allenai/Molmo2-4B,2026-12-22
+12,Whisper,01 02,MIT,MIT,,https://raw.githubusercontent.com/openai/whisper/HEAD/LICENSE,2026-12-22
+13,Docling,01 03 11,MIT for code,MIT,,https://raw.githubusercontent.com/docling-project/docling/HEAD/LICENSE,2026-12-22
+14,BGE small English v1.5,02 03 13,MIT,mit,5c38ec7c405ec4b44b94cc5a9bb96e735b38267a,https://huggingface.co/api/models/BAAI/bge-small-en-v1.5,2026-12-22
+15,Faiss,03 09 13,MIT,MIT,,https://raw.githubusercontent.com/facebookresearch/faiss/HEAD/LICENSE,2026-12-22
+16,Crossref REST,03 05 11,Metadata terms vary,CC-BY-4.0,,https://www.crossref.org/documentation/retrieve-metadata/rest-api/,2026-12-22
+17,Wikidata,03 04 11,CC0 for structured data,CC0,,https://www.wikidata.org/wiki/Wikidata:Licensing,2026-12-22
+18,NetworkX,04 07 11,BSD-3-Clause,BSD,,https://raw.githubusercontent.com/networkx/networkx/HEAD/LICENSE.txt,2026-12-22
+19,PyKEEN,04 05 08,MIT,MIT,,https://raw.githubusercontent.com/pykeen/pykeen/HEAD/LICENSE,2026-12-22
+20,Python Optimal Transport,04 07 08,MIT,MIT,,https://raw.githubusercontent.com/PythonOT/POT/HEAD/LICENSE,2026-12-22
+21,PyTorch Geometric,04 06 13,MIT,MIT,,https://raw.githubusercontent.com/pyg-team/pytorch_geometric/HEAD/LICENSE,2026-12-22
+22,PySR,06 07 08,Apache-2.0,Apache-2.0,,https://raw.githubusercontent.com/MilesCranmer/PySR/HEAD/LICENSE,2026-12-22
+23,DoWhy,04 07 11,MIT,MIT,,https://raw.githubusercontent.com/py-why/dowhy/HEAD/LICENSE,2026-12-22
+24,SymPy,06 10 11,BSD-style,BSD,,https://raw.githubusercontent.com/sympy/sympy/HEAD/LICENSE,2026-12-22
+25,Pint,03 04 11,BSD-style,BSD,,https://raw.githubusercontent.com/hgrecco/pint/HEAD/LICENSE,2026-12-22
+26,UCI household power measurements,03 04 08 13,CC BY 4.0,CC-BY-4.0,,https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption,2026-12-22
+27,SimPy,04 05 08 09,MIT,not confirmed,,https://gitlab.com/team-simpy/simpy/-/raw/master/LICENSE.txt,2026-12-22
+28,MuJoCo,04 07 08,Apache-2.0 for engine,Apache-2.0,,https://raw.githubusercontent.com/google-deepmind/mujoco/HEAD/LICENSE,2026-12-22
+29,Gymnasium,05 06 09,MIT for framework,MIT,,https://raw.githubusercontent.com/Farama-Foundation/Gymnasium/HEAD/LICENSE,2026-12-22
+30,MiniGrid,02 05 09,See project LICENSE,Apache-2.0,,https://raw.githubusercontent.com/Farama-Foundation/Minigrid/HEAD/LICENSE,2026-12-22
+31,PettingZoo,05 07 09,MIT for framework,MIT,,https://raw.githubusercontent.com/Farama-Foundation/PettingZoo/HEAD/LICENSE,2026-12-22
+32,OpenSpiel,05 07 08,Apache-2.0 for framework,Apache-2.0,,https://raw.githubusercontent.com/google-deepmind/open_spiel/HEAD/LICENSE,2026-12-22
+33,OR-Tools CP-SAT,08 09 11,Apache-2.0,Apache-2.0; MIT,,https://raw.githubusercontent.com/google/or-tools/HEAD/LICENSE,2026-12-22
+34,Hypothesis,06 08 11,MPL-2.0 with listed exceptions,MPL-2.0,,https://raw.githubusercontent.com/HypothesisWorks/hypothesis/HEAD/LICENSE.txt,2026-12-22
+35,gpt-oss-20b,05 07 11,Apache-2.0 plus usage policy,apache-2.0,6cee5e81ee83917806bbde320786a8fb61efebee,https://huggingface.co/api/models/openai/gpt-oss-20b,2026-12-22
+36,Mostly Basic Python Problems,06 10 11,CC BY 4.0,cc-by-4.0,4bb6404fdc6cacfda99d4ac4205087b89d32030c,https://huggingface.co/api/datasets/google-research-datasets/mbpp,2026-12-22
+37,pytest,06 10 11,MIT,MIT,,https://raw.githubusercontent.com/pytest-dev/pytest/HEAD/LICENSE,2026-12-22
+38,ARC-AGI-2,05 07 11,Apache-2.0 repository,Apache-2.0,,https://raw.githubusercontent.com/arcprize/ARC-AGI-2/HEAD/LICENSE,2026-12-22
+39,River,05 09 13,BSD-3-Clause,BSD,,https://raw.githubusercontent.com/online-ml/river/HEAD/LICENSE,2026-12-22
+40,Vowpal Wabbit,05 09 13,BSD-style,BSD,,https://raw.githubusercontent.com/VowpalWabbit/vowpal_wabbit/HEAD/LICENSE,2026-12-22
+41,llama.cpp,01 06 13,MIT,MIT,,https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/LICENSE,2026-12-22
+42,PyTorch,04 06 13,BSD-style and component terms,BSD,,https://raw.githubusercontent.com/pytorch/pytorch/HEAD/LICENSE,2026-12-22
+43,Ray,06 07 09,Apache-2.0,Apache-2.0; BSD; MIT,,https://raw.githubusercontent.com/ray-project/ray/HEAD/LICENSE,2026-12-22
+44,MLflow,09 11 13,Apache-2.0,Apache-2.0,,https://raw.githubusercontent.com/mlflow/mlflow/HEAD/LICENSE.txt,2026-12-22
+45,DuckDB,03 11 13,MIT,MIT,,https://raw.githubusercontent.com/duckdb/duckdb/HEAD/LICENSE,2026-12-22

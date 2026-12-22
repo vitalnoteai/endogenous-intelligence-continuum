@@ -1,0 +1,644 @@
+{
+ "schema": "eic-grounded-1",
+ "asked": 9590,
+ "guessing": 0.2031,
+ "right": {
+  "learned 1": 0.7989,
+  "shuffled 1": 0.4193,
+  "learned 2": 0.8084,
+  "shuffled 2": 0.4692,
+  "learned 3": 0.8011,
+  "shuffled 3": 0.3972,
+  "usual step": 0.2324
+ },
+ "worst_over_best_comparison": {
+  "gap": 0.3296,
+  "low": 0.2905,
+  "high": 0.3579,
+  "rooms": 14,
+  "of": [
+   "learned 1",
+   "shuffled 2"
+  ]
+ },
+ "runs": {
+  "learned 1": {
+   "lessons": 4200,
+   "seconds": 5.3,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "by lot",
+     "bits": 1.512
+    },
+    {
+     "lessons": 400,
+     "way": "by lot",
+     "bits": 1.592
+    },
+    {
+     "lessons": 600,
+     "way": "new words",
+     "bits": 1.608
+    },
+    {
+     "lessons": 800,
+     "way": "unsure",
+     "bits": 1.605
+    },
+    {
+     "lessons": 1000,
+     "way": "unsure",
+     "bits": 1.62
+    },
+    {
+     "lessons": 1200,
+     "way": "unsure",
+     "bits": 1.662
+    },
+    {
+     "lessons": 1400,
+     "way": "by lot",
+     "bits": 1.674
+    },
+    {
+     "lessons": 1600,
+     "way": "by lot",
+     "bits": 1.668
+    },
+    {
+     "lessons": 1800,
+     "way": "by lot",
+     "bits": 1.649
+    },
+    {
+     "lessons": 2000,
+     "way": "by lot",
+     "bits": 1.647
+    },
+    {
+     "lessons": 2200,
+     "way": "new words",
+     "bits": 1.682
+    },
+    {
+     "lessons": 2400,
+     "way": "new words",
+     "bits": 1.676
+    },
+    {
+     "lessons": 2600,
+     "way": "by lot",
+     "bits": 1.694
+    },
+    {
+     "lessons": 2800,
+     "way": "unsure",
+     "bits": 1.665
+    },
+    {
+     "lessons": 3000,
+     "way": "by lot",
+     "bits": 1.69
+    },
+    {
+     "lessons": 3200,
+     "way": "new words",
+     "bits": 1.687
+    },
+    {
+     "lessons": 3400,
+     "way": "by lot",
+     "bits": 1.687
+    },
+    {
+     "lessons": 3600,
+     "way": "by lot",
+     "bits": 1.675
+    },
+    {
+     "lessons": 3800,
+     "way": "by lot",
+     "bits": 1.642
+    },
+    {
+     "lessons": 4000,
+     "way": "unsure",
+     "bits": 1.605
+    },
+    {
+     "lessons": 4200,
+     "way": "new words",
+     "bits": 1.635
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": 1.575,
+     "blocks": 11
+    },
+    "new words": {
+     "progress": 0.073,
+     "blocks": 5
+    },
+    "unsure": {
+     "progress": -0.013,
+     "blocks": 5
+    }
+   },
+   "practice": 1.6493832516399485
+  },
+  "shuffled 1": {
+   "lessons": 1800,
+   "seconds": 2.4,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "by lot",
+     "bits": 0.197
+    },
+    {
+     "lessons": 400,
+     "way": "unsure",
+     "bits": 0.142
+    },
+    {
+     "lessons": 600,
+     "way": "by lot",
+     "bits": 0.088
+    },
+    {
+     "lessons": 800,
+     "way": "new words",
+     "bits": 0.054
+    },
+    {
+     "lessons": 1000,
+     "way": "new words",
+     "bits": 0.066
+    },
+    {
+     "lessons": 1200,
+     "way": "new words",
+     "bits": 0.075
+    },
+    {
+     "lessons": 1400,
+     "way": "unsure",
+     "bits": 0.086
+    },
+    {
+     "lessons": 1600,
+     "way": "by lot",
+     "bits": 0.09
+    },
+    {
+     "lessons": 1800,
+     "way": "by lot",
+     "bits": 0.09
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": 0.147,
+     "blocks": 4
+    },
+    "new words": {
+     "progress": -0.012,
+     "blocks": 3
+    },
+    "unsure": {
+     "progress": -0.044,
+     "blocks": 2
+    }
+   },
+   "practice": 0.09530509011532677
+  },
+  "learned 2": {
+   "lessons": 3800,
+   "seconds": 4.7,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "by lot",
+     "bits": 1.541
+    },
+    {
+     "lessons": 400,
+     "way": "by lot",
+     "bits": 1.654
+    },
+    {
+     "lessons": 600,
+     "way": "new words",
+     "bits": 1.704
+    },
+    {
+     "lessons": 800,
+     "way": "by lot",
+     "bits": 1.732
+    },
+    {
+     "lessons": 1000,
+     "way": "by lot",
+     "bits": 1.788
+    },
+    {
+     "lessons": 1200,
+     "way": "unsure",
+     "bits": 1.755
+    },
+    {
+     "lessons": 1400,
+     "way": "by lot",
+     "bits": 1.792
+    },
+    {
+     "lessons": 1600,
+     "way": "new words",
+     "bits": 1.782
+    },
+    {
+     "lessons": 1800,
+     "way": "by lot",
+     "bits": 1.82
+    },
+    {
+     "lessons": 2000,
+     "way": "new words",
+     "bits": 1.824
+    },
+    {
+     "lessons": 2200,
+     "way": "by lot",
+     "bits": 1.862
+    },
+    {
+     "lessons": 2400,
+     "way": "unsure",
+     "bits": 1.801
+    },
+    {
+     "lessons": 2600,
+     "way": "by lot",
+     "bits": 1.834
+    },
+    {
+     "lessons": 2800,
+     "way": "by lot",
+     "bits": 1.836
+    },
+    {
+     "lessons": 3000,
+     "way": "unsure",
+     "bits": 1.817
+    },
+    {
+     "lessons": 3200,
+     "way": "unsure",
+     "bits": 1.812
+    },
+    {
+     "lessons": 3400,
+     "way": "new words",
+     "bits": 1.795
+    },
+    {
+     "lessons": 3600,
+     "way": "new words",
+     "bits": 1.806
+    },
+    {
+     "lessons": 3800,
+     "way": "by lot",
+     "bits": 1.807
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": 1.888,
+     "blocks": 10
+    },
+    "new words": {
+     "progress": 0.039,
+     "blocks": 5
+    },
+    "unsure": {
+     "progress": -0.119,
+     "blocks": 4
+    }
+   },
+   "practice": 1.7107805214846303
+  },
+  "shuffled 2": {
+   "lessons": 2000,
+   "seconds": 3.2,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "by lot",
+     "bits": 0.146
+    },
+    {
+     "lessons": 400,
+     "way": "by lot",
+     "bits": 0.191
+    },
+    {
+     "lessons": 600,
+     "way": "new words",
+     "bits": 0.094
+    },
+    {
+     "lessons": 800,
+     "way": "unsure",
+     "bits": 0.085
+    },
+    {
+     "lessons": 1000,
+     "way": "new words",
+     "bits": 0.116
+    },
+    {
+     "lessons": 1200,
+     "way": "unsure",
+     "bits": 0.108
+    },
+    {
+     "lessons": 1400,
+     "way": "new words",
+     "bits": 0.106
+    },
+    {
+     "lessons": 1600,
+     "way": "unsure",
+     "bits": 0.106
+    },
+    {
+     "lessons": 1800,
+     "way": "by lot",
+     "bits": 0.115
+    },
+    {
+     "lessons": 2000,
+     "way": "new words",
+     "bits": 0.113
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": 0.2,
+     "blocks": 3
+    },
+    "new words": {
+     "progress": -0.07,
+     "blocks": 4
+    },
+    "unsure": {
+     "progress": -0.017,
+     "blocks": 3
+    }
+   },
+   "practice": 0.10637216911240942
+  },
+  "learned 3": {
+   "lessons": 4200,
+   "seconds": 7.1,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "unsure",
+     "bits": 1.407
+    },
+    {
+     "lessons": 400,
+     "way": "unsure",
+     "bits": 1.521
+    },
+    {
+     "lessons": 600,
+     "way": "by lot",
+     "bits": 1.513
+    },
+    {
+     "lessons": 800,
+     "way": "by lot",
+     "bits": 1.443
+    },
+    {
+     "lessons": 1000,
+     "way": "by lot",
+     "bits": 1.397
+    },
+    {
+     "lessons": 1200,
+     "way": "new words",
+     "bits": 1.455
+    },
+    {
+     "lessons": 1400,
+     "way": "unsure",
+     "bits": 1.455
+    },
+    {
+     "lessons": 1600,
+     "way": "by lot",
+     "bits": 1.45
+    },
+    {
+     "lessons": 1800,
+     "way": "new words",
+     "bits": 1.544
+    },
+    {
+     "lessons": 2000,
+     "way": "unsure",
+     "bits": 1.538
+    },
+    {
+     "lessons": 2200,
+     "way": "new words",
+     "bits": 1.555
+    },
+    {
+     "lessons": 2400,
+     "way": "unsure",
+     "bits": 1.551
+    },
+    {
+     "lessons": 2600,
+     "way": "by lot",
+     "bits": 1.56
+    },
+    {
+     "lessons": 2800,
+     "way": "new words",
+     "bits": 1.547
+    },
+    {
+     "lessons": 3000,
+     "way": "unsure",
+     "bits": 1.526
+    },
+    {
+     "lessons": 3200,
+     "way": "new words",
+     "bits": 1.524
+    },
+    {
+     "lessons": 3400,
+     "way": "by lot",
+     "bits": 1.53
+    },
+    {
+     "lessons": 3600,
+     "way": "unsure",
+     "bits": 1.517
+    },
+    {
+     "lessons": 3800,
+     "way": "by lot",
+     "bits": 1.516
+    },
+    {
+     "lessons": 4000,
+     "way": "unsure",
+     "bits": 1.504
+    },
+    {
+     "lessons": 4200,
+     "way": "by lot",
+     "bits": 1.524
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": -0.094,
+     "blocks": 8
+    },
+    "new words": {
+     "progress": 0.153,
+     "blocks": 5
+    },
+    "unsure": {
+     "progress": 1.465,
+     "blocks": 8
+    }
+   },
+   "practice": 1.70213372635952
+  },
+  "shuffled 3": {
+   "lessons": 2000,
+   "seconds": 2.8,
+   "stopped": "no more progress",
+   "curve": [
+    {
+     "lessons": 200,
+     "way": "unsure",
+     "bits": -0.26
+    },
+    {
+     "lessons": 400,
+     "way": "by lot",
+     "bits": 0.08
+    },
+    {
+     "lessons": 600,
+     "way": "by lot",
+     "bits": 0.064
+    },
+    {
+     "lessons": 800,
+     "way": "new words",
+     "bits": 0.055
+    },
+    {
+     "lessons": 1000,
+     "way": "unsure",
+     "bits": 0.051
+    },
+    {
+     "lessons": 1200,
+     "way": "unsure",
+     "bits": 0.056
+    },
+    {
+     "lessons": 1400,
+     "way": "by lot",
+     "bits": 0.057
+    },
+    {
+     "lessons": 1600,
+     "way": "by lot",
+     "bits": 0.059
+    },
+    {
+     "lessons": 1800,
+     "way": "by lot",
+     "bits": 0.067
+    },
+    {
+     "lessons": 2000,
+     "way": "by lot",
+     "bits": 0.06
+    }
+   ],
+   "ways": {
+    "by lot": {
+     "progress": 0.328,
+     "blocks": 6
+    },
+    "new words": {
+     "progress": -0.01,
+     "blocks": 1
+    },
+    "unsure": {
+     "progress": -0.258,
+     "blocks": 3
+    }
+   },
+   "practice": 0.07342513930156366
+  }
+ },
+ "source": {
+  "source": "ALFRED",
+  "part": "words",
+  "ready": true,
+  "stops": [],
+  "facts": {
+   "rows": 151664,
+   "usable": 116599,
+   "left_out": {
+    "the same line again": 35065
+   },
+   "systems": 112,
+   "words": 2100,
+   "often_enough": 641,
+   "different_events": 606,
+   "by": {
+    "person": 116599
+   }
+  },
+  "prints": {
+   "held": "778dd0afa5b4a9555176e26e1c0ff511922020aa8cf94e49b037f2d9f65daf93",
+   "practice": "fe664aa662a9779ace3b3dff0711898d8036a87a58f9428a2e654cff0ecd727d",
+   "learn": "1fc4e26685892e33b4f1111393cef3e98f5543f01e2b47c28b217c87f11e2ab9"
+  },
+  "set_aside": {
+   "held": 9590,
+   "practice": 16626,
+   "learn": 90383
+  },
+  "made by": "Shridhar et al., University of Washington, Allen Institute for AI and others",
+  "license": "MIT",
+  "link": "https://github.com/askforalfred/alfred",
+  "date": "2020",
+  "changes made": "steps written as codes, sentences kept as people wrote them"
+ },
+ "kept": "learned 2"
+}

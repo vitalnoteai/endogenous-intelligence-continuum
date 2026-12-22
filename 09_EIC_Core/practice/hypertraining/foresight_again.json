@@ -1,0 +1,971 @@
+{
+ "schema": "eic-foresight-1",
+ "cases": [
+  {
+   "world": "household power",
+   "hours": 34587,
+   "ahead": 1,
+   "practice": 17500,
+   "test": 16728,
+   "windows": [
+    [
+     0,
+     70,
+     2,
+     "level"
+    ],
+    [
+     0,
+     166,
+     2,
+     "level"
+    ],
+    [
+     0,
+     166,
+     4,
+     "level"
+    ],
+    [
+     0,
+     22,
+     2,
+     "level"
+    ],
+    [
+     0,
+     95,
+     1,
+     "level"
+    ],
+    [
+     0,
+     71,
+     3,
+     "level"
+    ],
+    [
+     0,
+     48,
+     3,
+     "level"
+    ],
+    [
+     0,
+     47,
+     1,
+     "level"
+    ],
+    [
+     0,
+     143,
+     1,
+     "level"
+    ],
+    [
+     0,
+     10,
+     1,
+     "level"
+    ],
+    [
+     0,
+     334,
+     2,
+     "level"
+    ],
+    [
+     0,
+     13,
+     4,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.6871,
+    "by lot": 0.7665
+   },
+   "share_of_error": {
+    "built": 0.6772,
+    "by lot": 0.7584,
+    "by hand": 0.7007,
+    "built, not learning on": 0.677,
+    "as it is": 1.0,
+    "a day ago": 1.8413
+   },
+   "within_its_95_percent": 0.9493,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.1061,
+     "low": 0.0903,
+     "high": 0.121,
+     "weeks": 101
+    },
+    "by hand": {
+     "less_error": 0.0335,
+     "low": 0.0261,
+     "high": 0.0407,
+     "weeks": 101
+    },
+    "built, not learning on": {
+     "less_error": -0.0004,
+     "low": -0.0017,
+     "high": 0.001,
+     "weeks": 101
+    },
+    "as it is": {
+     "less_error": 0.3214,
+     "low": 0.301,
+     "high": 0.3412,
+     "weeks": 101
+    },
+    "a day ago": {
+     "less_error": 0.6322,
+     "low": 0.6145,
+     "high": 0.6495,
+     "weeks": 101
+    }
+   }
+  },
+  {
+   "world": "household power",
+   "hours": 34587,
+   "ahead": 24,
+   "practice": 17500,
+   "test": 16728,
+   "windows": [
+    [
+     0,
+     72,
+     3,
+     "level"
+    ],
+    [
+     0,
+     143,
+     2,
+     "level"
+    ],
+    [
+     0,
+     47,
+     2,
+     "level"
+    ],
+    [
+     0,
+     311,
+     3,
+     "level"
+    ],
+    [
+     0,
+     24,
+     1,
+     "level"
+    ],
+    [
+     0,
+     119,
+     3,
+     "level"
+    ],
+    [
+     0,
+     150,
+     8,
+     "level"
+    ],
+    [
+     0,
+     195,
+     2,
+     "level"
+    ],
+    [
+     0,
+     37,
+     2,
+     "level"
+    ],
+    [
+     0,
+     144,
+     2,
+     "level"
+    ],
+    [
+     0,
+     60,
+     1,
+     "level"
+    ],
+    [
+     0,
+     78,
+     1,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.5407,
+    "by lot": 0.6109
+   },
+   "share_of_error": {
+    "built": 0.5534,
+    "by lot": 0.6164,
+    "by hand": 0.5661,
+    "built, not learning on": 0.5542,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9554,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.1015,
+     "low": 0.0864,
+     "high": 0.1159,
+     "weeks": 101
+    },
+    "by hand": {
+     "less_error": 0.0226,
+     "low": 0.0091,
+     "high": 0.0364,
+     "weeks": 101
+    },
+    "built, not learning on": {
+     "less_error": 0.0015,
+     "low": -0.0011,
+     "high": 0.0041,
+     "weeks": 101
+    },
+    "as it is": {
+     "less_error": 0.4457,
+     "low": 0.4237,
+     "high": 0.4667,
+     "weeks": 101
+    },
+    "a day ago": {
+     "less_error": 0.4457,
+     "low": 0.4237,
+     "high": 0.4667,
+     "weeks": 101
+    }
+   }
+  },
+  {
+   "world": "bike hire",
+   "hours": 17544,
+   "ahead": 1,
+   "practice": 8772,
+   "test": 8722,
+   "windows": [
+    [
+     0,
+     9,
+     1,
+     "level"
+    ],
+    [
+     0,
+     177,
+     1,
+     "level"
+    ],
+    [
+     0,
+     1,
+     2,
+     "level"
+    ],
+    [
+     0,
+     166,
+     2,
+     "level"
+    ],
+    [
+     0,
+     335,
+     2,
+     "level"
+    ],
+    [
+     0,
+     1,
+     1,
+     "level"
+    ],
+    [
+     0,
+     23,
+     1,
+     "level"
+    ],
+    [
+     0,
+     344,
+     3,
+     "level"
+    ],
+    [
+     0,
+     166,
+     3,
+     "level"
+    ],
+    [
+     0,
+     336,
+     1,
+     "level"
+    ],
+    [
+     0,
+     23,
+     2,
+     "level"
+    ],
+    [
+     0,
+     166,
+     1,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.2565,
+    "by lot": 0.4667
+   },
+   "share_of_error": {
+    "built": 0.1843,
+    "by lot": 0.4009,
+    "by hand": 0.304,
+    "built, not learning on": 0.185,
+    "as it is": 1.0,
+    "a day ago": 1.1172
+   },
+   "within_its_95_percent": 0.9145,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.5411,
+     "low": 0.4894,
+     "high": 0.5833,
+     "weeks": 52
+    },
+    "by hand": {
+     "less_error": 0.3942,
+     "low": 0.3464,
+     "high": 0.4381,
+     "weeks": 52
+    },
+    "built, not learning on": {
+     "less_error": 0.0038,
+     "low": -0.0127,
+     "high": 0.0188,
+     "weeks": 52
+    },
+    "as it is": {
+     "less_error": 0.8161,
+     "low": 0.7898,
+     "high": 0.8391,
+     "weeks": 52
+    },
+    "a day ago": {
+     "less_error": 0.8353,
+     "low": 0.8173,
+     "high": 0.8501,
+     "weeks": 52
+    }
+   }
+  },
+  {
+   "world": "bike hire",
+   "hours": 17544,
+   "ahead": 24,
+   "practice": 8772,
+   "test": 8722,
+   "windows": [
+    [
+     0,
+     143,
+     3,
+     "level"
+    ],
+    [
+     0,
+     75,
+     2,
+     "level"
+    ],
+    [
+     0,
+     307,
+     6,
+     "level"
+    ],
+    [
+     0,
+     305,
+     1,
+     "level"
+    ],
+    [
+     0,
+     149,
+     4,
+     "level"
+    ],
+    [
+     5,
+     59,
+     31,
+     "level"
+    ],
+    [
+     0,
+     312,
+     1,
+     "level"
+    ],
+    [
+     0,
+     314,
+     3,
+     "level"
+    ],
+    [
+     6,
+     388,
+     4,
+     "level"
+    ],
+    [
+     0,
+     77,
+     12,
+     "level"
+    ],
+    [
+     0,
+     5,
+     4,
+     "rise"
+    ],
+    [
+     3,
+     91,
+     200,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.5189,
+    "by lot": 0.6839
+   },
+   "share_of_error": {
+    "built": 0.444,
+    "by lot": 0.665,
+    "by hand": 0.4788,
+    "built, not learning on": 0.5424,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9061,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.3324,
+     "low": 0.2645,
+     "high": 0.3972,
+     "weeks": 52
+    },
+    "by hand": {
+     "less_error": 0.0724,
+     "low": -0.0025,
+     "high": 0.149,
+     "weeks": 52
+    },
+    "built, not learning on": {
+     "less_error": 0.1815,
+     "low": 0.1107,
+     "high": 0.2506,
+     "weeks": 52
+    },
+    "as it is": {
+     "less_error": 0.5566,
+     "low": 0.4896,
+     "high": 0.6101,
+     "weeks": 52
+    },
+    "a day ago": {
+     "less_error": 0.5566,
+     "low": 0.4896,
+     "high": 0.6101,
+     "weeks": 52
+    }
+   }
+  },
+  {
+   "world": "air in Beijing",
+   "hours": 43824,
+   "ahead": 1,
+   "practice": 21912,
+   "test": 21394,
+   "windows": [
+    [
+     0,
+     1,
+     1,
+     "level"
+    ],
+    [
+     0,
+     18,
+     1,
+     "level"
+    ],
+    [
+     3,
+     0,
+     8,
+     "rise"
+    ],
+    [
+     6,
+     0,
+     6,
+     "level"
+    ],
+    [
+     1,
+     0,
+     3,
+     "rise"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.9354,
+    "by lot": 0.9386
+   },
+   "share_of_error": {
+    "built": 0.9318,
+    "by lot": 0.9322,
+    "by hand": 0.949,
+    "built, not learning on": 0.9326,
+    "as it is": 1.0,
+    "a day ago": 20.4065
+   },
+   "within_its_95_percent": 0.9619,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.0002,
+     "low": -0.008,
+     "high": 0.0079,
+     "weeks": 130
+    },
+    "by hand": {
+     "less_error": 0.0184,
+     "low": 0.0137,
+     "high": 0.0226,
+     "weeks": 130
+    },
+    "built, not learning on": {
+     "less_error": 0.001,
+     "low": -0.0013,
+     "high": 0.0035,
+     "weeks": 130
+    },
+    "as it is": {
+     "less_error": 0.068,
+     "low": 0.0508,
+     "high": 0.0838,
+     "weeks": 130
+    },
+    "a day ago": {
+     "less_error": 0.9544,
+     "low": 0.9471,
+     "high": 0.9603,
+     "weeks": 130
+    }
+   }
+  },
+  {
+   "world": "air in Beijing",
+   "hours": 43824,
+   "ahead": 24,
+   "practice": 21912,
+   "test": 21394,
+   "windows": [
+    [
+     3,
+     11,
+     6,
+     "level"
+    ],
+    [
+     5,
+     29,
+     6,
+     "rise"
+    ],
+    [
+     4,
+     0,
+     8,
+     "rise"
+    ],
+    [
+     3,
+     1,
+     24,
+     "rise"
+    ],
+    [
+     4,
+     0,
+     51,
+     "rise"
+    ],
+    [
+     4,
+     123,
+     18,
+     "rise"
+    ],
+    [
+     1,
+     0,
+     1,
+     "level"
+    ],
+    [
+     0,
+     342,
+     4,
+     "level"
+    ],
+    [
+     1,
+     0,
+     5,
+     "level"
+    ],
+    [
+     6,
+     7,
+     6,
+     "level"
+    ],
+    [
+     1,
+     15,
+     90,
+     "rise"
+    ],
+    [
+     5,
+     19,
+     34,
+     "rise"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.6535,
+    "by lot": 0.663
+   },
+   "share_of_error": {
+    "built": 0.6794,
+    "by lot": 0.6772,
+    "by hand": 0.6987,
+    "built, not learning on": 0.6961,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9362,
+   "built_against": {
+    "by lot": {
+     "less_error": -0.0031,
+     "low": -0.0241,
+     "high": 0.014,
+     "weeks": 130
+    },
+    "by hand": {
+     "less_error": 0.0274,
+     "low": 0.0042,
+     "high": 0.0503,
+     "weeks": 130
+    },
+    "built, not learning on": {
+     "less_error": 0.0239,
+     "low": 0.0089,
+     "high": 0.0401,
+     "weeks": 130
+    },
+    "as it is": {
+     "less_error": 0.3199,
+     "low": 0.2694,
+     "high": 0.3674,
+     "weeks": 130
+    },
+    "a day ago": {
+     "less_error": 0.3199,
+     "low": 0.2694,
+     "high": 0.3674,
+     "weeks": 130
+    }
+   }
+  },
+  {
+   "world": "road traffic",
+   "hours": 52551,
+   "ahead": 1,
+   "practice": 26275,
+   "test": 24382,
+   "windows": [
+    [
+     0,
+     168,
+     2,
+     "level"
+    ],
+    [
+     0,
+     165,
+     1,
+     "level"
+    ],
+    [
+     0,
+     10,
+     1,
+     "level"
+    ],
+    [
+     0,
+     47,
+     2,
+     "level"
+    ],
+    [
+     0,
+     23,
+     2,
+     "level"
+    ],
+    [
+     0,
+     336,
+     1,
+     "level"
+    ],
+    [
+     0,
+     335,
+     1,
+     "level"
+    ],
+    [
+     0,
+     165,
+     3,
+     "level"
+    ],
+    [
+     0,
+     24,
+     1,
+     "level"
+    ],
+    [
+     0,
+     0,
+     2,
+     "level"
+    ],
+    [
+     0,
+     141,
+     2,
+     "level"
+    ],
+    [
+     0,
+     0,
+     1,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.2745,
+    "by lot": 0.5338
+   },
+   "share_of_error": {
+    "built": 0.1761,
+    "by lot": 0.464,
+    "by hand": 0.2552,
+    "built, not learning on": 0.1826,
+    "as it is": 1.0,
+    "a day ago": 1.3528
+   },
+   "within_its_95_percent": 0.9645,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.6207,
+     "low": 0.5926,
+     "high": 0.6495,
+     "weeks": 156
+    },
+    "by hand": {
+     "less_error": 0.3101,
+     "low": 0.2878,
+     "high": 0.3333,
+     "weeks": 156
+    },
+    "built, not learning on": {
+     "less_error": 0.0355,
+     "low": 0.0144,
+     "high": 0.056,
+     "weeks": 156
+    },
+    "as it is": {
+     "less_error": 0.824,
+     "low": 0.8088,
+     "high": 0.8395,
+     "weeks": 156
+    },
+    "a day ago": {
+     "less_error": 0.8698,
+     "low": 0.8563,
+     "high": 0.8822,
+     "weeks": 156
+    }
+   }
+  },
+  {
+   "world": "road traffic",
+   "hours": 52551,
+   "ahead": 24,
+   "practice": 26275,
+   "test": 24382,
+   "windows": [
+    [
+     1,
+     287,
+     200,
+     "level"
+    ],
+    [
+     0,
+     141,
+     3,
+     "level"
+    ],
+    [
+     0,
+     313,
+     2,
+     "level"
+    ],
+    [
+     0,
+     101,
+     91,
+     "level"
+    ],
+    [
+     0,
+     312,
+     2,
+     "level"
+    ],
+    [
+     0,
+     145,
+     2,
+     "level"
+    ],
+    [
+     0,
+     145,
+     1,
+     "level"
+    ],
+    [
+     0,
+     143,
+     4,
+     "level"
+    ],
+    [
+     0,
+     120,
+     1,
+     "level"
+    ],
+    [
+     0,
+     126,
+     2,
+     "level"
+    ],
+    [
+     4,
+     0,
+     26,
+     "level"
+    ],
+    [
+     4,
+     365,
+     2,
+     "level"
+    ]
+   ],
+   "on_practice": {
+    "built": 0.3838,
+    "by lot": 0.606
+   },
+   "share_of_error": {
+    "built": 0.2822,
+    "by lot": 0.6875,
+    "by hand": 0.3314,
+    "built, not learning on": 0.3041,
+    "as it is": 1.0,
+    "a day ago": 1.0
+   },
+   "within_its_95_percent": 0.9591,
+   "built_against": {
+    "by lot": {
+     "less_error": 0.5894,
+     "low": 0.4682,
+     "high": 0.7081,
+     "weeks": 156
+    },
+    "by hand": {
+     "less_error": 0.1486,
+     "low": 0.0989,
+     "high": 0.1945,
+     "weeks": 156
+    },
+    "built, not learning on": {
+     "less_error": 0.0712,
+     "low": 0.0508,
+     "high": 0.0917,
+     "weeks": 156
+    },
+    "as it is": {
+     "less_error": 0.7175,
+     "low": 0.6855,
+     "high": 0.747,
+     "weeks": 156
+    },
+    "a day ago": {
+     "less_error": 0.7175,
+     "low": 0.6855,
+     "high": 0.747,
+     "weeks": 156
+    }
+   }
+  }
+ ]
+}

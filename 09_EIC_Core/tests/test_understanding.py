@@ -259,12 +259,14 @@ class Rehearsing(Case):
         id = self.mind.hear("Build a pump that gives insulin to children at night.")
         self.permanent.state(dict(asking="never"))
         self.assertIsNone(self.mind.view(id)["question"])
-        self.permanent.state(dict(asking="often"))
-        asked = 0
-        while (q := self.mind.view(id)["question"]) and asked < 9:
-            self.mind.answer(id, UNSURE)
-            asked += 1
-        self.assertGreater(asked, 2)
+        asked = {}
+        for word in ("matters", "often"):
+            self.permanent.state(dict(asking=word))
+            id, asked[word] = self.mind.hear("Build a pump that gives insulin to children at night."), 0
+            while self.mind.view(id)["question"] and asked[word] < 9:
+                self.mind.answer(id, UNSURE)
+                asked[word] += 1
+        self.assertGreater(asked["often"], asked["matters"])
 
     def test_a_draft_is_held_against_what_was_asked(self):
         id = self.mind.hear("Write a leaflet for my patients because many of them skip the last dose. It must not mention prices.")
