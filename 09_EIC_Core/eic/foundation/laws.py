@@ -10,7 +10,7 @@ foreseen new results that the description had wrong. One wrong forecast takes it
 """
 import ast
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 
 from .procedure import fold, make, runner
 
@@ -44,46 +44,96 @@ class Law:
         return what
 
 
+def placed(role, a):
+    """The entry a role stands for in one step: params are filled in, members named outright stay."""
+    return role[0], tuple(a[w] if isinstance(w, str) else w for w in role[1])
+
+
+def role_of(entry, params, kinds, a):
+    """The entry told by the part each member plays in the step, so that it holds for whoever plays it next time."""
+    out = []
+    for kind, member in zip(kinds, entry[1]):
+        out.append(next((p for p, k in params if k == kind and a[p] == member and p not in out), member))
+    return entry[0], tuple(out)
+
+
 class Memory:
-    """Everything done so far, as rows a rule can go through, and the cases that follow from it."""
+    """Everything done so far, as rows a rule can go through, and the cases that follow from it.
+
+    A step is told as seen from the members the question is about: whether it was made with them, or with others.
+    """
 
     def __init__(self, engine):
         self.engine, self.moves = engine, [m.name for m in engine.system.moves if m.by]
-        self.keys = list(engine.slot)
+        self.keys, self.sizes = list(engine.slot), dict(engine.system.sizes)
+        self.params = {m.name: m.params for m in engine.system.moves}
+        self.rows, self.seen = {}, {}
+        self.several = any(n > 1 for n in self.sizes.values())
 
-    def row(self, name):
+    def subject(self, entry):
+        """The members an entry is about, where there is more than one of the kind."""
+        return tuple((k, w) for k, w in zip(self.engine.system.store(entry[0]).index, entry[1]) if self.sizes[k] > 1)
+
+    def row(self, name, a=None, subject=()):
         """One step: which move it was, or that EIC only waited. What a rule keeps in mind is built from these."""
-        return tuple(int(name == m) for m in (*self.moves, WAITED))
+        key = name, tuple(a.items()) if subject and a else (), subject
+        if key not in self.rows:
+            self.rows[key] = self._row(name, a, subject)
+        return self.rows[key]
 
-    def cases(self, seen, move, entry, frame):
+    def _row(self, name, a, subject):
+        there = {}
+        for p, k in self.params.get(name, ()) if subject else ():
+            there.setdefault(k, set()).add(a[p])
+        mine = all(member in there[k] for k, member in subject if k in there)
+        own = tuple(int(mine and name == m) for m in (*self.moves, WAITED))
+        return own + tuple(int(not mine and name == m) for m in self.moves) if self.several else own
+
+    def cases(self, seen, move, role, frame):
         """What a frame makes of everything seen: what was there to go on, and what has to be foreseen."""
-        out, done = [], []
-        for x in seen:
-            if x["move"] == move and entry in x["before"] and entry in x["after"]:
+        out = []
+        for n, x in enumerate(seen):
+            entry = placed(role, x["with"]) if x["move"] == move else None
+            if entry in x["before"] and entry in x["after"]:
                 said, came = x["said"].get(entry), plain(x["after"][entry])
                 if frame.asks == WHETHER and len(said or ()) != 1:
                     continue
                 described = plain(said[0]) if said else plain(x["before"][entry])
-                given = self.given(x["with"], x["before"], entry, frame.sees, described)
+                given = self.given(move, x["with"], x["before"], role, frame.sees, described)
                 if frame.sees == PAST:
-                    given["h"] = [list(r) for r in done]
+                    who = self.subject(entry)
+                    given["h"] = [list(self.row(y["move"], y["with"], who)) for y in seen[:n]]
                 if frame.asks == WHETHER:
                     out.append((given, came == described))
                 else:
                     out.append((given, came))
-            done.append(self.row(x["move"]))
         return out
 
-    def given(self, a, before, entry, sees, described):
+    def given(self, move, a, before, role, sees, described):
         given = {f"a_{p}": v for p, v in a.items() if self.many(p)}
-        given |= {"e": plain(before[entry]), "d": described}
+        given |= {"e": plain(before[placed(role, a)]), "d": described}
         if sees == SIGHT:
-            given |= {f"v{i}": plain(before[k]) for i, k in enumerate(self.keys) if k in before and k != entry}
+            for i, r in enumerate(self.sights(move)):
+                k = placed(r, a)
+                if k in before and r != role and k != placed(role, a):
+                    given[f"v{i}"] = plain(before[k])
         return given
 
+    def sights(self, move):
+        """The entries a step can be told by: those its own members have a part in, then the rest where there is one of each."""
+        if move not in self.seen:
+            self.seen[move] = self._sights(move)
+        return self.seen[move]
+
+    def _sights(self, move):
+        params, out = self.params[move], []
+        for s in self.engine.system.stores:
+            out += [(s.name, where) for where in product(*([p for p, k in params if k == kind] for kind in s.index))]
+        named = {r[0] for r in out}
+        return out + [k for k in self.keys if k[0] not in named and all(self.sizes[i] == 1 for i in self.engine.system.store(k[0]).index)]
+
     def many(self, param):
-        sizes = dict(self.engine.system.sizes)
-        return any(q == param and sizes[k] > 1 for m in self.engine.system.moves for q, k in m.params)
+        return any(q == param and self.sizes[k] > 1 for m in self.engine.system.moves for q, k in m.params)
 
 
 ITSELF, SIGHT, PAST = "the record itself", "everything in sight", "what happened before"
@@ -104,11 +154,11 @@ class Frame:
 FRAMES = tuple(Frame(sees, asks) for sees in (ITSELF, SIGHT, PAST) for asks in (WHETHER, VALUE))
 
 
-def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None):
+def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None, most=None):
     """A rule for what `move` does to `entry` that fits everything seen; or None.
 
     `wrong` are rules a later result refuted, `known` are ways of keeping something in mind that served before, and
-    `note(old, new, why)` is told each time the question itself is posed anew.
+    `note(old, new, why)` is told each time the question itself is posed anew. `most` limits the effort for each way of posing it.
     """
     kind, last, why = memory.engine.system.store(entry[0]), None, ""
     for frame in FRAMES:
@@ -130,13 +180,14 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None):
             why = "when the description fails, no one thing happens instead"
             continue
         part = control.part(0.35)
+        part.effort = min(part.effort, most or part.effort)
         made = make(cases, part, deepest=4 if frame.sees != PAST else 5, known=known)
         control.spend(part.spent)
         rules = [f"(d if {t} else {other})" if other else t for t in made.fits]
         rules = [t for t in rules if t not in wrong]
         if rules:
             text, hidden = unfolded(rules[0])
-            return Law(move, entry, text, tuple(sorted(cases[0][0])), frame.sees, hidden, tuple(rules[1:]), made.held_back,
+            return Law(move, entry, text, tuple(sorted({n for given, _ in cases for n in given})), frame.sees, hidden, tuple(rules[1:]), made.held_back,
                        source=rules[0], value=kind.value)
         why = made.why if not made.fits else "every rule found this way was refuted later"
     return None
@@ -144,8 +195,9 @@ def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None):
 
 def _otherwise(memory, seen, move, entry):
     """What happens to the entry when the description does not come true: nothing, or always the same."""
-    came = [(plain(x["before"][entry]), plain(x["after"][entry])) for x in seen if x["move"] == move and entry in x["before"]
-            and entry in x["after"] and len(x["said"].get(entry) or ()) == 1 and x["after"][entry] != x["said"][entry][0]]
+    steps = [(placed(entry, x["with"]), x) for x in seen if x["move"] == move]
+    came = [(plain(x["before"][k]), plain(x["after"][k])) for k, x in steps if k in x["before"]
+            and k in x["after"] and len(x["said"].get(k) or ()) == 1 and x["after"][k] != x["said"][k][0]]
     if all(a == b for a, b in came):
         return "e"
     return repr(came[0][1]) if len({b for _, b in came}) == 1 else None
@@ -176,9 +228,17 @@ class Foresight:
 
     def __init__(self, memory, laws=()):
         self.memory, self.laws = memory, list(laws)
-        self.hidden = list(dict.fromkeys(h for law in self.laws for h in law.hidden))
-        self.keeps = [runner(body, ["s", "x", "p"]) for body, _ in self.hidden]
-        self.needs_last = any("p[" in body for body, _ in self.hidden)
+        self.hidden, self.keeps = [], []                 # (how it is kept, the members it is kept for)
+        for law in self.laws:
+            kinds = memory.engine.system.store(law.entry[0]).index
+            for where in product(*(range(memory.sizes[k]) if isinstance(w, str) else (w,) for w, k in zip(law.entry[1], kinds))):
+                for h in law.hidden:
+                    one = (h, memory.subject((law.entry[0], where)))
+                    if one not in self.hidden:
+                        self.hidden.append(one)
+                        self.keeps.append(runner(h[0], ["s", "x", "p"]))
+        self.at = {one: i for i, one in enumerate(self.hidden)}
+        self.needs_last = any("p[" in body for (body, _), _ in self.hidden)
         self.rules = {}
         for law in self.laws:
             names = [*(n for n in law.names if n != "h"), *(f"f{i}" for i in range(len(law.hidden)))]
@@ -186,28 +246,32 @@ class Foresight:
 
     def tail(self, seen):
         """The hidden values after everything done so far."""
-        rows = [self.memory.row(x["move"]) for x in seen]
-        out = tuple(fold(k, ast.literal_eval(start), rows) for k, (_, start) in zip(self.keeps, self.hidden))
-        return (*out, rows[-1] if rows else None) if self.needs_last else out
+        steps = [(x["move"], tuple(sorted(x["with"].items()))) for x in seen]
+        out = tuple(fold(k, ast.literal_eval(start), [self.memory.row(m, dict(a), who) for m, a in steps])
+                    for k, ((_, start), who) in zip(self.keeps, self.hidden))
+        return (*out, steps[-1] if steps else None) if self.needs_last else out
 
     def after(self, m, a, s, t, width):
         """What a step really leads to: `t` is what the description says it leads to from `s`."""
         slot, tail = self.memory.engine.slot, s[width:]
         t = list(t[:width])
         for law, rule in self.rules.get(m.name, ()):
-            before = {k: s[i] for k, i in slot.items()}
-            given = {k: v for k, v in self.memory.given(a, before, law.entry, law.level, plain(t[slot[law.entry]])).items()}
-            given |= {f"f{i}": tail[self.hidden.index(h)] for i, h in enumerate(law.hidden)}
+            before, entry = {k: s[i] for k, i in slot.items()}, placed(law.entry, a)
+            who = self.memory.subject(entry)
+            given = self.memory.given(m.name, a, before, law.entry, law.level, plain(t[slot[entry]]))
+            given |= {f"f{i}": tail[self.at[h, who]] for i, h in enumerate(law.hidden)}
             try:
                 v = rule(**given)
             except (OverflowError, TypeError, IndexError):
                 continue
-            t[slot[law.entry]] = bool(v) if law.value == "bool" else None if v == -1 and not _number(law) else v
+            t[slot[entry]] = bool(v) if law.value == "bool" else None if v == -1 and not _number(law) else v
         if self.hidden:
-            row = self.memory.row(m.name)
-            last = tail[-1] if self.needs_last and tail[-1] is not None else row
-            new = tuple(k(v, row, last) for k, v in zip(self.keeps, tail))
-            tail = (*new, row) if self.needs_last else new
+            now = (m.name, tuple(sorted(a.items())))
+            last = tail[-1] if self.needs_last and tail[-1] is not None else now
+            new = []
+            for k, v, (_, who) in zip(self.keeps, tail, self.hidden):
+                new.append(k(v, self.memory.row(m.name, a, who), self.memory.row(last[0], dict(last[1]), who)))
+            tail = (*new, now) if self.needs_last else new
         return tuple(t) + tuple(tail)
 
 

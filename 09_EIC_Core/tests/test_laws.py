@@ -7,6 +7,7 @@ import unittest
 
 from eic.foundation import EIC, mechanisms
 from eic.foundation.discovered import form, origin, written
+from eic.foundation.explore import Engine
 from eic.foundation.laws import Law, Memory, learn
 from eic.foundation.loop import Control
 from eic.foundation.systems import Unfit, load
@@ -39,6 +40,27 @@ class Odd(Live):
         before, after = ({k[0]: s[i] for k, i in self.e.slot.items()} for s in (self.s, t))
         self.truth(before, after, target, self.memory)
         self.now(tuple(after[k[0]] for k in self.e.slot))
+        return dict(key=key)
+
+
+class Crowd(Odd):
+    """The same with several members, each with a memory of its own."""
+
+    def send(self, key, target, body):
+        who = body["with"]["a"]
+        there = {(m.name, a["a"]): t for i, t in self.e.after(self.s) for m, a in [self.e.calls[i]]}
+        t = there.get((target, who))
+        if t is None:
+            raise PermissionError("cannot be made now")
+        self.made.append(target)
+        self.kept[key] = body
+        own = {k[0]: i for k, i in self.e.slot.items() if k[1] == (who,)}
+        before, after = ({n: s[i] for n, i in own.items()} for s in (self.s, t))
+        self.truth(before, after, target, self.memory.setdefault(who, {}))
+        t = list(t)
+        for n, i in own.items():
+            t[i] = after[n]
+        self.now(tuple(t))
         return dict(key=key)
 
 
@@ -100,7 +122,7 @@ class Discovering(unittest.TestCase):
 
     def test_no_rule_is_claimed_where_there_is_none(self):
         rng, seen = random.Random(1), []
-        memory = Memory(__import__("eic.foundation.explore", fromlist=["Engine"]).Engine(load(LIGHT)))
+        memory = Memory(Engine(load(LIGHT)))
         on = ("on", (0,))
         for _ in range(60):
             came = rng.random() < 0.5
@@ -127,7 +149,7 @@ class Building(unittest.TestCase):
     def test_the_description_with_the_rule_in_it_does_what_the_live_system_does(self):
         description, about = written(load(HOIST), [self.RULE])
         live, rng = Odd(HOIST, wears), random.Random(3)
-        e = __import__("eic.foundation.explore", fromlist=["Engine"]).Engine(load(description))
+        e = Engine(load(description))
         s = e.start
         for n in range(400):
             here = {about["cases"][e.calls[i][0].name]["move"]: t for i, t in e.after(s)}
@@ -146,6 +168,33 @@ class Building(unittest.TestCase):
                 pass
         with self.assertRaises(Unfit):
             written(load(HOIST | dict(kinds=dict(unit=2))), [self.RULE])
+
+
+class Several(unittest.TestCase):
+    """What was found with some members has to hold for others, and for each of them apart."""
+    RULE = Law("lift", ("torn", ("a",)), "e if f0 < 2 else True", ("d", "e"), "what happened before", (("(0 if 0 < x[2] else s + x[0])", "0"),))
+
+    def test_a_rule_found_with_two_members_names_the_part_they_play(self):
+        eic, said = EIC(), LIGHT | dict(kinds=dict(unit=2))
+        eic.outside.ports["move"] = live = Crowd(said, second_push)
+        eic.ask("rig", said)
+        for m in said["moves"]:
+            eic.outside.grant(m["name"], "owner", "move", m["name"], 1000, 1000)
+        r = eic.examine("rig", live, trials=60, seconds=40)
+        self.assertEqual([(a["move"], a["standing"]) for a in r["abilities"]], [("push", "supported")])
+        self.assertIn("on['a']", r["abilities"][0]["says"])
+
+    def test_it_holds_in_a_description_with_more_members_than_it_was_found_with(self):
+        description, about = written(load(HOIST | dict(kinds=dict(unit=2))), [self.RULE])
+        three, rng = description | dict(kinds=dict(unit=3)), random.Random(5)
+        live, e = Crowd(HOIST | dict(kinds=dict(unit=3)), wears), Engine(load(three))
+        s = e.start
+        for n in range(600):
+            here = {(about["cases"][e.calls[i][0].name]["move"], e.calls[i][1]["a"]): t for i, t in e.after(s)}
+            move, who = rng.choice(sorted(here))
+            live.send(str(n), move, {"with": dict(a=who)})
+            s = here[move, who]
+            self.assertEqual({k: s[e.slot[k]] for k in live.state()}, live.state())
 
 
 class Mechanisms(unittest.TestCase):

@@ -11,7 +11,7 @@ from heapq import heappop, heappush
 from itertools import count, product
 
 from .discovered import origin
-from .laws import PROOF, VALUE, WAITED, Foresight, Frame, Memory, learn, together, unfolded
+from .laws import PROOF, VALUE, WAITED, Foresight, Frame, Memory, learn, placed, role_of, together, unfolded
 from .effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Wish
 from .explore import Engine, TooLarge
 from .loop import Step, pursue
@@ -19,6 +19,8 @@ from .systems import BOOL, NOBODY, NUMBER, Unfit, dump, reference, top, tree
 
 WIDEST = 3000         # situations kept in mind at once, and sets of them looked at for one route
 ROUNDS = 5            # times one step is taken from the same place before that is called going in circles
+FIRST = 4000          # effort for the first attempt at a rule
+MORE = 5              # an attempt to make a rule that led to nothing is repeated once there is a fifth more to go on
 PATIENT = 12          # steps one way of finding out is given before another is taken up
 NEAR = 2000            # situations looked through for one where a move in question was not tried
 IN_SIGHT = "the move in question in every situation in sight"
@@ -46,12 +48,13 @@ class Model:
         self.system, self.engine, self.seen = system, Engine(system), list(seen)
         self.told = told or self.engine                   # the owner's description, which a correction never replaces
         self.keys = list(self.engine.slot)
+        self.after = {}                                   # where each step leads from each situation looked at
         self.closed, self.foresight = {}, None            # what EIC learned to foresee beyond the description
 
     def foresee(self, laws):
         """Use these rules from now on. The hidden values they keep are worked out from everything done so far."""
         self.foresight = Foresight(Memory(self.engine), laws) if laws else None
-        self.closed = {}
+        self.closed, self.after = {}, {}
 
     def placed(self, belief):
         """The same situations with the values nobody can see filled in."""
@@ -152,6 +155,14 @@ class Model:
         return self.spread(out)
 
     def next(self, s):
+        """Every step that can be made here, and where it leads."""
+        if s not in self.after:
+            if len(self.after) > WIDEST * 4:
+                self.after.clear()
+            self.after[s] = self._next(s)
+        return self.after[s]
+
+    def _next(self, s):
         there = dict(self.engine.after(s))
         if self.foresight:
             there = {i: self.foresight.after(*self.engine.calls[i], s, t, len(self.keys)) if self.engine.calls[i][0].by else t
@@ -308,6 +319,8 @@ class Operation:
         self.trials, self.tried, self.doubt = trials, 0, doubt      # doubt: try the description itself, though nothing went wrong
         self.turned, self.way, self.queue, self.round = 0, 0, [], 0      # the way of finding out in use
         self.known, self.reframed = list(known), []    # ways of keeping something in mind that served before; questions posed anew
+        self.attempts = Counter()                      # each further attempt at the same rule may cost twice as much
+        self.again = {}                                # how many steps of a move there must be before it is worth another attempt
         self.gaps, self.laws, self.wrong = {}, [], []  # what cannot be foreseen, the rules made for it, rules refuted
         self.been, self.held = Counter(), 0            # steps taken from the same place; how often the aim was reached
 
@@ -360,25 +373,27 @@ class Operation:
     def _judge(self, m, a, view):
         """Set each rule for this move against what came of it. One wrong forecast is enough to drop it."""
         x, slot = self.model.seen[-1], self.model.engine.slot
-        for law in [w for w in self.laws if w.move == m.name and w.entry in x["before"] and w.entry in view]:
-            forecast = {s[slot[law.entry]] for s in self.expected[0]}
-            described = {s[slot[law.entry]] for s in self.expected[1]}
-            if view[law.entry] not in forecast:
+        for law in [w for w in self.laws if w.move == m.name and placed(w.entry, a) in x["before"] and placed(w.entry, a) in view]:
+            entry = placed(law.entry, a)
+            forecast = {s[slot[entry]] for s in self.expected[0]}
+            described = {s[slot[entry]] for s in self.expected[1]}
+            if view[entry] not in forecast:
                 self.laws.remove(law)
                 self.wrong.append(law.source)
                 self.model.foresee(self.laws)
-            elif view[law.entry] not in described:
+            elif view[entry] not in described:
                 law.foreseen += 1
 
     def _unforeseen(self, case, m, a, moved, view):
         """Write down what could not be foreseen, what could be seen at the time, and how an ability for it is to be judged."""
         slot, new = self.model.engine.slot, False
-        for k, v in view.items():
-            if v not in {s[slot[k]] for s in moved or self.belief} and (m.name, k) not in self.gaps:
+        for at, v in view.items():
+            k = role_of(at, m.params, self.model.system.store(at[0]).index, a)
+            if v not in {s[slot[at]] for s in moved or self.belief} and (m.name, k) not in self.gaps:
                 self.gaps[m.name, k] = dict(
                     foresee=f"what {m.name} does to {k[0]}{list(k[1])}", from_what=[f"{n}{list(w)}" for n, w in self.view] + ["every step so far"],
                     judged_by="every result seen, some of them held back while it is made, and then results that come later",
-                    because=f"{m.name} was expected to leave it at {sorted({repr(s[slot[k]]) for s in moved or self.belief})} and left it at {v!r}")
+                    because=f"{m.name} was expected to leave it at {sorted({repr(s[slot[at]]) for s in moved or self.belief})} and left it at {v!r}")
                 case.learn(f"missing:{m.name}:{k[0]}{list(k[1])}", self.gaps[m.name, k], "measured", "EIC")
                 new = True
         return new or not moved
@@ -389,8 +404,14 @@ class Operation:
         for move, entry in self.gaps:
             if any(w.move == move and w.entry == entry for w in self.laws):
                 continue
+            n = sum(x["move"] == move for x in self.model.seen)
+            if n < self.again.get((move, entry), 0):       # little has been added since the last attempt led to nothing
+                continue
             law = learn(memory, self.model.seen, move, entry, control, self.wrong, self.known,
-                        lambda old, new, why, m=move, k=entry: self._reframed(case, m, k, old, new, why))
+                        lambda old, new, why, m=move, k=entry: self._reframed(case, m, k, old, new, why),
+                        FIRST << min(self.attempts[move, entry], 8))
+            self.attempts[move, entry] += 1
+            self.again[move, entry] = 0 if law else n + max(1, n // MORE)
             if law:
                 self.laws.append(law)
                 fresh = True
@@ -600,7 +621,7 @@ class Operation:
             yield Step("look again", 1, WAIT)
             return
         permitted = lambda m: self.outside.permits(ACTION, m.name)
-        for allowed in (permitted, lambda m: True):       # a longer way within what is allowed comes before asking for more
+        for allowed in () if self.doubt else (permitted, lambda m: True):       # a longer way within what is allowed comes before asking for more
             i = self.model.route(picture["belief"], self.good, allowed)
             if i is not None:
                 yield Step(WAIT if i == WAIT else self._says(i), 1, i)

@@ -13,7 +13,8 @@ import ast
 import random
 import re
 
-from .laws import SIGHT, WAITED
+from .explore import Engine
+from .laws import SIGHT, WAITED, Memory
 from .mechanisms import explained
 from .procedure import runner
 from .rules import TRUE
@@ -59,11 +60,13 @@ def kept(own):
 class Past:
     """The hidden values of some rules as a small number of states, found by what they lead to."""
 
-    def __init__(self, laws, moves):
+    def __init__(self, laws, moves, several=False):
         self.hidden = list(dict.fromkeys(tuple(h) for law in laws for h in law.hidden))
         self.keeps = [runner(b, ["s", "x", "p"]) for b, _ in self.hidden]
         self.moves = (*moves, WAITED)
-        self.rows = {m: tuple(int(m == n) for n in self.moves) for m in self.moves}
+        none = (0,) * len(moves) if several else ()
+        self.rows = {m: tuple(int(m == n) for n in self.moves) + none for m in self.moves}
+        self.others = [(0,) * len(self.moves) + tuple(int(m == n) for n in moves) for m in moves] if several else []
         self.laws = laws
         first = (tuple(ast.literal_eval(s) for _, s in self.hidden), None)
         self.states, line, self.goes = [first], [first], {}
@@ -112,6 +115,11 @@ class Past:
             for _ in range(rng.randint(1, 30)):
                 m = rng.choice(self.moves)
                 s, at = self.step(s, m), self.goes[at, m]
+            for row in self.others:
+                values, last = s
+                then = tuple(k(v, row, last or row) for k, v in zip(self.keeps, values))
+                if then != values and self.mark((then, row)) != self.mark(s):
+                    raise Unfit("what others do changes it, and they cannot write in its record")
             if self.outcome(s) != self.outcome(self.states[at]):
                 raise Unfit("what it depends on reaches further back than a few states can hold")
 
@@ -150,15 +158,23 @@ def cases_of(node):
 def written(system, laws):
     """The description with what the rules found in it. What nobody had described is one more record.
 
-    It holds for as many members as it was found with: one of each kind. Anything it cannot say raises Unfit.
+    With several members of a kind each keeps a record of its own past. Anything that cannot be said raises Unfit.
     """
-    if any(n != 1 for _, n in system.sizes):
-        raise Unfit("the rule was found for one member of a kind and is not known to hold between several")
+    many = {k for k, n in system.sizes if n > 1}
     d, acting = dump(system), [m for m in system.moves if m.by]
-    past = Past(laws, [m.name for m in acting])
+    past = Past(laws, [m.name for m in acting], bool(many))
     keeper = next((k for k in dict(system.sizes) if all(any(m.kinds[p] == k for p in m.by) for m in acting)), None)
     if keeper is None:
         raise Unfit("nobody takes part in every step, so nobody could keep track")
+    if many and keeper in many:
+        if any([k for _, k in m.params].count(keeper) > 1 for m in acting):
+            raise Unfit(f"a step with two of {keeper} does not say whose past it belongs to")
+    for law in laws:
+        kinds = system.store(law.entry[0]).index
+        if law.hidden and {k for k in kinds if k in many} - {keeper}:
+            raise Unfit("what it depends on belongs to someone who does not take part in every step")
+        if any(not isinstance(w, str) for w, k in zip(law.entry[1], kinds) if k in many):
+            raise Unfit("the rule was found for one member only")
     name = STATE
     while any(s.name == name for s in system.stores):
         name += "_"
@@ -197,7 +213,7 @@ def written(system, laws):
         if past.goes[i, WAITED] != i:
             d["moves"].append(dict(name=f"time passes, case {i + 1}", params=dict(k=keeper), by=[], needs=[f"{name}[k] == {i}"],
                                    sets={f"{name}[k]": str(past.goes[i, WAITED])}, sure=True))
-    d["exact"] = sorted({*d["exact"], *dict(system.sizes)})
+    d["exact"] = sorted({*d["exact"], *(k for k in dict(system.sizes) if k not in many)})
     load(d)
     return d, dict(record=name if n > 1 else None, states=n, cases=names)
 
@@ -223,8 +239,8 @@ def _bare(text):
 
 def _entry(system, m, entry):
     s, found = system.store(entry[0]), []
-    for kind in s.index:
-        p = next((p for p, k in m.params if k == kind), None)
+    for kind, w in zip(s.index, entry[1]):
+        p = w if isinstance(w, str) else next((p for p, k in m.params if k == kind), None)
         if p is None:
             raise Unfit(f"{m.name} does not say whose {s.name} it is about")
         found.append(p)
@@ -234,7 +250,7 @@ def _entry(system, m, entry):
 def _sights(system, m, law):
     if law.level != SIGHT:
         return {}
-    keys = [(s.name, (0,) * len(s.index)) for s in system.stores]
+    keys = Memory(Engine(system)).sights(m.name)
     used = {x.id for x in ast.walk(ast.parse(law.text, mode="eval")) if isinstance(x, ast.Name)}
     return {f"v{i}": _entry(system, m, k) for i, k in enumerate(keys) if f"v{i}" in used}
 
