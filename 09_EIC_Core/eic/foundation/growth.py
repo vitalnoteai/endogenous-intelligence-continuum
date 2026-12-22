@@ -246,11 +246,13 @@ class Growth:
                 price = self.mend if ours and name in system.made else 1 if ours else 3 if last and problem.blind and self.look else 2
                 if m.open:
                     for atom in atoms(system, m, s):
-                        yield _step("", price + length(atom), (Edit("need", name, atom),))
+                        edits = (Edit("need", name, atom),)
+                        yield replace(_step("", price + length(atom), edits), mends=ours and name in system.made)
                 if ours and s.held != FIXED:
                     for what in entries(system, m, s):
                         for to in values(system, m, s, what):
-                            yield _step("", (self.mend if name in system.made else 2) + length(to), (Edit("set", name, what, to),))
+                            yield replace(_step("", (self.mend if name in system.made else 2) + length(to),
+                                                (Edit("set", name, what, to),)), mends=name in system.made)
             if m.open and name not in system.made and (problem.blind or not self.look):
                 for edits in concepts(system, m):
                     try:
@@ -267,7 +269,13 @@ class Growth:
                             continue
                         entry = atom.split("]")[0] + "]"           # and the move may leave its own trace in the record
                         for to in values(grown, grown.move(name), new, entry):
-                            yield _step("", price + 1 + length(to), (*made, Edit("set", name, entry, to)))
+                            more = (*made, Edit("set", name, entry, to))
+                            yield _step("", price + 1 + length(to), more)
+
+    @staticmethod
+    def _useless(system, edits, broken):
+        """Run on the very failure it is for: a condition that lets all of it happen again cannot be what stops it."""
+        return not broken.dead and all(e.do in ("store", "need") for e in edits) and passes(system, broken.steps)
 
     def _enable(self, design, picture, problem):
         """Work backwards from the purpose: which condition stands in the way, and what could bring it about?"""
@@ -355,6 +363,8 @@ class Growth:
                     return None
                 system, edits = e.apply(system), edits + (e,)
         except Unfit:
+            return None
+        if problem.kind == "limit" and self._useless(system, step.do, problem.what):
             return None
         new = Design(system, edits, origin=design.origin + (step.expects or "built here",) * len(step.do))
         if problem.kind == "limit" and self._fails(new, picture.engine.system, problem.what):

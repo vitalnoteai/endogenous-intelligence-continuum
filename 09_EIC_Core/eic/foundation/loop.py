@@ -46,6 +46,7 @@ class Step:
     cost: float
     do: object                        # what the field needs to carry it out
     expects: str = ""                 # what it should change
+    mends: bool = False               # it finishes a part EIC added itself
 
 
 @dataclass

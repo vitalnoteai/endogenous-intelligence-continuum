@@ -11,9 +11,11 @@ from eic.foundation.systems import Unfit, load
 def two(x=1, y=2):
     return load(dict(name="two amounts", kinds=dict(unit=1), stores=[
         dict(name="x", index=["unit"], value="0..4", held=0, start=x), dict(name="y", index=["unit"], value="0..4", held=0, start=y)],
-        moves=[dict(name="take", params=dict(u="unit"), by=["u"], sets={"x[u]": "x[u] + 1"})],
+        moves=[dict(name="take", params=dict(u="unit"), by=["u"], sets={"x[u]": "x[u] + 1"}),
+               dict(name="raise", params=dict(u="unit"), by=["u"], sets={"y[u]": "y[u] + 1"})],
         limits=[dict(name="never past the other", params=dict(u="unit"), holds="x[u] <= y[u]")],
-        purposes=[dict(name="can catch up", each=dict(u="unit"), reach="x[u] == y[u]")]))
+        purposes=[dict(name="can catch up", each=dict(u="unit"), reach="x[u] == 4"),
+                  dict(name="can catch up early", each=dict(u="unit"), reach="x[u] == 2 and y[u] == 2")]))
 
 
 def gated(gates=2):

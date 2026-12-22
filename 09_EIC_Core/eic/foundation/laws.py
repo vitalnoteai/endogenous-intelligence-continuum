@@ -1,0 +1,235 @@
+"""An ability to foresee what the description cannot, built from what EIC itself did and saw.
+
+Nobody supplies examples. When a move does not do what was expected and no simple correction explains it, EIC lacks the
+ability to foresee that move. It writes down what it was able to see at the time and what it only learned afterwards;
+that is the specification, and every further step adds a case to it. The search for the ability starts from the move's
+own record, then takes in everything in sight, then what has happened so far. A rule that needs what has happened is a
+claim that something is there which the description leaves out: it keeps a value nobody can see and says how each step
+changes it. It is used as soon as it explains everything seen, some of it held back, and stays a proposal until it has
+foreseen new results that the description had wrong. One wrong forecast takes it out again.
+"""
+import ast
+from dataclasses import dataclass
+from itertools import combinations
+
+from .procedure import fold, make, runner
+
+LEAST = 8                 # cases before a rule is looked for
+PROOF = 2                 # new results foreseen, where the description was wrong, before a rule is more than a proposal
+
+
+def plain(v):
+    return -1 if v is None else v
+
+
+@dataclass
+class Law:
+    """What one move does to one entry."""
+    move: str
+    entry: tuple                      # (record, members)
+    text: str                         # over the names below, with what has happened already folded into f0, f1, ...
+    names: tuple
+    level: str                        # what it had to look at
+    hidden: tuple = ()                # (body, start) for each value it keeps that nobody can see
+    rivals: tuple = ()
+    kept_back: int = 0
+    foreseen: int = 0                 # new results it had right and the description had wrong
+    source: str = ""                  # the rule as it was built
+    value: str = ""                   # "bool", "number" or a kind: how to read the result back
+
+    def says(self):
+        what = f"{self.move} leaves {self.entry[0]}{list(self.entry[1])} at {self.text}"
+        for i, (body, start) in enumerate(self.hidden):
+            what += f"; f{i} is not in the description: it starts at {start} and each step makes it {body}"
+        return what
+
+
+class Memory:
+    """Everything done so far, as rows a rule can go through, and the cases that follow from it."""
+
+    def __init__(self, engine):
+        self.engine, self.moves = engine, [m.name for m in engine.system.moves if m.by]
+        self.keys = list(engine.slot)
+
+    def row(self, name):
+        """One step: which move it was, or that EIC only waited. What a rule keeps in mind is built from these."""
+        return tuple(int(name == m) for m in (*self.moves, WAITED))
+
+    def cases(self, seen, move, entry, frame):
+        """What a frame makes of everything seen: what was there to go on, and what has to be foreseen."""
+        out, done = [], []
+        for x in seen:
+            if x["move"] == move and entry in x["before"] and entry in x["after"]:
+                said, came = x["said"].get(entry), plain(x["after"][entry])
+                if frame.asks == WHETHER and len(said or ()) != 1:
+                    continue
+                described = plain(said[0]) if said else plain(x["before"][entry])
+                given = self.given(x["with"], x["before"], entry, frame.sees, described)
+                if frame.sees == PAST:
+                    given["h"] = [list(r) for r in done]
+                if frame.asks == WHETHER:
+                    out.append((given, came == described))
+                else:
+                    out.append((given, came))
+            done.append(self.row(x["move"]))
+        return out
+
+    def given(self, a, before, entry, sees, described):
+        given = {f"a_{p}": v for p, v in a.items() if self.many(p)}
+        given |= {"e": plain(before[entry]), "d": described}
+        if sees == SIGHT:
+            given |= {f"v{i}": plain(before[k]) for i, k in enumerate(self.keys) if k in before and k != entry}
+        return given
+
+    def many(self, param):
+        sizes = dict(self.engine.system.sizes)
+        return any(q == param and sizes[k] > 1 for m in self.engine.system.moves for q, k in m.params)
+
+
+ITSELF, SIGHT, PAST = "the record itself", "everything in sight", "what happened before"
+WHETHER, VALUE = "whether the description comes true", "what it will be"
+WAITED = "(waited)"
+
+
+@dataclass(frozen=True)
+class Frame:
+    """One way to pose the question. When it leads nowhere, the question is posed another way, and it is said why."""
+    sees: str
+    asks: str
+
+    def __str__(self):
+        return f"foresee {self.asks} from {self.sees}"
+
+
+FRAMES = tuple(Frame(sees, asks) for sees in (ITSELF, SIGHT, PAST) for asks in (WHETHER, VALUE))
+
+
+def learn(memory, seen, move, entry, control, wrong=(), known=(), note=None):
+    """A rule for what `move` does to `entry` that fits everything seen; or None.
+
+    `wrong` are rules a later result refuted, `known` are ways of keeping something in mind that served before, and
+    `note(old, new, why)` is told each time the question itself is posed anew.
+    """
+    kind, last, why = memory.engine.system.store(entry[0]), None, ""
+    for frame in FRAMES:
+        if note and last:
+            note(last, frame, why)
+        last = frame
+        cases = memory.cases(seen, move, entry, frame)
+        results = [repr(o) for _, o in cases]
+        if len(cases) < LEAST:
+            return None                          # nothing wrong with the question yet: there is too little to go on
+        if len(set(results)) < 2 or min(results.count(r) for r in set(results)) < 2:
+            why = "too few cases that differ when it is asked this way"
+            continue
+        if _contradict(cases):
+            why = "the same in every way this looks at, and a different result"
+            continue
+        other = _otherwise(memory, seen, move, entry) if frame.asks == WHETHER else None
+        if frame.asks == WHETHER and other is None:
+            why = "when the description fails, no one thing happens instead"
+            continue
+        part = control.part(0.35)
+        made = make(cases, part, deepest=4 if frame.sees != PAST else 5, known=known)
+        control.spend(part.spent)
+        rules = [f"(d if {t} else {other})" if other else t for t in made.fits]
+        rules = [t for t in rules if t not in wrong]
+        if rules:
+            text, hidden = unfolded(rules[0])
+            return Law(move, entry, text, tuple(sorted(cases[0][0])), frame.sees, hidden, tuple(rules[1:]), made.held_back,
+                       source=rules[0], value=kind.value)
+        why = made.why if not made.fits else "every rule found this way was refuted later"
+    return None
+
+
+def _otherwise(memory, seen, move, entry):
+    """What happens to the entry when the description does not come true: nothing, or always the same."""
+    came = [(plain(x["before"][entry]), plain(x["after"][entry])) for x in seen if x["move"] == move and entry in x["before"]
+            and entry in x["after"] and len(x["said"].get(entry) or ()) == 1 and x["after"][entry] != x["said"][entry][0]]
+    if all(a == b for a, b in came):
+        return "e"
+    return repr(came[0][1]) if len({b for _, b in came}) == 1 else None
+
+
+def _contradict(cases):
+    told = {}
+    return any(told.setdefault(repr(sorted(i.items())), o) != o for i, o in cases)
+
+
+def unfolded(text):
+    """The rule with every pass over the past replaced by a value kept up to date, and how each of those is kept."""
+    hidden = []
+
+    class Out(ast.NodeTransformer):
+        def visit_Call(self, n):
+            if isinstance(n.func, ast.Name) and n.func.id == "fold":
+                one = (ast.unparse(n.args[0].body), ast.unparse(n.args[1]))
+                if one not in hidden:
+                    hidden.append(one)
+                return ast.Name(f"f{hidden.index(one)}")
+            return self.generic_visit(n)
+    return ast.unparse(Out().visit(ast.parse(text, mode="eval")).body), tuple(hidden)
+
+
+class Foresight:
+    """The rules in use, and the hidden values they keep, as an extension of every situation."""
+
+    def __init__(self, memory, laws=()):
+        self.memory, self.laws = memory, list(laws)
+        self.hidden = list(dict.fromkeys(h for law in self.laws for h in law.hidden))
+        self.keeps = [runner(body, ["s", "x", "p"]) for body, _ in self.hidden]
+        self.needs_last = any("p[" in body for body, _ in self.hidden)
+        self.rules = {}
+        for law in self.laws:
+            names = [*(n for n in law.names if n != "h"), *(f"f{i}" for i in range(len(law.hidden)))]
+            self.rules.setdefault(law.move, []).append((law, runner(law.text, names)))
+
+    def tail(self, seen):
+        """The hidden values after everything done so far."""
+        rows = [self.memory.row(x["move"]) for x in seen]
+        out = tuple(fold(k, ast.literal_eval(start), rows) for k, (_, start) in zip(self.keeps, self.hidden))
+        return (*out, rows[-1] if rows else None) if self.needs_last else out
+
+    def after(self, m, a, s, t, width):
+        """What a step really leads to: `t` is what the description says it leads to from `s`."""
+        slot, tail = self.memory.engine.slot, s[width:]
+        t = list(t[:width])
+        for law, rule in self.rules.get(m.name, ()):
+            before = {k: s[i] for k, i in slot.items()}
+            given = {k: v for k, v in self.memory.given(a, before, law.entry, law.level, plain(t[slot[law.entry]])).items()}
+            given |= {f"f{i}": tail[self.hidden.index(h)] for i, h in enumerate(law.hidden)}
+            try:
+                v = rule(**given)
+            except (OverflowError, TypeError, IndexError):
+                continue
+            t[slot[law.entry]] = bool(v) if law.value == "bool" else None if v == -1 and not _number(law) else v
+        if self.hidden:
+            row = self.memory.row(m.name)
+            last = tail[-1] if self.needs_last and tail[-1] is not None else row
+            new = tuple(k(v, row, last) for k, v in zip(self.keeps, tail))
+            tail = (*new, row) if self.needs_last else new
+        return tuple(t) + tuple(tail)
+
+
+def _number(law):
+    return ".." in law.value
+
+
+def together(law, cases):
+    """Pairs of things that decide the result only jointly: there is a case where changing either alone does nothing and
+    changing both does. Found by asking the rule, over the values that have been seen."""
+    names = [n for n in law.names if n != "h"] + [f"f{i}" for i in range(len(law.hidden))]
+    rule, out = runner(law.text, names), set()
+    at = [{n: c[n] for n in names if n in c} for c in cases][:40]
+    for a, b in combinations(names, 2):
+        for here in at:
+            for there in at:
+                if a not in here or b not in here or here[a] == there[a] or here[b] == there[b]:
+                    continue
+                try:
+                    base = rule(**here)
+                    if rule(**{**here, a: there[a]}) == base == rule(**{**here, b: there[b]}) != rule(**{**here, a: there[a], b: there[b]}):
+                        out.add((a, b))
+                except (OverflowError, TypeError, IndexError):
+                    continue
+    return sorted(out)

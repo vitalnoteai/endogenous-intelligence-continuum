@@ -7,10 +7,12 @@ Some cases are held back and never shown to the search. A procedure that fails o
 fit everything disagree elsewhere, the input on which they disagree is the next thing to ask about.
 """
 from dataclasses import dataclass, field
-from itertools import product
+from itertools import permutations, product
 import random
+import re
 
 BIG = 10 ** 9
+KEPT = 4                                         # what one pass over a list counts for at most when it is built upon
 INT, YES, ROW = "number", "yes or no", "list"
 OPS = {                                          # name -> (types in, type out, text)
     "+": ((INT, INT), INT, "({} + {})"), "-": ((INT, INT), INT, "({} - {})"), "*": ((INT, INT), INT, "({} * {})"),
@@ -41,6 +43,7 @@ class Made:
     held_back: int = 0                           # cases it was judged on and had never been shown
     ask: object = None                           # an input on which two fitting procedures disagree
     rival: str = None
+    fits: list = field(default_factory=list)     # every procedure of about the same size that gives all the results
     uses: list = field(default_factory=list)     # kept procedures it was built from
 
 
@@ -64,6 +67,22 @@ def fold(body, start, items):
             raise OverflowError
         p = x
     return s
+
+
+def running(body, start, lists):
+    """`fold` over each list. Lists that are beginnings of one another are gone through together."""
+    whole = max(lists, key=len, default=[])
+    if len(lists) < 2 or any(x != whole[:len(x)] for x in lists):
+        return [fold(body, start, x) for x in lists]
+    s, p, at = start, None, [start]
+    for x in whole:
+        x = x if isinstance(x, (list, tuple)) else (x,)
+        s = body(s, x, p or x)
+        if type(s) is int and abs(s) > BIG:
+            raise OverflowError
+        at.append(s)
+        p = x
+    return [at[len(x)] for x in lists]
 
 
 def runner(text, names, skills=None):
@@ -109,8 +128,11 @@ def grown(leaves, points, control, most, ops=OPS):
     return sorted((p for v in by.values() for p in v), key=lambda p: p.cost)
 
 
-def make(cases, control, skills=None, deepest=5, seed=0):
-    """cases: ({name: value}, result) pairs. Returns a `Made`; `text` is None when nothing was found, and `why` says so."""
+def make(cases, control, skills=None, deepest=5, seed=0, known=()):
+    """cases: ({name: value}, result) pairs. Returns a `Made`; `text` is None when nothing was found, and `why` says so.
+
+    known: (body, start) pairs, ways of going through a list that were part of a good procedure before.
+    """
     cases = list(cases)
     if len(cases) < 6:
         return Made(why="at least six cases are needed, so that some can be held back")
@@ -136,14 +158,16 @@ def make(cases, control, skills=None, deepest=5, seed=0):
     judge = lambda text, some: _right(text, names, tools, some)
     found, tried, before = [], 0, control.spent
     for size in range(3, deepest + 1):
-        pieces = _pieces(names, sorts, work, skills or {}, tools, control, size)
+        pieces = _pieces(names, sorts, work, skills or {}, tools, control, size, known)
         found = _joined(pieces, [o for _, o in work], goal_sort)
         good = [p for p in found if judge(p.text, held)]
         tried = control.spent - before
         if good:
             best = good[0]
             ask, rival = _apart(best, good[1:], names, tools, cases, rng)
-            return Made(best.text, "it gives every result asked for, the ones held back included", tried, len(held), ask, rival, sorted(best.uses))
+            near = [p.text for p in good if p.cost <= best.cost + 2][:6]
+            return Made(best.text, "it gives every result asked for, the ones held back included", tried, len(held), ask, rival, near,
+                        sorted(best.uses))
         if control.refuses():
             break
     why = "every procedure that fitted the cases shown failed on the ones held back" if found else \
@@ -159,14 +183,18 @@ def _right(text, names, tools, cases):
         return False
 
 
-def _pieces(names, sorts, work, skills, tools, control, size):
+def _pieces(names, sorts, work, skills, tools, control, size, known=()):
     """(piece, what it gives on every case) for all distinct pieces, shortest first."""
     out, seen = [], set()
 
-    def add(piece):
+    def add(piece, body=None, start=None, n=None):
         try:
-            f = runner(piece.text, names, tools)
-            gives = tuple(f(**i) for i, _ in work)
+            if body:
+                gives = tuple(running(runner(body, ["s", "x", "p"]), start == "True" if start in ("True", "False") else int(start),
+                                      [i[n] for i, _ in work]))
+            else:
+                f = runner(piece.text, names, tools)
+                gives = tuple(f(**i) for i, _ in work)
         except (OverflowError, TypeError, IndexError):
             return
         if (piece.sort, gives) in seen or piece.sort == INT and any(abs(v) > BIG for v in gives):
@@ -176,16 +204,19 @@ def _pieces(names, sorts, work, skills, tools, control, size):
     for n in names:
         if sorts[n] != ROW:
             add(Piece(n, sorts[n], 1))
-    for n in (0, 1):
-        add(Piece(str(n), INT, 1))
+    for n in range(4):
+        add(Piece(str(n), INT, 1 + (n > 1)))
     for skill, k in skills.items():                          # what was made before is one more thing to build with
         fits = [[n for n in names if sorts[n] == s] for s in k["sorts"]]
         for chosen in product(*fits):
             add(Piece(f"{skill}({', '.join(chosen)})", k["gives"], 1, frozenset([skill])))
     for n in names:
         if sorts[n] == ROW:
+            for body, start in known:                        # what served before, with its places taken by other items
+                for text in _placed(body, n, work):
+                    add(Piece(f"fold(lambda s, x, p: {text}, {start}, {n})", YES if start in ("True", "False") else INT, 3), text, start, n)
             for body, start, sort in _bodies(n, names, sorts, work, control, size):
-                add(Piece(f"fold(lambda s, x, p: {body.text}, {start}, {n})", sort, body.cost + 1))
+                add(Piece(f"fold(lambda s, x, p: {body.text}, {start}, {n})", sort, min(body.cost + 1, KEPT)), body.text, start, n)
     at = {}
     for piece, _ in out:
         at.setdefault((piece.sort, piece.cost), []).append(piece)
@@ -203,6 +234,14 @@ def _pieces(names, sorts, work, skills, tools, control, size):
                     if len(out) > old:
                         at.setdefault((sort, cost), []).append(out[-1][0])
     return sorted(out, key=lambda x: x[0].cost)
+
+
+def _placed(body, n, work):
+    """A kept way of going through a list, for every choice of which parts of an item play its roles."""
+    width = min((len(x) if isinstance(x, (list, tuple)) else 1 for i, _ in work for x in i[n]), default=0)
+    roles = sorted(set(re.findall(r"@\d+", body)))
+    for chosen in permutations(range(width), len(roles)):
+        yield re.sub(r"@\d+", lambda m: str(chosen[roles.index(m[0])]), body)
 
 
 def _bodies(n, names, sorts, work, control, size):
@@ -228,6 +267,15 @@ def _bodies(n, names, sorts, work, control, size):
         amounts = sorted({v for x in items for v in x})
         steps = [Piece(str(v), INT, 1) for v in amounts[:: max(1, len(amounts) // 12)] if v not in (0, 1)]
         changes = [p for p in grown(leaves, points, control.part(0.3), 3) if p.sort == sort and p.text != "s"]
+        if size > 4:                                                          # one thing at some items, another at the rest
+            often = [p for p in changes if "s" in p.text]
+            for i, rare in product(range(width), [p for p in changes if p.cost == 1]):
+                for other in often:
+                    if control.refuses():
+                        break
+                    for start in starts:
+                        control.spend()
+                        yield Piece(f"({rare.text} if 0 < x[{i}] else {other.text})", sort, other.cost + 5), start, sort
         for test in grown(leaves + steps, points, control.part(0.3), 3):              # carry on as before unless something is so
             if test.sort == YES:
                 for change in changes:

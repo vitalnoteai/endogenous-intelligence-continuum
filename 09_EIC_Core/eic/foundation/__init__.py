@@ -68,7 +68,7 @@ class EIC:
             raise ValueError("no such suggestion")
         self.own.learn("link:" + link, yes, "measured", owner)
 
-    def operate(self, id, live, aims, effort=2000, seconds=120.0, watch=0):
+    def operate(self, id, live, aims, effort=2000, seconds=120.0, watch=0, trials=0):
         """Carry a finished design out in the live system it was made for, until the aims hold there.
 
         Every step needs a grant from the owner: `eic.outside.grant(id, owner, "move", move name, seconds, uses)`.
@@ -77,4 +77,4 @@ class EIC:
         if case.status("answer") != TRUE:
             return dict(met=False, why="there is no finished design to carry out", steps=[], found=[], waiting_for=[])
         system = load(case.value("as_found") or case.value("design")["system"])
-        return operate(case, system, live, self.outside, aims, Control(effort, seconds), watch)
+        return operate(case, system, live, self.outside, aims, Control(effort, seconds), watch, trials)
