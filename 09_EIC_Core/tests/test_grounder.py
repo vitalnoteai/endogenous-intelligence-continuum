@@ -1,4 +1,5 @@
 """Box 2 through its entry point: every branch, and the ways its input fails."""
+from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
 import sys
@@ -22,21 +23,36 @@ def case(seed, cause="alpha"):
     return run(world, seed=seed, answer_key=True)[0], world
 
 
-def look(episode, tick=None, ontology=BCSO, stake=FREE, readings=None, settings=Settings()):
-    return ground(ontology, episode.brief, stake, readings or episode.readings[:tick], settings)
+def look(episode, tick=None, ontology=BCSO, stake=FREE, readings=None, settings=Settings(), practice=()):
+    return ground(ontology, episode.brief, stake, readings or episode.readings[:tick], settings, practice)
 
 
-def right(ontology, seeds, cause):
-    hits = [look(e, ontology=ontology if isinstance(ontology, Ontology) else ontology(s)).roles[n].role == role
+@lru_cache(maxsize=1)
+def taught():
+    return tuple(case(f"taught/{i}", None)[0] for i in range(20))
+
+
+def right(ontology, seeds, cause, practice=None):
+    practice = taught() if practice is None else practice
+    hits = [look(e, ontology=ontology if isinstance(ontology, Ontology) else ontology(s), practice=practice).roles[n].role == role
             for s in seeds for e in [case(s, cause)[0]] for n, role in e.key["roles"].items()]
     return sum(hits) / len(hits)
 
 
-def test_roles_are_right_when_something_happened_and_scrambling_destroys_it():
+def test_roles_are_right_when_something_happened_and_wrong_links_destroy_it():
     seeds = [f"g/{i}" for i in range(25)]
-    assert right(BCSO, seeds, "gamma") >= 0.9
+    classes = {r for r in case("g/0", "gamma")[0].key["roles"].values() if r}
+    assert right(BCSO, seeds, "gamma") >= 0.95
     assert right(BCSO, seeds, "strain") >= 0.8
+    assert right(BCSO, seeds, "gamma", practice=()) >= 0.75        # without knowing how many signals show each role
     assert right(lambda s: BCSO.scrambled(s), seeds, "gamma") <= 0.3
+    assert right(lambda s: BCSO.swapped(classes, s), seeds, "gamma") <= 0.3
+
+
+def test_practice_on_another_system_teaches_nothing():
+    episode, _ = case("g/6", "gamma")
+    other = tuple(replace(e, brief={**e.brief, "moves": {}}) for e in taught())
+    assert look(episode, practice=other).roles == look(episode).roles != look(episode, practice=taught()).roles
 
 
 def test_exchanging_the_links_of_two_classes_exchanges_the_roles():
@@ -127,7 +143,7 @@ def test_a_signal_that_changes_role_mid_case_asks_for_a_rebuild():
             return r
         wave = 1 + 0.03 * (r.tick % 3 - 1)
         return Reading(r.tick, {**r.signals, a: 0.02 * base[a] * wave, b: 6 * base[b] * wave})
-    seen = look(episode, readings=tuple(map(crossed, episode.readings)))
+    seen = look(episode, readings=tuple(map(crossed, episode.readings[:55])))
     assert look(episode, 47).roles[a].role == EFFORT
     assert seen.rebuild
 

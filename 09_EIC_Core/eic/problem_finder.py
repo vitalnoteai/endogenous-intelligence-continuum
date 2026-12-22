@@ -30,10 +30,10 @@ STALE = 4              # exact repeats of a noisy number that mean the sensor ha
 RECENT = 6             # ticks looked at for missing readings
 FALSE_ALARM = 0.02     # accepted chance of any alarm in one whole healthy case
 MIN_QUIET = 5          # healthy practice cases needed before their alarm level is used
-UNLEARNED = 8.0        # alarm level without practice: a drifting but healthy signal rarely passes it
+UNLEARNED = 6.0        # alarm level without practice: a drifting but healthy signal rarely passes it
 SPREAD_UNLEARNED = 3.0 # the same for the ratio of noise now to noise before
 NOISE_WEIGHT = 5       # how many readings the typical noise from practice counts for
-UNKNOWN_NOISE = 0.05   # relative noise assumed for that prior when there is no practice
+UNKNOWN_NOISE = 0.05   # relative noise assumed for that prior when there is no practice; half that on the log-like scale
 GAP_LIMIT = 100.0      # a gap from exactly zero noise has no finite size; reported as this
 _learned = [None, None]
 
@@ -68,6 +68,15 @@ def clean(readings, names):
     return series, bad
 
 
+def level(x):
+    """The signal on a log-like scale of its own resting size.
+
+    A wait that rests between 1 and 70 and one that doubles are then both judged fairly: on the plain scale a few
+    long waits in a healthy case look like a large shift."""
+    size = float(np.median(np.abs(x[~np.isnan(x)][:BASE]))) or float(np.nanmax(np.abs(x))) or 1.0
+    return np.sign(x) * np.log1p(np.abs(x) / size)
+
+
 def noise(values):
     """Reading-to-reading noise. Differences are used so that a slow change is not counted as noise."""
     if len(values) < 3:
@@ -80,12 +89,13 @@ def _gap(ticks, values, typical):
     base, later = values[:BASE], values[BASE:]
     if len(later) < WINDOWS[0]:
         return 0.0, 1.0
-    middle = float(np.mean(base))
     if not base.any():                                 # nothing at all happened before
         begun = np.count_nonzero(later[-3:]) >= 2
         return (GAP_LIMIT * float(np.sign(np.sum(later[-3:]))) if begun else 0.0), 1.0
+    values = level(values)
+    middle, later = float(np.mean(values[:BASE])), values[BASE:]
     own, count = noise(values) or 0.0, len(values)
-    size = math.sqrt((count * own**2 + NOISE_WEIGHT * (typical * middle)**2) / (count + NOISE_WEIGHT))
+    size = math.sqrt((count * own**2 + NOISE_WEIGHT * typical**2) / (count + NOISE_WEIGHT))
     shifts = [(float(np.mean(later[-w:])) - middle) / (size * math.sqrt(1 / w + 1 / BASE))
               for w in WINDOWS if len(later) >= w]
     shift = max(shifts, key=abs)
@@ -124,13 +134,13 @@ def learn(practice):
         usable = [s for n, s in series.items() if n not in bad and len(s[1]) >= 2 * SPREAD]
         if not usable:
             continue
-        case_sizes = [noise(v) / abs(np.mean(v)) for _, v in usable if np.mean(v)]
+        case_sizes = [noise(level(v)) for _, v in usable if v[:BASE].any()]
         sizes += case_sizes
-        typical = float(np.median(case_sizes)) if case_sizes else UNKNOWN_NOISE
+        typical = float(np.median(case_sizes)) if case_sizes else UNKNOWN_NOISE / 2
         found = [_gap(t[:k], v[:k], typical) for t, v in usable for k in range(BASE + 2, len(v) + 1)]
         shifts.append(max(abs(f[0]) for f in found))
         spreads.append(max(f[1] for f in found))
-    typical = float(np.median(sizes)) if sizes else UNKNOWN_NOISE
+    typical = float(np.median(sizes)) if sizes else UNKNOWN_NOISE / 2
     levels = UNLEARNED, SPREAD_UNLEARNED
     if len(shifts) >= MIN_QUIET:
         levels = _alarm_level(shifts), _alarm_level(spreads)

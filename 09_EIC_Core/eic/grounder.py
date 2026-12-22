@@ -5,23 +5,28 @@
   and subtract our own effect from what follows -> estimate hidden roles and mark the doubt.
 
 What a role should look like is read from BCSO links by `behaviours`, never from a list of roles, so
-changing a link changes what is expected and scrambled links leave nothing to expect. Signals are
-compared only by shape and order in time: size and unit are divided out by each signal's own start.
+changing a link changes what is expected and scrambled links leave nothing to expect. How well each
+expected course explains the signals, all together, is worked out in courses.py. Signals are compared
+only by shape and order in time: size and unit are divided out by each signal's own start.
 
-A signal that never moves in a case where nothing moves could be anything. It gets role None and a flat
-`ranked`; it is not `unfit`. `sure` is the probability of the answer given, None included.
+Practice teaches one thing: how many signals of each role such a brief shows. Only cases of the same system
+(the same moves and number of signals) count. It never teaches what a role looks like.
+
+A signal that never moves could be anything. It gets role None unless its small changes, or the number
+of signals each role is known to have, settle it. `sure` is the probability of the answer given, None included.
 
 Input faults: signals that are missing, stale, constant or contradictory (see problem_finder.clean) get
 role None with `sure` 0. Too few readings: every role is None.
 """
+from collections import Counter
 from dataclasses import dataclass
 import math
 
 import numpy as np
 
-from . import permissions
+from . import courses, permissions
 from .contracts import Grounding, Role
-from .problem_finder import BASE, clean, noise
+from .problem_finder import BASE, clean, level, noise
 
 PERFORMANCE, LOSS, REGULATED, EFFORT = "BCSO:0025", "BCSO:0026", "BCSO:0027", "BCSO:0042"
 POOL, CAPACITY, RESERVE, DEMAND = "BCSO:0047", "BCSO:0048", "BCSO:0050", "BCSO:0052"
@@ -32,20 +37,21 @@ DEPLETES, DRAWS, REPLENISHES = "BCSOR:023", "BCSOR:016", "BCSOR:017"
 REGULATED_BY, CONTROLLED_BY, HAS_TARGET = "BCSOR:009", "BCSOR:012", "BCSOR:008"
 MODERATED_BY, CONSTRAINED_BY, CONTRIBUTES, HAS_VARIABLE = "BCSOR:027", "BCSOR:018", "BCSOR:025", "BCSOR:007"
 
-# Scores below are log odds against "no role fits". They are design values set on practice seeds.
-LIMIT = 3.0            # no single clue may count for more than about 20 to 1
-AHEAD = 3.0            # odds over the runner-up that make a role clearly ahead, at normal caution
-ANCHOR = 0.3           # a brief is more likely to show what must not fail: a nudge, never a decision
-RARELY_SHOWN = -1.5    # hidden quantities need more evidence before a signal is taken for one
+# Design values, set on practice cases of two unlike systems.
+AHEAD = 2.0            # odds over the runner-up that make a role clearly ahead, at normal caution
+PRESSED = 3.0          # limit of one comparison between two signals, in log odds
 MOVED = 6.0            # shift, in standard errors, that counts as moving; slow healthy drift stays below
-SAME_EVENT = 0.7       # correlation above which two rises are taken as one event
-DEEPER = 0.2           # log ratio (about 1.2 to 1) by which one fall must exceed another to be the deeper
+SEEN_FALL, SEEN_RISE = 4.0, 2.0     # the same for a shift worth comparing with another signal's
+DEEPER, WIDTH = 0.2, 0.1            # log ratio (about 1.2 to 1) by which function falls deeper than what is regulated
+REWARD = 1.0           # limit on the other side of that comparison: falling deeper supports function but does not prove it
+OUTGROWS, BLUR = 0.2, 0.05          # what is regulated, once it slips up, grows beyond effort by this on the log scale
 MINOR = 0.3            # a move this small beside the largest is a side effect: the signal is mostly holding
 SMALL = 0.12           # ... unless it is more than this share of normal, which is no side effect
-GONE = 0.8             # share lost at which a function has failed outright, not just been displaced
-WANDER = 0.3           # neighbour correlation, summed over three lags, halfway between held and drifting
 LOOK_BACK = 10         # ticks between the two groundings compared to see if the system changed
 SURE_BEFORE = 0.9      # how sure the earlier role must have been for a change to count
+# Without practice: the chance that 0, 1, 2 or 3 signals show a role. Each further one is 0.3 times as likely.
+SHOWN, PROTECTED = (0.12, 0.7, 0.15, 0.03), (0.05, 0.88, 0.05, 0.02)      # a brief likely shows what must not fail
+RARELY, NO_ROLE = (0.98, 0.016, 0.003, 0.001), (0.3, 0.5, 0.15, 0.05)
 # How each behaviour answers a move that relieves a strained system: -1 falls, 1 rises, 0 no change.
 # What follows or is held rises only if it had fallen, so while both still hold no relief can part them.
 RELIEF = dict(works=-1, follows=1, held=1, loads=0, spills=-1, drains=1)
@@ -85,20 +91,8 @@ class Trace:
     smooth: np.ndarray
     s: float                 # reading noise on the same scale
     peak: float              # largest smoothed change, signed
-    half: int                # first tick at which half of it had happened
-    full: int                # and nine tenths
     moved: bool
     from_zero: bool
-    minor: bool = False      # moved, but little beside another signal
-
-    @property
-    def came_back(self):
-        after = self.smooth[int(np.argmax(np.abs(self.smooth))):]
-        return abs(float(np.mean(after[-4:]))) < abs(self.peak) / 3
-
-
-def _clue(value, middle, width):
-    return float(np.clip((value - middle) / width, -LIMIT, LIMIT))
 
 
 def _smooth(x):
@@ -111,9 +105,14 @@ def _smooth(x):
     return np.interp(np.arange(len(y)), known, y[known])
 
 
-def _trace(ticks, values, size, effects):
+def _by_tick(ticks, values, size):
     x = np.full(size, np.nan)
     x[ticks.astype(int)] = values
+    return x
+
+
+def _trace(ticks, values, size, effects=()):
+    x = _by_tick(ticks, values, size)
     for at, step, _ in effects:                           # take our own push back out
         x[at + 1:] -= step
     middle = float(np.mean(values[:BASE]))
@@ -123,18 +122,19 @@ def _trace(ticks, values, size, effects):
     x = (x - middle) / unit
     s = max((noise(values) or 0.0) / unit, 1e-6)
     y = _smooth(x)
-    at = int(np.argmax(np.abs(y)))
-    peak = float(y[at])
-    half, full = (int(np.argmax(y * np.sign(peak) >= abs(peak) * k)) if peak else size for k in (0.5, 0.9))
+    peak = float(y[np.argmax(np.abs(y))])
     error = math.hypot(s * math.sqrt(1 / 3 + 1 / BASE), *(doubt / unit for _, _, doubt in effects))
-    return Trace(x, y, s, peak, half, full, abs(peak) > MOVED * error, from_zero)
+    return Trace(x, y, s, peak, abs(peak) > MOVED * error, from_zero)
 
 
-def _own_effects(series, brief, readings):
-    """Signal -> [(tick, step, its error)], and the total step in standard errors, for every act of ours."""
-    acts = [r.tick for r in readings for done in r.results
+def _acts(brief, readings):
+    return [r.tick for r in readings for done in r.results
             if done.get("done") is not False and brief["moves"].get(done.get("move"), {}).get("kind") == "act"]
-    effects, answers = {n: [] for n in series}, {n: 0.0 for n in series}
+
+
+def _own_effects(series, acts):
+    """Signal -> [(tick, step, its error)] for every act of ours."""
+    effects = {n: [] for n in series}
     for name, (ticks, values) in series.items():
         for at in acts:
             near = (ticks > at - 6) & (ticks <= at + 6)
@@ -147,121 +147,77 @@ def _own_effects(series, brief, readings):
             error = spread * math.sqrt(np.linalg.pinv(form.T @ form)[2, 2])
             if abs(fit[2]) > 3 * error:
                 effects[name].append((at, float(fit[2]), error))
-                answers[name] += float(np.clip(fit[2] / error / 3, -LIMIT, LIMIT))
-    return effects, answers
+    return effects
 
 
-def _lingers(a, b):
-    """How much longer `a` stays raised than `b` once their shared rise ends. Zero until it has ended."""
-    both = a.smooth / a.peak + b.smooth / b.peak
-    top = int(np.argmax(both))
-    ended = np.flatnonzero(both[top:] < 1.0)
-    if not len(ended):
-        return 0.0
-    end = top + int(ended[0])
-    window = slice(max(end - 3, 0), end + 6)
-    gap = (a.x / a.peak - b.x / b.peak)[window]
-    gap = gap[~np.isnan(gap)]
-    if len(gap) < 3:
-        return 0.0
-    error = math.hypot(a.s / a.peak, b.s / b.peak) * math.sqrt(len(gap))
-    return float(np.clip(np.sum(gap) / error, -LIMIT, LIMIT))
+def _pairs(series, traces):
+    """Log odds from comparing two signals: (course, course) -> [signal, signal].
+
+    Where both fall, function falls deeper than what is regulated. Where both rise, effort stops at its ceiling
+    and an error in what is regulated does not, so neither function nor an error rises like effort: function no
+    further, an error beyond."""
+    n = len(series)
+    deeper, outgrows, no_more = np.zeros((3, n, n))
+    error = math.sqrt(1 / 3 + 1 / BASE)
+    falls = {i: t for i, t in enumerate(traces) if not t.from_zero and -t.peak > SEEN_FALL * t.s * error}
+    for i, a in falls.items():
+        for j, b in falls.items():
+            if i != j:
+                both = ~np.isnan(a.x) & ~np.isnan(b.x)
+                slope = float(a.x[both] @ b.x[both]) / float(b.x[both] @ b.x[both])
+                deeper[i, j] = np.clip((math.log(max(slope, 1e-3)) - DEEPER) / WIDTH, -PRESSED, REWARD)
+    rises = {}
+    for i, x in enumerate(series):
+        y = level(x[~np.isnan(x)])
+        if not traces[i].from_zero:
+            after = np.convolve(y, np.ones(3) / 3, "valid")[3:]
+            top, doubt = float(after.max() - y[:BASE].mean()), courses.spread(y) * error
+            if top > SEEN_RISE * doubt:
+                rises[i] = top, doubt
+    for i, (a, doubt) in rises.items():
+        for j, (b, other) in rises.items():
+            if i != j:
+                beyond = float(np.clip((a - b - OUTGROWS) / math.hypot(doubt, other, BLUR), -PRESSED, PRESSED))
+                outgrows[i, j], no_more[i, j] = min(beyond, 0), -max(beyond, 0)
+    return {("follows", "held"): deeper, ("held", "works"): outgrows, ("follows", "works"): no_more}
 
 
-def _unsteady(trace, lead):
-    """Slow wandering (summed correlation of neighbouring readings, near 0 for a signal held at its target),
-    and the slip in standard errors seen while effort is climbing. Effort answers an error, so what is
-    regulated must slip a little first."""
-    y = trace.x
-    keep = ~np.isnan(y)
-    parts = [np.ones(len(y))]
-    if lead:
-        parts.append(np.maximum(np.gradient(lead.smooth), 0))
-        if trace.minor:
-            parts.append(lead.smooth)
-    form = np.stack(parts, axis=1)[keep]
-    fit = np.linalg.lstsq(form, y[keep], rcond=None)[0]
-    slip = None
-    if lead:
-        slip = abs(fit[1]) / max(trace.s * math.sqrt(np.linalg.pinv(form.T @ form)[1, 1]), 1e-12)
-    left = y[keep] - form @ fit
-    power = float(left @ left)
-    return (sum(float(left[k:] @ left[:-k]) for k in (1, 2, 3)) / power if power else 0.0), slip
+def _shown(roles, brief, stake, practice):
+    """Role -> the chance that 0, 1, 2 ... signals show it, from practice on the same system."""
+    alike = [Counter(e.key["roles"].values()) for e in practice if e.key and e.key.get("roles")
+             and e.brief["moves"] == brief["moves"] and len(e.brief["signals"]) == len(brief["signals"])]
+    out = {}
+    for role in roles:
+        first = np.array(NO_ROLE if role is None else PROTECTED if role == stake.protect else RARELY if role in HIDDEN else SHOWN)
+        chance = np.concatenate([first, first[-1] * 0.3 ** np.arange(1, max(len(brief["signals"]) - 2, 2))])
+        seen = np.bincount([c[role] for c in alike], minlength=len(chance))[:len(chance)]
+        out[role] = (chance / chance.sum() + seen) / (1 + len(alike))
+    return out
 
 
-def _fits(name, traces, answers):
-    """Log odds of each behaviour for one signal, against "no role"."""
-    me = traces[name]
-    movers = {n: t for n, t in traces.items() if t.moved and n != name}
-    rises = {n: t for n, t in movers.items() if t.peak > 0 and not t.from_zero}
-    falls = {n: t for n, t in movers.items() if t.peak < 0 and not (rises and t.came_back)}
-    lead = min(rises.values(), key=lambda t: t.half, default=None)
-    if not me.moved:
-        if not movers:
-            return dict.fromkeys(RELIEF, 0.0)          # nothing happened, so nothing can be told
-        if me.from_zero:
-            return dict(works=-3, held=-1, follows=-3, drains=-3, loads=-3, spills=1.5)
-        wander, slip = _unsteady(me, max(rises.values(), key=lambda t: t.peak, default=None))
-        sudden = any(t.full - t.half <= 4 for t in rises.values())     # too fast for the error to stay hidden
-        steady = -_clue(wander, WANDER, 0.15)
-        if slip is not None:
-            steady += max(_clue(slip, 2, 1), -1.0 if sudden else 0.0)
-        if any(t.peak < -GONE for t in falls.values()):
-            steady -= 2                                # a function has failed outright, so nothing is held any more
-        paired = any(np.corrcoef(a.smooth, b.smooth)[0, 1] > SAME_EVENT for n, a in rises.items()
-                     for m, b in rises.items() if n < m)
-        # Function would have shown it by now if something fell, or if a rise in demand lifted others.
-        return dict(works=-3, held=steady, follows=steady - (LIMIT if falls or paired else 0.0),
-                    drains=-3, loads=-3, spills=-3)
-    size = _clue(abs(me.peak) / me.s, 4, 1.5)
-    if me.from_zero:
-        return dict(works=-1, held=-1, follows=-2, drains=-3, loads=-1, spills=size + 1)
-    if me.peak > 0:
-        peers = [t for t in rises.values() if np.corrcoef(me.smooth, t.smooth)[0, 1] > SAME_EVENT]
-        # What is regulated slips up only once effort is near its ceiling, and an error can then outgrow effort.
-        late = _clue(me.half - lead.full, 0, 1.5) if lead else -LIMIT
-        outgrows = _clue(math.log(me.peak / lead.peak), 0.15, 0.1) if lead else 0.0
-        slipped = max(late + outgrows / 2, -LIMIT)
-        first = min((_clue(t.half - me.half, 1.5, 0.5) for t in peers), default=-1.0)
-        before = min((_clue(t.half - me.half, 0, 2) for t in falls.values()), default=0.0)
-        stays = sum(_lingers(me, t) for t in peers) / max(len(peers), 1)
-        works = size + min(before, 1) - max(slipped, 0) + stays - answers[name]
-        follows = size - stays - max(outgrows, 0) + answers[name] if peers and not falls else -LIMIT
-        return dict(works=works, follows=follows, held=min(size, 1) + slipped,
-                    loads=size + min(first, 0) - max(stays, 0) + min(before, 0), drains=-3, spills=-2)
-    late = _clue(me.half - lead.half, 0, 1.5) if lead else 0.0
-    beside = list(falls.values()) + [t for n, t in traces.items() if n != name and t.minor and t.peak < 0]
-    if beside:
-        most = min(beside, key=lambda t: t.peak)
-        both = ~np.isnan(me.x) & ~np.isnan(most.x)
-        slope = float(me.x[both] @ most.x[both]) / float(most.x[both] @ most.x[both])
-        deep = _clue(math.log(max(slope, 1e-3)), DEEPER, 0.1)
-    else:
-        deep = max(_clue(-me.peak, 0.65, 0.1) / 2, -0.5)     # nothing to compare with: a weak clue
-    deep = max(deep, _clue(-me.peak, GONE, 0.05))
-    if me.came_back and lead:
-        deep = -LIMIT                                  # slipped, then was brought back
-    drains = size - 1 - late
-    if lead:                                           # effort risen to e times normal means the store is near 1/e
-        spent = lead.peak / (1 + lead.peak)
-        drains += min(_clue(math.log(-me.peak / spent), -0.3, 0.15), 0)
-    return dict(works=-3, loads=-3, spills=-3, held=size - max(deep, -1) + min(late, 1), drains=drains,
-                follows=size + deep + min(late, 1) + max(answers[name], 0))
-
-
-def _score(ontology, stake, traces, answers):
+def _score(ontology, brief, stake, series, acts, practice):
     """Signal -> {class or None: probability}."""
-    expected = behaviours(ontology)
+    expected = {role: ways for role, ways in behaviours(ontology).items() if ways}
+    options = {}
+    for role, ways in expected.items():
+        options.setdefault(ways, []).append(role)
+    options[None,] = [None]
+    shown = _shown([*expected, None], brief, stake, practice)
+    counts = []
+    for roles in options.values():                       # roles that should look alike are one option until the end
+        chance = np.ones(1)
+        for role in roles:
+            chance = np.convolve(chance, shown[role])[:len(shown[None])]
+        counts.append(chance)
+    names, rows = list(series), list(series.values())
+    pairs = _pairs(rows, [_trace(np.flatnonzero(~np.isnan(x)), x[~np.isnan(x)], len(x)) for x in rows])
+    found = courses.weigh(rows, [t + 1 for t in acts if BASE <= t < len(rows[0]) - 1], list(options), counts, pairs)
     table = {}
-    for name in traces:
-        fits = _fits(name, traces, answers)
-        odds = {None: 0.0}
-        for role, words in expected.items():
-            if words:
-                odds[role] = (max(fits[w] for w in words) + (ANCHOR if role == stake.protect else 0.0)
-                              + (RARELY_SHOWN if role in HIDDEN else 0.0))
-        total = sum(math.exp(v) for v in odds.values())
-        table[name] = {role: math.exp(v) / total for role, v in odds.items()}
+    for name, chances in zip(names, found):
+        table[name] = {}
+        for roles, chance in zip(options.values(), chances):
+            share = [1 - shown[r][0] for r in roles]
+            table[name].update({r: float(chance * k / sum(share)) for r, k in zip(roles, share)})
     return table, expected
 
 
@@ -269,10 +225,10 @@ def _pick(chances, settings, happened):
     """(the role clearly ahead or None, whether "no role" is itself clearly ahead)."""
     order = sorted(chances, key=lambda r: (-chances[r], str(r)))
     best, second = order[0], order[1] if len(order) > 1 else None
-    clear = happened and (len(order) == 1 or chances[best] >= AHEAD * settings.caution * chances[second])
+    clear = len(order) == 1 or chances[best] >= AHEAD * settings.caution * chances[second]
     ranked = tuple((r, chances[r]) for r in order if r is not None)
     if best is None or not clear:
-        return Role(None, chances[None], ranked), clear and best is None
+        return Role(None, chances[None], ranked), clear and happened and best is None
     return Role(best, chances[best], ranked), False
 
 
@@ -321,7 +277,7 @@ def _hidden(roles, traces):
     if effort is None or effort[0] <= 0:
         return unknown
     if output is None:
-        if any(t.moved and t.peak < 0 for t in sure(REGULATED)):
+        if any(t.moved and t.peak < 0 for n, t in traces.items() if roles[n].role in (REGULATED, None)):
             return unknown                             # function may be failing unseen
         output = 1.0, 0.1                              # what is regulated still holds: function is near normal
     pool = output[0] / effort[0]
@@ -356,7 +312,7 @@ def _changed(earlier, roles, traces):
                and abs(share[a] - share[b]) > 0.5 for a in share for b in share if a < b)
 
 
-def _ground(ontology, brief, stake, readings, settings):
+def _ground(ontology, brief, stake, readings, settings, practice):
     names = list(brief["signals"])
     # Once every signal reads exactly zero the system is gone; what follows describes no role.
     while readings and all(v in (0, None) for v in readings[-1].signals.values()):
@@ -366,14 +322,13 @@ def _ground(ontology, brief, stake, readings, settings):
     roles = {n: Role(None, 0.0) for n in names}
     if not usable:
         return roles, {}, {}, {}, ()
-    size = readings[-1].tick + 1
-    effects, answers = _own_effects(usable, brief, readings)
+    size, acts = readings[-1].tick + 1, _acts(brief, readings)
+    effects = _own_effects(usable, acts)
     traces = {n: _trace(*s, size, effects[n]) for n, s in usable.items()}
     largest = max((abs(t.peak) for t in traces.values() if not t.from_zero), default=0.0)
     for t in traces.values():
-        if t.moved and not t.from_zero and abs(t.peak) < min(MINOR * largest, SMALL):
-            t.moved, t.minor = False, True
-    table, expected = _score(ontology, stake, traces, answers)
+        t.moved = t.moved and (t.from_zero or abs(t.peak) >= min(MINOR * largest, SMALL))
+    table, expected = _score(ontology, brief, stake, {n: _by_tick(*s, size) for n, s in usable.items()}, acts, practice)
     happened, unfit = any(t.moved for t in traces.values()), []
     for name, chances in table.items():
         roles[name], strange = _pick(chances, settings, happened)
@@ -382,15 +337,15 @@ def _ground(ontology, brief, stake, readings, settings):
     return roles, traces, table, expected, tuple(unfit)
 
 
-def ground(ontology, brief, stake, readings, settings):
+def ground(ontology, brief, stake, readings, settings, practice=()):
     readings = tuple(readings)
-    roles, traces, table, expected, unfit = _ground(ontology, brief, stake, readings, settings)
+    roles, traces, table, expected, unfit = _ground(ontology, brief, stake, readings, settings, practice)
     tied = []
     if any(t.moved for t in traces.values()):
         for name, role in roles.items():
             if role.role is None and name in table and name not in unfit:
                 if len(role.ranked) > 1:
                     tied.append((role.ranked[0][0], role.ranked[1][0], traces[name].moved and traces[name].peak < 0))
-    earlier = _ground(ontology, brief, stake, readings[:-LOOK_BACK], settings)[0]
+    earlier = _ground(ontology, brief, stake, readings[:-LOOK_BACK], settings, practice)[0]
     return Grounding(roles, _hidden(roles, traces), _changed(earlier, roles, traces), unfit,
                      _push(brief, stake, readings, expected, tied) if tied else None)
