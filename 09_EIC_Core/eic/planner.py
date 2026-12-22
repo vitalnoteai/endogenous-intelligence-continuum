@@ -21,6 +21,7 @@ import numpy as np
 
 from . import permissions, reserve
 from .act import RANGE_Z, label
+from .compiler import NONE
 from .contracts import Plan, Reading
 from .reasoner import INFORMS
 
@@ -60,18 +61,22 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
             return _approved_first(game, "No rival can be played out and time is out")
         return _hold("No account of what is wrong can be played out.", True)
 
-    shown = problem.present is not None or problem.surprise == "slight" and own and own.state == "commit"      # else only look
+    slight = problem.present is None and problem.surprise == "slight"
+    settled = slight and own is not None and own.state == "commit"
+    # Too slight a gap for an act, unless the Reasoner commits to a cause. That nothing is wrong is no cause.
+    shown = problem.present is not None or settled and own.rivals[0].cause != NONE
     acts_ok = shown and not game.unplayed_lead
     options = [m for m in game.moves if m[0] != "act" or acts_ok]
-    if quiet:                       # nothing looks wrong, so the only question is whether a course already begun has a next step
-        return _on_course(game, courses, _key(WAITING_MOVE), None) or _hold("Nothing is wrong beyond normal noise. The course goes on as planned.")
+    if quiet or settled and not shown and not game.disagree:       # nothing is wrong, so the only question is whether a course already begun has a next step
+        return courses and _on_course(game, courses, _key(WAITING_MOVE), None) or \
+            _hold("Nothing is wrong beyond normal noise. " + ("The course goes on as planned." if quiet else "Keep watching."))
     if courses:
         plans = courses(game)
         courses, game.courses = lambda _: plans, plans if plans.whole else None
         options = [m for m in options if m[0] != "act" or m[1] not in plans.staged and plans.again(_key(m), readings)
                    and plans.grounds(_key(m)) == dict(P007=reserve.TRUE, P018=reserve.TRUE)]
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
-    if not shown and problem.surprise == "slight" and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
+    if slight and not shown and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
         # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
         scores = {m: s for m, s in scores.items() if m[0] != "wait" and s.bits >= INFORMS}
     if other and own:      # an unproven answer may raise a doubt but not carry an action

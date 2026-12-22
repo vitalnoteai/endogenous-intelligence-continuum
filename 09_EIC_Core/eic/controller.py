@@ -23,8 +23,10 @@ out at once. Otherwise the thought is dropped and EIC thinks again from what it 
 
 A fault inside a mechanism (any exception) is not hidden: it is recorded and a person takes over.
 """
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import dataclass
+from functools import partial
 import math
 
 from . import act, compiler, grounder, pathway, picture, planner, problem_finder, reasoner
@@ -79,13 +81,39 @@ class Controller:
         known = [e for e in self.practice if e.key and e.key.get("onset") is not None and e.key.get("repair")]
         if not known:
             return
-        case, notes, steps = max(known, key=looks), {k: deepcopy(getattr(self, k)) for k in NOTES}, self.steps
-        asks, self.llm_left, self._seen = self.llm_left, 0, True
-        for end in (case.key["onset"] + 4, len(case.readings) - 1):
-            self._think(case.readings[:end], case.brief)
-        self.steps, self.llm_left = steps, asks
-        for k, v in notes.items():
-            setattr(self, k, v)
+        case = max(known, key=looks)
+        with self._imagining():
+            self._seen = True
+            for end in (case.key["onset"] + 4, len(case.readings) - 1):
+                self._think(case.readings[:end], case.brief)
+
+    @contextmanager
+    def _imagining(self):
+        """Think without it counting: no LLM is asked, and the record, the notes and the standing against the limits are
+        afterwards as they were."""
+        steps, notes, asks, limits = self.steps, {k: deepcopy(getattr(self, k)) for k in NOTES}, self.llm_left, self.regulator
+        self.steps, self.llm_left, self.regulator = [], 0, limits.copy()
+        try:
+            yield
+        finally:
+            self.steps, self.llm_left, self.regulator = steps, asks, limits
+            for k, v in notes.items():
+                setattr(self, k, v)
+
+    def propose(self, readings, brief):
+        """(the Plan, the handoffs that led to it, what thinking it would change in the notes), for someone else to decide on.
+
+        No port is involved, nobody is asked and nothing is kept, so it can be called beside a live case. A hard limit that
+        is crossed shows in the changed settings, and then there is no plan."""
+        with self._imagining():
+            before = {k: deepcopy(getattr(self, k)) for k in NOTES}
+            plan = self._think(tuple(readings), deepcopy(brief))
+            return plan, self.steps, {k: v for k in NOTES if (v := getattr(self, k)) != before[k]} | dict(regulator=self.regulator)
+
+    def adopt(self, changes):
+        """Take over what `propose` would have changed, once whoever decides has gone on from there."""
+        for k in changes.keys() & {*NOTES, "regulator"}:
+            setattr(self, k, changes[k])
 
     def pause(self):
         self.paused = True
@@ -128,9 +156,14 @@ class Controller:
     def _turn(self, port):
         self._recheck(port)
         now = port.readings[-1]
-        if self.safe.stopped or _busy(now) or now.tick >= port.brief()["ticks"]:
+        if self.safe.stopped or now.tick >= port.brief()["ticks"]:
             return
         try:
+            if stop := self._regulate(port.brief(), tuple(port.readings)).stop:      # also while a move is under way
+                self.safe.stop(stop, stake=self.stake, readings=port.readings)
+                return
+            if _busy(now):
+                return
             plan = self._prepared(port) or self._think(tuple(port.readings), port.brief())
         except Exception as error:
             self._record(port.readings[-1].tick, "controller", (), f"{type(error).__name__}: {error}")
@@ -177,20 +210,15 @@ class Controller:
         imagined = readings + tuple(
             Reading(now + t, {s: v[now + t - planned.tick - 1][1] for s, v in seen.items()}, (done,) if t == ticks else (), t < ticks)
             for t in range(1, ticks + 1))
-        steps, notes = self.steps, {k: deepcopy(getattr(self, k)) for k in NOTES}
-        self.steps = []
         try:
-            follow = self._think(imagined, brief)
-            if follow and follow.kind != "wait" and not self.settings.stop:
-                found = next(s.output for s in self.steps if s.part == "problem_finder")
-                self._next = now + ticks, {k: r for k, (r, _) in said.items()}, found, follow, self.steps, \
-                    {k: getattr(self, k) for k in NOTES}
+            with self._imagining():
+                follow = self._think(imagined, brief)
+                if follow and follow.kind != "wait" and not self.settings.stop:
+                    found = next(s.output for s in self.steps if s.part == "problem_finder")
+                    self._next = now + ticks, {k: r for k, (r, _) in said.items()}, found, follow, self.steps, \
+                        {k: getattr(self, k) for k in NOTES}
         except Exception as error:                     # the real thought that follows meets the same fault, and stops EIC
-            steps.append(Step(now, "controller", (), f"thinking ahead: {type(error).__name__}: {error}"))
-        finally:
-            self.steps = steps
-            for k, v in notes.items():
-                setattr(self, k, v)
+            self._record(now, "controller", (), f"thinking ahead: {type(error).__name__}: {error}")
 
     def _prepared(self, port):
         """The plan thought through while the last move ran, if what was expected is what came."""
@@ -242,8 +270,9 @@ class Controller:
             self.llm_left -= 1
             self._llm = self._part(tick, "llm_partner", self.ask_llm, brief, stake, readings)
         answers = tuple(a for a in (answer, self._llm) if a)
-        courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free"),) if self.pathways else ()
-        plan = self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings, *courses)
+        # How courses are worked out is a way of planning, not something handed over, so the record keeps only the forms.
+        courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free")) if self.pathways else None
+        plan = self._part(tick, "planner", partial(planner.choose, courses=courses), answers, models, brief, stake, problem, readings, settings)
         known = compiler.learned(self.ontology, brief, self.practice)
         staged = {*known.undoes, *known.undoes.values(), *known.secures}       # a step of a course is no way to try out a role
         if plan.kind == "wait" and not plan.needs_person and grounding.push and problem.present and grounding.push["move"] not in staged:
