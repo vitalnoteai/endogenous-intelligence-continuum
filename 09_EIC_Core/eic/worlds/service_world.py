@@ -29,7 +29,7 @@ from http_lite import Connection  # noqa: E402
 
 WORKERS, MAX_BURST = 3, 5
 CREDIT, REFILL = 6.0, 1.0            # worker-seconds, and worker-seconds per second
-RATE, ITEMS = 40.0, 60               # requests per second, different items asked for
+RATE, ITEMS = 36.0, 60               # requests per second, different items asked for
 LATENCY_MS, SLOW_MS, STANDBY_MS = 60.0, 220.0, 65.0
 REPAIR_PAUSE = 0.4
 LATE_S, TIMEOUT_S = 0.25, 2.0

@@ -59,8 +59,8 @@ class Scripted:
         return text if isinstance(text, str) else json.dumps(text), self.usage
 
 
-def ask(client, stake=STAKE, readings=None, brief=None):
-    return llm.ask(client, brief or PORT.brief(), stake, tuple(PORT.readings) if readings is None else readings, BCSO)
+def ask(client, stake=STAKE, readings=None, brief=None, bcso=BCSO):
+    return llm.ask(client, brief or PORT.brief(), stake, tuple(PORT.readings) if readings is None else readings, bcso)
 
 
 # --- the box ------------------------------------------------------------------
@@ -170,19 +170,67 @@ def test_text_in_a_reply_is_cleaned_and_kept_short():
 
 
 # --- counting, and the arms without EIC -------------------------------------------------
-def test_calls_tokens_and_dollars_are_counted_and_the_limit_holds():
-    usage = dict(input=1_000_000, output=100_000, cache_write=0, cache_read=500_000, stop="end_turn")
-    meter = llm.Meter(Scripted("bad", reply(), usage=usage), llm.PRICES["claude-opus-5-6"], max_dollars=10.0)
-    assert ask(meter)
-    assert [c["dollars"] for c in meter.calls] == [pytest.approx(6.1)] * 2
-    assert meter.totals()["calls"] == 2 and meter.totals()["output"] == 200_000
-    assert ask(meter) is None and len(meter.calls) == 2
+class Bounded(Scripted):
+    """A client that says what a call could cost at most."""
+    ceiling = dict(input=1_500_000, output=200_000, cache_read=500_000)        # $10.10
+
+    def most(self, system, prompt, schema):
+        return self.ceiling
 
 
-def test_unknown_spending_is_unknown_and_stops_a_dollar_limit():
-    meter = llm.Meter(Scripted("bad", usage=dict(stop="end_turn")), llm.PRICES["claude-opus-5-6"], max_dollars=10.0)
+def test_a_call_is_sent_only_if_its_whole_possible_cost_fits_under_the_limit():
+    usage = dict(input=1_000_000, output=100_000, cache_write=0, cache_read=500_000, stop="end_turn")      # $6.10
+    meter = llm.Meter(Bounded(*[reply()] * 9, usage=usage), llm.PRICES["claude-opus-5-6"], max_dollars=20.0)
+    answers = [ask(meter) for _ in range(4)]
+    assert [a is not None for a in answers] == [True, True, False, False]           # 12.2 + 10.1 would pass 20
+    assert meter.dollars == pytest.approx(12.2) and meter.totals()["output"] == 200_000
+
+
+def test_a_call_that_fails_or_does_not_report_is_charged_at_its_most():
+    meter = llm.Meter(Bounded("bad", usage=dict(stop="end_turn")), llm.PRICES["claude-opus-5-6"], max_dollars=15.0)
     assert ask(meter) is None
-    assert len(meter.calls) == 1 and meter.dollars is None and meter.totals()["input"] is None
+    assert len(meter.calls) == 1 and meter.dollars == pytest.approx(10.1) and meter.totals()["input"] is None
+
+
+def test_a_cost_that_cannot_be_bounded_is_not_risked():
+    meter = llm.Meter(Scripted(reply()), llm.PRICES["claude-opus-5-6"], max_dollars=10.0)
+    assert ask(meter) is None and not meter.calls
+
+
+def test_the_real_client_bounds_its_bytes_its_longest_reply_and_every_retry():
+    client = llm.AnthropicClient(key="x", max_tokens=1000, retries=2)
+    most = client.most("s" * 5000, "p" * 5000, {})
+    assert most["output"] == 3000 and most["cache_write"] >= 3 * 10_000
+
+
+# --- one reply for every arm ------------------------------------------------------------
+def test_the_same_request_is_paid_for_once_and_replayed_exactly(tmp_path):
+    client = Scripted(json.dumps(dict(rivals=[{k: v for k, v in r.items() if k != "terms"}
+                                              for r in reply()["rivals"]])))
+    saved = llm.Recorded(tmp_path, client)
+    first = ask(saved, bcso=None)
+    assert first and ask(saved, bcso=None) == first and len(client.sent) == 1
+    assert ask(llm.Recorded(tmp_path), bcso=None) == first           # no client at all
+    assert ask(llm.Recorded(tmp_path)) is None                       # another request has no saved reply
+
+
+def test_a_shared_request_holds_nothing_of_bcso():
+    client = Scripted("bad")
+    ask(client, bcso=None)
+    system, prompt, schema = client.sent[0]
+    assert "BCSO" not in system and "bcso" not in prompt.replace(STAKE.protect, "") and "terms" not in json.dumps(schema)
+
+
+def test_the_plain_rival_carries_out_the_saved_answer_in_order_of_odds():
+    done = []
+
+    def carry_out(plan, port):
+        done.append(plan.move)
+        return port.request(plan.move, plan.arguments, approved=True)
+    arm = llm.AnswerAlone(lambda *facts: ask(Scripted(reply())), STAKE, carry_out)
+    cases.run(SyntheticWorld(seed=3, ticks=20, cause="alpha"), seed=3, controller=arm)
+    want = [r for r in sorted(reply()["rivals"], key=lambda r: -r["odds"]) if r["repair"]]
+    assert done and done == [r["repair"]["move"] for r in want][:len(done)]
 
 
 def drive(arm, *replies, stake=STAKE, ticks=20, **limits):

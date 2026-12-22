@@ -78,8 +78,8 @@ def begin(plan, port, stake, approver, safe=None):
     status = port.request(plan.move, dict(plan.arguments), approved=approved is True)
     if status != "started":
         return stop(status, f"{plan.move} did not start: {status}")
-    action.status = status
-    action.note("asked", tick, status)
+    action.status, action.asked = status, port.readings[-1].tick if port.readings else 0    # a world in real time moved on
+    action.note("asked", action.asked, status)
     return action
 
 

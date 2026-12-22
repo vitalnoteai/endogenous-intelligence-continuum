@@ -26,7 +26,7 @@ import time
 from http_lite import Connection, serve
 
 WORK_S = 0.030
-UNPACK_S = 0.020            # preparing a fresh answer for the cache
+UNPACK_S = 0.028            # preparing a fresh answer for the cache
 HANDSHAKE_S = 0.160         # opening a new connection to the dependency
 QUEUE_LIMIT = 30
 POOL_SIZE = 12

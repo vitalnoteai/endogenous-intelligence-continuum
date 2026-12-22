@@ -15,7 +15,7 @@ class Link:
     target: str
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)      # compared and hashed by identity: thousands of links are slow to hash
 class Ontology:
     labels: dict       # class id -> label
     links: tuple
@@ -28,8 +28,11 @@ class Ontology:
         chosen = set(classes)
         return [k for k in self.links if k.relation != "is_a" and k.source in chosen and k.target in chosen]
 
+    # Three controls. `scrambled` is the flow map's, but it also leaves the Compiler almost nothing to work with:
+    # about 1 candidate equation over four signal roles, against 28 intact. Losing to it could mean only that some
+    # structure is needed. `swapped` and `reworded` keep the amount of structure and make its content wrong.
     def scrambled(self, seed):
-        """The control arm: same classes and relation counts, with every link's ends reassigned."""
+        """Same classes and relation counts, with every link's ends reassigned."""
         rng = random.Random(seed)
         fixed = [k for k in self.links if k.relation == "is_a"]
         loose = [k for k in self.links if k.relation != "is_a"]
@@ -39,6 +42,34 @@ class Ontology:
         rng.shuffle(sources)
         moved = [Link(s, k.relation, t) for s, k, t in zip(sources, loose, targets)]
         return Ontology(self.labels, tuple(fixed + moved))
+
+    def swapped(self, classes, seed):
+        """Each of `classes` gets another one's place in the graph, and none keeps its own."""
+        classes, rng = sorted(set(classes)), random.Random(seed)
+        if len(classes) < 2:
+            raise ValueError("a swap needs two classes")
+        moved = classes[:]
+        while any(a == b for a, b in zip(classes, moved)):
+            rng.shuffle(moved)
+        to = dict(zip(classes, moved))
+        return Ontology(self.labels, tuple(Link(to.get(k.source, k.source), k.relation, to.get(k.target, k.target))
+                                           for k in self.links))
+
+    def reworded(self, relations, seed):
+        """Each of `relations` takes another one's meaning wherever it occurs. Who is linked to whom stays."""
+        relations = sorted(set(relations))
+        moved = relations[:]
+        random.Random(seed).shuffle(moved)
+        to = dict(zip(relations, moved))
+        return Ontology(self.labels, tuple(Link(k.source, to.get(k.relation, k.relation), k.target) for k in self.links))
+
+    def extended(self, labels, links):
+        """With invented classes and links added. An end that is not a class is refused."""
+        known = {**self.labels, **labels}
+        for k in links:
+            if k.source not in known or k.target not in known:
+                raise KeyError(k)
+        return Ontology(known, self.links + tuple(k for k in links if k not in self.links))
 
     def replace(self, old, new):
         """One link swapped for another, for testing that behaviour follows the links."""

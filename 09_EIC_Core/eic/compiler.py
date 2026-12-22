@@ -104,8 +104,8 @@ class Equation:
 
 
 @lru_cache(maxsize=4096)
-def _equations(links, role):
-    near = _neighbours(links)
+def _equations(ontology, role):
+    near = _neighbours(ontology)
     found = {}
 
     def walk(at, shape, sign, path, seen):
@@ -133,9 +133,9 @@ def _equations(links, role):
 
 
 @lru_cache(maxsize=8)
-def _neighbours(links):
+def _neighbours(ontology):
     near = defaultdict(list)
-    for link in links:
+    for link in ontology.links:
         if link.relation in LAWS:
             near[link.source].append((link, True))
             near[link.target].append((link, False))
@@ -144,7 +144,7 @@ def _neighbours(links):
 
 def equations(ontology, role):
     """Every distinct equation the links allow between one role and the reserve rule, shortest path first in weight."""
-    return _equations(ontology.links, role) if role else ()
+    return _equations(ontology, role) if role else ()
 
 
 # --- pool, capacity and reserve ----------------------------------------------------------------------

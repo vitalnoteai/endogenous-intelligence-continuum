@@ -24,12 +24,14 @@ ENGINE = Path(os.environ.get("EIC_PULSE", Path.home() / "pulse" / "install" / "b
 STATE = "./states/StandardMale@0s.json"
 
 LIMBS = ("LeftArm", "RightArm", "LeftLeg", "RightLeg")
-ORGANS = ("Liver", "Spleen", "RightKidney", "SmallIntestine")
-SEVERITY = dict.fromkeys(LIMBS + ORGANS, 0.5)      # replaced by calibration, see STATUS.md
+ORGANS = ("Liver", "Spleen", "SmallIntestine")      # no kidney: a bleed there makes Pulse 4.4.1 fail within seconds
+# Set so every site starts near 1.0 to 1.3 mL/s. The site then cannot be read off how fast the patient worsens at first.
+SEVERITY = dict(LeftArm=1.0, RightArm=1.0, LeftLeg=0.35, RightLeg=0.35, Liver=0.13, Spleen=0.55, SmallIntestine=0.22)
 STRESS = 0.5
 
 MAX_HEART_RATE = 208 - 0.7 * 44        # Tanaka's estimate at the patient's age, 44
 MAX_EXTRACTION = 0.60                  # share of delivered oxygen that tissue can take, a design value
+LIVING_MAP = 50.0
 WINDOW_S = 600.0
 BLOOD_UNITS, UNIT_ML, SALINE_ML, RATE_ML_MIN = 4, 500.0, 500.0, 100.0
 UNNEEDED_SURGERY_HARM = 300.0          # percent-minutes, equal to 3 minutes with no delivery, a design value
@@ -107,8 +109,9 @@ class HemorrhageWorld(World):
             moved = self._ask("advance", seconds=self.tick_seconds)
             self._now = self._do("vitals")
             self.dead = self._now["irreversible"] or self._now["cardiac_arrest"]
-            if not moved["ok"] and not self.dead:
-                raise RuntimeError("Pulse stopped advancing in a living patient")
+            # Pulse also calls its own numerical failures "irreversible". With this pressure it is not a death.
+            if not moved["ok"] and (not self.dead or self._now["map_mmHg"] > LIVING_MAP):
+                raise RuntimeError("Pulse failed in a living patient: the case is void")
             for name in list(self._infusing):
                 given = min(self._infusing[name], RATE_ML_MIN * minutes)
                 refill += given

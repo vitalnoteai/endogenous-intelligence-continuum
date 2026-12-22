@@ -34,7 +34,8 @@ class Step:
 
 class Controller:
     def __init__(self, ontology, stake, practice, approver, *, ask_llm=None, llm_calls=1, tuning=False, swap=None):
-        """`ask_llm(brief, stake, readings, ontology)` gives an Answer or None. `tuning` turns on the smart half
+        """`ask_llm(brief, stake, readings)` gives an Answer or None. It is never handed
+        this arm's ontology, so scrambling BCSO for EIC cannot change what the LLM is asked. `tuning` turns on the smart half
         of the Regulator, which is stage 6; the hard limits always hold. `swap(part, tick, output)` lets the
         Cause finder replay a case with one part's output replaced."""
         self.ontology, self.stake, self.practice, self.approver = ontology, stake, tuple(practice), approver
@@ -61,7 +62,8 @@ class Controller:
         if self.paused:
             return
         self._recheck(port)
-        if self.safe.stopped or port.readings[-1].busy:
+        now = port.readings[-1]
+        if self.safe.stopped or now.busy or now.tick >= port.brief()["ticks"]:
             return
         try:
             plan = self._think(port)
@@ -96,7 +98,7 @@ class Controller:
         self._doubt = 1 - max((h.odds for h in answer.rivals), default=0.0)
         if self.llm_left and problem.present and answer.state != "commit":
             self.llm_left -= 1
-            self._llm = self._part(tick, "llm_partner", self.ask_llm, brief, stake, readings, self.ontology)
+            self._llm = self._part(tick, "llm_partner", self.ask_llm, brief, stake, readings)
         answers = tuple(a for a in (answer, self._llm) if a)
         return self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings)
 
