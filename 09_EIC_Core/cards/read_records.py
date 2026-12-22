@@ -154,7 +154,7 @@ def way(text, at):
 POINTS = {"BCSOR:105": (DRIVEN, "set off by"), "BCSOR:024": (DRIVEN, "caused by"), "BCSOR:046": (DRIVEN, "produced by"), "BCSOR:025": (DRIVEN, "added to by"), "BCSOR:022": (DRIVEN, "loaded by"),
           "BCSOR:017": (DRIVEN, "filled by"), "BCSOR:015": (ENDED, "used up by"), "BCSOR:016": (ENDED, "used up by"), "BCSOR:023": (ENDED, "used up by"),
           "BCSOR:111": (ENDED, "held back by"), "BCSOR:126": (ENDED, "countered by"), "BCSOR:021": (ENDED, "made good by"), "BCSOR:044": (CONDITION, "comes after"), "BCSOR:115": (CONDITION, "let through by")}
-STARTS = {"BCSOR:015": (CONDITION, "needs some of"), "BCSOR:016": (CONDITION, "needs some of"), "BCSOR:041": (CONDITION, "needs first"), "BCSOR:045": (CONDITION, "needs first"), "BCSOR:020": (DRIVEN, "answers to"),
+STARTS = {"BCSOR:018": (CONDITION, "limited by"), "BCSOR:015": (CONDITION, "needs some of"), "BCSOR:016": (CONDITION, "needs some of"), "BCSOR:041": (CONDITION, "needs first"), "BCSOR:045": (CONDITION, "needs first"), "BCSOR:020": (DRIVEN, "answers to"),
           "BCSOR:071": (TIME, "starts after a delay"), "BCSOR:070": (TIME, "lasts for a time"), "BCSOR:094": (LEVEL, "holds at a scale")}
 TURNED = {"BCSOR:023": "depleted by", "BCSOR:025": "contributed to by"}        # one name only in the release, but written the other way round in the note
 

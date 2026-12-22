@@ -1,0 +1,544 @@
+class,label,kind,links,unknown,driven by,ended by,amount,level,time,condition
+BCSO:0288,Hazard,state,47,4,unknown,read,read,unknown,unknown,unknown
+BCSO:0133,Intervention,act,43,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0529,Pharmacological target,state,39,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0017,State variable,state,37,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0579,Exposure,act,37,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0016,System state,state,32,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0095,Manifestation,state,32,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0636,Signal transduction,act,31,2,read,read,unknown,unknown,read,read
+BCSO:0046,Resource,state,30,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0048,Capacity,state,30,3,read,read,unknown,unknown,read,unknown
+BCSO:0050,Reserve capacity,state,28,2,read,read,unknown,unknown,read,read
+BCSO:0126,Severity,state,28,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0061,Perturbation,act,25,3,read,unknown,unknown,unknown,read,read
+BCSO:0342,Damage,state,25,2,read,read,unknown,unknown,read,read
+BCSO:0577,Clearance,state,24,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0516,Affinity,state,23,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0519,Binding,act,23,3,read,read,unknown,unknown,unknown,read
+BCSO:0633,Modulatory signal,state,23,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0177,Escalation,act,22,3,read,unknown,unknown,unknown,read,read
+BCSO:0524,Mechanism of action,act,22,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0013,Function,state,21,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0062,Stressor,state,21,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0188,Clinical condition,state,21,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0759,Inflammatory response,act,21,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0589,Biotransformation,act,20,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0175,Human review,act,19,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0236,Observation act,act,19,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0574,Administered agent,state,19,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0078,Dysfunction,state,18,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0116,Mechanism,act,18,4,unknown,read,unknown,read,unknown,unknown
+BCSO:0224,Rate of change,state,18,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0521,Efficacy,state,18,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0052,Demand,state,17,3,read,unknown,unknown,unknown,read,read
+BCSO:0065,Compensation,act,17,1,read,read,read,unknown,read,read
+BCSO:0119,Diagnostic test,act,17,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0328,Desensitization,act,17,2,read,read,read,unknown,unknown,read
+BCSO:0401,Dose adjustment,act,17,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0517,Agonist,state,17,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0576,Agent disposition process,act,17,3,read,read,unknown,unknown,unknown,read
+BCSO:0777,Population,state,17,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0817,Study,act,17,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0108,Bias,state,16,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0149,Adverse effect,act,16,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0456,Reassessment,act,16,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0069,Adaptive burden,state,15,3,read,unknown,unknown,unknown,read,read
+BCSO:0074,Decompensation,act,15,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0157,Recovery process,act,15,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0187,Assessment,act,15,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0530,Potency,state,15,3,read,unknown,unknown,unknown,read,read
+BCSO:0672,Learning,act,15,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0758,Infection,act,15,3,read,read,unknown,unknown,unknown,read
+BCSO:0813,Knowledge update,act,15,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0853,Flux,state,15,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0057,Resource deficit,state,14,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0081,Pathological process,act,14,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0173,Role,state,14,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0324,Energy currency,state,14,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0345,Autonomous proliferation,act,14,3,read,read,unknown,unknown,unknown,read
+BCSO:0513,Error,act,14,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0557,Receptor reserve,state,14,3,read,read,unknown,unknown,unknown,read
+BCSO:0575,Administration event,act,14,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0677,Prediction error,state,14,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0683,Consolidation,act,14,3,read,read,unknown,unknown,unknown,read
+BCSO:0814,Model validation,act,14,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0025,Functional performance,state,13,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0039,Homeostatic regulation,act,13,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0251,Causal variable,state,13,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0289,Hazardous state,state,13,3,read,read,unknown,unknown,read,unknown
+BCSO:0307,Steady state,state,13,2,read,read,unknown,unknown,read,read
+BCSO:0329,Intervention resistance,act,13,3,read,unknown,read,unknown,unknown,read
+BCSO:0531,Selectivity,state,13,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0597,Elimination,act,13,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0599,Exposure monitoring,act,13,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0609,Target-site exposure,act,13,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0668,Attention,act,13,3,read,read,unknown,unknown,unknown,read
+BCSO:0724,Ageing,act,13,2,read,unknown,read,unknown,read,read
+BCSO:0746,Defense-induced damage,state,13,3,read,read,unknown,unknown,unknown,read
+BCSO:0747,Repair,act,13,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0831,Model updating,act,13,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0014,Process,act,12,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0043,Stability,state,12,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0080,Pathological state,state,12,3,read,unknown,unknown,unknown,read,read
+BCSO:0090,Progression,act,12,3,read,read,unknown,unknown,unknown,read
+BCSO:0091,Cascade,act,12,2,read,read,unknown,unknown,read,read
+BCSO:0253,Outcome variable,state,12,3,read,read,unknown,unknown,unknown,read
+BCSO:0295,Defense mechanism,act,12,3,read,read,unknown,unknown,unknown,read
+BCSO:0296,Containment,act,12,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0343,Injury,act,12,3,read,unknown,unknown,unknown,read,read
+BCSO:0588,Bioavailability,state,12,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0630,Arousal state,state,12,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0749,Self-nonself discrimination,act,12,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0750,Adaptive defense,act,12,1,read,read,read,unknown,read,read
+BCSO:0757,Defense memory,state,12,2,read,read,unknown,unknown,read,read
+BCSO:0834,Post-deployment surveillance,act,12,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0026,Functional loss,state,11,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0072,Saturation,state,11,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0084,Predisposing factor,state,11,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0107,Noise,state,11,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0161,Residual deficit,state,11,3,read,read,unknown,unknown,unknown,read
+BCSO:0186,Encounter,act,11,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0192,Care goal,state,11,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0228,Time constant,state,11,3,read,read,unknown,read,unknown,unknown
+BCSO:0305,Parameter,state,11,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0355,Resource-deprivation injury,act,11,3,read,read,unknown,unknown,unknown,read
+BCSO:0400,Adherence,state,11,3,read,read,unknown,unknown,unknown,read
+BCSO:0558,Allosteric cooperativity,state,11,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0578,Elimination half-life,state,11,4,unknown,unknown,read,unknown,unknown,read
+BCSO:0601,Kinetic covariate,state,11,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0607,Pathway-specific clearance,state,11,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0611,Unbound fraction,state,11,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0638,Signalling process,act,11,3,read,read,unknown,unknown,read,unknown
+BCSO:0653,Signal sensitivity,state,11,3,read,read,unknown,unknown,read,unknown
+BCSO:0673,Memory trace,state,11,2,read,read,unknown,unknown,read,read
+BCSO:0684,Encoding,act,11,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0692,Habit,state,11,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0696,Interference,act,11,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0707,Retrieval,act,11,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0734,Metabolism,act,11,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0751,Chronic defense activation,act,11,1,read,read,read,unknown,read,read
+BCSO:0756,Defense evasion,act,11,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0760,Innate defense,act,11,3,read,read,unknown,unknown,read,unknown
+BCSO:0779,Susceptibility,state,11,3,read,read,unknown,read,unknown,unknown
+BCSO:0785,Disability,state,11,3,read,unknown,unknown,read,read,unknown
+BCSO:0811,Dataset shift,act,11,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0815,Predictive performance,state,11,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0821,Falsification test,act,11,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0005,Environment,state,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0023,Transition,act,10,3,read,unknown,unknown,unknown,read,read
+BCSO:0027,Regulated variable,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0047,Resource pool,state,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0056,Replenishment,act,10,3,unknown,read,unknown,unknown,read,read
+BCSO:0060,Safety margin,state,10,3,unknown,read,read,unknown,unknown,read
+BCSO:0132,Diagnostic revision,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0170,Complication,act,10,3,read,unknown,unknown,unknown,read,read
+BCSO:0176,Override,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0178,Handoff,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0183,Permission gate,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0185,Care episode,act,10,3,read,read,unknown,unknown,read,unknown
+BCSO:0237,Measurement act,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0239,Observable property,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0252,Exposure variable,state,10,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0257,Effect modifier,state,10,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0275,Value of information,state,10,2,read,unknown,read,unknown,read,read
+BCSO:0281,Redundancy,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0350,Intervention cascade,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0356,Toxic injury,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0380,Triage,act,10,3,read,unknown,unknown,unknown,read,read
+BCSO:0435,Adverse event,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0447,Principal,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0457,Access,state,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0523,Ligand,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0540,Inhibitor,state,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0548,Occupancy,state,10,2,read,read,read,unknown,unknown,read
+BCSO:0584,Absorption,act,10,3,read,read,unknown,unknown,read,unknown
+BCSO:0585,Accumulation,act,10,3,read,unknown,read,unknown,unknown,read
+BCSO:0632,Learning-rate modulation,act,10,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0634,Modulatory state,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0649,Phasic signalling,act,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0670,Generalization,state,10,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0722,Supply–demand matching,act,10,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0727,Developmental process,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0731,Expression regulation,act,10,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0742,Turnover,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0748,Resolution,act,10,3,read,read,unknown,unknown,unknown,read
+BCSO:0762,Regeneration,act,10,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0763,Regenerative reserve,state,10,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0766,Self-tolerance,state,10,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0774,Activity limitation,state,10,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0797,Screening,act,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0804,Transmission,act,10,3,read,read,unknown,read,unknown,unknown
+BCSO:0841,Systematic review,act,10,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0854,Signal,state,10,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0857,Catalysis,act,10,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0868,Reaction,act,10,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0018,Target state,state,9,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0033,Control action,act,9,3,read,read,unknown,unknown,read,unknown
+BCSO:0035,Negative feedback,act,9,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0045,Adaptability,state,9,3,read,read,unknown,unknown,unknown,read
+BCSO:0049,Available capacity,state,9,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0064,Adaptation,act,9,3,read,unknown,unknown,unknown,read,read
+BCSO:0135,Corrective intervention,act,9,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0139,Intervention target,state,9,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0155,Deterioration,act,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0235,Recovered state,state,9,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0284,Fragility,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0297,Incident,act,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0311,Counter-regulatory signalling,act,9,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0320,Buffer,state,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0321,Resource allocation,act,9,3,read,unknown,unknown,unknown,read,read
+BCSO:0327,Throughput,state,9,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0330,Sensitization,act,9,3,unknown,read,read,unknown,unknown,read
+BCSO:0332,Exogenous feedback suppression,act,9,3,read,read,unknown,unknown,unknown,read
+BCSO:0344,Restoration injury,act,9,3,read,read,unknown,unknown,unknown,read
+BCSO:0348,Degeneration,act,9,3,unknown,read,unknown,unknown,read,read
+BCSO:0353,Multiple subsystem dysfunction,state,9,3,read,read,unknown,unknown,unknown,read
+BCSO:0359,Unregulated component destruction,act,9,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0374,Diagnostic sensitivity,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0375,Diagnostic specificity,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0387,Diagnostic accuracy,state,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0415,De-escalation,act,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0440,Support dependence,state,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0484,Randomization,act,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0487,Cost,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0488,Economic evaluation,act,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0518,Antagonist,state,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0525,Modulation,act,9,3,read,unknown,read,unknown,unknown,read
+BCSO:0555,Positive allosteric modulator,state,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0571,Stimulus-response coupling efficiency,state,9,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0583,Volume of distribution,state,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0594,Distribution,act,9,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0603,Kinetic parameter,state,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0604,Pathway capacity phenotype,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0631,Gain modulation,act,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0651,Signal amplification,state,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0690,Extinction,act,9,2,read,read,unknown,unknown,read,read
+BCSO:0713,Value estimate,state,9,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0725,Checkpoint,act,9,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0726,Component quality control,act,9,2,read,read,read,unknown,unknown,read
+BCSO:0752,Clonal selection,act,9,4,unknown,unknown,unknown,read,unknown,read
+BCSO:0754,Defense checkpoint,act,9,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0761,Invasive replicator,state,9,3,read,read,unknown,unknown,unknown,read
+BCSO:0764,Remodeling,act,9,2,read,read,unknown,unknown,read,read
+BCSO:0775,Impairment,state,9,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0776,Participation restriction,state,9,3,read,unknown,unknown,read,unknown,read
+BCSO:0781,Acquired protection,state,9,3,read,unknown,unknown,unknown,read,read
+BCSO:0783,Contextual factor,state,9,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0792,Population-level intervention,act,9,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0798,Secondary prevention,act,9,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0823,Hypothesis generation,act,9,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0828,Learning cycle,act,9,4,unknown,unknown,unknown,read,read,unknown
+BCSO:0830,Model development,act,9,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0034,Feedback,act,8,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0036,Positive feedback,act,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0038,Adaptive control,act,8,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0053,Load,state,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0055,Consumption,act,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0070,Allostatic load,state,8,2,read,unknown,read,unknown,read,read
+BCSO:0076,Tolerance,state,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0077,Resilience,state,8,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0085,Precipitating event,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0086,Maintaining factor,state,8,3,unknown,read,unknown,unknown,read,read
+BCSO:0093,Secondary dysfunction,state,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0103,Evidence sufficiency,state,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0112,Data-generating process,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0136,Supportive intervention,act,8,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0156,Stabilized state,state,8,3,read,unknown,unknown,unknown,read,read
+BCSO:0159,Rehabilitation,act,8,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0202,Adjudication,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0258,Selection mechanism,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0287,Regime shift,act,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0294,Strategic adaptation,act,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0308,Cognitive function,state,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0316,Controller arbitration,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0319,Regulated variability,state,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0333,Fatigue,state,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0337,Rebound effect,act,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0338,Selection pressure,act,8,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0340,Target up-regulation,act,8,2,read,read,unknown,unknown,read,read
+BCSO:0363,Interpretation act,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0385,Cognitive bias,state,8,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0391,Independent reassessment,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0403,Function substitution,act,8,3,read,unknown,unknown,unknown,read,read
+BCSO:0422,Model-informed dose individualization,act,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0437,Implementation failure,act,8,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0467,Oscillation,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0470,Phase-dependent responsiveness,state,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0522,Endogenous ligand,state,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0533,Allosteric modulator,state,8,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0541,Inverse agonist,state,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0545,Negative allosteric modulator,state,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0598,Excretion,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0642,Endocrine signalling,act,8,2,read,read,unknown,unknown,read,read
+BCSO:0652,Signal resistance,state,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0656,Synaptic transmission,act,8,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0666,Pulsatile signalling,act,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0669,Credit assignment,act,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0671,Internal model,state,8,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0675,Plasticity,state,8,2,read,read,read,unknown,unknown,read
+BCSO:0689,Exploration,act,8,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0716,Chunking,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0728,Differentiation,act,8,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0732,Growth,act,8,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0741,Transport,act,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0765,Self-directed defense,act,8,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0767,Substitutive repair,act,8,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0769,Virulence,state,8,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0772,Detector repertoire,state,8,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0782,Barrier,state,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0791,Population immunity,state,8,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0794,Protective priming,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0799,Self-management,act,8,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0801,Surveillance,act,8,4,unknown,unknown,unknown,read,unknown,read
+BCSO:0805,Viability cessation,act,8,3,read,read,unknown,unknown,unknown,read
+BCSO:0809,Primordial prevention,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0810,Structural determinant,state,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0824,Innovation pipeline,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0827,Knowledge implementation,act,8,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0862,Driving force,state,8,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0873,Compression,act,8,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0015,System process,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0021,Operating point,state,7,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0042,Control effort,state,7,3,read,unknown,unknown,unknown,read,read
+BCSO:0044,Robustness,state,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0051,Recovery reserve,state,7,3,unknown,read,unknown,unknown,read,read
+BCSO:0066,Compensatory mechanism,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0075,Maladaptation,act,7,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0082,Failure mechanism,act,7,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0102,Evidence quality,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0131,Information gain,state,7,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0158,Remission,state,7,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0226,Persistence,state,7,3,read,unknown,unknown,unknown,read,read
+BCSO:0248,Calibration state,state,7,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0254,Confounder,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0283,Network reserve,state,7,3,read,unknown,unknown,unknown,read,read
+BCSO:0298,Rollback,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0302,Interface selectivity,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0304,Normal functional state,state,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0315,Settling point,state,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0318,Hierarchical feedback loop,act,7,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0336,Preconditioning,act,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0346,Compartment invasion,act,7,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0349,Feedback-autonomous signalling,state,7,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0351,Intra-system clonal evolution,act,7,3,read,read,unknown,unknown,read,unknown
+BCSO:0354,Resource hijacking,act,7,3,read,read,unknown,unknown,unknown,read
+BCSO:0357,Replicative senescence,state,7,1,read,read,read,read,unknown,read
+BCSO:0358,Structural disruption injury,act,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0366,Phenotype,state,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0389,Diagnostic reasoning mode,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0398,Hypothetico-deductive reasoning,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0399,Pattern recognition,act,7,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0405,Intervention fidelity,state,7,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0412,Behavioral intervention,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0441,Treatment-refractory state,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0445,Decision-making capacity,state,7,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0462,Baseline state,state,7,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0471,Circadian rhythm,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0473,Ultradian rhythm,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0478,Inquiry act,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0485,Target population,state,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0494,Optimization process,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0498,Treatment burden,state,7,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0502,Critical slowing down,state,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0503,Excitability,state,7,1,read,read,unknown,read,read,read
+BCSO:0507,Modularity,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0508,Refractory state,state,7,3,unknown,read,unknown,unknown,read,read
+BCSO:0526,Modulator,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0538,Constitutive activity,state,7,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0560,Full agonist,state,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0654,Signal termination,act,7,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0657,Three-factor plasticity gating,act,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0676,Precision weighting,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0688,Executive control,act,7,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0699,Motivational state,state,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0700,Offline processing state,state,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0701,Planning,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0706,Replay,act,7,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0709,Salience,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0719,Pattern separation,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0721,Set shifting,act,7,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0723,Active transport,act,7,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0730,Expression process,act,7,2,read,read,unknown,unknown,read,read
+BCSO:0735,Regulated component elimination,act,7,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0743,Division cycle,act,7,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0755,Defense deficiency,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0770,Debris clearance,act,7,3,read,read,unknown,unknown,unknown,read
+BCSO:0773,Fibrosis,act,7,2,read,read,unknown,unknown,read,read
+BCSO:0789,Participation,state,7,3,read,read,unknown,read,unknown,unknown
+BCSO:0790,Population at risk,state,7,4,unknown,unknown,read,read,unknown,unknown
+BCSO:0793,Primary prevention,act,7,4,unknown,unknown,unknown,read,unknown,read
+BCSO:0795,Quaternary prevention,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0800,Subpopulation,state,7,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0807,Health promotion,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0808,Outbreak,act,7,3,read,unknown,unknown,read,unknown,read
+BCSO:0819,Evidence surveillance,act,7,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0820,Experimental study,act,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0829,Meta-analysis,act,7,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0833,Overfitting,state,7,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0856,Capacitance,state,7,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0859,Computation,act,7,2,read,read,unknown,unknown,read,read
+BCSO:0860,Conductance,state,7,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0880,Thermodynamic equilibrium,state,7,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0063,Stress response,act,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0067,Compensatory capacity,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0071,Overload,state,6,3,read,unknown,unknown,unknown,read,read
+BCSO:0073,Exhaustion,state,6,2,read,read,unknown,unknown,read,read
+BCSO:0137,Diagnostic intervention,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0138,Palliative intervention,act,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0160,Reconditioning,act,6,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0164,Recurrence-prevention,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0171,Recovery debt,state,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0233,Outcome realization,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0238,Feature of interest,state,6,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0249,Sampling process,act,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0255,Mediator,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0331,Cross-tolerance,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0335,Physical dependence,state,6,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0341,Tachyphylaxis,act,6,2,unknown,read,read,unknown,read,read
+BCSO:0352,Multimorbidity,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0371,Dissemination bias,state,6,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0377,Predictive value,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0378,Probabilistic calibration,state,6,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0381,Acuity,state,6,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0416,Interaction perpetrator,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0430,Graded exposure,act,6,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0431,Host compatibility,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0442,Weaning,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0450,Competence,state,6,4,unknown,read,unknown,unknown,read,unknown
+BCSO:0451,Equity,state,6,5,unknown,unknown,unknown,read,unknown,unknown
+BCSO:0472,Temporal fluctuation,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0489,Exploration-exploitation balance,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0496,Shared decision process,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0497,Temporal discount factor,state,6,5,unknown,unknown,read,unknown,unknown,unknown
+BCSO:0511,Chaotic dynamics,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0514,Incident analysis,act,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0527,Off-target effect,act,6,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0532,Activator,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0544,Mode of action,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0552,Pharmacological specificity,state,6,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0554,Polypharmacology,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0569,Probe dependence,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0600,Indirect response mechanism,act,6,2,read,read,unknown,unknown,read,read
+BCSO:0608,Prodrug,state,6,3,read,read,unknown,unknown,unknown,read
+BCSO:0614,Between-subject variability,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0619,Extraction ratio,state,6,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0620,Kinetic rate constant,state,6,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0629,Within-subject variability,state,6,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0658,Tonic signalling,act,6,3,unknown,read,unknown,unknown,read,read
+BCSO:0660,Carrier-bound reservoir,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0661,Co-transmission,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0663,Juxtacrine signalling,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0664,Neuroendocrine signalling,act,6,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0665,Pre-receptor regulation,act,6,3,read,read,unknown,unknown,read,unknown
+BCSO:0674,Metacognitive monitoring,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0678,Reinforcement learning,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0679,Representation,state,6,4,read,unknown,unknown,read,unknown,unknown
+BCSO:0680,Associative learning,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0686,Error-driven learning,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0687,Evidence accumulation,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0691,Forgetting,act,6,3,read,read,unknown,unknown,unknown,read
+BCSO:0693,Habituation,act,6,3,read,unknown,read,unknown,unknown,read
+BCSO:0694,Homeostatic plasticity,state,6,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0705,Reinforcement signal,act,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0708,Reward prediction error,state,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0717,Non-associative sensitization,act,6,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0718,Pattern completion,act,6,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0720,Reconsolidation,act,6,3,read,read,unknown,unknown,unknown,read
+BCSO:0733,Heritable expression state,state,6,1,read,read,read,unknown,read,read
+BCSO:0736,Reproduction,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0771,Defense hypersensitivity,state,6,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0780,Accommodation,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0803,Tertiary prevention,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0832,Observational study,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0836,Recommendation strength,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0846,External validation,act,6,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0872,Channel capacity,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0875,Dissipation,act,6,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0878,Resonance,state,6,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0040,Allostatic adaptation,act,5,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0068,Reserve mobilization,act,5,2,read,read,unknown,unknown,read,read
+BCSO:0094,Residual dysfunction,state,5,3,read,unknown,unknown,unknown,read,read
+BCSO:0110,Freshness,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0111,Observability,state,5,3,read,unknown,read,unknown,unknown,read
+BCSO:0125,Diagnostic confidence,state,5,3,read,unknown,read,unknown,unknown,read
+BCSO:0134,Preventive intervention,act,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0162,Recurrence,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0168,Relapse,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0203,Payment outcome,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0210,Domain realization,act,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0214,Translation loss,state,5,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0215,Semantic drift,act,5,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0282,Degeneracy,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0286,Hysteresis,state,5,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0291,Threat actor,state,5,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0293,Adversarial perturbation,act,5,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0299,Safe state,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0322,Allocation trade-off,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0323,Efficiency,state,5,4,unknown,unknown,read,unknown,unknown,read
+BCSO:0325,Maintenance cost,state,5,4,read,unknown,unknown,unknown,read,unknown
+BCSO:0326,Queue,state,5,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0339,Target down-regulation,act,5,3,read,read,unknown,unknown,unknown,read
+BCSO:0347,Damage reversibility,state,5,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0361,Between-study heterogeneity,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0390,Discrimination,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0397,Endotype,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0413,Bridging intervention,act,5,3,unknown,read,unknown,unknown,read,read
+BCSO:0417,Interaction victim,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0424,Reversibility,state,5,5,unknown,unknown,read,unknown,unknown,unknown
+BCSO:0425,Structural intervention,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0455,Therapeutic alliance,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0458,Continuity of care,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0465,Endogenous rhythm,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0475,Measurement reliability,state,5,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0479,Causality assessment,act,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0486,Intercurrent event,act,5,4,read,unknown,unknown,unknown,unknown,read
+BCSO:0515,Operational drift,act,5,5,unknown,unknown,unknown,unknown,read,unknown
+BCSO:0528,Partial agonist,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0535,Biased agonist,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0549,On-target effect,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0565,Intrinsic efficacy,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0568,Neutral antagonist,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0570,Silent allosteric modulator,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0572,Target residence time,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0616,Context-sensitive half-time,state,5,5,unknown,unknown,read,unknown,unknown,unknown
+BCSO:0622,Phenoconversion,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0624,Presystemic elimination,act,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0640,Driver signal,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0641,Eligibility trace,state,5,3,read,read,unknown,unknown,read,unknown
+BCSO:0647,Paracrine signalling,act,5,2,read,read,unknown,unknown,read,read
+BCSO:0681,Awareness,state,5,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0695,Inhibitory control,act,5,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0711,Structural plasticity,state,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0714,Vigilance,state,5,3,read,read,read,unknown,unknown,unknown
+BCSO:0737,Resident community,state,5,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0745,Recombination,act,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0784,Determinant,state,5,4,unknown,unknown,unknown,read,read,unknown
+BCSO:0786,Facilitator,state,5,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0837,Replication attempt,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0847,Masking,act,5,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0864,Error correction,act,5,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0874,Computational complexity,state,5,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0037,Feedforward control,act,4,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0054,Utilization,state,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0169,Reinjury or repeat failure,act,4,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0208,Mapping confidence,state,4,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0225,Acceleration of change,state,4,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0250,Measurement validity,state,4,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0256,Collider,state,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0265,Causal transport test,act,4,5,unknown,unknown,unknown,unknown,unknown,read
+BCSO:0280,Emergent property,state,4,3,unknown,read,unknown,read,unknown,read
+BCSO:0364,Measurement artifact,state,4,5,unknown,read,unknown,unknown,unknown,unknown
+BCSO:0419,Invasiveness,state,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0439,Controlled state,state,4,4,unknown,read,unknown,unknown,unknown,read
+BCSO:0626,Special population,state,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0639,Autocrine signalling,act,4,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0645,Mobilization-restoration balance,state,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0646,Modulatory reconfiguration,act,4,5,read,unknown,unknown,unknown,unknown,unknown
+BCSO:0659,Volume transmission,act,4,3,read,read,unknown,unknown,read,unknown
+BCSO:0698,Metaplasticity,state,4,4,read,read,unknown,unknown,unknown,unknown
+BCSO:0712,Unsupervised learning,act,4,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0059,Slack,state,3,4,unknown,unknown,unknown,unknown,read,read
+BCSO:0083,Etiologic factor,state,3,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0365,Multiplicity,state,3,6,unknown,unknown,unknown,unknown,unknown,unknown
+BCSO:0617,Dose proportionality,state,3,6,unknown,unknown,unknown,unknown,unknown,unknown

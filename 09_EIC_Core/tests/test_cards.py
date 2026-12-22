@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "cards")]
+sys.path[:0] = [str(ROOT), str(ROOT / "cards"), str(ROOT / "practice")]
 
 import read_records as reader                                            # noqa: E402
 from eic.foundation import cards, uses                                   # noqa: E402
@@ -92,3 +92,33 @@ def test_off_unless_switched_on():
     assert uses.cards()["seed"] == 1
     uses.switch_cards(None)
     assert uses.cards() is None
+
+
+def test_a_limit_and_a_delay_named_without_a_value_become_questions_to_the_case():
+    asked = {(q, r["with"]) for q, r in cards.asks("BCSO:0050")}               # reserve capacity
+    assert ("what the limit is now", "BCSO:0049") in asked and ("how long the delay is", "BCSO:0227") in asked
+
+
+def test_what_is_said_is_true_false_unknown_or_in_conflict(monkeypatch):
+    assert cards.state("BCSO:0508", "ended by", "itself") is True
+    assert cards.state("BCSO:0055", "ended by", "itself") is False
+    assert cards.state("BCSO:0227", "amount", "each") == cards.UNKNOWN
+    monkeypatch.setattr(cards, "ways", lambda id: {"ended by": frozenset(["never", "other"])})
+    assert cards.state("BCSO:0001", "ended by", "other") == cards.CONFLICT
+
+
+def test_rival_classes_keep_their_odds_and_the_option_that_none_fits():
+    from eic.foundation.binding import bind
+    from eic.foundation.systems import load
+    from labelled import SYSTEMS
+    got = cards.rivals(bind(load(SYSTEMS["hoist"].description)), "lift")
+    assert len(got["candidates"]) > 1 and got["none"] > 0
+    assert got["none"] + sum(c["odds"] for c in got["candidates"]) <= 1.001
+
+
+def test_the_row_that_changed_a_weight_can_be_named():
+    odds = np.zeros(len(READ.ids) + 1)
+    odds[READ.at["BCSO:0508"]] = 1
+    (found,) = Stated(READ, relied=0.5).trace(odds, "ended by", "itself")
+    assert found["id"] == "BCSO:0508" and found["moved"] > 0
+    assert any("Spontaneous resolution" in words for _, words in found["rows"])

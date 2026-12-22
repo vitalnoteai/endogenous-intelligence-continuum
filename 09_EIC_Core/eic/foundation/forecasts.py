@@ -206,6 +206,18 @@ class Stated:
             self._held[slot, way] = v
         return self._held[slot, way]
 
+    def trace(self, odds, slot, way, most=5):
+        """Which classes, and which rows of theirs, moved the weight of such a claim about a part with these odds, the largest first."""
+        moved = odds * (self.speaks(slot, way) - 1)
+        out = []
+        for i in sorted(range(len(self.reading.ids)), key=lambda i: -abs(moved[i]))[:most]:
+            if moved[i]:
+                c = self.reading.ids[i]
+                rows = cards.of(c)[slot]
+                out.append(dict(id=c, moved=round(float(moved[i]), 5), says=sorted(self.ways[c][slot]),
+                                rows=[(r["field"], r["words"]) for r in rows if r["says"] in cards.WAYS[slot]] if rows != cards.UNKNOWN else []))
+        return out
+
 
 # ---- how far to rely on them
 

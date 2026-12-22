@@ -9,12 +9,14 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import json
 import multiprocessing
+import os
 from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE)]
 
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")                       # four processes with four threads each stand in each other's way
 import live_systems as live                                              # noqa: E402
 from cards_fit import questions, relied                                  # noqa: E402
 from eic.foundation import cards, uses                                   # noqa: E402

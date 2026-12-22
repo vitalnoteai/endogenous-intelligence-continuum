@@ -13,7 +13,7 @@ from pathlib import Path
 import random
 
 TABLE = Path(__file__).with_name("cards.csv")
-UNKNOWN = "unknown"
+UNKNOWN, CONFLICT = "unknown", "conflict"
 SLOTS = ("driven by", "ended by", "amount", "level", "time", "condition")
 
 # slot -> what the rows say -> the way a hidden thing then behaves
@@ -21,7 +21,7 @@ WAYS = {
     "ended by": {"ends by itself": "itself", "taken away by something else": "other", "used up by": "other", "held back by": "other", "countered by": "other", "made good by": "other",
                  "reversed by stopping": "itself", "goes on until": "other", "does not end": "never"},
     "amount": {"adds up with each": "each", "only adds up": "each", "adds up with time": "time", "levels off": "limit"},
-    "condition": {"comes first": "before", "needs first": "before", "needs some of": "before", "let through by": "before", "past a limit": "limit", "goes on": "during"},
+    "condition": {"comes first": "before", "needs first": "before", "needs some of": "before", "let through by": "before", "past a limit": "limit", "limited by": "limit", "goes on": "during"},
 }
 
 
@@ -49,6 +49,32 @@ def ways(id):
         said = {names[r["says"]] for r in rows if r["says"] in names} if rows != UNKNOWN else set()
         out[slot] = frozenset(said) or UNKNOWN
     return out
+
+
+# what a statement leaves for the case to say, because the record names it without a value
+OPEN = {"starts after a delay": "how long the delay is", "lasts for a time": "how long it lasts", "limited by": "what the limit is now", "past a limit": "what the limit is now",
+        "comes first": "whether it has happened, and when", "needs first": "whether it holds, and since when", "comes after": "whether that has happened, and when",
+        "needs some of": "how much of it there is now", "let through by": "whether it has been let through"}
+
+
+def asks(id):
+    """What a case has to say before the statements about this class can be checked: (question, the row it comes from). Never answered from here."""
+    return [(OPEN[r["says"]], r) for rows in of(id).values() if rows != UNKNOWN for r in rows if r["says"] in OPEN]
+
+
+def state(id, slot, way):
+    """True, False, UNKNOWN or CONFLICT: whether the class is said to behave so. False only where its record says something else instead."""
+    said = ways(id)[slot]
+    if said == UNKNOWN:
+        return UNKNOWN
+    if "never" in said and len(said) > 1:                   # it does not end, and it ends
+        return CONFLICT
+    return way in said
+
+
+def rivals(binding, part, most=5):
+    """The card of every class a part may be, each with its odds, and the odds that none of them fits. Nothing is chosen here."""
+    return dict(part=part, none=round(binding.none(part), 4), candidates=[dict(c, card=of(c["id"]), asks=asks(c["id"])) for c in binding.candidates(part, most)])
 
 
 def dealt(how, seed, kinds):
