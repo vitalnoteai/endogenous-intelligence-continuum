@@ -27,6 +27,10 @@ class Stale(RuntimeError):
     """Someone changed the case after it was read."""
 
 
+class Barred(PermissionError):
+    """A worker wrote something that was not its to write."""
+
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -140,6 +144,11 @@ class Case:
             self.record.db.execute("UPDATE claims SET stands=0, why=? WHERE id=?",
                                    (why if r["id"] == id else f"rested on a claim that fell: {why}", r["id"]))
         self._note("fell", why=why, names=sorted({r["name"] for r in rows}))
+
+    def mark(self, stage, what, **more):
+        """Note that the work passed through a stage of the design, for the trace. It changes no claim."""
+        with self.record.together():
+            self._note("stage", stage=stage, did=what, **more)
 
     def claims(self, name=None):
         rows = self.record.db.execute('SELECT * FROM claims WHERE "case"=? AND stands=1 AND (? IS NULL OR name=?) ORDER BY id',

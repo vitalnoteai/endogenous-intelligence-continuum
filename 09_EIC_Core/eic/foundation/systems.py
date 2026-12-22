@@ -59,6 +59,8 @@ class Move:
     sure: bool = False            # nobody makes it, and it can be counted on to come (time passing, water rising)
     urgent: bool = False          # made as soon as it can be: time does not pass while it is open
     ticks: bool = False           # time passing itself, for every clock at once
+    apart: tuple = ()             # params that must be filled by different members, though none of them acts
+    mishap: bool = False          # one of the things a design has to stand (see `mishaps`); never written by hand
 
     @property
     def kinds(self):
@@ -102,10 +104,13 @@ class System:
     exact: tuple = ()                    # kinds of which there are never more than this
     keep: tuple = ()                     # moves that must not become useless
     prompt: tuple = ()                   # kinds that do at once what a move EIC adds asks of them
+    stands: tuple = ()                   # what it has to stand when it happens: HALFWAY, or COPIED and a kind
 
     def __post_init__(self):
         if any(s.runs for s in self.stores) and TICK not in self.moves:
             object.__setattr__(self, "moves", self.moves + (TICK,))
+        if self.stands or any(m.mishap for m in self.moves):       # they follow the parts there are now, so a change to a move changes them too
+            object.__setattr__(self, "moves", (own := tuple(m for m in self.moves if not m.mishap)) + mishaps(self, own))
         check(self)
 
     def store(self, name):
@@ -266,6 +271,34 @@ def _sort(formula, params, stores):
     return _typed(_Around(stores, ()), tree(formula), dict(params))
 
 
+HALFWAY, COPIED = "halfway", "copied "        # a joint move that takes effect for some of those who make it; all that one member holds copied to another
+
+
+def mishaps(system, moves):
+    """The moves nobody makes that stand for what a system has to stand."""
+    out, stores, made = [], {s.name: s for s in system.stores}, set(system.made)
+    for what in system.stands:
+        if what.startswith(COPIED):
+            kind = what[len(COPIED):]
+            out.append(Move(f"copied_{kind}", (("a", kind), ("b", kind)), (), (), (), ("a", "b"), False, mishap=True))
+            continue
+        for m in moves if what == HALFWAY else ():
+            if len(m.by) < 2 or not (m.name in made or {m.kinds[p] for p in m.by} & made):
+                continue
+            for dropped in m.by:
+                kept = tuple(s for s in m.sets if holder(stores, s[0]) != dropped)
+                if kept and len(kept) < len(m.sets):
+                    out.append(Move(f"{m.name}_without_{dropped}", m.params, (), m.needs, kept, (), False, apart=m.by, mishap=True))
+    return tuple(out)
+
+
+def holder(stores, entry):
+    """Which of a move's params holds the entry it changes, or None."""
+    name, where = reference(tree(entry))
+    held = stores[name].held
+    return where[held] if isinstance(held, int) and held >= 0 else None
+
+
 def sketch(system, **new):
     """The system with something changed and not checked yet: for looking at what could be said about it, never for use."""
     out = object.__new__(System)
@@ -294,12 +327,12 @@ def load(data):
         tuple(Purpose(p["name"], pairs(p.get("each", {})), pairs(p.get("some", {})), p["reach"],
                       tuple(p["alone"]) if "alone" in p else None, p.get("always", False)) for p in data.get("purposes", ())),
         tuple(data.get("made", ())), tuple(data.get("exact", ())),
-        tuple(data.get("keep", ())), tuple(data.get("prompt", ())))
+        tuple(data.get("keep", ())), tuple(data.get("prompt", ())), tuple(data.get("stands", ())))
 
 
 def dump(system):
     moves = [dict(name=m.name, params=dict(m.params), by=list(m.by), needs=list(m.needs), sets=dict(m.sets),
-                  copies=list(m.copies), open=m.open, sure=m.sure, **({"urgent": True} if m.urgent else {})) for m in system.moves if not m.ticks]
+                  copies=list(m.copies), open=m.open, sure=m.sure, **({"urgent": True} if m.urgent else {})) for m in system.moves if not m.ticks and not m.mishap]
     purposes = [dict(name=p.name, each=dict(p.each), some=dict(p.some), reach=p.reach, always=p.always,
                      **({} if p.alone is None else {"alone": list(p.alone)})) for p in system.purposes]
     return dict(name=system.name, kinds=dict(system.sizes),
@@ -307,4 +340,4 @@ def dump(system):
                         for s in system.stores],
                 moves=moves, limits=[dict(name=x.name, params=dict(x.params), holds=x.holds) for x in system.limits],
                 purposes=purposes, made=list(system.made), exact=list(system.exact), keep=list(system.keep),
-                **({"prompt": list(system.prompt)} if system.prompt else {}))
+                **({"prompt": list(system.prompt)} if system.prompt else {}), **({"stands": list(system.stands)} if system.stands else {}))

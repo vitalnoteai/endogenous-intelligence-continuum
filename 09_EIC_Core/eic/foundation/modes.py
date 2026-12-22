@@ -15,6 +15,7 @@ import hashlib
 import json
 import uuid
 
+from .journal import copied, written
 from .record import Record
 from .rules import TRUE
 
@@ -47,18 +48,8 @@ class Run:
 
     def _copy(self):
         """The standing claims with their ids and what each rests on."""
-        theirs, mine = self.shared.record.db, self.own.record.db
         out = {c.name[len(OUT):] for c in self.shared.claims() if c.name.startswith(OUT) and c.value is True}
-        with self.shared.record.together(), self.own.record.together():
-            for c in self.shared.claims():
-                if self.mode == RELEASED and not (c.name in out or c.name.startswith("method:") and "kept:" + c.name[7:] in out):
-                    continue
-                mine.execute('INSERT INTO claims(id,"case",name,value,kind,source,at) VALUES(?,?,?,?,?,?,?)',
-                             (c.id, self.own.id, c.name, json.dumps(c.value, sort_keys=True), c.kind, c.source, c.at))
-                self.began[c.name, c.source] = c.id
-            for claim, upon in theirs.execute("SELECT claim, upon FROM rests").fetchall():
-                if {claim, upon} <= set(self.began.values()):
-                    mine.execute("INSERT INTO rests VALUES(?,?)", (claim, upon))
+        self.began = copied(self.shared, self.own, lambda c: self.mode != RELEASED or c.name in out or c.name.startswith("method:") and "kept:" + c.name[7:] in out)
 
     def finish(self, verified, evidence=False):
         """Give back what may be kept. Only the first call counts, so an ending that is played again earns nothing twice.
@@ -81,22 +72,16 @@ class Run:
         return kept
 
     def _give(self):
-        mine, names, conflicts, learned, withdrawn = self.own.claims(), {}, [], [], []
+        conflicts, learned, withdrawn = [], [], []
         now = {(c.name, c.source): c.id for c in self.shared.claims()}
-        names = {c.id: c.name for c in mine}
-        rests = {}
-        for claim, upon in self.own.record.db.execute("SELECT claim, upon FROM rests"):
-            rests.setdefault(claim, []).append(upon)
-        for c in mine:
-            if c.id <= self.last:
-                continue
+        for c, upon in written(self.own, self.last):
             at = c.name, c.source
             if now.get(at) != self.began.get(at):               # someone else changed it since this run began
                 conflicts.append(c.name)
                 continue
-            self.shared.learn(c.name, c.value, c.kind, c.source, [names[u] for u in rests.get(c.id, ()) if u in names])
+            self.shared.learn(c.name, c.value, c.kind, c.source, upon)
             learned.append(c.name)
-        still = {(c.name, c.source) for c in mine}
+        still = {(c.name, c.source) for c in self.own.claims()}
         for at, id in self.began.items():
             if at not in still and now.get(at) == id and any(c.id == id for c in self.shared.claims(at[0])):
                 self.shared.withdraw(at[0], "taken back by a later run")

@@ -201,7 +201,7 @@ def outward(outside, name, gives, needs, wish, stage="12", cost=1.0):
         w = wish(case)
         if outside.make(case, w) == DONE:
             case.learn(gives, dict(effect=outside.key(case, w)), "measured", "read back", list(needs))
-    return Ability(name, stage, (gives,), needs, run, cost)
+    return Ability(name, stage, (gives,), needs, run, cost, direct=True)
 
 
 class Folder:

@@ -31,9 +31,9 @@ class Maker:
             name = c.name[len(WANT):]
             if case.status(ABLE + name) != FALSE:            # it failed on these very cases: only new ones are a reason to try again
                 out.append(Ability(f"make a way to work out {name}", "06-07", (ABLE + name,), {WANT + name: TRUE},
-                                   lambda k, control, n=name: self._make(k, n, control), 8))
+                                   lambda k, control, n=name: self._make(k, n, control), 8, also=("question", "ask next")))
             out.append(Ability(f"work out {name}", "07", (name,), {ABLE + name: TRUE, **{n: TRUE for n in c.value["needs"].values()}},
-                               lambda k, control, n=name: self._use(k, n)))
+                               lambda k, control, n=name: self._use(k, n), also=(ABLE + name,)))
         return out
 
     def _make(self, case, name, control):

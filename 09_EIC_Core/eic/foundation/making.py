@@ -9,13 +9,13 @@ import tempfile
 from .explore import Engine
 from .growth import Design, Growth, bare, careful, trim, wider
 from .meaning import unstated
-from .probe import described, probe, settled
+from .probe import HAZARD, UNCERTAIN, described, probe, settled
 from .proof import apart, beyond, clash
 from .recheck import recheck
 from .search import search
 from .rules import FALSE, TRUE
 from .shared import generalise
-from .systems import Unfit, dump, load
+from .systems import COPIED, HALFWAY, Unfit, dump, load
 from .work import Ability
 from .write import module
 
@@ -23,16 +23,21 @@ SHARE = 0.6          # of what is left, for growing a missing ability
 
 
 def abilities(library=None):
+    """Listed in the order of the stages. `beside`: what it writes next to what it settles; `last`: it may use what is kept back for finishing."""
+    def able(says, stage, gives, needs, run, cost=1.0, beside=(), last=False):
+        return Ability(says, stage, gives, needs, run, cost, also=beside, finishing=last)
     return [
-        Ability("read the description", "02", ("system",), {"asked": TRUE}, _understand),
-        Ability("follow every situation it can reach", "05", ("sound",), {"system": TRUE}, _examine, 2),
-        Ability("keep what already works", "05", ("design",), {"sound": TRUE}, _keep),
-        Ability("build what is missing", "06-09", ("design",), {"sound": FALSE}, lambda c, k: _grow(c, k, library), 8),
-        Ability("check it a second way", "11", ("verified",), {"design": TRUE}, _recheck, 2),
-        Ability("ask what BCSO links to the new parts", "08", ("conditions",), {"verified": TRUE}, lambda c, k: _probe(c, library), 2),
-        Ability("write it out", "10", ("work",), {"verified": TRUE, "conditions": TRUE}, _write),
-        Ability("run what was written", "11", ("usable",), {"work": TRUE}, _use, 2),
-        Ability("put the answer together", "10", ("answer",), {"usable": TRUE}, _answer),
+        able("read the description", "04", ("system",), {"asked": TRUE}, _understand, beside=("question",)),
+        able("follow every situation it can reach", "05", ("sound",), {"system": TRUE}, _examine, 2, ("problem",)),
+        able("keep what already works", "05", ("design",), {"sound": TRUE}, _keep),
+        able("build what is missing", "06-09", ("design",), {"sound": FALSE}, lambda c, k: _grow(c, k, library), 8, ("question",)),
+        able("check it a second way", "11", ("verified",), {"design": TRUE}, _recheck, 2, ("checks",), True),
+        able("try what may go wrong with the new parts", "08", ("conditions",), {"verified": TRUE}, lambda c, k: _probe(c, library), 2, last=True),
+        able("see whether it stands what will happen in use", "11", ("stands",), {"conditions": TRUE}, _stands, last=True),
+        able("change it until it stands that", "11-05", ("stands",), {"conditions": TRUE, "stands": FALSE}, lambda c, k: _repair(c, k, library), 8, ("design", "cannot stand")),
+        able("write it out", "10", ("work",), {"verified": TRUE, "stands": TRUE}, _write, last=True),
+        able("run what was written", "11", ("usable",), {"work": TRUE}, _use, 2, ("trial",), True),
+        able("put the answer together", "10", ("answer",), {"usable": TRUE}, _answer, last=True),
     ]
 
 
@@ -58,45 +63,60 @@ def _keep(case, control):
 
 
 def _grow(case, control, library):
-    start, spent = load(case.value("system")), control.part(SHARE)
+    design, question = _sought(case, load(case.value("system")), control, library)
+    case.learn("design", design, "simulated" if design or not question.get("proven") else "inferred", "EIC", ["system", "sound"])
+    if question:
+        case.learn("question", question, "inferred" if question.get("proven") else "simulated", "EIC", ["system", "sound"])
+
+
+def impossible(start, control):
+    """Why no design at all can do this, or None when that cannot be shown."""
     against = clash(start) or apart(start)
     if against:
-        case.learn("design", None, "inferred", "EIC", ["system", "sound"])
-        case.learn("question", dict(says="No design can do this. Each of these must be possible alone, and together they break "
-                                         "the limit.", proven=True, **against), "inferred", "EIC", ["system"])
-        return
-    wall = beyond(start, wider(start), spent)
+        return dict(says="No design can do this. Each of these must be possible alone, and together they break the limit.", proven=True, **against)
+    wall = beyond(start, wider(start), control)
     if wall:
         names = ", ".join(f'"{n}"' for n in wall["limits"] + wall["purposes"])
-        case.learn("design", None, "inferred", "EIC", ["system", "sound"])
-        case.learn("question", dict(says=f"No design can do this. Even if everyone knew all that anyone can see and steered every step, "
-                                         f"these cannot be had together: {names}.", proven=True, **wall), "inferred", "EIC", ["system"])
-        return
+        return dict(says=f"No design can do this. Even if everyone knew all that anyone can see and steered every step, "
+                         f"these cannot be had together: {names}.", proven=True, **wall)
+    return None
+
+
+def _sought(case, start, control, library, alone=False):
+    """(a design for this, None), or (None, why there is none). alone: only look for one, and prove and explain nothing."""
+    spent = control.part(SHARE)
+    shut = None if alone else impossible(start, spent)
+    if shut:
+        return None, shut
     whole = careful(start)                 # keep everything it could do; if that is too much, what was asked for
+    offered = library.methods() if library else {}
     got = search([whole, start] if whole != start else start, library, spent)
-    given_up = taken_away(start, got.course.state.system) if got.course.met and got.aim else []
     found = got.course
-    upon = ["system", "sound"]
+    given_up = taken_away(start, found.state.system) if found.met and got.aim else []
+    case.mark("06", "gathered the ways of changing it", offered=sorted(offered), frame=(library.lore() if library else {}).get("frame", "whole"))
+    case.mark("07", "built and compared designs", changes_tried=sum(got.tried.values()), sorts=len(got.tried), looked=found.tried)
+    case.mark("08", "followed each until it broke, and tried every later one on what broke an earlier one", told_apart_by=len(got.failures))
     if found.met:
         d = trim(found.state, control)
         if library:
             library.practise(got, d.edits)
-        case.learn("design", dict(system=dump(d.system), changes=[str(e) for e in d.edits],
-                                  method=generalise(bare(d), d.edits), kept=[s for s in found.steps if s.startswith("kept method")],
-                                  effort=spent.spent, tried=found.tried, failures=len(got.failures), given_up=given_up, origin=list(d.origin)), "simulated", "EIC", upon)
-        return
+        case.mark("09", "took the best of those that hold", passes=found.tried, changes=len(d.edits), back_to="05" if found.tried > 1 else None)
+        return dict(system=dump(d.system), changes=[str(e) for e in d.edits], method=generalise(bare(d), d.edits),
+                    kept=[s for s in found.steps if s.startswith("kept method")], effort=spent.spent, tried=found.tried, failures=len(got.failures),
+                    given_up=given_up, origin=list(d.origin)), None
     if library:
         library.practise(got, ())
-    case.learn("design", None, "simulated", "EIC", upon)
+    case.mark("09", "stopped without one that holds", passes=found.tried, why=found.why)
+    if alone:
+        return None, dict(says=found.why, proven=False)
     freed = []
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?
         part, known = control.part(0.5), [f for f in got.failures if f[1].limit != p.name]
         less = search(replace(start, purposes=tuple(x for x in start.purposes if x != p)), library, part, known).course
         if less.met:
             freed.append(dict(purpose=p.name, changes=[str(e) for e in trim(less.state, control).edits]))
-    case.learn("question", dict(says="No way was found to keep every limit and every purpose together.", proven=False, why=found.why,
-                                nearest=found.problems[0] if found.problems else None,
-                                possible_without=freed), "simulated", "EIC", upon)
+    return None, dict(says="No way was found to keep every limit and every purpose together.", proven=False, why=found.why,
+                      nearest=found.problems[0] if found.problems else None, possible_without=freed)
 
 
 def taken_away(before, after):
@@ -123,8 +143,51 @@ def _probe(case, library):
     case.learn("conditions", dict(meanings=described(system, more), tried=probe(system, more), unstated=unstated(system, more)), "simulated", "EIC", ["design"])
 
 
+MUST = "must stand"              # the relations behind what will happen in use: UNCERTAIN, HAZARD, see probe.py
+
+
+def _failing(case):
+    must = case.value(MUST) or ()
+    return [x for x in case.value("conditions")["tried"] if x["relation"] in must and (x["keeps"] is False or x.get("costs"))]
+
+
+def _stands(case, control):
+    """Whether it goes on working when what is known to happen in use does happen."""
+    fails, given_up = _failing(case), case.value("cannot stand")
+    good = dict(expected=list(case.value(MUST) or ()), fails=[x["says"] for x in fails]) if not fails or given_up else False
+    case.learn("stands", good, "simulated", "EIC", ["conditions", MUST, "cannot stand"])
+
+
+def _repair(case, control, library):
+    """A flaw found at the end goes back to where the work is done, with the flaw as part of what has to be stood.
+
+    When it can be shown that nothing stands it, that is the end of it. Otherwise the design there is gets changed further, and if
+    that leads nowhere, everything is thought out again from the beginning.
+    """
+    old, start, stands = case.value("design"), load(case.value("system")), []
+    now = load(old["system"])
+    for x in _failing(case):
+        stands += [HALFWAY] if x["relation"] == UNCERTAIN else [COPIED + k for k in sorted({s.index[s.held] for s in now.stores if s.name in now.made and isinstance(s.held, int)})]
+    stands = tuple(dict.fromkeys([*now.stands, *stands]))
+    case.mark("05", "went back with the flaw as part of the problem", came_from="11", must_stand=list(stands))
+    more, question = None, None if stands == now.stands else impossible(replace(start, stands=stands), control.part(0.3))
+    if stands != now.stands and not question:
+        more, _ = _sought(case, replace(now, stands=stands, purposes=start.purposes, keep=start.keep), control, library, alone=True)
+    if more:
+        more |= dict(changes=[*old["changes"], *more["changes"]], origin=[*old["origin"], *more["origin"]], method=None,
+                     given_up=sorted({*old["given_up"], *more["given_up"]}))
+    if not more and not question and stands != now.stands:
+        more, question = _sought(case, replace(start, stands=stands), control, library)
+    if more:
+        case.learn("design", more, "simulated", "EIC", ["system", "sound", MUST])
+    else:
+        case.learn("cannot stand", question or dict(says="It was changed for this and still does not stand it.", proven=False), "simulated", "EIC", ["design", "conditions", MUST])
+        fails = [x["says"] for x in _failing(case)]
+        case.learn("stands", dict(expected=list(case.value(MUST)), fails=fails), "simulated", "EIC", ["conditions", MUST, "cannot stand"])
+
+
 def _write(case, control):
-    case.learn("work", dict(module=module(load(case.value("design")["system"]))), "simulated", "EIC", ["design", "verified"])
+    case.learn("work", dict(module=module(load(case.value("design")["system"]))), "simulated", "EIC", ["design", "verified", "stands"])
 
 
 DRIVER = '''
@@ -197,5 +260,5 @@ def _answer(case, control):
         not_settled=[dict(what=x["says"], because=x.get("reason") or "only some of the moments it can happen at were looked at")
                      for x in conditions["tried"] if not settled(x) or x.get("all_costs_seen") is False],
         can_strand=[dict(when=x["says"], purposes=x["costs"]) for x in conditions["tried"] if x.get("costs")],
-        meanings=conditions["meanings"], limits="Checked in every situation up to these sizes. Larger ones are not proven."),
-        "inferred", "EIC", ["design", "verified", "conditions", "work", "usable"])
+        stands=case.value("stands")["expected"], fails_when=case.value("stands")["fails"], meanings=conditions["meanings"], limits="Checked in every situation up to these sizes. Larger ones are not proven."),
+        "inferred", "EIC", ["design", "verified", "conditions", "stands", "work", "usable"])

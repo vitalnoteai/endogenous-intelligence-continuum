@@ -57,7 +57,7 @@ def module(system, titles=None):
         out += ["", ""]
     records, world_too = {}, []
     for m in system.moves:
-        if m.ticks:
+        if m.ticks or m.mishap:
             continue
         name, m = titles.get(m.name, words(m.name)), holders(system, m)
         records[name] = list(m.by)

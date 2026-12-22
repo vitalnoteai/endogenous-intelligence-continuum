@@ -5,8 +5,11 @@ rests on that is missing, false or disputed. The routes are the abilities that c
 claims, which change the current state, and the case is read again from the start.
 """
 from dataclasses import dataclass, field
+import uuid
 
+from .journal import Journal
 from .loop import Course, Step, pursue
+from .record import Stale
 from .rules import CONFLICT, FALSE, TRUE, UNKNOWN, holds, open_parts
 
 
@@ -21,6 +24,9 @@ class Ability:
     cost: float = 1.0
     outside: bool = False             # it changes something beyond the case
     grounds: object = None            # (case) -> facts for the permission rule, when it acts outside
+    also: tuple = ()                  # other claims it may write beside those it settles
+    direct: bool = False              # it goes through the way out (effects.py), which keeps its own record of what it began
+    finishing: bool = False           # it finishes what there is, so it may use the reserve
 
 
 @dataclass(frozen=True)
@@ -86,7 +92,7 @@ class Work:
         first = problem.route
         others = [a for a in self.abilities if first and problem.name in a.gives and a is not first and self.ready(a, picture)]
         for a in ([first] if first else []) + sorted(others, key=lambda a: a.cost):
-            yield Step(a.name, a.cost, a, problem.name)
+            yield Step(a.name, a.cost, a, problem.name, finishing=a.finishing)
 
     def act(self, case, step, picture, problem):
         ability = step.do
@@ -96,10 +102,22 @@ class Work:
             case.learn("waiting", dict(step=ability.name, needs=open_parts("P007", ability.grounds(case))),
                        "inferred", "permission rule")
             return None
-        before = case.rev
-        ability.run(case, self.control)
+        told = dict(stage=ability.stage, did=ability.name, gap=str(problem), target=problem.target, spent=self.control.spent)
         self.done.append((ability.stage, ability.name, str(problem)))
-        return case if case.rev != before else None        # nothing learned: this was not a step
+        if ability.outside or ability.direct:
+            before = case.rev
+            ability.run(case, self.control)
+            if case.rev == before:
+                return None
+            case.mark(ability.stage, ability.name, **{k: v for k, v in told.items() if k not in ("stage", "did")})
+            return case
+        j = Journal(case, ability.name, (*ability.gives, *ability.also))
+        ability.run(j.case, self.control)
+        try:
+            return case if j.commit(uuid.uuid4().hex, **told) else None        # nothing learned: this was not a step
+        except Stale as e:
+            case.mark("CC", "a result that came too late was not taken over", why=str(e))
+            return None
 
     def mark(self, case, step, problem):
         """What this step would work from. The same step on the same claims would only repeat itself."""

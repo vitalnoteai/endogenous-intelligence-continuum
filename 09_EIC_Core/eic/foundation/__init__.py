@@ -14,8 +14,8 @@ from .forecasts import Believing
 from .keeping import Library, reflect
 from .laws import Law
 from .loop import Control
-from .making import abilities
-from .modes import CANDIDATE, READ_ONLY, Run, release
+from .making import MUST, abilities
+from .modes import CANDIDATE, MADE, READ_ONLY, Run, release
 from .operate import operate
 from .order import Order
 from .proposals import Rules
@@ -69,10 +69,15 @@ class EIC:
         self.own = self.record.open(OWN)
         self.library = Library(self.own)                 # for looking at; a run gets its own copy, see modes.py
 
-    def ask(self, id, description, words="", source="owner"):
-        """Start a piece of work, or tell an open one something new. What rested on the old word is done again."""
+    def ask(self, id, description, words="", source="owner", stand=None):
+        """Start a piece of work, or tell an open one something new. What rested on the old word is done again.
+
+        stand: what is known to happen in use and the result has to stand, as BCSO relations (probe.UNCERTAIN, probe.HAZARD).
+        """
         case = self.record.open(id, words)
         case.learn("asked", description, "measured", source)
+        if stand is not None or not case.claims(MUST):
+            case.learn(MUST, sorted(stand or ()), "measured", source)
         return case
 
     def pursue(self, id, effort=400000, seconds=120.0, learn=True, mode=None):
@@ -93,6 +98,10 @@ class EIC:
                 rest = control.part(1.0)
                 reflect(run.own, design["method"], load(case.value("system")), rest, [k.split()[-1] for k in design["kept"]])
         kept = run.finish(course.met)
+        case.mark("CC", "settled the budget", effort=control.spent, of=control.effort, seconds=round(time.monotonic() - control.began, 2),
+                  of_seconds=round(control.seconds, 2), beside=control.account[-8:])
+        if run.mode == CANDIDATE and course.met:
+            case.mark("EV", "looked whether something here is of use elsewhere", kept=[n for n in kept.learned if n.startswith(MADE)], not_kept=[n for n in kept.learned if n.startswith("held:")])
         return dict(met=course.met, why=course.why if course.met else stopped_by(case, course.why), steps=work.done, effort=spent, learning_effort=control.spent - spent,
                     mode=run.mode, learned=list(kept.learned), not_kept=list(kept.conflicts), answer=case.value("answer"), question=case.value("question"))
 

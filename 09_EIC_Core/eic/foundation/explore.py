@@ -28,7 +28,7 @@ class Broken:
 
 def apart(move, a):
     """Members who act together, or copy from one to another, are different members."""
-    for group in (move.by, move.copies):
+    for group in (move.by, move.copies, move.apart):
         who = [(move.kinds[p], a[p]) for p in group]
         if len(set(who)) < len(who):
             return False

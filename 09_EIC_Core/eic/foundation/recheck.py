@@ -68,10 +68,10 @@ def _next(system, sizes, state, only=None, happenings=True):
             continue
         of = dict(m.params)
         for a in _fill(m.params, sizes):
-            who = [(of[p], a[p]) for p in m.by]
+            who = [(of[p], a[p]) for p in (m.by or m.apart)]
             if len(set(who)) != len(who) or m.copies and a[m.copies[0]] == a[m.copies[1]]:
                 continue
-            if only is not None and any(w not in only for w in who):
+            if only is not None and m.by and any(w not in only for w in who):
                 continue
             if not all(_value(_read(f), a, state) for f in m.needs):
                 continue
@@ -152,7 +152,7 @@ def _circles(system, sizes):
 
 
 def _only(system, move):
-    return replace(system, moves=(move,), stores=tuple(replace(s, runs="") for s in system.stores), keep=())
+    return replace(system, moves=(move,), stores=tuple(replace(s, runs="") for s in system.stores), keep=(), stands=())
 
 
 def recheck(system, sizes=None):

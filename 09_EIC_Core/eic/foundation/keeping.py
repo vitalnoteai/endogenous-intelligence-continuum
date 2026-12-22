@@ -137,7 +137,7 @@ def _abilities(id):
     return [
         Ability("separate the method from the answer", "EV1-2", (n["method"],), {n["made"]: TRUE}, lambda c, k: _separate(c, n)),
         Ability("try it on another problem, with it and without it", "EV4-5", (n["trial"],), {n["method"]: TRUE},
-                lambda c, k: _elsewhere(c, k, n), 5),
+                lambda c, k: _elsewhere(c, k, n), 5, also=("held:" + id,)),
         Ability("take it out and see that nothing else fails", "EV8", (n["undo"],), {n["method"]: TRUE}, lambda c, k: _undo(c, n)),
         Ability("keep it, with its conditions", "EV7-9", (n["kept"],), {n["trial"]: TRUE, n["undo"]: TRUE}, lambda c, k: _keep(c, n)),
     ]
