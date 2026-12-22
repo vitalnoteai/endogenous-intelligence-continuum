@@ -23,7 +23,7 @@ class EIC:
         case.learn("asked", description, "measured", source)
         return case
 
-    def pursue(self, id, effort=60000, seconds=120.0, learn=True):
+    def pursue(self, id, effort=400000, seconds=120.0, learn=True):
         """Work on a case until its targets are met or a limit is reached, then on what the work taught EIC."""
         case, control = self.record.open(id), Control(effort, seconds)
         work = Work(abilities(self.library), ["answer"])

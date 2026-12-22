@@ -69,13 +69,13 @@ def pursue(work, start, control):
     """
     if work.lasting:
         return _once(work, start, control)
-    order, tie = [(0.0, 0, 0.0, start, (), None, None)], count(1)
+    order, tie = [(0.0, 0, 0, 0.0, start, (), None, None)], count(1)
     known, tried, refused, best = {work.key(start)}, 0, 0, None
     while order:
         why = control.refuses()
         if why:
             return _ended(best, why, tried, refused)
-        _, _, cost, state, steps, picture, todo = heappop(order)
+        _, _, _, cost, state, steps, picture, todo = heappop(order)
         if todo:                                    # a step is only taken once nothing cheaper is left to look at
             control.spend()
             step, seen, problem = todo
@@ -93,12 +93,12 @@ def pursue(work, start, control):
                 best = (work.distance(picture), state, steps, problem)
             if problem is None:
                 return Course(state, True, "every target is met", list(steps), tried, refused, nearest=state)
-            heappush(order, (cost + work.hope(picture), next(tie), cost, state, steps, picture, None))
+            heappush(order, (cost + work.hope(picture), work.tie(next(tie)), next(tie), cost, state, steps, picture, None))
             continue
         problem = work.problem(state, picture)
         for step in work.routes(state, picture, problem):
             total = cost + step.cost
-            heappush(order, (total, next(tie), total, state, steps, None, (step, picture, problem)))
+            heappush(order, (total, work.tie(next(tie)), next(tie), total, state, steps, None, (step, picture, problem)))
     return _ended(best, "no step is left to try", tried, refused)
 
 

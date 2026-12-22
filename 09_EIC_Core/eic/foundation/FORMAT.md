@@ -11,6 +11,7 @@ found no way. There is no field for a solution. Do not put hints in names: EIC i
 | `stores` | The records that make up the state |
 | `moves` | What can happen |
 | `exact` | Optional list of kinds of which there are never more than stated. EIC does not check more of these. |
+| `keep` | Optional list of moves that must not become useless. Without it EIC tries to keep them all, and says if it could not. |
 | `limits` | What must hold in every situation that can arise |
 | `purposes` | What must stay possible |
 
@@ -22,12 +23,14 @@ found no way. There is no field for a solution. Do not put hints in names: EIC i
 - `start` is `"empty"` (no member, false or 0), `"all"` (true), `"first"` (member 0), a number for a range, or `"at:1"`
   (true where index position 1 is member 0).
 
-**A move** has `name`, `params` (`{name: kind}`), `by`, `needs`, `sets`, and optionally `copies` and `open`.
+**A move** has `name`, `params` (`{name: kind}`), `by`, `needs`, `sets`, and optionally `copies`, `open` and `sure`.
 
-- `by` lists the params that act together. An empty `by` is something that just happens. Members of one kind who act
+- `by` lists the params that act together. An empty `by` is something that just happens. It can break a limit, but no
+  purpose may rely on it unless the move says `sure: true` (time passing, a queue draining). Members of one kind who act
   together are always different members.
 - `needs` is a list of conditions. `sets` is `{entry: new value}`, all taking effect at once from the old values.
-- A move may read and change only what its actors hold. It may also change `"nobody"` stores, without reading them. What
+- A move may read and change only what its actors hold. It may also change `"nobody"` stores without reading them,
+  except that an entry may be changed from its own old value (`"level[t]": "level[t] - 1"`). What
   just happens (`by` empty) may read and change anything that is not fixed.
 - A move that would take a number out of its range cannot be made.
 - `copies: [a, b]` replaces everything member `b` holds with what member `a` holds. `open: false` means EIC may not add
@@ -38,7 +41,7 @@ found no way. There is no field for a solution. Do not put hints in names: EIC i
 **A purpose** has `name`, `each`, `some`, `reach` and optionally `alone` and `always`. For every filling of `each` there
 must be a filling of `some` for which `reach` can come about from the start. With `alone: [params]`, only moves whose
 actors are all among those members count. With `always: true`, it must stay possible from every situation that can
-arise, by moves with actors.
+arise, by moves with actors or sure ones.
 
 **Conditions** use entries such as `stock[a,b]`, param names, `None`, `True`, `False`, whole numbers, `+`, `-`, `==`, `!=`,
 `<`, `<=`, `>`, `>=`, `and`, `or`, `not`. An index is always a param name. Nothing else is accepted.
@@ -51,5 +54,11 @@ Examples are in `tests/test_foundation.py`. To run one:
 from eic.foundation import EIC
 eic = EIC()
 eic.ask("case 1", description)
-result = eic.pursue("case 1", effort=60000, seconds=300)   # met, why, answer, question
+result = eic.pursue("case 1", effort=2_000_000, seconds=300)   # met, why, answer, question
+```
+
+To run a folder of descriptions, one JSON file each, and check every answer against its description:
+
+```
+python -m eic.foundation.run problems/ results.json --seconds 300
 ```

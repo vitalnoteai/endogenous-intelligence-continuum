@@ -6,17 +6,19 @@ import subprocess
 import sys
 import tempfile
 
-from .growth import Design, Growth, bare, trim, wider
-from .loop import pursue
+from .explore import Engine
+from .growth import Design, Growth, bare, careful, trim, wider
 from .probe import described, probe
+from .proof import clash
 from .recheck import recheck
+from .search import search
 from .rules import FALSE, TRUE
 from .shared import generalise
 from .systems import Unfit, dump, load
 from .work import Ability
 from .write import module
 
-SHARE = 0.4          # of what is left, for growing a missing ability
+SHARE = 0.6          # of what is left, for growing a missing ability
 
 
 def abilities(library=None):
@@ -51,32 +53,56 @@ def _examine(case, control):
 
 
 def _keep(case, control):
-    case.learn("design", dict(system=case.value("system"), changes=[], method=None), "simulated", "EIC", ["system", "sound"])
+    case.learn("design", dict(system=case.value("system"), changes=[], method=None, given_up=[]), "simulated", "EIC", ["system", "sound"])
 
 
 def _grow(case, control, library):
-    start, g, spent = load(case.value("system")), Growth(library), control.part(SHARE)
-    found = pursue(g, Design(start), spent)
+    start, spent = load(case.value("system")), control.part(SHARE)
+    against = clash(start)
+    if against:
+        case.learn("design", None, "inferred", "EIC", ["system", "sound"])
+        case.learn("question", dict(says="No design can do this. Each of these must be possible alone, and together they break "
+                                         "the limit.", proven=True, **against), "inferred", "EIC", ["system"])
+        return
+    got = search(careful(start), library, spent.part(0.6))
+    spent.spend(got.effort)
+    given_up = []
+    if not got.course.met:                 # keeping everything it could do was too much: keep what was asked for
+        got = search(start, library, spent, got.failures)
+        spent.spend(got.effort)
+        if got.course.met:
+            given_up = taken_away(start, got.course.state.system)
+    found = got.course
     control.spend(spent.spent)
     upon = ["system", "sound"]
     if found.met:
         d = trim(found.state, control)
         case.learn("design", dict(system=dump(d.system), changes=[str(e) for e in d.edits],
                                   method=generalise(bare(d), d.edits), kept=[s for s in found.steps if s.startswith("kept method")],
-                                  effort=spent.spent, tried=found.tried, failures=len(g.failures)), "simulated", "EIC", upon)
+                                  effort=spent.spent, tried=found.tried, failures=len(got.failures), given_up=given_up), "simulated", "EIC", upon)
         return
     case.learn("design", None, "simulated", "EIC", upon)
     freed = []
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?
-        part, other = control.part(0.5), Growth(library)
-        other.failures = list(g.failures)          # what broke the limits before still does
-        less = pursue(other, Design(replace(start, purposes=tuple(x for x in start.purposes if x != p))), part)
+        part, known = control.part(0.5), [f for f in got.failures if f[1].limit != p.name]
+        less = search(replace(start, purposes=tuple(x for x in start.purposes if x != p)), library, part, known).course
         control.spend(part.spent)
         if less.met:
             freed.append(dict(purpose=p.name, changes=[str(e) for e in trim(less.state, control).edits]))
-    case.learn("question", dict(says="No way was found to keep every limit and every purpose together.", why=found.why,
-                                nearest=str(found.problems[0]) if found.problems else None,
+    case.learn("question", dict(says="No way was found to keep every limit and every purpose together.", proven=False, why=found.why,
+                                nearest=found.problems[0] if found.problems else None,
                                 possible_without=freed), "simulated", "EIC", upon)
+
+
+def taken_away(before, after):
+    """What the system could do before, was not asked to keep, and can do no longer."""
+    old = careful(before)
+    e = Engine(replace(after, limits=(), purposes=(), keep=old.keep))
+    lost = [name for name, _ in e.lost()]
+    for a, b in zip(before.purposes, old.purposes):
+        if b.always and not a.always and Engine(replace(after, limits=(), purposes=(b,), keep=())).breach():
+            lost.append(f"{a.name}, more than once")
+    return lost
 
 
 def _recheck(case, control):
@@ -148,7 +174,7 @@ def _use(case, control):
 def _answer(case, control):
     d, looks, conditions = case.value("design"), case.value("checks"), case.value("conditions")
     case.learn("answer", dict(
-        changes=d["changes"], module=case.value("work")["module"],
+        changes=d["changes"], given_up=d["given_up"], module=case.value("work")["module"],
         checked=[dict(sizes=x["sizes"], situations=x["looked"]) for x in looks],
         holds_only_if=[x["says"] + " never happens" for x in conditions["tried"] if x["keeps"] is False],
         can_strand=[dict(when=x["says"], purposes=x["costs"]) for x in conditions["tried"] if x.get("costs")],

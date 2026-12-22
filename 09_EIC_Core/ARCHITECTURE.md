@@ -12,10 +12,14 @@ Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everyt
 | `systems.py` | A general description of any system: kinds, records, moves, limits, purposes, and who can see what | 04 |
 | `explore.py` | Every reachable situation, the shortest way to a broken limit, purposes that were lost | 04, 05, 08 |
 | `growth.py` | The loop's words for redesign: missing distinctions, new records, new moves, new members | 05 to 09 |
+| `search.py` | Several searches at once, in rounds, sharing the failures they find | 06, 07, 09 |
+| `proof.py` | Shows that a request contradicts itself, for things that must each be possible alone but never together | 05, 11 |
 | `shared.py` | A method as roles without names, and every place its roles can be played | 07, EV |
 | `meaning.py`, `probe.py` | BCSO classes by behavior, and what their links say has not been checked | 04, 08 |
 | `recheck.py` | A second check that shares no evaluation or search code with the first | 11 |
 | `making.py`, `write.py` | The starting abilities, and the finished module | 02 to 11 |
+| `effects.py` | Actions outside the case: permission, one send, read back. Not joined to `EIC.pursue` yet | 10, CA |
+| `run.py` | Runs a folder of unseen descriptions and checks each answer against the original | 11 |
 | `keeping.py` | EIC's own abilities as a case, worked on by the same loop | 13, EV |
 
 A new ability is an `Ability`: the claims it needs, the claims it settles and a function. The loop picks it by those,

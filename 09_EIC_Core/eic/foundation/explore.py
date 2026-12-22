@@ -10,6 +10,9 @@ from .systems import FIXED, NOBODY, NUMBER, SIGNS, members, reference, top, tree
 MOST = 60000          # situations looked at before the answer is "unknown"
 
 
+MAKE = "still being able to "          # what is lost when a move can never be made again
+
+
 class TooLarge(Exception):
     pass
 
@@ -211,7 +214,7 @@ class Engine:
         while queue:
             s = queue.popleft()
             for i, t in self.after(s):
-                if lasting and self.calls[i][0].by:
+                if lasting and self.calls[i][0].counted:
                     before.setdefault(t, []).append(s)
                 if t not in came:
                     came[t] = (s, i)
@@ -250,7 +253,7 @@ class Engine:
             if good(s):
                 return False
             for i, t in self.after(s):
-                if self.calls[i][0].by and t not in found:
+                if self.calls[i][0].counted and t not in found:
                     found.add(t)
                     queue.append(t)
             if len(found) > MOST:
@@ -271,7 +274,7 @@ class Engine:
 
     def within(self, alone=None, most=MOST, after=()):
         """Every situation reachable by the members in `alone`, or by anyone. Things that just happen are left out."""
-        fit = [bool(m.by) and (alone is None or {(m.kinds[p], a[p]) for p in m.by} <= alone) for m, a in self.calls]
+        fit = [m.counted and (alone is None or {(m.kinds[p], a[p]) for p in m.by} <= alone) for m, a in self.calls]
         start = self.start
         if after:
             at = {(m.name, tuple(a.items())): i for i, (m, a) in enumerate(self.calls)}
@@ -305,6 +308,9 @@ class Engine:
                 else:
                     out.append((p.name, tuple(a.items())))
                     break
+        if self.system.keep:
+            used = {self.calls[i][0].name for s in self.within() for i, _ in self.after(s)}
+            out += [(MAKE + name, ()) for name in self.system.keep if name not in used]
         return out
 
     def replay(self, steps, dead=None):

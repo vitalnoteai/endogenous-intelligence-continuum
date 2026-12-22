@@ -9,8 +9,9 @@ import hashlib
 import json
 
 from .growth import Design, Growth
-from .loop import Control, pursue
+from .loop import Control
 from .rules import TRUE, judge, open_parts
+from .search import search
 from .shared import fits, says
 from .systems import BOOL, NUMBER, Limit, Move, Purpose, Store, System, dump, load
 from .work import Ability, Work
@@ -26,13 +27,17 @@ def key(form):
 class Library:
     """The kept methods, offered to a search wherever their roles can be played."""
 
-    def __init__(self, own, trying=None):
-        self.own, self.trying = own, trying
+    def __init__(self, own, trying=None, methods=None):
+        self.own, self.trying, self.held = own, trying, methods
+
+    def copy(self):
+        return Library(None, methods=self.methods())
 
     def methods(self):
-        if self.trying:
-            return {"on trial": self.trying}
-        return {c.name[5:]: self.own.value("method:" + c.name[5:]) for c in self.own.claims()
+        if self.held is not None:
+            return self.held
+        trial = {"trial": self.trying} if self.trying else {}         # everything it has, and the one on trial
+        return trial | {c.name[5:]: self.own.value("method:" + c.name[5:]) for c in self.own.claims()
                 if c.name.startswith("kept:") and self.own.status(c.name) == TRUE}
 
     def fits(self, design, problem):
@@ -108,13 +113,14 @@ def _elsewhere(own, control, n):
             continue                                                       # nothing is wrong there to solve
         use, spent = pursue_on(system, Library(own, form), control.part(0.3))
         control.spend(spent)
-        if use.met:
+        used = "kept method trial" in use.steps
+        if used:
             allowed = Control(max(300, TIMES * spent), 25.0, stopped=control.stopped)
             bare, alone = pursue_on(system, Library(own) if Library(own).methods() else None, allowed)
             control.spend(alone)
-        out.append(dict(on=name, made_by_eic=own_made, met=use.met, effort=spent,
-                        **(dict(without=alone, without_met=bare.met) if use.met else {})))
-    worked = [x for x in out if x["met"]]           # where its roles cannot be played it was not of use, and that is noted
+        out.append(dict(on=name, made_by_eic=own_made, met=use.met, used=used, effort=spent,
+                        **(dict(without=alone, without_met=bare.met) if used else {})))
+    worked = [x for x in out if x["used"]]           # where its roles cannot be played it was not of use, and that is noted
     good = all(not x["without_met"] or x["effort"] <= x["without"] for x in worked) and \
         any(not x["without_met"] or x["effort"] < x["without"] for x in worked)
     own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
@@ -123,7 +129,7 @@ def _elsewhere(own, control, n):
 
 
 def pursue_on(system, library, control):
-    return pursue(Growth(library), Design(system), control), control.spent
+    return search(system, library, control).course, control.spent
 
 
 def _undo(own, n):
@@ -136,9 +142,9 @@ def _undo(own, n):
 
 def _keep(own, n):
     form, trial = own.value(n["method"]), own.value(n["trial"])
-    outside = [r for r in trial["runs"] if r["met"] and not r["made_by_eic"]]
+    outside = [r for r in trial["runs"] if r["used"] and not r["made_by_eic"]]
     facts = dict(mapping_kind=True, validation_vector=True, within_boundary=True, maturity_sufficient=bool(outside) or None,
-                 counterexamples_addressed=all(r["met"] for r in trial["runs"]) or None, consequence_permitted=True,
+                 counterexamples_addressed=all(r["used"] for r in trial["runs"]) or None, consequence_permitted=True,
                  evidence_exists=True, fresh=True, evidence_scope=True, provenance=True, integrity=True,
                  dependence_policy=bool(outside) or None, uncertainty_policy=True, governance=None)
     own.learn(n["kept"], dict(says=says(form), needs=dict(kinds=form["kinds"], records=form["stores"]),
@@ -183,4 +189,4 @@ def relative(system):
     return System("a relative of " + system.name, tuple((kinds[k], n) for k, n in system.sizes), stores, moves + tuple(back),
                   tuple(Limit(x.name, pairs(x.params), turn(x.holds)) for x in system.limits),
                   tuple(Purpose(p.name, pairs(p.each), pairs(p.some), turn(p.reach), p.alone, p.always) for p in system.purposes),
-                  exact=tuple(kinds[k] for k in system.exact))
+                  exact=tuple(kinds[k] for k in system.exact), keep=tuple(f"act{i}" for i, m in enumerate(system.moves) if m.name in system.keep))

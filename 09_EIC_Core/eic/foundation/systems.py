@@ -55,10 +55,16 @@ class Move:
     sets: tuple = ()              # (reference, formula) pairs, all taking effect together
     copies: tuple = ()            # (from, to): everything held by one member replaces what another holds
     open: bool = True             # may be given further needs
+    sure: bool = False            # nobody makes it, and it can be counted on to come (time passing, water rising)
 
     @property
     def kinds(self):
         return dict(self.params)
+
+    @property
+    def counted(self):
+        """Whether a purpose may rely on it."""
+        return bool(self.by) or self.sure
 
 
 @dataclass(frozen=True)
@@ -88,6 +94,7 @@ class System:
     purposes: tuple = ()
     made: tuple = field(default=())      # names of stores, moves and kinds that EIC added
     exact: tuple = ()                    # kinds of which there are never more than this
+    keep: tuple = ()                     # moves that must not become useless
 
     def __post_init__(self):
         check(self)
@@ -203,7 +210,8 @@ def check_move(m, stores, sizes):
         _typed(system, tree(target), params)
         if store.held == FIXED or store.held != NOBODY and not seen(system, m, name, where):
             raise Unfit(f"{m.name} cannot change {target}")
-        if not all(seen(system, m, *r) for r in references(node)):
+        blind = [(name, where)] if store.held == NOBODY else []      # a push on something unseen starts from where it is
+        if not all(r in blind or seen(system, m, *r) for r in references(node)):
             raise Unfit(f"whoever makes {m.name} cannot see {f}")
         if kind != store.sort and not (kind == "empty" and store.sort not in (BOOL, NUMBER)):
             raise Unfit(f"{target} cannot hold {f}")
@@ -225,6 +233,8 @@ def check(system):
             raise Unfit(f"nobody holds {s.name}")
     for m in system.moves:
         check_move(m, system.stores, system.sizes)
+    if not set(system.keep) <= {m.name for m in system.moves}:
+        raise Unfit("a move to keep is missing")
     for x in system.limits:
         if _typed(system, tree(x.holds), dict(x.params)) != BOOL:
             raise Unfit(f"{x.name} is neither true nor false")
@@ -248,20 +258,21 @@ def load(data):
         data["name"], pairs(data["kinds"]),
         tuple(Store(s["name"], tuple(s["index"]), s["value"], s["held"], s.get("start", "empty")) for s in data["stores"]),
         tuple(Move(m["name"], pairs(m["params"]), tuple(m.get("by", ())), tuple(m.get("needs", ())),
-                   pairs(m.get("sets", {})), tuple(m.get("copies", ())), m.get("open", True)) for m in data["moves"]),
+                   pairs(m.get("sets", {})), tuple(m.get("copies", ())), m.get("open", True), m.get("sure", False)) for m in data["moves"]),
         tuple(Limit(x["name"], pairs(x["params"]), x["holds"]) for x in data["limits"]),
         tuple(Purpose(p["name"], pairs(p.get("each", {})), pairs(p.get("some", {})), p["reach"],
                       tuple(p["alone"]) if "alone" in p else None, p.get("always", False)) for p in data.get("purposes", ())),
-        tuple(data.get("made", ())), tuple(data.get("exact", ())))
+        tuple(data.get("made", ())), tuple(data.get("exact", ())),
+        tuple(data.get("keep", ())))
 
 
 def dump(system):
     moves = [dict(name=m.name, params=dict(m.params), by=list(m.by), needs=list(m.needs), sets=dict(m.sets),
-                  copies=list(m.copies), open=m.open) for m in system.moves]
+                  copies=list(m.copies), open=m.open, sure=m.sure) for m in system.moves]
     purposes = [dict(name=p.name, each=dict(p.each), some=dict(p.some), reach=p.reach, always=p.always,
                      **({} if p.alone is None else {"alone": list(p.alone)})) for p in system.purposes]
     return dict(name=system.name, kinds=dict(system.sizes),
                 stores=[dict(name=s.name, index=list(s.index), value=s.value, held=s.held, start=s.start)
                         for s in system.stores],
                 moves=moves, limits=[dict(name=x.name, params=dict(x.params), holds=x.holds) for x in system.limits],
-                purposes=purposes, made=list(system.made), exact=list(system.exact))
+                purposes=purposes, made=list(system.made), exact=list(system.exact), keep=list(system.keep))

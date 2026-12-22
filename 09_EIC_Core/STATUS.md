@@ -21,29 +21,51 @@ checked by a second route, written as a Python module and run. In practice it do
 
 ## Whose result this is
 
-The dispatch board, telescope and document results are engineer-assisted. They do not count as EIC's own. The engineer
-had read the flow map's worked answer (page 5) before writing the building blocks, and wrote all three problems.
+None of the results below count as EIC's own. The engineer wrote every problem, had read the flow map's worked answer
+(page 5) before writing the building blocks, and changed the code after seeing results on these same problems.
 
-| Building block | How close it already is to the answer |
+Three building blocks were too close to the answer and are gone: a record that starts true for one holder, a new move by
+two members of the same kind, and a complete central lock. These more general ones took their place:
+
+| Building block now | How close it still is |
 | --- | --- |
-| Add a condition to a move; set a record in a move | General |
-| Add a record for one or two kinds, held by a member or agreed in advance | General, but the search looks for exactly this when a member could not have known |
-| A record that starts true for one holder only | Half of exclusive ownership |
-| A new move made by two members of the same kind together | The shape of a handoff. Its conditions and what the giver loses are searched for |
-| A single keeper with a "not taken" record, its condition and its update, added in one step | A complete central lock, so the online check is the engineer's |
+| A record for one or two kinds, held by any kind, a new one included, starting empty, full, or true at any one position | "One position" contains the old one-holder start as one choice among several |
+| A new move by the holder alone, or with one more member of any kind | Contains the handoff's shape as one choice among several |
+| A record added together with a condition, and optionally one change to it | A lock can be put together from this. It is no longer supplied whole |
+| One more member takes part in a move | General |
+| A comparison with a whole number | General. Added because of the hidden budget problem |
 
-The BCSO relations used to describe a new part were chosen after looking at the links of Permission gate and Handoff.
-The two risks that are tried, a half-finished handoff and copying, were written by the engineer. The map names copying.
-What the search did was choose, join and order the blocks, find the missing conditions from its own failures, and match
-the method's roles to another subject.
+Still the engineer's: the relations used to describe a new part to BCSO were chosen after looking at Permission gate and
+Handoff, and the two risks that are tried (a half-finished handoff and copying) were written by hand.
+
+What the search does is choose, join and order the blocks and find missing conditions from its own failures.
+
+## Practice results
+
+Each was solved from an empty start unless noted, and each answer was checked against the original description.
+
+| Problem | Result |
+| --- | --- |
+| Telescopes shared by sites | Met |
+| Dispatch board, then documents, with the method kept from telescopes | Met, at a small part of the search effort |
+| Deadlock over shared tools; overfilling a tank; order of loading a ship; one confirmation per crew | Met |
+| Hidden budget shared by buyers | Met in about 30 s with 300 s allowed. Not met with 60 s allowed, because time is divided between stages |
+| Two members must each be able to act alone, but never both | Shown to be impossible |
+| Dispatch board with copied devices | Reports that the purposes and limits conflict, and names the purpose to give up |
+
+Repairs first try to keep every move usable that was usable before. If that fails, EIC tries without it and lists what
+was taken away in `given_up`. This was added after a practice answer quietly made one of the owner's moves useless.
+
+The rule for keeping a method was also changed after a test failed under the old rule. A method on trial is now offered
+beside the methods already kept, and is judged only where it was used. The second kept method rests on a single trial,
+on a problem EIC made from the first one, where it saved about a quarter of the effort (32 against 43). That is weak evidence.
 
 ## Limits
 
 - The foundation reads structured descriptions. Free wording needs the LLM partner, and no LLM call has been made.
-- Systems have members, records and moves. Quantities, clocks and probabilities are not in this form yet.
+- Numbers are small whole ranges. Clocks, probabilities and continuous quantities are not in this form yet.
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
-- Two methods are known to have been kept so far, both from the same family of problems.
-- One trial of each method is on a problem EIC made from the first one. That is weaker evidence than a stranger's problem.
+- "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof, and that covers one kind of conflict: things that must each be possible alone and may never both happen.
 - Actions outside the case are blocked without permission, and `effects.py` sends once
   and reads back. The only real outside so far is a folder of files, and `EIC.pursue` does not use it yet.
 

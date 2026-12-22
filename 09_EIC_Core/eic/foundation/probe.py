@@ -43,7 +43,7 @@ def probe(system):
             moved = replace(moved, moves=system.moves + (replace(move, copies=()),))
         found = dict(relation=relation, says=says)
         try:
-            broken = _breach(Engine(moved), apart)
+            broken = _breach(Engine(moved), move.name, apart)
             found["keeps"] = broken is None
             if broken:
                 found["breaks"] = broken.limit
@@ -56,26 +56,26 @@ def probe(system):
     return out
 
 
-def _breach(engine, apart):
-    _apart(engine, apart)
+def _breach(engine, name, apart):
+    _apart(engine, name, apart)
     return engine.breach()
 
 
-def _apart(engine, names):
+def _apart(engine, move, names):
     """A half-finished joint move still involves different members, though nobody is recorded as making it."""
     if not names:
         return
     whole = engine.after
 
     def after(s):
-        return [(i, t) for i, t in whole(s) if engine.calls[i][0].by or len({engine.calls[i][1][n] for n in names}) == len(names)]
+        return [(i, t) for i, t in whole(s) if engine.calls[i][0].name != move or len({engine.calls[i][1][n] for n in names}) == len(names)]
     engine.after = after
 
 
 def _stranded(system, move, apart):
     """Purposes that can be reached just before the happening and never again after it."""
     e = Engine(system)
-    _apart(e, apart)
+    _apart(e, move.name, apart)
     e.breach()
     lost, looked = set(), 0
     for s in list(e.reached):
@@ -93,7 +93,7 @@ def _reach(engine, s):
     found, queue = {s}, [s]
     while queue:
         for i, t in engine.after(queue.pop()):
-            if engine.calls[i][0].by and t not in found:
+            if engine.calls[i][0].counted and t not in found:
                 found.add(t)
                 queue.append(t)
     out = []

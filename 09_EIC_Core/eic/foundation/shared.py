@@ -81,6 +81,8 @@ def generalise(system, edits):
                 param(p)
             if e.do == "join":
                 out.append(dict(do="join", move=moves[m.name], param=param(e.what), kind=kind(e.to), name=e.what))
+            elif e.do == "act":
+                out.append(dict(do="act", move=moves[m.name], param=param(e.what), kind=kind(e.to)))
             elif e.do == "need":
                 name, where, test, other = told(e.what)
                 out.append(dict(do="need", move=moves[m.name], entry=entry(name, where), test=test,
@@ -96,7 +98,8 @@ def generalise(system, edits):
         joined = {e.what for e in edits if e.do == "join" and e.move == name}
         roles.append(dict(role=role, new=name in new_moves,
                           params={v: kind(m.kinds[p]) for p, v in params[name].items() if p not in joined},
-                          by=[params[name][p] for p in m.by if p not in joined]))
+                          by=[params[name][p] for p in m.by if p not in joined | {
+                              e.what for e in edits if e.do == "act" and e.move == name}]))
     return dict(kinds=list(kinds.values()), moves=roles, edits=out,
                 stores=[dict(role=r, sort=system.store(n).sort if system.store(n).sort in (BOOL, NUMBER) else "member",
                              **{k: v for k, v in shape(system.store(n)).items() if k != "value"}) for n, r in stores.items()])
@@ -168,6 +171,9 @@ def _write(form, system, kinds, moves, stores):
             joined.setdefault(role, {})[e["param"]] = e["name"]
             out.append(Edit("join", name, e["name"], kinds[e["kind"]]))
             continue
+        if e["do"] == "act":
+            out.append(Edit("act", name, params(role)[e["param"]], kinds[e["kind"]]))
+            continue
         if e["do"] == "need":
             store, where, value = entry(role, e["entry"])
             out.append(Edit("need", name, write(store, where, e["test"], e["other"] and params(role)[e["other"]], value)))
@@ -193,7 +199,9 @@ def says(form):
         if e["do"] == "kind":
             out.append(f"{e['role']}: one member of a new kind")
         elif e["do"] == "join":
-            out.append(f"{e['move']} made together with {e['kind']}")
+            out.append(f"{e['move']} made together with one more {e['kind']}")
+        elif e["do"] == "act":
+            out.append(f"{e['move']} made together with the {e['kind']} it is about")
         elif e["do"] == "store":
             who = "agreed in advance" if e["held"] == FIXED else f"held by each {e['index'][e['held']]}"
             out.append(f"{e['role']}: a record for every {' and '.join(e['index'])}, {who}, starting {e['start']}")

@@ -4,6 +4,7 @@ It keeps the state as named entries, reads formulas straight from their text eac
 fault in the compiled engine is unlikely to be repeated here.
 """
 import ast
+from dataclasses import replace
 from itertools import product
 
 from .systems import FIXED, NOBODY, top
@@ -56,7 +57,7 @@ def _fill(params, sizes):
 def _next(system, sizes, state, only=None, happenings=True):
     kinds = {s.name: s for s in system.stores}
     for m in system.moves:
-        if not m.by and not happenings:
+        if not m.by and not m.sure and not happenings:
             continue
         of = dict(m.params)
         for a in _fill(m.params, sizes):
@@ -124,6 +125,10 @@ def _lasts(system, sizes, p):
     return True
 
 
+def _only(system, move):
+    return replace(system, moves=(move,), keep=())
+
+
 def recheck(system, sizes=None):
     """Which limits and purposes hold, how many situations were looked at, and whether the check was complete."""
     sizes = dict(sizes or system.sizes)
@@ -146,6 +151,11 @@ def recheck(system, sizes=None):
                            for state in _walk(system, sizes, None if p.alone is None else
                                               [(kinds[x], {**a, **b}[x]) for x in p.alone], False)):
                     lost.add(p.name)
+        for m in system.moves:                          # a move that must not become useless has to be possible somewhere
+            if m.name in system.keep:
+                one = _only(system, m)
+                if not any(True for state in _walk(system, sizes, None, False) for _ in _next(one, sizes, state)):
+                    lost.add(m.name)
         return dict(complete=True, looked=looked, broken=sorted(broken), lost=sorted(lost), sizes=sizes)
     except OverflowError as e:
         return dict(complete=False, looked=looked, broken=sorted(broken), lost=[], sizes=sizes, why=str(e))

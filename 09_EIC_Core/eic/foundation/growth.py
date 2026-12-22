@@ -6,22 +6,20 @@ them apart: a distinction is missing and has to be made. When a purpose is lost,
 Each change is one step of the shared loop, and every failure found is kept and tried against later candidates.
 """
 import ast
+import random
 from dataclasses import dataclass, replace
 from itertools import product
 
-from .explore import Engine, TooLarge, passes
+from .explore import MAKE, Engine, TooLarge, passes
 from .loop import Step
 from .rules import holds
-from .systems import BOOL, FIXED, NUMBER, Move, Store, System, Unfit, reference, references, seen, top, tree
-
-
-LOST = 3                 # what a lost purpose weighs against the cost of a change, chosen on the practice problems
+from .systems import BOOL, FIXED, NUMBER, Move, Purpose, Store, System, Unfit, reference, references, seen, top, tree
 
 
 @dataclass(frozen=True)
 class Edit:
     """One change to a system. Kept as data so that it can be explained, generalised and undone."""
-    do: str                      # "store", "need", "set", "move", "kind" or "join"
+    do: str                      # "store", "need", "set", "move", "kind", "join" or "act"
     move: str = ""
     what: str = ""               # the formula needed, or the entry set
     to: str = ""                 # the value it is set to
@@ -39,6 +37,10 @@ class Edit:
             if not m.open or len(m.by) > 2:
                 raise Unfit(f"{m.name} cannot be shared with {self.to}")
             new = replace(m, params=m.params + ((self.what, self.to),), by=m.by + (self.what,))
+        elif self.do == "act":        # someone the move was only about now takes part in it
+            if not m.open or self.what in m.by or len(m.by) > 2:
+                raise Unfit(f"{self.what} cannot take part in {m.name}")
+            new = replace(m, by=m.by + (self.what,))
         elif self.do == "need":
             if not m.open or self.what in m.needs:
                 raise Unfit(f"{m.name} cannot take that condition")
@@ -56,7 +58,7 @@ class Edit:
             return ("BCSOR:006", dict(state_time=True, state_owner=s.held == FIXED or 0 <= s.held < len(s.index)))
         if self.do == "kind":
             return ("BCSOR:001", dict(boundary=True, membership=True))
-        if self.do == "join":
+        if self.do in ("join", "act"):
             return ("BCSOR:003", dict(participant_role=self.to in dict(system.sizes)))
         if self.do == "need":
             m = system.move(self.move)
@@ -82,6 +84,8 @@ class Edit:
             return f"add one member of a new kind, {self.what}"
         if self.do == "join":
             return f"{self.move} is made together with a {self.to}, so they must be in reach of each other"
+        if self.do == "act":
+            return f"{self.move} is made together with the {self.to} it is about, so they must be in reach of each other"
         return f"{self.move} needs {self.what}" if self.do == "need" else f"{self.move} sets {self.what} to {self.to}"
 
 
@@ -122,9 +126,11 @@ class Growth:
     """The loop's words for redesigning a system."""
     lasting = False
 
-    def __init__(self, library=None, look=True):
+    def __init__(self, library=None, look=True, mend=1.0, lost=3.0, seed=0):
         self.failures = []          # every way of breaking a limit found so far
         self.library, self.look = library, look
+        self.mend, self.weight = mend, lost         # what mending an added part costs, and what a lost purpose weighs
+        self.rng = random.Random(seed) if seed else None
         self.met = set()
 
     # ---- current state and underlying problem
@@ -132,8 +138,11 @@ class Growth:
     def picture(self, design, control):
         control.spend(2)
         try:
-            engine, lost = design.engine, self._lost(design)
-            broken = engine.breach()
+            lost = self._lost(design)
+            engine, broken = self._known(design)
+            if broken is None:
+                engine = design.engine
+                broken = engine.breach()
             for sizes in wider(design.system) if not broken and not lost else ():
                 engine = Engine(replace(design.system, sizes=sizes))      # a rule can hold for two and fail for three
                 broken, lost = engine.breach(), tuple(engine.lost())
@@ -141,9 +150,8 @@ class Growth:
                     break
         except TooLarge:
             return Picture("too many situations to check", ())
-        if broken:
-            sizes = tuple(x for x in engine.system.sizes if x[0] not in design.system.made)
-            failure = (sizes, broken.steps, (broken.limit, broken.where) if broken.dead else None)
+        if broken and broken.steps:
+            failure = (tuple(x for x in engine.system.sizes if x[0] not in design.system.made), broken)
             if failure not in self.failures:
                 self.failures.append(failure)
         return Picture(broken, lost, engine)
@@ -177,6 +185,27 @@ class Growth:
                     return True
         return False
 
+    @staticmethod
+    def _fails(design, there, broken):
+        """The engine in which this design still goes wrong in a way seen before, at the size it was seen at; or None."""
+        if not passes(design.system, broken.steps):
+            return None
+        old, added = dict(there.sizes), [x for x in design.system.sizes if x[0] in design.system.made]
+        sizes = tuple((k, old.get(k, n)) for k, n in design.system.sizes if (k, n) not in added) + tuple(added)
+        engine = design.engine if sizes == design.system.sizes else Engine(replace(design.system, sizes=sizes))
+        return engine if engine.replay(broken.steps, (broken.limit, broken.where) if broken.dead else None) else None
+
+    def _known(self, design):
+        """The first way of going wrong already known that this design still has. It saves following the whole system."""
+        for i, (sizes, broken) in enumerate(self.failures):
+            engine = self._fails(design, replace(design.system, sizes=sizes + tuple(
+                x for x in design.system.sizes if x[0] in design.system.made)), broken)
+            if engine:
+                self.failures.insert(0, self.failures.pop(i))
+                steps = tuple((n, tuple(engine_params(design.system, n, a))) for n, a in broken.steps)
+                return engine, replace(broken, steps=steps)
+        return None, None
+
     # ---- routes
 
     def routes(self, design, picture, problem):
@@ -188,7 +217,7 @@ class Growth:
         if problem.kind == "limit":
             yield from self._block(design, problem)
         if problem.kind == "purpose" or problem.what.dead:
-            yield from self._enable(design, problem)
+            yield from self._enable(design, picture, problem)
 
     def _block(self, design, problem):
         """Changes that could stop the failure: a condition, a record kept up to date, or a new distinction."""
@@ -199,30 +228,45 @@ class Growth:
                 continue
             for s in system.stores:
                 ours = s.name in system.made
-                price = 1 if ours else 3 if last and problem.blind and self.look else 2
+                price = self.mend if ours and name in system.made else 1 if ours else 3 if last and problem.blind and self.look else 2
                 if m.open:
                     for atom in atoms(system, m, s):
                         yield _step("", price, (Edit("need", name, atom),))
                 if ours and s.held != FIXED:
                     for what in entries(system, m, s):
                         for to in values(m, s, what):
-                            yield _step("", 1 if name in system.made else 2, (Edit("set", name, what, to),))
+                            yield _step("", self.mend if name in system.made else 2, (Edit("set", name, what, to),))
             if m.open and name not in system.made and (problem.blind or not self.look):
                 for edits in concepts(system, m):
-                    grown = build(system, edits)
+                    try:
+                        grown = build(system, edits)
+                    except Unfit:
+                        continue
                     new = grown.stores[-1]
                     for atom in atoms(grown, grown.move(name), new):
                         if new.value == BOOL and atom.startswith("not "):
                             continue               # the opposite record with the opposite start says the same
-                        yield _step("", (3 if last else 4) + len(edits), (*edits, Edit("need", name, atom)))
+                        price, made = (3 if last else 4) + len(edits), (*edits, Edit("need", name, atom))
+                        yield _step("", price, made)
+                        if new.held == FIXED:
+                            continue
+                        entry = atom.split("]")[0] + "]"           # and the move may leave its own trace in the record
+                        for to in values(grown.move(name), new, entry):
+                            yield _step("", price + 1, (*made, Edit("set", name, entry, to)))
 
-    def _enable(self, design, problem):
+    def _enable(self, design, picture, problem):
         """Work backwards from the purpose: which condition stands in the way, and what could bring it about?"""
         system = design.system
         dead = problem.kind == "limit"
         name, where = (problem.what.limit, problem.what.where) if dead else problem.what
-        purpose = next(p for p in system.purposes if p.name == name)
-        for m, atom in self._blockers(design, purpose, dict(where), problem.what.steps if dead else ()):
+        e = picture.engine or design.engine
+        if name.startswith(MAKE):
+            stuck = self._blockers(e, aim=name[len(MAKE):])
+            purpose = Purpose(name, (), (), "")
+        else:
+            purpose = next(p for p in system.purposes if p.name == name)
+            stuck = self._blockers(e, purpose, dict(where), problem.what.steps if dead else ())
+        for m, atom in stuck:
             for name, where, to in wanted(atom):
                 s = system.store(name)
                 if name not in system.made or s.held == FIXED:
@@ -255,12 +299,12 @@ class Growth:
             for value in values(m, store, entry):
                 yield _step("", 3, (joined, Edit("set", move.name, entry, value)))
 
-    def _blockers(self, design, purpose, each, steps=()):
-        """The conditions that stop the moves which could bring the purpose about."""
-        e, system = design.engine, design.system
-        aims = {name for name, _ in references(tree(purpose.reach))}
-        alone, kinds, found = None, dict(purpose.each + purpose.some), {}
-        if purpose.alone is not None:       # any one of the possible members will do, so look at the first
+    @staticmethod
+    def _blockers(e, purpose=None, each=(), steps=(), aim=None):
+        """The conditions that stop the moves which could bring the purpose about, or that stop one move itself."""
+        alone, found, aims = None, {}, {name for name, _ in references(tree(purpose.reach))} if purpose else {None}
+        kinds = dict(purpose.each + purpose.some) if purpose else {}
+        if purpose and purpose.alone is not None:       # any one of the possible members will do, so look at the first
             here = {**{n: 0 for n, _ in purpose.some}, **each}
             alone = {(kinds[x], here[x]) for x in purpose.alone}
         reached, looked = e.within(alone, after=steps), set()
@@ -268,7 +312,8 @@ class Growth:
             looked |= aims
             further = set()
             for m, a in e.calls:
-                if not m.by or not aims & {reference(tree(t))[0] for t, _ in m.sets}:
+                if not m.counted or not (m.name == aim if aims == {None} else
+                                         aims & {reference(tree(t))[0] for t, _ in m.sets}):
                     continue
                 if alone is not None and not {(m.kinds[p], a[p]) for p in m.by} <= alone:
                     continue
@@ -295,14 +340,9 @@ class Growth:
                 system, edits = e.apply(system), edits + (e,)
         except Unfit:
             return None
-        added = tuple(x for x in system.sizes if x[0] in system.made)
-        for i, (sizes, steps, dead) in enumerate(self.failures):
-            if not passes(system, steps):
-                continue
-            if Engine(replace(system, sizes=sizes + added)).replay(steps, dead):      # it breaks in a way already seen
-                self.failures.insert(0, self.failures.pop(i))      # what catches one candidate often catches the next
-                return None
         new = Design(system, edits)
+        if problem.kind == "limit" and self._fails(new, picture.engine.system, problem.what):
+            return None                     # it leaves the failure it was meant to stop
         try:
             lost = {x[0] for x in self._lost(new)}
         except TooLarge:
@@ -311,6 +351,10 @@ class Growth:
             return None                     # it does not bring this purpose back, or it pays for it with another one
         return new
 
+    def tie(self, n):
+        """Which of two equally good steps comes first: the older one, or for a seeded search a drawn one."""
+        return self.rng.random() if self.rng else n
+
     def key(self, design):
         return frozenset(design.edits)
 
@@ -318,10 +362,17 @@ class Growth:
         """How far this still looks from the end."""
         if isinstance(picture.broken, str):
             return 1000
-        return LOST * len(picture.lost)
+        shut = picture.broken and picture.broken.dead and not picture.broken.steps      # out of reach from the start
+        return self.weight * (len(picture.lost) + bool(shut))
 
     def distance(self, picture):
         return 3 * bool(picture.broken) + len(picture.lost)
+
+
+def engine_params(system, move, a):
+    """The members of a step as this design's own version of the move names them."""
+    a = dict(a)
+    return [(p, a.get(p, 0)) for p, _ in system.move(move).params]
 
 
 def _step(says, cost, edits):
@@ -345,7 +396,8 @@ def atoms(system, move, store):
         if store.value == BOOL:
             yield from (ref, f"not {ref}")
         elif store.sort == NUMBER:
-            yield from (f"{ref} > 0", f"{ref} == 0", f"{ref} < {top(store.value)}", f"{ref} == {top(store.value)}")
+            for n in range(1, top(store.value) + 1):
+                yield from (f"{ref} < {n}", f"{ref} >= {n}")
         else:
             yield from (f"{ref} == None", f"{ref} != None")
             for p, k in move.params:
@@ -379,15 +431,17 @@ def concepts(system, move):
             away = [k for k in index if k not in here]           # at most one stranger, and it is the keeper
             if len(away) > 1 or away and size == 1 and away[0] == fresh:
                 continue
-            holders = [index.index(away[0])] if away else [FIXED] + [i for i, k in enumerate(index) if k in actors]
+            holders = [index.index(away[0])] if away else [FIXED, *range(size)]
             for held in holders:
                 for value in [BOOL] + [k for k in here if k not in index] + amounts:
-                    starts = [f"at:{i}" for i in range(size)] + ["all", "empty"] if value == BOOL else [0, top(value)] if value in amounts \
+                    asked = () if away or held == FIXED or index[held] in actors else next(
+                        (Edit("act", move.name, p, k),) for p, k in move.params if k == index[held])
+                    starts = [f"at:{i}" for i in range(size)] + ["all", "empty"] if value == BOOL else list(range(top(value) + 1)) if value in amounts \
                         else ["first", "empty"]
                     for start in starts:
                         if held == FIXED and start in ("all", "empty"):
                             continue               # the same for everyone and for good: it tells nobody anything
-                        edits = (Edit("store", item=Store(name, index, value, held, start)),)
+                        edits = (Edit("store", item=Store(name, index, value, held, start)),) + asked
                         if away:
                             edits += (Edit("join", move.name, joiner(move), away[0]),)
                         if fresh in index:
@@ -407,7 +461,7 @@ def wanted(formula):
         yield (*reference(node), "True")
     elif isinstance(node, ast.UnaryOp) and isinstance(node.operand, ast.Subscript):
         yield (*reference(node.operand), "False")
-    elif isinstance(node, ast.Compare) and isinstance(node.ops[0], (ast.Lt, ast.Gt)) and isinstance(node.left, ast.Subscript):
+    elif isinstance(node, ast.Compare) and isinstance(node.ops[0], (ast.Lt, ast.GtE, ast.Gt)) and isinstance(node.left, ast.Subscript):
         yield (*reference(node.left), " - 1" if isinstance(node.ops[0], ast.Lt) else " + 1")
     elif isinstance(node, ast.Compare) and isinstance(node.left, ast.Subscript) and isinstance(node.ops[0], ast.Eq):
         yield (*reference(node.left), ast.unparse(node.comparators[0]))
@@ -424,6 +478,21 @@ def trim(design, control):
     return Design(build(start, edits), tuple(edits))
 
 
+def careful(system):
+    """The system with what it could already do written down as purposes, so that a repair does not quietly take it away:
+    every move someone can make stays of use, and what could always still happen goes on being so."""
+    free = replace(system, limits=())
+    e = Engine(free)
+    used = {e.calls[i][0].name for s in e.within() for i, _ in e.after(s)}
+    purposes = []
+    for p in system.purposes:
+        lasting = replace(p, always=True)
+        if p.always or p.alone is None and Engine(replace(free, purposes=(lasting,))).breach() is None:
+            p = lasting
+        purposes.append(p)
+    return replace(system, purposes=tuple(purposes), keep=tuple(m.name for m in system.moves if m.by and m.name in used))
+
+
 def wider(system):
     """The same system with one more member of each kind in turn."""
     return [tuple((k, n + (k == more)) for k, n in system.sizes) for more, _ in system.sizes
@@ -438,8 +507,9 @@ def bare(design):
             needs = {e.what for e in design.edits if e.do == "need" and e.move == m.name}
             sets = {e.what for e in design.edits if e.do == "set" and e.move == m.name}
             joined = {e.what for e in design.edits if e.do == "join" and e.move == m.name}
+            asked = {e.what for e in design.edits if e.do == "act" and e.move == m.name}
             moves.append(replace(m, params=tuple(p for p in m.params if p[0] not in joined),
-                                 by=tuple(p for p in m.by if p not in joined), needs=tuple(f for f in m.needs if f not in needs),
+                                 by=tuple(p for p in m.by if p not in joined | asked), needs=tuple(f for f in m.needs if f not in needs),
                                  sets=tuple(x for x in m.sets if x[0] not in sets)))
     return replace(design.system, moves=tuple(moves), made=(),
                    sizes=tuple(x for x in design.system.sizes if x[0] not in made),
