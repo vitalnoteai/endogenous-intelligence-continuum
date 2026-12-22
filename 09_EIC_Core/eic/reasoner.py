@@ -10,6 +10,10 @@
 Odds are for what is wrong now, so a loss already repaired counts as "none". What is dropped as
 unimportant keeps its odds under "unknown cause": odds never vanish and still add to 1.
 
+A cause never met in practice is still held to a kind of failure of the one mechanism BCSO describes: its store is being
+lost, its load has grown, or what does the work is giving out. So "I have not seen this before" comes with what is
+failing, which is enough to support it by, and tells the Inventor where a tool is missing.
+
 Input faults: no models, or none with usable odds: revise with no rivals. Signals that cannot be trusted
 (problem.present is None, and not for a "slight" gap): never commit. A test whose accuracy practice has not shown leaves the odds alone.
 """
@@ -18,7 +22,7 @@ import math
 from . import reserve  # noqa: F401  puts the repository's translator on the path
 from translator.logic import TRUE, evaluate
 
-from .compiler import UNKNOWN
+from .compiler import STRANGE, UNKNOWN
 from .contracts import Answer, Hypothesis
 
 CANNOT_BE = "links_gone | contradicted"
@@ -151,7 +155,7 @@ def _hypothesis(model, odds, tests, brief):
     """`predicts` holds what each test would report: {move: {item: {report: chance}}}."""
     return Hypothesis(model.cause, model.repair, odds[model.cause],
                       {move: says[model.cause] for move, says in tests.items()},
-                      _doubt_test(model.cause, odds, tests, brief))
+                      _doubt_test(model.cause, odds, tests, brief), getattr(model, "mechanism", None))
 
 
 def _needed(lead, odds, harm, brief, left, settings):
@@ -170,7 +174,7 @@ def _needed(lead, odds, harm, brief, left, settings):
 
 def _state(rivals, models, odds, harm, tests, brief, problem, left, settings):
     lead = next(m for m in models if m.cause == rivals[0].cause)
-    if lead.cause == UNKNOWN:
+    if lead.cause == UNKNOWN or lead.cause in STRANGE:      # what is failing may be known, but no cause that explains it is
         return "revise"
     if (problem.present is not None or problem.surprise == "slight") and odds[lead.cause] >= _needed(lead, odds, harm, brief, left, settings):
         return "commit"

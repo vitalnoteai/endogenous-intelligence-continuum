@@ -140,7 +140,7 @@ def test_causes_come_from_moves_and_practice_and_equal_fits_stay_rivals():
     e = case("unit-rivals", cause="alpha")
     models = compiled(e, 40)
     causes = {m.cause: m for m in models}
-    assert {NONE, UNKNOWN, "strain", "support", *CAUSES} == set(causes)
+    assert {NONE, UNKNOWN, "strain", "support", *CAUSES, *compiler.STRANGE} == set(causes)
     assert math.isclose(sum(m.odds for m in models), 1, abs_tol=1e-9)
     assert causes["beta"].repair == dict(move="mend", arguments=dict(site="beta"))
     assert causes["strain"].repair is None and causes[NONE].repair is None

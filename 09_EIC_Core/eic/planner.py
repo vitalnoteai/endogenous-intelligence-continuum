@@ -65,6 +65,11 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
     options = [m for m in game.moves if m[0] != "act" or acts_ok]
     if quiet:                       # nothing looks wrong, so the only question is whether a course already begun has a next step
         return _on_course(game, courses, _key(WAITING_MOVE), None) or _hold("Nothing is wrong beyond normal noise. The course goes on as planned.")
+    if courses:
+        plans = courses(game)
+        courses, game.courses = lambda _: plans, plans if plans.whole else None
+        options = [m for m in options if m[0] != "act" or m[1] not in plans.staged and plans.again(_key(m), readings)
+                   and plans.grounds(_key(m)) == dict(P007=reserve.TRUE, P018=reserve.TRUE)]
     scores = {m: s for m in map(_key, options) if game.helps(m) and (s := game.score(m, game.view)) is not None}
     if not shown and problem.surprise == "slight" and any(m[0] == "test" and s.bits >= INFORMS for m, s in scores.items()):
         # Waiting looks cheap because it counts on acting next, and no act is open yet. Only a look brings one nearer.
@@ -94,13 +99,14 @@ def choose(answers, models, brief, stake, problem, readings, settings, courses=N
 def _on_course(game, courses, pick, plan):
     """The Planner's move as part of the whole course each diagnosis calls for, or the step of a course that should come first."""
     courses = courses(game)
-    lead = game._ticks(pick) if pick[0] != "act" else 0
+    lead = game._ticks(pick) if pick[0] != "act" else pick
     step = courses.advance(lead) if pick[0] != "act" or pick in game.cures else None
     if step:
         move, loss, plain = step
         plan = game.plan(("act", move, ()), None, f"{move}: the next step of the course. Expected loss {loss:.3g}, {plain:.3g} if it is left for later.")
         lead = game._ticks(("act", move, ()))
-    return replace(plan, course=courses.pathways(lead, step and step[0])) if plan else None
+    grounds = courses.grounds(("act", plan.move, tuple(sorted(plan.arguments.items())))) if plan and plan.kind == "act" else {}
+    return replace(plan, course=courses.pathways(lead, step and step[0]), grounds=grounds) if plan else None
 
 
 def push(wanted, answers, models, brief, stake, readings, settings):
@@ -165,14 +171,14 @@ class _Game:
         self.brief, self.stake, self.readings, self.left, self.settings = brief, stake, readings, left, settings
         self.now = readings[-1].tick if readings else 0
         self.step = brief.get("tick_seconds")
-        self._full, self._after, self._late = {}, {}, {}
+        self._full, self._after, self._late, self.courses = {}, {}, {}, None
         self._read(own, other, models)
         self.moves = self._allowed()
         allowed = {m for m in map(_key, self.moves) if m[0] == "act"}
         self.cures = [c if (c := _cure(r)) in allowed else None for r in self.rivals]     # one per rival
         self.repairs = list(dict.fromkeys(c for c in self.cures if c))
         stake = self._at_stake()
-        self.small = TIE * stake + 1e-9
+        self.small, self.stake_size = TIE * stake + 1e-9, stake
         said = brief.get("stated", {}).get("harm", {}).get("price")        # cost of one tick of total loss, which is 100 of harm
         self.price = 100 / said if said else WORTH * stake / max([self.cost(m) for m in map(_key, self.moves)] + [1e-9])
         self._size, self._noise = max(8, round(SAMPLES * settings.effort)), {}
@@ -291,6 +297,9 @@ class _Game:
     def _row(self, i, m, f):
         k, spent = self._ticks(m), self.price * self.cost(m)
         head, alone, cure = sum(f.harm[:k]) + spent, sum(f.harm) + spent, self.cures[i]
+        if self.courses:
+            alone, late = self.courses.row(i, m, spent)
+            return head, alone, late, alone
         left = self.left - k
         if cure is None or cure == m or left < 1:
             return head, alone, None, (self._relieved(i, m, f, head, alone) if cure == m and left > 0 else alone)
@@ -421,6 +430,9 @@ class _Game:
     # --- weigh ----------------------------------------------------------------------
     def floor(self, weights):
         """Expected loss if the true rival were known now."""
+        if self.courses:
+            return float(weights @ np.min([[r[1] for r in rows] for m in map(_key, self.moves) if m[0] == "wait" or m in self.repairs
+                                           if (rows := self._table(m))], axis=0))
         alone = [[sum(f.harm) + self.price * self.cost(m) for f in self.full(m)] for m in map(_key, self.moves)
                  if m[0] != "test" and None not in self.full(m)]
         return float(weights @ np.min(alone, axis=0)) if alone else 0.0

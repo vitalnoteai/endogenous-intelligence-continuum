@@ -27,7 +27,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import math
 
-from . import act, compiler, grounder, pathway, planner, problem_finder, reasoner
+from . import act, compiler, grounder, pathway, picture, planner, problem_finder, reasoner
 from .contracts import Reading, Settings, falls, pack
 from . import instruments
 from .regulator import Regulator
@@ -69,7 +69,7 @@ class Controller:
         self.needs, self._asked, self._told = {}, set(), None
         self._lead, self._turns, self._unsure = None, 0, 0
         self._pending, self._llm = [], None
-        self._seen = False
+        self._seen, self._thought = False, ()
         self._reserve, self._trend, self._doubt, self._errors, self._tries = None, None, None, [], 0
 
     def drill(self):
@@ -226,10 +226,14 @@ class Controller:
         self._note_reserve(grounding)
         models = self._part(tick, "compiler", compiler.compile_models, self.ontology, brief, grounding, readings,
                             self.practice, settings)
+        self._forget(models)
         if self.tools:
             models = self._part(tick, "instruments", instruments.weigh, self.tools, models, grounding, readings)
         if self.pathways:
-            self._part(tick, "picture", pathway.picture, models, grounding, readings)
+            seen = self._part(tick, "picture", picture.paint, models, grounding, readings)
+            again = problem_finder.reread(problem, seen, brief, stake, readings)
+            if again is not problem:
+                problem = self._part(tick, "problem_finder", lambda *_: again, problem, seen)
         answer = self._part(tick, "reasoner", reasoner.reason, self.ontology, models, brief, problem, stake,
                             readings, settings)
         self._note_doubt(answer)
@@ -240,7 +244,9 @@ class Controller:
         answers = tuple(a for a in (answer, self._llm) if a)
         courses = (lambda game: pathway.Courses(game, self.ontology, free=self.pathways == "free"),) if self.pathways else ()
         plan = self._part(tick, "planner", planner.choose, answers, models, brief, stake, problem, readings, settings, *courses)
-        if plan.kind == "wait" and not plan.needs_person and grounding.push and problem.present:
+        known = compiler.learned(self.ontology, brief, self.practice)
+        staged = {*known.undoes, *known.undoes.values(), *known.secures}       # a step of a course is no way to try out a role
+        if plan.kind == "wait" and not plan.needs_person and grounding.push and problem.present and grounding.push["move"] not in staged:
             push = self._part(tick, "planner", planner.push, grounding.push, answers, models, brief, stake, readings, settings)
             plan = push or plan
         return plan
@@ -251,6 +257,13 @@ class Controller:
             output = self.swap(name, tick, output)
         self._record(tick, name, inputs, output)
         return output
+
+    def _forget(self, models):
+        """What models worked out for one thought is not kept for the next: a whole case of it would fill the memory."""
+        for model in self._thought:
+            if getattr(model, "_case", None) is not None:
+                model._case.futures.clear()
+        self._thought = models
 
     def _record(self, tick, part, inputs, output):
         self.steps.append(Step(tick, part, inputs, output))
@@ -300,6 +313,8 @@ class Controller:
             self.needs.setdefault("stuck", {}).setdefault(problem.stuck, tick)
         if answer.state == "revise":
             self.needs.setdefault("revise", tick)
+            if said := next((h.mechanism for h in answer.rivals if h.mechanism), None):
+                self.needs.setdefault("mechanism", {}).setdefault(said, tick)
 
     def _note_reserve(self, grounding):
         reserve, capacity = grounding.hidden.get(RESERVE), grounding.hidden.get(CAPACITY)

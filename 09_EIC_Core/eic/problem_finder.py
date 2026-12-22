@@ -15,6 +15,10 @@ stayed), "spread" (noisier, same average), "slight" (too small to tell from nois
 There are two alarm levels because a wrong look costs far less than a wrong repair. Past the lower one `present` is
 None with surprise "slight": worth a test, and an act only once the Reasoner commits to a cause.
 
+Output in range is not health (BCSO A08). `reread` looks again once the clinical picture is drawn: a slight gap in which the
+whole system is shown to be compensating, or losing ground, is something wrong, though no signal alone says so. That kind
+is called "compensated". A picture that is unsure changes nothing.
+
 Input faults: missing, stale, not a number or contradicted readings are never filled in. The signal is
 named in `untrusted`. If too few signals are left, or the case is too short, `present` is None.
 """
@@ -25,6 +29,7 @@ from scipy.special import chdtri
 
 from . import permissions
 from .contracts import Problem, Reading
+from .picture import COMPENSATED, DECOMPENSATED, NAMES, STRAINED
 
 BASE = 5               # readings that define a signal's normal; the earliest faults start soon after
 WINDOWS = (2, 4, 8)    # ticks averaged: short sees a jump soon, long sees a small lasting shift
@@ -234,3 +239,15 @@ def find(brief, stake, readings, practice, settings):
     return Problem(True, kind, stuck, since, size, untrusted,
                    "; ".join(filter(None, (f"{stake.words} may be at risk: {moves}", reason, marked))))
 
+
+def reread(problem, picture, brief, stake, readings):
+    """The Problem once the picture is known. Only a slight gap is open to it: no picture is drawn where nothing was seen."""
+    if problem.present is not None or problem.surprise != "slight" or problem.stuck == "impossible" or picture is None:
+        return problem
+    shown = [s for s in (DECOMPENSATED, STRAINED, COMPENSATED) if picture.said.get(s) == "true"]
+    if not shown:
+        return problem
+    since = picture.since[shown[0]]
+    stuck, reason = _stuck(brief, stake, readings, since)
+    return Problem(True, "compensated", stuck, since, problem.gap, problem.untrusted,
+                   f"{stake.words} may be at risk: no signal alone shows it, but the whole system is {NAMES[shown[0]]}; {reason}")

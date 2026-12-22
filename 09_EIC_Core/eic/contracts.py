@@ -75,12 +75,23 @@ class Forecast:                    # from 3, used by 4, 6, 7
 
 
 @dataclass(frozen=True)
+class Course:                      # from 3: what a model says happens under one set of moves, now first
+    parts: dict                    # class id -> [draw, tick], in units of rest
+    ill: object                    # [draw, tick]: the loss or load is at work
+    whole: object                  # [draw, tick]: reach of effort left, as a share of what it was before support wore it
+    supported: object              # [draw, tick]: support is on
+    gives_way: object              # [draw]: this repair is due to fail within the case
+
+
+@dataclass(frozen=True)
 class Picture:                     # 3 -> 4, 6: the whole system as the proof shows it, before anyone says what is wrong
     tick: int
     parts: dict                    # class id -> (low, middle, high) now, in units of rest
     ahead: dict                    # class id -> (low, middle, high) if nothing more is done, `within` ticks on
     within: int
-    states: dict                   # class id of a state (stabilized, recovered, deteriorating) -> chance that it holds now
+    states: dict                   # UBSRL rule or BCSO state -> chance that it is shown true now
+    said: dict                     # the same -> "true", "false" or "unknown"
+    since: dict                    # each state said true -> tick from which it has been
     proof: dict                    # signal -> (role, how sure, noise as a share of its resting size)
     unknown: tuple                 # signals and class ids nothing can be said about
 
@@ -123,6 +134,7 @@ class Hypothesis:                  # 4 or 5
     odds: float
     predicts: dict = field(default_factory=dict)
     test: dict | None = None       # a move that could prove it wrong
+    mechanism: str | None = None   # what is failing in the system, in words, whether or not the cause has been met before
 
 
 @dataclass(frozen=True)
@@ -142,6 +154,7 @@ class Plan:                        # 6 -> 7
     needs_person: bool
     prediction: dict               # {"cause", "horizon", "signals": {name: (low, high)}, "result"}
     course: tuple = ()             # the Pathway of each rival diagnosis this move belongs to, likeliest first
+    grounds: dict = field(default_factory=dict)    # UBSRL rule -> "true", "false" or "unknown": P007 permitted now, P018 warranted
 
 
 @dataclass(frozen=True)
@@ -152,6 +165,7 @@ class Outcome:                     # 7 -> 9, 10
     untreated: dict | None         # what was expected without the move
     actual: dict | None
     matched: bool | None
+    review: dict = field(default_factory=dict)     # UBSRL P017, must the diagnosis be looked at again? {"P017": word, "because": facts shown true}
 
 
 @dataclass(frozen=True)

@@ -5,21 +5,27 @@
 
 begin() does the first three steps, recheck() the rest, once per reading. Refused, not
 started, not finished when due, or finished without effect on record: EIC stops and enters
-the safe state (action.safe). A signal missing at the check stays unknown.
+the safe state (action.safe).
+Every outcome is put to UBSRL P017: no response, a response the other way, a move that did not happen or a result nobody
+expected calls for the diagnosis to be looked at again, and the same repair is then not made again on the old proof.
+ A signal missing at the check stays unknown.
 """
 from dataclasses import dataclass, field
 import hashlib
 import json
 import math
 
-from . import permissions
+from . import permissions, reserve  # noqa: F401  reserve puts the repository's translator on the path
 from .contracts import Outcome, Plan, falls, pack
 from .safe_state import SafeState
+from translator.logic import evaluate
 
 RANGE_Z = 1.645          # a forecast's (low, high) is read as its central 90% range
 MISS = 0.10              # so this share of true predictions falls outside by chance
 CHANCE = 0.05            # misses rarer than this under a true prediction count against it
+AGAINST = -1.645         # mean shift, in units of its error, past which the signals went the other way from what was foretold
 FACTOR = math.log(3)     # odds of 3 to 1, the usual least that counts as evidence for one account over another
+REOPENS = "nonresponse | adverse_response | paradoxical_response | outside_window | implementation_failure | material_evidence"      # UBSRL P017
 
 
 @dataclass
@@ -101,7 +107,7 @@ def recheck(action, port):
             words = {False: "did not happen", None: "is overdue, and whether it happened is unknown"}[happened]
             action.note("not confirmed", now, words)
             action.safe.stop(f"{plan['move']} {words}", stake=action.stake, readings=port.readings, plan=action.plan)
-            return _close(action, happened, None, None, None)
+            return _close(action, happened, None, None, None, dict(implementation_failure=True, outside_window=happened is None))
     said = plan["prediction"]
     due = action.asked + (said.get("horizon") or 0)
     if now < due:
@@ -120,11 +126,29 @@ def recheck(action, port):
         matched = None if mixed else _matched(expected, untreated, actual, acted=plan["kind"] == "act")
     action.note("compared", now, json.dumps(matched))
     return _close(action, True, untreated or None, dict(tick=seen.tick if seen else now, signals=dict(actual),
-                                                      effect=effect, result=result), matched)
+                                                      effect=effect, result=result), matched,
+                  _response(plan["kind"], expected, untreated, actual, matched))
 
 
-def _close(action, happened, untreated, actual, matched):
-    action.outcome = Outcome(action.plan, action.seal, happened, untreated, actual, matched)
+def _response(kind, expected, untreated, actual, matched):
+    """What UBSRL asks before a diagnosis is kept. A fact that was not measured is left out, and so stays unknown."""
+    facts = dict(implementation_failure=False, outside_window=False)
+    if kind == "wait" or matched is None:
+        return facts
+    if kind == "test":
+        return facts | dict(material_evidence=not matched)
+    # Which way did the signals go, compared with leaving things alone? +1: just as foretold. Below 0: the other way.
+    pushes = [(actual[k] - _middle(untreated[k])) * math.copysign(1, _middle(expected[k]) - _middle(untreated[k]))
+              * 2 * RANGE_Z / max(untreated[k][1] - untreated[k][0], 1e-12)
+              for k in untreated if k in expected and actual.get(k) is not None and _middle(expected[k]) != _middle(untreated[k])]
+    against = bool(pushes) and sum(pushes) / math.sqrt(len(pushes)) < AGAINST
+    return facts | dict(nonresponse=not matched and not against, paradoxical_response=not matched and against, adverse_response=against,
+                        material_evidence=False)
+
+
+def _close(action, happened, untreated, actual, matched, facts):
+    review = dict(P017=evaluate(REOPENS, facts), because=sorted(k for k, v in facts.items() if v))
+    action.outcome = Outcome(action.plan, action.seal, happened, untreated, actual, matched, review)
     return action.outcome
 
 
