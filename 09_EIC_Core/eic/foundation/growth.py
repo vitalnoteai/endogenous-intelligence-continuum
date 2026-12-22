@@ -79,7 +79,7 @@ class Edit:
             s = self.item
             who = "agreed in advance" if s.held == FIXED else f"held by each {s.index[s.held]}"
             kind = "yes or no" if s.value == BOOL else s.value if s.sort == NUMBER else f"a {s.value}"
-            return f"record {s.name} for every {' and '.join(s.index)}: {kind}, {who}, starts {s.start}"
+            return f"record {s.name} for every {' and '.join(s.index)}: {kind}, {who}, starts {s.start}" + (", a clock that runs " + s.runs if s.runs else "")
         if self.do == "move":
             return f"new move {self.item.name} by {' and '.join(self.item.by)}: " + \
                 "; ".join(f"{a} becomes {b}" for a, b in self.item.sets)
@@ -439,7 +439,7 @@ def sort_of(e):
     if e.do == "store":
         s = e.item
         start = str(s.start).split(":")[0] if not isinstance(s.start, int) else "n"
-        return f"store {s.sort if s.sort in (BOOL, NUMBER) else 'member'} {s.held if isinstance(s.held, str) else 'held'} {start} {len(s.index)}"
+        return f"store {s.sort if s.sort in (BOOL, NUMBER) else 'member'} {s.held if isinstance(s.held, str) else 'held'} {start} {len(s.index)}" + (" runs " + s.runs if s.runs else "")
     if e.do == "move":
         return f"move {len(e.item.by)} " + ";".join(bare_words(b) for _, b in e.item.sets)
     return e.do + (" " + bare_words(e.what if e.do == "need" else e.to) if e.do in ("need", "set") else "")
@@ -527,6 +527,7 @@ def concepts(system, move):
     """
     here = list(dict.fromkeys(k for _, k in move.params))
     amounts = sorted({s.value for s in system.stores if s.sort == NUMBER})       # counting is of use where things are counted
+    clocks = sorted({(s.value, runs) for s in system.stores if s.runs for runs in ("up", "down")})       # and timing where time counts
     actors = {move.kinds[p] for p in move.by}
     name = f"mark{sum(x.startswith('mark') for x in system.made) + 1}"
     fresh = f"kind{sum(x.startswith('kind') for x in system.made) + 1}"
@@ -539,15 +540,15 @@ def concepts(system, move):
                 continue
             holders = [index.index(away[0])] if away else [FIXED, *range(size)]
             for held in holders:
-                for value in [BOOL] + [k for k in here if k not in index] + amounts:
+                for value, runs in [(v, "") for v in [BOOL] + [k for k in here if k not in index] + amounts] + clocks * (held != FIXED):
                     asked = () if away or held == FIXED or index[held] in actors else next(
                         (Edit("act", move.name, p, k),) for p, k in move.params if k == index[held])
-                    starts = [f"at:{i}" for i in range(size)] + ["all", "empty"] if value == BOOL else list(range(top(value) + 1)) if value in amounts \
+                    starts = [f"at:{i}" for i in range(size)] + ["all", "empty"] if value == BOOL else [0, top(value)] if runs else list(range(top(value) + 1)) if value in amounts \
                         else ["first", "empty"]
                     for start in starts:
                         if held == FIXED and start in ("all", "empty"):
                             continue               # the same for everyone and for good: it tells nobody anything
-                        edits = (Edit("store", item=Store(name, index, value, held, start)),) + asked
+                        edits = (Edit("store", item=Store(name, index, value, held, start, runs)),) + asked
                         if away:
                             edits += (Edit("join", move.name, joiner(move), away[0]),)
                         if fresh in index:

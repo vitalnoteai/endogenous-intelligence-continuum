@@ -10,6 +10,7 @@ from .systems import FIXED, NOBODY, NUMBER, SIGNS, members, reference, top, tree
 MOST = 60000          # situations looked at before the answer is "unknown"
 
 
+STILL = "time goes on"                 # broken when things done at once could follow each other for ever
 MAKE = "still being able to "          # what is lost when a move can never be made again
 
 
@@ -45,9 +46,11 @@ def layout(stores, sizes):
 
 
 @lru_cache(maxsize=20000)
-def compiled(move, stores, sizes):
+def compiled(move, stores, sizes, urgent=()):
     """The ways to make one move, and a function that adds what follows from a situation to a list."""
     slot = layout(stores, sizes)
+    if move.ticks:
+        return [{}], _ticks(stores, slot, sizes, urgent)
     calls = [a for a in members(sizes, move.params) if apart(move, a)]
     body = ["def after(s, out, first):"]
     for i, a in enumerate(calls):
@@ -59,6 +62,22 @@ def compiled(move, stores, sizes):
     space = {}
     exec("\n".join(body) + "\n pass", space)      # built here from checked formulas, never taken from outside
     return calls, space["after"]
+
+
+def _ticks(stores, slot, sizes, urgent):
+    """Every clock moves on by one, together, unless something that is done at once is open."""
+    waits = []
+    for m in urgent:
+        for a in members(sizes, m.params):
+            if apart(m, a):
+                waits.append("(" + (" and ".join([*(source(tree(f), a, slot) for f in m.needs), *ranges(m, a, stores, slot)]) or "True") + ")")
+    clocks = {s.name: (s.runs, top(s.value)) for s in stores if s.runs}
+    new = "".join(f"({k},{f'min(s[{k}]+1,{clocks[name][1]})' if clocks[name][0] == 'up' else f'max(s[{k}]-1,0)'}),"
+                  for (name, _), k in slot.items() if name in clocks)
+    space = {}
+    exec(f"def after(s, out, first):\n if not ({' or '.join(waits) or 'False'}):\n  t=list(s)\n  for k,v in ({new}): t[k]=v\n"
+         "  t=tuple(t)\n  if t!=s: out.append((first,t))", space)
+    return space["after"]
 
 
 @lru_cache(maxsize=4096)
@@ -157,6 +176,8 @@ def passes(system, steps):
         m = moves.get(name)
         if m is None:
             return False
+        if m.ticks:
+            return True                                  # every clock moves: leave it to the engine
         a = {p: v for p, v in a if p in m.kinds}
         for p, k in m.params:
             if k in system.made:
@@ -186,7 +207,7 @@ class Engine:
         self.start = tuple(named[name].begins(where) for name, where in self.slot)
         self.calls, self.parts = [], []
         for m in system.moves:
-            calls, after = compiled(m, *shape)
+            calls, after = compiled(m, *shape, system.urgent if m.ticks else ())
             self.parts.append((after, len(self.calls)))
             self.calls += [(m, a) for a in calls]
         self.gone = None                  # the lost purposes, once someone has asked
@@ -225,6 +246,9 @@ class Engine:
             if len(came) > most:
                 raise TooLarge(self.system.name)
         self.reached = came
+        still = self._still(came)
+        if still is not None:
+            return Broken(STILL, (), self.way(came, still))
         for p in lasting:
             for a in members(self.system.sizes, p.each):
                 good = self.good(p, a)
@@ -239,6 +263,27 @@ class Engine:
                 if stuck is not None:
                     return Broken(p.name, tuple(a.items()), self.way(came, stuck), True)
         return None
+
+    def _still(self, came):
+        """A situation from which what is done at once can go round for ever, so that time never passes; or None.
+
+        Without this a design could keep every deadline by never letting the clock move.
+        """
+        urgent = {m.name for m in self.system.urgent} if any(m.ticks for m in self.system.moves) else ()
+        if not urgent:
+            return None
+        there = {s: [t for i, t in self.after(s) if self.calls[i][0].name in urgent] for s in came}
+        before, open_ = {}, {s: len(t) for s, t in there.items()}
+        for s, ts in there.items():
+            for t in ts:
+                before.setdefault(t, []).append(s)
+        line = [s for s, n in open_.items() if not n]
+        for t in line:                                    # take away what leads nowhere further, until only circles are left
+            for s in before.get(t, ()):
+                open_[s] -= 1
+                if not open_[s]:
+                    line.append(s)
+        return next((s for s in came if open_[s]), None) if len(line) < len(came) else None
 
     def good(self, p, a):
         tests = [self.test(p.reach, {**a, **b}) for b in members(self.system.sizes, p.some)]

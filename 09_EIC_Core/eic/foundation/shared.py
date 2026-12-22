@@ -79,7 +79,7 @@ def generalise(system, edits):
         return k if k == BOOL or top(k) is not None else added[k] if k in added else kinds.setdefault(k, f"K{len(kinds) + 1}")
 
     def shape(s):
-        return dict(index=[kind(k) for k in s.index], held=s.held, value=kind(s.value))
+        return dict(index=[kind(k) for k in s.index], held=s.held, value=kind(s.value), **({"runs": s.runs} if s.runs else {}))
 
     grown, out = system, []
     new_moves = {e.item.name for e in edits if e.do == "move"}
@@ -196,7 +196,7 @@ def _write(form, system, kinds, moves, stores):
         if e["do"] == "store":
             count["mark"] += 1
             made[e["role"]] = Store(f"mark{count['mark']}", tuple(kinds[k] for k in e["index"]), kinds.get(e["value"], e["value"]),
-                                    e["held"], e["start"])
+                                    e["held"], e["start"], e.get("runs", ""))
             out.append(Edit("store", item=made[e["role"]]))
             continue
         role = e["move"]

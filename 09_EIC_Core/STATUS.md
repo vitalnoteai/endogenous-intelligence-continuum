@@ -109,6 +109,17 @@ results, or too few cases differed. All but the two-switch system can only be ex
 changes how it gathers evidence. With only two of its three ways, the two-switch system was not solved in three
 runs out of three; with all three taking turns it was solved in all. The set of framings is the engineer's; the choice is EIC's.
 
+**Three sorts of gap.** Besides a move that does something else than described, EIC now notices a step that is refused although
+the description allows it, and an entry that changes while nobody acts. On four practice systems (a lamp that has to be on, a machine
+that stops after two lifts until it is vented, one that cools only by waiting, and a level that leaks) it found the rule within
+50 permitted steps, in one run each, and wrote it into a new design: a refusal as a condition, a leak as something that happens.
+
+**Time.** A description can have clocks, deadlines and steps that are done at once. Two checkers written separately agree on 4000 random
+small systems with clocks. Given a valve that breaks if opened before it is warm, where nobody can see how long it has been warming,
+EIC added a clock of its own, started it when the heater is switched on, and made opening wait for it. While this was built, the
+proof of impossibility wrongly called that problem impossible, because it did not allow for members keeping a clock. That is
+corrected and tested; no version sent out for unseen problems had clocks in it.
+
 **Origin.** Every operation a rule is made from was supplied. The combinations are EIC's, and are labelled "composed from
 operations the engineer supplied". It has not found an operation outside its vocabulary, and has not proposed a change of the objective.
 
@@ -158,11 +169,13 @@ on a problem EIC made from the first one, where it saved about a quarter of the 
 ## Limits
 
 - The foundation reads structured descriptions. Free wording needs the LLM partner, and no LLM call has been made.
-- Numbers are small whole ranges. Clocks, probabilities and continuous quantities are not in this form yet.
+- Numbers are small whole ranges, and time passes in whole units. Probabilities and continuous quantities are not in this form yet.
+- With steps that are done at once, no proof of impossibility is attempted. A live system is not timed yet: EIC knows that it waited, not how long.
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
 - "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof.
 - A finding is written into a description for any number of members, unless one member's past depends on another's moves.
-- A rule is made only for what a move does. EIC does not yet recognize other sorts of missing ability by itself.
+- EIC notices three sorts of missing ability by itself: foreseeing what a move does, whether it will be refused, and what changes while
+  nobody acts. All three are abilities to foresee. It does not yet notice a missing ability of another sort, such as a better way to search.
 - `EIC.operate` carries a finished design out one permitted step at a time and reads the result back. It has only run
   against simulated live systems written by the engineer. It trusts its readings: a sensor that is missing is handled, one
   that lies is not. A correction to a wrong description needs two matching observations and a simple effect.

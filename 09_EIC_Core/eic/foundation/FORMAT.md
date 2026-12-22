@@ -23,7 +23,10 @@ found no way. There is no field for a solution. Do not put hints in names: EIC i
 - `start` is `"empty"` (no member, false or 0), `"all"` (true), `"first"` (member 0), a number for a range, or `"at:1"`
   (true where index position 1 is member 0).
 
-**A move** has `name`, `params` (`{name: kind}`), `by`, `needs`, `sets`, and optionally `copies`, `open` and `sure`.
+- `runs`, for a range only, makes the entry a clock: `"up"` or `"down"`. All clocks move by one together each time a unit
+  of time passes, and stop at their end. A move may set a clock, and conditions may read it, like any number.
+
+**A move** has `name`, `params` (`{name: kind}`), `by`, `needs`, `sets`, and optionally `copies`, `open`, `sure` and `urgent`.
 
 - `by` lists the params that act together. An empty `by` is something that just happens. It can break a limit, but no
   purpose may rely on it unless the move says `sure: true` (time passing, a queue draining). Members of one kind who act
@@ -35,6 +38,10 @@ found no way. There is no field for a solution. Do not put hints in names: EIC i
 - A move that would take a number out of its range cannot be made.
 - `copies: [a, b]` replaces everything member `b` holds with what member `a` holds. `open: false` means EIC may not add
   conditions to the move.
+
+- `urgent: true` means the move is made as soon as it can be: time does not pass while it can still be made. A deadline can
+  only be kept by such moves. Moves that could follow each other at once for ever are reported as breaking "time goes on".
+- `prompt`, a list of kinds beside `exact`, says whose members do at once what a move added by EIC asks of them.
 
 **A limit** has `name`, `params` and `holds`, a condition for every way of filling the params.
 

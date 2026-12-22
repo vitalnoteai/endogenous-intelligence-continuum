@@ -15,6 +15,7 @@ Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everyt
 | `search.py` | One pool of open designs. Ways of judging compete for the effort; some never learn. Workers share what was tried and every failure found | 06, 07, 09, CC |
 | `mechanics.py` | What caused a failure, by changing facts singly and in pairs; what BCSO says goes with a constraint | 05, 07, 08 |
 | `procedure.py`, `skills.py` | Makes a procedure from cases, keeps it, and builds on it | 06, 07, EV |
+| `systems.py`, `explore.py`, `recheck.py`: clocks | Time passes in units for every clock at once, and waits for what is done at once | 04, 07, 11 |
 | `rivals.py` | Every simple explanation of a surprise at once, and the trial that tells most of them apart | 05, 08 |
 | `laws.py` | Rules for what a move does that the description cannot explain, with values nobody can see | 04 to 08 |
 | `mechanisms.py` | BCSO relations as ways a hidden value can change, each a forecast that can fail | 04, 07 |

@@ -27,19 +27,26 @@ def module(system, titles=None):
     for kind in kinds:
         held = [s for s in system.stores if isinstance(s.held, int) and s.index[s.held] == kind]
         out += [f"class {words(kind).title().replace('_', '')}Records:", f'    """What one {kind} keeps."""',
-                "    def __init__(self, me):", "        self.me = me"]
+                "    def __init__(self, me):", "        self.me = me"] + (["        self.now = 0"] if any(s.runs for s in held) else [])
         out += [f"        self.{s.name} = {{}}" for s in held]
         for s in held:
             rest = [f"k{i}" for i in range(len(s.index)) if i != s.held]
+            first = _start(s, ['self.me' if i == s.held else 'k%d' % i for i in range(len(s.index))])
+            if s.runs:
+                out += ["", f"    def get_{s.name}(self{''.join(', ' + r for r in rest)}):", *_clock(s, "".join(r + ", " for r in rest), first)]
+                continue
             out += ["", f"    def get_{s.name}(self{''.join(', ' + r for r in rest)}):",
                     f"        return self.{s.name}.get(({''.join(r + ', ' for r in rest)}), {_start(s, ['self.me' if i == s.held else 'k%d' % i for i in range(len(s.index))])})"]
         out += ["", ""]
     world = [s for s in system.stores if s.held == NOBODY]
     if world:
         out += ["class World:", '    """What no member sees. Every move that changes it is given it."""', "    def __init__(self):"]
-        out += [f"        self.{s.name} = {{}}" for s in world]
+        out += [f"        self.{s.name} = {{}}" for s in world] + (["        self.now = 0"] if any(s.runs for s in world) else [])
         for s in world:
             names = [f"k{i}" for i in range(len(s.index))]
+            if s.runs:
+                out += ["", f"    def get_{s.name}(self, {', '.join(names)}):", *_clock(s, ", ".join(names) + ", ", _start(s, names))]
+                continue
             out += ["", f"    def get_{s.name}(self, {', '.join(names)}):",
                     f"        return self.{s.name}.get(({', '.join(names)}, ), {_start(s, names)})"]
         out += ["", ""]
@@ -63,9 +70,21 @@ def module(system, titles=None):
             name, where = reference(tree(target))
             s = system.store(name)
             rest = "".join(_who(m, w) + ", " for j, w in enumerate(where) if j != s.held)
-            out.append(f"    {WORLD if s.held == NOBODY else where[s.held]}.{name}[({rest})] = v{i}")
+            keeper = WORLD if s.held == NOBODY else where[s.held]
+            out.append(f"    {keeper}.{name}[({rest})] = " + (f"(v{i}, {keeper}.now)" if s.runs else f"v{i}"))
         out += ["", ""]
+    if any(s.runs for s in system.stores):
+        out += [f"AT_ONCE = {[titles.get(m.name, words(m.name)) for m in system.urgent]!r}", "", "", "def time_passes(*keepers):",
+                '    """Call this once for each unit of time, with everyone\'s records' + (" and the World" if world else "")
+                + ', after carrying out whatever in AT_ONCE can be carried out."""',
+                "    for k in keepers:", "        if hasattr(k, 'now'):", "            k.now += 1", "", ""]
     return "\n".join(out).rstrip() + "\n"
+
+
+def _clock(s, key, first):
+    """A clock is kept as what it stood at and when that was."""
+    return [f"        v, at = self.{s.name}.get(({key}), ({first}, 0))",
+            f"        return " + (f"min(v + self.now - at, {top(s.value)})" if s.runs == "up" else "max(v - self.now + at, 0)")]
 
 
 def _start(s, holder):

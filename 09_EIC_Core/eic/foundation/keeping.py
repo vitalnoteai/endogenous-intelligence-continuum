@@ -211,7 +211,7 @@ def relative(system):
         return tuple((p, kinds[k]) for p, k in params)
 
     stores = tuple(Store(names[s.name], tuple(kinds[k] for k in reversed(s.index)), kinds.get(s.value, s.value),
-                         len(s.index) - 1 - s.held if isinstance(s.held, int) else s.held, turned(s)) for s in system.stores)
+                         len(s.index) - 1 - s.held if isinstance(s.held, int) else s.held, turned(s), s.runs) for s in system.stores)
     moves = tuple(replace(m, name=f"act{i}", params=pairs(m.params), needs=tuple(map(turn, m.needs)),
                           sets=tuple((turn(a), turn(b)) for a, b in m.sets)) for i, m in enumerate(system.moves))
     back = []

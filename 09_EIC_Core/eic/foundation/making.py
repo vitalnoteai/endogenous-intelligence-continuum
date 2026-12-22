@@ -144,6 +144,7 @@ class View:
         if self.s["held"] == "nobody": return getattr(self.people["world"], "get_" + self.s["name"])(*key)
         me = self.people[self.s["index"][self.s["held"]], key[self.s["held"]]]
         return getattr(me, "get_" + self.s["name"])(*[k for i, k in enumerate(key) if i != self.s["held"]])
+def called(m): return __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower()
 def fill(params): return {p: rng.randrange(kinds[k]) for p, k in params.items()}
 import itertools
 for _ in range(60):
@@ -153,13 +154,21 @@ for _ in range(60):
         if cls: people.update({(k, i): cls(i) for i in range(kinds[k])})
     if hasattr(made, "World"): people["world"] = made.World()
     view = {n: View(n, people) for n in stores}
-    for _ in range(40):
-        m = rng.choice([m for m in d["moves"] if m["by"]]); a = fill(m["params"])
+    def make(m, a):
+        global done, refused
         try:
-            getattr(made, __import__("re").sub(r"\\W+", "_", m["name"].strip()).strip("_").lower())(
+            getattr(made, called(m))(
                 *[people[k, a[p]] if p in m["by"] else a[p] for p, k in m["params"].items()],
-                *([people["world"]] if any(stores[t.split("[")[0]]["held"] == "nobody" for t in m["sets"]) else [])); done += 1
-        except made.Refused: refused += 1
+                *([people["world"]] if any(stores[t.split("[")[0]]["held"] == "nobody" for t in m["sets"]) else [])); done += 1; return True
+        except made.Refused: refused += 1; return False
+    acts = [m for m in d["moves"] if m["by"]]; timed = hasattr(made, "time_passes")
+    prompt = [m for m in acts if timed and called(m) in made.AT_ONCE]
+    for _ in range(40):
+        m = rng.choice(acts + [None] * timed * (1 + len(acts) // 2))
+        if m: make(m, fill(m["params"]))
+        else:
+            while any(make(m, dict(zip(m["params"], v))) for m in prompt for v in itertools.product(*(range(kinds[k]) for k in m["params"].values()))): pass
+            made.time_passes(*people.values())
         for x in d["limits"]:
             for v in itertools.product(*(range(kinds[k]) for k in x["params"].values())):
                 broken += not eval(x["holds"], {"__builtins__": {}}, {**view, **dict(zip(x["params"], v))})

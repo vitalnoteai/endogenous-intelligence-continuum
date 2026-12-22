@@ -59,6 +59,13 @@ def _next(system, sizes, state, only=None, happenings=True):
     for m in system.moves:
         if not m.by and not m.sure and not happenings:
             continue
+        if m.ticks:
+            busy = any(True for u in system.urgent for _ in _next(_only(system, u), sizes, state))
+            new = {k: v if not kinds[k[0]].runs else min(v + 1, top(kinds[k[0]].value)) if kinds[k[0]].runs == "up" else max(v - 1, 0)
+                   for k, v in state.items()}
+            if not busy and new != state:
+                yield new
+            continue
         of = dict(m.params)
         for a in _fill(m.params, sizes):
             who = [(of[p], a[p]) for p in m.by]
@@ -125,8 +132,27 @@ def _lasts(system, sizes, p):
     return True
 
 
+def _circles(system, sizes):
+    """Whether what is done at once could go on for ever without time passing: follow it from every situation and look for a return."""
+    urgent, clear = [_only(system, m) for m in system.urgent], set()
+
+    def follow(state, on):
+        key = tuple(state.values())
+        if key in on:
+            return True
+        if key in clear:
+            return False
+        found = any(follow(new, on | {key}) for one in urgent for new in _next(one, sizes, state))
+        clear.add(key)
+        return found
+    try:
+        return any(follow(s, frozenset()) for s in _walk(system, sizes))
+    except RecursionError:
+        raise OverflowError("too long a chain of things done at once for the second check") from None
+
+
 def _only(system, move):
-    return replace(system, moves=(move,), keep=())
+    return replace(system, moves=(move,), stores=tuple(replace(s, runs="") for s in system.stores), keep=())
 
 
 def recheck(system, sizes=None):
@@ -139,6 +165,8 @@ def recheck(system, sizes=None):
             for x in system.limits:
                 if not all(_value(_read(x.holds), a, state) for a in _fill(x.params, sizes)):
                     broken.add(x.name)
+        if any(m.ticks for m in system.moves) and _circles(system, sizes):
+            broken.add("time goes on")
         lost = set()
         for p in system.purposes:
             kinds = dict(p.each + p.some)

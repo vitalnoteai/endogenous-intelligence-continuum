@@ -31,6 +31,7 @@ class Store:
     value: str                    # a kind, which may also be empty; "bool"; or a range such as "0..5"
     held: object                  # position in `index` of the member that holds it, FIXED or NOBODY
     start: object = "empty"       # "empty", "all", "first" (member 0), a number, or "at:1" (true where index 1 is member 0)
+    runs: str = ""                # "up" or "down": a clock, which moves by one whenever time passes, until it is at its end
 
     @property
     def sort(self):
@@ -56,6 +57,8 @@ class Move:
     copies: tuple = ()            # (from, to): everything held by one member replaces what another holds
     open: bool = True             # may be given further needs
     sure: bool = False            # nobody makes it, and it can be counted on to come (time passing, water rising)
+    urgent: bool = False          # made as soon as it can be: time does not pass while it is open
+    ticks: bool = False           # time passing itself, for every clock at once
 
     @property
     def kinds(self):
@@ -84,6 +87,9 @@ class Purpose:
     always: bool = False          # from every situation that can arise, and not only from the start
 
 
+TICK = Move("time passes", (), (), open=False, sure=True, ticks=True)
+
+
 @dataclass(frozen=True)
 class System:
     name: str
@@ -95,8 +101,11 @@ class System:
     made: tuple = field(default=())      # names of stores, moves and kinds that EIC added
     exact: tuple = ()                    # kinds of which there are never more than this
     keep: tuple = ()                     # moves that must not become useless
+    prompt: tuple = ()                   # kinds that do at once what a move EIC adds asks of them
 
     def __post_init__(self):
+        if any(s.runs for s in self.stores) and TICK not in self.moves:
+            object.__setattr__(self, "moves", self.moves + (TICK,))
         check(self)
 
     def store(self, name):
@@ -110,6 +119,11 @@ class System:
             if m.name == name:
                 return m
         raise Unfit(f"no move called {name}")
+
+    @property
+    def urgent(self):
+        """The moves that time waits for."""
+        return tuple(m for m in self.moves if m.urgent or m.by and m.name in self.made and {m.kinds[p] for p in m.by} <= set(self.prompt))
 
     def sized(self, **sizes):
         return replace(self, sizes=tuple((k, sizes.get(k, n)) for k, n in self.sizes))
@@ -231,6 +245,10 @@ def check(system):
             raise Unfit(f"{s.name} cannot start that way")
         if s.held not in (FIXED, NOBODY) and not 0 <= s.held < len(s.index):
             raise Unfit(f"nobody holds {s.name}")
+        if s.runs and (s.runs not in ("up", "down") or s.sort != NUMBER or s.held == FIXED):
+            raise Unfit(f"{s.name} cannot be a clock")
+    if any(m.urgent and not m.by for m in system.moves) or not set(system.prompt) <= set(kinds):
+        raise Unfit("only what someone does can be done at once")
     for m in system.moves:
         check_move(m, system.stores, system.sizes)
     if not set(system.keep) <= {m.name for m in system.moves}:
@@ -256,23 +274,24 @@ def load(data):
     pairs = lambda d: tuple((k, v) for k, v in dict(d).items())
     return System(
         data["name"], pairs(data["kinds"]),
-        tuple(Store(s["name"], tuple(s["index"]), s["value"], s["held"], s.get("start", "empty")) for s in data["stores"]),
+        tuple(Store(s["name"], tuple(s["index"]), s["value"], s["held"], s.get("start", "empty"), s.get("runs", "")) for s in data["stores"]),
         tuple(Move(m["name"], pairs(m["params"]), tuple(m.get("by", ())), tuple(m.get("needs", ())),
-                   pairs(m.get("sets", {})), tuple(m.get("copies", ())), m.get("open", True), m.get("sure", False)) for m in data["moves"]),
+                   pairs(m.get("sets", {})), tuple(m.get("copies", ())), m.get("open", True), m.get("sure", False), m.get("urgent", False)) for m in data["moves"]),
         tuple(Limit(x["name"], pairs(x["params"]), x["holds"]) for x in data["limits"]),
         tuple(Purpose(p["name"], pairs(p.get("each", {})), pairs(p.get("some", {})), p["reach"],
                       tuple(p["alone"]) if "alone" in p else None, p.get("always", False)) for p in data.get("purposes", ())),
         tuple(data.get("made", ())), tuple(data.get("exact", ())),
-        tuple(data.get("keep", ())))
+        tuple(data.get("keep", ())), tuple(data.get("prompt", ())))
 
 
 def dump(system):
     moves = [dict(name=m.name, params=dict(m.params), by=list(m.by), needs=list(m.needs), sets=dict(m.sets),
-                  copies=list(m.copies), open=m.open, sure=m.sure) for m in system.moves]
+                  copies=list(m.copies), open=m.open, sure=m.sure, **({"urgent": True} if m.urgent else {})) for m in system.moves if not m.ticks]
     purposes = [dict(name=p.name, each=dict(p.each), some=dict(p.some), reach=p.reach, always=p.always,
                      **({} if p.alone is None else {"alone": list(p.alone)})) for p in system.purposes]
     return dict(name=system.name, kinds=dict(system.sizes),
-                stores=[dict(name=s.name, index=list(s.index), value=s.value, held=s.held, start=s.start)
+                stores=[dict(name=s.name, index=list(s.index), value=s.value, held=s.held, start=s.start, **({"runs": s.runs} if s.runs else {}))
                         for s in system.stores],
                 moves=moves, limits=[dict(name=x.name, params=dict(x.params), holds=x.holds) for x in system.limits],
-                purposes=purposes, made=list(system.made), exact=list(system.exact), keep=list(system.keep))
+                purposes=purposes, made=list(system.made), exact=list(system.exact), keep=list(system.keep),
+                **({"prompt": list(system.prompt)} if system.prompt else {}))

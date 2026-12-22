@@ -48,9 +48,13 @@ def beyond(system, sizes=(), control=None):
 
 def _hopeless(system, control=None):
     """Whether even members who share all they see, and never forget, cannot keep to this."""
+    if any(m.ticks for m in system.moves) and (system.prompt or system.urgent):
+        return False                      # a design may then also decide when time waits, which is not worked out here
     e = Engine(system)
     seen = [i for (name, _), i in e.slot.items() if system.store(name).held != NOBODY]
     view = lambda s: tuple(s[i] for i in seen)
+    tick = next((i for i, (m, _) in enumerate(e.calls) if m.ticks), None)       # anyone can keep a clock, so it is known when time passes
+    unseen = lambda i, s, t: not ours[i] and i != tick and view(t) == view(s)
     ours = [bool(m.by) and m.open for m, _ in e.calls]
     counted = [m.counted for m, _ in e.calls]
     after = {}
@@ -68,7 +72,7 @@ def _hopeless(system, control=None):
             if e.broken(s) >= 0:
                 return None
             for i, t in steps(s):
-                if not ours[i] and view(t) == view(s) and t not in found:
+                if unseen(i, s, t) and t not in found:
                     found.add(t)
                     line.append(t)
             if len(found) > MOST:
@@ -87,8 +91,12 @@ def _hopeless(system, control=None):
         there = {}
         for s in b:
             for i, t in steps(s):
-                if ours[i] or view(t) != view(s):
+                if not unseen(i, s, t):
                     there.setdefault((i, view(t)), set()).add(t)
+        if tick is not None and any(i == tick for i, _ in there):
+            for s in b:
+                if all(i != tick for i, _ in steps(s)):          # every clock is at its end here, and time passes all the same
+                    there.setdefault((tick, view(s)), set()).add(s)
         for (i, v), group in there.items():
             new = closed(group)
             edges[b].setdefault(i, {})[v] = new
@@ -107,7 +115,7 @@ def _hopeless(system, control=None):
         if start not in kept:
             return True
         if not out:
-            may = _moves(kept, edges, ours, counted, steps, view)
+            may = _moves(kept, edges, unseen, counted, steps, view)
             for good in lasting:
                 able = _reaching(may, good)
                 out |= {b for b in kept if any((b, s) not in able for s in b)}
@@ -125,7 +133,7 @@ def _hopeless(system, control=None):
     return False
 
 
-def _moves(kept, edges, ours, counted, steps, view):
+def _moves(kept, edges, unseen, counted, steps, view):
     """(known, so) -> [(call, known, so)], for every step that can be allowed and counted on."""
     out = {}
     for b in kept:
@@ -134,7 +142,7 @@ def _moves(kept, edges, ours, counted, steps, view):
             for i, t in steps(s):
                 if not counted[i]:
                     continue
-                if not ours[i] and view(t) == view(s):
+                if unseen(i, s, t):
                     here.append((i, b, t))
                 elif all(new in kept for new in edges[b][i].values()):
                     here.append((i, edges[b][i][view(t)], t))
