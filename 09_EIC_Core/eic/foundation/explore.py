@@ -159,10 +159,10 @@ def passes(system, steps):
             return False
         a = {p: v for p, v in a if p in m.kinds}
         for p, k in m.params:
-            if p not in a:
-                if k not in system.made:
-                    return False
-                a[p] = 0
+            if k in system.made:
+                a[p] = 0                                  # there is one of each, whoever it was in another design
+            elif p not in a:
+                return False
         if not apart(m, a) or not all(loose(f)(s, a) for f in m.needs):
             return False
         if m.copies:

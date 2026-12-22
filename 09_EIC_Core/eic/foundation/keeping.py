@@ -11,7 +11,7 @@ import json
 from .growth import Design, Growth, sort_of
 from .loop import Control
 from .rules import TRUE, judge, open_parts
-from .search import search
+from .search import learned, search
 from .shared import fits, says
 from .systems import BOOL, NUMBER, Limit, Move, Purpose, Store, System, dump, load
 from .work import Ability, Work
@@ -27,11 +27,11 @@ def key(form):
 class Library:
     """The kept methods, offered to a search wherever their roles can be played."""
 
-    def __init__(self, own, trying=None, methods=None, habits=None):
-        self.own, self.trying, self.held, self._habits = own, trying, methods, habits
+    def __init__(self, own, trying=None, methods=None, lore=None):
+        self.own, self.trying, self.held, self._lore = own, trying, methods, lore
 
     def copy(self):
-        return Library(None, methods=self.methods(), habits=self.habits())
+        return Library(None, methods=self.methods(), lore=self.lore())
 
     def links(self):
         """The links between BCSO classes that the owner has approved for this project."""
@@ -47,17 +47,24 @@ class Library:
 
     def habits(self):
         """What earlier work showed about which sorts of change end up in an answer."""
-        return self._habits if self.own is None else self.own.value("search habits") or {}
+        return self.lore().get("habits") or {}
 
-    def practise(self, tried, edits):
+    def lore(self):
+        """All that was learned about searching, as plain data."""
+        if self.own is None:
+            return self._lore or {}
+        return {**(self.own.value("search lore") or {}), "habits": self.own.value("search habits") or {}}
+
+    def practise(self, found, edits):
         """Add one piece of work, finished or not, to what is known about searching."""
         if self.own is None:
             return
         now = {k: list(v) for k, v in self.habits().items()}
-        for sort, n in tried.items():
+        for sort, n in found.tried.items():
             now.setdefault(sort, [0, 0])[1] += n
         for sort in {sort_of(e) for e in edits}:
             now.setdefault(sort, [0, 0])[0] += 1
+        self.own.learn("search lore", learned({k: v for k, v in self.lore().items() if k != "habits"}, found, edits), "measured", "past work")
         self.own.learn("search habits", now, "measured", "past work")
 
     def methods(self):

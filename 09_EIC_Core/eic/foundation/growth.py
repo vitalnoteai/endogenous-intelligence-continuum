@@ -10,6 +10,7 @@ import random
 import re
 from collections import Counter
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from itertools import product
 
 from .explore import MAKE, Engine, TooLarge, passes
@@ -133,7 +134,7 @@ class Growth:
     """The loop's words for redesigning a system."""
     lasting = False
 
-    def __init__(self, library=None, look=True, mend=1.0, lost=3.0, seed=0, patience=0, habits=None):
+    def __init__(self, library=None, look=True, mend=1.0, lost=3.0, seed=0, patience=0):
         self.failures = []          # every way of breaking a limit found so far
         self.library, self.look = library, look
         self.mend, self.weight = mend, lost         # what mending an added part costs, and what a lost purpose weighs
@@ -141,7 +142,6 @@ class Growth:
         self.met = set()
         self.kept = Counter()       # unfinished designs kept so far, by what they changed about what can happen
         self.patience = patience    # how many changes in a row may wait for others before they pay off
-        self.habits = habits or {}  # sort of change -> [times it was part of an answer, times it was tried]
         self.tried = Counter()
 
     # ---- current state and underlying problem
@@ -189,7 +189,11 @@ class Growth:
         for step in broken.steps[:-1]:
             s = dict(e.after(s))[steps.index(step)]
         view = e.view(s, *e.calls[at])
-        for t in e.within():
+        try:
+            there = e.within()
+        except TooLarge:
+            return True                     # not looked at to the end, so it cannot be said that they could have known
+        for t in there:
             if e.broken(t) < 0 and e.view(t, *e.calls[at]) == view:
                 then = dict(e.after(t)).get(at)
                 if then is not None and e.broken(then) < 0:
@@ -223,7 +227,7 @@ class Growth:
         if isinstance(problem.what, str):
             return
         for step in self._all(design, picture, problem):
-            yield replace(step, cost=step.cost * self._habit(step)) if self.habits else step
+            yield step
 
     def _all(self, design, picture, problem):
         if self.library:
@@ -317,7 +321,10 @@ class Growth:
     def _shared(system, move, store):
         """The move made together with the one who holds this record, so that it can change it."""
         joined = Edit("join", move.name, joiner(move), store.index[store.held])
-        m = joined.apply(system).move(move.name)
+        try:
+            m = joined.apply(system).move(move.name)
+        except Unfit:
+            return
         for entry in entries(system, m, store):
             for value in values(joined.apply(system), m, store, entry):
                 yield _step("", 3 + length(value), (joined, Edit("set", move.name, entry, value)))
@@ -412,15 +419,6 @@ class Growth:
     def key(self, design):
         return frozenset(design.edits)
 
-    def _habit(self, step):
-        """Cheaper when changes of this sort were often part of an answer before, dearer when they seldom were."""
-        useful, tried = (sum(x[i] for x in self.habits.values()) for i in (0, 1))
-        usual, weight = (useful + 1) / (tried + 2), 1.0
-        for e in step.do:
-            u, t = self.habits.get(sort_of(e), (0, 0))
-            weight *= (usual * 1.0 + 1e-9) / ((u + 20 * usual) / (t + 20)) if t else 1.0
-        return min(1.5, max(0.67, weight ** (0.5 / len(step.do))))
-
     def hope(self, picture):
         """How far this still looks from the end."""
         if isinstance(picture.broken, str):
@@ -432,6 +430,7 @@ class Growth:
         return 3 * bool(picture.broken) + len(picture.lost)
 
 
+@lru_cache(maxsize=65536)
 def sort_of(e):
     """A change with every name taken out, so that what was learned about it holds for other subjects."""
     def bare_words(text):
@@ -449,7 +448,7 @@ def sort_of(e):
 def engine_params(system, move, a):
     """The members of a step as this design's own version of the move names them."""
     a = dict(a)
-    return [(p, a.get(p, 0)) for p, _ in system.move(move).params]
+    return [(p, 0 if k in system.made else a.get(p, 0)) for p, k in system.move(move).params]
 
 
 def _step(says, cost, edits):
@@ -598,7 +597,10 @@ def careful(system):
     every move someone can make stays of use, and what could always still happen goes on being so."""
     free = replace(system, limits=())
     e = Engine(free)
-    used = {e.calls[i][0].name for s in e.within() for i, _ in e.after(s)}
+    try:
+        used = {e.calls[i][0].name for s in e.within() for i, _ in e.after(s)}
+    except TooLarge:                        # what it could do cannot be told, so only what was asked for is kept
+        return system
     purposes = []
     for p in system.purposes:
         lasting = replace(p, always=True)

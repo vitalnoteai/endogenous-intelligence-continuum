@@ -10,7 +10,7 @@ from .explore import Engine
 from .growth import Design, Growth, bare, careful, trim, wider
 from .meaning import unstated
 from .probe import described, probe
-from .proof import clash
+from .proof import apart, beyond, clash
 from .recheck import recheck
 from .search import search
 from .rules import FALSE, TRUE
@@ -59,33 +59,36 @@ def _keep(case, control):
 
 def _grow(case, control, library):
     start, spent = load(case.value("system")), control.part(SHARE)
-    against = clash(start)
+    against = clash(start) or apart(start)
     if against:
         case.learn("design", None, "inferred", "EIC", ["system", "sound"])
         case.learn("question", dict(says="No design can do this. Each of these must be possible alone, and together they break "
                                          "the limit.", proven=True, **against), "inferred", "EIC", ["system"])
         return
-    got = search(careful(start), library, spent.part(0.6))
-    spent.spend(got.effort)
-    given_up = []
-    if not got.course.met:                 # keeping everything it could do was too much: keep what was asked for
-        got = search(start, library, spent, got.failures)
-        spent.spend(got.effort)
-        if got.course.met:
-            given_up = taken_away(start, got.course.state.system)
+    wall = beyond(start, wider(start), spent)
+    if wall:
+        control.spend(spent.spent)
+        names = ", ".join(f'"{n}"' for n in wall["limits"] + wall["purposes"])
+        case.learn("design", None, "inferred", "EIC", ["system", "sound"])
+        case.learn("question", dict(says=f"No design can do this. Even if everyone knew all that anyone can see and steered every step, "
+                                         f"these cannot be had together: {names}.", proven=True, **wall), "inferred", "EIC", ["system"])
+        return
+    whole = careful(start)                 # keep everything it could do; if that is too much, what was asked for
+    got = search([whole, start] if whole != start else start, library, spent)
+    given_up = taken_away(start, got.course.state.system) if got.course.met and got.aim else []
     found = got.course
     control.spend(spent.spent)
     upon = ["system", "sound"]
     if found.met:
         d = trim(found.state, control)
         if library:
-            library.practise(got.tried, d.edits)
+            library.practise(got, d.edits)
         case.learn("design", dict(system=dump(d.system), changes=[str(e) for e in d.edits],
                                   method=generalise(bare(d), d.edits), kept=[s for s in found.steps if s.startswith("kept method")],
                                   effort=spent.spent, tried=found.tried, failures=len(got.failures), given_up=given_up, origin=list(d.origin)), "simulated", "EIC", upon)
         return
     if library:
-        library.practise(got.tried, ())
+        library.practise(got, ())
     case.learn("design", None, "simulated", "EIC", upon)
     freed = []
     for p in start.purposes if len(start.purposes) > 1 else ():       # is one purpose what stands in the way?

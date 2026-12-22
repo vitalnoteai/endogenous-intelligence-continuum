@@ -2,7 +2,7 @@
 import unittest
 
 from eic.foundation import EIC, Control
-from eic.foundation.growth import Design, Edit, Growth, atoms, sort_of, trim
+from eic.foundation.growth import Design, Edit, Growth, atoms, build, sort_of, trim
 from eic.foundation.loop import pursue
 from eic.foundation.shared import fits, generalise
 from eic.foundation.systems import Unfit, load
@@ -65,6 +65,27 @@ class Growing(unittest.TestCase):
     def test_what_is_learned_about_searching_carries_no_names(self):
         self.assertEqual(sort_of(Edit("need", "take", "x[u] < y[u]")), sort_of(Edit("need", "sell", "sold[q] < stock_1[q]")))
         self.assertNotEqual(sort_of(Edit("need", "take", "x[u] < 3")), sort_of(Edit("need", "take", "x[u] < y[u]")))
+
+
+class Sturdy(unittest.TestCase):
+    """Faults an independent run on unseen problems exposed, in examples made up for the purpose."""
+
+    def test_a_failure_from_one_design_is_read_rightly_in_another_where_a_member_means_something_else(self):
+        s = load(dict(name="lamps", kinds=dict(lamp=2), stores=[dict(name="on", index=["lamp"], value="bool", held=0)],
+                      moves=[dict(name="light", params=dict(a="lamp"), by=["a"], needs=[], sets={"on[a]": "True"})],
+                      limits=[dict(name="dark", params=dict(a="lamp"), holds="not on[a]")], purposes=[]))
+        g = Growth()
+        for edits in ((Edit("join", "light", "w", "lamp"),), (Edit("kind", what="kind1"), Edit("join", "light", "w", "kind1"))):
+            d = Design(build(s, edits))
+            self.assertEqual(g.problem(d, g.picture(d, Control())).kind, "limit")
+
+    def test_a_system_too_large_to_follow_ends_in_an_answer_and_not_in_a_fault(self):
+        eic = EIC()
+        eic.ask("many", dict(name="many", kinds=dict(switch=17), exact=["switch"], stores=[dict(name="on", index=["switch"], value="bool", held=0)],
+                             moves=[dict(name="flip", params=dict(a="switch"), by=["a"], needs=[], sets={"on[a]": "not on[a]"})],
+                             limits=[dict(name="one", params=dict(a="switch", b="switch"), holds="a == b or not on[a] or not on[b]")],
+                             purposes=[dict(name="some", some=dict(a="switch"), reach="on[a]", alone=["a"])]))
+        self.assertFalse(eic.pursue("many", seconds=4)["met"])
 
 
 class Remembering(unittest.TestCase):
