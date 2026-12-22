@@ -59,6 +59,15 @@ class Outside:
         return self.record.db.execute("""SELECT id FROM grants WHERE action=? AND target=? AND live=1 AND uses>0 AND until>?
                                          ORDER BY until""", (wish.action, wish.target, self.clock())).fetchone()
 
+    def permits(self, action, target):
+        return self.record.db.execute("SELECT 1 FROM grants WHERE action=? AND target=? AND live=1 AND uses>0 AND until>?",
+                                      (action, target, self.clock())).fetchone() is not None
+
+    def count(self, case, action):
+        """How many of these the case has finished with, so that the same change can be wanted a second time."""
+        return self.record.db.execute("""SELECT COUNT(*) FROM effects WHERE "case"=? AND action=? AND phase IN (?,?)""",
+                                      (case.id, action, DONE, REFUSED)).fetchone()[0]
+
     def grounds(self, case, wish):
         """The facts the permission rule needs, read now and not remembered."""
         held = self.record.db.execute("SELECT 1 FROM effects WHERE target=? AND phase=? AND key<>?",

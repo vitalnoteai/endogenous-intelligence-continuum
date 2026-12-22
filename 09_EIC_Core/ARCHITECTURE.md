@@ -18,7 +18,8 @@ Source: the flow map *EIC-Superintelligence-Runtime* (December 22, 2026). Everyt
 | `meaning.py`, `probe.py` | BCSO classes by behavior, and what their links say has not been checked | 04, 08 |
 | `recheck.py` | A second check that shares no evaluation or search code with the first | 11 |
 | `making.py`, `write.py` | The starting abilities, and the finished module | 02 to 11 |
-| `effects.py` | Actions outside the case: permission, one send, read back. Not joined to `EIC.pursue` yet | 10, CA |
+| `effects.py` | Actions outside the case: permission, one send, read back. Used by `operate.py` | 10, CA |
+| `operate.py` | Carries a design out in a live system: looks, takes one permitted step, looks again, changes its route, corrects the description | 08, 09, 12, CA |
 | `run.py` | Runs a folder of unseen descriptions and checks each answer against the original | 11 |
 | `keeping.py` | EIC's own abilities as a case, worked on by the same loop | 13, EV |
 

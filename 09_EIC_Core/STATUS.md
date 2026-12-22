@@ -66,8 +66,9 @@ on a problem EIC made from the first one, where it saved about a quarter of the 
 - Numbers are small whole ranges. Clocks, probabilities and continuous quantities are not in this form yet.
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
 - "No step is left to try" means this set of building blocks ran out. Only a result marked `proven` is a proof, and that covers one kind of conflict: things that must each be possible alone and may never both happen.
-- Actions outside the case are blocked without permission, and `effects.py` sends once
-  and reads back. The only real outside so far is a folder of files, and `EIC.pursue` does not use it yet.
+- `EIC.operate` carries a finished design out one permitted step at a time and reads the result back. It has only run
+  against simulated live systems written by the engineer. It trusts its readings: a sensor that is missing is handled, one
+  that lies is not. A correction to a wrong description needs two matching observations and a simple effect.
 
 ## Failing tests
 
