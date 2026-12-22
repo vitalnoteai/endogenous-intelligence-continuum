@@ -8,7 +8,7 @@ One sum does the choosing. A first move is played in each rival, then what would
 given what its result and the signals would show by then. So delay, information and risk are
 all counted in harm (BCSO:0275 value of information: worth something only through the
 decision it changes, within the horizon, less its delay). Loss here is harm plus the cost of
-every move on the path, priced by WORTH because nobody has said what harm is worth in cost.
+every move on the path, priced by WORTH unless the brief states what harm is worth in cost.
 Pricing the whole path matters: a repair that must come anyway is not made cheaper by waiting.
 
 Hypothesis.predicts says what a test would show: {move: {field: value or {value: chance}}}.
@@ -27,6 +27,7 @@ SAMPLES = 64       # imagined signal readings per rival at effort 1
 SLIGHT = 0.002     # a rival with odds under this changes no choice and is not played out
 LAPSE = 0.02       # no test is taken as certain: chance kept back for a result a rival calls impossible
 WORTH = 0.01       # the dearest move is worth making only to save this share of the harm at stake
+TIED = 1e-6        # odds this close are equal
 TIE = 1e-4         # loss differences under this share of the harm at stake are rounding, not reasons
 NEGLIGIBLE = 1.0   # percent of need unmet per tick: forecasts are no finer than this, so less is not worth a move
 SHOWN = 0.8        # the check is made once the two forecast ranges part, or at this share of the clearest effect
@@ -97,6 +98,13 @@ def push(wanted, answers, models, brief, stake, readings, settings):
     return game.plan(m, score, f"{_name(m)}: a safe push, to see which signals answer it. Two roles are tied and nothing better is open.")
 
 
+def weigh(answers, models, brief, stake, readings, settings):
+    """The rivals `choose` plays out for these answers, and the odds it gives them."""
+    own, other = (next((a for a in answers if a and (a.source == "eic") is mine and a.rivals), None) for mine in (True, False))
+    game = _Game(own, other, models, brief, stake, readings, brief["ticks"] - readings[-1].tick, settings)
+    return game.rivals, game.view
+
+
 WAITING_MOVE = ("wait", None, {})
 
 
@@ -143,14 +151,17 @@ class _Game:
         self.repairs = list(dict.fromkeys(c for c in self.cures if c))
         stake = self._at_stake()
         self.small = TIE * stake + 1e-9
-        self.price = WORTH * stake / max([self.cost(m) for m in map(_key, self.moves)] + [1e-9])
+        said = brief.get("stated", {}).get("harm", {}).get("price")        # cost of one tick of total loss, which is 100 of harm
+        self.price = 100 / said if said else WORTH * stake / max([self.cost(m) for m in map(_key, self.moves)] + [1e-9])
         self._size, self._noise = max(8, round(SAMPLES * settings.effort)), {}
 
     # --- compare the two answers ----------------------------------------------
     def _read(self, own, other, models):
         lead, spare = own or other, other if own else None
         self.unproven = own is None
-        self.disagree = bool(spare) and self._differ(lead.rivals[0], spare.rivals[0])
+        # A lead that is only the first of several equals is not an answer the other one could agree with.
+        tied = bool(lead) and len(lead.rivals) > 1 and lead.rivals[0].odds - lead.rivals[1].odds < TIED
+        self.disagree = bool(spare) and (tied or self._differ(lead.rivals[0], spare.rivals[0]))
         mine, missing = self._weights(lead, models)
         theirs, _ = self._weights(spare, models) if self.disagree else ({}, 0.0)
         # Asked to settle a disagreement, the test treats both sides as equally open.

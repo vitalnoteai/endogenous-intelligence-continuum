@@ -9,7 +9,7 @@ Date: December 22, 2026. Code read at commit 93ee530. Reviewed by AI, not indepe
 - We ran short probes of the joined loop. "Probe" below means we saw it happen.
 - We put 48 deliberate faults into a copy of the code, one at a time. The tests caught 32 and missed 16.
 
-**In progress.** `grounder.py`, `problem_finder.py` and the new `exam.py` are being changed by others. Gaps 1, 7 and 8 may move. `exam.py` is a second path that does not use the Controller, Compiler, Reasoner or Planner. A result from it is not evidence for the loop on the map.
+**In progress.** `grounder.py`, `problem_finder.py` and the new `exam.py` are being changed by others. Gaps 1, 7 and 8 may move. `exam.py` is a second path. It uses the Problem finder, Grounder, Compiler, Reasoner, Planner and Regulator on imagined readings, but not the Controller, and nothing is learned from results. A result from it is evidence for those parts, not for the loop on the map.
 
 ## A. Fix first: wrong readings, and a person not in control when the map says they are
 

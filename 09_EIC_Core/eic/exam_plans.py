@@ -1,8 +1,9 @@
 """Boxes 6, 7 and 15 for an outside exam: one packet and one saved LLM reply in, one whole plan out.
 
-  read the packet -> picture (boxes 1, 2) -> check the LLM's plan against permissions, limits, delays and test
-  noise -> rivals (boxes 3, 4) -> play its plan, that plan with a bridge or a second repair added, and EIC's own
-  plans in every rival -> keep the LLM's plan unless another is clearly better (margin set by the Regulator)
+  read the packet, find the problem, ground the signals (exam_models.py) -> check the LLM's plan against permissions,
+  limits, delays and test noise -> compile the rivals -> EIC's answer and the LLM's, by the Reasoner -> grow a plan
+  with the Planner, moment by moment (exam_tree.py) -> play it, the LLM's plan and doing nothing in every rival ->
+  keep the LLM's plan unless another is clearly better (margin set by the Regulator)
 
 The reply is data: it is checked, and it can lean the odds but never carry a move the packet does not permit.
 Nothing here depends on the clock, so the same packet always gets the same plan.
@@ -12,26 +13,15 @@ import math
 import numpy as np
 
 from .exam import IDLE, number
-from .exam_models import DRAWS, PLAIN, TRUST, Case, Picture, Rivals
+from .exam_models import TRUST, Account, Case
+from .exam_tree import CLEAR, Loop, Stage, condition, node
+from .planner import weigh
 from .regulator import Regulator
 
-MARGIN = 0.1          # share of the expected loss another plan must save before the LLM's plan is changed
-CLEAR = 3.0           # noise widths from healthy at which a test result counts as abnormal
+MARGIN = 0.1          # share of the loss at stake that another plan must save before the LLM's plan is changed
 CLOSE = 1.6           # a limit nearer to healthy than this would be passed by noise alone 1 time in 20
 SPAN80 = 1.2816       # half of an 80% range, in standard deviations
-WORK = 120_000        # runs of a plan played out in one answer, at most: under half of the exam's time on a slow machine
-SETTLE = 4            # ticks for a repaired signal to turn round: the models' own recovery time
-BACK = 0.75           # share of its present distance from normal that a signal must have come within
 OVER = 30             # the longest window a condition may look back over
-FEW = 3               # repairs, bridges and tests tried in EIC's own plans, best first
-
-
-def node(name, move, wait, test=None, then="end", other="end"):
-    return {"id": name, "move": move, "wait": int(wait), "if": test, "then": then, "else": other}
-
-
-def condition(signal, stat, over, op, value):
-    return dict(signal=signal, stat=stat, over=int(over), op=op, value=float(value))
 
 
 # --- check the LLM's answer --------------------------------------------------------------------------------
@@ -120,7 +110,7 @@ def legal(case, nodes, notes):
     return out or [dict(IDLE)]
 
 
-def timed(case, picture, nodes, notes):
+def timed(case, nodes, notes):
     """Waits long enough for what they wait for, and test limits outside the healthy test's own noise."""
     table = {n["id"]: n for n in nodes}
     for n in nodes:
@@ -128,7 +118,7 @@ def timed(case, picture, nodes, notes):
             _await(case, table, n, notes)
         test = n["if"]
         if test and n["move"] in case.moves and test["signal"] in case.seen:
-            need = math.ceil(case.moves[n["move"]]["ticks"]) + case.delay[test["signal"]] + 1
+            need = case.moves[n["move"]]["ticks"] + case.delay[test["signal"]]
             if n["wait"] < need:
                 notes.append("a check came before the move could work, so it waits longer")
                 n["wait"] = need
@@ -145,7 +135,7 @@ def timed(case, picture, nodes, notes):
 
 def _await(case, table, start, notes):
     """Raise the wait of any node that reads this test before it can have finished."""
-    ticks, shortest, queue = math.ceil(case.tests[start["move"]]["ticks"]), {}, [(start["id"], 0)]
+    ticks, shortest, queue = case.tests[start["move"]]["after"], {}, [(start["id"], 0)]
     while queue:
         key, gone = queue.pop(0)
         n = table[key]
@@ -199,142 +189,65 @@ def leanings(case, nodes):
     return weight, claims
 
 
-# --- EIC's own plans ---------------------------------------------------------------------------------------
-def worse(case, picture, k, over):
-    """Holds unless a signal is well on its way back to normal from where it is now."""
-    side = picture.bad if k == case.key else math.copysign(1, picture.gap[k])
-    off = max(BACK * side * (picture.now[k] - picture.base[k]), CLEAR * case.noise[k])
-    return condition(k, "mean", over, ">" if side > 0 else "<", picture.base[k] + side * off)
-
-
-def repair(case, picture, move, name, following, late):
-    """The move, then a look at whether it worked. A missed failure costs far more than a second repair, so any signal
-    still worse than today counts as "not repaired": first the one that moves soonest, then the key signal."""
-    out, start, mark = [], math.ceil(case.moves[move]["ticks"]), picture.marker() or case.key
-    out.append(node(name, move, start + case.delay[mark] + SETTLE, worse(case, picture, mark, 2), following, late or "end"))
-    if late:
-        wait = int(np.clip(picture.age, SETTLE, 3 * SETTLE))                 # it has held this long: look again after as long
-        out.append(node(late, "wait", wait, worse(case, picture, case.key, 3), following, "end"))
-    return out
-
-
-def chain(case, picture, repairs, prefix="fix"):
-    """Repairs in turn, each only if the one before did not work."""
-    out = []
-    for i, move in enumerate(repairs):
-        last = i + 1 == len(repairs)
-        out += [node(f"{prefix}{i + 1}", move, 0)] if last else \
-            repair(case, picture, move, f"{prefix}{i + 1}", f"{prefix}{i + 2}", f"{prefix}{i + 1}_late")
-    return out
-
-
-def variants(case, picture, rivals, nodes):
-    """The plan with a bridge first, with a second repair if the first fails, or with both."""
-    def fresh(base):
-        ids = {n["id"] for n in nodes}
-        return next(t for i in range(10**4) if (t := f"{base}{i or ''}") not in ids)
-    table, second = [nodes], sorted(rivals.repairs, key=lambda k: -rivals.odds[k])[:FEW]
-    last = {n["id"] for n in nodes if n["move"] in rivals.repairs and n["then"] == n["else"] == "end"}
-    after, late = fresh("second"), fresh("late")
-    for move in [m for m in second if last and all(n["move"] != m for n in nodes)]:
-        for look in (None, late):
-            grown = []
-            for n in nodes:
-                if n["id"] in last:
-                    grown += [g for g in repair(case, picture, n["move"], n["id"], after, look) if g["id"] not in {x["id"] for x in grown}]
-                else:
-                    grown.append(n)
-            table.append(grown + [node(after, move, 0)])
-    bridges = sorted((k for k, m in case.moves.items() if picture.helps(m)), key=lambda k: -picture.relief(case.moves[k]))
-    for move in [b for b in bridges if all(n["move"] != b for n in nodes)][:FEW]:
-        table += [[node(fresh("bridge"), move, 0, None, n[0]["id"], n[0]["id"])] + n for n in list(table) if n[0]["move"] != move
-                  and not any(x["id"] == fresh("bridge") for x in n)]
-    return table[1:]
-
-
-def own_plans(case, picture, rivals):
-    repairs = sorted(rivals.repairs, key=lambda k: (-rivals.odds[k], case.moves[k]["cost"], k))
-    chains = [chain(case, picture, repairs[:n]) for n in range(1, min(FEW, len(repairs), case.max_moves) + 1)]
-    out = list(chains)
-    bridges = [k for k, m in case.moves.items() if picture.helps(m)]
-    out += [[node("bridge", b, 0)] for b in bridges[:FEW]]
-    key, noise = case.key, case.noise[case.key]
-    line = picture.base[key] + picture.bad * 4 * noise                       # four noise widths: not chance
-    for c in chains[-1:]:
-        for wait in (3, 6, 12):                                             # act only if the key signal really goes
-            out.append([node("watch", "wait", wait + case.delay[key],
-                             condition(key, "mean", 3, "<" if picture.bad < 0 else ">", line), "fix1")] + c)
-    for t in sorted((t for t in case.tests if case.tests[t]["healthy"] is not None), key=lambda t: case.tests[t]["cost"])[:FEW]:
-        test, points = case.tests[t], rivals.names[t]
-        aimed = sorted(repairs, key=lambda k: (k not in points, -rivals.odds[k]))[:max(1, min(FEW, case.max_moves))]
-        rest = [k for k in repairs if k not in points][:len(aimed)] if points else []
-        if not aimed:
-            continue
-        gap = max(CLEAR * (test["noise"] or 0.0), 1e-9)
-        tail = chain(case, picture, rest, "other") if rest else []
-        after = "other1" if rest else "end"
-        out.append([node("look", t, math.ceil(test["ticks"]), condition(t, "last", 1, ">", test["healthy"] + gap), "fix1", "low"),
-                    node("low", "wait", 0, condition(t, "last", 1, "<", test["healthy"] - gap), "fix1", after)]
-                   + chain(case, picture, aimed) + tail)
-    return out
-
-
 # --- decide ------------------------------------------------------------------------------------------------
-def settings(case, picture, rivals):
-    tests = [t["ticks"] for t in case.tests.values()]
-    lead = min(tests, default=0) + min((case.moves[k]["ticks"] for k in rivals.repairs), default=0)
-    likely = max(picture.runways, default=None)            # the store the signals speak for most
-    known = likely is not None and likely[0] > 0.5
+def settings(case, account, answers):
+    tests = [case.offers[t]["ticks"] for t in case.tests]
+    lead = min(tests, default=0) + min((case.moves[k]["ticks"] for k in case.repairs), default=0)
+    doubt = 1 - max((h.odds for a in answers for h in a.rivals), default=0.0)
     return Regulator({}).adjust(dict(ticks=0, cost=0, ticks_left=case.horizon, lead=lead, errors=[],
-                                     reserve=likely[1] * likely[2] if known else None,
-                                     reserve_trend=-likely[2] if known else None, doubt=1 - max(rivals.odds.values())))
+                                     reserve=account.reserve, reserve_trend=account.trend, doubt=doubt))
+
+
+def hurried(nodes):
+    """The same plan with nothing waited for in vain. The loop makes one move at a time; here a move can begin while
+    another is on its way."""
+    return [dict(n, wait=0) if n["if"] is None and n["then"] != "end" else n for n in nodes]
 
 
 def decide(packet, reply, ontology):
     """(answer, reasons)."""
     case, notes = Case(packet), []
-    picture = Picture(case, ontology)
     reply = reply if isinstance(reply, dict) else {}
     given = read_plan(case, reply.get("plan"), notes)
-    theirs = legal(case, timed(case, picture, given, notes), notes) if given else None
+    theirs = legal(case, timed(case, given, notes), notes) if given else None
     chances = read_chances(case, reply)
     weight, claims = leanings(case, theirs) if theirs else ({}, {})
-    rivals = Rivals(case, picture, weight, chances or {}, claims)
-    start = theirs or [dict(IDLE)]
-    options = [start] + (variants(case, picture, rivals, theirs) if theirs else []) + [[dict(IDLE)]]
-    for own in own_plans(case, picture, rivals):
-        options += [own] + (variants(case, picture, rivals, own)[-FEW:] if own[0]["move"] in rivals.repairs else [])
-    if theirs and picture.problem.present and any(n["move"] in rivals.repairs for n in theirs):
-        # A gap was found, so the history does not contradict a repair, and a mild forecast is no ground to drop it.
-        options = [o for o in options if any(n["move"] in rivals.repairs for n in o)]
-    fits = [start]
-    for o in options[1:]:
-        lost = []
-        fixed = legal(case, o, lost)
-        if not lost and fixed not in fits:                 # a plan that breaks a limit is dropped, not patched
-            fits.append(fixed)
-    most = max(1, WORK // (len(rivals.odds) * DRAWS))
-    if len(fits) > most:
-        notes.append(f"too many plans to play out: the last {len(fits) - most} were left out")
-    played = [rivals.play(o) for o in fits[:most]]
-    best = min(range(len(played)), key=lambda i: played[i][0])
-    tuned = settings(case, picture, rivals)
-    margin = MARGIN * tuned.caution / tuned.pace * played[0][0]
+    account = Account(case, ontology, claims)
+    loop = Loop(ontology, case, account, account.partner(chances, weight))
+    loop.settings = tuned = settings(case, account, loop.answers(loop.start)[1])
+    loop.start, answers = loop.answers(loop.start)
+    models = loop.start.models[0]
+    among = {r.cause: w for r, w in zip(*weigh(answers, models, account.brief, case.stake, account.readings, tuned))}
+    stage = Stage(case, account, claims, models, np.array([among.get(m.cause, 0.0) for m in models]))
+    options = [theirs or [dict(IDLE)]]
+    grown = [plan for plan in (loop.grow(stage, theirs) if theirs else None, loop.grow(stage)) if plan]
+    if not loop.thoughts:
+        notes.append("the case is too large to grow a plan in time: only the reply is weighed")
+    for own in [*grown, *map(hurried, grown), [dict(IDLE)]]:
+        own = legal(case, own, notes)
+        if own not in options:
+            options.append(own)
+    played = [stage.play(o) for o in options]
+    # Without practice the Compiler knows better which way harm goes than how large it is. A mild forecast alone is
+    # therefore no ground to drop or put off the LLM's moves: another plan must cut the harm, not just the price.
+    fair = [i for i, p in enumerate(played) if i == 0 or not theirs or p[1] < played[0][1]]
+    best = min(fair, key=lambda i: played[i][0])
+    # Harm that no plan prevents says nothing about which is better, so the margin is a share of what plans differ by.
+    margin = MARGIN * tuned.caution / tuned.pace * (max(p[0] for p in played) - played[best][0]) if theirs else 0.0
     pick = best if played[0][0] - played[best][0] > margin else 0
     if pick or not theirs:
         notes.append(f"{'the reply was changed' if theirs else 'no usable plan in the reply'}: expected loss "
                      f"{played[0][0]:.1f} as it stood, {played[pick][0]:.1f} now")
-    if not any(n["move"] != "wait" for n in fits[pick]):
-        notes.append(f"doing nothing: no permitted plan is expected to save its cost ({picture.problem.why})")
-    return dict(suspects=suspects(case, picture, chances), plan=dict(nodes=fits[pick]),
-                prediction=prediction(case, reply, *played[pick][1:])), notes
+    if not any(n["move"] != "wait" for n in options[pick]):
+        notes.append(f"doing nothing: no permitted plan is expected to save its cost ({account.problem.why})")
+    return dict(suspects=suspects(case, 1 - among.get("none", 0.0), chances), plan=dict(nodes=options[pick]),
+                prediction=prediction(case, reply, *played[pick][2:])), notes
 
 
-def suspects(case, picture, chances):
-    """The LLM's shares between parts stand, for nothing measured tells parts apart. "none" is weighed against the history."""
-    none = 1 - picture.sick
-    if chances:
-        none = TRUST * chances.get("none", 0.0) + (1 - TRUST) * none
+def suspects(case, sick, chances):
+    """The LLM's shares between parts stand, for nothing measured tells parts apart. "none" is what the Planner's view
+    of both answers leaves to it."""
+    none = 1 - sick
     if not case.parts:
         return [dict(part="none", chance=1.0)]
     named = {p: (chances or {}).get(p, 0.0) for p in case.parts}

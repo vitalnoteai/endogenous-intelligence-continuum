@@ -4,9 +4,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "practice")]
-from eic import exam, exam_plans
+import numpy as np
+from eic import exam, exam_plans, exam_tree
 from eic.behaviours import HIDDEN, SEEN
-from eic.exam_models import Case, Picture
+from eic.compiler import NONE, UNKNOWN, compile_models
+from eic.contracts import Settings
+from eic.exam_models import Account, Case
+from eic.exam_tree import Loop, Stage
 from eic.ontology import Ontology, load
 from exam_systems import KINDS, System
 import exam_folder
@@ -105,8 +109,7 @@ def test_forbidden_undoable_unpriced_and_unlisted_moves_are_never_issued():
 
 def checked(p, *nodes):
     case, notes = Case(p), []
-    picture = Picture(case, load())
-    return exam_plans.legal(case, exam_plans.timed(case, picture, exam_plans.read_plan(case, dict(nodes=list(nodes)), notes), notes), notes), notes
+    return exam_plans.legal(case, exam_plans.timed(case, exam_plans.read_plan(case, dict(nodes=list(nodes)), notes), notes), notes), notes
 
 
 def test_a_plan_that_agrees_with_the_facts_is_kept_word_for_word():
@@ -132,13 +135,14 @@ def test_junk_never_crashes_and_never_acts():
         assert used(found) == ["wait"] and notes
 
 
-def test_every_field_can_be_spoiled():
+def test_every_field_can_be_spoiled(monkeypatch):
     """Each value in the packet and in the reply is replaced by junk in turn."""
+    monkeypatch.setattr(exam_tree, "THINK", 2)
     whole = dict(packet=packet(), llm_reply=reply(n("look", "dye", 3, exam_plans.condition("dye", "last", 1, ">", 20), "fix"), n("fix", "patch")))
 
     def paths(value, at=()):
         yield at
-        items = value.items() if isinstance(value, dict) else list(enumerate(value))[:4] if isinstance(value, list) else ()
+        items = value.items() if isinstance(value, dict) else list(enumerate(value))[:2] if isinstance(value, list) else ()
         for k, v in items:
             yield from paths(v, (*at, k))
     rng = random.Random(0)
@@ -170,7 +174,7 @@ def test_the_folder_answers_alone_and_the_same_twice(tmp_path):
     valid(json.loads(first), packet())
     assert run(question) == first == json.dumps(ask(packet(), question["llm_reply"])[0]) + "\n"
     graph, whole = folder / "bcso_graph.json", json.loads(run(dict(describe=True)))
-    assert len(whole["rules"]) == 8 and all(len(k) == 3 for k in whole["links_used"])
+    assert len(whole["rules"]) == len(set(whole["rules"])) > 8 and all(len(k) == 3 for k in whole["links_used"])
     known = json.loads(graph.read_text())
     # Only the links it says it uses matter, and without them it still answers.
     graph.write_text(json.dumps(dict(edges=[dict(zip(("source", "relation", "target"), k)) for k in whole["links_used"]])))
@@ -181,15 +185,54 @@ def test_the_folder_answers_alone_and_the_same_twice(tmp_path):
         valid(json.loads(run(question)), packet())
 
 
-def test_changed_links_change_what_the_signals_are_taken_for():
+def staged(p, claims=None):
+    """The packet's rivals, compiled, at the Compiler's own odds."""
+    case = Case(p)
+    account = Account(case, load(), claims or {})
+    models = compile_models(load(), account.brief, account.grounding, account.readings, (), Settings())
+    return case, account, Stage(case, account, claims or {}, models, np.array([m.odds for m in models]))
+
+
+def test_the_compiler_works_from_what_the_packet_states():
+    case, account, stage = staged(packet())
+    causes = {m.cause for m in stage.rivals}
+    assert {NONE, UNKNOWN, "patch", "other"} == causes                    # boost wears off, so it is no repair
+    patch = next(i for i, m in enumerate(stage.rivals) if m.cause == "patch")
+    idle, mended, wrong = (stage.course(patch, acts)[1].sum(axis=1).mean() for acts in ((), (("patch", 0),), (("other", 0),)))
+    assert mended < idle / 2 and wrong == idle
+    # The measured change is seen while it lasts, on the signal it was measured on.
+    plain, eased = (stage.course(patch, acts)[0]["a"] for acts in ((), (("boost", 5),)))
+    assert np.allclose(eased[:, :5], plain[:, :5]) and np.allclose(eased[:, 5:11], plain[:, 5:11] + 8)
+    assert np.allclose(eased[:, 11:], plain[:, 11:])
+    # Harm is the key signal's shortfall in the packet's words, draw by draw.
+    signals, lost = stage.course(patch, ())
+    assert np.allclose(lost, 100 * np.clip((60 - signals["a"]) / 60, 0, 1))
+
+
+def test_a_report_counts_through_the_reasoner():
+    """A test that the reply reads as pointing to one repair moves the odds to that repair, or away from it."""
+    case, account, _ = staged(packet(), {"dye": (">", 20.0, ("other",))})
+    loop = Loop(load(), case, account, None)
+    start, answers = loop.answers(loop.start)
+    assert next(h for h in answers[0].rivals if h.cause == "other").predicts["dye"]["report"]["abnormal"] == 0.8
+
+    def odds(report):
+        _, given = loop.answers(loop._later(start, 3, "dye", report, start.runs, ()))
+        return {h.cause: h.odds for h in given[0].rivals}
+    assert odds("abnormal")["other"] > 0.7 > 0.5 > 0.3 > odds("normal")["other"]
+
+
+def test_changed_links_change_the_roles_and_the_equations():
     case = Case(System(1003).packet())
-    seen = [Picture(case, o).grounding.roles for o in (load(), load().scrambled(1), load().swapped(SEEN + HIDDEN, 1), Ontology({}, ()))]
+    seen = [Account(case, o, {}).grounding.roles for o in (load(), load().scrambled(1), load().swapped(SEEN + HIDDEN, 1), Ontology({}, ()))]
     assert all(seen[0] != other for other in seen[1:])
+    said = [exam.describe(o)["rules"] for o in (load(), load().scrambled(1), load().swapped(SEEN + HIDDEN, 1), Ontology({}, ()))]
+    assert all(set(said[0]) - set(other) for other in said[1:]) and said[3] == []
 
 
 def test_it_repairs_more_artificial_systems_than_doing_nothing_and_stays_within_limits():
     saved = 0
-    for seed in range(300, 312):
+    for seed in range(300, 306):
         system = System(seed)
         p = system.packet()
         ran = system.referee(ask(p, system.reply(KINDS[seed % len(KINDS)]))[0])

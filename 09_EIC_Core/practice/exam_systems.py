@@ -282,6 +282,8 @@ def main(first, count):
     Path("/tmp/exam_rows.json").write_text(json.dumps(rows))
 
     def table(title, chosen):
+        if not chosen:                                        # a short run may lack a kind of reply
+            return
         print(f"\n{title}: {len(chosen)} systems\n{'arm':10} {'mean':>7} {'median':>7} {'harm':>7} {'cost':>6} {'fixed':>6} {'in 80%':>6} {'width':>6} {'p(true)':>7} refused forbidden")
         for a in arms:
             s = [r["scored"][a] for r in chosen]

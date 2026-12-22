@@ -12,7 +12,8 @@ standard error.
 import json
 import sys
 
-from .behaviours import MEANS, rules
+from .behaviours import MEANS, REGULATED, rules
+from .equations import MEANS as SHOWS, equations
 from .ontology import GRAPH, Ontology, load
 
 IDLE = dict(id="idle", move="wait", wait=0, then="end", **{"if": None, "else": "end"})
@@ -38,11 +39,18 @@ def nothing(packet):
 
 
 def describe(ontology):
-    """The links in use here, and each separate thing concluded from them. Nothing else of BCSO is used."""
+    """The links in use here, and each separate thing concluded from them. Nothing else of BCSO is used.
+
+    Two mechanisms read links: the Grounder, for how each role behaves under strain, and the Compiler, for the equations
+    of every role the Grounder can give and of the signal that must not fail. An equation that is true by definition,
+    such as a store's own, stands on no link and is not listed."""
     found = rules(ontology)
-    used = dict.fromkeys(k for links in found.values() for k in links)
-    return dict(links_used=[[k.source, k.relation, k.target] for k in used],
-                rules=[f"A signal playing {role} {MEANS[way]}." for role, way in found])
+    said = [(f"A signal playing {role} {MEANS[way]}.", links) for (role, way), links in found.items()]
+    for role in dict.fromkeys([REGULATED, *(role for role, _ in found)]):
+        said += [(f"A signal playing {role} may {'rise' if e.sign > 0 else 'fall'} with {SHOWS[e.shape]}.", e.path)
+                 for e in equations(ontology, role) if e.path]
+    used = dict.fromkeys(k for _, links in said for k in links)
+    return dict(links_used=[[k.source, k.relation, k.target] for k in used], rules=[text for text, _ in said])
 
 
 def known(graph):
