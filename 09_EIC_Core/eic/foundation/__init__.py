@@ -5,7 +5,8 @@ from .loop import Control
 from .making import abilities
 from .operate import operate
 from .record import Record
-from .rules import TRUE
+from .rules import TRUE, UNKNOWN
+from .skills import Maker, want
 from .systems import load
 from .work import Work
 
@@ -21,6 +22,7 @@ class EIC:
         self.outside = Outside(self.record, outside or {})
         self.own = self.record.open(OWN)
         self.library = Library(self.own)
+        self.maker = Maker(self.own)
 
     def ask(self, id, description, words="", source="owner"):
         """Start a piece of work, or tell an open one something new. What rested on the old word is done again."""
@@ -31,15 +33,40 @@ class EIC:
     def pursue(self, id, effort=400000, seconds=120.0, learn=True):
         """Work on a case until its targets are met or a limit is reached, then on what the work taught EIC."""
         case, control = self.record.open(id), Control(effort, seconds)
-        work = Work(abilities(self.library), ["answer"])
+        work = Work(abilities(self.library), ["answer"], self.maker)
         course = work.go(case, control)
         if course.met:
             design = case.value("design")
+            if learn:
+                self.library.suggest(case.value("conditions")["unstated"], id)
             if learn and design["method"]:
                 reflect(self.own, design["method"], load(case.value("system")), Control(effort, seconds),
                         [k.split()[-1] for k in design["kept"]])
         return dict(met=course.met, why=course.why, steps=work.done, effort=control.spent,
                     answer=case.value("answer"), question=case.value("question"))
+
+    def want(self, id, name, needs, cases, source="owner"):
+        """Say that a claim is to be worked out from others, with cases of what it should come to."""
+        want(self.record.open(id), name, needs, cases, source)
+
+    def reach(self, id, target, effort=400000, seconds=60.0):
+        """Work until one claim of a case is known, making the ability for it when there is none."""
+        case, control = self.record.open(id), Control(effort, seconds)
+        work = Work(abilities(self.library), [target], self.maker)
+        course = work.go(case, control)
+        return dict(met=course.met, why=course.why, value=case.value(target), steps=work.done, able=case.value("able:" + target),
+                    question=None if course.met else case.value("question"), ask_next=case.value("ask next"), effort=control.spent)
+
+    def suggested(self):
+        """BCSO links EIC's own work points to, with the cases that showed each. They change nothing until approved."""
+        return {c.name[5:]: c.value for c in self.own.claims() if c.name.startswith("link:") and c.source == "EIC"
+                and self.own.status(c.name) == UNKNOWN}
+
+    def approve(self, link, owner, yes=True):
+        """The owner's word on a suggested link. It holds for this project; BCSO's own files are never written."""
+        if link not in self.suggested():
+            raise ValueError("no such suggestion")
+        self.own.learn("link:" + link, yes, "measured", owner)
 
     def operate(self, id, live, aims, effort=2000, seconds=120.0, watch=0):
         """Carry a finished design out in the live system it was made for, until the aims hold there.

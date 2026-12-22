@@ -33,6 +33,18 @@ class Library:
     def copy(self):
         return Library(None, methods=self.methods(), habits=self.habits())
 
+    def links(self):
+        """The links between BCSO classes that the owner has approved for this project."""
+        return list(dict.fromkeys(tuple(c.name[5:].split("|")) for c in self.own.claims() if c.name.startswith("link:")
+                and self.own.status(c.name) == TRUE)) if self.own else []
+
+    def suggest(self, links, where):
+        """Put links a finished design showed in front of the owner. A suggestion is never believed by itself."""
+        for link in links:
+            name = "link:" + "|".join(link)
+            seen = next((c.value for c in self.own.claims(name) if c.source == "EIC"), [])
+            self.own.learn(name, sorted({*seen, where}), "proposed", "EIC")
+
     def habits(self):
         """What earlier work showed about which sorts of change end up in an answer."""
         return self._habits if self.own is None else self.own.value("search habits") or {}

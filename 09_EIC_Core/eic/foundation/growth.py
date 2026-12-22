@@ -133,7 +133,7 @@ class Growth:
     """The loop's words for redesigning a system."""
     lasting = False
 
-    def __init__(self, library=None, look=True, mend=1.0, lost=3.0, seed=0, patience=0, habits=None, guide=None):
+    def __init__(self, library=None, look=True, mend=1.0, lost=3.0, seed=0, patience=0, habits=None):
         self.failures = []          # every way of breaking a limit found so far
         self.library, self.look = library, look
         self.mend, self.weight = mend, lost         # what mending an added part costs, and what a lost purpose weighs
@@ -143,7 +143,6 @@ class Growth:
         self.patience = patience    # how many changes in a row may wait for others before they pay off
         self.habits = habits or {}  # sort of change -> [times it was part of an answer, times it was tried]
         self.tried = Counter()
-        self.guide = guide          # what BCSO suggests trying first for this sort of trouble
 
     # ---- current state and underlying problem
 
@@ -224,8 +223,7 @@ class Growth:
         if isinstance(problem.what, str):
             return
         for step in self._all(design, picture, problem):
-            weight = (self._habit(step) if self.habits else 1) * (self.guide.weight(problem, step.do) if self.guide else 1)
-            yield replace(step, cost=step.cost * weight) if weight != 1 else step
+            yield replace(step, cost=step.cost * self._habit(step)) if self.habits else step
 
     def _all(self, design, picture, problem):
         if self.library:

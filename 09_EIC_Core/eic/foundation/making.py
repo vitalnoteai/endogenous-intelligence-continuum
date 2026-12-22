@@ -8,6 +8,7 @@ import tempfile
 
 from .explore import Engine
 from .growth import Design, Growth, bare, careful, trim, wider
+from .meaning import unstated
 from .probe import described, probe
 from .proof import clash
 from .recheck import recheck
@@ -28,7 +29,7 @@ def abilities(library=None):
         Ability("keep what already works", "05", ("design",), {"sound": TRUE}, _keep),
         Ability("build what is missing", "06-09", ("design",), {"sound": FALSE}, lambda c, k: _grow(c, k, library), 8),
         Ability("check it a second way", "11", ("verified",), {"design": TRUE}, _recheck, 2),
-        Ability("ask what BCSO links to the new parts", "08", ("conditions",), {"verified": TRUE}, _probe, 2),
+        Ability("ask what BCSO links to the new parts", "08", ("conditions",), {"verified": TRUE}, lambda c, k: _probe(c, library), 2),
         Ability("write it out", "10", ("work",), {"verified": TRUE, "conditions": TRUE}, _write),
         Ability("run what was written", "11", ("usable",), {"work": TRUE}, _use, 2),
         Ability("put the answer together", "10", ("answer",), {"usable": TRUE}, _answer),
@@ -117,9 +118,9 @@ def _recheck(case, control):
     case.learn("verified", good, "simulated", "second check", ["design"])
 
 
-def _probe(case, control):
-    system = load(case.value("design")["system"])
-    case.learn("conditions", dict(meanings=described(system), tried=probe(system)), "simulated", "EIC", ["design"])
+def _probe(case, library):
+    system, more = load(case.value("design")["system"]), library.links() if library else ()
+    case.learn("conditions", dict(meanings=described(system, more), tried=probe(system, more), unstated=unstated(system, more)), "simulated", "EIC", ["design"])
 
 
 def _write(case, control):

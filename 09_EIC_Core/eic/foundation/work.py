@@ -40,11 +40,15 @@ class Gap:
 class Work:
     lasting = True
 
-    def __init__(self, abilities, targets):
-        self.abilities, self.targets = list(abilities), list(targets)
+    def __init__(self, abilities, targets, maker=None):
+        """maker: what to do about a claim nothing here can settle; see `skills.Maker`."""
+        self.given, self.targets, self.maker = list(abilities), list(targets), maker
+        self.abilities = self.given
         self.done = []                # (stage, ability, what it was for), in the order it happened
 
     def picture(self, case, control):
+        if self.maker:                # an ability made for this case works from the moment it is there
+            self.abilities = self.given + self.maker.abilities(case)
         names = {n for a in self.abilities for n in (*a.gives, *a.needs)} | set(self.targets)
         return {n: case.status(n) for n in names}
 
