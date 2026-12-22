@@ -196,4 +196,9 @@ experiments speak about intelligence. None of these bodies has reviewed or appro
 
 `test_person` (1), `test_a_person_can_go_on_after_a_limit_but_only_past_it_by_changing_it`. It failed before this work too. The test expects a
 move after tick 25, but in its case EIC makes the same moves with no limits set, the last at tick 20. With cause alpha
-it does move on after the same stops. The test is unchanged. Two practice cases also hold support too long. The older notes on the test worlds are in Git history before this date.
+it does move on after the same stops. The test is unchanged.
+
+`test_foundation::test_a_later_method_is_built_on_an_earlier_one` comes and goes: with four tests at once it failed in 3 of 6 runs
+at b734d1a and in 4 of 6 with the controller work merged. The same hash seed passes once and fails once. The cause is not known.
+
+Two practice cases also hold support too long. The older notes on the test worlds are in Git history before this date.
