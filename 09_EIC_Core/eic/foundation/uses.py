@@ -21,6 +21,7 @@ from .matching import shuffled
 SEARCH, PROPOSALS, CHECKS = USES = ("search", "proposals", "checks")
 WAYS = {SEARCH: ("pool", "parts"), PROPOSALS: ("pool", "parts"), CHECKS: ("pool", "parts", "all")}
 AS_IT_IS, OFF = "as it is", "off"
+_cards = None
 _set = {u: dict(links=AS_IT_IS, by="pool") for u in USES}
 
 
@@ -39,6 +40,19 @@ def switch(**settings):
         new[use] = dict(_set[use], **how)
     _set.update(new)
     return before
+
+
+def switch_cards(how=None):
+    """What the records state about a class (cards.py), on top of the links and only where those are read by parts. Off unless switched on.
+
+    how: None for off, else dict(deal=, seed=, relied=) as Stated in forecasts.py takes them. Returns the setting before."""
+    global _cards
+    before, _cards = _cards, dict(how) if how else None
+    return before
+
+
+def cards():
+    return dict(_cards) if _cards else None
 
 
 def by(use):

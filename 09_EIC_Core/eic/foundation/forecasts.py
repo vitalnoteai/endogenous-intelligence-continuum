@@ -13,11 +13,14 @@ from collections import defaultdict
 
 import numpy as np
 
+from . import cards
 from .binding import UNSEEN, Binding, bind, ties
+from .laws import WAITED
 from .mechanisms import HOLDS
 
 FIRST, SECOND, ASKED = "first", "second", "asked"           # the step that works on it, the one that answers, the move in question
 COUNTS, SWITCH, TURNS = "counts", "switch", "turns"
+IS = "is"                                                   # a claim about the move itself, to be held against its card
 SWITCHES = {body for r, (_, body, _) in HOLDS.items() if "not s" not in body}
 FLIPS = {body for r, (_, body, _) in HOLDS.items() if "not s" in body}
 
@@ -44,11 +47,28 @@ def links(body, start, test):
     return None
 
 
+def claims(asked, body, start, chosen, test):
+    """What an explanation says of the move in question in the words of the cards (cards.py), as (slot, way)."""
+    what, enough = shape(body, start), ">=" in test
+    first, second = chosen[0], chosen[1] if len(chosen) > 1 else None
+    end = lambda move: "itself" if move == WAITED else "other"
+    if what == SWITCH and test == "{}":
+        return [("condition", "before")]
+    if what != COUNTS:
+        return []
+    if "x[@0]" not in body:                                 # every step counts, and one kind of step starts it over
+        return [("amount", "time"), *([("condition", "before")] if enough else [])]
+    if first == asked:                                      # it is the move's own doing
+        return [("amount", "each"), ("ended by", end(second) if "x[@1]" in body else "never")]
+    return [("condition", "before")] if enough else []
+
+
 class Forecasts:
     """How much the links of BCSO speak for each explanation, given what each part may be."""
 
-    def __init__(self, binding):
-        self.binding, self.reading = binding, binding.reading
+    def __init__(self, binding, cards=None):
+        """cards: a Stated, what the records say of each class, or None to go by the links alone."""
+        self.binding, self.reading, self.cards = binding, binding.reading, cards
         self._rows, self._weights, self._staked = {}, {}, {}
 
     def odds(self, part):
@@ -58,11 +78,14 @@ class Forecasts:
 
     def weight(self, asked, body, start, chosen, test):
         """How much more, or less, than an explanation nothing is known about. `chosen` are the moves that fill its places."""
-        claimed = links(body, start, test)
-        if claimed is None:
-            return 1.0
-        who = {FIRST: chosen[0], SECOND: chosen[1] if len(chosen) > 1 else None, ASKED: asked}
-        return self._value(tuple(sorted({(who.get(a, a), sort, who.get(b, b)) for a, sort, b in claimed})))
+        claimed = self._claimed(asked, body, start, chosen, test)
+        return self._value(claimed) if claimed else 1.0
+
+    def _claimed(self, asked, body, start, chosen, test):
+        claimed = links(body, start, test) or []
+        who = {FIRST: chosen[0] if chosen else None, SECOND: chosen[1] if len(chosen) > 1 else None, ASKED: asked}
+        said = claims(asked, body, start, chosen, test) if self.cards and chosen else []
+        return tuple(sorted({(who.get(a, a), sort, who.get(b, b)) for a, sort, b in claimed} | {(asked, IS, f"{slot}={way}") for slot, way in said}))
 
     def in_sight(self, asked, record):
         """The same for an explanation by something in sight: the move needs that record to be so."""
@@ -90,6 +113,10 @@ class Forecasts:
             mine = _all(read.speaks[s] for s in unseen.get(part, ()))
             out = mine @ there if mine is not None else np.full(n, there.sum())
         for a, sort, b in direct:
+            if sort == IS:                                  # what the record of a class says of its own way of behaving
+                v = self.cards.speaks(*b.split("="))
+                out = out * (v if part == a else float(v @ self.odds(a)) if self.odds(a) is not None else 1.0)
+                continue
             if a == b:
                 continue
             if part == a:
@@ -131,11 +158,10 @@ class Forecasts:
         return self.binding.with_news(news)
 
     def _staked_by(self, part, asked, body, start, chosen, test):
-        claimed = links(body, start, test)
-        if claimed is None:
+        claimed = self._claimed(asked, body, start, chosen, test)
+        if not claimed:
             return 1.0
-        who = {FIRST: chosen[0], SECOND: chosen[1] if len(chosen) > 1 else None, ASKED: asked}
-        key = part, tuple(sorted({(who.get(a, a), sort, who.get(b, b)) for a, sort, b in claimed}))
+        key = part, claimed
         if key not in self._staked:
             self._staked[key] = self._about(key[1], part)[0] if any(part in (a, b) for a, _, b in key[1]) else self._value(key[1])
         return self._staked[key]
@@ -158,6 +184,27 @@ def _all(arrays):
     for a in arrays:
         out = a if out is None else out * a
     return out
+
+
+class Stated:
+    """The cards as weights: how much what a class states speaks for a way of behaving. A class that states nothing of the slot gets 1."""
+
+    def __init__(self, reading, deal="as it is", seed=0, relied=0.0):
+        """relied: how much more often than chance a card was right about such a way, from 0 to 1. Counted by practice/cards_fit.py."""
+        self.reading, self.relied, self._held = reading, relied, {}
+        self.ways = cards.dealt(deal, seed, {c: int(k) for c, k in zip(reading.ids, reading.kind)})
+
+    def speaks(self, slot, way):
+        if (slot, way) not in self._held:
+            said = [self.ways[c][slot] for c in self.reading.ids]
+            known = [s for s in said if s != cards.UNKNOWN]
+            usual = sum(way in s for s in known) / len(known) if known else 0.0
+            v = np.ones(len(said) + 1)
+            if 0 < usual < 1:
+                hit = usual + self.relied * (1 - usual)
+                v[:-1] = [1.0 if s == cards.UNKNOWN else hit / usual if way in s else (1 - hit) / (1 - usual) for s in said]
+            self._held[slot, way] = v
+        return self._held[slot, way]
 
 
 # ---- how far to rely on them
@@ -196,8 +243,9 @@ class Belief:
 class Believing:
     """What rivals.py asks for one live system. What it finds out goes back to the classes the parts may be, so results decide between them."""
 
-    def __init__(self, system, graph, bits=0.0):
-        self.system, self.bits, self.forecasts = system, bits, Forecasts(bind(system, (), graph))
+    def __init__(self, system, graph, bits=0.0, cards=None):
+        binding = bind(system, (), graph)
+        self.system, self.bits, self.forecasts = system, bits, Forecasts(binding, Stated(binding.reading, **cards) if cards else None)
 
     def __call__(self, move, explanations):
         return Belief(self.forecasts, move, explanations, self.bits)
@@ -206,7 +254,7 @@ class Believing:
         """Of the explanations `before`, only those in `left` fit what was seen of this move."""
         unseen = [[x for x in group if not isinstance(x, str)] for group in (before, left)]
         if all(unseen):
-            self.forecasts = Forecasts(self.forecasts.after(move, *unseen))
+            self.forecasts = Forecasts(self.forecasts.after(move, *unseen), self.forecasts.cards)
 
     def said(self, events=()):
         """What each part may be after all of it: the description, what was seen to happen, and which forecasts came true."""

@@ -39,7 +39,7 @@ def believing(system, own):
     """How likely each explanation of a surprise is beforehand, when BCSO's links are read through what the parts may be; else None."""
     if uses.by(uses.PROPOSALS) != "parts":
         return None
-    return Believing(system, uses.graph(uses.PROPOSALS), (own.value(TRUST) or {}).get("bits", 0.0))
+    return Believing(system, uses.graph(uses.PROPOSALS), (own.value(TRUST) or {}).get("bits", 0.0), uses.cards())
 
 
 def earned(own, case):

@@ -34,6 +34,19 @@ def score(held, asked):
     return stated, right
 
 
+def relied(held, asked, kinds, without=()):
+    """How much more often than chance the cards were right, from 0 to 1, pulled towards 0 as if two more questions had shown nothing."""
+    over = room = 0.0
+    for name, slot, way, classes in asked:
+        said = [held[c][slot] for c in classes if held[c][slot] != cards.UNKNOWN] if name not in without else []
+        known = [v[slot] for v in held.values() if v[slot] != cards.UNKNOWN]
+        usual = sum(way in s for s in known) / len(known) if known else 0.0
+        if said and usual < 1:
+            over += sum(way in s for s in said) / len(said) - usual
+            room += 1 - usual
+    return max(0.0, over / (room + 2))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--deals", type=int, default=5000)
@@ -48,6 +61,7 @@ if __name__ == "__main__":
     print(f"\nreal cards: {len(asked)} questions, {stated} with a statement, {right:.2f} agree")
     known = {s: sum(real[c][s] != cards.UNKNOWN for c in real) for s in cards.WAYS}
     print("classes with a statement, of", len(real), known)
+    print(f"relied on: {relied(real, asked, kinds):.3f}")
     for how in ("classes", "same kind", "values"):
         got = [score(cards.dealt(how, i, kinds), asked) for i in range(n)]
         print(f"{how:10} mean {sum(s for s, _ in got) / n:.2f} stated, {sum(x for _, x in got) / n:.2f} agree; as many or more agree in {sum(x >= right - 1e-9 for _, x in got) / n:.3f} of deals")
