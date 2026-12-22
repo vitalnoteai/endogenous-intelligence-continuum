@@ -35,3 +35,21 @@ not, EIC stays as it was.
 
 **Not shown by any result here.** That EIC knows what people mean in general, that the views are new to the world, or
 anything about superintelligence. The pieces the views are made of were supplied by the engineer.
+
+# Second test: does practice let EIC solve what it could not? Declared before the test folder was opened
+
+**Question.** The core thread gave EIC a way to make operations of its own (`foundation/words.py`). Do the operations it makes
+for itself help on public problems it never met?
+
+**Practice.** `EIC.advance` with `Operations()`, on work EIC sets itself, 1,800 processor seconds. No public problem is used.
+A second EIC may also practise on the number-only problems among the 185 set apart for practice from MBPP.
+
+**Test.** The 113 problems of MBPP set aside by fingerprint, opened by nobody. EIC sees 12 to 16 cases of each, numbers and
+results only, and an answer counts when it is right on up to 24 other cases it never saw. 100,000 effort for each problem.
+Compared: the same EIC with nothing kept, and with what it kept. Run once.
+
+**It counts** only if with what it kept EIC solves more problems than without, and a sign test over the problems where the two
+differ gives less than 1 in 20 by luck. Problems it could solve before and no longer can are reported beside it.
+
+**Known limit.** Which general pieces exist (going on a number of times, or while something holds) was decided by the
+engineer, after hearing that EIC lacked repetition over numbers. The published solutions were not looked at.
