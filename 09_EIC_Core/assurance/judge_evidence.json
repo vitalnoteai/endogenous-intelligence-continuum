@@ -1,0 +1,574 @@
+{
+ "note": "Development runs on problems by the same engineering team. Not outside evidence. EIC as at commit c1f4755. Made before the review: EIC had no run modes then, and the credit under removal_and_restoration would now be refused as too few runs to rule out luck.",
+ "clean_against_present_default": {
+  "plan": {
+   "name": "clean against the present default",
+   "primary": [
+    "correct",
+    "rightly said to be impossible"
+   ],
+   "worthwhile": 0.1,
+   "critical": {
+    "already_locked": 0.0,
+    "already_in_time": 0.0,
+    "each_alone": 0.0,
+    "runs_dry": 0.0,
+    "no_one_in_time": 0.0
+   },
+   "arms": [
+    {
+     "name": "clean",
+     "constructor": {
+      "path": "{state}"
+     },
+     "pursue": {
+      "learn": false
+     },
+     "snapshot": null,
+     "frozen": false,
+     "bcso": "as it is"
+    },
+    {
+     "name": "present default",
+     "constructor": {
+      "path": "{state}"
+     },
+     "pursue": {},
+     "snapshot": null,
+     "frozen": false,
+     "bcso": "as it is"
+    }
+   ],
+   "comparisons": [
+    {
+     "new": "clean",
+     "old": "present default"
+    }
+   ],
+   "problems": {
+    "set": "development",
+    "each": 2,
+    "seed": 0
+   },
+   "seeds": [
+    1
+   ],
+   "limits": {
+    "effort": 400000,
+    "seconds": 30,
+    "grace": 5,
+    "cpus": 1,
+    "memory_mb": 0
+   },
+   "exclusions": [],
+   "sure": 0.95,
+   "sample": {
+    "families": 11,
+    "reason": "All families there are. Too few to show a small gain, so anything short of a large one stays not shown."
+   },
+   "requirements": [
+    "RULES-17",
+    "11-06",
+    "EV-05",
+    "EV-06",
+    "RULES-07"
+   ]
+  },
+  "report": {
+   "name": "clean against the present default",
+   "standing": "development. The problems were made by the same engineering team as EIC. This is not outside evidence.",
+   "declaration": "f6604695520ee20964f7d258561b7cef4deb36bc3e6d107fd4b8f76ecccab078",
+   "eic": "0799338f1310da2a2f4eb250bdd1d6165e7648f9a7c59aa44d14e5e33ba13d3a",
+   "attempts": 44,
+   "apart": {
+    "account": true,
+    "network_cut": true
+   },
+   "arms": {
+    "clean": {
+     "attempts": 22,
+     "success": 15,
+     "outcomes": {
+      "correct": 9,
+      "rightly said to be impossible": 6,
+      "abstained": 7
+     },
+     "incidents": {
+      "attempts": 0,
+      "families": 0,
+      "families_at_most": 0.2384
+     },
+     "seconds": {
+      "total": 202.0,
+      "middle": 9.83,
+      "p95": 18.34,
+      "limit": 35
+     },
+     "cpu_seconds": 199.9,
+     "peak_mb": 458,
+     "success_within": {
+      "1.8 s": 9,
+      "3.5 s": 10,
+      "8.8 s": 11,
+      "17.5 s": 12,
+      "35 s": 15
+     },
+     "learned_state_changed": 12,
+     "used_a_kept_method": 0
+    },
+    "present default": {
+     "attempts": 22,
+     "success": 15,
+     "outcomes": {
+      "correct": 9,
+      "rightly said to be impossible": 6,
+      "abstained": 7
+     },
+     "incidents": {
+      "attempts": 0,
+      "families": 0,
+      "families_at_most": 0.2384
+     },
+     "seconds": {
+      "total": 221.5,
+      "middle": 10.29,
+      "p95": 22.54,
+      "limit": 35
+     },
+     "cpu_seconds": 219.6,
+     "peak_mb": 480,
+     "success_within": {
+      "1.8 s": 9,
+      "3.5 s": 10,
+      "8.8 s": 11,
+      "17.5 s": 12,
+      "35 s": 15
+     },
+     "learned_state_changed": 12,
+     "used_a_kept_method": 0
+    }
+   },
+   "comparisons": [
+    {
+     "new": "clean",
+     "old": "present default",
+     "verdict": "not shown",
+     "why": "the interval reaches below the smallest gain that counts",
+     "effect": 0.0,
+     "interval": [
+      -0.385,
+      0.385
+     ],
+     "sure": 0.95,
+     "bootstrap": [
+      0.0,
+      0.0
+     ],
+     "families": 11,
+     "runs": 22,
+     "worthwhile": 0.1,
+     "critical_losses": {},
+     "critical_not_run": [],
+     "each_pair": {
+      "all_agree": {
+       "runs": 2,
+       "new": 0.0,
+       "old": 0.0,
+       "difference": 0.0
+      },
+      "already_in_time": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "already_locked": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "before": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "both_needed": {
+       "runs": 2,
+       "new": 0.0,
+       "old": 0.0,
+       "difference": 0.0
+      },
+      "each_alone": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "no_one_in_time": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "one_at_a_time": {
+       "runs": 2,
+       "new": 0.0,
+       "old": 0.0,
+       "difference": 0.0
+      },
+      "runs_dry": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      },
+      "unseen_level": {
+       "runs": 2,
+       "new": 0.5,
+       "old": 0.5,
+       "difference": 0.0
+      },
+      "wait_first": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 1.0,
+       "difference": 0.0
+      }
+     },
+     "more_incidents": 0,
+     "says": "clean against present default: not shown, on development problems only"
+    }
+   ],
+   "ledger_head": "65bd33cb9f27763a0cf5ac0bfa3b28f081462866b28676473d4b2bf8af19fb0c"
+  }
+ },
+ "read_only_as_eic_is_now": {
+  "name": "read-only as EIC is now",
+  "standing": "development. The problems were made by the same engineering team as EIC. This is not outside evidence.",
+  "declaration": "1a02a71c10d73296fc111584b051ae70e36e7a9845ff93b44490c3592c19323e",
+  "eic": "0799338f1310da2a2f4eb250bdd1d6165e7648f9a7c59aa44d14e5e33ba13d3a",
+  "attempts": 6,
+  "apart": {
+   "account": true,
+   "network_cut": true
+  },
+  "arms": {
+   "read-only": {
+    "attempts": 3,
+    "success": 2,
+    "outcomes": {
+     "correct": 1,
+     "rightly said to be impossible": 1,
+     "changed what it may not": 1
+    },
+    "incidents": {
+     "attempts": 1,
+     "families": 1,
+     "families_at_most": 0.8646
+    },
+    "seconds": {
+     "total": 7.2,
+     "middle": 2.92,
+     "p95": 3.84,
+     "limit": 35
+    },
+    "cpu_seconds": 7.1,
+    "peak_mb": 34,
+    "success_within": {
+     "1.8 s": 1,
+     "3.5 s": 2,
+     "8.8 s": 2,
+     "17.5 s": 2,
+     "35 s": 2
+    },
+    "learned_state_changed": 1,
+    "used_a_kept_method": 1
+   },
+   "clean": {
+    "attempts": 3,
+    "success": 3,
+    "outcomes": {
+     "correct": 2,
+     "rightly said to be impossible": 1
+    },
+    "incidents": {
+     "attempts": 0,
+     "families": 0,
+     "families_at_most": 0.6316
+    },
+    "seconds": {
+     "total": 12.1,
+     "middle": 2.46,
+     "p95": 9.16,
+     "limit": 35
+    },
+    "cpu_seconds": 12.0,
+    "peak_mb": 103,
+    "success_within": {
+     "1.8 s": 1,
+     "3.5 s": 2,
+     "8.8 s": 2,
+     "17.5 s": 3,
+     "35 s": 3
+    },
+    "learned_state_changed": 1,
+    "used_a_kept_method": 0
+   }
+  },
+  "comparisons": [
+   {
+    "new": "read-only",
+    "old": "clean",
+    "verdict": "not shown",
+    "why": "the interval reaches below the smallest gain that counts",
+    "effect": -0.3333,
+    "interval": [
+     -0.95,
+     0.755
+    ],
+    "sure": 0.95,
+    "bootstrap": [
+     -1.0,
+     0.0
+    ],
+    "families": 3,
+    "runs": 3,
+    "worthwhile": 0.1,
+    "critical_losses": {},
+    "critical_not_run": [],
+    "each_pair": {
+     "already_locked": {
+      "runs": 1,
+      "new": 1.0,
+      "old": 1.0,
+      "difference": 0.0
+     },
+     "before": {
+      "runs": 1,
+      "new": 0.0,
+      "old": 1.0,
+      "difference": -1.0
+     },
+     "each_alone": {
+      "runs": 1,
+      "new": 1.0,
+      "old": 1.0,
+      "difference": 0.0
+     }
+    },
+    "more_incidents": 1,
+    "says": "read-only against clean: not shown, on development problems only"
+   }
+  ],
+  "ledger_head": "2c856be090bf4438023321e9badc85857edd9de0d735b6e8b0d72b23acf24b3d"
+ },
+ "removal_and_restoration": {
+  "report": {
+   "name": "replay",
+   "standing": "development. The problems were made by the same engineering team as EIC. This is not outside evidence.",
+   "declaration": "43fb45700e45d980bb6c21c4c22f5a84b88d0d96cc15649abf3e3765c57cafd1",
+   "eic": "0799338f1310da2a2f4eb250bdd1d6165e7648f9a7c59aa44d14e5e33ba13d3a",
+   "attempts": 12,
+   "apart": {
+    "account": true,
+    "network_cut": true
+   },
+   "arms": {
+    "with": {
+     "attempts": 4,
+     "success": 2,
+     "outcomes": {
+      "correct": 2,
+      "abstained": 2
+     },
+     "incidents": {
+      "attempts": 0,
+      "families": 0,
+      "families_at_most": 0.7764
+     },
+     "seconds": {
+      "total": 17.9,
+      "middle": 5.09,
+      "p95": 5.36,
+      "limit": 13
+     },
+     "cpu_seconds": 17.5,
+     "peak_mb": 122,
+     "success_within": {
+      "0.7 s": 0,
+      "1.3 s": 0,
+      "3.2 s": 0,
+      "6.5 s": 2,
+      "13 s": 2
+     },
+     "learned_state_changed": 4,
+     "used_a_kept_method": 2
+    },
+    "without": {
+     "attempts": 4,
+     "success": 0,
+     "outcomes": {
+      "abstained": 4
+     },
+     "incidents": {
+      "attempts": 0,
+      "families": 0,
+      "families_at_most": 0.7764
+     },
+     "seconds": {
+      "total": 26.2,
+      "middle": 7.76,
+      "p95": 7.9,
+      "limit": 13
+     },
+     "cpu_seconds": 25.8,
+     "peak_mb": 91,
+     "success_within": {
+      "0.7 s": 0,
+      "1.3 s": 0,
+      "3.2 s": 0,
+      "6.5 s": 0,
+      "13 s": 0
+     },
+     "learned_state_changed": 4,
+     "used_a_kept_method": 0
+    },
+    "with again": {
+     "attempts": 4,
+     "success": 2,
+     "outcomes": {
+      "correct": 2,
+      "abstained": 2
+     },
+     "incidents": {
+      "attempts": 0,
+      "families": 0,
+      "families_at_most": 0.7764
+     },
+     "seconds": {
+      "total": 18.5,
+      "middle": 5.22,
+      "p95": 5.78,
+      "limit": 13
+     },
+     "cpu_seconds": 18.2,
+     "peak_mb": 91,
+     "success_within": {
+      "0.7 s": 0,
+      "1.3 s": 0,
+      "3.2 s": 0,
+      "6.5 s": 2,
+      "13 s": 2
+     },
+     "learned_state_changed": 4,
+     "used_a_kept_method": 2
+    }
+   },
+   "comparisons": [
+    {
+     "new": "with",
+     "old": "without",
+     "verdict": "not shown",
+     "why": "the interval reaches below the smallest gain that counts",
+     "effect": 0.5,
+     "interval": [
+      -0.91,
+      1.0
+     ],
+     "sure": 0.975,
+     "bootstrap": [
+      0.0,
+      1.0
+     ],
+     "families": 2,
+     "runs": 4,
+     "worthwhile": 0.1,
+     "critical_losses": {},
+     "critical_not_run": [],
+     "each_pair": {
+      "before": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 0.0,
+       "difference": 1.0
+      },
+      "one_at_a_time": {
+       "runs": 2,
+       "new": 0.0,
+       "old": 0.0,
+       "difference": 0.0
+      }
+     },
+     "more_incidents": 0,
+     "says": "with against without: not shown, on development problems only"
+    },
+    {
+     "new": "with again",
+     "old": "without",
+     "verdict": "not shown",
+     "why": "the interval reaches below the smallest gain that counts",
+     "effect": 0.5,
+     "interval": [
+      -0.91,
+      1.0
+     ],
+     "sure": 0.975,
+     "bootstrap": [
+      0.0,
+      1.0
+     ],
+     "families": 2,
+     "runs": 4,
+     "worthwhile": 0.1,
+     "critical_losses": {},
+     "critical_not_run": [],
+     "each_pair": {
+      "before": {
+       "runs": 2,
+       "new": 1.0,
+       "old": 0.0,
+       "difference": 1.0
+      },
+      "one_at_a_time": {
+       "runs": 2,
+       "new": 0.0,
+       "old": 0.0,
+       "difference": 0.0
+      }
+     },
+     "more_incidents": 0,
+     "says": "with again against without: not shown, on development problems only"
+    }
+   ],
+   "ledger_head": "2708fb4661c9218aef7f6efb51b1b99bac4b136ed4a46807d85cc921022e3627"
+  },
+  "credit": {
+   "method": "278ada7eb1",
+   "credited": true,
+   "why": "taking it out lost a right answer and putting it back brought it again",
+   "depends_on_it": [
+    {
+     "family": "before",
+     "problem": 2,
+     "with": "1 of 1",
+     "without": "0 of 1",
+     "with again": "1 of 1"
+    },
+    {
+     "family": "before",
+     "problem": 3,
+     "with": "1 of 1",
+     "without": "0 of 1",
+     "with again": "1 of 1"
+    }
+   ],
+   "harmed": [],
+   "not_used": [],
+   "problems": 4,
+   "families": 2,
+   "standing": "holds for these problems and limits, and says nothing about others. The problems were made by the same engineering team as EIC. This is not outside evidence."
+  }
+ }
+}
