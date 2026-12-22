@@ -10,6 +10,7 @@ import math
 
 from .. import pathway, permissions, planner
 from ..contracts import Reading
+from .effects import reviewed
 from .elapsed import Unmeasured, exact, instant, situations
 from .events import GOOD
 from .explore import TooLarge
@@ -90,6 +91,7 @@ class Numeric:
         idle = nothing(self.log.case.id, revision, (instant(at) + timedelta(seconds=every)).isoformat())
         if not self.seen or self.seen[-1].tick >= self.brief["ticks"] or self.seen[-1].busy or self.seen[-1].asked:
             return [idle]
+        self.controller.failed(self._failed())
         plan, handoffs, self.changes = self.controller.propose(self.seen, self.brief)
         if self.changes.get("settings", self.controller.settings).stop:
             self.stopped = self.changes["settings"].stop                   # past a hard limit nobody acts, whoever proposes it
@@ -115,6 +117,17 @@ class Numeric:
                                         (instant(at) + timedelta(seconds=every)).isoformat(),
                                         float(sum(self.brief["moves"][m]["cost"] for m, _, _ in course)), plan.reason))
         return out
+
+    def _failed(self):
+        """Repairs in a row that did not do what was forecast. Read from the record each time, so that starting again does not
+        hand out the tries anew. One whose outcome is not known yet counts neither way."""
+        n = 0
+        for action, target, body, fits in reviewed(self.log.case):
+            body = {k: v for k, v in body.items() if k != "occurrence"} if isinstance(body, dict) else body
+            same = next((x for x in self.same if (x.action, x.target, x.body) == (action, target, body)), None)
+            if same and self.brief["moves"][same.move]["kind"] == "act" and fits is not None:
+                n = 0 if fits else n + 1
+        return n
 
     def kept(self):
         self.controller.adopt(self.changes)
