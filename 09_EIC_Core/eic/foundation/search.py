@@ -21,7 +21,7 @@ import os
 import random
 
 from .explore import TooLarge
-from .growth import Design, Growth, build, sort_of
+from .growth import Design, Growth, build, sort_of, trim
 from .loop import Control, Course
 from .mechanics import blamed, likely, mentions, relation_of
 
@@ -44,6 +44,7 @@ PRIOR = (1.0, 200.0)      # a way nothing is known about: one step forward for 2
 FADE = 0.8                # what a lesson keeps of its weight with every further piece of work
 TURN = 6                  # choices a way makes before it is asked again who goes next
 LESSER = 0.6              # what an answer is worth that gives up something nobody asked to keep
+GRACE = 0.5               # after a first answer, this share of the effort it took goes into finding a better one
 AFTER = 1.0               # once there is such an answer, the full aim still gets this many times the effort spent so far
 SLOTS = 1 << 20
 
@@ -99,6 +100,7 @@ class Pool:
         self.habits = lore.get("habits") or {}
         self.items, self.taken, self.ways = [], bytearray(), []
         self.best, self.nearest, self.met, self.sort = None, None, None, None
+        self.mets, self.until = [], 0
         self.spent, self.problems, self.forward = 0, set(), Counter()
         self.add((0.0,) * 9, False, "open", (Design(system), (), (), None))
 
@@ -116,7 +118,7 @@ class Pool:
         """Let one way make a few choices. False when nothing is left."""
         if not self.ways:
             self._take(0, None, control)
-            return self.met is None
+            return self.met is None               # nothing was wrong
         free = [w for w in self.ways if w.free]
         others = [w for w in self.ways if not w.free]
         group = free if not others or self.rng.random() < FREE_SHARE else others
@@ -131,7 +133,7 @@ class Pool:
             before = control.spent
             way.here[0] += self._take(n, way, control)
             way.here[1] += control.spent - before + 1
-            if self.met is not None:
+            if self.met is not None and self.spent >= self.until:
                 return False
         return True
 
@@ -154,7 +156,9 @@ class Pool:
             forward = 1.0 if self.best is not None else 0.0
             self.best, self.nearest = far, (design, steps, problem)
         if problem is None:
-            self.met = (design, steps, line + (name,))
+            self.mets.append((design, steps, line + (name,)))
+            if self.met is None:
+                self.met, self.until = self.mets[0], self.spent + control.spent * GRACE + 1
             return 3.0
         told = str(problem)
         if told not in self.problems:                    # a new way of going wrong teaches every other design something
@@ -315,8 +319,9 @@ class _Worker:
     def report(self):
         out = []
         for p in self.pools:
+            others = [(d.edits, d.origin, steps) for d, steps, _ in p.mets[1:6]]
             d, steps = (p.met[0], p.met[1]) if p.met else (p.nearest[0], p.nearest[1]) if p.nearest else (None, ())
-            out.append(dict(met=bool(p.met), edits=d.edits if d else (), origin=d.origin if d else (), steps=steps, far=p.best if p.best is not None else 99,
+            out.append(dict(met=bool(p.met), others=others, edits=d.edits if d else (), origin=d.origin if d else (), steps=steps, far=p.best if p.best is not None else 99,
                             problem=str(p.nearest[2]) if p.nearest else "", tried=p.growth.tried, looked=len(p.problems), lesson=p.lesson(), sort=p.sort))
         return dict(aims=out, failures=self.failures, spent=self.control.spent, why=self.why)
 
@@ -415,13 +420,24 @@ def _joined(got, aims, control):
     for i, system in enumerate(aims):
         good = [g["aims"][i] for g in got if g["aims"][i]["met"]]
         if good:
-            best = min(good, key=lambda a: (len(a["edits"]), str(a["edits"])))
-            design = Design(build(system, best["edits"]), best["edits"], origin=best["origin"])
-            return Found(Course(design, True, "every target is met", list(best["steps"]), looked, nearest=design), failures, control.spent, tried, i, lore)
+            all_ = [(a["edits"], a["origin"], a["steps"]) for a in good] + [x for a in good for x in a["others"]]
+            design, steps = _best(system, all_)
+            return Found(Course(design, True, "every target is met", list(steps), looked, nearest=design), failures, control.spent, tried, i, lore)
     near = min((a for g in got for a in g["aims"][-1:]), key=lambda a: a["far"])
     whys = [g["why"] for g in got[1:] or got]
     why = "no step is left to try" if all(w == "no step is left to try" for w in whys) else next(w for w in whys if w != "no step is left to try")
     return Found(Course(None, False, why, list(near["steps"]), looked, problems=[near["problem"]] if near["problem"] else []), failures, control.spent, tried, 0, lore)
+
+
+def _best(system, answers):
+    """The answer that asks for least once everything it can do without is gone. It is also the one most likely to be of
+    use elsewhere, since it rests on fewer parts of this system."""
+    found = {}
+    for edits, origin, steps in sorted(answers, key=lambda x: (len(x[0]), str(x[0])))[:6]:
+        short = trim(Design(build(system, edits), edits, origin=origin), Control())
+        rests_on = {e.move or e.item.name for e in short.edits if e.do not in ("store", "kind")}
+        found.setdefault((len(short.edits), len(rests_on), str(short.edits)), (Design(build(system, edits), edits, origin=origin), steps))
+    return found[min(found)]
 
 
 # ---- what a piece of work teaches about searching
@@ -448,7 +464,8 @@ def learned(lore, found, edits):
     works = lore.get("works", 0) + 1
     if works % 4 == 0:
         mixes = _mixed(ways, mixes, works)
-    return dict(ways=ways, links=links, mixes=mixes, works=works)
+    now = {*START, *mixes}
+    return dict(ways={s: {n: v for n, v in w.items() if n in now} for s, w in ways.items()}, links=links, mixes=mixes, works=works)
 
 
 def _mixed(ways, mixes, works, most=3):
