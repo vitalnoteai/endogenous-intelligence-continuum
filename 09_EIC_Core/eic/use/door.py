@@ -103,4 +103,4 @@ class Door:
         return [dict(at=r["at"], person=r["person"], act=r["act"]) for r in self.record.db.execute("SELECT * FROM turned_away ORDER BY rowid")]
 
 
-ACTS = ("ask", "say", "correct", "attach", "work", "accept", "send", "share", "unshare", "state", "see", "report", "reached", "forget", "open", "pause")
+ACTS = ("ask", "say", "correct", "attach", "work", "operate", "accept", "send", "share", "unshare", "state", "see", "report", "reached", "forget", "open", "pause")

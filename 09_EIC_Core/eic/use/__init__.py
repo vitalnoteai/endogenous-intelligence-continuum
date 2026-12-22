@@ -21,7 +21,7 @@ from ..foundation.effects import DONE, READY, REFUSED, UNCLEAR, WAITING, Wish
 from ..foundation.elapsed import instant
 from ..foundation.events import GOOD, Log
 from ..foundation.loop import Control
-from ..foundation.modes import READ_ONLY
+from ..foundation.modes import CANDIDATE, READ_ONLY, RELEASED
 from ..foundation.proposals import Rules
 from ..foundation.record import Stale
 from ..understanding import work
@@ -30,7 +30,7 @@ from ..understanding.store import Refused, text as checked
 from .brief import decisive, shortened
 from .door import NO, Door, NotAllowed, Word, sealed
 from .lessons import HAPPENS, OTHER, Lessons
-from .out import Place, fits, judged, may_go, opens, package
+from .out import STATES, Place, fits, judged, may_go, opens, package
 from .steps import steps
 
 TABLES = """
@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS told("case" TEXT, person TEXT, n INTEGER, result TEXT
 DAY = 86400
 HOLD = 365                        # days after which an outcome no longer says anything about the delivery
 LOST = 600                        # seconds after which a delivery that was prepared and never sent is given up
+LOOKING = ("state", "see", "open")                       # acts that change nothing
 ASK = 2                           # questions put to the person at one time
 BY_HAND = 60.0                    # seconds a time that somebody remembers may be off, either way
 WORKED = ("yes", "partly", "no")
@@ -62,17 +63,19 @@ class People:
 
 
 class Use:
-    def __init__(self, mind, owner, keys, places, ledger, clock=None, feeds=None, mode=READ_ONLY):
+    def __init__(self, mind, owner, keys, places, ledger, clock=None, feeds=None, mode=READ_ONLY, live=None):
         """mind: understanding.Mind. keys: person -> secret key. places: name -> out.Place. ledger: where the separate checker writes.
 
         feeds: case id -> instruments that can tell how a result did, see foundation/attending.py. mode: what may be read of earlier
         lessons, see foundation/modes.py. With "clean", EIC works as if it had never heard how a result did.
+        live: name -> a live system a finished design can be carried out in, see foundation/operate.py.
         """
         self.mind, self.eic, self.ledger, self.places, self.mode = mind, mind.eic, ledger, dict(places), mode
         self.record, self.outside = self.eic.record, self.eic.outside
         if clock:
             self.outside.clock = clock
         self.feeds, self.who = feeds or (lambda case: ()), uuid.uuid4().hex
+        self.live = dict(live or {})
         self.record.db.executescript(TABLES)
         self.door = Door(self.record, owner, keys, self.outside.clock)
         self.duties, self.lessons = Duties(self.record, self.outside.clock), Lessons(self.eic.own, owner)
@@ -94,12 +97,15 @@ class Use:
             signature(act).bind(word, **said)
         except TypeError:
             raise Refused("Something in this does not belong there, or is missing.") from None
+        if word.case and word.act not in LOOKING:
+            self.record.open(word.case).mark("01", f"let in: {word.act}", person=word.person)
         return act(word, **said)
 
     def _ask(self, w, text, attached=()):
         """A new request. Only `text` is the person speaking. `attached` is (name, text, who may see it) and gives no orders."""
         contents = [self._content(*a) for a in attached]
         id = self.mind.hear(text)
+        self.record.open(id).mark("01", "let in: ask", person=w.person, new=True)
         for c in contents:
             self._keep(id, c)
         return self._state(self._at(w, id))
@@ -168,13 +174,39 @@ class Use:
         setup = self._setup(w.case)
         if counts is not None:
             self.mind.picture(w.case).say("counts", counts, "owner", "direct", "You said so")      # about this system only, so no other request learns it
-        found, _, _ = self.answers(w.case)
+        found, learned, _ = self.answers(w.case)
+        case, desk = self.record.open(w.case), self.mind.desk(w.case)
+        case.mark("02", "worked out what it is for", want=str(self.mind.picture(w.case).value("want") or case.words)[:200], open=[m["setting"] for m in desk.missing()][:5])
+        case.mark("03", "gathered what is known", from_use=sorted(learned), attached=[c.name[8:] for c in case.claims() if c.name.startswith("content:")],
+                  sources=sorted(self.eic.sources.all), taught_in_other_work=len(self.eic.library.methods()) if picked(found, "memory", "yes") else 0)
         work.begin(self.eic, setup, self.ledger, self.mind.today, found, w.case, self.mind.brief(w.case))
         return self._state(w)
 
     def _accept(self, w, yes):
         work.accept(self.eic, self._setup(w.case), yes, self.answers(w.case)[0], w.case)
         return self._state(w)
+
+    # ---- carrying it out in a live system
+
+    def _operate(self, w, system, aims, trials=0, seconds=60):
+        """Carry the finished design out in a live system the owner connected, until the aims hold there.
+
+        This word orders the steps. The settings for this request decide whether it also allows them, and which are allowed is
+        looked up again before each. trials: how many steps may be taken only to find something out.
+        """
+        if system not in self.live:
+            raise Refused("There is no such system.")
+        found = self.answers(w.case)[0]
+        state = work.report(self.eic, self._setup(w.case), found, w.case)["state"]
+        if state != "finished":
+            raise Refused("The result is not finished: " + STATES.get(state, state))
+        case, live = self.record.open(w.case), self.live[system]
+        self.mind.allow(w.case, [m["name"] for m in case.value("design")["system"]["moves"] if m["by"]], approved=True)
+        self.outside.ports["move"] = live
+        got = self.eic.operate(w.case, live, aims, seconds=seconds, trials=trials, mode=CANDIDATE if self._lasting(w.case) else RELEASED)
+        case.mark("CA", "took permitted steps in the live system", system=system, steps=len(got["steps"]), met=got["met"], why=got["why"], missing=got["missing"],
+                  back_to="05" if not got["met"] and got["missing"] else None)
+        return dict(self._state(w), live={k: got[k] for k in ("met", "why", "missing", "waiting_for", "still_to_check")} | dict(steps=len(got["steps"])))
 
     # ---- the way out
 
@@ -208,6 +240,7 @@ class Use:
             why += [f"{HAPPENS[k]}: this happened in {v['happened']} of {v['of']} earlier uses that were reported" for k, v in learned.items()
                     if any(f["event"] == k for f in report.get("fails") or ())]
             case.learn("held:" + place, dict(why=why, to=to), "inferred", "EIC")
+            case.mark("12", "held it back", to=to, place=place, why=why)
             return dict(state="held", result=mark, why=why, where=None)
         return self._deliver(case, rev, w, place, to, mark, text, after, picture)
 
@@ -234,6 +267,8 @@ class Use:
             why = [json.loads(self.outside.row(key)["receipt"])["refused"]] if phase == REFUSED else ["it did not arrive; send it again"] if phase == READY else [CHANGED]
             return dict(state=phase, result=mark, why=why, where=None)
         case.withdraw("held:" + place, "it was let go")
+        case.mark("CA", "sent it once and looked whether it arrived", phase=phase, target=wish.target)
+        case.mark("12", "delivered it", to=to, place=place, owed="how it did")
         why = [] if phase == DONE else ["it is not known whether it arrived; nothing more is sent there until that is settled"]
         return dict(state=phase, result=mark, why=why, where=wish.target)
 
@@ -394,7 +429,10 @@ class Use:
             same = {k: v for k, v in before.items() if k != "at"} == use         # hearing nothing new does not make it more recent
             use["at"] = before["at"] if same else self.now().isoformat()
             case.learn("met:" + mark, use, "measured", said["source"])       # for this case it counts whatever is kept for later ones
-            self.lessons.note(name, use if keep else None, said["source"])
+            kept = self.lessons.note(name, use if keep else None, said["source"])
+            if not same:
+                again = use["worked"] != "yes"
+                case.mark("13", "compared what came of it with what was expected", result=mark, worked=use["worked"], kept_for_later=list(kept), back_to="05" if again else None)
 
     def wake(self, control=None):
         """Look at everything that is owed, in every case, and say when to look next. For a timer, or a person who comes back.

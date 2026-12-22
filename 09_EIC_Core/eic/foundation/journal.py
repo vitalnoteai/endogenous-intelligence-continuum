@@ -52,7 +52,7 @@ def written(mine, last):
 
 class Journal:
     def __init__(self, case, who, may=None):
-        """may: the names this worker may write; None for no such limit."""
+        """may: the names this worker may write, or their beginnings with a * after them; None for no such limit."""
         self.real, self.who, self.may, self.base = case, who, may, case.rev
         record = Record(":memory:")
         row = case._row()
@@ -77,14 +77,15 @@ class Journal:
                 if (None in read or at[0] in read) and now.get(at) != self.began.get(at):
                     raise Stale(f"{at[0]} changed while {self.who} worked with it")
             wrote, before = {c.name for c, _ in new}, real.rev
-            if self.may is not None and not wrote <= set(self.may):
-                raise Barred(f"{self.who} may not write {', '.join(sorted(wrote - set(self.may)))}")
+            beyond = sorted(w for w in wrote if not self.allowed(w))
+            if beyond:
+                raise Barred(f"{self.who} may not write {', '.join(beyond)}")
             for c, upon in new:
                 real.learn(c.name, c.value, c.kind, c.source, upon)
             still = {(c.name, c.source) for c in self.case.claims()}
             for name, source in self.began:
                 if (name, source) not in still and any(c.id == self.began[name, source] for c in real.claims(name)):
-                    if self.may is not None and name not in self.may and not self._fell(self.began[name, source]):
+                    if not self.allowed(name) and not self._fell(self.began[name, source]):
                         raise Barred(f"{self.who} may not take back {name}")
                     real.withdraw(name, f"taken back by {self.who}")
             for r in self.case.record.db.execute('SELECT body FROM log WHERE what=? AND rev>? ORDER BY seq', ("stage", self.marks)).fetchall():
@@ -94,6 +95,9 @@ class Journal:
                 real._note("stage", who=self.who, base=self.base, wrote=sorted(wrote), **told)
             real.record.db.execute("INSERT INTO commits VALUES(?,?,?,?,?)", (id, real.id, self.who, self.base, real.rev))
         return changed
+
+    def allowed(self, name):
+        return self.may is None or any(name == m or m.endswith("*") and name.startswith(m[:-1]) for m in self.may)
 
     def _fell(self, id):
         """Whether a claim only fell because something it rests on did."""

@@ -637,13 +637,13 @@ class Seeker:
 
     def abilities(self, case):
         return [Ability(f"look for {c.name[len(LOOK):]}", "03", (c.name[len(LOOK):],), {c.name: TRUE},
-                        lambda k, control, n=c.name[len(LOOK):]: self._look(k, n, control), 4) for c in case.claims() if c.name.startswith(LOOK)]
+                        lambda k, control, n=c.name[len(LOOK):]: self._look(k, n, control), 4,
+                        also=(f"{SAID}{c.name[len(LOOK):]}:*", TRUST + "*", "no answer:*")) for c in case.claims() if c.name.startswith(LOOK)]
 
     def _look(self, case, name, control):
         q = Question(self.sources, self.heard, name)
         part = control.part(0.6)
         course, state = q.go(case, part)
-        control.spend(part.spent)
         concluded(q, case, state, course)
 
 

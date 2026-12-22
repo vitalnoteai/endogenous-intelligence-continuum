@@ -8,8 +8,9 @@ from datetime import date
 import time
 
 from ..foundation.evaluate import evaluate
+from ..foundation.making import MUST
+from ..foundation.modes import CANDIDATE, RELEASED
 from ..foundation.rules import TRUE
-from ..foundation.systems import load
 from .questions import HARM, SECONDS, picked
 from .store import OWNER, UNSURE, Refused
 
@@ -69,45 +70,30 @@ def begin(eic, setup, ledger, today=None, answers=None, id=WORK, brief=None):
     # What the design rests on. A changed answer among these withdraws the design; a change of any other answer does not.
     case.learn("steering", steering(description, answers), "measured", OWNER)
     ends = time.monotonic() + SECONDS[(known(answers, "effort") or 2) - 1]
-    gone, result, spent, stands, cannot = [], None, 0, [], None
+    case.learn(MUST, sorted(r for e, r in RISKS.items() if picked(answers, "events", e)), "measured", OWNER)
+    # What was made may serve later work only with the owner's leave. Without it, only what they released is read.
+    mode = CANDIDATE if picked(answers, "memory", "yes") else RELEASED
+    gone, result, spent = [], None, 0
     while True:
         wanted = dict(request, purposes=[p for p in request.get("purposes", ()) if p["name"] not in gone])
         case.learn("asked", wanted, "measured", OWNER, ["steering"])
         left = ends - time.monotonic()
         if result and left < 1:
             break
-        result = eic.pursue(id, effort=10**9, seconds=left, learn=picked(answers, "memory", "yes"))
+        result = eic.pursue(id, effort=10**9, seconds=left, mode=mode)
         spent += result["effort"]
-        hit = copied(case, answers) if result["met"] and not stands and not cannot else []
-        if hit:
-            # The design fails when records are copied, so what is asked for now includes that. If nothing can stand it, say so.
-            tougher = dict(wanted, moves=[*wanted["moves"], *hit])
-            tried = eic.ask(id + " with copies", tougher).id
-            more = eic.pursue(tried, effort=10**9, seconds=max(1, ends - time.monotonic()), learn=False)
-            spent += more["effort"]
-            if more["met"]:
-                stands, request = hit, dict(request, moves=tougher["moves"])
-                continue
-            cannot = more["question"]
         drop = None if result["met"] or case.state != "open" else next_to_go(answers, result["question"] or {}, wanted["purposes"])
         if not drop:
             break
         gone.append(drop)
     case.learn("given way", gone, "measured", "EIC", ["asked"])
-    case.learn("run", dict(why=result["why"], effort=spent, beyond=beyond, question=result["question"], cannot=cannot, stands=[m["name"] for m in stands]), "measured", "EIC", ["asked"])
+    stood = [x for x in ((result["answer"] or {}).get("stands") or ()) if not (result["answer"] or {}).get("fails_when")]
+    case.learn("run", dict(why=result["why"], effort=spent, beyond=beyond, question=result["question"], cannot=case.value("cannot stand"),
+                           stands=[e for e, r in RISKS.items() if r in stood]), "measured", "EIC", ["asked"])
     if result["met"]:
         if careful(answers):
             case.learn("judged", evaluate(wanted, result, case.value("design")["system"], ledger), "measured", "separate checker", ["answer"])
     return report(eic, setup, answers, id)
-
-
-def copied(case, answers):
-    """The moves that stand for copied records, when the owner expects copies and the design does not survive one."""
-    if not any(f["event"] == "copies" for f in failing(case, answers)):
-        return []
-    system = load(case.value("design")["system"])
-    kinds = sorted({s.index[s.held] for s in system.stores if s.name in system.made and isinstance(s.held, int)})
-    return [dict(name=f"{k} records are copied", params=dict(a=k, b=k), copies=["a", "b"], open=False) for k in kinds]
 
 
 def careful(answers):
