@@ -62,3 +62,30 @@ second mention of the same kind of choice, such as the size of a second pizza or
 restaurant. Fewer than half were real changes of mind (one reader, the engineer). The final test was made by the same rule,
 so its 47% is about "where was this kind of thing last spoken of", not about changes. The state is kept for the record and
 is not used in EIC. The next lessons come from a source that records what the user wants after each message.
+
+# Third test: what does a message change? Declared before the test folder was built
+
+**Question.** As in the first test, but a change is now observed: the record says that one choice held a value and holds
+another after the message (`wanted.py`). 30 lessons drawn by lot were read by the engineer before; nearly all were real changes.
+
+**Lessons.** MultiWOZ 2.2: hotels, restaurants, trains, taxis, places to see. 4,620 messages, half of them changes.
+
+**Final test.** Schema-Guided Dialogue, all its conversations that touch no service like those of the lessons: without hotels,
+restaurants, travel, ride sharing, trains and buses. Up to 500 changes and as many messages that change nothing. No
+conversation of it has been read by the engineer. Only the names of its services were looked at. Run once by `judge.py`.
+
+**Compared.** `built`, `by lot` and `by hand` as in the first test, the state of the first test, and rules without training. A new rule
+is added because it is the obvious one: if the message holds a word like "instead", "actually" or "how about", the last
+exchange is changed, otherwise nothing (`cue words`).
+
+**The mark that counts is the whole answer** (`right`): "nothing" where nothing is changed, and otherwise a change and the
+right statement. The first test looked at the two halves apart, and that hid that the state was of no use.
+
+**It counts as learned** only if `built` gives the right whole answer more often than `cue words`, `latest` and `same words`, by at
+least 3 points each, with the 95% range above zero. **EIC's own search counts** only if `built` beats `by lot` in bits, as before.
+**It goes to the thread that builds the reader** only if it counts as learned and gets at least 8 of 10 plain cases right that the engineer
+wrote before seeing any result (`PLAIN` in `tests/test_hypertraining.py`). That thread decides by its own cases whether EIC gets better.
+
+**Known limits.** In the lessons a change mostly follows "nothing is free" or "that is booked out", so a sudden change of
+mind is rarer than in life. Messages that change two statements at once are left out. Half of the test messages are changes,
+far more than in life, so its share of right answers does not carry over to ordinary talk.

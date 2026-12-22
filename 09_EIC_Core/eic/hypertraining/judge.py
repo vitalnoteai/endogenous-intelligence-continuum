@@ -11,6 +11,7 @@ Always beside the trained states, so that a gain means something:
     guessing    every exchange alike
     latest      half the chance for no change, a quarter for the last exchange, the rest shared: about what the lessons show
     same words  half for no change, the rest leaning to the exchanges that share telling words with the message
+    cue words   the last exchange if the message holds a word such as "instead", "actually" or "how about", else no change
 """
 from collections import defaultdict
 import argparse
@@ -26,13 +27,14 @@ import tempfile
 CORE = Path(__file__).resolve().parents[2]
 DRAWS = 2000
 WORKER = """
-import json, sys
+import json, re, sys
 sys.path.insert(0, sys.argv[1])
 from eic.hypertraining.views import Sense, NONE, look
 from eic.understanding.language import disconnected
+CUE = re.compile(r"\\b(instead|actually|rather|change|changed|sorry|(how|what) about|make (it|that))\\b", re.I)
 job = json.load(sys.stdin)
 states = {n: Sense.restored(s) for n, s in job["states"].items()}
-out = {n: [] for n in [*states, "guessing", "latest", "same words"]}
+out = {n: [] for n in [*states, "guessing", "latest", "same words", "cue words"]}
 with disconnected():
     for x in job["items"]:
         n = len(x["history"])
@@ -43,6 +45,8 @@ with disconnected():
         amount = [sum(look(("share", now, "both", "word"), x, i)["amount"] for now in ("message", "heard")) for i in range(n)]
         total = sum(amount) or 1
         out["same words"].append([.25 / n + .25 * (a / total if any(amount) else 1 / n) for a in amount] + [.5])
+        cue = bool(CUE.search(x["message"]))
+        out["cue words"].append([(.3 if cue else .2) / (n - 1)] * (n - 1) + ([.5, .2] if cue else [.2, .6]))
 json.dump(out, sys.stdout)
 """
 
@@ -66,13 +70,15 @@ def answered(items, states, seconds=1800):
 
 
 def marks(chances, answer):
-    """What one answer is worth. found: only for messages that change something, the right exchange named; a tie is wrong."""
+    """What one answer is worth. found: only for messages that change something, the right exchange named; a tie is wrong.
+    right: the whole answer, as it would be used: no change where nothing is changed, else a change and the right exchange."""
     *each, none = chances
     if abs(sum(chances) - 1) > 1e-6 or min(chances) < 0:
         raise ValueError("these are not chances")
     right = none if answer is None else each[answer]
     top = max(each)
-    return dict(found=None if answer is None else float(each[answer] == top and each.count(top) == 1),
+    there = answer is not None and each[answer] == top and each.count(top) == 1
+    return dict(found=None if answer is None else float(there), right=float(none >= .5 if answer is None else none < .5 and there),
                 noticed=float((none < .5) == (answer is not None)),
                 bits=math.log2(max(right, 1e-6) * len(chances)))
 
@@ -87,8 +93,8 @@ def table(rows, name):
     by = defaultdict(list)
     for r in rows:
         by[r["service"]].append(r["marks"][name])
-    each = {s: {k: mean([m[k] for m in ms]) for k in ("found", "noticed", "bits")} for s, ms in by.items()}
-    return dict({k: round(mean([e[k] for e in each.values()]), 4) for k in ("found", "noticed", "bits")}, services={s: {k: v and round(v, 4) for k, v in e.items()} for s, e in each.items()})
+    each = {s: {k: mean([m[k] for m in ms]) for k in ("right", "found", "noticed", "bits")} for s, ms in by.items()}
+    return dict({k: round(mean([e[k] for e in each.values()]), 4) for k in ("right", "found", "noticed", "bits")}, services={s: {k: v and round(v, 4) for k, v in e.items()} for s, e in each.items()})
 
 
 def gap(rows, a, b, what, seed=0):
@@ -117,10 +123,10 @@ def judge(folder, states, against, repeat=False):
     said = answered(items, states)
     rows = [dict(service=answers[x["id"]]["service"], conversation=answers[x["id"]]["conversation"],
                  marks={n: marks(said[n][k], answers[x["id"]]["answer"]) for n in said}) for k, x in enumerate(items)]
-    return dict(schema="eic-judge-2", unseen=not entry["repeat"], cases=len(rows), changes=sum(a["answer"] is not None for a in answers.values()),
+    return dict(schema="eic-judge-3", unseen=not entry["repeat"], cases=len(rows), changes=sum(a["answer"] is not None for a in answers.values()),
                 prints=dict(entry["states"], items=sha((folder / "items.jsonl").read_bytes()), answers=sha((folder / "answers.jsonl").read_bytes())),
                 results={n: table(rows, n) for n in said},
-                gaps={f"{a} over {b}": {w: gap(rows, a, b, w) for w in ("found", "noticed", "bits")} for a, b in against})
+                gaps={f"{a} over {b}": {w: gap(rows, a, b, w) for w in ("right", "found", "noticed", "bits")} for a, b in against})
 
 
 if __name__ == "__main__":
@@ -130,7 +136,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     states = {n: json.loads(Path(f).read_text(encoding="utf-8")) for n, f in (s.split("=", 1) for s in a.states)}
     first = next(iter(states))
-    report = judge(a.folder, states, [(first, o) for o in [*list(states)[1:], "latest", "same words", "guessing"]], a.repeat)
+    report = judge(a.folder, states, [(first, o) for o in [*list(states)[1:], "cue words", "latest", "same words", "guessing"]], a.repeat)
     with open(a.out, "x", encoding="utf-8") as f:
         json.dump(report, f, indent=1)
-    print(json.dumps({k: {m: v[m] for m in ("found", "noticed", "bits")} for k, v in report["results"].items()}, indent=1))
+    print(json.dumps({k: {m: v[m] for m in ("right", "found", "noticed", "bits")} for k, v in report["results"].items()}, indent=1))

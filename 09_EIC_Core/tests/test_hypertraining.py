@@ -111,6 +111,19 @@ class Wanted(unittest.TestCase):
         self.assertEqual(self.last("Expensive, 1 night", dict(price=["expensive"], day=["friday"], stay=["1"])), [])   # two statements at once
 
 
+TRIP = [("Hello, what can I do?", "I need a table at an Italian place"), ("For what time?", "7 pm please"), ("How many people?", "There are 4 of us")]
+PLAIN = [("I will book it.", "Actually make it 8 pm", 1), ("They have no table at 7 pm.", "How about 8 pm then?", 1), ("So a table for 4?", "No, for 5 people", 2),
+         ("That place is closed.", "Can we do a Thai place instead?", 0), ("All set for 4 people.", "Sorry, there are 6 of us now", 2), ("Shall I book it?", "Yes, go ahead", None),
+         ("It is booked.", "Thank you, bye", None), ("Which day?", "On Friday", None), ("Anything else?", "Do they have parking?", None), ("Under which name?", "Miller", None)]
+
+
+def plain(sense):
+    """How many of the plain cases a state gets right. Written before the state they are meant for was trained."""
+    a = Amends()
+    a.sense = sense
+    return sum(a.about(message, TRIP, heard)[0] == answer for heard, message, answer in PLAIN)
+
+
 class Amending(unittest.TestCase):
     said = [("Where to?", "The airport"), ("What time?", "7 pm")]
 
