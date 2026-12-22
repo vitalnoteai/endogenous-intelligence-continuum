@@ -19,6 +19,7 @@ import gc
 import math
 import multiprocessing
 import os
+import pickle
 import random
 import time
 
@@ -50,6 +51,7 @@ LESSER = 0.6              # what an answer is worth that gives up something nobo
 GRACE = 0.5               # after a first answer, this share of the effort it took goes into finding a better one
 AFTER = 1.0               # once there is such an answer, the full aim still gets this many times the effort spent so far
 SLOTS = 1 << 20
+ALL_TRIED, LOST = "no step is left to try", "a search process was lost"
 ROOMY = 0.6               # of its memory a worker uses before it gives up the less promising half of what is open
 SPARE = 1.5               # and how far past its memory it can go in one move before it is refused more
 
@@ -107,7 +109,7 @@ class Pool:
         self.habits = lore.get("habits") or {}
         self.items, self.taken, self.ways = [], bytearray(), []
         self.best, self.nearest, self.met, self.sort = None, None, None, None
-        self.mets, self.until = [], 0
+        self.mets, self.until, self.left_out = [], 0, 0           # left_out: open designs given up without having been followed
         self.spent, self.problems, self.forward = 0, set(), Counter()
         self.add((0.0,) * 9, False, "open", (Design(system), (), (), None))
 
@@ -127,6 +129,7 @@ class Pool:
         for w in self.ways:
             w.order = [x for x in w.order if not self.taken[x[1]]]
             heapify(w.order)
+        self.left_out += len(open_) - len(keep)
         return len(open_) - len(keep)
 
     def begin(self, sort):
@@ -198,6 +201,7 @@ class Pool:
         try:
             steps_there = list(g.routes(design, picture, problem))
         except TooLarge:                                  # too much to follow to see what stands in the way: leave this one
+            self.left_out += 1
             return
         for step in steps_there:
             sorts = tuple(map(sort_of, step.do))
@@ -292,7 +296,7 @@ def search(aims, library, control, failures=(), workers=None):
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
     seed = lore.get("works", 0) * 101
     first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0))
-    first.run(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
+    first.careful(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
     if first.over or workers == 1:
         got = [first.report()]
     else:
@@ -327,7 +331,7 @@ class _Worker:
             else:
                 i = self.aim()
                 if i is None:
-                    self.over, self.why = True, "no step is left to try"
+                    self.over, self.why = True, ALL_TRIED
                     continue
                 if not self.pools[i].turn(self.control):
                     self.open[i] = False
@@ -338,6 +342,18 @@ class _Worker:
                         self.open[1:] = [False] * (len(self.open) - 1)
                 if news and news(self):
                     self.over = True
+
+    def careful(self, *a, **k):
+        """Run, and when memory or a fault of EIC's own ends it, say so with what there is instead of losing the work."""
+        try:
+            self.run(*a, **k)
+        except MemoryError:
+            self.over, self.why = True, memory.FULL
+            for p in self.pools:
+                p.items.clear()
+            gc.collect()
+        except Exception as e:
+            self.over, self.why = True, f"a fault in EIC itself: {type(e).__name__}: {e}"
 
     def _full(self):
         """Make room when most of the memory is used. When that does not help any more, say so and stop."""
@@ -359,7 +375,8 @@ class _Worker:
             others = [(d.edits, d.origin, steps) for d, steps, _ in p.mets[1:6]]
             d, steps = (p.met[0], p.met[1]) if p.met else (p.nearest[0], p.nearest[1]) if p.nearest else (None, ())
             out.append(dict(met=bool(p.met), others=others, edits=d.edits if d else (), origin=d.origin if d else (), steps=steps, far=p.best if p.best is not None else 99,
-                            problem=str(p.nearest[2]) if p.nearest else "", tried=p.growth.tried, looked=len(p.problems), lesson=p.lesson(), sort=p.sort))
+                            problem=str(p.nearest[2]) if p.nearest else "", tried=p.growth.tried, looked=len(p.problems), lesson=p.lesson(), sort=p.sort,
+                            left_out=p.left_out))
         return dict(aims=out, failures=self.failures, spent=self.control.spent, why=self.why, dropped=self.dropped)
 
 
@@ -373,12 +390,18 @@ def _together(workers, first, aims, library, lore, seed, control):
     ctx = multiprocessing.get_context("fork")
     shared = [ctx.RawArray("Q", SLOTS) for _ in aims]
     allowed = control.part(1.0)
-    pipes, running, room = [], [], memory.free() * memory.SHARE / workers
+    pipes, running, room, lost = [], [], memory.free() * memory.SHARE / workers, 0
     for n in range(workers):
         mine, theirs = ctx.Pipe()
         own = Control(max(1, (allowed.effort - first.control.spent) // workers), allowed.seconds, 0)
         p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, room), daemon=True)
-        p.start()
+        try:
+            p.start()
+        except OSError:                                   # the machine has no room for another one
+            lost += 1
+            mine.close()
+            theirs.close()
+            continue
         theirs.close()
         pipes.append(mine)
         running.append(p)
@@ -388,8 +411,9 @@ def _together(workers, first, aims, library, lore, seed, control):
             for pipe in connection.wait(live, 0.05):
                 try:
                     kind, what = pipe.recv()
-                except EOFError:
+                except (EOFError, OSError, pickle.UnpicklingError):       # it ended without a report: what it was looking at is not known
                     live.remove(pipe)
+                    lost += 1
                     continue
                 if kind == "failure":
                     for other in live:
@@ -409,7 +433,14 @@ def _together(workers, first, aims, library, lore, seed, control):
             p.join(5)
             if p.is_alive():
                 p.terminate()
+    if lost:
+        got.append(first.report() | dict(aims=[blank(a) for a in first.report()["aims"]], failures=[], spent=0, why=LOST, dropped=0))
     return got
+
+
+def blank(aim):
+    """The report of a process that was lost: it found nothing anyone knows of."""
+    return aim | dict(met=False, others=[], edits=(), origin=(), steps=(), tried=Counter(), looked=0, lesson={}, far=99)
 
 
 def _send(pipe, what):
@@ -439,15 +470,7 @@ def _work(pipe, n, aims, library, lore, seed, shared, failures, control, room):
     known = list(failures)
     memory.bound(room * SPARE)
     w = _Worker(n, aims, library, lore, seed, shared, failures, control, room=room)
-    try:
-        w.run(None, news)
-    except MemoryError:
-        w.why = memory.FULL
-        for p in w.pools:
-            p.items.clear()
-        gc.collect()
-    except Exception as e:                                # one worker's fault must not cost the others their work
-        w.why = f"a fault in EIC itself: {type(e).__name__}: {e}"
+    w.careful(None, news)                                 # one worker's fault must not cost the others their work
     pipe.send(("report", w.report()))
     pipe.close()
 
@@ -468,7 +491,8 @@ def _joined(got, aims, control):
             return Found(Course(design, True, "every target is met", list(steps), looked, nearest=design), failures, control.spent, tried, i, lore)
     near = min((a for g in got for a in g["aims"][-1:]), key=lambda a: a["far"])
     whys = [g["why"] for g in got[1:] or got]
-    why = "no step is left to try" if all(w == "no step is left to try" for w in whys) else next(w for w in whys if w != "no step is left to try")
+    left_out = sum(a["left_out"] for g in got for a in g["aims"])
+    why = next((w for w in whys if w != ALL_TRIED), ALL_TRIED if not left_out else f"{left_out} open designs were given up, and no other step is left")
     return Found(Course(None, False, why, list(near["steps"]), looked, problems=[near["problem"]] if near["problem"] else []), failures, control.spent, tried, 0, lore)
 
 

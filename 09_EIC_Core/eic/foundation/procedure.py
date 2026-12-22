@@ -3,8 +3,10 @@
 What is known is a set of cases: what goes in and what should come out. The search builds forward from the inputs with a
 few general operations, and backward from the wanted result: what would have to be added, taken away, or decided for a
 piece it already has to become the answer. Pieces that behave the same on every case seen are kept once, the shortest.
-Some cases are held back and never shown to the search. A procedure that fails on those is not taken. When two that
-fit everything disagree elsewhere, the input on which they disagree is the next thing to ask about.
+Some cases are held back from the search and used to choose among what it found; having helped to choose, they are no
+evidence afterwards. When there are enough, others are set aside until the choice is made and looked at once: only those
+are evidence. If the choice fails there, they join the search and nothing is left that could confirm the next one, which
+is said. When two that fit everything disagree elsewhere, the input on which they disagree is the next thing to ask about.
 """
 from dataclasses import dataclass, field
 from itertools import permutations, product
@@ -20,6 +22,7 @@ OPS = {                                          # name -> (types in, type out, 
     "<": ((INT, INT), YES, "({} < {})"), "==": ((INT, INT), YES, "({} == {})"),
     "and": ((YES, YES), YES, "({} and {})"), "not": ((YES,), YES, "(not {})"),
 }
+FRESH_FROM = 12                                  # with fewer cases than this all are needed to find it, and none is set aside
 EITHER_WAY = {"+", "*", "min", "max", "==", "and"}
 
 
@@ -40,7 +43,8 @@ class Made:
     text: str = None
     why: str = ""
     tried: int = 0
-    held_back: int = 0                           # cases it was judged on and had never been shown
+    held_back: int = 0                           # cases that helped to choose it, though the search never saw them
+    fresh: int = 0                               # cases it was right on that had no part in finding or choosing it
     ask: object = None                           # an input on which two fitting procedures disagree
     rival: str = None
     fits: list = field(default_factory=list)     # every procedure of about the same size that gives all the results
@@ -128,10 +132,11 @@ def grown(leaves, points, control, most, ops=OPS):
     return sorted((p for v in by.values() for p in v), key=lambda p: p.cost)
 
 
-def make(cases, control, skills=None, deepest=5, seed=0, known=()):
+def make(cases, control, skills=None, deepest=5, seed=0, known=(), confirm=False):
     """cases: ({name: value}, result) pairs. Returns a `Made`; `text` is None when nothing was found, and `why` says so.
 
     known: (body, start) pairs, ways of going through a list that were part of a good procedure before.
+    confirm: set some cases aside until the choice is made, for one that is not going to be tried on later results.
     """
     cases = list(cases)
     if len(cases) < 6:
@@ -152,6 +157,8 @@ def make(cases, control, skills=None, deepest=5, seed=0, known=()):
         return Made(why=str(e))
     rng = random.Random(seed)
     rng.shuffle(cases)
+    aside = cases[: len(cases) // 4] if confirm and len(cases) >= FRESH_FROM else []
+    cases = cases[len(aside):]
     held = cases[: max(2, len(cases) // 3)]
     work = cases[len(held):]
     tools = compiled(skills)
@@ -164,9 +171,15 @@ def make(cases, control, skills=None, deepest=5, seed=0, known=()):
         tried = control.spent - before
         if good:
             best = good[0]
-            ask, rival = _apart(best, good[1:], names, tools, cases, rng)
+            if aside and not judge(best.text, aside):        # seen once and wrong: they are ordinary cases from now on
+                part = control.part(1.0)
+                again = make(cases + aside, part, skills, deepest, seed + 1, known)
+                control.spend(part.spent)
+                again.tried += tried
+                return again
+            ask, rival = _apart(best, good[1:], names, tools, cases + aside, rng)
             near = [p.text for p in good if p.cost <= best.cost + 2][:6]
-            return Made(best.text, "it gives every result asked for, the ones held back included", tried, len(held), ask, rival, near,
+            return Made(best.text, "it gives every result asked for, the ones held back included", tried, len(held), len(aside), ask, rival, near,
                         sorted(best.uses))
         if control.refuses():
             break
