@@ -13,6 +13,6 @@ if not exist "%PY%" (
   exit /b 1
 )
 :packages
-"%PY%" -c "import fastapi, httpx, pydantic, uvicorn" 2>nul || "%PY%" -m pip install --disable-pip-version-check -r requirements.txt
+"%PY%" -c "import fastapi, httpx, numpy, pydantic, uvicorn" 2>nul || "%PY%" -m pip install --disable-pip-version-check -r requirements.txt
 "%PY%" -B -m bridge.server %*
 if errorlevel 1 pause

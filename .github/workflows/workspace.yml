@@ -53,5 +53,5 @@ jobs:
         shell: bash
         working-directory: 09_EIC_Core
         run: |
-          "$PY" -m pip install --quiet numpy==2.5.4 scipy==1.18.1
+          "$PY" -m pip install --quiet scipy==1.18.1
           "$PY" -m pytest -q tests/test_use.py
