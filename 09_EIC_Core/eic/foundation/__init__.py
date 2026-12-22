@@ -8,6 +8,7 @@ from .loop import Control
 from .making import abilities
 from .modes import CANDIDATE, READ_ONLY, Run, release
 from .operate import operate
+from .order import Order
 from .record import Record
 from .rules import TRUE, UNKNOWN
 from .skills import Maker, want
@@ -82,14 +83,14 @@ class EIC:
         return dict(met=course.met, why=course.why, value=case.value(target), steps=work.done, able=case.value("able:" + target),
                     question=None if course.met else case.value("question"), ask_next=case.value("ask next"), effort=control.spent)
 
-    def advance(self, seconds=1800.0, say=lambda *_: None):
-        """Let EIC work on its own way of searching for a while (processor seconds), with nobody's problem at hand.
+    def advance(self, seconds=1800.0, task=None, say=lambda *_: None):
+        """Let EIC work on one of its own ways for a while (processor seconds), with nobody's problem at hand.
 
-        It practises on work it sets itself. Another way of searching is kept only when it did better, on work drawn after
+        Without a task it is how the search for designs chooses its next idea. It practises on work it sets itself. Another way is kept only when it did better, on work drawn after
         it was chosen, than the way in use. It can be released or withdrawn by name like anything else EIC made.
         """
         run = Run(self.own, CANDIDATE)
-        told = improve(run.own, seconds, say=say)
+        told = improve(run.own, task or Order(), seconds, say=say)
         kept = run.finish(True, evidence=True)
         return dict(kept=told.kept, why=told.why, gap=told.gap, tried=told.tried, used=told.used, confirmed=told.confirmed, learned=list(kept.learned))
 
