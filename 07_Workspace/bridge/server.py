@@ -10,6 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .registry import SKILLS, catalog, execute
 from .continuum import control
 from .understanding import router as understanding
+from .use import router as use
 
 ROOT = Path(__file__).resolve().parents[1]
 app = FastAPI(title="EIC skills", version="0.1.0", docs_url=None, redoc_url=None)
@@ -87,6 +88,7 @@ for skill in SKILLS.values():
 
 
 app.include_router(understanding)
+app.include_router(use)
 
 
 @app.get("/ask", include_in_schema=False)
