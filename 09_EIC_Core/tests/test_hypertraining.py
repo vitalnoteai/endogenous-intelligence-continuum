@@ -186,7 +186,7 @@ PLAIN = [("I will book it.", "Actually make it 8 pm", 1), ("They have no table a
 
 def plain(sense):
     """How many of the plain cases a state gets right. Written before the state they are meant for was trained."""
-    a = Amends()
+    a = Amends(STATES / "amend.json")
     a.sense = sense
     return sum(a.about(message, TRIP, heard)[0] == answer for heard, message, answer in PLAIN)
 
@@ -195,15 +195,15 @@ class Amending(unittest.TestCase):
     said = [("Where to?", "The airport"), ("What time?", "7 pm")]
 
     def test_nothing_said_before_or_nothing_said_now_changes_nothing(self):
-        self.assertEqual(Amends().about("make it 8", [])[0], None)
-        self.assertEqual(Amends().about("  ", self.said)[0], None)
+        self.assertEqual(Amends(STATES / "amend.json").about("make it 8", [])[0], None)
+        self.assertEqual(Amends(STATES / "amend.json").about("  ", self.said)[0], None)
 
     def test_the_answer_counts_from_the_first_statement_even_when_only_the_latest_are_read(self):
         class Last:
             def chances(self, item):
                 n = len(item["history"])
                 return [0.0] * (n - 1) + [.9, .1]
-        a = Amends()
+        a = Amends(STATES / "amend.json")
         a.sense = Last()
         self.assertEqual(a.about("no, 8", self.said * 10), (19, .9))
 

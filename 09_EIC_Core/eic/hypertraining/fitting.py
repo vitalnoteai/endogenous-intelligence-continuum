@@ -128,3 +128,38 @@ def sense(table, views, about=None, hold=HOLD, small=1e-4):
         names = table.view(v)[0]
         weights["|".join(v)] = {name: round(float(x), 5) for name, x in zip(names, f["w"][at:at + len(names)]) if abs(x) > small}
     return Sense(views, weights, about)
+
+
+class Learner:
+    """A set of views whose weights are fitted anew to all lessons it was given so far, for `arms.practise`. A row names its lesson in
+    the table as `at`. `start`: lessons the checkpoint had already seen."""
+
+    def __init__(self, table, views, start=(), about=None):
+        self.table, self.views, self.about = table, list(views), about or {}
+        self.taken = np.zeros(len(table.items), bool)
+        self.taken[list(start)] = True
+        self._fit()
+
+    def _fit(self):
+        self.fitted = fit(self.table, self.views, self.taken) if self.taken.any() else None
+
+    def learn(self, rows):
+        self.taken[[r["at"] for r in rows]] = True
+        self._fit()
+
+    def bits(self, rows):
+        """Mean bits over guessing on these lessons, each group counting the same."""
+        use = np.zeros(len(self.table.items), bool)
+        use[[r["at"] for r in rows]] = True
+        if self.fitted is None:
+            return 0.0
+        got, groups = score(self.table, self.fitted, use), self.table.groups[use]
+        return float(np.mean([got[groups == g].mean() for g in np.unique(groups)]))
+
+    def saved(self, small=1e-4):
+        weights = {"|".join(v): {} for v in self.views}
+        if self.fitted is not None:
+            for v, at in zip(self.views, self.fitted["offsets"]):
+                names = self.table.view(v)[0]
+                weights["|".join(v)] = {name: round(float(x), 5) for name, x in zip(names, self.fitted["w"][at:at + len(names)]) if abs(x) > small}
+        return Sense(self.views, weights, dict(self.about, lessons=int(self.taken.sum()))).saved()
