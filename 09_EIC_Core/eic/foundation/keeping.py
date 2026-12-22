@@ -1,0 +1,151 @@
+"""EIC's own abilities as a case of their own, worked on by the same loop as anything else.
+
+The current state is what it can do. The underlying problem is a method that has not been shown to help anywhere but
+where it came from. The desired state is a method that works elsewhere, saves effort against going without it, and can
+be taken back.
+"""
+from dataclasses import replace
+import hashlib
+import json
+
+from .growth import Design, Growth
+from .loop import Control, pursue
+from .rules import TRUE, judge, open_parts
+from .shared import fits, says
+from .systems import BOOL, Limit, Move, Purpose, Store, System, dump, load
+from .work import Ability, Work
+import re
+
+TIMES = 12          # going without gets this many times the effort the method needed, before it counts as not found
+
+
+def key(form):
+    return hashlib.sha256(json.dumps(form, sort_keys=True).encode()).hexdigest()[:10]
+
+
+class Library:
+    """The kept methods, offered to a search wherever their roles can be played."""
+
+    def __init__(self, own, trying=None):
+        self.own, self.trying = own, trying
+
+    def methods(self):
+        if self.trying:
+            return {"on trial": self.trying}
+        return {c.name[5:]: self.own.value("method:" + c.name[5:]) for c in self.own.claims()
+                if c.name.startswith("kept:") and self.own.status(c.name) == TRUE}
+
+    def fits(self, design, problem):
+        if problem.kind != "limit" or design.edits:
+            return
+        for id, form in self.methods().items():
+            for edits in fits(form, design.system):
+                yield f"kept method {id}", edits, 1.0
+
+
+def reflect(own, form, system, control):
+    """Work on EIC's own abilities after a piece of work produced a method. Returns how it went."""
+    id = key(form)
+    problem = "problem:" + hashlib.sha256(json.dumps(dump(system), sort_keys=True).encode()).hexdigest()[:10]
+    own.learn(problem, dump(system), "measured", "past work")
+    if own.status("kept:" + id) == TRUE:
+        own.learn("method:" + id, form, "simulated", "EIC")
+        return None
+    own.learn("made:" + id, dict(form=form, where=problem), "measured", "past work")
+    return Work(_abilities(id), ["kept:" + id]).go(own, control)
+
+
+def _abilities(id):
+    n = {k: f"{k}:{id}" for k in ("made", "method", "trial", "undo", "kept")}
+    return [
+        Ability("separate the method from the answer", "EV1-2", (n["method"],), {n["made"]: TRUE}, lambda c, k: _separate(c, n)),
+        Ability("try it on another problem, with it and without it", "EV4-5", (n["trial"],), {n["method"]: TRUE},
+                lambda c, k: _elsewhere(c, k, n), 5),
+        Ability("take it out and see that nothing else fails", "EV8", (n["undo"],), {n["method"]: TRUE}, lambda c, k: _undo(c, n)),
+        Ability("keep it, with its conditions", "EV7-9", (n["kept"],), {n["trial"]: TRUE, n["undo"]: TRUE}, lambda c, k: _keep(c, n)),
+    ]
+
+
+def _separate(own, n):
+    own.learn(n["method"], own.value(n["made"])["form"], "simulated", "EIC", [n["made"]])
+
+
+def _elsewhere(own, control, n):
+    form, home = own.value(n["method"]), own.value(n["made"])["where"]
+    past = [(c.name, load(c.value), False) for c in own.claims() if c.name.startswith("problem:") and c.name != home]
+    mine = [("made by EIC from the first problem", relative(load(own.value(home))), True)]
+    out = []
+    for name, system, own_made in past[-2:] + mine:
+        if Growth().problem(Design(system), Growth().picture(Design(system), control)) is None:
+            continue                                                       # nothing is wrong there to solve
+        use, spent = pursue_on(system, Library(own, form), control.part(0.3))
+        control.spend(spent)
+        if use.met:
+            allowed = Control(max(300, TIMES * spent), 25.0, stopped=control.stopped)
+            bare, alone = pursue_on(system, Library(own) if Library(own).methods() else None, allowed)
+            control.spend(alone)
+        out.append(dict(on=name, made_by_eic=own_made, met=use.met, effort=spent,
+                        **(dict(without=alone, without_met=bare.met) if use.met else {})))
+    good = bool(out) and all(x["met"] and (not x["without_met"] or x["effort"] < x["without"]) for x in out if x["met"]) \
+        and any(x["met"] for x in out)
+    own.learn(n["trial"], dict(good=good, runs=out) if good else False, "simulated", "EIC", [n["method"]])
+    if not good:
+        own.learn(n["trial"].replace("trial", "held"), out, "simulated", "EIC", [n["method"]])
+
+
+def pursue_on(system, library, control):
+    return pursue(Growth(library), Design(system), control), control.spent
+
+
+def _undo(own, n):
+    """Answers already given carry their own changes, so taking a method out must leave the other methods as they were."""
+    before = Library(own).methods()
+    claim = own.claims(n["kept"])
+    own.learn(n["undo"], not claim and n["kept"][5:] not in before and
+              all(own.status("method:" + m) == TRUE for m in before), "simulated", "EIC", [n["method"]])
+
+
+def _keep(own, n):
+    form, trial = own.value(n["method"]), own.value(n["trial"])
+    outside = [r for r in trial["runs"] if r["met"] and not r["made_by_eic"]]
+    facts = dict(mapping_kind=True, validation_vector=True, within_boundary=True, maturity_sufficient=bool(outside) or None,
+                 counterexamples_addressed=all(r["met"] for r in trial["runs"]) or None, consequence_permitted=True,
+                 evidence_exists=True, fresh=True, evidence_scope=True, provenance=True, integrity=True,
+                 dependence_policy=bool(outside) or None, uncertainty_policy=True, governance=None)
+    own.learn(n["kept"], dict(says=says(form), needs=dict(kinds=form["kinds"], records=form["stores"]),
+                              scope="this project", saved=trial["runs"], sharing=judge("P012", facts),
+                              before_sharing=open_parts("P012", facts)), "simulated", "EIC", [n["method"], n["trial"], n["undo"]])
+
+
+# ---- a related problem of EIC's own
+
+def relative(system):
+    """The same sort of trouble in a different body: other names, records listed the other way round, and every record
+    that could only be filled can now also be emptied by whoever holds it."""
+    kinds = {k: f"kind{i}" for i, (k, _) in enumerate(system.sizes)} | {BOOL: BOOL}
+    names = {s.name: f"record{i}" for i, s in enumerate(system.stores)}
+
+    def turn(text):
+        for old, new in names.items():
+            text = re.sub(rf"\b{re.escape(old)}\[([^\]]*)\]",
+                          lambda m: f"{new}[{','.join(reversed([p.strip() for p in m[1].split(',')]))}]", text)
+        return text
+
+    def pairs(params):
+        return tuple((p, kinds[k]) for p, k in params)
+
+    stores = tuple(Store(names[s.name], tuple(kinds[k] for k in reversed(s.index)), kinds[s.value],
+                         s.held if s.held == "fixed" else len(s.index) - 1 - s.held, s.start) for s in system.stores)
+    moves = tuple(replace(m, name=f"act{i}", params=pairs(m.params), needs=tuple(map(turn, m.needs)),
+                          sets=tuple((turn(a), turn(b)) for a, b in m.sets)) for i, m in enumerate(system.moves))
+    back = []
+    for s in stores:
+        if s.held != "fixed" and not any(e == "None" or e == "False" for m in moves for a, e in m.sets if a.startswith(s.name)):
+            params = tuple((f"p{i}", k) for i, k in enumerate(s.index))
+            entry = f"{s.name}[{','.join(p for p, _ in params)}]"
+            filled = entry if s.value == BOOL else f"{entry} != None"
+            back.append(Move(f"undo_{s.name}", params, (params[s.held][0],), (filled,),
+                             ((entry, "False" if s.value == BOOL else "None"),)))
+    return System("a relative of " + system.name, tuple((kinds[k], n) for k, n in system.sizes), stores, moves + tuple(back),
+                  tuple(Limit(x.name, pairs(x.params), turn(x.holds)) for x in system.limits),
+                  tuple(Purpose(p.name, pairs(p.each), pairs(p.some), turn(p.reach), p.alone) for p in system.purposes))

@@ -245,9 +245,13 @@ class Growth:
             new = Design(system, edits)
         except Unfit:
             return None
-        for sizes, steps in self.failures:
-            if (new.engine if sizes == system.sizes else Engine(replace(system, sizes=sizes))).replay(steps):
-                return None                                   # it breaks in a way already seen
+        engines = {system.sizes: new.engine}
+        for i, (sizes, steps) in enumerate(self.failures):
+            if sizes not in engines:
+                engines[sizes] = Engine(replace(system, sizes=sizes))
+            if engines[sizes].replay(steps):                  # it breaks in a way already seen
+                self.failures.insert(0, self.failures.pop(i))      # what catches one candidate often catches the next
+                return None
         try:
             lost = {x[0] for x in self._lost(new)}
         except TooLarge:

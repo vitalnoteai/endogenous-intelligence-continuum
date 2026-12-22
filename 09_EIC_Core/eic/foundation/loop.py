@@ -69,7 +69,7 @@ def pursue(work, start, control):
     """
     order, tie = [], count()
     heappush(order, (0.0, next(tie), 0.0, start, ()))
-    known, tried, refused, best, met_again = {work.key(start)}, 0, 0, None, {}
+    known, tried, refused, best, met_again = {work.key(start)}, 0, 0, None, set()
     while order:
         why = control.refuses()
         if why:
@@ -84,10 +84,10 @@ def pursue(work, start, control):
             return Course(state, True, "every target is met", list(steps), tried, refused, nearest=state)
         for step in work.routes(state, picture, problem):
             if work.lasting:
-                again = met_again.setdefault((str(problem), step.says), 0)
-                if again:
-                    continue                      # the same step did not move this same problem
-                met_again[str(problem), step.says] = again + 1
+                mark = work.mark(state, step, problem)
+                if mark in met_again:
+                    continue                      # nothing it rests on has changed since the last attempt
+                met_again.add(mark)
             why = control.refuses()
             if why:
                 return _ended(best, why, tried, refused)
