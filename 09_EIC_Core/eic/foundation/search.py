@@ -13,13 +13,16 @@ by a mix of two that did well.
 """
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field, replace
-from heapq import heappop, heappush
+from heapq import heapify, heappop, heappush, nsmallest
 from multiprocessing import connection
+import gc
 import math
 import multiprocessing
 import os
 import random
+import time
 
+from . import memory
 from .explore import TooLarge
 from .growth import Design, Growth, build, sort_of, trim
 from .loop import Control, Course
@@ -47,6 +50,8 @@ LESSER = 0.6              # what an answer is worth that gives up something nobo
 GRACE = 0.5               # after a first answer, this share of the effort it took goes into finding a better one
 AFTER = 1.0               # once there is such an answer, the full aim still gets this many times the effort spent so far
 SLOTS = 1 << 20
+ROOMY = 0.6               # of its memory a worker uses before it gives up the less promising half of what is open
+SPARE = 1.5               # and how far past its memory it can go in one move before it is refused more
 
 
 @dataclass
@@ -75,6 +80,8 @@ class Way:
 
     def next(self, items, taken):
         for n in range(self.read, len(items)):
+            if items[n] is None:
+                continue
             f, needs_patience = items[n][0], items[n][1]
             if self.patient or not needs_patience:
                 heappush(self.order, (self.value(f), n))
@@ -107,6 +114,20 @@ class Pool:
     def add(self, f, needs_patience, kind, what):
         self.items.append((f, needs_patience, kind, what))
         self.taken.append(0)
+
+    def shed(self):
+        """Give up the less promising half of what is open. What any one way ranks high enough stays, so none loses its own view."""
+        open_ = [n for n, x in enumerate(self.items) if x is not None]
+        keep, share = set(), max(1, len(open_) // 2 // max(1, len(self.ways)))
+        for w in self.ways:
+            keep.update(nsmallest(share, open_, key=lambda n: w.value(self.items[n][0])))
+        for n in open_:
+            if n not in keep:
+                self.items[n], self.taken[n] = None, 1
+        for w in self.ways:
+            w.order = [x for x in w.order if not self.taken[x[1]]]
+            heapify(w.order)
+        return len(open_) - len(keep)
 
     def begin(self, sort):
         """The ways, with what is known about each from earlier work that started with this sort of problem."""
@@ -141,6 +162,7 @@ class Pool:
         """Look at an open design, or try a change. Returns how far that brought the work."""
         self.taken[n] = 1
         f, _, kind, what = self.items[n]
+        self.items[n] = None                             # done with, and its picture of a whole system can go
         name, start = way.name if way else "", control.spent
         came = self._look(f, name, *what, control) if kind == "open" else self._try(f, name, *what, control)
         self.spent += control.spent - start
@@ -270,7 +292,7 @@ def search(aims, library, control, failures=(), workers=None):
     lore, bare_library = (library.lore(), library.copy()) if library else ({}, None)
     seed = lore.get("works", 0) * 101
     first = _Worker(0, aims, bare_library, lore, seed, None, list(failures), control.part(1.0))
-    first.run(300 if workers > 1 else None)                          # small ones are done before others are called in
+    first.run(300 if workers > 1 else None, seconds=10.0 if workers > 1 else math.inf)                          # small ones are done before others are called in
     if first.over or workers == 1:
         got = [first.report()]
     else:
@@ -280,10 +302,11 @@ def search(aims, library, control, failures=(), workers=None):
 
 
 class _Worker:
-    def __init__(self, n, aims, library, lore, seed, shared, failures, control, spent=None):
+    def __init__(self, n, aims, library, lore, seed, shared, failures, control, spent=None, room=None):
         self.n, self.control, self.failures, self.total = n, control, failures, spent
         claims = [Claims(shared[i]) if shared else _own_claims() for i in range(len(aims))]
         self.pools = [Pool(s, library, lore, seed + n * 7 + i, claims[i], failures) for i, s in enumerate(aims)]
+        self.room, self.held, self.again, self.dropped = room or memory.free() * memory.SHARE, memory.used(), 0, 0
         self.open, self.over, self.why, self.lesser = [True] * len(aims), False, "", None
 
     def aim(self):
@@ -291,13 +314,13 @@ class _Worker:
         can = [i for i, o in enumerate(self.open) if o]
         return max(can, key=lambda i: (LESSER ** i) / (self.pools[i].spent + 50)) if can else None
 
-    def run(self, most=None, news=None):
-        begun = self.control.spent
+    def run(self, most=None, news=None, seconds=math.inf):
+        begun, clock = self.control.spent, time.monotonic()
         while not self.over:
-            self.why = self.control.refuses()
+            self.why = self.control.refuses() or self._full()
             if self.why:
                 self.over = True
-            elif most is not None and self.control.spent - begun >= most:
+            elif most is not None and self.control.spent - begun >= most or time.monotonic() - clock > seconds:
                 return
             elif self.lesser is not None and (not self.open[0] or self.pools[0].spent > self.lesser):
                 self.over, self.why = True, "every target is met"
@@ -316,6 +339,20 @@ class _Worker:
                 if news and news(self):
                     self.over = True
 
+    def _full(self):
+        """Make room when most of the memory is used. When that does not help any more, say so and stop."""
+        now = memory.used() - self.held
+        if now < self.room * ROOMY:
+            return None
+        if now > self.room:
+            return memory.FULL
+        n = sum(len(p.items) for p in self.pools)
+        if n >= self.again:                              # what is let go is used again by the program, not given back
+            self.dropped += sum(p.shed() for p in self.pools)
+            self.again = n + sum(sum(x is not None for x in p.items) for p in self.pools)
+            gc.collect()
+        return None
+
     def report(self):
         out = []
         for p in self.pools:
@@ -323,7 +360,7 @@ class _Worker:
             d, steps = (p.met[0], p.met[1]) if p.met else (p.nearest[0], p.nearest[1]) if p.nearest else (None, ())
             out.append(dict(met=bool(p.met), others=others, edits=d.edits if d else (), origin=d.origin if d else (), steps=steps, far=p.best if p.best is not None else 99,
                             problem=str(p.nearest[2]) if p.nearest else "", tried=p.growth.tried, looked=len(p.problems), lesson=p.lesson(), sort=p.sort))
-        return dict(aims=out, failures=self.failures, spent=self.control.spent, why=self.why)
+        return dict(aims=out, failures=self.failures, spent=self.control.spent, why=self.why, dropped=self.dropped)
 
 
 def _own_claims():
@@ -336,11 +373,11 @@ def _together(workers, first, aims, library, lore, seed, control):
     ctx = multiprocessing.get_context("fork")
     shared = [ctx.RawArray("Q", SLOTS) for _ in aims]
     allowed = control.part(1.0)
-    pipes, running = [], []
+    pipes, running, room = [], [], memory.free() * memory.SHARE / workers
     for n in range(workers):
         mine, theirs = ctx.Pipe()
         own = Control(max(1, (allowed.effort - first.control.spent) // workers), allowed.seconds, 0)
-        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own), daemon=True)
+        p = ctx.Process(target=_work, args=(theirs, n, aims, library, lore, seed + 1, shared, list(first.failures), own, room), daemon=True)
         p.start()
         theirs.close()
         pipes.append(mine)
@@ -382,7 +419,7 @@ def _send(pipe, what):
         pass
 
 
-def _work(pipe, n, aims, library, lore, seed, shared, failures, control):
+def _work(pipe, n, aims, library, lore, seed, shared, failures, control, room):
     told = [len(failures)]
 
     def news(worker):
@@ -400,9 +437,15 @@ def _work(pipe, n, aims, library, lore, seed, shared, failures, control):
         return False
 
     known = list(failures)
-    w = _Worker(n, aims, library, lore, seed, shared, failures, control)
+    memory.bound(room * SPARE)
+    w = _Worker(n, aims, library, lore, seed, shared, failures, control, room=room)
     try:
         w.run(None, news)
+    except MemoryError:
+        w.why = memory.FULL
+        for p in w.pools:
+            p.items.clear()
+        gc.collect()
     except Exception as e:                                # one worker's fault must not cost the others their work
         w.why = f"a fault in EIC itself: {type(e).__name__}: {e}"
     pipe.send(("report", w.report()))

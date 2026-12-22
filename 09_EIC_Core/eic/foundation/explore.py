@@ -136,7 +136,7 @@ def tested(formula, a, stores, sizes):
     return eval("lambda s: " + source(tree(formula), dict(a), layout(stores, sizes)), {})
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=50000)
 def loose(formula):
     """A checked formula over a state kept by name, with the members still to be filled in."""
     def text(n):
@@ -224,7 +224,7 @@ class Engine:
 
     # ---- following it
 
-    def breach(self, most=MOST):
+    def breach(self, most=MOST, keep=False):
         """The shortest way to break a limit, or None when no reachable situation breaks one."""
         came, queue = {self.start: None}, deque([self.start])
         lasting = [p for p in self.system.purposes if p.always]
@@ -245,7 +245,8 @@ class Engine:
                     queue.append(t)
             if len(came) > most:
                 raise TooLarge(self.system.name)
-        self.reached = came
+        if keep:                              # large, so only for who asks
+            self.reached = came
         still = self._still(came)
         if still is not None:
             return Broken(STILL, (), self.way(came, still))

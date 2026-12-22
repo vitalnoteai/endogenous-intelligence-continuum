@@ -112,7 +112,7 @@ def _stranded(system, move, apart):
     """Purposes that can be reached just before the happening and never again after it."""
     e = Engine(system)
     _apart(e, move.name, apart)
-    e.breach()
+    e.breach(keep=True)
     lost, looked = set(), 0
     for s in list(e.reached):
         for i, t in e.after(s):

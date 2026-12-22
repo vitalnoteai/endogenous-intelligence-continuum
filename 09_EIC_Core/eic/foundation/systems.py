@@ -129,7 +129,7 @@ class System:
         return replace(self, sizes=tuple((k, sizes.get(k, n)) for k, n in self.sizes))
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=50000)
 def tree(formula):
     try:
         return ast.parse(formula, mode="eval").body
