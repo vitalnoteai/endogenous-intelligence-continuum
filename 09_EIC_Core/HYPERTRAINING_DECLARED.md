@@ -92,6 +92,12 @@ far more than in life, so its share of right answers does not carry over to ordi
 
 **Added after the folder was built and before anything was run on it:** 1,000 messages, 500 changes. Services with few changes
 (calendar, media, movies, weather) count together as one, so that a service with one change does not weigh as much as one with a hundred.
+Also added before anything was run on it: the four arms of page 8 of the new architecture go to the same test. One checkpoint (no lessons yet),
+the views of the first `built` search, 2,000 lessons for each arm, three seeds, the best in development frozen: adaptive `6968babe0c495b4f`; single:Taskmaster-1 `f2146f7a28882093`; single:MultiWOZ `fbb82674e8b0a06b`; uniform `2e584628c245a7cc`; unaided `d948852e2f3de466`.
+The adaptive arm is worth its trouble only if it beats `uniform` in bits with the 95% range above zero. A first version of it failed in development: it
+compared gains of different moments and settled on whichever source it met first (`practice/hypertraining/arms_first_picker.json`).
+The network trained on the owner's graphics card does not go to this test: with the same services left out it reached
+0.92 bits (borrowed) and 0.71 (blank) on average, against 1.15 for the first `built` search.
 Fingerprints: items `569656a3a103c5623d98ef2b29cd868f55f29834539da7be6014f360274b2137`, answers `b449f0a784973f4aa4db6d00e1482009668498bfc99b61002d604043f128fbf3`.
 
 # Fourth test: words tied to what was observed. Declared before the rooms set aside were opened

@@ -1,0 +1,1413 @@
+{
+ "schema": "eic-arms-1",
+ "gap": {
+  "skill": "what a message changes",
+  "failure": "misses plain changes of mind: HYPERTRAINING_DECLARED.md, first test",
+  "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+  "metric": "bits over guessing on families of MultiWOZ set aside",
+  "gain": 0.05,
+  "lessons": 2000,
+  "block": 200
+ },
+ "runs": [
+  {
+   "arm": "adaptive",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.2861,
+   "lessons": 1400,
+   "charged": 2000,
+   "seconds": 16.0,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.8408,
+     "gain": 0.8408,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.5427,
+     "gain": 0.5427,
+     "kept": false
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0552,
+     "gain": 0.2144,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1311,
+     "gain": 0.076,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0574,
+     "gain": 0.0022,
+     "kept": false
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1871,
+     "gain": 0.0559,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2017,
+     "gain": 0.0146,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2372,
+     "gain": 0.0356,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2311,
+     "gain": 0.0294,
+     "kept": false
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2861,
+     "gain": 0.0488,
+     "kept": true
+    }
+   ],
+   "state": "6968babe0c495b4fd32a535d5ab7ed25685e3db515fe733f2e82bf3a0d58b283"
+  },
+  {
+   "arm": "adaptive",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.2608,
+   "lessons": 1400,
+   "charged": 2000,
+   "seconds": 16.1,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.9223,
+     "gain": 0.9223,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.5984,
+     "gain": 0.5984,
+     "kept": false
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.065,
+     "gain": 0.1427,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1404,
+     "gain": 0.0755,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0675,
+     "gain": 0.0025,
+     "kept": false
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1763,
+     "gain": 0.0359,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2282,
+     "gain": 0.0518,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.251,
+     "gain": 0.0228,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2317,
+     "gain": 0.0035,
+     "kept": false
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2608,
+     "gain": 0.0098,
+     "kept": true
+    }
+   ],
+   "state": "aa286205a73a581d2deb907ffb46171311dcd89ac36aa114a838812baf7a663f"
+  },
+  {
+   "arm": "adaptive",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.274,
+   "lessons": 1400,
+   "charged": 2000,
+   "seconds": 16.1,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.9126,
+     "gain": 0.9126,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.5709,
+     "gain": 0.5709,
+     "kept": false
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0646,
+     "gain": 0.152,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1267,
+     "gain": 0.062,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0625,
+     "gain": -0.0021,
+     "kept": false
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1829,
+     "gain": 0.0562,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2288,
+     "gain": 0.0459,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2321,
+     "gain": 0.0033,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "compared",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2052,
+     "gain": -0.0236,
+     "kept": false
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "it leads",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.274,
+     "gain": 0.0419,
+     "kept": true
+    }
+   ],
+   "state": "25cdb391214cf7c6766033d32ff2a9fa366f661e3c412777ac32d0f33b91bf73"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.7796,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 14.8,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.5654,
+     "gain": 0.5654,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6589,
+     "gain": 0.0935,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6883,
+     "gain": 0.0294,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7002,
+     "gain": 0.0119,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7146,
+     "gain": 0.0144,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7407,
+     "gain": 0.0261,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7591,
+     "gain": 0.0184,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7739,
+     "gain": 0.0148,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7918,
+     "gain": 0.0179,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7796,
+     "gain": -0.0121,
+     "kept": true
+    }
+   ],
+   "state": "ff0ff5fcb7877d1a7e9ead6bc8ba7d13a4469e31bfc1183a3b726e33b3bd1d6b"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3269,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 20.3,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.9463,
+     "gain": 0.9463,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0456,
+     "gain": 0.0993,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1288,
+     "gain": 0.0831,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1791,
+     "gain": 0.0503,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2237,
+     "gain": 0.0445,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2456,
+     "gain": 0.0219,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2519,
+     "gain": 0.0063,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2678,
+     "gain": 0.0159,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2816,
+     "gain": 0.0138,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3269,
+     "gain": 0.0453,
+     "kept": true
+    }
+   ],
+   "state": "fbb82674e8b0a06b92aa86f788bf5c229cdd70befdf86d8f74bb24b86f974ef8"
+  },
+  {
+   "arm": "uniform",
+   "seed": 1,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.215,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 17.8,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.8845,
+     "gain": 0.8845,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9117,
+     "gain": 0.0272,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9303,
+     "gain": 0.0186,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9509,
+     "gain": 0.0205,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0586,
+     "gain": 0.1078,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0679,
+     "gain": 0.0092,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1519,
+     "gain": 0.084,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1853,
+     "gain": 0.0334,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1931,
+     "gain": 0.0078,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.215,
+     "gain": 0.022,
+     "kept": true
+    }
+   ],
+   "state": "75d70a6ae668ff252b66f7b7013fba02ccbe3b28c8adbf62542978aa06299426"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.8082,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 14.9,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.623,
+     "gain": 0.623,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6756,
+     "gain": 0.0526,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7376,
+     "gain": 0.062,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7481,
+     "gain": 0.0105,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7616,
+     "gain": 0.0135,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7743,
+     "gain": 0.0126,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7493,
+     "gain": -0.025,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7699,
+     "gain": 0.0206,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7762,
+     "gain": 0.0063,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.8082,
+     "gain": 0.032,
+     "kept": true
+    }
+   ],
+   "state": "f2146f7a2888209366c456e1ce4afce1a4aff354b21d74aeed9c5695aa6594c6"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3179,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 20.1,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.8973,
+     "gain": 0.8973,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0638,
+     "gain": 0.1665,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1436,
+     "gain": 0.0798,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.179,
+     "gain": 0.0355,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.206,
+     "gain": 0.027,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2442,
+     "gain": 0.0381,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.277,
+     "gain": 0.0329,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2846,
+     "gain": 0.0076,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2826,
+     "gain": -0.0019,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3179,
+     "gain": 0.0352,
+     "kept": true
+    }
+   ],
+   "state": "79fec432235d48f089e3aed2e2fe67f7d95901cc5f52b94b867cb902881ba088"
+  },
+  {
+   "arm": "uniform",
+   "seed": 2,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.2286,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 18.6,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9428,
+     "gain": 0.9428,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0658,
+     "gain": 0.123,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0735,
+     "gain": 0.0077,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1332,
+     "gain": 0.0597,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1953,
+     "gain": 0.0621,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.188,
+     "gain": -0.0073,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2364,
+     "gain": 0.0484,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2513,
+     "gain": 0.015,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2523,
+     "gain": 0.001,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.2286,
+     "gain": -0.0237,
+     "kept": true
+    }
+   ],
+   "state": "2e584628c245a7cce89be8a1fa3a04015206458e88d70c63841dc528e461fcbe"
+  },
+  {
+   "arm": "single:Taskmaster-1",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.802,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 13.4,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6205,
+     "gain": 0.6205,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.6862,
+     "gain": 0.0657,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7017,
+     "gain": 0.0155,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7244,
+     "gain": 0.0228,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7495,
+     "gain": 0.0251,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7807,
+     "gain": 0.0312,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7906,
+     "gain": 0.0098,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7869,
+     "gain": -0.0037,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.7872,
+     "gain": 0.0004,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.802,
+     "gain": 0.0148,
+     "kept": true
+    }
+   ],
+   "state": "514c597af7135b3d4dca61926d67a53889e9fea1759d90cecf27a5ba514f00d4"
+  },
+  {
+   "arm": "single:MultiWOZ",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.3101,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 19.3,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 0.936,
+     "gain": 0.936,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.0459,
+     "gain": 0.1099,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1334,
+     "gain": 0.0875,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1769,
+     "gain": 0.0434,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.1979,
+     "gain": 0.021,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2399,
+     "gain": 0.0421,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2795,
+     "gain": 0.0396,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.2835,
+     "gain": 0.004,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3173,
+     "gain": 0.0338,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 1.0,
+     "lessons": 200,
+     "development": 1.3101,
+     "gain": -0.0073,
+     "kept": true
+    }
+   ],
+   "state": "7226e49170e00dc63960f4a380e456387e297712be6819ce4fde4c292c843315"
+  },
+  {
+   "arm": "uniform",
+   "seed": 3,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 1.1307,
+   "lessons": 2000,
+   "charged": 2000,
+   "seconds": 16.6,
+   "blocks": [
+    {
+     "block": 1,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.593,
+     "gain": 0.593,
+     "kept": true
+    },
+    {
+     "block": 2,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 0.9827,
+     "gain": 0.3897,
+     "kept": true
+    },
+    {
+     "block": 3,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0898,
+     "gain": 0.1071,
+     "kept": true
+    },
+    {
+     "block": 4,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1121,
+     "gain": 0.0222,
+     "kept": true
+    },
+    {
+     "block": 5,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.0949,
+     "gain": -0.0171,
+     "kept": true
+    },
+    {
+     "block": 6,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1073,
+     "gain": 0.0124,
+     "kept": true
+    },
+    {
+     "block": 7,
+     "source": "MultiWOZ",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1505,
+     "gain": 0.0432,
+     "kept": true
+    },
+    {
+     "block": 8,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1191,
+     "gain": -0.0314,
+     "kept": true
+    },
+    {
+     "block": 9,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1386,
+     "gain": 0.0196,
+     "kept": true
+    },
+    {
+     "block": 10,
+     "source": "Taskmaster-1",
+     "why": "its turn",
+     "chance": 0.5,
+     "lessons": 200,
+     "development": 1.1307,
+     "gain": -0.008,
+     "kept": true
+    }
+   ],
+   "state": "e0d6ab43bc32f83455fabcce154085fbfe60f627df27206779fb3a12d6f807b0"
+  },
+  {
+   "arm": "unaided",
+   "seed": 0,
+   "parent": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "start": 0.0,
+   "end": 0.0,
+   "lessons": 0,
+   "charged": 0,
+   "seconds": 0.0,
+   "blocks": [],
+   "state": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70"
+  }
+ ],
+ "frozen": {
+  "adaptive": {
+   "file": "adaptive.json",
+   "state": "6968babe0c495b4fd32a535d5ab7ed25685e3db515fe733f2e82bf3a0d58b283",
+   "seed": 1
+  },
+  "single:Taskmaster-1": {
+   "file": "single-taskmaster-1.json",
+   "state": "f2146f7a2888209366c456e1ce4afce1a4aff354b21d74aeed9c5695aa6594c6",
+   "seed": 2
+  },
+  "single:MultiWOZ": {
+   "file": "single-multiwoz.json",
+   "state": "fbb82674e8b0a06b92aa86f788bf5c229cdd70befdf86d8f74bb24b86f974ef8",
+   "seed": 1
+  },
+  "uniform": {
+   "file": "uniform.json",
+   "state": "2e584628c245a7cce89be8a1fa3a04015206458e88d70c63841dc528e461fcbe",
+   "seed": 2
+  },
+  "unaided": {
+   "file": "unaided.json",
+   "state": "d948852e2f3de466610d8e0de4e24836114f7a329d7c22c719379906086c0c70",
+   "seed": 0
+  }
+ },
+ "cost": {
+  "lessons": 24000,
+  "seconds": 204.0
+ }
+}
