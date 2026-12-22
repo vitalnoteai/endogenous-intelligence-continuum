@@ -19,6 +19,24 @@ checked by a second route, written as a Python module and run. In practice it do
 
 `eic/` (the numeric controller) still runs on systems described by changing readings. It is not joined to the foundation.
 
+## Whose result this is
+
+The dispatch board, telescope and document results are engineer-assisted. They do not count as EIC's own. The engineer
+had read the flow map's worked answer (page 5) before writing the building blocks, and wrote all three problems.
+
+| Building block | How close it already is to the answer |
+| --- | --- |
+| Add a condition to a move; set a record in a move | General |
+| Add a record for one or two kinds, held by a member or agreed in advance | General, but the search looks for exactly this when a member could not have known |
+| A record that starts true for one holder only | Half of exclusive ownership |
+| A new move made by two members of the same kind together | The shape of a handoff. Its conditions and what the giver loses are searched for |
+| A single keeper with a "not taken" record, its condition and its update, added in one step | A complete central lock, so the online check is the engineer's |
+
+The BCSO relations used to describe a new part were chosen after looking at the links of Permission gate and Handoff.
+The two risks that are tried, a half-finished handoff and copying, were written by the engineer. The map names copying.
+What the search did was choose, join and order the blocks, find the missing conditions from its own failures, and match
+the method's roles to another subject.
+
 ## Limits
 
 - The foundation reads structured descriptions. Free wording needs the LLM partner, and no LLM call has been made.
@@ -26,7 +44,8 @@ checked by a second route, written as a Python module and run. In practice it do
 - A result is checked in every situation up to one more member of each kind. Larger sizes are not proven.
 - Two methods are known to have been kept so far, both from the same family of problems.
 - One trial of each method is on a problem EIC made from the first one. That is weaker evidence than a stranger's problem.
-- Actions outside the case are blocked without permission, but no outside connection is joined.
+- Actions outside the case are blocked without permission, and `effects.py` sends once
+  and reads back. The only real outside so far is a folder of files, and `EIC.pursue` does not use it yet.
 
 ## Failing tests
 
