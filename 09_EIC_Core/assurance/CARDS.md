@@ -38,4 +38,7 @@ statements, not one said from both sides. The reader reads them rightly by itsel
 
 1. Give each class that acts or changes a readable block with these six slots, "not stated" allowed, each value with its source. `cards/gaps.csv` lists the
    classes, the most linked first. Do it only once a test shows a use that has room to gain from it.
-2. Correct two links whose note says the opposite of their direction: Regenerative reserve "depletes" Ageing, and Virulence "contributes to" Defense evasion.
+2. Correct six links whose own note says the opposite of their direction (an earlier version of this list had two; the check had been too narrow).
+   To be turned round: Regenerative reserve "depletes" Ageing; Detectable preclinical phase "observes" Screening; Outbreak "observes" Surveillance; Detectable preclinical phase "requires
+   precondition" Secondary prevention. To be removed, because the right one is there already: Virulence "contributes to" Defense evasion; Structural determinant "targets" Primordial prevention.
+   Only notes that start with a passive verb, or with the other class, were checked.
