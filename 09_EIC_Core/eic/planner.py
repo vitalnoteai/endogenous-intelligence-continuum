@@ -24,6 +24,7 @@ from .contracts import Plan, Reading
 
 ROOM = 12          # rivals played out at effort 1: each adds a forecast for every pair of moves
 SAMPLES = 64       # imagined signal readings per rival at effort 1
+SLIGHT = 0.002     # a rival with odds under this changes no choice and is not played out
 LAPSE = 0.02       # no test is taken as certain: chance kept back for a result a rival calls impossible
 WORTH = 0.01       # the dearest move is worth making only to save this share of the harm at stake
 TIE = 1e-4         # loss differences under this share of the harm at stake are rounding, not reasons
@@ -75,7 +76,7 @@ def choose(answers, models, brief, stake, problem, readings, settings):
 
     best = min(s.total for s in scores.values())
     close = [m for m, s in scores.items() if s.total <= best + game.small]
-    pick = min(close, key=lambda m: (game.permanent(m), -round(scores[m].bits, 2), game.cost(m), str(m)))
+    pick = min(close, key=lambda m: (game.permanent(m), round(game.alone(m) / game.small), -round(scores[m].bits, 2), game.cost(m), str(m)))
     return game.plan(pick, scores[pick], _why(game, pick, scores))
 
 
@@ -157,6 +158,7 @@ class _Game:
         playable = {i: w for i, w in mixed.items() if self._play(models[i], WAITING) is not None}
         room = max(2, round(ROOM * self.settings.effort))
         kept = sorted(playable, key=lambda i: (-playable[i], i))[:room]
+        kept = [i for i in kept if playable[i] >= SLIGHT] or kept[:1]
         self.rivals = [models[i] for i in kept]
         self.view, self.own = (self._share([w.get(i, 0) for i in kept]) for w in (mixed, mine))
         self.unplayed = missing + sum(w for i, w in mine.items() if i not in kept)
@@ -246,7 +248,8 @@ class _Game:
 
     def _table(self, m):
         """What follows move m, per rival: harm while it runs, loss if nothing more is ever done, and loss
-        if the rival's cure starts after 0, 1, 2 ... more ticks. None if a rival cannot say."""
+        if the rival's cure starts after 0, 1, 2 ... more ticks, and loss with the best relief after its own cure.
+        None if a rival cannot say."""
         if m not in self._after:
             played = self.full(m)
             self._after[m] = None if None in played else [self._row(i, m, f) for i, f in enumerate(played)]
@@ -257,13 +260,23 @@ class _Game:
         head, alone, cure = sum(f.harm[:k]) + spent, sum(f.harm) + spent, self.cures[i]
         left = self.left - k
         if cure is None or cure == m or left < 1:
-            return head, alone, None
+            return head, alone, None, (self._relieved(i, m, f, head, alone) if cure == m and left > 0 else alone)
         start = self._imagine(self.readings, m, f, k)
         spot = (i, k, m if m[0] == "act" else None, tuple(sorted(start[-1].signals.items())))
         if spot not in self._late:       # tests and waiting often leave the system alike: played once
             self._late[spot] = self._delayed(i, cure, start, left)
         late = self._late[spot]
-        return head, alone, None if late is None else head + late
+        return head, alone, None if late is None else head + late, alone
+
+    def _relieved(self, i, m, f, head, alone):
+        """Relief before the cure is credited with the cure that follows, so the cure is credited with the relief that
+        can follow it. Without this, a sure cure could lose to some other act that also takes load off."""
+        start, left, best = self._imagine(self.readings, m, f, self._ticks(m)), self.left - self._ticks(m), alone
+        for c in {_key(a) for a in self.moves if a[0] == "act"} - {m}:
+            if c[1] != m[1]:
+                then = self._play(self.rivals[i], _plan(c), start, left)
+                best = best if then is None else min(best, head + sum(then.harm) + self.price * self.cost(c))
+        return best
 
     def _delayed(self, i, cure, start, left):
         idle = self._play(self.rivals[i], WAITING, start, left)
@@ -272,7 +285,11 @@ class _Game:
         ticks, losses = [0], []
         while ticks[-1] < left:
             ticks.append(min(left, max(ticks[-1] + 1, round(1.6 * ticks[-1]))))       # finer where it matters first
-        for t in ticks[:-1]:
+        if hasattr(self.rivals[i], "delayed"):
+            losses = self.rivals[i].delayed(start, _plan(cure), ticks[:-1], left)
+            if not all(map(math.isfinite, losses)):
+                return None
+        for t in ticks[:-1] if not losses else ():
             then = self._imagine(start, _key(WAITING_MOVE), idle, t) if t else start
             f = self._play(self.rivals[i], _plan(cure), then, left - t)
             if f is None:
@@ -288,7 +305,7 @@ class _Game:
         more, or a repair, then the other repairs from likeliest down until one works. Every first move is
         followed by this same rule, so none looks better only because more is assumed after it."""
         rows, repairs = self._table(m), [c for c in self.repairs if c != m]
-        alone = np.array([r[1] for r in rows])
+        alone = np.array([r[3] for r in rows])
         best = odds @ alone
         if not repairs or self.left - self._ticks(m) < 1:
             return best
@@ -299,7 +316,7 @@ class _Game:
         for b in range(len(repairs)):
             order = np.where(np.arange(len(repairs)) == b, -1, rank)
             loss = 0.0
-            for j, (_, idle, late) in enumerate(rows):
+            for j, (*_, late, idle) in enumerate(rows):
                 if late is None:
                     loss = loss + odds[..., j] * (idle + extra[j, b])
                     continue
@@ -395,10 +412,16 @@ class _Game:
         loss = float((chance * self._next_best(m, after)).sum())
         floor = self.floor(weights)
         # A test or a wait costs its delay even if it settles everything. All an act can lose is from not knowing.
-        informed = floor if m[0] == "act" else float(weights @ [min(alone, late[0]) if late is not None else alone for _, alone, late in table])
+        informed = floor if m[0] == "act" else float(weights @ [min(alone, late[0]) if late is not None else alone for _, alone, late, _ in table])
         delay, regret = informed - floor, max(0.0, loss - informed)
         return _Score(floor + self.settings.pace * delay + self.settings.caution * regret, loss, regret,
                       self._bits(after, chance, weights))
+
+    def alone(self, m):
+        """Expected loss if nothing followed this move. Of two orders of the same moves, the one that does most now is
+        kept: what is planned for later may never come."""
+        rows = self._table(m)
+        return float(self.view @ np.array([r[1] for r in rows])) if rows else math.inf
 
     def helps(self, m):
         """An act must be expected to do better by itself than leaving things alone, its price included. Otherwise

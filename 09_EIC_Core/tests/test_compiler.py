@@ -97,7 +97,7 @@ def test_simulation_keeps_the_reserve_rules():
     assert compiler._capacity(supports, deliver).tolist() == [rules.capacity(pool_supports=a, can_deliver=b)
                                                               for a, b in zip(supports, deliver)]
     theta = dict(loss=np.array([0.05]), most=np.array([2.0]), lag=np.array([1.0]), use=np.array([0.0]),
-                 step=np.array([0.0]), lasts=np.array([np.inf]))
+                 step=np.array([0.0]), lasts=np.array([np.inf]), back=np.array([0.0]))
     out, _ = compiler.simulate(theta, np.array([3.0]), np.array([np.inf]), {}, 30)
     pool = 1 - out["emptied"][0]
     assert np.allclose(pool[:3], 1) and np.allclose(np.diff(pool[2:20]), -0.05)
@@ -108,6 +108,10 @@ def test_simulation_keeps_the_reserve_rules():
     _, state = compiler.simulate(theta, np.array([3.0]), np.array([np.inf]), {}, 12)
     rest, _ = compiler.simulate(theta, np.array([3.0]), np.array([np.inf]), {}, 30, state, 13)
     assert np.allclose(whole["spent"][:, 13:], rest["spent"])
+    # The loss stops at tick 10. A store that refills comes back at its own rate; one that does not stays where it was.
+    for back in (0.0, 0.2):
+        gone = compiler.simulate(dict(theta, back=np.array([back])), np.array([3.0]), np.array([10.0]), {}, 30)[0]["emptied"][0]
+        assert gone[9] > 0.1 and np.allclose(gone[10:], gone[9] * (1 - back) ** np.arange(1, 22))
 
 
 # --- fitted models ---
