@@ -1,4 +1,5 @@
 """The foundation of EIC: one record, one loop, and the means to make abilities it does not have yet."""
+from .advance import improve
 from . import discovered, mechanisms
 from .effects import Outside
 from .keeping import Library, reflect
@@ -80,6 +81,17 @@ class EIC:
         run.finish(course.met)
         return dict(met=course.met, why=course.why, value=case.value(target), steps=work.done, able=case.value("able:" + target),
                     question=None if course.met else case.value("question"), ask_next=case.value("ask next"), effort=control.spent)
+
+    def advance(self, seconds=1800.0, say=lambda *_: None):
+        """Let EIC work on its own way of searching for a while (processor seconds), with nobody's problem at hand.
+
+        It practises on work it sets itself. Another way of searching is kept only when it did better, on work drawn after
+        it was chosen, than the way in use. It can be released or withdrawn by name like anything else EIC made.
+        """
+        run = Run(self.own, CANDIDATE)
+        told = improve(run.own, seconds, say=say)
+        kept = run.finish(True, evidence=True)
+        return dict(kept=told.kept, why=told.why, gap=told.gap, tried=told.tried, used=told.used, confirmed=told.confirmed, learned=list(kept.learned))
 
     def suggested(self):
         """BCSO links EIC's own work points to, with the cases that showed each. They change nothing until approved."""

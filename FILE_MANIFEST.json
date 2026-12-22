@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4284,
+  "file_count": 4290,
   "files": [
     {
       "path": ".gitattributes",
@@ -20440,8 +20440,23 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/__init__.py",
-      "sha256": "eb02f72c0cd2e92f8ce339f728fa5e6b02b1138b885e542dbd0d66c9bdc0075d",
-      "bytes": 8020
+      "sha256": "6711de24035d26d39e08789b47dce28fa9f94b470ec5d7a34c71b264b28760d4",
+      "bytes": 8763
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/advance.py",
+      "sha256": "d3423ba51f320f059a9863607ed8ebdd0b50a113c56a28bd2313c21c5518bed0",
+      "bytes": 13442
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/beds.py",
+      "sha256": "8937c89bf93cc209912c529e9092126b0b96cd80d5553ab7a7dd74f9fa7f2530",
+      "bytes": 1500
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/contest.py",
+      "sha256": "fe88d167071fe2cea440c6758bb1c1baa1d764c7267570de854c2ad36a3713a9",
+      "bytes": 5462
     },
     {
       "path": "09_EIC_Core/eic/foundation/coordinate.py",
@@ -20479,19 +20494,29 @@
       "bytes": 16720
     },
     {
+      "path": "09_EIC_Core/eic/foundation/exercises.py",
+      "sha256": "9cfa453b7315927d1b1085811518b592cf758a54e38802e8b6b5350413366eb2",
+      "bytes": 5356
+    },
+    {
       "path": "09_EIC_Core/eic/foundation/explore.py",
       "sha256": "ed76bcccf291c4acc962c6c8781ca6f5bd7411997e0e7f014121ba34440d5479",
       "bytes": 16813
     },
     {
       "path": "09_EIC_Core/eic/foundation/growth.py",
-      "sha256": "8c5267ccf1f45865aaef3ca6292a5077ffecac9c89e0b36c63ebb3e11a1aad16",
-      "bytes": 33384
+      "sha256": "6c7bc3fe54c20e56b2060fd596b14b5b664adeff66870ee73908a9eb8ccf893c",
+      "bytes": 33789
+    },
+    {
+      "path": "09_EIC_Core/eic/foundation/judging.py",
+      "sha256": "3db21f5ea6d8fcc3929fbc2e7a59d4bf81ed9d778772d9a084325a0ea6969311",
+      "bytes": 7466
     },
     {
       "path": "09_EIC_Core/eic/foundation/keeping.py",
-      "sha256": "71a100a5171d2e65fd17d8bd87eb282254b9b59ab7ada5bf283661e242b77689",
-      "bytes": 12644
+      "sha256": "f3c0a34aed94ccc4f24acc5958ecb635cc4ac2e2024de39d267ef7f1bbe9f0fd",
+      "bytes": 12758
     },
     {
       "path": "09_EIC_Core/eic/foundation/laws.py",
@@ -20500,8 +20525,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/loop.py",
-      "sha256": "4b098d4f1a6d8bb7bc9e1870049e2e0a4bced3f52ba72ee1c398e9e229ca9b2a",
-      "bytes": 5872
+      "sha256": "4a1180d6cce55b4e922462062811fbbe8322675ffedf6dffd16e29d68a38a5c0",
+      "bytes": 5891
     },
     {
       "path": "09_EIC_Core/eic/foundation/making.py",
@@ -20535,8 +20560,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/modes.py",
-      "sha256": "613dfc8919c840d2d5955565f0ae161f7a2870b29b777ab32628302dd4368731",
-      "bytes": 6004
+      "sha256": "9353a4bcc90505ac1853a8c7041088a522c7217b62a112521dcafcbdd177c7de",
+      "bytes": 6012
     },
     {
       "path": "09_EIC_Core/eic/foundation/operate.py",
@@ -20590,8 +20615,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/search.py",
-      "sha256": "6f88fdfd7d9b559c257ee8c1681ffb5eb6c9a99fa21ed0e0e7ae41bfad3c8578",
-      "bytes": 26648
+      "sha256": "6d767286084ae0a4312d6139f1baa9baf68a889812ac7d1984a6bcb3d3ff505b",
+      "bytes": 33437
     },
     {
       "path": "09_EIC_Core/eic/foundation/shadow.py",
@@ -20610,8 +20635,8 @@
     },
     {
       "path": "09_EIC_Core/eic/foundation/systems.py",
-      "sha256": "3673b6a73968ea89be749cdc2be01422fdaf63710101d0bc64da416be3025e9c",
-      "bytes": 13577
+      "sha256": "3b039f58962ceda53c2dffa60b37200feea268a124174d2e75fdc50fd5d40db8",
+      "bytes": 14017
     },
     {
       "path": "09_EIC_Core/eic/foundation/work.py",
@@ -21159,6 +21184,11 @@
       "bytes": 8616
     },
     {
+      "path": "09_EIC_Core/tests/test_advance.py",
+      "sha256": "a90ed6f73b286214360ad06b58c995a9a5259e7dfc7305f6af4a32dfbcff6e89",
+      "bytes": 7165
+    },
+    {
       "path": "09_EIC_Core/tests/test_cause_finder.py",
       "sha256": "4ebf7c886c573c0cd14d7cb014618f77eb9f7d7c0924ddb9f5f8550e6c809775",
       "bytes": 11480
@@ -21350,8 +21380,8 @@
     },
     {
       "path": "09_EIC_Core/tests/test_search.py",
-      "sha256": "2b341938bb750652d5f3de8984de4e8e769065c0f6f3ce545a807e135ba7145c",
-      "bytes": 4502
+      "sha256": "46621b75747ee5826dc1f38bf40fd346141aadcc390e370e93bda99be0e16b26",
+      "bytes": 5227
     },
     {
       "path": "09_EIC_Core/tests/test_setup.py",

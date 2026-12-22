@@ -19,7 +19,7 @@ from .record import Record
 from .rules import TRUE
 
 CLEAN, READ_ONLY, CANDIDATE, RELEASED = MODES = ("clean", "read-only", "candidate", "released")
-MADE = ("kept:", "skill:", "mechanism:", "link:")          # what EIC made or suggested, which an owner can release
+MADE = ("kept:", "skill:", "mechanism:", "link:", "way:")          # what EIC made or suggested, which an owner can release
 OUT = "released:"
 SETTLED, LAST = "runs settled", 200
 Kept = namedtuple("Kept", "learned withdrawn conflicts")
