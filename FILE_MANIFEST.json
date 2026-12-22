@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4283,
+  "file_count": 4284,
   "files": [
     {
       "path": ".gitattributes",
@@ -5785,8 +5785,8 @@
     },
     {
       "path": "07_Workspace/live/ask.js",
-      "sha256": "4eba8becb5e1fb5786687bd8696a38c06f8311856f7edadc93fba393482e922b",
-      "bytes": 27428
+      "sha256": "5327deafb55c58e927d9192334ba4df424a1559776daa45f17790afd2d2fe093",
+      "bytes": 27665
     },
     {
       "path": "07_Workspace/live/evolution.js",
@@ -20290,8 +20290,8 @@
     },
     {
       "path": "09_EIC_Core/UNDERSTANDING.md",
-      "sha256": "2feb370f91b9debf887f9878875af1a8ee25b7a447b0bb1236121868cae9e027",
-      "bytes": 12434
+      "sha256": "f4ef73f0371570978c72d7e253a283d0c70bd3c533ba504c0b471ec49ed8feff",
+      "bytes": 14399
     },
     {
       "path": "09_EIC_Core/assurance/GAPS.md",
@@ -20790,8 +20790,8 @@
     },
     {
       "path": "09_EIC_Core/eic/understanding/application.py",
-      "sha256": "58f0782b6d53d140a9a0df1533d06b91bcf672e1a42b44b851a848a387abbb8a",
-      "bytes": 21408
+      "sha256": "8cf13cbaaaca4ad0233fce07e297d3f19717ea16c2490a939e3db52b782053b2",
+      "bytes": 22786
     },
     {
       "path": "09_EIC_Core/eic/understanding/dimensions.json",
@@ -20800,8 +20800,8 @@
     },
     {
       "path": "09_EIC_Core/eic/understanding/experience.py",
-      "sha256": "c73f5998686cfe71749171db8c675357a7197954f0f1cbf5829af0aa654a1696",
-      "bytes": 7855
+      "sha256": "feb3b23f53a1f0bd250c4098c98ee229adafb8889b5f0d5e615adfa67a56c2ca",
+      "bytes": 8627
     },
     {
       "path": "09_EIC_Core/eic/understanding/follows.bin.gz",
@@ -20830,8 +20830,8 @@
     },
     {
       "path": "09_EIC_Core/eic/understanding/mind.py",
-      "sha256": "626d9d9676c9fc8ed9b5ef7f2e33b0ec9164bfe5ff0eaf841e96ed8c2e2b5f11",
-      "bytes": 21398
+      "sha256": "6232231608c24f96b969e934987e3c19742ebe410a38a2c96156eb9061d7c91f",
+      "bytes": 21856
     },
     {
       "path": "09_EIC_Core/eic/understanding/questions.py",
@@ -20840,8 +20840,8 @@
     },
     {
       "path": "09_EIC_Core/eic/understanding/reader.py",
-      "sha256": "a28740c41ba49292c3fe14c15ed3f2b8718435cb4497778a67bee0a717aac758",
-      "bytes": 22463
+      "sha256": "feec9697e3cd63423b94b0dad1d720ddaa74286c978baaeaecc59087c4fdf2e4",
+      "bytes": 22544
     },
     {
       "path": "09_EIC_Core/eic/understanding/reality.py",
@@ -20850,13 +20850,13 @@
     },
     {
       "path": "09_EIC_Core/eic/understanding/shared.py",
-      "sha256": "3a11f791da392269de506a3996b25d77d73f079f92ea7fb7bf4f4588b89df1bd",
-      "bytes": 8784
+      "sha256": "e91f408bb6d77cdf5aa93720c207496396cf8e575055516bdd1c16e6776ae7e1",
+      "bytes": 9375
     },
     {
       "path": "09_EIC_Core/eic/understanding/situation.py",
-      "sha256": "ac223d4a182c2c95a5cc781b74e4e70bc2efb5eea464ddd36ee172e9176ba6c1",
-      "bytes": 23511
+      "sha256": "6c7ef89455b44c5470846171d292bc23bdaaecbbff274bdee65aa3525be596be",
+      "bytes": 27158
     },
     {
       "path": "09_EIC_Core/eic/understanding/store.py",
@@ -21087,6 +21087,11 @@
       "path": "09_EIC_Core/practice/understanding/own_check.json",
       "sha256": "867f090da9efb6298df2a29f3a4132004972bc03f0a95e8188cbf1e4ea67ec82",
       "bytes": 16459
+    },
+    {
+      "path": "09_EIC_Core/practice/understanding/own_conflicts.py",
+      "sha256": "0ade644924abf7da83f4c8a3b71c6211f657e02b9fac3c9b05578f504bca04d6",
+      "bytes": 2795
     },
     {
       "path": "09_EIC_Core/practice/understanding/own_develop.json",
@@ -21355,8 +21360,8 @@
     },
     {
       "path": "09_EIC_Core/tests/test_situation.py",
-      "sha256": "ef7ed0475e4dcfaa86dadbcc796eac45dbe3ea99a7af125e5c2128d05b392ef5",
-      "bytes": 4712
+      "sha256": "2b50a1d8a7466b302102cfb976f51fc01f500ac2cfaa0b8dcb2a0b276d74be82",
+      "bytes": 6938
     },
     {
       "path": "09_EIC_Core/tests/test_time.py",
@@ -21375,8 +21380,8 @@
     },
     {
       "path": "09_EIC_Core/tests/test_understanding.py",
-      "sha256": "c695d2045c2fc22b3ab61d4615f0781cb18f763f6ce85c4ff45a02ebdf767c21",
-      "bytes": 23275
+      "sha256": "51dce4a31642d6a64e319edfc972c8028bf3fd7bb17a44bd88eb6de77bf57f61",
+      "bytes": 23504
     },
     {
       "path": "09_EIC_Core/tools/build_consequences.py",

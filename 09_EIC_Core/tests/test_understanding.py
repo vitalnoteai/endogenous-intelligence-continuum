@@ -30,6 +30,11 @@ class Case(unittest.TestCase):
     def parts(self, id):
         return {p["id"]: p["at_stake"] for p in self.mind.view(id)["parts"]}
 
+    def stakes(self, id):
+        """What every part is worth, also those left out because others matter more."""
+        v = self.mind.view(id)
+        return {p["id"]: p["at_stake"] for p in v["parts"] + v["considered"]}
+
     def understood(self, id):
         return {e["id"]: e for e in self.mind.view(id)["understood"]}
 
@@ -193,11 +198,11 @@ class Hearing(Case):
 
     def test_what_the_user_knows_sets_the_wording(self):
         text = "Explain how blood pressure medicine and kidney disease affect each other."
-        self.assertIn("everyday words", self.parts(self.mind.hear(text)))
+        self.assertIn("everyday words", self.stakes(self.mind.hear(text)))
         self.permanent.state(dict(expert=["Clinical medicine"]))
         id = self.mind.hear(text)
         self.assertEqual(self.understood(id)["level"]["value"], "expert")
-        self.assertNotIn("everyday words", self.parts(id))
+        self.assertNotIn("everyday words", self.stakes(id))
         self.assertNotIn("level", self.understood(self.mind.hear("Explain how sailing ships tack against the wind.")))
 
     def test_what_is_forbidden_holds_for_every_request(self):
@@ -310,12 +315,12 @@ class Reality(Case):
 class Learning(Case):
     def test_what_failed_in_use_is_weighed_more_and_what_was_spared_less(self):
         id = self.mind.hear("Make a booking tool for the clinic.")
-        before = self.parts(id)["instructions"]
+        before = self.stakes(id)["instructions"]
         self.mind.outcome(id, "no", need="instructions")
-        self.assertGreater(self.parts(id)["instructions"], before)
+        self.assertGreater(self.stakes(id)["instructions"], before)
         for _ in range(4):
             self.mind.spare(id, "instructions")
-        self.assertLess(self.parts(id).get("instructions", 0), before)
+        self.assertLess(self.stakes(id).get("instructions", 0), before)
 
     def test_a_failure_nobody_had_a_need_for_becomes_one(self):
         id = self.mind.hear("Make a booking tool for the clinic.")

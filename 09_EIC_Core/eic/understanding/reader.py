@@ -22,6 +22,7 @@ class Found:
     rule: str
     basis: str                    # the words it rests on
     chance: float | None = None   # how likely it is right before its rule has a record of its own
+    usual: bool = False           # a guess that rests on no word of the message
 
 
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“])|\n+")

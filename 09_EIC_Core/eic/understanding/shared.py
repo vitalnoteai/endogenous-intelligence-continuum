@@ -27,6 +27,8 @@ DIRECT, STATED, FOUND, IMPLIED = "direct", "stated", "found", "implied"      # s
 KIND = {DIRECT: "measured", STATED: "inferred", FOUND: "inferred", IMPLIED: "proposed"}
 PROJECT, PERMANENT = "project settings", "permanent settings"
 ORDER = {DIRECT: 5, STATED: 4, PROJECT: 3, PERMANENT: 2, FOUND: 1, IMPLIED: 0}
+CLEAR = .6                        # from this chance on, what this request's own words point to counts before a setting made for all requests
+USUAL = "what is usual"           # who puts in a guess that rests on no word of the request
 
 
 @dataclass(frozen=True)
@@ -43,7 +45,12 @@ class Entry:
 
     @property
     def rank(self):
-        return ORDER[self.how], self.confidence
+        """This request's own words come before anything carried over from elsewhere: settings, when the words are clear enough,
+        and earlier requests always."""
+        level = ORDER[self.how]
+        if self.how == IMPLIED:
+            level = -1 if self.by == USUAL else 0 if not self.by.startswith("reader:") else 3.5 if self.confidence >= CLEAR else 1.5
+        return level, self.confidence
 
 
 class Picture:

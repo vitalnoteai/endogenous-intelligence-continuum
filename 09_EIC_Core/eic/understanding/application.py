@@ -18,6 +18,7 @@ from .knowledge import leads
 from .questions import BY_ID
 from .reader import named
 from .shared import DIRECT, PERMANENT, STATED
+from .situation import released
 from .store import UNSURE
 from .words import TOKEN, common, content, base, meaning, near
 
@@ -105,6 +106,7 @@ USE = dict(answer=dict(know=.6, act=.2, decide=.2), explain=dict(know=.6, give=.
            discover=dict(know=.5, publish=.2, build=.2, decide=.1), learn=dict(act=.7, give=.3), agree=dict(act=.7, decide=.3),
            run=dict(act=1.0), fix=dict(act=1.0), improve=dict(act=.8, build=.2))      # what a result of each sort is usually used for
 EVENT = .12                       # that any one event will happen in use, before anything points to it
+CROWD = 0.6                       # how much dearer each part gets with every part already in: a receiver has only so much attention
 NAMED = 1.5                       # how much more an event counts that the user names: people name what has already cost them something
 ASK = dict(level="level", use="use", operator="operator", worst="worst", proof="proof", lasts="lasts", receiver="receiver", access="access", tools="fits",
            language="language")
@@ -177,14 +179,16 @@ class Rehearsal:
         self.works = 1 - read * (1 - STILL)                  # how far the result is something that is put to work
         risk = picture.best("risk")
         dare = dict(enumerate((.4, .7, 1, 1.6, 2.5), 1)).get(picture.value("risk"), 1)      # how much risk the user accepts
+        told = " ".join(m["text"] for m in picture.case.value("messages") or [])
+        self.free = " ".join(released(told))                 # what the user says is not needed
         self.dare = dare ** (self.fit if risk and risk.how == PERMANENT else 1)
 
     def _price(self, need):
         return need.price * self.dare
 
-    def _cost(self, need, known=None, works=None):
-        """What leaving the part out costs on average, with some settings taken as known."""
-        spreads = [{(known or {}).get(s): 1.0} if s in (known or {}) else self.chances[s] for s in need.on]
+    def _cost(self, need, known=None, works=None, plain=()):
+        """What leaving the part out costs on average, with some settings taken as known, or (plain) as they usually are."""
+        spreads = [{(known or {}).get(s): 1.0} if s in (known or {}) else USUAL[s] if s in plain else self.chances[s] for s in need.on]
         total = sum(_product(p for _, p in combo) * need.cost(dict(zip(need.on, (v for v, _ in combo)))) for combo in product(*(s.items() for s in spreads)))
         total *= (self.works if works is None else works) if need.runs else 1
         named = self.picture.best("events") if need.on and need.on[0].startswith("event:") else None
@@ -195,14 +199,30 @@ class Rehearsal:
     def ranked(self):
         """Every need as (how much more it costs to leave out than to put in, cost, need), dearest first. Of two that rule
         each other out, only the dearer one."""
-        found = [(self._cost(n), n) for n in self.needs]
+        found = [(0.0 if self.free and n.signs and re.search(n.signs, self.free, re.I) else self._cost(n), n) for n in self.needs]
         less = {min((c, n.id) for c, n in found if n.id in pair)[1] for pair in EITHER}
         return sorted(((c - self._price(n), c, n) for c, n in found if n.id not in less), key=lambda x: -x[0])
 
     def parts(self):
-        """The needs the result has to meet, dearest first."""
-        return [dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n), known=self._because(n) != GUESS)
-                for left, c, n in self.ranked() if left > 0]
+        """The needs the result has to meet, dearest first. Each one takes attention from the others, so the more there are, the
+        more the next one has to be worth."""
+        kept = []
+        for left, c, n in self.ranked():
+            if c > self._price(n) * (1 + (0 if self._asked(n) else CROWD * len(kept))):
+                kept.append((c, n))
+        return [self._told(c, n) for c, n in kept]
+
+    def considered(self):
+        """The needs that would be worth it alone, and are left out because the others matter more."""
+        chosen = {p["id"] for p in self.parts()}
+        return [self._told(c, n) for left, c, n in self.ranked() if left > 0 and n.id not in chosen]
+
+    def _asked(self, need):
+        """Whether the user's own direct word makes this part matter more than it usually does."""
+        return any((e := self.picture.best(s)) and e.how == DIRECT and e.value != UNSURE and self._cost(need) > self._cost(need, plain={s}) for s in need.on if s in USUAL)
+
+    def _told(self, c, n):
+        return dict(id=n.id, step=n.step, part=n.part, risk=n.risk, at_stake=round(c, 3), because=self._because(n), known=self._because(n) != GUESS)
 
     def _because(self, need):
         """The settings behind it, named only when something is known about them."""

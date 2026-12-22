@@ -13,9 +13,9 @@ from .application import Rehearsal, _rows, belongs, compare, covers, review
 from .experience import Experience
 from .questions import BY_ID
 from .reader import STATED, Grammar, sentences
-from .situation import Situation, told
+from .situation import Situation, told, unlike
 from .reality import Reality
-from .shared import AUTHORITY, DIRECT, FOUND, IMPLIED, OBJECTIVE, PERMANENT, PROJECT, Picture
+from .shared import AUTHORITY, DIRECT, FOUND, IMPLIED, OBJECTIVE, PERMANENT, PROJECT, USUAL, Picture
 from .store import OWNER, UNSURE, Refused, Setup, text as checked
 from .words import content
 from . import work
@@ -82,7 +82,7 @@ class Mind:
 
     def _take(self, picture, f):
         try:
-            picture.say(f.setting, f.value, "reader:" + f.reader, STATED if f.how == "stated" else IMPLIED, f.basis,
+            picture.say(f.setting, f.value, USUAL if f.usual else "reader:" + f.reader, STATED if f.how == "stated" else IMPLIED, f.basis,
                         1.0 if f.value == f.basis else self.experience.trust(f.rule, f.chance), rule=f.rule)       # the user's own words are not a guess
         except Refused:
             pass                                          # a reader's finding that is not a possible answer is not one
@@ -94,7 +94,7 @@ class Mind:
             picture, taken = Picture(case, self.setup, self.today), 0
             if kind != "approve":
                 for f in found:
-                    if f.setting in CHANGES:
+                    if f.setting in CHANGES or f.how == "stated" and f.setting not in ("kind", "want", "outcome"):
                         if f.setting == "rules":
                             f = f.with_value([*(r for r in picture.value("rules") or [] if r not in f.value), *f.value][-20:])
                         self._take(picture, f)
@@ -118,7 +118,9 @@ class Mind:
             lead = max(((belongs(content(words), f), f) for f in expert if isinstance(f, str)), default=(0, ""))
             if lead[0] >= .5:
                 picture.say("level", "expert", "understanding", FOUND, f"You know {lead[1]} well", min(.9, .5 + lead[0] * .4), rule="your own field")
-        for id, value, like, old, last in self.experience.recall(words, picture.case.id):
+        now = {k: e.value for k, e in picture.held().items() if e.how in (DIRECT, STATED) or e.how == IMPLIED and e.by.startswith("reader:")}
+        told_apart = unlike(" ".join(m["text"] for m in picture.case.value("messages") or []))
+        for id, value, like, old, last in () if told_apart else self.experience.recall(words, picture.case.id, now):
             if id not in AUTHORITY and id in BY_ID and id not in OBJECTIVE:
                 picture.say(id, value, "earlier requests", IMPLIED, "You said so for: " + self._title(old), round(like * self.experience.trust("earlier requests"), 3),
                             until=last, rule="earlier requests")
@@ -252,7 +254,7 @@ class Mind:
         entries.sort(key=lambda e: order.get(e["id"], 999))
         return dict(id=id, title=self._title(id), messages=picture.case.value("messages") or [], revision=picture.case.rev, understood=entries,
                     unknown=[k for k in SHOWN if k not in answers or answers[k] == UNSURE], reality=reality,
-                    rehearsal=dict(rehearsal.run(), **compare(rehearsal)), parts=parts, question=self.question(id, picture, rehearsal),
+                    rehearsal=dict(rehearsal.run(), **compare(rehearsal)), parts=parts, considered=rehearsal.considered(), question=self.question(id, picture, rehearsal),
                     rules=picture.rules(), clashes=self._clashes(picture), offers=picture.offers(), outcome=picture.case.value("outcome"), believed=picture.case.value("believed cause"),
                     review=picture.case.value("review"))
 
@@ -354,6 +356,7 @@ class _Read:
     def __init__(self, reader, found, value=None):
         self.reader, self.found = reader, found
         self.setting, self.how, self.rule, self.basis, self.chance = found.setting, found.how, found.rule, found.basis, found.chance
+        self.usual = getattr(found, "usual", False)
         self.value = found.value if value is None else value
 
     def with_value(self, value):

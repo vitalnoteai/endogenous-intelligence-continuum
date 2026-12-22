@@ -13,6 +13,7 @@ from .words import HOME, content, meaning, near
 
 BEFORE = 4                        # how many cases the starting record of a rule counts for at most
 KEEP, LIKE = 180, 0.55            # days a remembered request counts, and how alike one has to be
+HANGS = dict(receiver=("receiver", "level", "language", "operator", "access"), outcome=("outcome", "use", "form", "lasts"))      # what holds only as long as this stays the same
 AGAIN = 3                         # the same answer in this many requests is offered as a permanent setting
 LASTING = {id for id, q in BY_ID.items() if q.section in {s[0] for s in PROFILE}} | {"level", "operator", "access", "fits", "bound", "lasts", "use"}
 
@@ -22,6 +23,10 @@ def starting():
     """rule -> [right, wrong] on the engineer's practice requests. See practice/understanding/score.py."""
     path = HOME / "track.json"
     return json.loads(path.read_text(encoding="utf-8"))["rules"] if path.exists() else {}
+
+
+def _last(value):
+    return value.lower().split()[-1:] if isinstance(value, str) else value
 
 
 class Experience:
@@ -75,14 +80,21 @@ class Experience:
             kept.append(dict(id=id, about=content(text), settings=confirmed, outcome=outcome, at=self.today.isoformat()))
         self._put("requests", kept[-200:])
 
-    def recall(self, text, id=None):
-        """Settings that held for requests like this one: (setting, value, how alike, the request, its last day)."""
+    def recall(self, text, id=None, now=None):
+        """Settings that held for requests like this one: (setting, value, how alike, the request, its last day).
+        now: what this request says itself. Where it goes to someone else or wants something else than the earlier one did, what
+        hung on that is not carried over."""
+        now = now or {}
         r, found = meaning(text), {}
         for old in self._get("requests", []):
             last = date.fromisoformat(old["at"]) + timedelta(KEEP)
             like = near(r, meaning(old["about"]))
             if old["id"] != id and last >= self.today and like >= LIKE:
+                other = {h for on, hang in HANGS.items() if on in now and (was := old["settings"].get(on) or (old.get(on) if on == "outcome" else None))
+                         and _last(was) != _last(now[on]) for h in hang}
                 for k, v in old["settings"].items():
+                    if k in other:
+                        continue
                     if k not in found or like > found[k][1]:
                         found[k] = (v, like, old["id"], last.isoformat())
         return [(k, *v) for k, v in found.items()]

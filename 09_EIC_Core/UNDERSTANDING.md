@@ -6,8 +6,7 @@ Understanding panel are three ways into the same picture.
 
 Every requirement, with its stage, owner, state and proof, is in `assurance/UNDERSTANDING_MATRIX.csv`. A line called
 built has a test. A test shows that a part does what it says. It does not show that the part helps, and that has not been
-shown for any of them yet: the one test by an outside writer so far (60 requests, commit f6c3808) found the mechanism no
-better than one fixed list. What was changed because of it is below, and waits for new requests.
+shown for most of them. Two tests by outside writers have been run, see "Outside tests".
 
 ## The way a request goes
 
@@ -72,6 +71,31 @@ mixture did as well on the second set. What people connect with a situation adde
 the second. The user's settings have not been shown to add anything. Of what is only implied, 13 of 42 facts were right on
 the second set, and the most common answer gets 19: EIC stays silent on 21 of them. Repeat with `practice/understanding/without.py` and `outside.py`.
 
+## Outside tests
+
+Requests written by someone who had not seen how EIC reads, run once with every connection blocked. This thread gets totals only.
+
+| Choosing what a result needs, equal number of picks | 60 requests, f6c3808 | 72 new requests, 2a4a47b |
+| --- | --- | --- |
+| Words and user | 0.17 (no user was given) | 0.24 |
+| After one question | 0.25 | 0.38 |
+| One fixed list | 0.29 | 0.23 |
+| Neither, settings only, words only | | 0.06, 0.12, 0.15 |
+| Facts right (always the most common answer) | 61 of 151 (52) | 148 of 413 (154) |
+
+In the 60 requests of the second set that had a made-up user, the settings raised the score from 0.18 to 0.29 (likely gain
+0.06 to 0.16). The two sets are not the same, so their columns cannot be compared.
+
+What the second test found wrong, and what was changed after it. None of it has met outside requests yet:
+
+- **An old setting won over the message** in 4 of 12 requests. EIC did not understand letting go of something: "skip the
+  references" was read as wanting references. It does now, and does not take it for a prohibition. The order of evidence is
+  now: your direct word, what the words say, what they clearly point to, settings, earlier requests, what is usual. What
+  hung on an earlier receiver or outcome is not carried to another one, and "this time" stops carrying over altogether.
+- **About 9 parts named where about 3 are right.** Every part takes attention from the others, so each next one has to be
+  worth more (`CROWD`). What the user asked for directly is never crowded out, and what was left out is shown.
+- **Most facts are missed.** Not solved. The learned reader is being made in the hypertraining work.
+
 ## Learning language from events
 
 A lesson is an utterance and several events it could be about. EIC says how likely each one is, is told which it was, and
@@ -129,6 +153,9 @@ None of these was learned. Each is a starting value that experience moves, or a 
 | What usually goes with an outcome | `situation.py`, `OFTEN` | A start where the words are silent | what the user confirmed for that outcome |
 | How strong a sign must be | `situation.py`, `HARMFUL`, `COSTLY`, `LEAST` | Below it EIC says nothing | not yet |
 | How a permanent setting weighs on one request | `application.py`, `HABITS`, `NAMED` | A habit should count for less where it does not fit | failures and "not needed" |
+| How much dearer each further part gets | `application.py`, `CROWD` | Attention is limited. Set on 24 requests by the engineer | not yet |
+| When this request's words count before a setting | `shared.py`, `CLEAR` | A weak hint should not undo what the user set | not yet |
+| What hangs on the receiver and on the outcome | `experience.py`, `HANGS` | What was true for one person need not be for another | not yet |
 | A believed cause counts a fifth of a seen one | `experience.py` | People see what happens better than why | not yet |
 | Word meanings from the WordNet 3.0 dictionary | `words.*.gz` | A start for likeness of words | not at all; to be replaced by what is learned from events |
 | 29 dimensions, from Cody's table, with their words | `dimensions.json` | A start for what may matter | kept, removed, added by the user, by a stage or by EIC |

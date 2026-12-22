@@ -142,7 +142,8 @@ function draw(v, focus) {
         <button type="button" class="stroke" data-do="confirm">${icon('Check', 16)}This is all right</button>`, `${v.understood.length} parts, all changeable`)}</section>
     <section class="card"><h2>${icon('ListChecks')}What the result needs to be of use</h2><p class="sub">EIC rehearsed the result being received, used and failing. These are estimates. Where it knows too little, it plays it safe.</p>
       <ul class="parts">${v.parts.slice(0, open.has('~parts') ? 99 : 5).map((p) => `<li><div><b>${esc(p.part)}</b><small>Without it: ${esc(p.risk.toLowerCase())}.${p.known ? ` ${esc(p.because)}.` : ''}</small></div><button type="button" class="tiny stroke" data-do="spare" data-id="${esc(p.id)}" aria-label="Not needed: ${esc(p.part)}">Not needed</button></li>`).join('') || '<li>Nothing beyond what you asked for.</li>'}</ul>
-      ${v.parts.length > 5 && !open.has('~parts') ? `<button type="button" class="tiny" data-do="moreParts">Show ${v.parts.length - 5} more</button>` : ''}</section>
+      ${v.parts.length > 5 && !open.has('~parts') ? `<button type="button" class="tiny" data-do="moreParts">Show ${v.parts.length - 5} more</button>` : ''}
+      ${v.considered?.length ? `<p class="sub">Weighed and left out, because the rest matters more: ${v.considered.map((p) => esc(p.part.toLowerCase())).join('; ')}.</p>` : ''}</section>
     <section class="card"><h2>${icon('ArrowUpRight')}Next</h2>
       <p>EIC does not write texts itself yet. Take this understanding with you, or let EIC check a draft against it.</p>
       <div class="row wrap"><button type="button" class="stroke" data-do="copy">${icon('Copy', 16)}Copy the understanding</button></div>
@@ -151,8 +152,8 @@ function draw(v, focus) {
       ${fold('outcome', 'Tell EIC how it went', `<form data-form="outcome"><fieldset><legend>Did it do what it was for?</legend>${[['yes', 'Yes'], ['partly', 'Partly'], ['no', 'No']].map(([k, t]) => `<label class="tick"><input type="radio" name="worked" value="${k}" required${v.outcome?.worked === k ? ' checked' : ''}>${t}</label>`).join('')}</fieldset>
         <label for="note">What did you see happen?</label><textarea id="note" name="note" rows="2" maxlength="1000">${esc(v.outcome?.note)}</textarea>
         <label for="think">Why do you think it happened?</label><textarea id="think" name="think" rows="2" maxlength="1000">${esc(v.believed)}</textarea>
-        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${v.parts.map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
-        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc(v.parts.find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
+        <label for="need">Which part do you think was missing?</label><select id="need" name="need"><option value="">None of these, or nothing</option>${[...v.parts, ...(v.considered || [])].map((p) => `<option value="${esc(p.id)}">${esc(p.part)}</option>`).join('')}</select>
+        <button class="primary" type="submit">Save</button></form>${v.outcome?.rival ? `<p class="sub">What you saw points more to another part: ${esc([...v.parts, ...(v.considered || [])].find((p) => p.id === v.outcome.rival)?.part || v.outcome.rival)}. EIC keeps both.</p>` : ''}`, v.outcome ? 'saved' : '')}</section>
     <form data-form="say" class="reply"><label class="hidden" for="say">Correct or add something</label><textarea id="say" name="say" rows="1" maxlength="20000" required placeholder="Correct it, or ask for something new"></textarea><button class="primary" type="submit" aria-label="Send">${icon('Send', 16)}</button></form>
   </article>`;
   if (focus) (main.querySelector(focus) || main).focus({ preventScroll: focus === '#main' });

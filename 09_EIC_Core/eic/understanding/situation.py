@@ -52,10 +52,37 @@ ALONE = re.compile(r"\b(?:by itself|on its own|by themselves|automatically|unatt
 ANYONE = re.compile(r"\b(?:anyone|anybody|everyone|everybody|whoever|the public)\b(?= (?:can|could|should|who|to|is|will)|\b)", re.I)
 NOT = r"(?:without|with no|with little|no|never|lacks?|lacking|little|not much|zero|hardly any|don't have|doesn't have|first|new to)"
 UNABLE = re.compile(r"\b(?:who|they|she|he|them|which|that)\b[^.;]{0,25}?\b(?:don't|doesn't|do not|does not|can't|cannot|can hardly|have never|has never|never|only) ([a-z]+)", re.I)
+NOTHING = re.compile(r"\b(i|we|he|she|they|who)\s+(?:\w+ )?([a-z]+) (?:absolutely |next to |almost |very |hardly )?(?:nothing|little|anything|not much|zero)\b", re.I)
 TROUBLE = re.compile(r"\b(?:when(?:ever)?|if|even if|even when|in case|after|every time|once|despite|while|as soon as|without|because|so that|stop|keep\w*|from)\b([^.;!?]*)", re.I)
 AIMED = re.compile(r"\b(?:so (?:that )?|and |then |where |for )?(i|we|he|she|they|it|you|people|the [a-z]+|my [a-z]+|our [a-z]+|[a-z]+s?)\s+(?:can|could|will|may|must|has to|have to|needs? to|wants? to|want|should|be able to)\s+(?:\w+ly )?(?:be able to )?([a-z]+)", re.I)
 PURPOSE = re.compile(r"\b(?:to|and|or|help me|let me|have to|need to|must) ([a-z]+)\b", re.I)
 MONEY = re.compile(r"\bcan(?:'t|not) afford to\b|\bkill(?:s|ed)? (?:everything|all|the)|\blose (?:everything|it all|the)\b|\bruin", re.I)
+
+
+# What a message lets go of: "no sources needed", "skip the references", "it doesn't have to be exact".
+RELEASE = re.compile(r"\b(?:(?:no|without)(?: need (?:for|of|to))?(?: any)?|(?:skip|drop|omit|leave out|forget(?: about)?|never mind|spare me|don't bother (?:with|about|to)|do not bother (?:with|about|to)|don't worry about|enough of)(?: all)?(?: the| any| your| my)?"
+                     r"|(?:nothing|nobody|no one|don't|doesn't|do not|does not|won't|needn't|need not|not)(?: really)? (?:needs?|have|has|requires?|wants?|be)?(?: to(?: be)?)?(?: any| the| a)?) ((?:[a-z-]+ ?){1,4})", re.I)
+EASED = re.compile(r"\b(?:don't|doesn't|do not|does not|needn't|need not|no)\s+(?:\w+\s+)?(?:need|have to|require|necessary|needed|required)\b|\b(?:nobody|no one) will\b|\bnot? (?:\w+ ){1,3}(?:needed|necessary|required)\b", re.I)
+UNLIKE = re.compile(r"\b(?:this time|for once|just this once|not as usual|unlike (?:usual|normal|my)|instead of (?:my|the|our) usual|for a change|as an exception|normally|usually|this one(?:'s| is))\b", re.I)
+OTHERS = re.compile(r"(?:^|(?<=[.!?;] ))(?:[^,.;!?]*\b(?:normally|usually|as a rule|most of the time)\b[^,.;!?]*)(?:,? but\b|[,.;]) *", re.I)      # what the clause says is about other requests
+NARROW = ("on", "for", "in", "at", "with", "from", "before", "until", "if", "unless", "than")
+EXACT = ("exactness", "accuracy", "perfection", "proof", "evidence", "verification")
+
+
+def released(message):
+    """The things a message says are not needed, as the words that name them."""
+    out = []
+    for m in RELEASE.finditer(message):
+        words = re.findall(r"[a-z-]+", m[1].lower() + re.match(r"[\w-]*(?: [\w-]+)?", message[m.end():])[0].lower())
+        stop = next((i for i, w in enumerate(words) if w in NARROW or w in ("needed", "necessary", "required", "this", "that", "because", "and", "but")), len(words))
+        if stop == len(words) or words[stop] not in NARROW:       # "not tested on old phones" lets go of some tests, not of all
+            out += words[:stop]
+    return out
+
+
+def unlike(message):
+    """Whether the message says that this request is not like the user's others."""
+    return bool(UNLIKE.search(message))
 
 
 def anchored(word, setting, part="n"):
@@ -118,15 +145,24 @@ class Situation(Grammar):
         self.usual = usual or (lambda outcome, setting, value, chance: (value, chance))
 
     def read(self, message, before=None, today=None):
+        rest = OTHERS.sub("", message).strip()
+        aside, message = rest != message.strip(), rest[:1].upper() + rest[1:] if rest else message
         out = super().read(message, before, today)
         found = {f.setting: f for f in out}
         kind = found["kind"].value if "kind" in found else "inform"
-        if kind in ("approve", "correct") or kind == "inform" and "outcome" not in found and not re.search(r"\b(?:has|have|needs?) to\b|\bmust\b", message):
+        if kind in ("approve", "correct") or kind == "inform" and "outcome" not in found and not re.search(r"\b(?:has|have|needs?) to\b|\bmust\b", message) and not aside and not unlike(message):
             return out
         parts = [x for s in sentences(message) for x in turned(s)]
         acts = [("instruct" if verb(s) or wished(s) else "ask" if s.endswith("?") else "inform") for s in parts]
         outcome = found["outcome"].value if "outcome" in found else None
         self.out, self.found, self.words = out, found, content(message)
+        rules = found.get("rules")
+        if rules:                                             # what need not be is no rule against it
+            kept = [r for r in rules.value if not EASED.search(r["text"])]
+            if len(kept) < len(rules.value):
+                out.remove(found.pop("rules"))
+                if kept:
+                    self.add("rules", kept, rules.how, rules.rule, rules.basis, rules.chance)
         people = People(message, parts, acts)
         self._receiver(people, outcome, message, kind)
         self._level(people, message)
@@ -142,10 +178,10 @@ class Situation(Grammar):
             self.add("language", m[1], STATED, "a language in the words", m[0], .85)
         return out
 
-    def add(self, setting, value, how, rule, basis, chance):
+    def add(self, setting, value, how, rule, basis, chance, usual=False):
         if setting in self.found:
             return
-        f = Found(setting, value, how, rule, basis.strip()[:200], round(chance, 3))
+        f = Found(setting, value, how, rule, basis.strip()[:200], round(chance, 3) if chance else chance, usual)
         self.found[setting] = f
         self.out.append(f)
 
@@ -164,11 +200,15 @@ class Situation(Grammar):
         elif outcome:
             us = len(re.findall(r"\b(?:we|us|our)\b", message, re.I)) > len(re.findall(r"\b(?:i|me|my)\b", message, re.I))
             plain = re.search(r"\b(?:for|give|show|tell|help|teach) (?:me|us)\b|\b(?:can|will|should|must|to) (?:i|we)\b|\b(?:i|we) (?:can|will|have to|need to)\b", message, re.I)
-            self.add("receiver", "us" if us else "me", STATED if plain else IMPLIED, "the asker by default", plain[0] if plain else "Nobody else is named", .8 if plain else .65)
+            self.add("receiver", "us" if us else "me", STATED if plain else IMPLIED, "the asker by default", plain[0] if plain else "Nobody else is named", .8 if plain else .65, usual=not plain)
 
     def _level(self, people, message):
         unknown = next((m for m in re.finditer(rf"\b{NOT}\s+((?:[a-z]+\s+){{0,2}}[a-z]+)", message, re.I) if any(is_a(w, SKILL) >= .5 for w in m[1].split())), None)
         unable = next((m for m in UNABLE.finditer(message) if is_a(m[1], ("understand", "communicate", "know", "interpret", "read", "speak"), "v") >= .3), None)
+        lost = next((m for m in NOTHING.finditer(message) if is_a(m[2], ("understand", "know"), "v") >= .3
+                     and (m[1].lower() not in ("i", "we") or str(self.value("receiver")).lower() in ("me", "us"))), None)
+        if lost:
+            unknown = unknown or lost
         if unknown or unable:
             self.add("level", "new", STATED, "a lack of knowledge in the words", (unknown or unable)[0], .85)
             return
@@ -254,9 +294,13 @@ class Situation(Grammar):
         if outcome in OFTEN and setting in OFTEN[outcome]:
             value, chance = self.usual(outcome, setting, *OFTEN[outcome][setting])
             if chance >= LEAST:
-                self.add(setting, value, IMPLIED, f"usual for this outcome: {setting}", "What usually goes with this kind of request", chance)
+                self.add(setting, value, IMPLIED, f"usual for this outcome: {setting}", "What usually goes with this kind of request", chance, usual=True)
 
     def _proof(self, message):
+        free = [w for w in released(message) if anchored(w, "proof") or anchored(w, "proof", "v") or is_a(w, EXACT) >= .5 or w in ("exact", "precise", "perfect", "accurate", "proven", "checked", "tested")]
+        if free:
+            self.add("proof", "none", STATED, "proof is not needed", " ".join(free), .8)
+            return
         for w in re.findall(r"[a-z]+", message.lower()):
             for part in "nv":
                 got = anchored(w, "proof", part)
@@ -294,7 +338,7 @@ class Situation(Grammar):
         elif again and outcome not in ("answer", "explain", "decide", "predict", "discover"):
             self.add("lasts", "years", IMPLIED, "it comes back again and again", again[0], .65)
         elif self.value("operator") == "itself" or self.value("form") in (["software"], ["place"], ["object"]) and outcome in ("make", "invent", "improve", "fix"):
-            self.add("lasts", "years", IMPLIED, "a thing that stays", str(self.value("form") or self.value("operator")), .6)
+            self.add("lasts", "years", IMPLIED, "a thing that stays", str(self.value("form") or self.value("operator")), .6, usual=True)
         else:
             self._often("lasts", outcome)
 
