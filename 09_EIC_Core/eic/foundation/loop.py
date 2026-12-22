@@ -1,0 +1,113 @@
+"""The one loop everything in EIC runs on.
+
+Read the current state, find the underlying problem, list the routes towards the desired state, take the best next
+step, and read the state again, because what a step showed can change any of the others. A field says what those
+words mean for one sort of work: a system being redesigned, a whole objective, or EIC's own abilities.
+"""
+from dataclasses import dataclass, field
+from heapq import heappop, heappush
+from itertools import count
+import time
+
+
+@dataclass
+class Control:
+    """Limits that are read before every move. A part of the effort is kept back so the work can be finished."""
+    effort: int = 20000
+    seconds: float = 120.0
+    reserve: float = 0.1
+    stopped: object = None            # called with nothing; true when the owner has said stop
+    spent: int = 0
+    began: float = field(default_factory=time.monotonic)
+
+    def refuses(self, finishing=False):
+        """Why the next move may not be made, or None."""
+        keep = 0 if finishing else self.reserve
+        if self.stopped and self.stopped():
+            return "stopped by the owner"
+        if self.spent >= self.effort * (1 - keep):
+            return "effort used up"
+        if time.monotonic() - self.began >= self.seconds * (1 - keep):
+            return "time used up"
+        return None
+
+    def spend(self, n=1):
+        self.spent += n
+
+    def part(self, share):
+        """A smaller allowance out of what is left, watched by the same owner."""
+        left = max(0.0, self.seconds - (time.monotonic() - self.began))
+        return Control(int((self.effort - self.spent) * share), left * share, self.reserve, self.stopped)
+
+
+@dataclass(frozen=True)
+class Step:
+    says: str                         # what it does, in words
+    cost: float
+    do: object                        # what the field needs to carry it out
+    expects: str = ""                 # what it should change
+
+
+@dataclass
+class Course:
+    """How a piece of work went: where it ended, why it stopped, and the steps that led there."""
+    state: object
+    met: bool
+    why: str
+    steps: list
+    tried: int = 0
+    refused: int = 0
+    problems: list = field(default_factory=list)
+    nearest: object = None
+
+
+def pursue(work, start, control):
+    """Work towards the desired state, keeping every open alternative when steps can be taken back.
+
+    `work.lasting` is true when a step changes something outside this search. Then there is one current state, a
+    problem that returns unchanged after the same step ends the attempt, and nothing is explored on the side.
+    """
+    order, tie = [], count()
+    heappush(order, (0.0, next(tie), 0.0, start, ()))
+    known, tried, refused, best, met_again = {work.key(start)}, 0, 0, None, {}
+    while order:
+        why = control.refuses()
+        if why:
+            return _ended(best, why, tried, refused)
+        _, _, cost, state, steps = heappop(order)
+        picture = work.picture(state, control)
+        problem = work.problem(state, picture)
+        tried += 1
+        if best is None or work.distance(picture) < best[0]:
+            best = (work.distance(picture), state, steps, problem)
+        if problem is None:
+            return Course(state, True, "every target is met", list(steps), tried, refused, nearest=state)
+        for step in work.routes(state, picture, problem):
+            if work.lasting:
+                again = met_again.setdefault((str(problem), step.says), 0)
+                if again:
+                    continue                      # the same step did not move this same problem
+                met_again[str(problem), step.says] = again + 1
+            why = control.refuses()
+            if why:
+                return _ended(best, why, tried, refused)
+            control.spend()
+            there = work.act(state, step, picture, problem)
+            if there is None:
+                refused += 1
+                continue
+            key = work.key(there)
+            if key in known and not work.lasting:
+                continue
+            known.add(key)
+            total = cost + step.cost
+            heappush(order, (total + work.promise(there), next(tie), total, there, steps + (step.says,)))
+            if work.lasting:
+                break
+    return _ended(best, "no step is left to try", tried, refused)
+
+
+def _ended(best, why, tried, refused):
+    if best is None:
+        return Course(None, False, why, [], tried, refused)
+    return Course(None, False, why, list(best[2]), tried, refused, [best[3]], nearest=best[1])
