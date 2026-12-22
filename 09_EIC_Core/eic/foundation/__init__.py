@@ -12,6 +12,7 @@ from .order import Order
 from .record import Record
 from .rules import TRUE, UNKNOWN
 from .skills import Maker, want
+from .sources import Joined, Heard, Seeker, Sources, decide, discredit, settle, wanted
 from .systems import load
 from .work import Work
 
@@ -35,11 +36,16 @@ def stopped_by(case, why):
 class EIC:
     """What everything outside the foundation talks to."""
 
-    def __init__(self, path=":memory:", outside=None):
-        """outside: ports by action, for what EIC may be allowed to change (see effects.py)."""
+    def __init__(self, path=":memory:", outside=None, sources=()):
+        """outside: ports by action, for what EIC may be allowed to change (see effects.py).
+
+        sources: places it may read facts from (see sources/). Without any it looks nothing up. Each also needs a grant.
+        """
         self.record = Record(path)
         self.outside = Outside(self.record, outside or {})
         self.own = self.record.open(OWN)
+        self.sources = Sources(sources or (), self.outside)
+        self.heard = Heard(self.record) if sources else None
         self.library = Library(self.own)                 # for looking at; a run gets its own copy, see modes.py
 
     def ask(self, id, description, words="", source="owner"):
@@ -56,7 +62,7 @@ class EIC:
         """
         case, control, run = self.record.open(id), Control(effort, seconds), Run(self.own, mode or (CANDIDATE if learn else READ_ONLY))
         library = Library(run.own, run=run)
-        work = Work(abilities(library), ["answer"], Maker(run.own))
+        work = Work(abilities(library), ["answer"], self._maker(run))
         course = work.go(case, control)
         spent = control.spent
         if course.met and run.mode == CANDIDATE:
@@ -70,6 +76,36 @@ class EIC:
         return dict(met=course.met, why=course.why if course.met else stopped_by(case, course.why), steps=work.done, effort=spent, learning_effort=control.spent - spent,
                     mode=run.mode, learned=list(kept.learned), not_kept=list(kept.conflicts), answer=case.value("answer"), question=case.value("question"))
 
+    def _maker(self, run):
+        return Joined(Maker(run.own), Seeker(self.sources, self.heard)) if self.heard else Maker(run.own)
+
+    def fact(self, id, name, of, what, **more):
+        """Say what a fact is that nobody here has: `what` of `of`, see `sources.wanted`. EIC looks for it if something rests on it."""
+        self.record.open(id).learn("look:" + name, wanted(of, what, **more), "measured", "owner")
+
+    def tell(self, id, name, value, source="owner"):
+        """A fact somebody measured. Sources that said otherwise lose standing, here and in all other work. Returns which did."""
+        case = self.record.open(id)
+        if self.heard:
+            return settle(case, self.heard, name, value, source, self.record)
+        case.learn(name, value, "measured", source)
+        return []
+
+    def decide(self, id, name, options, facts=None, least=False, price=None, accept=0.0, effort=400000, seconds=120.0):
+        """Choose among options whose worth is worked out from facts. EIC looks up only what could change the choice.
+
+        options: {name: formula}. facts: {name: value, or what the fact is, see `sources.wanted`}.
+        price: dict(look=, second=), what looking costs in the measure of the options. accept: chance of being wrong the owner accepts.
+        """
+        if not self.heard:
+            self.heard = Heard(self.record)
+        return decide(self.record, self.sources, self.heard, self.record.open(id), name, options, facts or {}, least, price, accept,
+                      Control(effort, seconds))
+
+    def discredit(self, source, why, owner):
+        """The owner's word that a source is not to be believed. What rested on it falls, in every piece of work."""
+        discredit(self.record, self.heard, source, why, owner)
+
     def want(self, id, name, needs, cases, source="owner"):
         """Say that a claim is to be worked out from others, with cases of what it should come to."""
         want(self.record.open(id), name, needs, cases, source)
@@ -77,7 +113,7 @@ class EIC:
     def reach(self, id, target, effort=400000, seconds=60.0, learn=True, mode=None):
         """Work until one claim of a case is known, making the ability for it when there is none."""
         case, control, run = self.record.open(id), Control(effort, seconds), Run(self.own, mode or (CANDIDATE if learn else READ_ONLY))
-        work = Work(abilities(Library(run.own, run=run)), [target], Maker(run.own))
+        work = Work(abilities(Library(run.own, run=run)), [target], self._maker(run))
         course = work.go(case, control)
         run.finish(course.met)
         return dict(met=course.met, why=course.why, value=case.value(target), steps=work.done, able=case.value("able:" + target),
