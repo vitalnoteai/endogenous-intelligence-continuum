@@ -12,6 +12,7 @@ import os
 import pickle
 import random
 import resource
+import select
 import signal
 import time
 
@@ -69,8 +70,15 @@ def apart(work, seconds, memory=None):
         finally:
             os._exit(0)
     os.close(there)
+    text, until = b"", time.monotonic() + 60 + 20 * seconds           # one that stands still uses no processor time and would never be stopped
     with os.fdopen(back, "rb") as f:
-        text = f.read()
+        while select.select([f], [], [], max(0.0, until - time.monotonic()))[0]:
+            more = os.read(f.fileno(), 1 << 20)
+            if not more:
+                break
+            text += more
+        else:
+            os.kill(pid, signal.SIGKILL)
     _, _, used = os.wait4(pid, 0)
     try:
         return pickle.loads(text)

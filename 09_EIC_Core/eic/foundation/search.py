@@ -27,7 +27,7 @@ from . import memory
 from .explore import TooLarge
 from .beds import Charts, opened, packed
 from .growth import Design, Growth, build, sort_of, told, trim
-from .judging import NAMES, rule
+from .judging import NAMES, both, rule
 from .loop import Control, Course
 from .mechanics import blamed, likely, mentions, relation_of
 
@@ -76,12 +76,13 @@ class Way:
     def __init__(self, name, spec, events, effort):
         self.name, self.free, self.order, self.read = name, spec["free"], [], 0
         w = spec.get("w") or (0.0,) * 9          # a rule sees what is unfinished and may take it up
-        self.patient = w[OWED] is not None
+        self.patient, self.again = w[OWED] is not None, None
         self.w = [(i, x) for i, x in enumerate(w) if x]
         if spec.get("rule"):
-            self.value = rule(spec["rule"])          # a formula EIC wrote itself, see judging.py
-        self.events, self.effort = events, effort
-        self.here = [0.0, 0]
+            text, self.again = both(spec["rule"])    # what EIC wrote itself, see judging.py
+            self.value = rule(text)
+        self.events, self.effort, self.judged = events, effort, 1
+        self.here, self.now = [0.0, 0], {}             # now: the latest value of ideas that were judged again
 
     def value(self, f):
         return sum(x * f[i] for i, x in self.w)
@@ -98,8 +99,8 @@ class Way:
                 heappush(self.order, (self.value(f), items[n][4], n))
         self.read = len(items)
         while self.order:
-            _, _, n = heappop(self.order)
-            if not taken[n]:
+            v, _, n = heappop(self.order)
+            if not taken[n] and self.now.get(n, v) == v:
                 return n
         return None
 
@@ -120,7 +121,7 @@ class Pool:
         self.items, self.taken, self.ways = [], bytearray(), []
         self.best, self.nearest, self.met, self.sort = None, None, None, None
         self.mets, self.until, self.left_out = [], 0, 0           # left_out: open designs given up without having been followed
-        self.spent, self.problems, self.forward = 0, set(), Counter()
+        self.spent, self.problems, self.blame, self.judged_again = 0, set(), None, 0
         self.add((0.0,) * len(NAMES), False, "open", (Design(system), (), (), None))
 
     def add(self, f, needs_patience, kind, what, born=None):
@@ -197,6 +198,8 @@ class Pool:
         others = [w for w in self.ways if not w.free]
         group = free if not others or self.rng.random() < FREE_SHARE else others
         way = max(group, key=lambda w: w.draw(self.rng))
+        if way.again == "twice the effort" and self.spent >= 2 * way.judged:
+            self._again(way.again)
         for _ in range(TURN):
             n = way.next(self)
             if n is None:
@@ -210,6 +213,31 @@ class Pool:
             if self.met is not None and self.spent >= self.until:
                 return False
         return True
+
+    def _again(self, when):
+        """Judge what is ready to work on anew, for the ways that ask for it now: how often such changes were tried by now, and
+        whether they touch what caused the newest failure. What was packed away keeps its old judgement."""
+        ways = [w for w in self.ways if w.again == when]
+        if not ways:
+            return
+        for w in ways:
+            w.judged = self.spent + 1
+        known = {}
+        for n, x in enumerate(self.items):
+            if x is None or x[2] != "steps":
+                continue
+            f, do = x[0], x[3][3][0].do
+            sorts = tuple(map(sort_of, do))
+            if sorts not in known:
+                known[sorts] = math.log1p(max(self.growth.tried[s] for s in sorts))
+            cause = 0.0 if self.blame is None else -0.5 if mentions(do, self.blame) else 0.5
+            if f[RARE] != known[sorts] or f[CAUSE] != cause:
+                f = (*f[:CAUSE], cause, known[sorts], *f[CHANCE:])
+                self.items[n] = (f, *x[1:])
+                for w in ways:
+                    w.now[n] = w.value(f)
+                    heappush(w.order, (w.now[n], x[4], n))
+                self.judged_again += 1
 
     def _take(self, n, way, control):
         """Look at an open design, or try a change. Returns how far that brought the work."""
@@ -234,10 +262,11 @@ class Pool:
         picture = g.picture(design, control)
         problem = g.problem(design, picture)
         far = g.distance(picture)
-        forward = 0.0
+        forward, closer = 0.0, False
         if self.best is None or far < self.best:
             forward = 1.0 if self.best is not None else 0.0
             self.best, self.nearest = far, (design, steps, problem)
+            closer = True
         if problem is None:
             self.mets.append((design, steps, line + (name,)))
             if self.met is None:
@@ -247,6 +276,10 @@ class Pool:
         if told not in self.problems:                    # a new way of going wrong teaches every other design something
             forward += 0.3 if self.problems else 0.0
             self.problems.add(told)
+            self.blame = blamed(picture.engine or design.engine, problem)
+            self._again("a new failure")
+        if closer:
+            self._again("coming closer")
         if self.sort is None:
             self.begin(sort_of_problem(problem))
         if not isinstance(problem.what, str):

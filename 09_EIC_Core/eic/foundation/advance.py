@@ -31,6 +31,8 @@ CORES = min(4, os.cpu_count() or 1)
 CLASS = 24                      # candidates written at a time
 FIRST = 6                       # states each is first tried on; what is left gets twice as many each time
 LATEST = 0.3                    # a comparison starts somewhere in the first part of the work, up to this share of it
+PRACTISE, FRESH = 48, 140        # pieces of work to practise on, and to confirm on
+WAY, DRAWN, FIRST_DRAWN = "way:which idea comes next", "practice drawn", 10 ** 6      # below that number the engineer may have looked
 SMALL = 0.25                    # work done faster than this many seconds teaches nothing about order
 
 
@@ -113,6 +115,43 @@ def compared(job):
     return came.said if isinstance(came.said, list) else None, came.used + sum(x.used for x in came.said if x) if isinstance(came.said, list) else came.used
 
 
+def improve(own, seconds, usual=2.0, seed=None, say=lambda *_: None):
+    """One round of EIC working on how it searches. own: its own case. seconds: processor seconds for all of it.
+
+    Returns Told. Whatever comes of it is written down, also that nothing did. Work is drawn once and never used again.
+    """
+    told, before = Told(), own.value(WAY)
+    now = before["rule"] if before else HAND
+    first = own.value(DRAWN, FIRST_DRAWN)
+    rng = random.Random(first if seed is None else seed)
+    found, seen, used, first = gather(first, PRACTISE, 4 * usual, now)
+    own.learn(DRAWN, first, "measured", "EIC")
+    told.used += used
+    told.gap = gap(found, usual) | {"seen": dict(seen)}
+    say(told.gap)
+    if len(found) < FIRST:
+        told.why = "there was not enough work to practise on"
+    else:
+        good = invent(states(found, rng), usual, seconds * 0.6 - used, rng, told, say, [before["rule"]] if before else [])
+        found, _, used, first = gather(first, FRESH, 0)
+        own.learn(DRAWN, first, "measured", "EIC")
+        told.used += used
+        verdicts, done = confirm(good[0], [now, FREE] + ([HAND] if before else []), states(found, rng), usual, told)
+        told.confirmed = {k: dict(better=v.better, gain=round(v.gain, 4), chance=round(v.chance, 5), states=v.states, soon=round(v.soon, 4), why=v.why)
+                          for k, v in verdicts.items()} | {"done": done}
+        if verdicts[now].better and good[0] != now:
+            told.kept, told.why = good[0], "it did better than the present way on work drawn after it was chosen"
+        else:
+            told.why = verdicts[now].why
+    row = dict(rule=told.kept, best=told.line[-1]["best"] if told.line else None, why=told.why, used=round(told.used, 1), tried=told.tried, gap=told.gap,
+               line=told.line, words=list(told.words), confirmed=told.confirmed, instead_of=now, usual=usual)
+    own.learn("round:" + WAY, row, "measured", "EIC")
+    if told.kept:
+        own.learn(WAY, dict(rule=told.kept, origin="made by EIC", supplied=["what can be read off an idea", "the operations of the language", "what an outcome is worth"]),
+                  "inferred", "EIC", ["round:" + WAY])
+    return told
+
+
 def spread(jobs):
     with ThreadPoolExecutor(CORES) as ex:
         return list(ex.map(compared, jobs))
@@ -121,7 +160,7 @@ def spread(jobs):
 # ---- finding the gap
 
 def fit(work, seconds, now=HAND):
-    """Whether this piece of work can teach anything: (kind, effort, seconds used)."""
+    """Whether this piece of work can teach anything: (kind, effort, seconds used). With no seconds it is not tried at all."""
     def look():
         s = load(drawn(work))
         g, c = Growth(), Control(10 ** 6, 5)
@@ -129,6 +168,8 @@ def fit(work, seconds, now=HAND):
             return Came(0.0, said=("nothing was wrong", 0))
         if clash(s) or contradicts(s) or beyond(s, wider(s), c):
             return Came(0.0, said=("cannot be done", 0))
+        if not seconds:
+            return Came(0.0, said=("open", 0))
         t = time.process_time()
         p, control, going = start(State(work, 0, 0))
         p.judge_by(None if now in (FREE, HAND) else now)
@@ -141,14 +182,18 @@ def fit(work, seconds, now=HAND):
 
 
 def gather(first, want, seconds, now=HAND, most=4000):
-    """Work of the right size, from what EIC sets itself, starting at number `first`. Also what was seen of the rest."""
+    """Work of the right size, from what EIC sets itself, starting at number `first`. Also what was seen of the rest.
+
+    Without seconds all work comes back that is not known to be impossible. A comparison that is to decide needs that: work
+    chosen because the present way was slow at it would speak for any other way.
+    """
     found, seen, used, n = [], Counter(), 0.0, first
     with ThreadPoolExecutor(CORES) as ex:
         while len(found) < want and n < first + most:
             for w, kind, effort, took, u in ex.map(lambda i: fit(i, seconds, now), range(n, n + 32)):
                 seen[kind] += 1
                 used += u
-                if kind in ("done", "not done"):
+                if kind in ("done", "open") or kind == "not done" and sum(t is None for *_, t in found) * 2 < want:
                     found.append((w, effort, took if kind == "done" else None))
             n += 32
     return found[:want], seen, used, n
@@ -169,11 +214,11 @@ def states(found, rng, each=1):
 
 # ---- inventing and confirming
 
-def invent(practice, seconds, means, rng, told, say=lambda *_: None):
-    """The best rule found with these means (processor seconds). Starts from nothing."""
-    maker, good, seen, began = Maker(rng), [], {}, told.used
+def invent(practice, seconds, means, rng, told, say=lambda *_: None, known=()):
+    """The best rules found with these means (processor seconds). Starts from nothing, or from what an earlier round kept."""
+    maker, good, seen, began = Maker(rng), [(r, 0.0) for r in known], {}, told.used
     generation = 0
-    while told.used - began < means:
+    while not generation or told.used - began < means:
         generation += 1
         fresh = [r for r, _ in good]
         while len(fresh) < CLASS:
@@ -182,7 +227,7 @@ def invent(practice, seconds, means, rng, told, say=lambda *_: None):
                 fresh.append(r)
         told.tried += sum(r not in seen for r in fresh)
         n = FIRST
-        order = rng.sample(practice, len(practice))
+        order = telling(practice, seen, rng)
         while True:
             at = order[:n]
             jobs = [(s, [r for r in fresh if s not in seen.setdefault(r, {})], seconds) for s in at]
@@ -202,6 +247,21 @@ def invent(practice, seconds, means, rng, told, say=lambda *_: None):
         told.line.append(dict(generation=generation, best=good[0][0], score=round(good[0][1], 3), states=n, tried=told.tried, used=round(told.used)))
         say(told.line[-1])
     return [r for r, _ in good]
+
+
+def telling(practice, seen, rng):
+    """Practice in the order to use it: work that told candidates apart before, and by turns work nobody was tried on or that
+    told nothing yet. Work everyone fails or everyone does alike says nothing about which way is better."""
+    apart_, rest = [], []
+    for s in rng.sample(practice, len(practice)):
+        got = [seen[r][s] for r in seen if seen[r].get(s) is not None]
+        (apart_ if got and max(got) - min(got) > 0.05 else rest).append(s)
+    out = []
+    while apart_ or rest:
+        out += [apart_.pop()] if apart_ else []
+        out += [apart_.pop()] if apart_ else []
+        out += [rest.pop()] if rest else []
+    return out
 
 
 def _some(jobs):

@@ -21,10 +21,21 @@ TWO = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*"}
 CALLS = ("min", "max")
 NUMBERS = ("0.25", "0.5", "1", "2", "4")
 MOST = 25                      # parts in a rule
+AGAIN = " again on "           # what follows says when ideas that wait are judged anew with what is known by then
+WHEN = {"a new failure": "something went wrong that had not been seen before", "coming closer": "a design came nearer to the aim than any before",
+        "twice the effort": "as much effort again was spent as when they were last judged"}
 
 
 class Wrong(ValueError):
     """This is not a rule of the language."""
+
+
+def both(text):
+    """A way as it is written: the rule, and when waiting ideas are judged again (None: never)."""
+    text, _, when = text.partition(AGAIN)
+    if when and when not in WHEN:
+        raise Wrong(when)
+    return text, when or None
 
 
 @lru_cache(maxsize=4096)
@@ -53,17 +64,23 @@ def _python(n):
     raise Wrong(ast.unparse(n))
 
 
+def _written(text, when):
+    return text + AGAIN + when if when else text
+
+
 def size(node):
     return sum(isinstance(x, (ast.Constant, ast.Name, ast.BinOp, ast.Call, ast.IfExp)) for x in ast.walk(node)) \
         - sum(isinstance(x, ast.Call) for x in ast.walk(node))
 
 
 def reads(text):
+    text = both(text)[0]
     return sorted({x.id for x in ast.walk(ast.parse(text, mode="eval")) if isinstance(x, ast.Name) and x.id in READS})
 
 
 def parts(text):
     """Every part of a rule that is more than one word, largest first."""
+    text = both(text)[0]
     out = [ast.unparse(x) for x in ast.walk(ast.parse(text, mode="eval").body) if isinstance(x, (ast.BinOp, ast.Call, ast.IfExp))]
     return sorted(set(out), key=lambda x: (-len(x), x))
 
@@ -120,7 +137,12 @@ class Maker:
         return f"({a} + {b})" if self.rng.random() < 0.6 else f"{self.rng.choice(CALLS)}({a}, {b})"
 
     def next(self, good):
-        """One rule that can be used: from the good ones so far, or out of nothing."""
+        """One way that can be used: from the good ones so far, or out of nothing."""
+        r, whens = self.rng.random(), [both(g)[1] for g in good]
+        when = self.rng.choice(whens) if good and r < 0.7 else self.rng.choice((None, None, None, *WHEN))
+        good = [both(g)[0] for g in good]
+        if good and self.rng.random() < 0.1:                 # the same rule, and only the moment to judge again is another
+            return _written(self.rng.choice(good), self.rng.choice((None, *WHEN)))
         for _ in range(200):
             r = self.rng.random()
             text = self.some() if not good or r < 0.3 else self.changed(self.rng.choice(good)) if r < 0.75 or len(good) < 2 else \
@@ -128,7 +150,7 @@ class Maker:
             try:
                 rule(text)
                 if reads(text) and reads(text) != ["chance"]:
-                    return ast.unparse(ast.parse(text, mode="eval"))
+                    return _written(ast.unparse(ast.parse(text, mode="eval")), when)
             except Wrong:
                 continue
         raise Wrong("no rule could be made")
