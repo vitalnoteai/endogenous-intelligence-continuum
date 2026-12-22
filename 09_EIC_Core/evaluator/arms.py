@@ -195,7 +195,7 @@ def _run(command, folder, user, seed, limits, kept_apart):
         try:
             os.killpg(p.pid, signal.SIGKILL)                # what it started goes with it
         except ProcessLookupError:
-            _stopped(user)
+            pass
         ended = "timed out" if code is None else "finished" if code == 0 else "crashed"
         if code is None:
             _, status, used = os.wait4(p.pid, 0)
