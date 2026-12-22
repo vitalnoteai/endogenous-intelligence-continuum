@@ -93,6 +93,15 @@ def way(verb):
     return (best, rows[best]) if rows[best] >= .3 else None
 
 
+QUOTED = re.compile(r"[\"“”„«]([^\"“”„«»]{12,})[\"“”»]|(?m:^\s*>.*$)")
+
+
+def own_words(message):
+    """The message without what it quotes. Someone else's "send it by Friday" is no order of the user's."""
+    left = QUOTED.sub(lambda m: m[0] if m[1] and len(m[1].split()) < 3 else " (quoted) ", message)
+    return left if re.search(r"\w{2}", left.replace("(quoted)", "")) else message
+
+
 def sentences(text):
     return [s.strip() for s in SENTENCE.split(text.strip()) if s.strip()]
 
@@ -109,6 +118,8 @@ def verb(sentence):
     known = base(w)
     if known != w or known is None:                       # an order uses the plain form
         return None
+    if len(words) > 1 and words[1].lower() in ("the", "a", "an", "my", "our", "this", "these", "me", "us") and share(w, "v") >= .2:      # "name my cat"
+        return w
     if w in VERBS or w in ("give", "make", "keep", "let", "find", "help", "use", "get", "put", "add", "remove", "take", "reach"):
         return w
     follows = words[1].lower() if len(words) > 1 else ""

@@ -33,8 +33,11 @@ def drawn(seed):
     raise RuntimeError("no description could be drawn")
 
 
-def together(seeds):
-    """Several drawn problems as one system. Those who act are the same in all; everything else keeps to itself."""
+def together(seeds, tie=None):
+    """Several drawn problems as one system. Those who act are the same in all; everything else keeps to itself.
+
+    tie: a number. One more limit is drawn with it that speaks of two of them, and then nobody knows whether it can be done.
+    """
     out = dict(name="exercise", kinds={"who": 2}, exact=[], stores=[], moves=[], limits=[], purposes=[])
     for n, seed in enumerate(seeds):
         d = drawn(seed)
@@ -51,6 +54,12 @@ def together(seeds):
             out["limits"].append(x | dict(name=f"{x['name']}_{n}", params={p: new[k] for p, k in x["params"].items()}, holds=text(x["holds"])))
         for x in d["purposes"]:
             out["purposes"].append(x | dict(name=f"{x['name']}_{n}", each={p: new[k] for p, k in x["each"].items()}, reach=text(x["reach"])))
+    if tie is not None:
+        rng = random.Random(f"tie {tie}")
+        one, two = (rng.choice([s for s in out["stores"] if re.search(r"\d+$", s["name"])[0] == str(n)]) for n in (0, len(seeds) - 1))
+        who = {k: f"v{i}" for i, k in enumerate(out["kinds"])}
+        out["limits"].append(dict(name="tie", params={who[k]: k for k in who if k in {*one["index"], *two["index"]}},
+                                  holds=f"{_is(rng, one, who)} or {_is(rng, two, who)}"))
     return out
 
 

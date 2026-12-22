@@ -53,8 +53,8 @@ class Library:
         """All that was learned about searching, as plain data."""
         if self.own is None:
             return self._lore or {}
-        way = self.own.value("way:which idea comes next")
-        return {**(self.own.value("search lore") or {}), "habits": self.own.value("search habits") or {}, **({"rule": way["rule"]} if way else {})}
+        way, frame = self.own.value("way:which idea comes next"), self.own.value("way:how a problem is taken up")
+        return {**({"frame": frame["rule"]} if frame else {}), **(self.own.value("search lore") or {}), "habits": self.own.value("search habits") or {}, **({"rule": way["rule"]} if way else {})}
 
     def practise(self, found, edits):
         """Add one piece of work, finished or not, to what is known about searching."""
@@ -68,7 +68,7 @@ class Library:
             now.setdefault(sort, [0, 0])[1] += n
         for sort in {sort_of(e) for e in edits}:
             now.setdefault(sort, [0, 0])[0] += 1
-        self.own.learn("search lore", learned({k: v for k, v in self.lore().items() if k not in ("habits", "rule")}, found, edits), "measured", "past work")
+        self.own.learn("search lore", learned({k: v for k, v in self.lore().items() if k not in ("habits", "rule", "frame")}, found, edits), "measured", "past work")
         self.own.learn("search habits", now, "measured", "past work")
 
     def methods(self):

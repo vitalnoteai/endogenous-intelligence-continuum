@@ -11,7 +11,7 @@ that shows the answer changing what EIC does; `tests/test_setup.py` checks that 
 `when` decides from the other answers whether a setting applies. Every choice also offers "something else" and "not sure
 yet". Neither is ever turned into a default.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 NOW, READY, SAVED = "now", "ready", "saved"
 REQUEST = (
@@ -330,5 +330,64 @@ QUESTIONS = (
     Q("know", "knowledge", "text", "What do you know well?", "You know well", "New ideas can then be explained through it.",
       example="Emergency nursing"),
 )
+# What each of these changes. The first group moves the reading or the rehearsal, the second is a line that a result has to
+# speak to and that a draft is checked for (terms.py). EIC does not write texts itself, so what it does with an answer is to
+# say what the result must have, and to say what a draft still lacks.
+MOVES = dict(
+    want="EIC reads the outcome, the reason, the receiver, the dates and the rules from it.",
+    outcome="Decides what EIC expects the result to be used for, and so what it needs.",
+    swap="When your reason points to another outcome than the one you asked for, EIC names it and you decide. No turns that off.",
+    new="The result has to show where its ways have worked, or what is new in it.",
+    since="Decides where EIC says to look first for the cause.",
+    ahead="The forecast has to reach that far and say how sure it is.",
+    trigger="Moves what comes first in the result, such as what helps right now.",
+    served="Tells EIC who the result is really for when you name no receiver.",
+    speed="Quick means fewer extras and less testing. Lasting means more upkeep and trials.",
+    price="The result has to name its cost, or how well it performs.",
+    simple="Simple leaves only the parts that matter most. Capable lets more in.",
+    field="Shows EIC which sides of reality to look at, and which of your habits of work belong here.",
+    touches="Makes the harm or trouble that goes with it likelier in the rehearsal.",
+    setting="Makes what happens in such a place likelier in the rehearsal, such as a lost connection.",
+    scale="Many people at once makes a rush likelier in the rehearsal.",
+    fragile="A mistake weighs more, and the result has to say what protects them.",
+    bound="The result has to show that it keeps to it.",
+    undo="What cannot be undone gets a second look and a safe way out sooner.",
+    private="The result has to say who may see it. EIC's own runs send nothing out, whatever you choose.",
+    review="The result has to say when it is looked at again.",
+    grasp="Sets the order in which things are explained to you.",
+    tone="Goes with every result that is for you.",
+    present="Goes with every result that is for you.",
+    words="Goes with every result that is for you.",
+    about="EIC reads the request together with it.",
+    asker="Shows EIC which of your habits of work belong to this request.",
+    role="Shows EIC which of your habits of work belong to a request.",
+    duties="Shows EIC which of your habits of work belong to a request.",
+    workplace="Shows EIC which of your habits of work belong to a request.",
+    know="Shows EIC which of your habits of work belong to a request.",
+)
+LINES = dict(
+    options="Each option has to be weighed in the result.",
+    wrong="The result has to answer it, and EIC takes it as how things are now.",
+    now="EIC takes it as how things are now, and the result is held against it.",
+    threat="The result has to show how it is prevented.",
+    learner="The result has to start from them.",
+    against="The result has to say what would show it wrong.",
+    sides="Every side has to have its say in the result.",
+    change="The result has to lead there.",
+    where="The result has to fit the laws and customs there.",
+    safe="The result has to do this when it is unsure.",
+    money="The result has to stay within it.",
+    means="The result has to work with it.",
+    tried="The result has to stay away from it.",
+    reject="The result has to stay away from it.",
+    judge="The result has to go past them, for requests that belong to your work.",
+    standards="The result has to meet them, for requests that belong to your work.",
+    ambitions="Weighed for requests that belong to your work.",
+    equipment="The result can use it, for requests that belong to your work.",
+)
+SHOWN_BY = dict(want="test_reason_receiver_date_and_rules_come_with_the_words_they_rest_on", swap="test_a_reason_that_is_trouble_names_another_route",
+                **{k: "test_a_habit_of_work_counts_in_its_field_and_not_for_a_birthday" for k in ("role", "duties", "workplace", "know", "asker")})
+QUESTIONS = tuple(replace(q, effect=NOW, changes=(MOVES | LINES)[q.id], test=SHOWN_BY.get(q.id, "test_an_answer_in_words_is_a_line_the_result_is_held_against" if q.id in LINES else "test_every_option_changes_something"))
+                  if q.id in MOVES or q.id in LINES else q for q in QUESTIONS)
 BY_ID = {q.id: q for q in QUESTIONS}
 SECONDS = (30, 120, 300, 900, 3600)          # what the steps of `effort` stand for

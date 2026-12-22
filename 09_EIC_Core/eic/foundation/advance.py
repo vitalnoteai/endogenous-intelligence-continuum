@@ -85,6 +85,7 @@ def improve(own, task, seconds, usual=None, seed=None, say=lambda *_: None):
 class Task:
     """What improve() needs to know of a way of working. order.py and words.py fill it in."""
     name, usual, supplied, others = "", 2.0, (), (HAND,)      # others: what a new way is held against besides the present one
+    unsolved = 0.5            # how much of the practice may be work the present way could not do at all, which may be impossible
 
     def present(self, own):
         """The way in use."""
@@ -132,7 +133,7 @@ def gather(task, first, want, seconds, now=HAND, most=4000):
             for w, kind, effort, took, u in ex.map(lambda i: task.fit(i, seconds, now), range(n, n + 32)):
                 seen[kind] += 1
                 used += u
-                if kind in ("done", "open") or kind == "not done" and sum(t is None for *_, t in found) * 2 < want:
+                if kind in ("done", "open") or kind == "not done" and sum(t is None for *_, t in found) < want * task.unsolved:
                     found.append((w, effort, took if kind == "done" else None))
             n += 32
     return found[:want], seen, used, n
@@ -153,7 +154,9 @@ def invent(task, practice, seconds, means, rng, told, say=lambda *_: None, known
     while not generation or told.used - began < means:
         generation += 1
         fresh = [r for r, _ in good]
-        while len(fresh) < CLASS:
+        for _ in range(20 * CLASS):                       # there may be fewer ways than that
+            if len(fresh) == CLASS:
+                break
             r = maker.next([r for r, _ in good])
             if r not in fresh:
                 fresh.append(r)

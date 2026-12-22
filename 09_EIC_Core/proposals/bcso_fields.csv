@@ -1,0 +1,32 @@
+class,label,row,sort,says,low,high,unit,about,holds_for,basis,field,words
+BCSO:0055,Consumption,1,condition,comes first,,,,,,,4,A declared resource.
+BCSO:0055,Consumption,2,condition,goes on,,,,,,,4,"A system activity that uses it, over an interval."
+BCSO:0055,Consumption,3,amount,uses per time,200,300,mL/min,yes,"resting whole body, oxygen","S1, high",16,"resting whole-body oxygen consumption | VO2 | about 200 to 300 | mL/min | [S1, high]"
+BCSO:0055,Consumption,4,amount,acts below,1.5,1.5,g/L,yes,"fibrinogen, major haemorrhage","S5, moderate",16,"fibrinogen level prompting replacement in major haemorrhage | Fib_trig | about 1.5 | g/L | [S5, moderate]"
+BCSO:0056,Replenishment,1,condition,comes first,,,,,,,4,A depleted resource or reserve.
+BCSO:0056,Replenishment,2,condition,goes on,,,,,,,4,A process that adds to it over an interval.
+BCSO:0056,Replenishment,3,duration,recovers in,1,3,d,yes,"plasma volume, after haemorrhage","S1, high",16,"plasma volume restoration after haemorrhage | T_pl | about 1 to 3 | days | [S1, high]"
+BCSO:0056,Replenishment,4,duration,recovers in,3,6,wk,yes,red cell mass,"S1, high",16,"red cell mass restoration | T_rbc | about 3 to 6 | weeks | [S1, high]"
+BCSO:0056,Replenishment,5,amount,acts below,7,7,g/dL,no,"haemoglobin, critically ill","S4, high",16,"restrictive transfusion threshold, critically ill | Hb_trig | 7 | g/dL | [S4, high]"
+BCSO:0227,Latency,1,condition,comes first,,,,,,,4,An initiating event or action.
+BCSO:0227,Latency,2,duration,starts after,1,1,s,yes,"vagal baroreflex, heart rate","S1, moderate",16,"vagal baroreflex heart-rate latency | L_vagal | about 1 | s | [S1, moderate]"
+BCSO:0328,Desensitization,1,condition,goes on,,,,,,,4,Continued or repeated exposure to the agonist or messenger
+BCSO:0328,Desensitization,2,condition,reversed by stopping,,,,,,,4,Usually recovery of response after withdrawal
+BCSO:0328,Desensitization,3,duration,develops over,10,60,min,yes,receptor internalization,"S2, high",16,"time constant of receptor internalization | tau_internal | about 10 to 60 | min | [S2, high]"
+BCSO:0328,Desensitization,4,duration,develops over,,,,,receptor downregulation,"S2, high",16,"time scale of receptor downregulation | tau_down | hours to days | h | [S2, high]"
+BCSO:0328,Desensitization,5,duration,develops over,,,,,agonist-induced uncoupling,"S1, high",16,"time constant of agonist-induced uncoupling | tau_uncouple | seconds to minutes | min | [S1, high]"
+BCSO:0328,Desensitization,6,amount,changes by,50,50,%,yes,"beta-1 receptor density, chronic heart failure","S3, high",16,"beta-1 receptor density reduction in chronic heart failure | dR_beta1 | about 50 | percent of control | [S3, high]"
+BCSO:0456,Reassessment,1,condition,comes first,,,,,,,4,A prior assessment fixing a baseline.
+BCSO:0456,Reassessment,2,condition,comes first,,,,,,,4,An intervention or declared interval since then.
+BCSO:0456,Reassessment,3,condition,is compared with,,,,,,,4,An expected response or target.
+BCSO:0456,Reassessment,4,condition,ends in a choice,,,,,,,4,"A decision output among continue, modify, escalate, stop."
+BCSO:0456,Reassessment,5,duration,repeats every,30,30,min,no,"capillary refill, one trial protocol","S4, high",16,"capillary refill reassessment interval in ANDROMEDA-SHOCK | Δt_CRT | 30 | minutes | [S4, high]"
+BCSO:0456,Reassessment,6,duration,repeats every,2,2,h,no,"lactate, one trial protocol","S4, high",16,"lactate reassessment interval in ANDROMEDA-SHOCK lactate arm | Δt_lac | 2 | hours | [S4, high]"
+BCSO:0456,Reassessment,7,amount,acts above,2,2,mmol/L,no,initial lactate,"S3, high",16,"initial lactate above which remeasurement is due | L_trig | 2 | mmol/L | [S3, high]"
+BCSO:0456,Reassessment,8,amount,aims at,65,65,mm[Hg],no,"mean arterial pressure, septic shock on vasopressors","S2, high",16,"mean arterial pressure target in septic shock on vasopressors | MAP_target | 65 | mmHg | [S2, high]"
+BCSO:0508,Refractory state,1,condition,comes first,,,,,,,4,A preceding excursion in an excitable system
+BCSO:0508,Refractory state,2,condition,ends by itself,,,,,,,4,"Spontaneous resolution over a time scale set by recovery kinetics, without external resupply."
+BCSO:0508,Refractory state,3,condition,is compared with,,,,,,,4,A declared stimulus form
+BCSO:0508,Refractory state,4,duration,lasts,200,250,ms,yes,"ventricle, healthy","S2, high",16,"ventricular effective refractory period in healthy myocardium | ERP_v | about 200 to 250 | ms | [S2, high]"
+BCSO:0508,Refractory state,5,duration,lasts,1,2,ms,yes,"neuron, absolute","S4, high",16,"neuronal absolute refractory period | ARP_n | about 1 to 2 | ms | [S4, high]"
+BCSO:0508,Refractory state,6,duration,lasts,50,50,ms,yes,"ventricle, relative","S2, high",16,"relative refractory period of ventricular muscle | RRP_v | about 50 | ms | [S2, high]"

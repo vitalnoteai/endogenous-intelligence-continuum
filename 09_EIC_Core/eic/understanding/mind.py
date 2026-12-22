@@ -10,13 +10,18 @@ from datetime import date
 import re
 
 from .application import Rehearsal, _rows, belongs, compare, covers, review
+from .clauses import acts, roles
+from .knowledge import is_a
+from .connect import Desk
 from .experience import Experience
 from .questions import BY_ID
-from .reader import STATED, Grammar, sentences
-from .situation import Situation, told, unlike
+from .models import route
+from .reader import STATED, Grammar, own_words, sentences
+from .situation import Situation, amended, follows, told, unlike
 from .reality import Reality
 from .shared import AUTHORITY, DIRECT, FOUND, IMPLIED, OBJECTIVE, PERMANENT, PROJECT, USUAL, Picture
-from .store import OWNER, UNSURE, Refused, Setup, text as checked
+from .store import OWNER, UNSURE, Refused, Setup, said, text as checked
+from .terms import picture_text
 from .words import content
 from . import work
 
@@ -26,6 +31,7 @@ STAKES = 8                        # how much readier EIC is to ask when a mistak
 CLOSE = .5                        # how close a request comes to a forbidden thing before EIC stops and asks
 USED_AFTER = 1                    # days after which EIC asks what happened when the result was used
 MOST_ASKED = 2                    # questions about one request that are not about permission or meaning
+BAD = ("fail", "neglect", "forget", "lose", "break", "omit", "refuse", "worsen", "miss", "skip", "die", "leak", "crash", "stop", "stumble", "waste")      # kinds of doing that nobody wants
 BLANK = "it that this them these those one".split()
 CHANGES = ("deadline", "rules", "receiver", "why", "asker")      # what a correction in words can change by itself
 SHOWN = ("kind", "outcome", "why", "receiver", "level", "use", "form", "deadline", "rules", "goals", "worst", "proof", "events")
@@ -56,11 +62,14 @@ class Mind:
     def hear(self, message, about=None):
         """Take in a message. It starts a request, or changes the one it is about. Returns the id of that request."""
         message, before = checked(message, 20000), self.requests()
-        found = [f for r in self.readers for f in self._read(r, message, before)]
+        plain = own_words(message)
+        found = [f for r in self.readers for f in self._read(r, plain, before)]
         kind = next((f.value for f in found if f.setting == "kind"), "inform")
         about = about or (before[-1] if before else None)
+        if about and before and follows(plain) and kind not in ("approve", "correct"):
+            kind = "correct"
         if about and (kind in ("correct", "approve") or kind == "inform" and not any(f.setting == "outcome" for f in found)):
-            self._change(about, message, kind, found)
+            self._change(about, message, plain, kind, found)
             return about
         id = f"request:{len(before) + 1}"
         with self.eic.record.together():
@@ -87,20 +96,23 @@ class Mind:
         except Refused:
             pass                                          # a reader's finding that is not a possible answer is not one
 
-    def _change(self, id, message, kind, found):
+    def _change(self, id, message, plain, kind, found):
         case = self.eic.record.open(id)
         with self.eic.record.together():
             case.learn("messages", [*(case.value("messages") or []), dict(text=message, at=self.today.isoformat(), kind=kind)], "measured", OWNER)
             picture, taken = Picture(case, self.setup, self.today), 0
             if kind != "approve":
-                for f in found:
-                    if f.setting in CHANGES or f.how == "stated" and f.setting not in ("kind", "want", "outcome"):
+                held = {k: e.value for k, e in picture.held().items()}
+                new = [_Read("grammar", f) for f in amended(plain, held, self.today)]
+                named = {f.setting for f in new}
+                for f in [f for f in found if f.setting not in named] + new:
+                    if f.setting in CHANGES or f in new or f.how == "stated" and f.setting not in ("kind", "want", "outcome"):
                         if f.setting == "rules":
                             f = f.with_value([*(r for r in picture.value("rules") or [] if r not in f.value), *f.value][-20:])
                         self._take(picture, f)
                         taken += 1
             if kind == "correct" and not taken:
-                rest = re.sub(r"^(?:no|actually|sorry|instead|rather|correction|i meant)[,: ]+", "", message.strip(), flags=re.I).strip(" .!")
+                rest = re.sub(r"^(?:no|actually|sorry|instead|rather|correction|i meant)[,: ]+", "", plain.strip(), flags=re.I).strip(" .!")
                 order = next((f for f in self._read(Grammar(), rest[:1].upper() + rest[1:] + ".", []) if f.setting == "kind" and f.value == "instruct"), None)
                 if order or re.match(r"(?:don't|do not|never|must|only|without)\b", rest, re.I):
                     picture.say("rules", [*(picture.value("rules") or []), dict(text=rest, strength="never")][-20:], "reader:grammar", "stated", message,
@@ -128,6 +140,24 @@ class Mind:
         tokens = re.findall(r"[a-z']+", main.lower())
         if before and len(tokens) <= 9 and any(t in BLANK for t in tokens[1:]) and not picture.entries("about"):
             picture.say("about", self._title(before[-1]), "understanding", IMPLIED, "The request before this one", self.experience.trust("what it points to"), rule="what it points to")
+
+        other = route(picture, self._trouble)
+        if other and not any(o["id"] == "outcome" for o in picture.offers()):
+            picture.say("outcome", other["value"], "understanding", FOUND, other["basis"], self.experience.trust("another route"), rule="another route")
+
+    @staticmethod
+    def _trouble(why):
+        """What a reason asks for by itself: something is broken, or people do what they should not."""
+        found = [r for r in roles(why) if r["does"]]
+        if not found:
+            return None
+        bad = [r for r in found if is_a(r["does"], BAD, "v") >= .4 or r["denied"]]
+        return None if not bad else "prevent" if bad[0]["who"] and acts(bad[0]["who"]) else "fix"
+
+    def desk(self, id):
+        """The picture of this request as the stages use it, see connect.py."""
+        self.case(id)
+        return Desk(self, id)
 
     def _title(self, id):
         words = self.eic.record.open(id).words if id in self.requests() else id
@@ -207,6 +237,7 @@ class Mind:
         case, texts = picture.case, [picture.case.words]
         texts += [r["text"] for k in ("goals", "rules") for r in _rows(picture.value(k))]
         texts += [v for k in ("why", "threat", "wrong") if isinstance(v := picture.value(k), str)]
+        texts += picture_text(picture)
         reality = self.reality.assess(" ".join(texts), case.value("kept dimensions") or (), case.value("removed dimensions") or ())
         return picture, reality, Rehearsal(picture, self.reality.raised(reality["looked"]), self.experience)
 
@@ -250,13 +281,25 @@ class Mind:
         entries = [dict(id=k, name=BY_ID[k].short if k in BY_ID else k, says=picture.words(e), value=e.value, how=e.how, by=e.by, basis=e.basis,
                         confidence=e.confidence, applies=e.applies, until=e.until, others=[dict(says=picture.words(o), by=o.by, how=o.how) for o in picture.entries(k)[1:]])
                    for k, e in held.items() if e.value != UNSURE]
+        known = {e["id"] for e in entries}
+        assumed = []
+        for k in ("receiver", "level", "use", "worst", "proof", "operator", "lasts", "language"):
+            value, chance = rehearsal.guess(k)
+            if k not in known and value is not None:
+                says = ("Someone else" if value == "other" else "You") if k == "receiver" else ("The language of your request" if value == "same" else "Another language") if k == "language" else said(BY_ID[k], value)
+                assumed.append(dict(id=k, name=BY_ID[k].short, value=value, says=says, chance=chance))
         order = {q: i for i, q in enumerate([*SHOWN, *(k for k in BY_ID if k not in SHOWN)])}
         entries.sort(key=lambda e: order.get(e["id"], 999))
         return dict(id=id, title=self._title(id), messages=picture.case.value("messages") or [], revision=picture.case.rev, understood=entries,
                     unknown=[k for k in SHOWN if k not in answers or answers[k] == UNSURE], reality=reality,
-                    rehearsal=dict(rehearsal.run(), **compare(rehearsal)), parts=parts, considered=rehearsal.considered(), question=self.question(id, picture, rehearsal),
-                    rules=picture.rules(), clashes=self._clashes(picture), offers=picture.offers(), outcome=picture.case.value("outcome"), believed=picture.case.value("believed cause"),
+                    rehearsal=dict(rehearsal.run(), **compare(rehearsal)), parts=parts, considered=rehearsal.considered(), assumed=assumed, terms=[dict(t, name=BY_ID[t["setting"]].short) for t in rehearsal.terms()], challenges=[self._challenge(c) for c in rehearsal.challenges], roles=roles(" ".join(own_words(m["text"]) for m in picture.case.value("messages") or [])), question=self.question(id, picture, rehearsal),
+                    rules=picture.rules(), clashes=self._clashes(picture), offers=[dict(o, says=said(BY_ID[o["id"]], o["value"]) if o["id"] in BY_ID else str(o["value"])) for o in picture.offers()], outcome=picture.case.value("outcome"), believed=picture.case.value("believed cause"),
                     review=picture.case.value("review"))
+
+    @staticmethod
+    def _challenge(c):
+        q = BY_ID[c["setting"]]
+        return dict(c, name=q.short, held=said(q, c["held"]) if q.kind != "text" else str(c["held"]), says=said(q, c["says"]) if c["says"] is not None else "")
 
     def order(self, id):
         """Every part the result could be given, the most needed first."""
@@ -273,6 +316,7 @@ class Mind:
         out += ["", "## Always holds", *("- " + r for r in never)] if never else []
         out += ["", "## Not known", *(f"- {BY_ID[k].short}" for k in v["unknown"])] if v["unknown"] else []
         out += ["", "## What the result has to have", *(f"- {p['part']}. Without it: {p['risk'][0].lower()}{p['risk'][1:]}." for p in v["parts"])]
+        out += ["", "## What your answers ask of it", *(f"- {t['part']}" for t in v["terms"])] if v["terms"] else []
         out += ["", "## Sides of reality to look at", *(f"- {d['name']}: {d['considers']}" for d in v["reality"]["looked"])]
         out += ["", "Nothing here gives permission to act outside this request."]
         return "\n".join(out) + "\n"

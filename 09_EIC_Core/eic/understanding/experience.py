@@ -14,6 +14,7 @@ from .words import HOME, content, meaning, near
 BEFORE = 4                        # how many cases the starting record of a rule counts for at most
 KEEP, LIKE = 180, 0.55            # days a remembered request counts, and how alike one has to be
 HANGS = dict(receiver=("receiver", "level", "language", "operator", "access"), outcome=("outcome", "use", "form", "lasts"))      # what holds only as long as this stays the same
+START = 6                         # how many cases a supplied starting chance counts for
 AGAIN = 3                         # the same answer in this many requests is offered as a permanent setting
 LASTING = {id for id, q in BY_ID.items() if q.section in {s[0] for s in PROFILE}} | {"level", "operator", "access", "fits", "bound", "lasts", "use"}
 
@@ -70,6 +71,17 @@ class Experience:
                 whole += 1
         best = max(count, key=count.get)
         return json.loads(best), round(count[best] / whole, 3)
+
+    def start(self, setting, usual):
+        """Starting chances of a setting, moved by what this user confirmed so far. The supplied ones count as a few cases."""
+        seen = [v for r in self._get("requests", []) if isinstance(v := r["settings"].get(setting), str) and v in usual]
+        return {k: (START * x + seen.count(k)) / (START + len(seen)) for k, x in usual.items()} if seen else usual
+
+    def crowd(self, supplied):
+        """How dear each further part is. It rises when the user keeps saying "not needed" and falls when parts turn out missing."""
+        turned = self._get("needs", {}).values()
+        failed, spared = sum(t[0] for t in turned), sum(t[1] for t in turned)
+        return min(3 * supplied, max(supplied / 3, supplied * (START + spared) / (START + failed)))
 
     # ---- earlier requests
 
