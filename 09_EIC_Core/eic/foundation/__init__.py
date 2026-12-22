@@ -2,7 +2,7 @@
 from . import discovered, mechanisms, uses
 from .binding import bind
 from .effects import Outside
-from .forecasts import Belief, Forecasts
+from .forecasts import Believing
 from .keeping import Library, reflect
 from .laws import Law
 from .loop import Control
@@ -39,8 +39,7 @@ def believing(system, own):
     """How likely each explanation of a surprise is beforehand, when BCSO's links are read through what the parts may be; else None."""
     if uses.by(uses.PROPOSALS) != "parts":
         return None
-    forecasts, bits = Forecasts(bind(system, (), uses.graph(uses.PROPOSALS))), (own.value(TRUST) or {}).get("bits", 0.0)
-    return lambda move, explanations: Belief(forecasts, move, explanations, bits)
+    return Believing(system, uses.graph(uses.PROPOSALS), (own.value(TRUST) or {}).get("bits", 0.0))
 
 
 def earned(own, case):
@@ -140,12 +139,19 @@ class EIC:
         run = Run(self.own, mode)
         served = discovered.kept(run.own)
         known = [*served, *(k for k in mechanisms.known() if k not in served)]
-        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt, believing(system, run.own))
+        got = operate(case, system, live, self.outside, aims, control, watch, trials, known, doubt, believe := believing(system, run.own))
+        if believe:
+            case.learn("classes", believe.said(got["events"]), "inferred", "EIC")
         for law in rules(case):
             discovered.keep(run.own, law, case.id)
         earned(run.own, case)
         run.finish(got["met"], evidence=True)             # these rules foresaw what came later, whether or not the aim was reached
         return got
+
+    def matched(self, id):
+        """Which BCSO classes the parts of a case may belong to, as plain data (binding.py): several each, with odds, and "none"."""
+        case = self.record.open(id)
+        return case.value("classes") or bind(load(case.value("asked"))).said()
 
     def build_on(self, id, new, limits=(), purposes=()):
         """Start a piece of work on the system of case `id` as it turned out to be, with what EIC found in it written in.

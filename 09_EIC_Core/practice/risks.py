@@ -1,11 +1,12 @@
 """Does BCSO help EIC to ask the right questions of a design it has just made? The same finished designs for every arm.
 
-    python -m evaluator.risks out.json --each 4 --shuffles 5
+    python practice/risks.py out.json --each 4 --shuffles 5
 
 EIC designs an answer to each development problem once. Then every risk it knows how to try is tried on that design, whatever BCSO says:
 that is the arm "every risk", and it shows which risks were real, meaning that a limit broke or a purpose became unreachable. An arm that goes
 by BCSO tries some of them. It is good if it leaves out the risks that are nothing and none that is real. Trying is what costs, so each
-arm is also set against picking as many at random.
+arm is also set against picking as many at random. Whether a risk is real is judged by EIC's own probe, the same for every arm, so this
+compares ways of picking and says nothing about the probe itself.
 """
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -14,20 +15,22 @@ import multiprocessing
 from pathlib import Path
 import sys
 
-from . import families
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from eic.foundation import EIC, uses                                   # noqa: E402
+from eic.foundation.probe import happenings, probe, settled            # noqa: E402
+from eic.foundation.systems import load                                # noqa: E402
+from evaluator import families                                         # noqa: E402
+
 EFFORT, SECONDS = 200_000, 40
 
 
 def one(job):
     n, problem, shuffles = job
-    sys.path.insert(0, str(ROOT))
-    from eic.foundation import EIC, uses
-    from eic.foundation.probe import asked_of, happenings, probe, settled
-    from eic.foundation.systems import load
     eic = EIC()
-    got = eic.pursue(f"p{n}", problem["asked"], effort=EFFORT, seconds=SECONDS, mode="clean")
+    eic.ask(f"p{n}", problem["asked"])
+    got = eic.pursue(f"p{n}", effort=EFFORT, seconds=SECONDS, mode="clean")
     design = got.get("design") or eic.record.open(f"p{n}").value("design") or {}
     if not design.get("system"):
         return dict(problem=n, family=problem["family"], designed=False)
@@ -43,7 +46,7 @@ def one(job):
 
 
 def arms(shuffles):
-    return {"no BCSO": "off", "pool": dict(links="as it is", by="pool"), "parts": dict(links="as it is", by="parts"),
+    return {"no BCSO": dict(links="off", by="pool"), "pool": dict(links="as it is", by="pool"), "parts": dict(links="as it is", by="parts"),
             **{f"pool, targets shuffled {i}": dict(links={"targets": i}, by="pool") for i in range(shuffles)},
             **{f"parts, targets shuffled {i}": dict(links={"targets": i}, by="parts") for i in range(shuffles)}}
 

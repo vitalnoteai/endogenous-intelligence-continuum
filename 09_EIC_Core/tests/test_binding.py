@@ -225,8 +225,10 @@ def test_forecasts_run_through_a_live_system_and_the_trust_is_kept():
     eic.examine("rig", port, trials=30, effort=60000, seconds=60, mode="candidate")
     rules = eic.record.open("rig").value("rules")
     assert right(rules, s.description, s.truth)[0] == 1.0
-    if any(x["supported"] and x["shown"] for x in rules):
-        assert eic.own.value(TRUST)["cases"] == ["rig"]
+    assert any(x["supported"] and x["shown"] for x in rules) and eic.own.value(TRUST)["cases"] == ["rig"]
+    before, now = bind(load(s.description)).said()["parts"], eic.matched("rig")["parts"]
+    assert set(now) == set(before) and now["lift"] != before["lift"]             # what came true of the forecasts moved the odds
+    assert all(sum(c["odds"] for c in p["candidates"]) + p["none"] + p["others"] == pytest.approx(1, abs=0.01) for p in now.values())
 
 
 def test_the_judge_of_live_rules_knows_right_from_wrong():
@@ -242,3 +244,15 @@ def test_the_judge_of_live_rules_knows_right_from_wrong():
 def test_the_proposed_fields_stand_in_the_records():
     got = subprocess.run([sys.executable, "proposals/make_fields.py", "--check"], cwd=ROOT, capture_output=True, text=True)
     assert got.returncode == 0, got.stdout + got.stderr
+
+
+def test_every_line_of_the_trace_points_at_something_that_exists():
+    import csv
+    import re
+    mine, known = Path(__file__).read_text(encoding="utf-8"), {r["id"] for r in csv.DictReader((ROOT / "assurance" / "RUNTIME_MATRIX.csv").open(encoding="utf-8"))}
+    for r in csv.DictReader((ROOT / "assurance" / "bcso_trace.csv").open(encoding="utf-8")):
+        assert all(r.values()) and r["requirement"] in known
+        for part in r["code"].split(";"):
+            path, name = part.split(":")
+            assert re.search(rf"(?m)^(def|class) {name}\b", (ROOT / path).read_text(encoding="utf-8")), part
+        assert all(f"def {name}(" in mine for name in r["test"].split(";"))

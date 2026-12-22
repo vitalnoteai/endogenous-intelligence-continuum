@@ -26,7 +26,7 @@ class Rivals:
     """What may be behind one move's surprises."""
 
     def __init__(self, memory, move, role, known=(), believe=None):
-        """believe(move, explanations) gives a Belief: how likely each explanation is beforehand. Without it all are alike."""
+        """believe: a Believing, see forecasts.py: how likely each explanation is beforehand. Without it all are alike."""
         self.memory, self.move, self.role = memory, move, role
         self.believe, self.belief, self.told = believe, None, {}          # told: for each hidden value, how it is kept and by which moves
         self.names = (*memory.moves, WAITED)
@@ -156,6 +156,8 @@ class Rivals:
         cases = self.memory.cases(seen, self.move, self.role, Frame(w[0], WHETHER))
         if len({o for _, o in cases}) < 2:
             return None
+        if self.belief:
+            self.believe.learned(self.move, list(map(self.about, self.all)), list(map(self.about, self.open)))
         text, hidden = unfolded(self.source(w))
         return Law(self.move, self.role, text, tuple(sorted({n for given, _ in cases for n in given})), w[0], hidden,
                    tuple(map(self.source, self.open[1:4])), 0, source=self.source(w), refusal=self.refused, shown=self.belief.shown(self.about(w)) if self.belief else 0.0,

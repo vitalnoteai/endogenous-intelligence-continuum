@@ -13,8 +13,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from .binding import UNSEEN, Tie
-from .laws import WAITED
+from .binding import UNSEEN, Binding, bind, ties
 from .mechanisms import HOLDS
 
 FIRST, SECOND, ASKED = "first", "second", "asked"           # the step that works on it, the one that answers, the move in question
@@ -161,22 +160,6 @@ def _all(arrays):
     return out
 
 
-def found_ties(law_hidden, moves, thing=UNSEEN):
-    """What a rule EIC found says about the parts, as evidence like any other: which moves use up and which fill what it keeps in mind."""
-    import re
-    out = []
-    names = (*moves, WAITED)
-    body, start = law_hidden
-    used = [int(n) for n in dict.fromkeys(re.findall(r"x\[(\d+)\]", body))]
-    generic = body
-    for i, n in enumerate(used):
-        generic = generic.replace(f"x[{n}]", f"x[@{i}]")
-    if shape(generic, start) == COUNTS and "x[@0]" in generic:
-        up = [n for n in used if f"s + x[{n}]" in body]
-        out += [Tie(names[n], "lowers" if n in up else "raises", thing, "found") for n in used if n < len(moves)]
-    return out
-
-
 # ---- how far to rely on them
 
 START = 0.5               # the odds, before any case, that BCSO's forecasts are worth more than treating all explanations alike
@@ -208,3 +191,24 @@ class Belief:
     def shown(self, x):
         """How many bits BCSO's forecasts gained or lost, now that this explanation has proven right."""
         return float(np.log2(max(2.0 ** -MOST_BITS, self.staked.get(x, 1.0))))
+
+
+class Believing:
+    """What rivals.py asks for one live system. What it finds out goes back to the classes the parts may be, so results decide between them."""
+
+    def __init__(self, system, graph, bits=0.0):
+        self.system, self.bits, self.forecasts = system, bits, Forecasts(bind(system, (), graph))
+
+    def __call__(self, move, explanations):
+        return Belief(self.forecasts, move, explanations, self.bits)
+
+    def learned(self, move, before, left):
+        """Of the explanations `before`, only those in `left` fit what was seen of this move."""
+        unseen = [[x for x in group if not isinstance(x, str)] for group in (before, left)]
+        if all(unseen):
+            self.forecasts = Forecasts(self.forecasts.after(move, *unseen))
+
+    def said(self, events=()):
+        """What each part may be after all of it: the description, what was seen to happen, and which forecasts came true."""
+        b = self.forecasts.binding
+        return Binding(b.what, ties(self.system, events), b.reading, b.news).said()
