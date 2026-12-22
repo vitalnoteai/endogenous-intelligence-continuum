@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4067,
+  "file_count": 4063,
   "files": [
     {
       "path": ".gitattributes",
@@ -20252,26 +20252,6 @@
       "path": "10_Scoreboard/.gitignore",
       "sha256": "a51104264729e7b362ea8c739de0ada29ba6e4f6047580ec3a3fd330ad20fd47",
       "bytes": 28
-    },
-    {
-      "path": "10_Scoreboard/.pytest_cache/.gitignore",
-      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
-      "bytes": 37
-    },
-    {
-      "path": "10_Scoreboard/.pytest_cache/CACHEDIR.TAG",
-      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
-      "bytes": 191
-    },
-    {
-      "path": "10_Scoreboard/.pytest_cache/README.md",
-      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
-      "bytes": 302
-    },
-    {
-      "path": "10_Scoreboard/.pytest_cache/v/cache/nodeids",
-      "sha256": "37e217d22e68705877db53110af56621915f15047549caf7cb7e3a22c1f9a4df",
-      "bytes": 322
     },
     {
       "path": "10_Scoreboard/README.md",
