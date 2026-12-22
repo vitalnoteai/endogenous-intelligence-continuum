@@ -9,6 +9,7 @@ import re
 GRAPH = Path(__file__).resolve().parents[2] / "08_BCSO_Class_Baseline" / "graph" / "bcso_graph.json"
 
 ORDER = "BCSOR:044"        # "precedes / follows"
+EVENT_ENDS = "BCSOR:069"          # "starts at / ends at"
 
 
 @dataclass(frozen=True)
@@ -90,7 +91,8 @@ def load(path=GRAPH):
 
 def _oriented(edge):
     """A relation named both ways, as in "inhibits / inhibited by", stands for either, and the note says which. Here the
-    source is always the one the first name is about: "A inhibited by B" becomes "B inhibits A"."""
+    source is always the one the first name is about: "A inhibited by B" becomes "B inhibits A". "starts at / ends at" are
+    two statements about the same thing, and neither is the other read from its far end."""
     source, target = edge["source"], edge["target"]
     first, _, second = (edge.get("relation_label") or "").lower().partition(" / ")
     note = (edge.get("note") or "").lower()
@@ -98,5 +100,5 @@ def _oriented(edge):
         said = re.search(r"\b(follow|preced)", note)
         turned = bool(said) and said[1] == "follow"
     else:
-        turned = bool(second) and second in note and (first not in note or note.startswith(second))
+        turned = bool(second) and edge["relation"] != EVENT_ENDS and second in note and (first not in note or note.startswith(second))
     return Link(target, edge["relation"], source) if turned else Link(source, edge["relation"], target)

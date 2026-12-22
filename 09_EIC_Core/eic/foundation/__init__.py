@@ -2,7 +2,7 @@
 import time
 import uuid
 
-from . import discovered, mechanisms, uses
+from . import discovered, doubts, mechanisms, uses
 from .advance import improve
 from .attending import Attending
 from .binding import bind
@@ -136,6 +136,15 @@ class EIC:
             self.heard = Heard(self.record)
         return decide(self.record, self.sources, self.heard, self.record.open(id), name, options, facts or {}, least, price, accept,
                       Control(effort, seconds))
+
+    def commit(self, id, wanted, steps, ask=None, questions=3):
+        """Settle on a course for something that can be done only once and not tried first, see doubts.py.
+
+        wanted: a formula on the records that has to hold after exactly `steps` steps. ask(part, sort): somebody who can say what the
+        description left out there. Without one, what it waits for comes back; answer it with `doubts.told` and ask again.
+        """
+        case = self.record.open(id)
+        return doubts.commit(case, load(case.value("asked")), wanted, steps, ask, questions)
 
     def discredit(self, source, why, owner):
         """The owner's word that a source is not to be believed. What rested on it falls, in every piece of work."""

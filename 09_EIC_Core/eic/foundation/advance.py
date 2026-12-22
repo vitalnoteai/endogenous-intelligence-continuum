@@ -8,7 +8,8 @@ practise on, and what an outcome is worth. From these:
                rest more states, and write the next ones from what is left. Parts that good candidates share become words.
   3. confirm() the one that is left against the present way, on work drawn after it was chosen.
 
-Every second any of this uses, for the way that wins as for those that lose, is counted in what it cost.
+Every second any of this uses, for the way that wins as for those that lose, is counted in what it cost, and the seconds given
+are kept to: nothing is started that is expected not to fit. What each of the three may use is a share of the whole.
 """
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -23,7 +24,9 @@ CORES = min(4, os.cpu_count() or 1)
 CLASS = 24                      # candidates written at a time
 FIRST = 6                       # states each is first tried on; what is left gets twice as many each time
 STILL = 2                       # generations without gain after which inventing stops
-PRACTISE, FRESH = 48, 140        # pieces of work to practise on, and to confirm on
+PRACTISE, FRESH = 48, 140        # pieces of work to practise on, and to confirm on, at most
+LOOK, SEEK = 0.2, 0.6           # looking for the gap ends at this share of the seconds, inventing at this one; the rest confirms
+ROUNDS = 3                      # generations there should be room for: with fewer, nothing is learned from the one before
 WAY, DRAWN, FIRST_DRAWN = "way:", "practice drawn:", 10 ** 6      # below that number the engineer may have looked
 
 
@@ -53,7 +56,7 @@ def improve(own, task, seconds, usual=None, seed=None, say=lambda *_: None):
     known = [] if now == HAND else [now]
     first = own.value(DRAWN + task.name, FIRST_DRAWN)
     rng = random.Random(first if seed is None else seed)
-    found, seen, used, first = gather(task, first, PRACTISE, 4 * usual, now)
+    found, seen, used, first = gather(task, first, PRACTISE, 4 * usual, now, means=seconds * LOOK)
     own.learn(DRAWN + task.name, first, "measured", "EIC")
     told.used += used
     told.gap = gap(found, usual) | {"seen": dict(seen)}
@@ -61,14 +64,16 @@ def improve(own, task, seconds, usual=None, seed=None, say=lambda *_: None):
     if len(found) < FIRST:
         told.why = "there was not enough work to practise on"
     else:
-        good = invent(task, task.states(found, rng), usual, seconds * 0.6 - used, rng, told, say, known, own)
-        found, _, used, first = gather(task, first, FRESH, 0)
+        good = invent(task, task.states(found, rng), usual, seconds * SEEK - used, rng, told, say, known, own)
+        found, _, used, first = gather(task, first, FRESH, 0, means=(seconds - told.used) / 2)
         own.learn(DRAWN + task.name, first, "measured", "EIC")
         told.used += used
-        verdicts, done = confirm(task, good[0], list(dict.fromkeys([now, *task.others])), task.states(found, rng), usual, told)
+        verdicts, done = confirm(task, good[0], list(dict.fromkeys([now, *task.others])), task.states(found, rng), usual, told, means=seconds - told.used)
         told.confirmed = {k: dict(better=v.better, gain=round(v.gain, 4), chance=round(v.chance, 5), states=v.states, soon=round(v.soon, 4), why=v.why)
                           for k, v in verdicts.items()} | {"done": done}
-        if verdicts[now].better and good[0] != now:
+        if now not in verdicts:
+            told.why = "no time was left to confirm anything"
+        elif verdicts[now].better and good[0] != now:
             told.kept, told.why = good[0], "it did better than the present way on work drawn after it was chosen"
         else:
             told.why = verdicts[now].why
@@ -114,14 +119,22 @@ class Task:
         raise NotImplementedError
 
 
-def spread(task, jobs):
+def spread(task, jobs, means=float("inf")):
+    """What came of each job, a few at a time, until the next few are not expected to fit in the processor seconds left."""
+    out, used = [], 0.0
     with ThreadPoolExecutor(CORES) as ex:
-        return list(ex.map(lambda j: task.compared(*j), jobs))
+        while len(out) < len(jobs):
+            if used + CORES * used / max(len(out), 1) > means or means <= 0:
+                break
+            some = list(ex.map(lambda j: task.compared(*j), jobs[len(out):len(out) + CORES]))
+            used += sum(u for _, u in some)
+            out += some
+    return out
 
 
 # ---- finding the gap
 
-def gather(task, first, want, seconds, now=HAND, most=4000):
+def gather(task, first, want, seconds, now=HAND, most=4000, means=float("inf")):
     """Work of the right size, from what EIC sets itself, starting at number `first`. Also what was seen of the rest.
 
     Without seconds all work comes back that is not known to be impossible. A comparison that is to decide needs that: work
@@ -129,13 +142,13 @@ def gather(task, first, want, seconds, now=HAND, most=4000):
     """
     found, seen, used, n = [], Counter(), 0.0, first
     with ThreadPoolExecutor(CORES) as ex:
-        while len(found) < want and n < first + most:
-            for w, kind, effort, took, u in ex.map(lambda i: task.fit(i, seconds, now), range(n, n + 32)):
+        while len(found) < want and n < first + most and used + CORES * used / max(n - first, 1) <= means:
+            for w, kind, effort, took, u in ex.map(lambda i: task.fit(i, seconds, now), range(n, n + CORES)):
                 seen[kind] += 1
                 used += u
                 if kind in ("done", "open") or kind == "not done" and sum(t is None for *_, t in found) < want * task.unsolved:
                     found.append((w, effort, took if kind == "done" else None))
-            n += 32
+            n += CORES
     return found[:want], seen, used, n
 
 
@@ -150,12 +163,14 @@ def gap(found, seconds):
 def invent(task, practice, seconds, means, rng, told, say=lambda *_: None, known=(), own=None):
     """The best rules found with these means (processor seconds). Starts from nothing, or from what an earlier round kept."""
     maker, good, seen, began = task.maker(rng, own), [(r, 0.0) for r in known], {}, told.used
-    generation = 0
-    while not generation or told.used - began < means:
+    generation, rungs = 0, 3
+    size = max(6, min(CLASS, int(means / (ROUNDS * rungs * FIRST * seconds))))    # halving the class and doubling the states: each rung costs as much
+    left = lambda: means - (told.used - began)
+    while not generation or left() > 0:
         generation += 1
         fresh = [r for r, _ in good]
-        for _ in range(20 * CLASS):                       # there may be fewer ways than that
-            if len(fresh) == CLASS:
+        for _ in range(20 * size):                        # there may be fewer ways than that
+            if len(fresh) >= size:
                 break
             r = maker.next([r for r, _ in good])
             if r not in fresh:
@@ -168,13 +183,14 @@ def invent(task, practice, seconds, means, rng, told, say=lambda *_: None, known
             at = order[:n]
             jobs = [(s, [r for r in fresh if s not in seen.setdefault(r, {})], seconds) for s in at]
             jobs = [j for j in jobs if j[1]]
-            for (s, rules, _), (came, used) in zip(jobs, spread(task, jobs)):
+            done = spread(task, jobs, left())
+            for (s, rules, _), (came, used) in zip(jobs, done):
                 told.used += used
                 for r, c in zip(rules, came or [None] * len(rules)):
                     seen[r][s] = c.value if c else None
-            score = {r: _mean(seen[r][s] for s in at) for r in fresh}
+            score = {r: _mean(seen[r].get(s) for s in at) for r in fresh}
             fresh.sort(key=lambda r: (-score[r], len(r)))
-            if len(fresh) <= 4 or n >= len(practice):
+            if len(fresh) <= 4 or n >= len(practice) or len(done) < len(jobs):
                 break
             fresh, n = fresh[:max(4, len(fresh) // 2)], min(2 * n, len(practice))
         good = [(r, score[r]) for r in fresh[:4]]
@@ -208,11 +224,14 @@ def _mean(xs):
     return sum(xs) / len(xs) if xs else 0.0
 
 
-def confirm(task, rule, others, fresh, seconds, told, tried=1):
-    """The rule against each of the others on work it has not met. Returns {other: Verdict}."""
+def confirm(task, rule, others, fresh, seconds, told, tried=1, means=float("inf")):
+    """The rule against each of the others on work it has not met, as much of it as the seconds left allow: how much is never
+    decided by how the comparison is going. Returns {other: Verdict}."""
     ways = [rule, *others]
-    got = spread(task, [(s, ways, seconds) for s in fresh])
+    got = spread(task, [(s, ways, seconds) for s in fresh], means)
     told.used += sum(u for _, u in got)
     got = [c for c, _ in got if c]
+    if not got:
+        return {}, {}
     return {o: verdict([(c[0], c[i]) for c in got], tried) for i, o in enumerate(ways) if i}, \
         {w: (sum(c[i].said != "stopped" and c[i].said[0] for c in got), len(got)) for i, w in enumerate(ways)}

@@ -180,6 +180,18 @@ def leaning(binding, speaks):
     return {(p, s): float(v) for p, odds in binding.odds.items() for s, v in zip(SORTS, odds @ by)}
 
 
+class Open(Exception):
+    """A question nobody here can answer yet."""
+
+
+def _after(it, p, asked, q, left):
+    """The odds once a question is answered, which is noted with what it was worth."""
+    before = float((it.works @ p).max())
+    p = it.told(p, q, left)
+    asked.append(dict(question=q, answer=left, sure_before=round(before, 4), sure_after=round(float((it.works @ p).max()), 4)))
+    return p
+
+
 class Commitment:
     """One choice that cannot be tried first. `wanted`: a formula on the records, needed after exactly `steps` steps."""
 
@@ -236,13 +248,62 @@ class Commitment:
         return self.courses[int(np.argmax((self.works @ p).round(9)))] if self.courses else None
 
     def settle(self, ask, questions, lean=None, tie=None):
-        """Ask at most so many questions, then commit. Every question is kept with what it was worth."""
+        """Ask at most so many questions, then commit. It ends early when `ask` raises Open: nobody can say yet. Every question is kept with what it was worth."""
         p, asked = self.odds(lean), []
         for _ in range(questions):
             q = self.question(p, [a["question"] for a in asked], tie)
             if q is None:
                 break
-            before, answer = float((self.works @ p).max()), ask(*q)
-            p = self.told(p, q, answer)
-            asked.append(dict(question=q, answer=answer, sure_before=round(before, 4), sure_after=round(float((self.works @ p).max()), 4)))
+            try:
+                p = _after(self, p, asked, q, ask(*q))
+            except Open:
+                break
+        self.p = p                                  # where the odds stand now
         return dict(course=self.course(p), sure=float((self.works @ p).max()) if self.courses else 0.0, asked=asked)
+
+
+def commit(case, system, wanted, steps, ask=None, questions=3):
+    """Settle on a course for a case, from what was answered before, and what `ask(part, sort)` answers now (a Left, or None for nothing).
+
+    Without somebody to ask, the question worth most is written down in the case and it waits: told(case, ...) answers it.
+    How sure EIC is says nothing about whether it may: the course still needs its permission before each step.
+    """
+    it, waiting = Commitment(system, wanted, steps), None
+
+    def answer(part, sort):
+        nonlocal waiting
+        name = _name(part, sort)
+        if not case.claims(name):
+            if ask is None:
+                waiting = dict(part=part, sort=sort)
+                raise Open
+            told(case, part, sort, ask(part, sort))
+        said = case.value(name)
+        return Left(part, sort, **said["left out"]) if said["left out"] else None
+
+    case.mark("04", "counted what the description may have left out", possibilities=len(it.left) - 1, lean="none")
+    got = it.settle(answer, questions)
+    asked = [a | dict(answer=a["answer"] and vars(a["answer"])) for a in got["asked"]]
+    got |= dict(asked=asked, waiting_for=waiting, breaks_it=_breaking(it, it.p))
+    case.mark("08", "asked what could change the course" if asked or waiting else "found no question that could change the course", asked=len(asked), waiting_for=waiting)
+    case.learn("committed", got | dict(wanted=wanted, steps=steps), "inferred", "EIC", [c for c in ("asked", *(_name(*a["question"]) for a in asked)) if case.claims(c)])
+    return got
+
+
+def told(case, part, sort, left, source="owner"):
+    """What somebody found was left out there, or None for nothing."""
+    if left is not None and (left.part, left.sort) != (part, sort):
+        raise ValueError("that answers another question")
+    case.learn(_name(part, sort), {"left out": None if left is None else dict(n=left.n, other=left.other)}, "measured", source)
+
+
+def _name(part, sort):
+    return f"left out:{part}:{sort}"
+
+
+def _breaking(it, p):
+    """What could still be so under which the course would fail, the likeliest first."""
+    if not it.courses:
+        return []
+    row = it.works[it.courses.index(it.course(p))]
+    return [vars(it.left[i]) for i in np.argsort(-p, kind="stable") if i and p[i] > 0 and not row[i]][:5]

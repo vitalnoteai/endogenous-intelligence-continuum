@@ -84,3 +84,20 @@ def test_an_answer_nobody_thought_of_is_not_forced_into_one_that_was():
     it = Commitment(load(plain()), "h[a] == 3", 5)
     with pytest.raises(ValueError):
         it.told(it.odds(), ("lift", doubts.LATE), Left("lift", doubts.LATE, 9))
+
+
+def test_a_case_waits_for_its_answer_goes_on_from_it_and_falls_when_it_is_taken_back():
+    from eic.foundation import EIC
+    from eic.foundation.journal import trace
+    eic, left = EIC(), Left("lift", doubts.RUNS_OUT, 2, "rest")
+    case_ = eic.ask("rig", plain())
+    asked = []
+    while (got := eic.commit("rig", "h[a] == 3", 5, questions=9))["waiting_for"]:
+        q = got["waiting_for"]
+        asked.append((q["part"], q["sort"]))
+        assert len(asked) == len(set(asked)) < 10
+        doubts.told(case_, q["part"], q["sort"], left if asked[-1] == (left.part, left.sort) else None)
+    assert (left.part, left.sort) in asked and got["sure"] == 1 and commit.holds(case(left), got["course"])
+    assert {"04", "08"} <= {x["stage"] for x in trace(case_)}
+    case_.withdraw("left out:lift:" + doubts.RUNS_OUT, "it was a mistake")
+    assert case_.value("committed") is None
