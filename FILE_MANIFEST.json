@@ -1,7 +1,7 @@
 {
   "release": "1.2.0",
   "scope": "Current public checkout; inventory files exclude themselves",
-  "file_count": 4322,
+  "file_count": 4343,
   "files": [
     {
       "path": ".gitattributes",
@@ -5024,6 +5024,31 @@
       "bytes": 7702
     },
     {
+      "path": "07_Workspace/.pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "bytes": 37
+    },
+    {
+      "path": "07_Workspace/.pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "bytes": 191
+    },
+    {
+      "path": "07_Workspace/.pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302
+    },
+    {
+      "path": "07_Workspace/.pytest_cache/v/cache/lastfailed",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    {
+      "path": "07_Workspace/.pytest_cache/v/cache/nodeids",
+      "sha256": "6aa4f48600d7432b0c729d50d3dc78a5c7565455e3e9d083f289985f1069d6d1",
+      "bytes": 613
+    },
+    {
       "path": "07_Workspace/CONNECTIONS.md",
       "sha256": "a06c23be24354c72623685b5166385e4e19ac162af414d0cdff8d72638bc96d6",
       "bytes": 7199
@@ -5740,13 +5765,18 @@
     },
     {
       "path": "07_Workspace/bridge/server.py",
-      "sha256": "2d742c225425217a775f9f9250ca84e2e3eac984df5756a9b72ed89854a8ae4b",
-      "bytes": 4347
+      "sha256": "2f643ac348338e356ded998048b8930f0f85dad2fd64bc8ce1704897af1255bf",
+      "bytes": 4402
     },
     {
       "path": "07_Workspace/bridge/understanding.py",
       "sha256": "906246dd79b9a9a7221a6950552d32e218e062b62873c33523ccf8460c37c3d4",
       "bytes": 6212
+    },
+    {
+      "path": "07_Workspace/bridge/use.py",
+      "sha256": "5ac90e6cc303367fcc4256d78101923e230c5aceca145c7b833f3a155e075579",
+      "bytes": 2980
     },
     {
       "path": "07_Workspace/bridge/workflow.py",
@@ -6102,6 +6132,11 @@
       "path": "07_Workspace/tests/test_understanding_api.py",
       "sha256": "4206da4d87ab4754b0cdfe29f1be617fb92d20e3f99df90b3d3f519030c964b0",
       "bytes": 3891
+    },
+    {
+      "path": "07_Workspace/tests/test_use_api.py",
+      "sha256": "9bc56e627b4030f619556a1bcb3c78ab3eca2caf11a6b9da348d0528981a3745",
+      "bytes": 1942
     },
     {
       "path": "07_Workspace/tests/test_workflow.py",
@@ -20274,6 +20309,31 @@
       "bytes": 1706
     },
     {
+      "path": "09_EIC_Core/.pytest_cache/.gitignore",
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd",
+      "bytes": 37
+    },
+    {
+      "path": "09_EIC_Core/.pytest_cache/CACHEDIR.TAG",
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4",
+      "bytes": 191
+    },
+    {
+      "path": "09_EIC_Core/.pytest_cache/README.md",
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad",
+      "bytes": 302
+    },
+    {
+      "path": "09_EIC_Core/.pytest_cache/v/cache/lastfailed",
+      "sha256": "35ad702a4d67232bc89d6b46a1788d90c2817d42cc1a9a595d0ac9c321065458",
+      "bytes": 99
+    },
+    {
+      "path": "09_EIC_Core/.pytest_cache/v/cache/nodeids",
+      "sha256": "00ba0c8ac353ae42e144cf0e06b17800d353d8362db618a242d78dbeba0d5775",
+      "bytes": 13615
+    },
+    {
       "path": "09_EIC_Core/ARCHITECTURE.md",
       "sha256": "7e0c478a01e509f224729c43d7ea98235805325b5d33050cb1f10b432597f5b4",
       "bytes": 6652
@@ -20292,6 +20352,11 @@
       "path": "09_EIC_Core/UNDERSTANDING.md",
       "sha256": "357874449ba69bcd40e35c8352849b1fba6e157763fceb8d97d543628753f533",
       "bytes": 16403
+    },
+    {
+      "path": "09_EIC_Core/USE.md",
+      "sha256": "f47a55cfeb851f5d74504bf84c1f99c2874bd152b4506e1572f3011c74ad9210",
+      "bytes": 3204
     },
     {
       "path": "09_EIC_Core/assurance/BCSO_USE.md",
@@ -20367,6 +20432,11 @@
       "path": "09_EIC_Core/assurance/judge_trace.csv",
       "sha256": "aff63060de90c2a25bd79e54cef797c62f197d647cc55be36d4b039758f64514",
       "bytes": 4772
+    },
+    {
+      "path": "09_EIC_Core/assurance/use_trace.csv",
+      "sha256": "0ab053f026fb0fba88e125819af257b5bb272bf8e2ca63299b07e77d82860a45",
+      "bytes": 4480
     },
     {
       "path": "09_EIC_Core/eic/__init__.py",
@@ -20999,6 +21069,31 @@
       "bytes": 10083
     },
     {
+      "path": "09_EIC_Core/eic/use/__init__.py",
+      "sha256": "da535ab5f446c352782ae45b77378c88d58501778552f1cf91fe9d1b40cdd8e7",
+      "bytes": 24697
+    },
+    {
+      "path": "09_EIC_Core/eic/use/brief.py",
+      "sha256": "3833ebcb5a616aba12a9b1e8cc7e742cef442d68bbac91f85b21c619a533c905",
+      "bytes": 4544
+    },
+    {
+      "path": "09_EIC_Core/eic/use/door.py",
+      "sha256": "f4ac60ec9c92214d99ffb1f11e6a450dd945814d98167ab8588f39a0d26073fd",
+      "bytes": 5622
+    },
+    {
+      "path": "09_EIC_Core/eic/use/lessons.py",
+      "sha256": "460a9e78c4950d8add844edac6c5e8f8931fcc10de34c94ed0ccd3361e78f560",
+      "bytes": 7767
+    },
+    {
+      "path": "09_EIC_Core/eic/use/out.py",
+      "sha256": "ddf711034a98654e891d03db9017e9efa08f1cf89b9e620c00521bf5fecb2336",
+      "bytes": 5174
+    },
+    {
       "path": "09_EIC_Core/eic/worlds/__init__.py",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "bytes": 0
@@ -21262,6 +21357,11 @@
       "path": "09_EIC_Core/practice/understanding/words_from_events.py",
       "sha256": "14eec10bf4319fcd0f03b36cdc51b4e208c74099d4483f23c29d9c318f6a166c",
       "bytes": 8108
+    },
+    {
+      "path": "09_EIC_Core/practice/use_check.py",
+      "sha256": "fb7bc4823df9837882d734367b986643a18e1787389882ae2eafb9b18ec7eacb",
+      "bytes": 3316
     },
     {
       "path": "09_EIC_Core/proposals/bcso_fields.csv",
@@ -21567,6 +21667,11 @@
       "path": "09_EIC_Core/tests/test_understanding.py",
       "sha256": "51dce4a31642d6a64e319edfc972c8028bf3fd7bb17a44bd88eb6de77bf57f61",
       "bytes": 23504
+    },
+    {
+      "path": "09_EIC_Core/tests/test_use.py",
+      "sha256": "ebea51b5eff762889fe73ddb22bbeac91f65e99e1f81fade21525f34210a6134",
+      "bytes": 24653
     },
     {
       "path": "09_EIC_Core/tests/test_words.py",

@@ -1,5 +1,6 @@
 """What may come in, what goes out and what came of it: only the owner gives orders, nothing leaves unless everything it
 depends on holds, an outcome that is missing stays owed, and what really happened changes the next result."""
+import csv
 from dataclasses import replace
 from datetime import datetime, timezone
 import json
@@ -402,6 +403,21 @@ class Shorter(Case):
             b = shortened(case, shortened(case, 0).needs)
             self.assertLessEqual(leaves, set(b.kept))
             self.assertLessEqual(under, {*b.kept, *b.pointed})
+
+
+class Traced(unittest.TestCase):
+    def test_every_line_points_at_code_and_tests_that_exist(self):
+        root = Path(__file__).parents[1]
+        with (root / "assurance/use_trace.csv").open(encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertTrue(rows)
+        for r in rows:
+            path, name = r["code"].split(":")
+            self.assertIn(f"def {name.split('.')[-1]}(", (root / path).read_text(encoding="utf-8"))
+            path, names = r["test"].split("::")
+            for name in names.split("; "):
+                self.assertIn(f"def {name}(", (root / path).read_text(encoding="utf-8"))
+            self.assertTrue(r["limitation"] and None not in r)
 
 
 if __name__ == "__main__":
