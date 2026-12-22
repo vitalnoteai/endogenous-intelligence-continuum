@@ -30,10 +30,6 @@ jobs:
           case "$RUNNER_OS" in Windows) PY="$(cd ../env/Scripts && pwd -W)/python.exe";; *) PY="$(cd ../env/bin && pwd)/python";; esac
           echo "PY=$PY" >> "$GITHUB_ENV"
           "$PY" -m pip install --quiet -r 07_Workspace/requirements.txt pytest==9.1.1
-      - name: From a request to a used result and back
-        shell: bash
-        working-directory: 09_EIC_Core
-        run: '"$PY" -m pytest -q tests/test_use.py'
       - name: The workspace, its sign-in and its reminder
         shell: bash
         working-directory: 07_Workspace
@@ -53,3 +49,9 @@ jobs:
           test "$(curl -s -L -c ../jar -b ../jar -o /dev/null -w '%{http_code}' "$LINK")" = 200
           test "$(curl -s -b ../jar -o /dev/null -w '%{http_code}' http://127.0.0.1:8714/api/use/due)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' "$LINK")" = 401
+      - name: From a request to a used result and back
+        shell: bash
+        working-directory: 09_EIC_Core
+        run: |
+          "$PY" -m pip install --quiet numpy==2.5.4 scipy==1.18.1
+          "$PY" -m pytest -q tests/test_use.py

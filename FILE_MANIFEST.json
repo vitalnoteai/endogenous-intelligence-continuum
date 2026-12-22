@@ -20,8 +20,8 @@
     },
     {
       "path": ".github/workflows/workspace.yml",
-      "sha256": "844f5752f62c7e27d66684fefd801fc09147e055ab95df6ac85f2a1cb096b980",
-      "bytes": 2384
+      "sha256": "47618a0fa96906f6886dbbe063f3289c5cb1f4eedc9c5d432f4121c7d08f5ec6",
+      "bytes": 2460
     },
     {
       "path": ".gitignore",
