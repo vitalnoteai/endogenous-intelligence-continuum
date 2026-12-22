@@ -17,9 +17,11 @@ import re
 from .knowledge import leads
 from .questions import BY_ID
 from .reader import named
+from .models import challenges, doubted
 from .shared import DIRECT, PERMANENT, STATED
 from .situation import released
 from .store import UNSURE
+from .terms import leanings, terms
 from .words import TOKEN, common, content, base, meaning, near
 
 STEPS = ("The result arrives", "It is understood", "It is applied", "The surroundings respond", "It meets what it depends on", "Something goes wrong",
@@ -104,7 +106,8 @@ MAYBE = 0.4                       # that a thing to make is a text, picture or i
 STILL = .15                       # how much a need of working results counts for one that is only read
 USE = dict(answer=dict(know=.6, act=.2, decide=.2), explain=dict(know=.6, give=.2, act=.2), decide=dict(decide=.8, act=.2), predict=dict(decide=.6, act=.2, know=.2),
            discover=dict(know=.5, publish=.2, build=.2, decide=.1), learn=dict(act=.7, give=.3), agree=dict(act=.7, decide=.3),
-           run=dict(act=1.0), fix=dict(act=1.0), improve=dict(act=.8, build=.2))      # what a result of each sort is usually used for
+           run=dict(act=1.0), fix=dict(act=1.0), improve=dict(act=.8, build=.2),
+           invent=dict(act=.4, build=.4, publish=.2))      # what a result of each sort is usually used for
 EVENT = .12                       # that any one event will happen in use, before anything points to it
 CROWD = 0.6                       # how much dearer each part gets with every part already in: a receiver has only so much attention
 NAMED = 1.5                       # how much more an event counts that the user names: people name what has already cost them something
@@ -115,7 +118,7 @@ ASK = dict(level="level", use="use", operator="operator", worst="worst", proof="
 def suits(picture, serious=0.0):
     """How far the user's habits of work belong to this request, 0 to 1: it lies in their field, or a mistake would cost.
     A physician who wants proof repeated by others does not want that for a dinner idea."""
-    known, words = [picture.value(k) for k in ("role", "duties", "workplace", "expert", "know")], content(picture.case.words)
+    known, words = [picture.value(k) for k in ("role", "duties", "workplace", "expert", "know", "asker", "field")], content(picture.case.words)
     fields = [f for k in known if k for f in (k if isinstance(k, list) else [k]) if isinstance(f, str)]
     if not fields:
         return 1.0                                          # nothing says where the habit belongs, so it holds
@@ -128,7 +131,7 @@ def belongs(words, field):
     return max((near(meaning(words), meaning(field)) - .1) / .3, (sum(x for x, _ in top) / max(1, len(top)) - 1) / .8)
 
 
-def _spread(id, picture, raised, fit=1.0):
+def _spread(id, picture, raised, fit=1.0, experience=None, doubt=1.0):
     """How likely each value of a setting is, given what is known: a value -> chance table."""
     if id.startswith("event:"):
         name, e = id[6:], picture.best("events")
@@ -139,7 +142,7 @@ def _spread(id, picture, raised, fit=1.0):
             if e and _any(e.value, name):
                 yes = max(yes, e.confidence, .9 if e.how == STATED else 0)
         return {True: yes, False: 1 - yes}
-    usual = dict(USUAL[id])
+    usual = dict(experience.start(id, USUAL[id]) if experience else USUAL[id])
     wanted = picture.best("outcome")
     if id == "use" and wanted and isinstance(wanted.value, str) and wanted.value in USE:
         usual = {k: .3 * x + .7 * USE[wanted.value].get(k, 0) for k, x in usual.items()}
@@ -149,7 +152,7 @@ def _spread(id, picture, raised, fit=1.0):
     e = picture.best(id) or (picture.best("fits") if id == "tools" else None)
     if e is None or e.value == UNSURE:
         return usual
-    v, sure = e.value, e.confidence * (fit if id in HABITS and e.how == PERMANENT else 1.0)
+    v, sure = e.value, doubt * e.confidence * (fit if id in HABITS and e.how == PERMANENT else 1.0)
     if id == "receiver":
         v = "me" if isinstance(v, str) and v.lower() in ("me", "myself", "us") else "other"
     elif id == "language":
@@ -166,9 +169,16 @@ class Rehearsal:
         """raised: what the dimensions of reality make more likely. experience: what earlier outcomes showed."""
         self.picture, self.raised, self.experience = picture, raised or {}, experience
         self.needs = [*NEEDS, *(experience.needs(picture) if experience else ())]
-        worst = _spread("worst", picture, self.raised)
+        leant, self.weights = leanings(picture)
+        leant["events"] = {k: 2 * x for k, x in leant.get("events", {}).items()}      # the user said where it is used, so this is no mere hint
+        self.raised = {k: {**self.raised.get(k, {}), **{v: max(x, self.raised.get(k, {}).get(v, 0)) for v, x in leant.get(k, {}).items()}} for k in {*self.raised, *leant}}
+        self.challenges = challenges(picture, self.raised)
+        doubt = doubted(self.challenges)
+        self.crowd = experience.crowd(CROWD) if experience else CROWD
+        self.crowd *= self.weights.get("crowd", 1.0)
+        worst = _spread("worst", picture, self.raised, 1.0, experience, doubt.get("worst", 1.0))
         self.fit = suits(picture, max(0.0, sum(worst[k] - USUAL["worst"][k] for k in ("loss", "injury", "many"))))
-        self.chances = {s: _spread(s, picture, self.raised, self.fit) for n in self.needs for s in n.on}
+        self.chances = {s: _spread(s, picture, self.raised, self.fit, experience, doubt.get(s, 1.0)) for n in self.needs for s in n.on}
         wanted = picture.best("outcome")
         form = picture.best("form")
         read = wanted.confidence if wanted and isinstance(wanted.value, str) and wanted.value in READ else \
@@ -194,6 +204,7 @@ class Rehearsal:
         named = self.picture.best("events") if need.on and need.on[0].startswith("event:") else None
         if named and named.how in (DIRECT, STATED) and _any(named.value, need.id):
             total = min(.95, total * NAMED)
+        total *= self.weights.get(need.id, 1.0)
         return min(1.0, total * (self.experience.factor(need.id) if self.experience else 1))
 
     def ranked(self):
@@ -208,9 +219,13 @@ class Rehearsal:
         more the next one has to be worth."""
         kept = []
         for left, c, n in self.ranked():
-            if c > self._price(n) * (1 + (0 if self._asked(n) else CROWD * len(kept))):
+            if c > self._price(n) * (1 + (0 if self._asked(n) else self.crowd * len(kept))):
                 kept.append((c, n))
         return [self._told(c, n) for c, n in kept]
+
+    def terms(self):
+        """What the user's answers demand of the result, beside the parts it needs in use."""
+        return terms(self.picture, self.fit)
 
     def considered(self):
         """The needs that would be worth it alone, and are left out because the others matter more."""
@@ -233,6 +248,13 @@ class Rehearsal:
             if e and e.value != UNSURE and e.id in BY_ID and (not s.startswith("event:") or _any(e.value, s[6:])):
                 out.append(f"{BY_ID[e.id].short}: {self.picture.words(e)}")
         return "; ".join(out) or GUESS
+
+    def guess(self, setting):
+        """What EIC works with while a setting is open: (value, chance)."""
+        if setting not in self.chances:
+            return None, None
+        value = max(self.chances[setting], key=self.chances[setting].get)
+        return value, round(self.chances[setting][value], 2)
 
     def harm(self):
         """What a mistake is expected to cost beyond the usual, 0 to 1."""
@@ -312,6 +334,11 @@ def review(rehearsal, draft):
     why = picture.value("why")
     if isinstance(why, str):
         lines.append(dict(kind="why", text=why, met=covers(draft, why)))
+    for t in rehearsal.terms():
+        near_it = covers(draft, t["line"]) if t["line"] else None
+        met = (1 - near_it if t["avoid"] else near_it) if t["line"] else float(bool(re.search(t["sign"], draft, re.I | re.M))) if t["sign"] else None
+        if met is not None:                                  # a tone or a size of letters cannot be read off the words
+            lines.append(dict(kind=t["setting"], text=t["part"], met=round(met, 2)))
     ran = rehearsal.run(has)
     back = [dict(step=p["step"], do=p["part"], because=p["risk"]) for p in rehearsal.parts() if p["id"] not in has]
     back += [dict(step=8, do="Speak to: " + x["text"], because="Nothing in the draft is close to it") for x in lines if x["met"] < .35]

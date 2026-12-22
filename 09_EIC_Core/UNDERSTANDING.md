@@ -96,6 +96,27 @@ What the second test found wrong, and what was changed after it. None of it has 
   worth more (`CROWD`). What the user asked for directly is never crowded out, and what was left out is shown.
 - **Most facts are missed.** Not solved. The learned reader is being made in the hypertraining work.
 
+## What the settings do
+
+There are 83 settings. Each one now does one of these things, and none is only kept (`tests/test_settings_work.py`):
+
+- **It moves the rehearsal.** A place far from help makes a lost connection likely. A mistake that cannot be undone makes a
+  second look worth more. (`terms.py`, `LEAN`)
+- **It asks something of the result**: a cost limit, a law, a tone. EIC lists it, hands it on and checks a draft for it. The
+  check looks for signs and close words. It cannot judge the content, and says nothing about a tone. (`terms.py`, `DEMAND`)
+- **It steers how EIC works or asks**, as before. The three about acting outside wait for a live system.
+
+EIC does not write the result for a request in free words. For those requests a setting therefore changes what is asked of the
+result and not a finished result.
+
+**What nobody said** is shown as a guess with its chance, and one press sets it.
+**The three models speak against each other** (`models.py`): what is known about you, about reality, and about the use. A guess
+that is challenged is held less firmly, which can make it worth a question. Your own word stands.
+**Another route** is named when the reason you give is trouble. EIC does not know that it is better.
+**Who does what to whom** is read from the order of the words (`clauses.py`).
+**The stages** get the picture through `mind.desk(id)` (`connect.py`): 03 what is missing, 04 possible classes with their odds,
+05 what is and what should be, 06 what an ability is for, 10 what the result has to be like. Their owners have to use it.
+
 ## Learning language from events
 
 A lesson is an utterance and several events it could be about. EIC says how likely each one is, is told which it was, and
@@ -153,14 +174,16 @@ None of these was learned. Each is a starting value that experience moves, or a 
 | What usually goes with an outcome | `situation.py`, `OFTEN` | A start where the words are silent | what the user confirmed for that outcome |
 | How strong a sign must be | `situation.py`, `HARMFUL`, `COSTLY`, `LEAST` | Below it EIC says nothing | not yet |
 | How a permanent setting weighs on one request | `application.py`, `HABITS`, `NAMED` | A habit should count for less where it does not fit | failures and "not needed" |
-| How much dearer each further part gets | `application.py`, `CROWD` | Attention is limited. Set on 24 requests by the engineer | not yet |
+| How much dearer each further part gets | `application.py`, `CROWD` | Attention is limited. Set on 24 requests by the engineer | "not needed", and parts that turned out missing |
 | When this request's words count before a setting | `shared.py`, `CLEAR` | A weak hint should not undo what the user set | not yet |
 | What hangs on the receiver and on the outcome | `experience.py`, `HANGS` | What was true for one person need not be for another | not yet |
+| What each answer asks of a result, and how far it moves the rehearsal | `terms.py`, `LEAN`, `DEMAND`, `SPEAK` | An answer has to mean something before anything was learned | the weight of the parts it moves |
+| What cannot both hold in use | `models.py`, `APART`, `DOUBT` | Six pairs such as "it has to be tested" and "it is due tomorrow" | not yet |
 | A believed cause counts a fifth of a seen one | `experience.py` | People see what happens better than why | not yet |
 | Word meanings from the WordNet 3.0 dictionary | `words.*.gz` | A start for likeness of words | not at all; to be replaced by what is learned from events |
 | 29 dimensions, from Cody's table, with their words | `dimensions.json` | A start for what may matter | kept, removed, added by the user, by a stage or by EIC |
 | 24 needs, their costs and prices | `application.py`, `NEEDS` | Something has to be at stake to weigh | failures, "not needed", and needs EIC adds |
-| Starting chances | `application.py`, `USUAL`, `EVENT`, `MAYBE` | What to assume when nothing is known | what is known about the request |
+| Starting chances | `application.py`, `USUAL`, `EVENT`, `MAYBE` | What to assume when nothing is known | `USUAL`: what this user confirms, each counting against six supplied cases |
 | When a question is worth it | `mind.py`, `MATTERS`, `TROUBLE`, `STAKES`, `MOST_ASKED` | The user's time has a price | the user's setting |
 | Permissions and the objective belong to the user | `shared.py` | Cody's rule | never |
 

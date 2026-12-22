@@ -11,10 +11,11 @@ which lists the words that may come up:
 
 Everything here is offered as assumed, with its chance, unless the words say it outright. The user sees it and can change it.
 """
+from datetime import date, timedelta
 import re
 
 from .knowledge import is_a, kinds, toward
-from .reader import DAYS, EVENTS, IMPLIED, NUMBERS, STATED, VERBS, Found, Grammar, PAIR, POLITE, person, sentences, turned, verb, wished
+from .reader import DAYS, EVENTS, IMPLIED, MONTH, NUMBERS, STATED, VERBS, Found, Grammar, PAIR, POLITE, day, person, sentences, turned, verb, wished
 from .words import SMALL, base, content, share
 
 # option -> dictionary entries that stand for it. The first tuple holds nouns, the second verbs.
@@ -61,7 +62,7 @@ MONEY = re.compile(r"\bcan(?:'t|not) afford to\b|\bkill(?:s|ed)? (?:everything|a
 
 # What a message lets go of: "no sources needed", "skip the references", "it doesn't have to be exact".
 RELEASE = re.compile(r"\b(?:(?:no|without)(?: need (?:for|of|to))?(?: any)?|(?:skip|drop|omit|leave out|forget(?: about)?|never mind|spare me|don't bother (?:with|about|to)|do not bother (?:with|about|to)|don't worry about|enough of)(?: all)?(?: the| any| your| my)?"
-                     r"|(?:nothing|nobody|no one|don't|doesn't|do not|does not|won't|needn't|need not|not)(?: really)? (?:needs?|have|has|requires?|wants?|be)?(?: to(?: be)?)?(?: any| the| a)?) ((?:[a-z-]+ ?){1,4})", re.I)
+                     r"|(?:nothing|nobody|no one|don't|doesn't|do not|does not|won't|needn't|need not|not)(?: really)? (?:needs?|have|has|requires?|wants?)(?: to(?: be)?)?(?: any| the| a)?) ((?:[a-z-]+ ?){1,4})", re.I)
 EASED = re.compile(r"\b(?:don't|doesn't|do not|does not|needn't|need not|no)\s+(?:\w+\s+)?(?:need|have to|require|necessary|needed|required)\b|\b(?:nobody|no one) will\b|\bnot? (?:\w+ ){1,3}(?:needed|necessary|required)\b", re.I)
 UNLIKE = re.compile(r"\b(?:this time|for once|just this once|not as usual|unlike (?:usual|normal|my)|instead of (?:my|the|our) usual|for a change|as an exception|normally|usually|this one(?:'s| is))\b", re.I)
 OTHERS = re.compile(r"(?:^|(?<=[.!?;] ))(?:[^,.;!?]*\b(?:normally|usually|as a rule|most of the time)\b[^,.;!?]*)(?:,? but\b|[,.;]) *", re.I)      # what the clause says is about other requests
@@ -212,6 +213,10 @@ class Situation(Grammar):
         if unknown or unable:
             self.add("level", "new", STATED, "a lack of knowledge in the words", (unknown or unable)[0], .85)
             return
+        able = re.search(r"\b(?:already|do) (?:know|understand)s?\b|\b(?:is|are|am) (?:used to|familiar with)\b", message, re.I)
+        if able:
+            self.add("level", "some", IMPLIED, "knowledge in the words", able[0], .7)
+            return
         who = people.receiver()
         spoken = [who] if who else [dict(word=w, phrase=w, age=None) for w in re.findall(r"\bfor an? ([a-z]+)", message)]
         for p in spoken:
@@ -350,6 +355,50 @@ class Situation(Grammar):
         elif plain or loss >= COSTLY:
             self.add("worst", "loss", STATED if plain else IMPLIED, "what people connect with it: loss", plain[0] if plain else "Words people connect with losing something", .75 if plain else min(.7, .25 + .2 * loss))
         # Finding no such word is no sign that nothing can go wrong: "which mushrooms can we eat" has none. It stays open.
+
+
+AGAINST = re.compile(r"^(?:(?:no|nope|not quite|sorry|oh|oops|wait|hold on|actually|rather|instead|on second thought|scratch that|correction|good|thanks|well|hm+|i meant|i mean|make (?:it|that)|better)\b[,.:!]* *)+", re.I)
+WEEKDAY = re.compile(rf"\b(next |this |coming )?({'|'.join(DAYS)})\b", re.I)
+DATED = re.compile(rf"\b(?:today|tonight|tomorrow|\d{{4}}-\d\d-\d\d|(?:{MONTH})\.? \d{{1,2}}(?:st|nd|rd|th)?(?:,? \d{{4}})?|\d{{1,2}}(?:st|nd|rd|th)? (?:of )?(?:{MONTH})(?: \d{{4}})?|(?:next |this |coming )?(?:{'|'.join(DAYS)}))\b", re.I)
+GOES = re.compile(r"\b(?:for|to|audience|reader|readers|receiver|it's|it is)\b(?: is| are| will be)?(?: now)?(?: for| to)? +(?:(?:the|a|an|my|our|his|her|their|all|some|new|young|other) +)*$", re.I)
+
+
+def follows(message):
+    """Whether a message goes on about the request before it: it takes something back, or lets go of something."""
+    return bool(AGAINST.match(message) and AGAINST.match(message)[0].strip(" ,.:!")) or bool(re.match(RELEASE, message) and len(message.split()) <= 14)
+
+
+def amended(message, held, today):
+    """What a later message changes, though it is seldom a whole sentence: "sorry, I meant Friday", "no, for the teachers".
+    Each thing it names goes to the setting for things of that kind. held: setting -> value, as it stands."""
+    rest = AGAINST.sub("", message.strip())
+    bare, reader = len(rest.split()) <= 5, Situation()
+    reader.out, reader.found, reader.words = [], {}, content(rest)
+    old = held.get("deadline")
+    old = date.fromisoformat(old) if isinstance(old, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", old) else None
+    dates = [m for m in DATED.finditer(rest) if not re.search(r"\b(?:not|from|instead of|than)(?: on| by)? $", rest[:m.start()], re.I)]
+    if dates and (old or bare):
+        m = dates[-1]
+        new = day(m[0], today)
+        if new and old and WEEKDAY.fullmatch(m[0]):            # "moved to Wednesday" is the Wednesday next to the old date
+            new = min((new + timedelta(7 * k) for k in range(60)), key=lambda d: abs((d - old).days))
+        if new:
+            reader.add("deadline", new.isoformat(), STATED, "a new time in a correction", m[0], .85)
+    for m in re.finditer(r"[a-z]+(?:-[a-z]+)*(?!['’a-z])", rest):
+        lead = rest[:m.start()]
+        if someone(m[0]) >= .6 and (GOES.search(lead) or bare and re.fullmatch(r"(?:(?:the|a|an|my|our|his|her|their|all) )?", lead, re.I)):
+            own = re.search(r"((?:the|my|our|a|an|his|her|their|all) (?:[\w-]+ )?)$", lead, re.I)
+            reader.add("receiver", (own[1] if own else "") + m[0], STATED, "a new receiver in a correction", rest, .85)
+            break
+    tongue = next((m[0] for m in re.finditer(r"\b[A-Z][a-z]+\b", rest) if is_a(m[0], ("natural_language", "tongue")) >= .3), None)
+    if tongue and (bare or "language" in held or re.search(rf"\b(?:in|into) {tongue}", rest)):
+        reader.add("language", tongue, STATED, "a new language in a correction", tongue, .85)
+    reader._proof(rest)
+    people = People(rest, [rest], ["inform"])
+    if "receiver" not in reader.found and isinstance(held.get("receiver"), str):
+        reader.found["receiver"] = Found("receiver", held["receiver"], IMPLIED, "", "")
+    reader._level(people, rest)
+    return reader.out
 
 
 def told(note):
