@@ -90,6 +90,10 @@ wrote before seeing any result (`PLAIN` in `tests/test_hypertraining.py`). That 
 mind is rarer than in life. Messages that change two statements at once are left out. Half of the test messages are changes,
 far more than in life, so its share of right answers does not carry over to ordinary talk.
 
+**Added after the folder was built and before anything was run on it:** 1,000 messages, 500 changes. Services with few changes
+(calendar, media, movies, weather) count together as one, so that a service with one change does not weigh as much as one with a hundred.
+Fingerprints: items `569656a3a103c5623d98ef2b29cd868f55f29834539da7be6014f360274b2137`, answers `b449f0a784973f4aa4db6d00e1482009668498bfc99b61002d604043f128fbf3`.
+
 # Fourth test: words tied to what was observed. Declared before the rooms set aside were opened
 
 **Question.** From ALFRED: a person's sentence and the steps of a task as codes (`grounded.py`). Which step is it about?
