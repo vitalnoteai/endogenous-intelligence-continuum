@@ -134,3 +134,22 @@ the value of a day ago.
 whole weeks drawn anew, above zero, and nowhere above it with the range below zero.
 
 **Known limits.** Least squares, windows and the ways of changing them were supplied. A pattern that foretells is not a cause.
+
+## Result of the fifth test, and why it failed (written after it)
+
+It did not count: `built` was below `by lot` in 5 of 8, where 7 were asked for. On road traffic EIC found nothing at all. The cause was a fault of
+the program. A year of that record is missing. The missing hours had been filled with the last known value, and EIC was then
+judged on those made-up hours, on which "it stays as it is" is never wrong. Now a value that was not measured is no evidence. On the same
+four worlds, which are no longer unseen, `built` is then below the engineer's windows in all 8 cases and below `by lot` in 7
+(`practice/hypertraining/foresight_again.json`). That is a repair, not a result.
+
+# Sixth test: the same question on four other worlds. Declared before any of them was downloaded
+
+Power use of the city of Tetouan (UCI 849), appliances of a house (UCI 374), both CC BY 4.0 as listed, to be confirmed. Water level at The Battery, New
+York (NOAA station 8518750, hourly heights, 2021 to 2023), and the flow of the Potomac (USGS station 01646500, 2021 to 2023),
+both works of the United States government. The tide is there because days and weeks do not rule it: what an engineer knows
+of people's habits is of little use, and EIC has to find another rhythm. The first quantity named is foretold: zone 1 for Tetouan.
+
+Same program as in the last repeat, same comparisons, same rules: below `by lot` in at least 7 of 8, below "as it is" and "a day ago" in all 8. Better than
+the engineer only if below `by hand` in at least 6 of 8 with the range above zero, and nowhere above it with the range below
+zero. The reader of the files may be corrected if a file has another form than expected; the program may not.

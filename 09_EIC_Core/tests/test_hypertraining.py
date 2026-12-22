@@ -160,6 +160,14 @@ class Foresight(unittest.TestCase):
         w = foresight.World([[1.0], [float("nan")], [5.0]], 0, 1)
         self.assertEqual(list(w.raw), [1, 1, 5])
 
+    def test_what_was_not_measured_is_no_evidence(self):
+        x = self.world(4000)
+        x[1200:2300, 0] = np.nan                                    # nothing was measured for a long time
+        w = foresight.World(x, 0, 5)
+        best, score, _ = foresight.search(w, 3000, 150)
+        self.assertLess(score, .3)
+        self.assertEqual(foresight.study(x, 0, 5, 1500, (1,), 20)[1]["test"], 4000 - 2300)
+
 
 TRIP = [("Hello, what can I do?", "I need a table at an Italian place"), ("For what time?", "7 pm please"), ("How many people?", "There are 4 of us")]
 PLAIN = [("I will book it.", "Actually make it 8 pm", 1), ("They have no table at 7 pm.", "How about 8 pm then?", 1), ("So a table for 4?", "No, for 5 people", 2),

@@ -2,7 +2,8 @@
 
 The rules in `foundation/laws.py` hold for worlds where the same thing always follows: one wrong forecast ends a rule. A
 measured world is not like that. Here EIC says each value before it is shown, with how far off it expects to be, and
-decides from its own errors what to look at.
+decides from its own errors what to look at. A value that was not measured is filled in to look back on, but it is no evidence:
+nothing is learned from it and no forecast is judged by it.
 
 What it may look at is any window of the past of any quantity: how long ago it ends, how long it is, and whether its
 level counts or how much it went up. It is not told of days, weeks or seasons. If the world has a rhythm, EIC has to find it.
@@ -28,6 +29,7 @@ class World:
 
     def __init__(self, table, aim, ahead):
         x = np.array(table, float)
+        self.known = ~np.isnan(x[:, aim])
         for c in x.T:                                          # a gap is filled with the last value that was known then
             seen = np.where(np.isnan(c), 0, np.arange(len(c)))
             c[:] = c[np.maximum.accumulate(seen)]
@@ -58,14 +60,16 @@ def fit(a, y, weigh=None):
 def tried(world, windows, until, parts=3):
     """Mean error on three later stretches, each foretold from what came before it, as a share of the error of "it stays as it is"."""
     steps = np.arange(world.start, until)
+    steps = steps[world.known[steps]]
     a, y = world.table(windows, steps), world.raw[steps]
     cuts = np.linspace(len(steps) // 2, len(steps), parts + 1).astype(int)
-    shares, left = [], np.zeros(len(steps))
+    shares, left, all_left = [], np.zeros(len(steps)), np.zeros(until)
     for lo, hi in zip(cuts, cuts[1:]):
         w = fit(a[:lo], y[:lo])
         left[lo:hi] = y[lo:hi] - a[lo:hi] @ w
         shares.append(np.mean(left[lo:hi] ** 2) / np.mean((y[lo:hi] - a[lo:hi, 1]) ** 2))
-    return float(np.mean(shares)), left[cuts[0]:]
+    all_left[steps[cuts[0]:]] = left[cuts[0]:]                 # in the order of time, nothing where nothing was measured
+    return float(np.mean(shares)), all_left[steps[cuts[0]]:]
 
 
 def echo(left, rng, ahead):
@@ -127,9 +131,10 @@ def follow(world, windows, first, last, every=168, memory=24 * 365, keep_learnin
     for lo in range(first, last, every):
         k = lo - world.start - world.ahead + 1                 # what is known when the first of these steps has to be foretold
         if w is None or keep_learning:
-            age = np.arange(k)[::-1]
-            w = fit(a[:k], y[:k], .5 ** (age / memory))
-            off = np.sqrt(np.average((y[:k] - a[:k] @ w) ** 2, weights=.5 ** (age / memory)))
+            m = np.flatnonzero(world.known[world.start:world.start + k])
+            weigh = .5 ** ((k - 1 - m) / memory)
+            w = fit(a[m], y[m], weigh)
+            off = np.sqrt(np.average((y[m] - a[m] @ w) ** 2, weights=weigh))
         hi = min(last, lo + every)
         said[lo - first:hi - first], width[lo - first:hi - first] = a[lo - world.start:hi - world.start] @ w, off
     return said, width
@@ -154,9 +159,10 @@ def study(table, aim, ahead, half=None, seeds=(1, 2, 3), attempts=400):
     said["built, not learning on"] = follow(world, best["built"][0], half, n, keep_learning=False)
     said["as it is"] = world.raw[steps - ahead], None
     said["a day ago"] = world.raw[steps - 24], None
-    off = {k: (real - s) ** 2 for k, (s, _) in said.items()}
-    inside = np.mean(np.abs(real - said["built"][0]) <= 1.96 * said["built"][1])
-    return off, dict(ahead=ahead, practice=half, test=n - half, windows=[list(w) for w in best["built"][0]], on_practice={k: round(b[1], 4) for k, b in best.items()},
+    known = world.known[half:]
+    off = {k: np.where(known, (real - s) ** 2, 0) for k, (s, _) in said.items()}
+    inside = np.mean((np.abs(real - said["built"][0]) <= 1.96 * said["built"][1])[known])
+    return off, dict(ahead=ahead, practice=half, test=int(known.sum()), windows=[list(w) for w in best["built"][0]], on_practice={k: round(b[1], 4) for k, b in best.items()},
                      share_of_error={k: round(float(v.mean() / off["as it is"].mean()), 4) for k, v in off.items()}, within_its_95_percent=round(float(inside), 4))
 
 
