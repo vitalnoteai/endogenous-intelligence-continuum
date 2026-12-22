@@ -13,6 +13,8 @@ BULLET = re.compile(r"\s*(?:[-*\u2022]|\(?\d{1,2}[.)]|#+)\s+")
 ZONE = r"(?:UTC|GMT|Z|[A-Z][A-Za-z_]+/[A-Z][A-Za-z_/]+|[A-Z]{2,5}\b|\(|[+-]\d)"
 END = re.compile(rf"(?:(?<=[ap]\.m)\.(?=\s+(?!{ZONE})[A-Z])|(?<![ap]\.m)(?<!\be\.g)(?<!\bi\.e)(?<!\b[A-Z])[.!?;])(?=\s|$)")
 
+QUOTE = re.compile(r'(?<!\d)"|[\u201c\u201d]')              # a mark right after a figure stands for inches
+
 
 def typed(words):
     """The sentences of a typed request. Every one says at which character it starts."""
@@ -22,7 +24,7 @@ def typed(words):
         start = words.index(p.text[:1], at) if p.text else at
         whole = re.compile(r"\s+".join(map(re.escape, p.text.split()))).search(words, at)
         start, at = (whole.start(), whole.end()) if whole else (start, start)
-        found.append(Passage("request", words[start:at], p.parts, start))
+        found.append(Passage("request", words[start:at], p.parts, start, quoted=p.quoted))
     return found
 
 
@@ -49,7 +51,7 @@ def _prose(source, lines):
         if x["text"].strip():
             now.append((x, mark.end() if mark else 0))
         before = x["text"]
-    out = []
+    out, quoted = [], False
     for chunk in chunks + [now]:
         text, parts = "", []
         for x, skip in chunk:
@@ -61,12 +63,14 @@ def _prose(source, lines):
             text += x["text"][skip:]
         cuts = [0, *(m.end() for m in END.finditer(text)), len(text)]
         for a, b in zip(cuts, cuts[1:]):
-            piece = text[a:b]
+            piece, inside_quote = text[a:b], quoted
+            for mark in QUOTE.findall(piece):
+                quoted = mark == "\u201c" or mark == '"' and not quoted
             a += len(piece) - len(piece.lstrip())
             b = a + len(piece.strip())
             if b > a and re.search(r"\w", text[a:b]):
                 inside = [Part(max(p.start, a) - a, min(p.end, b) - a, p.at, p.sure, p.others, p.note) for p in parts if p.start < b and p.end > a]
-                out.append(Passage(source, text[a:b], tuple(inside)))
+                out.append(Passage(source, text[a:b], tuple(inside), quoted=inside_quote))
     return out
 
 

@@ -161,6 +161,8 @@ def entry(store, params):
 
 def describing(text, passage):
     """Statements that name things: how many there are, what each keeps, what each has."""
+    if asks(text):
+        return None
     t = _plain(text)
     m = re.fullmatch(r"(?:there (?:are|is)|we have) (.+)", t, re.I)
     if m:
@@ -229,8 +231,15 @@ def _plain(text):
     return t
 
 
+def asks(text):
+    """Whether it only asks. "Could you make a list?" is a request, "you may send it?" is not a permission."""
+    return text.rstrip().endswith("?") and not re.match(r"\s*(?:please|could you|can you|would you|will you)\b", text, re.I)
+
+
 def read(text, passage, known):
     """[Statement] for one sentence. Raises Unread, with the reason, when it fits no pattern."""
+    if asks(text):
+        raise Unread("it is a question, so it does not say that anything is so or allowed")
     found = describing(text, passage)
     if found:
         return found
@@ -258,7 +267,7 @@ def read(text, passage, known):
             continue
         if got:
             return [Statement(f, a, passage, text, strength) for f, a in got]
-    got = _asked(t)
+    got = _asked(t, known)
     if got:
         return [Statement(f, a, passage, text, strength) for f, a in got]
     if strength == "preferred":
@@ -280,17 +289,25 @@ def _begins(t, known):
         if full and any(det not in ("every", "each", "") for det, _ in got[1]):
             raise Unread("only some start that way, and a start is the same for all")
         return [("begin", dict(store=got[0], start="all" if full else "empty"))]
-    n = re.fullmatch(rf"the ({NP})(?: of (?:each|every|the|a|an) {NP})? is ({N})", m[1], re.I)
-    if n and (s := known.find(n[1])):
-        return [("begin", dict(store=s, start=number(n[2])))]
+    n = re.fullmatch(rf"the ({NP})(?: of (?:each|every|the|a|an) ({NP}))? is ({N})", m[1], re.I)
+    if n and (s := known.find(n[1])) and _whose(known, s, n[2]):
+        return [("begin", dict(store=s, start=number(n[3])))]
     raise Unread("how it starts is not said in a way that can be read")
 
 
 def _sees(t, known):
-    m = re.fullmatch(rf"(nobody|no one) (?:sees|knows|can see|can tell) the ({NP})(?: of .+)?", t, re.I) or \
-        re.fullmatch(rf"({EACH}) {NP} (?:sees|knows|can see) its (?:own )?({NP})", t, re.I)
-    if m and (s := known.find(m[2])):
+    m = re.fullmatch(rf"(nobody|no one) (?:sees|knows|can see|can tell) the ({NP})(?: of {ONE} (?P<of>{NP}))?", t, re.I) or \
+        re.fullmatch(rf"({EACH}) (?P<of>{NP}) (?:sees|knows|can see) its (?:own )?({NP})", t, re.I)
+    if not m:
+        return None
+    what = m[2] if m[1].lower().startswith("no") else m[3]
+    if (s := known.find(what)) and _whose(known, s, m["of"]):
         return [("sees", dict(store=s, held="nobody" if m[1].lower().startswith("no") else 0))]
+
+
+def _whose(known, store, noun):
+    """Whether the record is kept for that thing. Nothing named leaves it to the record."""
+    return noun is None or known.kind(noun) == known.stores[store]["index"][0]
 
 
 def fill(scope, store, obj, subject, strict=False):
@@ -681,7 +698,8 @@ def when(text):
     m = WHEN.search(" " + text)
     if not m:
         return text, None
-    return (" " + text)[:m.start()].strip(), dict(clock=_clock(m["c1"] or m["c2"]), day=(m["d1"] or m["d2"] or "").lower() or None, zone=m["z1"] or m["z2"])
+    clock = _clock(m["c1"] or m["c2"]) or ("00:00" if re.match(r",? before ", m[0], re.I) else None)       # before a day is before it begins
+    return (" " + text)[:m.start()].strip(), dict(clock=clock, day=(m["d1"] or m["d2"] or "").lower() or None, zone=m["z1"] or m["z2"])
 
 
 def _clock(said):
@@ -705,7 +723,7 @@ def _thing(text):
     return re.sub(r"^(?:a|an|the|me|us|some) ", "", text.strip().lower())
 
 
-def _asked(t):
+def _asked(t, known):
     """The parts of the goal: outputs, deadline, reader, cost of a mistake, and what may or may not be done."""
     if re.fullmatch(r"(?:hello|hi|dear .{1,40}|thanks.{0,40}|thank you.{0,40}|(?:kind |best )?regards.{0,40})", t, re.I):
         return [("courtesy", {})]
@@ -717,6 +735,10 @@ def _asked(t):
             if left or not due:
                 raise Unread("the deadline cannot be read")
             return [("deadline", due)]
+        if label == "deliverable":
+            return [("deliverable", _output(v, known) | dict(reader=None, says=_thing(v)))]
+        if label == "outcome":
+            _turns(v)
         return [({"loss": "loss", "if wrong": "loss"}.get(label, label), dict(says=_thing(v)))]
     m = re.fullmatch(r"(?:the deadline is|(?:i|we) need (?:it|this)) (.+)", t, re.I)
     if m:
@@ -733,17 +755,18 @@ def _asked(t):
         return [("forbid", dict(does=stem(m[1]), what=_thing(m[2] or "it"), says=f"{m[1]} {m[2] or ''}".strip().lower()))]
     m = re.fullmatch(r"you (?:may|can|are allowed to|have my permission to) (?!only |not |never |also |just )(\w+)(?: (.+?))?(?: to (.+))?", t, re.I)
     if m:
-        return [("allow", dict(does=stem(m[1]), what=_thing(m[2] or "it"), to=_thing(m[3]) if m[3] else None, says=t.lower()))]
+        return [("allow", dict(does=stem(m[1]), what=_thing(m[2] or "it"), to=_thing(m[3]) if m[3] else None, says=_free(t).lower()))]
     body, due = when(re.sub(r"^(?:please|could you|can you|would you)(?: please)? ", "", t, flags=re.I))
     extra = [("deadline", due)] if due else []
     m = re.fullmatch(rf"({SENDS}) (?!me |us )(.+?) to (?!me$|us$)(.+)", body, re.I)
     if m:
-        return [("allow", dict(does=stem(m[1]), what=_thing(m[2]), to=_thing(m[3]), says=body.lower())), *extra]
+        return [("allow", dict(does=stem(m[1]), what=_thing(m[2]), to=_thing(m[3]), says=_free(body).lower())), *extra]
     m = re.fullmatch(r"(?:i|we) (?:want|need|would like) (?!to |you )(.+)", body, re.I)
     if m:
-        return [("deliverable", _output(m[1])), *extra]
+        return [("deliverable", _output(m[1], known)), *extra]
     m = re.fullmatch(r"(?:i|we) (?:want|need|would like) (?:to |you to )(.+)", body, re.I)
     if m:
+        _turns(m[1])
         return [("outcome", dict(says=m[1].lower())), *extra]
     body = re.sub(rf"^use .+? to (?={MAKES} )", "", body, flags=re.I)
     if re.match(rf"{MAKES} ", body, re.I):
@@ -752,11 +775,29 @@ def _asked(t):
             m = re.fullmatch(rf"{MAKES} (?:(me|us) )?(.+)", piece, re.I)
             if not m:
                 return None
-            out.append(("deliverable", _output(m[2])))
+            out.append(("deliverable", _output(m[2], known)))
         return out + extra
     return None
 
 
-def _output(text):
+def _free(text):
+    """A permission as said, or a refusal. A condition cannot be kept here, and dropping it would allow more than was said."""
+    if re.search(r"\b(?:if|unless|when|while|once|until|till|after|before|but|except|excluding|only|provided|providing|as long as|subject to|with my|without|not|never|no|nobody|nothing|none)\b", text, re.I):
+        raise Unread("a permission with a condition or an exception cannot be read. Give it plainly, or not at all")
+    return text
+
+
+def _turns(text):
+    if m := re.search(rf"\b(?:but|unless|except|however)\b|\band (?:do not|never|{SENDS}(?= (?:it|them|this|that)\b))", text, re.I):
+        raise Unread(f'"{m[0]}" begins something else. Say it in a sentence of its own')
+
+
+def _output(text, known):
+    """What is to be made, and for whom. Words that turn it round, or are no thing to make, are not passed off as a thing."""
+    _turns(text)
+    if re.match(r"(?:sure|certain|to|no|not|nothing|none|never|that|nobody)\b", text.strip(), re.I) or re.search(r"\b(?:not|never|nobody|without \w+ing)\b", text, re.I):
+        raise Unread(f'"{text}" does not name something to make')
     m = re.fullmatch(r"(.+?) for (me|us|my .+|our .+|the .+)", text.strip(), re.I)
+    if m and m[2].lower().startswith("the ") and known.kind(_thing(m[2])):          # a plan for the machines is about them, not to them
+        m = None
     return dict(says=_thing(m[1]), reader=None if m[2].lower() in ("me", "us") else _thing(m[2])) if m else dict(says=_thing(text), reader=None)

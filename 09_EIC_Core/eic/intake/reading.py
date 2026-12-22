@@ -73,8 +73,8 @@ def _local(tag):
 
 def _xml(book, name):
     data = book.read(name)
-    if b"<!DOCTYPE" in data or b"<!ENTITY" in data or data[:2] in (b"\xff\xfe", b"\xfe\xff"):
-        raise Refused(f"unsupported: {name} declares its own entities")          # the way small files grow without end
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data or b"\0" in data:          # other codings could hide a declaration
+        raise Refused(f"unsupported: {name} declares its own entities or is not UTF-8")          # the way small files grow without end
     try:
         return ET.fromstring(data)
     except ET.ParseError as e:
@@ -124,6 +124,8 @@ def read_xlsx(data):
     notes, unsupported = [], []
     if any(n.lower().endswith("vbaproject.bin") for n in names):
         notes.append("The workbook holds macros. They were not run or read.")
+    if any(re.match(r"xl/(?:comments|threadedComments)", n) for n in names):
+        notes.append("The workbook holds comments. They were not read.")
     if any(n.startswith("xl/externalLinks/") for n in names):
         notes.append("The workbook points at other files. They were not opened.")
     for n in sorted(names):
@@ -170,6 +172,8 @@ def _cell(c, sheet, shared, dates, hidden):
         words = shared[int(raw)] if kind == "s" and raw else _said(parts["is"]) if kind == "inlineStr" and "is" in parts else raw
     except (ValueError, IndexError):
         raise Refused(f"unsupported: cell {ref[0]} points at text that is not there") from None
+    if len(words) > MOST_TEXT:
+        raise Refused(f"unsupported: cell {ref[0]} holds more than {MOST_TEXT} characters")
     if kind == "b":
         words = {"1": "true", "0": "false"}.get(raw, "")
     if kind == "n" and re.fullmatch(r"-?\d+\.0+", words):
@@ -184,4 +188,4 @@ def _cell(c, sheet, shared, dates, hidden):
         more["formula"] = "=" + (parts["f"].text or "")
         more["note"] = "the value the file last held for a formula, not worked out again" if raw and kind != "e" \
             else "a formula with no saved value: not worked out"
-    return item(words.strip()[:MOST_TEXT], dict(sheet=sheet, row=int(ref[2]), column=column, cell=ref[0]), **more)
+    return item(words.strip(), dict(sheet=sheet, row=int(ref[2]), column=column, cell=ref[0]), **more)

@@ -36,6 +36,7 @@ class Source:
     origin: str = ""                                      # the first source it is a copy of, or itself
     refused: str = None
     version: str = ""                                     # so that an answer about one version is not used for the next
+    notes: list = ()                                      # what the reader left out or did unusually, for the person to see
 
 
 @dataclass
@@ -138,6 +139,8 @@ def _swapped(passage):
 
 def readings(passage, known, spoken=()):
     """[[Statement]], each a different meaning, the likeliest first. The reason comes back when there is none."""
+    if passage.quoted:
+        return [], "it is inside quotation marks, so it is not the person's own word"
     out, why, places = {}, None, known.kinds | set(known.stores)
     for text in _variants(passage, spoken):
         try:
@@ -349,7 +352,7 @@ def _build(taken, settled, known, context):
     described = dict(name="what was asked for", kinds=dict(sorted(kinds.items())), stores=stores,
                      moves=[dict(s.args, name=s.args["name"] if titles[s.args["name"]] == 1 else f"{s.args['name']} {i}") for i, s in enumerate(moves, 1)],
                      limits=[dict(s.args, name=n) for n, s in called(limits)], purposes=[dict(s.args, name=n) for n, s in called(purposes)],
-                     exact=sorted(k for k in kinds if any(v[0].args["exact"] and v[0].args["kind"] == k for v in by["count"])))
+                     exact=sorted(k for k in kinds if any(v[0].args["exact"] and v[0].args["kind"] == k for v in by["count"] if v[1].role != EVIDENCE)))
     idle = {s.args["kind"] for s, source in by["count"] if source.role != EVIDENCE} - set(kinds)
     if idle and kinds:                         # "2 broken looms" is not the same as "2 looms", and must not be passed over
         cannot.append(f"the request counts these, and nothing else in it speaks of them: {', '.join(sorted(idle))}")
@@ -377,7 +380,7 @@ def _facts(by, settled, questions):
             facts[f"count:{s.args['kind']}"].append((s.args["number"], source.name, source.origin, s))
     for s, source in by["record"]:
         facts[f"record:{s.args['name']}"].append(([list(s.args["index"]), s.args["value"]], source.name, source.origin, s))
-        if s.args["held"] is not None:
+        if s.args["held"] is not None and source.role != EVIDENCE:        # who can see it is for the person to say
             facts[f"seen:{s.args['name']}"].append((s.args["held"], source.name, source.origin, s))
         if s.args.get("start") is not None:
             facts[f"start:{s.args['name']}"].append((s.args["start"], source.name, source.origin, s))
@@ -440,7 +443,7 @@ def _stores(by, facts, need, cannot):
             start = facts[f"start:{name}"][0][0]
         elif amount:
             start = need(asked(f"start:{name}", f'What is the {name.replace("_", " ")} at the start? A whole number from 0 to {value[3:]}.', because=[given]))
-            start = int(start) if str(start or 0).isdigit() and int(start or 0) <= int(value[3:]) else cannot.append(f"{name}: {start} is not a start it can have") or 0
+            start = int(start or 0) if str(start or 0).isdigit() and int(start or 0) <= int(value[3:]) else cannot.append(f"{name}: {start} is not a start it can have") or 0
         else:
             said = need(asked(f"start:{name}", f'At the start, is anything recorded under "{name}"?', ["nothing is", *(["everything is"] if value == "bool" else [])], because=[given]))
             start = "all" if said == "everything is" else "empty"
@@ -494,11 +497,11 @@ def _goal(by, limits, purposes, need, sources, context):
     note("outcome", [s for s, _ in by["outcome"]])
     allowed, forbidden = [s for s, _ in by["allow"]], [s for s, _ in by["forbid"]]
     for a in allowed[:]:
-        against = [f for f in forbidden if _act(f) == _act(a)]
+        against = [f for f in forbidden if _against(f, a)]
         if against:                                    # until the person says otherwise, the prohibition holds
-            said = need(asked(f"permission: {a.args['does']} {a.args['what']} to {a.args['to']}", f'"{a.text}" and "{against[0].text}" say opposite things. May it be done?', ["yes", "no"], "permission", [a, against[0]]))
+            said = need(asked(f"permission: {a.args['does']} {a.args['what']} to {a.args['to']}", f'"{a.text}" and "{against[0].text}" may rule each other out. May it be done?', ["yes", "no"], "permission", [a, against[0]]))
             if said == "yes":
-                forbidden = [f for f in forbidden if f not in against]
+                forbidden = [f for f in forbidden if f not in against or _elsewhere_sent(f, a)]
             else:
                 allowed.remove(a)
     note("allowed_effects", allowed)
@@ -528,6 +531,27 @@ def _goal(by, limits, purposes, need, sources, context):
 def _act(s):
     """What sort of act this is. All ways of letting something out count as one, so no other word gets round a prohibition."""
     return "send" if s.args["does"] in {grammar.stem(w) for w in re.findall(r"\w+", grammar.SENDS)} else s.args["does"]
+
+
+KNOWN_ACTS = {grammar.stem(w) for w in re.findall(r"[a-z]+", f"{grammar.SENDS} {grammar.MAKES}")} - {grammar.stem(w) for w in "give show tell explain describe".split()}
+ANYONE = {"anyone", "anybody", "anything", "anywhere", "this", "that", "these", "those"}
+
+
+def _against(forbid, allow):
+    """Whether a prohibition may cover what is allowed. A verb the patterns do not know could mean the same act, so then
+    the things spoken of decide, and the person is asked."""
+    if _act(forbid) == _act(allow):
+        return True
+    if {_act(forbid), _act(allow)} <= KNOWN_ACTS:
+        return False
+    said = _words(forbid.args["what"]) - {grammar.stem(w) for w in ANYONE}
+    return not said or bool(said & _words(f"{allow.args['what']} {allow.args['to'] or ''}"))
+
+
+def _elsewhere_sent(forbid, allow):
+    """A prohibition that names another receiver still stands when this one is allowed."""
+    m = re.search(r"\bto (?:the |a |an )?(.+)$", forbid.args["what"])
+    return bool(m) and m[1] != allow.args["to"]
 
 
 DAYS = "monday tuesday wednesday thursday friday saturday sunday".split()

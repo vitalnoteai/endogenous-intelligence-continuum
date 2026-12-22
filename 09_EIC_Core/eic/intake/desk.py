@@ -55,8 +55,17 @@ def same(words):
     return re.sub(r"\s+", " ", words or "").strip()
 
 
-def content(words, versions):
-    return hashlib.sha256(json.dumps([same(words), sorted(versions)]).encode()).hexdigest()
+def details(v):
+    """A file apart from its name. Whether it is the request or only evidence is part of what was asked."""
+    return [v[k] for k in ("version", "adopted", "observed_at", "valid_to", "rights", "copy_of")]
+
+
+def _details(f):
+    return details(dict(version=f.version, adopted=f.adopted, observed_at=f.observed_at, valid_to=f.valid_to, rights=f.rights, copy_of=f.copy_of))
+
+
+def content(words, files):
+    return hashlib.sha256(json.dumps([same(words), sorted(files, key=repr)]).encode()).hexdigest()
 
 
 class Desk:
@@ -74,15 +83,16 @@ class Desk:
 
     def find(self, owner, words=None, attached=()):
         """This person's cases with the same words and files, and then those that share either. Nobody else's are mentioned."""
-        versions, out = {f.version for f in attached}, []
+        versions, sent, out = {f.version for f in attached}, [_details(f) for f in attached], []
         for row in self.eic.record.db.execute("SELECT id FROM cases WHERE owner=? AND id LIKE 'intake %' ORDER BY rowid", (owner,)).fetchall():
             case = self.eic.record.open(row["id"])
             held = case.value("request")
-            have = {c.value["version"] for c in case.claims() if c.name.startswith("source:")}
-            if words is not None and content(held["words"], have) == content(words, versions):
+            kept = [details(c.value) for c in case.claims() if c.name.startswith("source:")]
+            have = {k[0] for k in kept}
+            if words is not None and content(held["words"], kept) == content(words, sent):
                 out.append((0, dict(case=case.id, revision=held["revision"], why="the same words and the same files")))
             elif words is not None and same(words) and same(held["words"]) == same(words):
-                out.append((1, dict(case=case.id, revision=held["revision"], why="the same words, with other files")))
+                out.append((1, dict(case=case.id, revision=held["revision"], why="the same words, with other files or other details about them")))
             elif have & versions:
                 out.append((2, dict(case=case.id, revision=held["revision"], why="it uses a file sent now")))
         return [x for _, x in sorted(out, key=lambda x: x[0])]
@@ -102,8 +112,10 @@ class Desk:
         alike = []
         if i.case is None:
             alike = self.find(i.owner, i.words or "", attached)
-            if alike and alike[0]["why"] == "the same words and the same files":
+            if alike and alike[0]["why"] == "the same words and the same files" and i.zone in (None, self._own(i.owner, alike[0]["case"]).value("request")["zone"]):
                 return self.state(i.owner, alike[0]["case"]) | dict(returning=True, alike=alike[1:])
+            if self.eic.record.db.execute("SELECT 1 FROM claims WHERE name='request' AND value LIKE ?", (f'%"{i.seal}"%',)).fetchone():
+                raise Stale("this instruction was already taken in, and its case has changed since")
             case, old = None, dict(revision=0, words="", answers={}, zone=None)
         else:
             case = self._own(i.owner, i.case)
@@ -123,7 +135,7 @@ class Desk:
             for name in i.drop:
                 case.withdraw(f"source:{name}", "the owner took this file out")
             case.learn("request", dict(words=old["words"] if i.words is None else i.words, revision=old["revision"] + 1,
-                                       answers=old["answers"] | dict(i.answers), zone=i.zone or old["zone"], at=i.at if i.words is not None or not old["revision"] else old["at"]),
+                                       answers=old["answers"] | dict(i.answers), zone=i.zone or old["zone"], at=i.at if i.words is not None or not old["revision"] else old["at"], seal=i.seal),
                        "measured", f"owner:{i.owner}")
             for f in attached:
                 case.learn(f"source:{f.name}", dict(name=f.name, version=f.version, adopted=f.adopted, observed_at=f.observed_at, valid_to=f.valid_to,
@@ -133,7 +145,7 @@ class Desk:
 
     def _new(self, i, attached):
         """A name for the case that says nothing of its content, and does not run into another."""
-        base = hashlib.sha256((i.owner + "\0" + content(i.words, [f.version for f in attached])).encode()).hexdigest()[:16]
+        base = hashlib.sha256((i.owner + "\0" + content(i.words, [_details(f) for f in attached])).encode()).hexdigest()[:16]
         n = self.eic.record.db.execute("SELECT COUNT(*) FROM cases WHERE id LIKE ?", (f"intake {base}%",)).fetchone()[0]
         return f"intake {base}" + (f" {n + 1}" if n else "")
 
@@ -146,7 +158,7 @@ class Desk:
             found, problems = passages.of(v["read"])
             print_ = re.sub(r"\W+", "", "".join(p.text for p in found)).lower()
             origin[name] = texts.setdefault(print_, name) if print_ else name      # the same content under another name or form
-            out.append(Source(name, ADOPTED if v["adopted"] else EVIDENCE, found, [*v["read"].get("unsupported", ()), *problems], refused=v["read"].get("refused"), version=v["version"]))
+            out.append(Source(name, ADOPTED if v["adopted"] else EVIDENCE, found, [*v["read"].get("unsupported", ()), *problems], refused=v["read"].get("refused"), version=v["version"], notes=v["read"].get("notes", ())))
         for name, v in kept.items():
             seen = {name}
             while v["copy_of"] in kept and v["copy_of"] not in seen:
@@ -175,6 +187,7 @@ class Desk:
         case.learn("goal", asdict(u.goal), "inferred", "intake", list(dict.fromkeys(upon)))
         case.learn("intake", dict(questions=[asdict(q) for q in u.questions], unread=u.unread, set_aside=u.set_aside, cannot=u.cannot, not_made=u.not_made,
                                   assumptions=u.assumptions, supported=u.supported,
+                                  notes=[dict(source=s.name, says=n) for s in sources for n in s.notes],
                                   read=[dict(form=s.form, means=s.args, strength=s.strength, span=s.span()) for s, _ in u.used],
                                   unsupported=[dict(source=s.name, refused=s.refused) if s.refused else dict(source=s.name, **p) for s in sources for p in ([None] if s.refused else s.problems)]),
                    "inferred", "intake", ["goal"])

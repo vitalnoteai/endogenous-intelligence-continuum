@@ -12,6 +12,7 @@ import resource
 import sys
 
 SECONDS, MEMORY = 60, 2_000_000_000
+MOST_OUT = 60_000_000         # one long text can be pointed at by many cells, so a small file could still flood the program that asked
 TOOL = "tesseract"
 
 
@@ -60,7 +61,10 @@ def main(kind):
         out = dict(refused=str(e))
     except MemoryError:
         out = dict(refused="unsupported: opening this file needs more memory than is allowed")
-    sys.stdout.write(json.dumps(out))
+    said = json.dumps(out)
+    if len(said) > MOST_OUT:
+        said = json.dumps(dict(refused="unsupported: what the file holds is larger than is allowed"))
+    sys.stdout.write(said)
 
 
 if __name__ == "__main__":

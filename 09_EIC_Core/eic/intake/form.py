@@ -24,6 +24,7 @@ class Passage:
     parts: tuple
     start: int = None             # where it begins in the request, when it was typed
     made_from_cells: bool = False
+    quoted: bool = False          # it begins inside quotation marks, so these are somebody else's words
 
     @property
     def places(self):

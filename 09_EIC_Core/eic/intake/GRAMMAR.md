@@ -47,6 +47,8 @@ is worked out for two members, and the foundation checks one more. That is writt
 - **Deadline:** by 4 p.m. [today, tomorrow, Friday, 2026-12-24, 24/12/2026] [UTC, Europe/Paris, +02:00]
 - **Not allowed:** Do not ... **Allowed:** You may ... [to ...] / Email ... to ...
 - **Only a wish:** Ideally, ... / Preferably ... **Only supposed:** I think ... / Probably ... Never used as known.
+- A permission with a condition, a question, a sentence that starts inside quotation marks, and an output with a "but" in it are not read.
+- "By Friday" lasts to the end of Friday. "Before Friday" ends when Friday begins.
 - `should` can be a limit or a wish, so it is asked about.
 
 ## Files

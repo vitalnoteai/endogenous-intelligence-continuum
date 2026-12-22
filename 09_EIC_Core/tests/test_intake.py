@@ -510,6 +510,113 @@ class NoReader(unittest.TestCase):
         self.assertIn("unsupported: ", ran.stdout)
 
 
+class FoundInReview(Desks):
+    """Each of these was once read quietly wrong. They came out of an independent review."""
+    FREE = ASK.replace(" Do not send it.", "")
+    VAT = "There is one vat and 2 cooks. Each vat has a depth from 0 to 6. A cook may raise the depth of a vat by 1. The depth of a vat must never exceed 3. "
+
+    def test_a_permission_with_a_condition_is_never_kept_without_it(self):
+        for words in ("You may send the design to the board only if I approve it.", "Email the design to the board unless the check fails.",
+                      "You may send the design to the board after I approve it.", "You may send it to the board?"):
+            with self.subTest(words):
+                got = typed(self.FREE + " " + words)
+                self.assertIsNone(got.goal.allowed_effects)
+                self.assertEqual([u["text"] for u in got.unread], [words])
+
+    def test_words_quoted_from_someone_else_give_no_order(self):
+        for a, b in (('"', '"'), ("\u201c", "\u201d")):
+            got = typed(f"{self.FREE} My supplier wrote: {a}Hello. You may send the design to the press. Give me a list. Bye.{b}\n\nYou may send it to the board.")
+            self.assertEqual([x["to"] for x in got.goal.allowed_effects], ["board"])
+            self.assertEqual(got.goal.deliverable, ["design"])
+            self.assertFalse(got.supported)
+        got = self.send("", [File("r.txt", (ASK + ' He said: "Hm. A weaver must never use a loom. Bye."').encode(), adopted=True)])
+        self.assertEqual(len(got["goal"]["hard_limits"]), 1)
+
+    def test_a_question_states_nothing(self):
+        got = typed(ASK.replace("a loom at a time.", "a loom at a time?"))
+        self.assertIsNone(got.goal.hard_limits)
+        self.assertIsNone(typed(ASK.replace("3 weavers.", "3 weavers?")).description)
+        self.assertEqual(typed("Could you make a list?").goal.deliverable, ["list"])
+
+    def test_what_is_no_thing_to_make_is_not_an_output(self):
+        for words in ("Create a list but do not share it.", "Create a list and do not share it.", "Give me no code.", "Make sure nobody sends it.", "Write to the landlord.",
+                      "Give me a list without sending it.", "Deliverable: a list but do not share it", "I want to publish it but not yet."):
+            with self.subTest(words):
+                got = typed(self.FREE + " " + words)
+                self.assertEqual((got.goal.deliverable, got.goal.outcome, len(got.unread)), (["design"], None, 1))
+        self.assertEqual(typed("Give me a report without names.").goal.deliverable, ["report without names"])
+
+    def test_something_described_is_not_taken_for_a_reader(self):
+        self.assertEqual(typed(self.FREE + " Give me a plan for the looms.").goal.audience, ["owner"])
+        self.assertEqual(typed(self.FREE + " Give me a plan for the board.").goal.audience, ["owner", "board"])
+
+    def test_before_a_day_is_before_it_begins(self):
+        due = lambda words: typed(ASK + " I need it " + words, received="2026-12-22T10:00:00+00:00", zone="UTC").goal.horizon["at"]
+        self.assertEqual(due("before Friday."), "2026-12-25T00:00+00:00")
+        self.assertEqual(due("by Friday."), "2026-12-26T00:00+00:00")
+        self.assertEqual(due("before 4 p.m. on Friday."), "2026-12-25T16:00+00:00")
+
+    def test_a_prohibition_in_other_words_still_counts(self):
+        for ban in ("Do not disclose it.", "Do not tell the board.", "Do not contact anyone."):
+            with self.subTest(ban):
+                got = typed(f"{self.FREE} {ban} Email the design to the board.")
+                self.assertEqual([q.blocks for q in got.questions], ["permission"])
+                self.assertIsNone(got.goal.allowed_effects)
+        self.assertEqual(typed(self.FREE + " Do not paint the wall. Email the design to the board.").questions, [])
+
+    def test_allowing_one_receiver_does_not_lift_a_ban_on_another(self):
+        words = self.FREE + " Do not send it to the press. You may send it to the board."
+        q, = typed(words).questions
+        got = typed(words, settled={q.id: "yes"}).goal
+        self.assertEqual(([f["what"] for f in got.forbidden_effects], [a["to"] for a in got.allowed_effects]), (["it to the press"], ["board"]))
+
+    def test_an_exception_or_the_wrong_owner_of_an_amount_is_not_passed_over(self):
+        for words in ("Nobody sees the depth of a vat except the cook.", "At the start, the depth of the cook is 2.", "Every cook sees its depth."):
+            with self.subTest(words):
+                self.assertEqual([u["text"] for u in typed(self.VAT + words).unread], [words])
+        self.assertEqual({q.about for q in typed(self.VAT).questions}, {"seen:depth", "start:depth"})      # and an open start is asked about
+
+    def test_evidence_does_not_say_who_sees_or_that_a_number_is_final(self):
+        got = self.send(self.VAT + "At the start, the depth of a vat is 0.", [File("e.txt", b"Each vat keeps a depth from 0 to 6.")])
+        self.assertEqual([q["about"] for q in got["questions"]], ["seen:depth"])
+        got = self.send(" ".join(["There are 2 looms.", *RULES]), [File("e.txt", b"There are exactly 3 weavers.")])
+        self.assertEqual((got["description"]["kinds"]["weaver"], got["description"]["exact"]), (3, []))
+
+    def test_a_file_sent_again_as_the_request_is_not_the_old_case(self):
+        plain = self.send("", [File("r.txt", ASK.encode())])
+        self.assertFalse(plain["supported"])
+        got = self.send("", [File("r.txt", ASK.encode(), adopted=True)])
+        self.assertEqual((got["returning"], got["supported"]), (False, True))
+        self.assertEqual(got["alike"][0]["case"], plain["case"])
+
+    def test_an_old_new_request_cannot_be_played_again_after_a_change(self):
+        first = sealed(KEY, "ana", ASK + " You may send the design to the press.")
+        got = self.desk.receive(first)
+        self.send(ASK, case=got["case"], revision=1)
+        with self.assertRaises(Stale):
+            self.desk.receive(first)
+
+    def test_hidden_declarations_and_floods_are_refused(self):
+        coded = '<?xml version="1.0" encoding="utf-16"?><!DOCTYPE x [<!ENTITY a "aaaa">]><sst><si><t>&a;</t></si></sst>'.encode("utf-16-le")
+        self.assertIn("entities", files.read(File("a.xlsx", book({"s": [["item"]]}, {"xl/sharedStrings.xml": coded})))["refused"])
+        rows = "".join(f'<row r="{r}"><c r="A{r}" t="s"><v>0</v></c></row>' for r in range(1, 4001))
+        out = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(book({"s": [["item"]]}))) as old, zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+            for n in old.namelist():
+                z.writestr(n, f"<worksheet><sheetData>{rows}</sheetData></worksheet>" if "sheets/" in n else old.read(n))
+            z.writestr("xl/sharedStrings.xml", f"<sst><si><t>{'x' * 32000}</t></si></sst>")
+        ran = subprocess.run([sys.executable, "-I", str(Path(files.__file__).parent / "worker.py"), "xlsx"], input=out.getvalue(), capture_output=True, timeout=60)
+        self.assertLess(len(ran.stdout), 1000)                    # refused before it is handed over, not after
+        self.assertIn("larger than", json.loads(ran.stdout)["refused"])
+
+    def test_what_the_reader_left_out_of_a_workbook_reaches_the_person(self):
+        data = book({"s": [["item", "number"], ["weaver", 3]]}, {"xl/vbaProject.bin": b"m", "xl/comments1.xml": "<c/>"})
+        got = self.send(ASK, [File("a.xlsm", data)])
+        said = " ".join(n["says"] for n in got["notes"])
+        self.assertIn("macros", said)
+        self.assertIn("comments", said)
+
+
 class ThroughToTheFoundation(Desks):
     def test_a_typed_request_ends_in_a_checked_design(self):
         got = self.send(ASK.replace("3 weavers", "2 weavers"))
