@@ -2,6 +2,8 @@
 
 EIC now runs as one continuous system, and you can start it and use it. It does not yet do what you want it for. On 53 kinds of problem that had been kept aside, it solved 6 completely and got 19% of all new questions right, where simple guessing gets 11%. I had fixed a mark beforehand for saying that EIC learns what nobody prepared it for, and it missed that mark. This is not superintelligence, and it is not a general learner yet.
 
+What I built is a system that learns rules from worked examples and tests whether they can be trusted. That is narrower than your brief. Narrowing it was my decision, and I should have put it to you at the start. EIC contains no language model and no knowledge of the world, so it can do little with an ordinary request. I gave the finished version six: the capital of France, why adrenaline raises the heart rate, what to do first for a patient with chest pain and a pressure of 85/50, a plan for launching a newsletter, 17 * 23 + 4, and three words to put in alphabetical order. It answered none of them and asked for worked examples each time. Shown eleven finished drip rate calculations, it worked out the formula in about a second, rounding included. It then answered eight of ten new ones, all correctly, and held back on two because two formulas still fitted and differed by one drop a minute.
+
 Four of the six kinds needed a single operation that was already built in, such as working out a written sum. In the other two, putting words in the order asked for and finding the greatest common divisor, EIC put a method of several steps together by itself. Without the four easy kinds it got 14% right and guessing 12%.
 
 The same system solves 18 of the 52 kinds I worked with while building it. A gap that wide is hardly chance (p = 0.01), and most of it probably means that I shaped EIC to the problems in front of me.
@@ -110,7 +112,7 @@ I could not read ISO/IEC 25059:2023 itself. It is sold, and I had only [publishe
 
 ## What the evidence cannot carry
 
-The puzzles are not your work. Each has one answer that can be checked, and examples to learn from. Real requests often have neither, and nothing here says how EIC does on those. It must not be used for decisions about patients.
+The puzzles are not your work. Each has one answer that can be checked, and examples to learn from. Real requests often have neither, and the six at the top show that EIC can do little with those yet. It must not be used for decisions about patients.
 
 The builder was also the examiner. The puzzles and their scoring come from [an outside package](https://github.com/open-thought/reasoning-gym). The program that asks them, the pass marks and the analysis were written by the same AI assistant that built this version, and the three reviews were done by further instances of it. Nobody outside has assessed EIC.
 
@@ -128,7 +130,7 @@ One mechanism has not paid its way yet. EIC can give a name to a piece that seve
 
 ## Where to go from here
 
-These are three different directions, and they do not exclude each other.
+These are four different directions, and they do not exclude each other. The first and the third make a better version of the system described here. The other two would change what kind of system it is.
 
 **Teach it to read.** The first experiment points at this. Numbers with signs, decimals and units have to stay whole, and a sentence has to offer several readings of itself that the search can choose from. This keeps EIC what its name says, an intelligence that develops from within, and it goes after the cause I could show most clearly. By itself it would not be enough, because reading explains only four of the 42 failures for certain. It needs a new set of unseen problems from another source, because these 53 are now open, and about a day of machine time. It will not give EIC knowledge of the world, so problems like decoding a cipher into English stay out of reach.
 
@@ -136,4 +138,6 @@ These are three different directions, and they do not exclude each other.
 
 **Put it to work where it is already good, and let real use choose the next step.** That means rules hidden in tidy records: when a value was flagged, how a fee or a rate was worked out, which of two schedules applies. Give it twenty or thirty tasks from your own work, without patient data, and note where it helps and where it stumbles. This costs the least and tells you something no puzzle can, namely whether anyone needs what it does. It proves nothing about general intelligence.
 
-I would take the second if a generally capable system is what matters most to you, and the first if it matters more that the intelligence grows from within.
+**Train a model of its own.** EIC would learn language and ideas from text by itself, on machines you control. This is the purest reading of its name and by far the most expensive road. Today's language models owe what they can do to far more text and computing than this project has had, so I would expect EIC's own to stay well behind them for a long time. I have not tried it.
+
+I would take the second if a generally capable system is what matters most to you, and the first if it matters more that the intelligence grows from within. In that case expect a good finder of rules for a long time, and no general intelligence soon.
