@@ -8,13 +8,13 @@ has led to a right result. All of them keep a score and lose their standing when
 """
 import ast
 from collections import Counter
-from math import log
+from math import exp, log
 
 from . import program as P, thoughts as T
 from .understand import words
 
 TRIES = 4                           # programs written for one state of the evidence before EIC goes on without a rule
-SHOWN = 8                           # examples the writer of a rule sees. It is tested on all of them
+SHOWN = 5                           # examples the writer of a rule sees. It is tested on all of them
 NEAR = 0.3                          # share of its rare words that a request must have in common with an earlier one to be reminded of it
 
 RULE = """You are one part of EIC, a system that works things out and checks them.
@@ -50,14 +50,14 @@ def write_rule(model, rows, held, before, stop, seed=0):
     shown, size = [], 0
     for q, a in order:
         size += len(q) + len(a)
-        if shown and size > 6000:
+        if shown and size > 3000:
             break
         shown.append((q, a))
     told = "\n\n".join(f"<request>\n{q}\n</request>\nRight answer: {a}" for q, a in shown)
     talk = [{"role": "system", "content": RULE}, {"role": "user", "content": told + ("\n\nIdeas that did not work:\n" + "\n".join(f"- {b}" for b in before) if before else "")}]
     best = None
     for attempt in range(3):
-        said = model.say(talk, None, 1800, 0.2 if not seed and not attempt else 0.7, stop, 300, seed=seed * 11 + attempt)
+        said = model.say(talk, None, 1200, 0.2 if not seed and not attempt else 0.7, stop, 300, seed=seed * 11 + attempt)
         source = T.code_in(said)
         out = P.run(source, "solve", [(q,) for q, _ in rows], seconds=15)
         if not out["ok"]:
@@ -78,8 +78,9 @@ def write_rule(model, rows, held, before, stop, seed=0):
     return best
 
 
-def reflect(model, request, answer, right, how, stop):
-    return model.say(T.talk(request, REFLECT, T.tag("answer", T.shown(answer, 4000)), f"How it was come by: {how}", f"The right answer: {right}" if right else "The right answer is not known, only that this one is wrong."), T.shape(why=T.TEXT, lesson=T.TEXT), 300, 0.2, stop)
+def reflect(model, request, answer, right, how, stop, remark=None):
+    return model.say(T.talk(request, REFLECT, T.tag("answer", T.shown(answer, 3000)), f"How it was come by:\n{how}", f"The right answer: {right}" if right else "The right answer is not known, only that this one is wrong.", f"The person says: {T.shown(remark, 1000)}" if remark else ""),
+                     T.shape(why={"type": "string", "maxLength": 240}, lesson={"type": "string", "maxLength": 320}), 220, 0.2, stop)
 
 
 def signature(source):
@@ -151,8 +152,15 @@ class Experience:
         """Is there still a chance of a rule that has not been taken?"""
         return self.rule(kid) is None and self.tried(kid)["n"] < TRIES
 
+    def recurring(self, most=8):
+        """Kinds of request that came up again and again and whose right answers are known, the latest first: worth a rule, though nobody waits for one."""
+        with self.state.lock:
+            return [r[0] for r in self.state.db.execute("SELECT kind FROM evidence WHERE valid=1 AND kind IS NOT NULL GROUP BY kind HAVING count(*)>=3 ORDER BY max(seq) DESC LIMIT ?", (most,))]
+
     def proposals(self, model):
-        for kid in self.mind.each(self.mind.unsolved(), str):
+        asked = self.mind.unsolved()
+        quiet = self.mind.restless() and not asked and not self.mind.yielding()
+        for kid in self.mind.each([*asked, *([k for k in self.recurring() if self.rule(k) is None and self.mind.ability(k) is None] if quiet else [])], str):
             rows = self.state.examples(kid)
             if len(rows) < 3:
                 continue
@@ -256,7 +264,7 @@ class Experience:
 
     # ---- what became of an answer
 
-    def judged(self, request, correct, answer):
+    def judged(self, request, correct, answer, remark=None):
         """An outcome says something about every way that was taken, also about those that disagreed."""
         basis, meaning, options = request["basis"] or {}, request["meaning"] or {}, T.choices(request["text"])
         lines = basis.get("lines") or ([{"ground": basis["ground"], "result": None, "for": True}] if basis.get("ground") else [])
@@ -272,6 +280,12 @@ class Experience:
                 self.state.set("tool", t["id"], right=t["right"] + good, wrong=t["wrong"] + (not good), **({} if good else {"status": "withdrawn"}))
         self.state.memo("grounds", grounds)
         self.state.memo("records", records)
+        if meaning.get("one") and request["confidence"]:                # the error of the forecast moves all later ones
+            self.state.memo("set point", max(-2.0, min(2.0, (self.state.memo("set point") or 0.0) + 0.3 * (bool(correct) - request["confidence"]))))
+        if check := basis.get("checked"):
+            held, name = self.state.memo("checks") or {}, f"{check['by']}: {'passed' if check['passed'] else 'failed'}"
+            right, n = held.get(name, (0, 0))
+            self.state.memo("checks", {**held, name: (right + bool(correct), n + 1)})
         if basis.get("ground"):
             held = self.state.memo("patterns") or {}
             right, n = held.get(basis["ground"], (0, 0))
@@ -281,12 +295,61 @@ class Experience:
                 right, wrong = lesson["right"] + bool(correct), lesson["wrong"] + (not correct)
                 self.state.set("insight", lesson["id"], right=right, wrong=wrong, **({"status": "withdrawn"} if wrong > right + 1 else {}))
         if not correct and basis.get("standing") != "tested program":
-            self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over", body={"wrong": request["answer"], "right": answer, "how": basis.get("method")})
+            self.state.add("insight", request=request["id"], work=meaning.get("work"), words=sorted(set(words(request["text"])))[:80], text=None, status="to think over", body={"wrong": request["answer"], "right": answer, "how": basis.get("method"), "remark": remark})
+
+    def steady(self, sure):
+        """A certainty put right by the running difference between what EIC said and what turned out, as a reflex holds blood pressure at its set point."""
+        if not 0.0 < sure < 1.0:
+            return sure
+        return 1.0 / (1.0 + exp(-log(sure / (1.0 - sure)) - (self.state.memo("set point") or 0.0)))
+
+    def sound(self, by, passed):
+        """How often an answer is right that a check of this sort has passed, or has objected to. Every test has its false alarms and its misses, and they are counted."""
+        right, n = (self.state.memo("checks") or {}).get(f"{by}: {'passed' if passed else 'failed'}", (0, 0))
+        return (4.0 * (0.75 if passed else 0.3) + right) / (4.0 + n)
+
+    def orders(self, request):
+        """How requests of this kind have been handled rightly before: at least twice, and not wrongly since. None if there is no such practice."""
+        if not request["kind"] or (request["need"] or {}).get("data") is not None or (request["need"] or {}).get("not"):
+            return None
+        past = [p for p in self.state.find("request", "kind=? AND status IN ('confirmed','refuted') AND id!=?", (request["kind"], request["id"]), "seq DESC", 12) if (p["basis"] or {}).get("standing") == "thought out" and (p["meaning"] or {}).get("asks")]
+        run = [p for i, p in enumerate(past) if all(q["status"] == "confirmed" for q in past[:i + 1])]
+        if len(run) < 2 or (run[0]["meaning"] or {}).get("follows") or (run[0]["need"] or {}).get("measurable"):
+            return None
+        ways = Counter(line["ground"] for p in run for line in p["basis"].get("lines") or () if line["for"])
+        steps = [{"how": how, "what": "what the request asks for"} for how, ground in (("compute", "program"), ("reason", "reasoned")) if ways[ground]] or [{"how": "know", "what": "what the request asks for"}]
+        last = run[0]
+        return {"meaning": {k: last["meaning"].get(k) for k in ("purpose", "work", "harm", "one", "follows")}, "form": (last["need"] or {}).get("result"), "steps": steps, "criteria": (last["success"] or {}).get("criteria") or [],
+                "judged by": (last["success"] or {}).get("judged by") or [], "right": sum(p["status"] == "confirmed" for p in past), "n": len(past), "from": [p["id"] for p in run]}
+
+    def shown(self, request, known, most=2400):
+        """Solved requests to put beside this one, the likest first, as many as can be read quickly."""
+        rows = [e for e in known if e["question"] != request["text"]]
+        near = [(e["question"], e["answer"]) for _, e in self.near(request["text"], rows, lambda e: words(e["question"]), 0.0)] + self.cases(request)
+        out, size = [], 0
+        for q, a in near[:5]:
+            size += len(q) + len(a)
+            if out and size > most:
+                break
+            out.append((q, a))
+        return out[::-1]
 
     def usual(self, pattern, first):
         """How often answers with this pattern of support have been right, starting from what the single ways would lead one to expect."""
         right, n = (self.state.memo("patterns") or {}).get(pattern, (0, 0))
         return (6.0 * first + right) / (6.0 + n)
+
+    def told(self, most=12):
+        """What experience has taught so far, for a person to read."""
+        from .thinking import GROUNDS, NAMED
+        grounds, checks = self.state.memo("grounds") or {}, self.state.memo("checks") or {}
+        practice = Counter(r["kind"] for r in self.state.find("request", "status='confirmed' AND kind IS NOT NULL", order="seq DESC", limit=400))
+        return {"ways": [{"way": NAMED.get(g, g), "right": right, "of": n, "trusted before": GROUNDS.get(g, 0.5), "trusted now": round(self.thinking.learned(g), 2)} for g, (right, n) in sorted(grounds.items(), key=lambda t: -t[1][1])],
+                "checks": [{"check": name, "right": right, "of": n} for name, (right, n) in checks.items()],
+                "lessons": [{"lesson": n["text"], "why": n["body"].get("why"), "standing": n["status"], "right since": n["right"], "wrong since": n["wrong"]} for n in self.state.find("insight", "text IS NOT NULL", order="seq DESC", limit=most)],
+                "tools": [{"name": t["name"], "about": t["about"], "standing": t["status"], "tested on": t["tested"], "right since": t["right"], "wrong since": t["wrong"]} for t in self.state.find("tool", order="seq DESC", limit=most)],
+                "standing orders": [k["title"] for kid, n in practice.items() if n >= 2 and (k := self.state.get("kind", kid)) and self.orders({"kind": kid, "id": "", "need": {}})][:most],
+                "correction of its certainty": round(self.state.memo("set point") or 0.0, 2)}
 
     # ---- lessons from mistakes
 
@@ -299,15 +362,25 @@ class Experience:
 
     def think_over(self, model, request, n, stop):
         """Work out what went wrong, then see whether knowing it would have led to the right answer."""
-        out, right = reflect(model, request, n["body"]["wrong"], n["body"]["right"], n["body"]["how"], stop), n["body"]["right"]
+        right, before = n["body"]["right"], n["body"].get("no help")
+        remark = "\n".join(x for x in (n["body"].get("remark"), f"This lesson was tried and did not help, so the cause lies elsewhere: {before}" if before else None) if x)
+        out = reflect(model, request, n["body"]["wrong"], right, self.course(request["id"]) or n["body"]["how"], stop, remark)
         if right:
             text, bare = T.compose(model, request, {}, [], [], None, [out["lesson"]], stop)
-            out["mended"] = bool(bare and T.alike(bare, right, T.choices(request["text"])) or " ".join(words(right)) in " ".join(words(text)))
+            out["mended"] = bool(bare and T.alike(bare, right, T.choices(request["text"])) or not bare and " ".join(words(right)) in " ".join(words(text)))
         return out
 
+    def course(self, rid):
+        """What each step came to, so that a mistake can be traced to the step where it came in."""
+        return "\n".join(f"- {f['way']}{': ' + T.shown(f['what'], 120) if f['what'] else ''} -> {T.brief((f['body'] or {}).get('bare') or (f['body'] or {}).get('error') or f['status'], 120)}"
+                         for f in self.thinking.trail(rid) if f["way"] not in ("understanding", "check", "measure"))[:1200]
+
     def learned(self, n, out):
-        self.state.set("insight", n["id"], text=out["lesson"], status="qualified" if out.get("mended") else "unproved", body={**n["body"], "why": out["why"], "mended": out.get("mended")})
-        return bool(out.get("mended"))
+        """A lesson counts once it has been seen to lead to the right answer. One that did not help is set aside, and the cause is looked for once more."""
+        mended, again = out.get("mended"), "no help" not in n["body"]
+        body = {**n["body"], "why": out["why"], "mended": mended, **({"no help": out["lesson"]} if mended is False else {})}
+        self.state.set("insight", n["id"], text=out["lesson"], status="qualified" if mended else "unproved" if mended is None else "to think over" if again else "set aside", body=body)
+        return bool(mended)
 
     # ---- recalling
 

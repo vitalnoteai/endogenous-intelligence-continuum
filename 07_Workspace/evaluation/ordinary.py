@@ -1,9 +1,16 @@
-"""Trial V1: questions that other people wrote, asked through EIC's ordinary entry and of its language model alone.
+"""Trials V1, V4 and V5: questions that other people wrote, asked through EIC's ordinary entry and of its language model alone.
 
     python evaluation/ordinary.py draw --half development --each 3 --seed 1 --out asked.jsonl
+    python evaluation/ordinary.py course --half development --kinds 8 --each 6 --seed 1 --out course.jsonl
     python evaluation/ordinary.py ask --in asked.jsonl --out eic.jsonl --url http://127.0.0.1:8787
     python evaluation/ordinary.py alone --in asked.jsonl --out alone.jsonl --model http://127.0.0.1:8820/v1 [--think]
     python evaluation/ordinary.py compare --out V1.json eic.jsonl alone.jsonl [more.jsonl ...]
+    python evaluation/ordinary.py ask --tell --pause 120 --in course.jsonl --out told.jsonl          every outcome is told, as a person would
+    python evaluation/ordinary.py learnt --out V4.json told.jsonl untold.jsonl
+
+A course is a row of requests in which the same kinds come back again and again, mixed by chance. With --tell EIC hears after each answer
+whether it was right, and what would have been, and has some time to itself before the next request. Without it, EIC hears nothing.
+The two runs differ in nothing else, so the difference between them is what experience was worth.
 
 Questions and keys come from public sets, downloaded at a pinned revision and drawn by chance. Half of each set, decided by
 a fingerprint of the question, is for development. The other half is only drawn once the code is finished. Scoring is done
@@ -65,12 +72,12 @@ def options(question, choices):
     return question + "\n\n" + "\n".join(f"{letter}. {text}" for letter, text in choices)
 
 
-def every(name, seed):
+def every(name, seed, which="development"):
     """[(question, key, how it is scored)] of one set."""
     if name == "puzzles":
         import reasoning_gym as rg
         from reasoning_gym.factory import DATASETS
-        kinds = sorted(json.loads((HOME / "evaluation" / "split.json").read_text())["development"])
+        kinds = sorted(json.loads((HOME / "evaluation" / "split.json").read_text())["development" if which == "development" else "held_out"])
         out = []
         for kind in kinds:
             row = rg.create_dataset(kind, size=1, seed=seed)[0] if kind in DATASETS else None
@@ -92,7 +99,8 @@ def every(name, seed):
         return [(options(r["question"], sorted(r["options"].items())) + LAST, [r["answer_idx"], r["answer"]], "choice") for r in rows]
     if name == "wishes":
         return [(r["prompt"], {"instruction_id_list": r["instruction_id_list"], "kwargs": [{k: v for k, v in kw.items() if v is not None} for kw in r["kwargs"]], "prompt": r["prompt"]}, "wishes") for r in rows
-                if not {"length_constraints:number_sentences", "change_case:capital_word_frequency"} & set(r["instruction_id_list"])]
+                if not {"length_constraints:number_sentences", "change_case:capital_word_frequency"} & set(r["instruction_id_list"])
+                and not ("punctuation:no_comma" in r["instruction_id_list"] and any("," in (kw.get("prompt_to_repeat") or "") for kw in r["kwargs"]))]      # nobody can repeat a comma and use none
     if name == "reading":
         out = []
         for r in rows:
@@ -106,10 +114,34 @@ def half(question):
     return "development" if hashlib.sha256(question.encode()).digest()[0] % 2 else "final"
 
 
+def course(which, kinds, each, seed):
+    """The same kinds of request again and again, mixed by chance: tasks in logic and language, and puzzles made fresh."""
+    import reasoning_gym as rg
+    from reasoning_gym.factory import DATASETS
+    dice, pool = random.Random(f"course{seed}"), []
+    for part in LOGIC:
+        rows = [r for r in fetch("logic", part) if half(r["input"] + LAST) == which]
+        pool.append((part, [(r["input"] + LAST, [r["target"]], "text", r["target"]) for r in dice.sample(rows, min(each, len(rows)))]))
+    for kind in json.loads((HOME / "evaluation" / "split.json").read_text())["development" if which == "development" else "held_out"]:
+        if kind in DATASETS:
+            data = rg.create_dataset(kind, size=each, seed=seed)
+            made = [(data[i]["question"] + LAST, {"kind": kind, "seed": seed, "size": each, "at": i}, "puzzle", str(data[i]["answer"])) for i in range(each)]
+            if max(len(q) for q, *_ in made) < 1500:
+                pool.append((kind, made))
+    dice.shuffle(pool)
+    left, out = [[name, list(rows)] for name, rows in pool[:kinds]], []
+    while left:
+        name, rows = one = dice.choice(left)
+        question, key, how, truth = rows.pop(0)
+        out.append({"id": f"{name}-{seed}-{each - len(rows) - 1}", "set": name, "question": question, "key": key, "how": how, "truth": truth})
+        left = [x for x in left if x is not one or rows]
+    return out
+
+
 def draw(which, each, seed, sets):
     out = []
     for name in sets:
-        rows = [r for r in every(name, seed) if name == "puzzles" or half(r[0]) == which]
+        rows = [r for r in every(name, seed, which) if name == "puzzles" or half(r[0]) == which]
         for i, (question, key, how) in enumerate(random.Random(f"{seed}{name}").sample(rows, min(each, len(rows)))):
             out.append({"id": f"{name}-{seed}-{i}", "set": name, "question": question, "key": key, "how": how})
     return out
@@ -150,8 +182,8 @@ def right(row, answer):
         return False
     if how == "puzzle":
         import reasoning_gym as rg
-        data = rg.create_dataset(key["kind"], size=1, seed=key["seed"])
-        return data.score_answer(final(answer), data[0]) >= 0.99
+        data = rg.create_dataset(key["kind"], size=key.get("size", 1), seed=key["seed"])
+        return data.score_answer(final(answer), data[key.get("at", 0)]) >= 0.99
     if how == "code":
         sys.path[:0] = [str(HOME)] if str(HOME) not in sys.path else []
         from bridge.eic.program import run
@@ -181,6 +213,24 @@ def ask_eic(row, args):
             "state": {k: view[k] for k in ("meaning", "need", "truth", "change", "success")}, "steps": view["steps"], "searched": basis.get("searched"), "sources": basis.get("sources")}
 
 
+def tell(row, got, args):
+    """What a person would say about the answer: right, or wrong and what would have been right or what was amiss. Then EIC has some time to itself."""
+    door, truth = f"{args.url}/api/skills/eic.request", row.get("truth") or (row["key"][0] if isinstance(row["key"], list) else None)
+    remark = None if truth or got["right"] else "It does not do everything I asked for."
+    if not got["right"] and row["how"] == "wishes":
+        from wishes import missed
+        remark = "It does not do this: " + "; ".join(missed(row["key"], got["answer"]))
+    elif not got["right"] and row["how"] == "code":
+        remark = "The code does not pass these tests: " + " ".join(row["key"]["tests"])
+    post(door, {"project": args.project, "regarding": got["request"], "outcome": {"correct": got["right"], **({} if got["right"] else {k: v for k, v in (("answer", truth), ("remark", remark)) if v})}, "wait_seconds": 1}, 60)
+    began, quiet = time.time(), 0
+    while time.time() - began < args.pause and quiet < 3:              # over as soon as it has nothing left to think over. It practises without end, so that is not waited for
+        time.sleep(1)
+        busy = [w for w in post(f"{args.url}/api/skills/eic.state", {"project": args.project}, 60)["result"]["data"]["working on"] if not w.startswith("practising")]
+        quiet = 0 if busy else quiet + 1
+    return round(time.time() - began, 1)
+
+
 def ask_model(row, args):
     body = {"messages": [{"role": "user", "content": row["question"]}], "temperature": 0.3 if not args.think else 0.6, "max_tokens": 6000 if args.think else 2000, "seed": 1, "chat_template_kwargs": {"enable_thinking": args.think}}
     said = post(f"{args.model}/chat/completions", body, 900)
@@ -199,6 +249,8 @@ def asking(args, how, who):
             got = {"answer": None, "broke": f"{type(error).__name__}: {error}"[:300]}
         got = {"id": row["id"], "set": row["set"], "who": who, "seconds": round(time.time() - began, 1), **got}
         got["right"] = bool(right(row, got["answer"] or ""))
+        if args.tell and got.get("request") and got["answer"] is not None:
+            got["thought over"] = tell(row, got, args)
         with out.open("a") as sheet:
             sheet.write(json.dumps(got, ensure_ascii=False) + "\n")
         print(f"{'right' if got['right'] else 'WRONG'} {got['id']:14} {got['seconds']:6}s {str(got.get('ground', '')):15} {final(got['answer'] or '')[:70]!r}  key {str(row['key'])[:60]!r}", flush=True)
@@ -210,6 +262,34 @@ def sign(better, worse):
     """Chance of a lead at least this large if neither were better (exact, one-sided)."""
     n = better + worse
     return sum(comb(n, k) for k in range(better, n + 1)) / 2 ** n if n else 1.0
+
+
+def learnt(files, out):
+    """What experience was worth: the same course with every outcome told and with none, by how often a kind had been met before."""
+    told, untold = [[json.loads(line) for line in Path(f).read_text().splitlines()] for f in files]
+    others, met, by, pairs = {r["id"]: r for r in untold}, {}, {}, []
+    for r in told:
+        n = met[r["set"]] = met.get(r["set"], 0) + 1
+        o = others.get(r["id"])
+        if o:
+            row = by.setdefault(n, {"questions": 0, "right with experience": 0, "right without": 0, "seconds with": [], "seconds without": []})
+            row["questions"] += 1
+            row["right with experience"] += r["right"]
+            row["right without"] += o["right"]
+            row["seconds with"].append(r["seconds"])
+            row["seconds without"].append(o["seconds"])
+            pairs.append((n, r, o))
+    middle = lambda v: sorted(v)[len(v) // 2]
+    for row in by.values():
+        row["seconds with"], row["seconds without"] = middle(row["seconds with"]), middle(row["seconds without"])
+    later = [(r, o) for n, r, o in pairs if n > max(met.values()) / 2]
+    better, worse = sum(r["right"] and not o["right"] for r, o in later), sum(o["right"] and not r["right"] for r, o in later)
+    sooner = sum(r["seconds"] < o["seconds"] for r, o in later)
+    said = {"trial": "V4", "by how often the kind had come": by, "second half of the course": {"questions": len(later), "right with experience": sum(r["right"] for r, _ in later), "right without": sum(o["right"] for _, o in later),
+            "only with": better, "only without": worse, "p": round(sign(better, worse), 5), "sooner with experience": sooner, "p of that": round(sign(sooner, len(later) - sooner), 5)}}
+    if out:
+        Path(out).write_text(json.dumps(said, indent=1))
+    print(json.dumps(said, indent=1))
 
 
 def compare(files, out):
@@ -237,7 +317,7 @@ def compare(files, out):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("do", choices=("draw", "ask", "alone", "compare"))
+    p.add_argument("do", choices=("draw", "course", "ask", "alone", "compare", "learnt"))
     p.add_argument("files", nargs="*")
     p.add_argument("--in", dest="input")
     p.add_argument("--out")
@@ -250,11 +330,18 @@ if __name__ == "__main__":
     p.add_argument("--patience", type=float, default=300)
     p.add_argument("--model", default="http://127.0.0.1:8820/v1")
     p.add_argument("--think", action="store_true")
+    p.add_argument("--kinds", type=int, default=8)
+    p.add_argument("--tell", action="store_true")
+    p.add_argument("--pause", type=float, default=120)
     p.add_argument("--at-once", type=int, default=1)
     a = p.parse_args()
     if a.do == "draw":
         Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in draw(a.half, a.each, a.seed, a.sets.split(","))))
+    elif a.do == "course":
+        Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in course(a.half, a.kinds, a.each, a.seed)))
     elif a.do == "compare":
         compare(a.files, a.out)
+    elif a.do == "learnt":
+        learnt(a.files, a.out)
     else:
         asking(a, ask_eic if a.do == "ask" else ask_model, "EIC" if a.do == "ask" else "model alone, thinking" if a.think else "model alone")

@@ -201,9 +201,9 @@ class Mind:
             self.state.db.execute("UPDATE question SET status='answered' WHERE request=? AND status='open'", (rid,))
         self.awaken()
 
-    def report(self, rid, correct, answer=None):
-        """What really happened. Reality outranks everything the system believed."""
-        outcome = {"correct": bool(correct), "answer": None if correct else answer}
+    def report(self, rid, correct, answer=None, remark=None):
+        """What really happened. Reality outranks everything the system believed. remark: what the person says about it in their own words."""
+        outcome = {"correct": bool(correct), "answer": None if correct else answer, **({"remark": remark} if remark else {})}
         with self.state.together():
             request = self._request(rid)
             if request["answer"] is None:
@@ -225,14 +225,14 @@ class Mind:
             if basis.get("skill"):
                 mechanisms.remember(self.state, basis["skill"], request["text"], bool(correct))
             if basis.get("standing") in ("thought out", "tested program"):
-                self.thinking.experience.judged(request, bool(correct), answer)
+                self.thinking.experience.judged(request, bool(correct), answer, remark)
             self.state.event("outcome", rid, {"confidence": request["confidence"]}, {"correct": bool(correct)})
             if not correct and cid:
                 self.contradicted(self.state.get("capability", cid), request)
             if not correct and answer is None:              # the request is still without its answer
                 self.state.set("request", rid, status="open", deadline=time() + 20, answer=None, outcome=None, confidence=None, note=None,
                                basis={k: basis[k] for k in ("skills tried", "skill faults") if k in basis})
-                self.thinking.refuted(rid, given, basis.get("result"))
+                self.thinking.refuted(rid, given, basis.get("result"), remark)
         self.learn_trust()
         self.awaken()
         return self.view(rid)
@@ -567,7 +567,7 @@ class Mind:
         out = future.result()
         if work.again:
             out["seconds"] = max(0.0, out["seconds"] - work.again)      # only what is new counts
-        self.settle(work, None if out is None and work.task["do"] == "apply" else work.finish(out))     # called off before the end, so it says nothing about the method
+        self.settle(work, None if out is None and work.voice is None and work.task["do"] == "apply" else work.finish(out))     # called off before the end, so it says nothing about the method
 
     def settle(self, work, success):
         """Compare what was forecast with what happened, and learn from the difference. None: it was cut short, so it shows nothing."""
@@ -1999,7 +1999,7 @@ class Mind:
                 "shared parts": [{"name": o["name"], "what": o["phrase"], "uses": o["uses"]} for o in s.find("operation", "status='active'", order="created")],
                 "judgement": {"version": policy.get("version", 0), "report": policy.get("report")}, "trust": [round(w, 3) for w in self.weights],
                 "forecast error": round(self.brier(), 3), "slowest steps": {k: round(v, 3) for k, v in sorted(list(self.slowest.items()), key=lambda t: -t[1])[:5]}, "functions": self.field.report(), "recent": self.recent(),
-                "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())]}
+                "experience": self.thinking.experience.told(), "gates": self.last_gates, "working on": [self.telling(w) for w in list(self.running.values())]}
 
     def telling(self, work):
         """A line a person can read about a piece of work in progress."""
@@ -2009,7 +2009,7 @@ class Mind:
                 "deliver": "working out an answer", "practise": "practising on problems it set itself", "tune": "testing a new search judgement",
                 "compress": "looking for parts that methods share", "recheck": "reworking an earlier answer", "use skill": "using another skill",
                 "understand": "understanding what is wanted", "look up": "looking it up", "compute": "writing and running a program", "apply skill": "using one of its skills", "compose": "writing an answer",
-                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake",
+                "hypothesize": "writing down the rule behind the examples as a program", "apply rule": "using a program it wrote", "reflect": "thinking over a mistake", "standing orders": "going the way that worked before", "mend": "putting faults right by a program",
                 "check": "checking the answer against what you want", "measure": "measuring the answer against your wishes", "prepare tests": "writing a test for your wishes about the form", "reconsider": "finding another way",
                 "build": "writing the code and trying it out", "opinion": "working it out a second time, step by step", "think": "thinking it through at length", "use tool": "using a tool it made earlier", "make tool": "making a tool from what worked"}
         return done.get(work.action, work.action) + (f": {kind['title']}" if kind else "")

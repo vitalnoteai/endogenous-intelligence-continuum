@@ -7,6 +7,7 @@ EIC_MODEL_URL names a server elsewhere.
 import json
 import os
 import re
+from math import exp
 from threading import BoundedSemaphore, Event, Lock
 from time import monotonic
 
@@ -39,6 +40,20 @@ def loads(text):
     raise Silent("The model's reply could not be read.")
 
 
+def held(pieces, field):
+    """How likely a model held the words it put into one text field of a JSON reply. pieces: [(word part, logarithm of its chance)]."""
+    text = "".join(t for t, _ in pieces)
+    opened = re.search(rf'"{field}"\s*:\s*"', text)
+    if not opened:
+        return None
+    end, at, total = re.compile(r'(?<!\\)"').search(text, opened.end()), 0, 0.0
+    for token, chance in pieces:
+        if at + len(token) > opened.end() and at < (end.start() if end else len(text)):
+            total += chance
+        at += len(token)
+    return round(exp(total), 4)
+
+
 class Model:
     def __init__(self, url, name="", key="", slots=2):
         self.url, self.name, self.key, self.slots = url.rstrip("/"), name, key, max(1, slots)
@@ -47,8 +62,10 @@ class Model:
         self.spent = {"calls": 0, "read": 0, "written": 0, "seconds": 0.0}
         self.http = httpx.Client(timeout=httpx.Timeout(20, read=300), headers={"Authorization": f"Bearer {key}"} if key else None, trust_env=not self.local)
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None):
-        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers."""
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
+        """One reply. shape: a JSON schema the reply has to follow, in which case the parsed reply is returned. think: word parts it may think for before it answers.
+
+        odds: a text field of the shape. How likely the model itself held these words, from 0 to 1, comes back in the field "odds", None if the server does not say."""
         if isinstance(messages, str):
             messages = [{"role": "user", "content": messages}]
         body = {"messages": messages, "max_tokens": most, "temperature": heat, "stream": True, "stream_options": {"include_usage": True}}
@@ -62,10 +79,14 @@ class Model:
                 body.update(reasoning_budget_tokens=int(think), reasoning_budget_message="\n\nTime is up, so I settle on the best answer so far.\n")
         if shape:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "reply", "strict": True, "schema": shape}}
-        text = self._stream(body, stop or Event(), seconds)
-        return loads(text) if shape else text.strip()
+        if odds:
+            body.update(logprobs=True, top_logprobs=1)
+        pieces = []
+        text = self._stream(body, stop or Event(), seconds, pieces)
+        reply = loads(text) if shape else text.strip()
+        return {**reply, "odds": held(pieces, odds)} if odds else reply
 
-    def _stream(self, body, stop, seconds):
+    def _stream(self, body, stop, seconds, pieces):
         while not self.room.acquire(timeout=0.2):
             if stop.is_set():
                 raise Cut("no longer needed")
@@ -87,6 +108,7 @@ class Model:
                     usage = piece.get("usage") or usage
                     for choice in piece.get("choices") or ():
                         parts.append((choice.get("delta") or {}).get("content") or "")
+                        pieces += [(t.get("token") or "", t.get("logprob") or 0.0) for t in (choice.get("logprobs") or {}).get("content") or ()]
         except (httpx.HTTPError, json.JSONDecodeError) as error:
             raise Silent(f"The model could not be reached: {type(error).__name__}") from None
         finally:

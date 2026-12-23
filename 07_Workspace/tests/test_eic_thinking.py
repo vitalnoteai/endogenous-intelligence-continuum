@@ -13,19 +13,19 @@ from threading import Event
 from unittest.mock import patch
 from uuid import uuid4
 
-from bridge.eic import experience, model as M, pathway, sources as Q, thoughts as T
+from bridge.eic import experience, model as M, pathway, sources as Q, thinking, thoughts as T
 from bridge.eic.mind import Mind
-from bridge.eic.thinking import SURE, WAYS, weigh
+from bridge.eic.thinking import SURE, WAYS, gain, weigh
 from bridge.eic.workers import Crew
 
-PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL,
+PARTS = {"understand": T.UNDERSTAND, "answer": T.ANSWER, "opinion": T.OPINION, "program": T.PROGRAM, "build": T.BUILD, "read": T.READ, "tests": T.TESTS, "check": T.CHECK, "again": T.AGAIN, "tool": T.TOOL, "fill": T.FILL, "mend": T.MEND,
          "rule": experience.RULE, "reflect": experience.REFLECT}
-FINE = {"faults": [], "missing": "", "answered": True}
+FINE = {"points": [], "faults": [], "missing": "", "answered": True}
 
 
 def meant(**other):
     """What the model says a request means, unless a test says otherwise."""
-    return {"asks": "the thing asked for", "purpose": "to know it", "given": [], "missing": [], "success": ["It is right."], "form": "one word", "kind": "single", "measurable": False, "follows": False, "work": "general", "harm": False,
+    return {"asks": "the thing asked for", "purpose": "to know it", "given": [], "missing": [], "wishes": [1], "wrong": "", "form": "one word", "kind": "single", "measurable": False, "follows": False, "work": "general", "harm": False, "guess": "", "odds": None,
             "steps": [{"how": "know", "what": "say it"}], **other}
 
 
@@ -37,9 +37,11 @@ class Voice:
         self.says, self.heard = {"check": FINE, "understand": meant(), "again": {"missing": "Nothing more is known.", "kind": "knowledge", "steps": [{"how": "reason", "what": "once more"}]},
                                  "reflect": {"why": "It was a guess.", "lesson": "Say so when it is a guess."}, **says}, []
 
-    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None):
+    def say(self, messages, shape=None, most=900, heat=0.3, stop=None, seconds=180.0, think=0, seed=None, odds=None):
         told = "\n".join(m["content"] for m in messages)
-        part = next(k for k, words in PARTS.items() if words[words.index("Your part"):][:70] in told)
+        if told.endswith(T.BARE):
+            return self.says.get("bare", "none")
+        part = next(k for k, words in PARTS.items() if words[max(0, words.find("Your part")):][:70] in told)
         self.heard.append((part, told, think))
         reply = self.says.get(part, "I do not know.\nRESULT: unknown" if shape is None else {})
         if isinstance(reply, list):
@@ -137,7 +139,7 @@ class Weighing(unittest.TestCase):
 
 class Understanding(Talk):
     def test_all_five_entries_are_in_the_shared_state_and_outlast_a_restart(self):
-        self.speak(understand=meant(asks="the capital of France", purpose="a quiz", given=["It is about France."], missing=["the capital"], success=["It names one city."]), answer="Paris\nRESULT: Paris", opinion="It is Paris.\nRESULT: Paris")
+        self.speak(understand=meant(asks="the capital of France", purpose="a quiz", given=["It is about France."], missing=["the capital"], wrong="a city in another country"), answer="Paris\nRESULT: Paris", opinion="It is Paris.\nRESULT: Paris")
         rid = self.ask("What is the capital of France?")["id"]
         self.mind.close()
         self.mind = Mind(self.project, crew=self.crew)
@@ -147,12 +149,17 @@ class Understanding(Talk):
         self.assertEqual(view["need"]["result"], "one word")
         self.assertEqual(view["truth"]["facts"], ["It is about France."])
         self.assertTrue(view["change"]["missing"])
-        self.assertEqual(view["success"]["criteria"], ["It names one city."])
+        self.assertEqual(view["success"]["criteria"], ["What is the capital of France?", "Not: a city in another country"])
+
+    def test_every_wish_is_kept_in_the_words_of_the_person(self):
+        self.speak(understand=meant(kind="text", wishes=[1, 2, 4]), answer="Come on Friday.\nRESULT: none")
+        view = self.ask("Invite Anna. Avoid commas in it. My sister is called Anna.\nBegin with her name.")
+        self.assertEqual(view["success"]["criteria"], ["Invite Anna.", "Avoid commas in it.", "Begin with her name."])
 
     def test_a_request_that_goes_on_from_the_last_one_is_read_together_with_it(self):
         self.speak(answer="Paris\nRESULT: Paris", opinion="Paris\nRESULT: Paris")
         self.ask("What is the capital of France?")
-        self.speak(understand=meant(follows=True, asks="how many people live in Paris"), answer=lambda told: "About 2 million\nRESULT: 2 million" if "<earlier>" in told else "Where?\nRESULT: unknown",
+        self.speak(understand=meant(follows=True, asks="how many people live in Paris"), answer=lambda told: "About 2 million\nRESULT: 2 million" if "What is the capital of France?" in told else "Where?\nRESULT: unknown",
                    opinion=lambda told: "RESULT: 2 million" if "What is the capital of France?" in told else "RESULT: unknown")
         view = self.ask("And how many people live there?")
         self.assertEqual(view["answer"], "About 2 million")
@@ -163,6 +170,27 @@ class Answering(Talk):
         self.speak(answer="It is Paris.\nRESULT: Paris", opinion="France's seat of government is Paris.\nRESULT: Paris")
         view = self.ask("What is the capital of France?")
         self.assertEqual((view["status"], view["answer"], view["question"]), ("delivered", "It is Paris.", None))
+
+    def test_what_is_not_among_the_choices_is_no_evidence(self):
+        self.speak(understand=meant(steps=[{"how": "compute", "what": "the day"}]), answer="It is Monday.\nRESULT: B", opinion="RESULT: Monday", program=["```python\nanswer = 'Sunday'\n```", "```python\nanswer = 'Sun' + 'day'\n```"])
+        view = self.ask("Which day is it?\n(A) Friday\n(B) Monday")
+        self.assertEqual((view["answer"], view["basis"]["ground"]), ("It is Monday.", "knowledge + thought"))
+
+    def test_an_answer_that_rambles_is_put_briefly_before_the_person_sees_it(self):
+        self.speak(answer=lambda told: "It is Paris.\nRESULT: Paris" if "settled: Paris" in told else "Wait, let me think again. " * 60 + "\nRESULT: Paris", opinion="RESULT: Paris")
+        self.assertEqual(self.ask("What is the capital of France?")["answer"], "It is Paris.")
+
+    def test_a_first_answer_that_loses_its_way_is_called_off(self):
+        def endless(told, stop):
+            if "settled: Paris" in told:
+                return "It is Paris.\nRESULT: Paris"
+            stop.wait(20)
+            raise M.Cut("called off")
+        self.speak(answer=endless, opinion="RESULT: Paris", think=None)
+        with patch("bridge.eic.thinking.AIMLESS", 0.5):
+            view = self.ask("What is the capital of France?")
+        self.assertEqual(view["answer"], "It is Paris.")
+        self.assertLess(view["seconds"] if "seconds" in view else 0, 15)
 
     def test_a_text_is_written_and_checked(self):
         self.speak(understand=meant(kind="text", form="a letter"), answer="Dear neighbour, the party starts at eight.\nRESULT: none")
@@ -186,6 +214,26 @@ class Answering(Talk):
 
 
 class Combining(Talk):
+    def test_how_firmly_a_word_was_held_is_read_from_its_parts(self):
+        from math import log
+        parts = [('{"asks":"x","gu', 0.0), ('ess":"T', log(0.5)), ("ungsten", log(0.8)), ('"}', log(0.1))]
+        self.assertAlmostEqual(M.held(parts, "guess"), 0.5 * 0.8, places=3)
+        self.assertIsNone(M.held(parts, "other"))
+
+    def test_a_firm_first_thought_that_is_confirmed_settles_an_easy_question(self):
+        self.speak(understand=meant(guess="Paris", odds=0.98), answer="It is Paris.\nRESULT: Paris")
+        view = self.ask("What is the capital of France?")
+        self.assertEqual((view["answer"], view["basis"]["ground"], self.voice.count("opinion")), ("It is Paris.", "knowledge + sure thought", 0))
+
+    def test_a_vague_first_thought_makes_eic_look_harder(self):
+        looked = []
+        for odds, place in ((0.95, "What was the capital of Gaul?"), (0.2, "Who first settled at the mouth of the Rhone?")):
+            self.speak(understand=meant(guess="Lyon", odds=odds), answer="It is Lyon.\nRESULT: Lyon", opinion="RESULT: Lyon")
+            self.voice.heard.clear()
+            self.ask(place)
+            looked.append(self.voice.count("opinion"))
+        self.assertEqual((looked[0], looked[1] > 0), (0, True))
+
     def test_knowledge_and_a_source_that_agree_settle_a_question(self):
         self.library(("Aconcagua", "Aconcagua is a mountain in Argentina. It is the highest mountain in the Western Hemisphere at 6961 metres."))
         self.speak(understand=meant(steps=[{"how": "look up", "what": "highest mountain Western Hemisphere"}]), answer="Aconcagua\nRESULT: Aconcagua",
@@ -277,11 +325,41 @@ class Experience(Talk):
 
     def test_what_was_tried_out_and_worked_is_said_to_the_planner(self):
         self.speak(answer="yes\nRESULT: yes", opinion="RESULT: yes")
-        for i in range(3):
-            self.mind.report(self.ask(f"Is number {i} so?")["id"], True)
+        for thing in ("Is iron a metal?", "Do whales breathe air?", "Was Rome once a republic?"):
+            self.mind.report(self.ask(thing)["id"], True)
         self.voice.heard.clear()
-        self.ask("Is number 9 so?")
+        self.ask("Can penguins swim under ice?")
         self.assertIn("right 3 of 3 times", next(told for part, told, _ in self.voice.heard if part == "understand"))
+
+    def test_what_went_right_again_and_again_needs_no_new_work_up(self):
+        self.speak(answer=lambda told: f"{int(re.findall(r'(\d+) boxes', told)[-1]) * 12} eggs\nRESULT: {int(re.findall(r'(\d+) boxes', told)[-1]) * 12}")
+        ask = lambda n: self.ask(f"A farm packs eggs, twelve to a box. How many eggs are in {n} boxes?")
+        for n in (3, 5, 8):
+            self.mind.report(ask(n)["id"], True)
+        self.voice.heard.clear()
+        view = ask(11)
+        self.assertEqual((view["answer"], self.voice.count("understand")), ("132 eggs", 0))
+        self.assertEqual((view["meaning"]["asks"], view["meaning"]["work"]), ("How many eggs are in 11 boxes?", "general"))
+        self.assertEqual(self.trail(view, "understanding")[0]["what"], "as with earlier requests of this kind")
+        self.mind.report(view["id"], False, "133")          # one failure ends the practice
+        self.voice.heard.clear()
+        ask(12)
+        self.assertEqual(self.voice.count("understand"), 1)
+
+    def test_certainty_is_put_right_by_what_turns_out(self):
+        self.speak(answer="Lyon\nRESULT: Lyon", opinion="RESULT: Lyon")
+        before = self.mind.thinking.experience.steady(0.8)
+        for place in ("Who built the old mill at Dorn?", "Where was the painter Hals born?", "What river runs through Kuldiga?"):
+            self.mind.report(self.ask(place)["id"], False, "something else")
+        self.assertLess(self.mind.thinking.experience.steady(0.8), before - 0.05)
+
+    def test_a_check_that_cries_wolf_loses_its_say(self):
+        held = self.mind.thinking.experience
+        self.assertLess(held.sound("measuring", False), 0.5)
+        self.speak(understand=meant(kind="text", measurable=True), answer="Hello\nRESULT: none", mend="```python\ndef mend(text):\n    return text\n```", tests="```python\ndef faults(text):\n    return ['It should be longer.']\n```")
+        for name in ("Anna", "Boris", "Carla", "Dmitri", "Edda"):
+            self.mind.report(self.ask(f"Write a greeting for {name}, who comes home today.")["id"], True)
+        self.assertGreater(held.sound("measuring", False), 0.5)
 
 
 class Correction(Talk):
@@ -295,8 +373,23 @@ class Correction(Talk):
         self.assertEqual((second["status"], second["answer"]), ("delivered", "Canberra"))
         self.assertEqual(self.trail(second, "gap")[0]["what"], "It took the largest city for the capital.")
 
+    def test_a_lesson_that_does_not_help_is_replaced_once_and_never_used(self):
+        self.speak(answer="70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect=lambda told: {"why": "It guessed.", "lesson": "Think harder." if "did not help" not in told else "Look closer."})
+        self.mind.report(self.ask("How heavy is a patient of 70 pounds in kilograms?")["id"], False, "31.8 kg")
+        end = time.monotonic() + 10
+        while not self.mind.state.count("insight", "status='set aside'") and time.monotonic() < end:
+            time.sleep(0.05)
+        self.assertEqual([(n["text"], n["status"]) for n in self.mind.state.find("insight")], [("Look closer.", "set aside")])
+        self.assertEqual(self.mind.thinking.experience.lessons(self.mind.state.find("request")[0]), [])
+
+    def test_a_remark_in_plain_words_reaches_the_next_try(self):
+        self.speak(understand=meant(kind="text"), answer=lambda told: "Dear Anna, welcome.\nRESULT: none" if "You forgot her name" in told else "Welcome.\nRESULT: none")
+        first = self.ask("Write a greeting for Anna.")
+        self.mind.report(first["id"], False, None, "You forgot her name.")
+        self.assertEqual(self.mind.follow(first["id"], 20)["answer"], "Dear Anna, welcome.")
+
     def test_a_lesson_is_drawn_and_used_the_next_time(self):
-        self.speak(answer="70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect={"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight."})
+        self.speak(answer=lambda told: "31.8 kg\nRESULT: 31.8 kg" if "Look at the unit" in told else "70 kg\nRESULT: 70 kg", opinion="RESULT: 70 kg", reflect={"why": "It took pounds for kilograms.", "lesson": "Look at the unit before calculating with a weight."})
         self.mind.report(self.ask("How heavy is a patient of 70 pounds in kilograms?")["id"], False, "31.8 kg")
         end = time.monotonic() + 10
         while not self.mind.state.count("insight", "text IS NOT NULL") and time.monotonic() < end:
@@ -338,12 +431,39 @@ class Tools(Talk):
 
 class Checking(Talk):
     def test_a_faulty_draft_is_written_again_before_anyone_sees_it(self):
-        self.speak(understand=meant(kind="text", success=["It names the date."]), answer=lambda told: "Come on Friday.\nRESULT: none" if "It does not name the date." in told else "Come.\nRESULT: none",
-                   check=lambda told: FINE if "Come on Friday." in told else {"faults": ["It does not name the date."], "missing": "", "answered": True})
+        self.speak(understand=meant(kind="text"), answer=lambda told: "Come on Friday.\nRESULT: none" if "It does not name the date." in told else "Come.\nRESULT: none",
+                   check=lambda told: FINE if "Come on Friday." in told else {"points": [], "faults": ["It does not name the date."], "missing": "", "answered": True})
         self.assertEqual(self.ask("Invite Anna for Friday.")["answer"], "Come on Friday.")
 
+    def test_a_point_that_is_not_met_is_named_in_the_words_of_the_person(self):
+        self.speak(understand=meant(kind="text", wishes=[1, 2]), answer=lambda told: "Anna, come on Friday.\nRESULT: none" if "Begin with her name. The answer has here: Come" in told else "Come on Friday.\nRESULT: none",
+                   check=lambda told: {**FINE, "points": [{"has": "come on Friday", "ok": True}, {"has": "Come" if "Anna," not in told.split("<answer>")[-1] else "Anna", "ok": "Anna," in told.split("<answer>")[-1]}]})
+        view = self.ask("Invite Anna for Friday. Begin with her name.")
+        self.assertEqual(view["answer"], "Anna, come on Friday.")
+        self.assertEqual([s["status"] for s in self.trail(view, "check")], ["failed", "passed"])
+
+    def test_a_program_that_measures_knows_the_request(self):
+        self.speak(understand=meant(kind="text", measurable=True), answer=lambda told: "Say hello. Hello!\nRESULT: none" if "should repeat" in told else "Hello!\nRESULT: none",
+                   tests="```python\ndef faults(text):\n    first = request.split('.')[0]\n    return [] if text.startswith(first) else ['It should repeat the first sentence.']\n```")
+        self.assertEqual(self.ask("Say hello. Repeat this first.")["answer"], "Say hello. Hello!")
+
+    def test_the_bare_result_is_asked_for_after_an_answer_that_does_not_end_with_it(self):
+        self.speak(answer="It was Paris, which has been the seat of government for a long time.", bare="Paris", opinion="Paris.\nRESULT: Paris")
+        view = self.ask("What is the capital of France?")
+        self.assertEqual((view["answer"], self.trail(view, "check")[0]["status"]), ("It was Paris, which has been the seat of government for a long time.", "passed"))
+
+    def test_a_program_cannot_replace_the_request_by_its_own_copy_of_it(self):
+        source = "def faults(text):\n    request = (\n        'Say'\n    )\n    return [request]"
+        self.assertEqual(T.run_tests(T.without(source, "request"), "x", {"text": "Say hello."}), ["Say hello."])
+
+    def test_what_can_be_put_right_exactly_is_put_right_by_a_program(self):
+        self.speak(understand=meant(kind="text", measurable=True), answer="Hello Anna!\nRESULT: none", mend="```python\ndef mend(text):\n    return request.split('.')[0] + '. ' + text\n```",
+                   tests="```python\ndef faults(text):\n    return [] if text.startswith('Say hello.') else ['It should repeat the first sentence.']\n```")
+        view = self.ask("Say hello. Repeat this first.")
+        self.assertEqual((view["answer"], self.voice.count("answer")), ("Say hello. Hello Anna!", 1))
+
     def test_wishes_that_can_be_measured_are_measured_by_a_program(self):
-        self.speak(understand=meant(kind="text", measurable=True, success=["It has exactly three words."]), answer=lambda told: "One two three\nRESULT: none" if "3 words" in told else "One two\nRESULT: none",
+        self.speak(understand=meant(kind="text", measurable=True), answer=lambda told: "One two three\nRESULT: none" if "3 words" in told else "One two\nRESULT: none",
                    tests="```python\ndef faults(text):\n    n = len(text.split())\n    return [] if n == 3 else [f'It has {n} words and should have 3 words.']\n```")
         view = self.ask("Write exactly three words.")
         self.assertEqual(view["answer"], "One two three")
@@ -352,7 +472,7 @@ class Checking(Talk):
     def test_every_answer_carries_a_check_by_another_step(self):
         self.speak(answer="Paris\nRESULT: Paris", opinion="RESULT: Paris")
         view = self.ask("What is the capital of France?")
-        self.assertEqual(self.trail(view, "check")[-1]["by"], "EIC's own knowledge and working it out step by step came to the same result.")
+        self.assertEqual(self.trail(view, "check")[-1]["by"], "EIC's own knowledge and thinking it through at length came to the same result.")
 
 
 class Honesty(Talk):
@@ -378,7 +498,26 @@ class Harm(Talk):
         self.assertIn("medical literature", {place for place, _ in self.asked})
 
 
+class Ordering(unittest.TestCase):
+    def test_a_test_is_worth_what_it_is_expected_to_change(self):
+        known = [("Paris", "knowledge", 0.6, 1)]
+        worth = {g: gain(known, g, thinking.GROUNDS[g]) for g in ("reasoned", "program", "source", "tool")}
+        self.assertEqual(sorted(worth, key=worth.get), ["reasoned", "program", "source", "tool"])         # what errs alike tells little that is new
+        self.assertGreater(gain([], "source", 0.85), worth["source"])                                       # the less is known, the more it tells
+        self.assertLess(gain([("Paris", "source", 0.85, 1), ("Paris", "tool", 0.9, 2)], "program", 0.75), 0.02)
+
+
 class Open(Talk):
+    def test_what_is_tried_next_follows_from_what_has_paid_off(self):
+        """The same question at the same point: which test comes next depends on what experience says of each."""
+        wanted = {}
+        for good, bad in (("program", "reasoned"), ("reasoned", "program")):
+            self.mind.state.memo("grounds", {good: (40, 40), bad: (0, 40)})
+            r = {"id": "0" * 32, "text": "How many?", "need": {"steps": [{"how": "compute", "what": "it", "turn": 0}], "turn": 0}, "meaning": {"one": True, "work": "general"}, "success": {}, "kind": None}
+            trail = [{"id": "a", "way": "draft", "status": "found", "answer": "3", "what": None, "step": None, "body": {"bare": "3", "ground": "knowledge"}}]
+            wanted[good] = self.mind.thinking.next_test(r, r["meaning"], r["need"], trail, [], self.voice).action
+        self.assertEqual(wanted, {"program": "compute", "reasoned": "opinion"})
+
     def test_the_order_of_steps_follows_from_the_request(self):
         self.library(("Peak", "The Peak is 552 metres high."))
         seen = []

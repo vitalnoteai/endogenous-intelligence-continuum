@@ -98,7 +98,8 @@ function reply(item, open) {
   if (v.note && v.status !== 'confirmed') out += `<p class="hint">${esc(v.note)}</p>`;
   if (open && ['delivered', 'recheck'].includes(v.status))
     out += talk.wrong === item.id
-      ? `<div class="entry"><label for="truth">What is the right answer?</label><textarea id="truth" rows="2"></textarea></div>
+      ? `<div class="entry"><label for="truth">The right answer, if you know it</label><textarea id="truth" rows="2"></textarea></div>
+         <div class="entry"><label for="remark">What is wrong with this one, in your own words</label><textarea id="remark" rows="2"></textarea></div>
          <div class="row">${btn('tellWrong', 'Send correction', 'Send', 'primary')}${btn('dontKnow', 'I only know it is wrong', '', 'stroke')}</div>`
       : `<div class="row">${btn('right', 'This is right', 'Check', 'stroke tiny')}${btn('wrong', 'This is wrong', 'X', 'stroke tiny')}</div>`;
   return out;
@@ -132,9 +133,10 @@ function converse() {
 
 function redraw(scroll) {
   if (!asking() || !el('talk')) return;
-  const live = document.activeElement?.closest?.('#talk [data-row], #truth') && document.activeElement;
+  const live = document.activeElement?.closest?.('#talk [data-row], #truth, #remark') && document.activeElement, said = ['truth', 'remark'].map((id) => [id, el(id)?.value]);
   const spot = live && [live.dataset.row, live.dataset.side, live.id, live.selectionStart];
   el('talk').innerHTML = conversation();
+  for (const [id, text] of said) if (text && el(id)) el(id).value = text;
   if (spot) {
     const back = spot[2] ? el(spot[2]) : document.querySelector(`#teach [data-row="${spot[0]}"][data-side="${spot[1]}"]`);
     back?.focus();
@@ -331,10 +333,10 @@ function askAction(action, value, control) {
     case 'right':
     case 'tellWrong':
     case 'dontKnow': {
-      const truth = action === 'tellWrong' ? el('truth').value.trim() : '';
-      if (action === 'tellWrong' && !truth) return el('truth').focus(), true;
+      const [truth, remark] = action === 'tellWrong' ? ['truth', 'remark'].map((id) => el(id).value.trim()) : ['', ''];
+      if (action === 'tellWrong' && !truth && !remark) return el('truth').focus(), true;
       talk.wrong = null;
-      act(item, () => about(item, { outcome: { correct: action === 'right', answer: truth || null }, wait_seconds: 1 }));
+      act(item, () => about(item, { outcome: { correct: action === 'right', answer: truth || null, remark: remark || null }, wait_seconds: 1 }));
       return true;
     }
     case 'tab':
@@ -395,6 +397,18 @@ function understoodPanel(v, m, b) {
   );
 }
 
+// What outcomes have taught: how far each way is trusted now, lessons that proved themselves, tools and standing practice.
+function learntBlocks(e) {
+  if (!e) return '';
+  const standing = { qualified: 'Proved on the same case', unproved: 'Not proved yet', 'to think over': 'Being thought over', 'set aside': 'Did not help, not used', withdrawn: 'Withdrawn' };
+  return (
+    block('How far it trusts each way', e.ways.length ? table(e.ways.map((w) => ({ way: capital(w.way), right: `${w.right} of ${w.of}`, 'trusted before': percent(w['trusted before']), now: percent(w['trusted now']) }))) : '<p class="hint">No outcome has been reported yet. Tell EIC whether its answers were right, and this changes with each of them.</p>') +
+    block('Lessons from mistakes', e.lessons.length ? '<ul>' + e.lessons.map((l) => `<li>${esc(l.lesson)} <span class="hint">${esc(standing[l.standing] || l.standing)}</span></li>`).join('') + '</ul>' : '') +
+    block('Tools it made', e.tools.length ? table(e.tools.map((t) => ({ tool: t.name, 'what it does': t.about, 'right since': `${t['right since']} of ${t['right since'] + t['wrong since']}`, standing: capital(t.standing) }))) : '') +
+    block('Goes straight to what worked for', points(e['standing orders']))
+  );
+}
+
 function insidePanel() {
   const s = talk.inside;
   if (!s) return '<p class="hint">Reading the state of the system…</p>';
@@ -409,6 +423,7 @@ function insidePanel() {
         <span class="meter ${short ? 'short' : ''}"><i style="width:${Math.max(1.5, Math.min(100, 100 * f.load))}%"></i></span><span>${percent(f.load)}${short ? ` ${icon('CircleAlert', 13)}short` : ''}</span></div>`;
       })
       .join('')}</div><p class="hint">Demand on each function as a share of what it can carry now. Above 100% it is short, and functions that depend on it weaken.</p>`) +
+    learntBlocks(s.experience) +
     block('Working on now', s['working on'].length ? '<ul>' + s['working on'].map((w) => `<li>${esc(capital(w))}</li>`).join('') + '</ul>' : '<p class="hint">Nothing is waiting. EIC is at rest.</p>') +
     block('Parts it built and reuses', s['shared parts'].length ? table(s['shared parts'].map((p) => ({ part: p.name, 'what it does': p.what, 'found in': p.uses + ' places' }))) : '<p class="hint">None yet. A part is named when several tested methods share it.</p>') +
     block('Gates', s.gates ? `<dl class="pairsOf"><dt>Can waiting work be served in time?</dt><dd>${s.gates.service.open ? 'Yes' : 'No, lower-value work is held back'}</dd>

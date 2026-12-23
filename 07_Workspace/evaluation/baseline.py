@@ -15,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HOME = HERE.parent
 
-# NPR 7123.1D, 3.2.2: the owner's words. E1 to E19 are the brief, E20 and E21 are condensed from later messages.
+# NPR 7123.1D, 3.2.2: the owner's words. E1 to E19 are the brief, E20 to E23 are condensed from later messages.
 EXPECTATIONS = {
     "E1": "Build EIC as one continuously operating, self-developing intelligence system.",
     "E2": "Use the architectural diagram as the governing specification.",
@@ -38,6 +38,8 @@ EXPECTATIONS = {
     "E19": "The objective is to engineer a system capable of discovering how to accomplish things its engineers never explicitly taught it to accomplish.",
     "E20": "The mission is the foundational platform of super intelligence. Measure it by something other than the builder's opinion, and make the system meet it.",
     "E21": "It does not matter what is coded if it does not work.",
+    "E22": "It has to learn from every test and apply that continuously.",
+    "E23": "Every answer to how this should be engineered can be translated from some part of the bioclinical healthcare lifecycle, and has to be translated into a computational mechanism for intelligence.",
 }
 
 # NPR 7123.1D, 3.2.2.3: measures of effectiveness. They come from people outside this project.
@@ -73,7 +75,7 @@ REQUIREMENTS = {
     "R2": {"from": "E1 E19 E21", "moves": "M3", "shall": "EIC shall answer requests in ordinary language by itself. It shall ask the person only for what nobody else can know.",
            "mark": "at least 95% of ordinary requests answered; none handed back for worked examples", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py", "bridge/eic/model.py"], "quality": "functional suitability", "care": "MEASURE 2.3, MANAGE 1.1", "try": "V1",
            "verify": ["test_eic_thinking.Answering"]},
-    "R3": {"from": "E4 E9 E18", "moves": "M1 M2 M3", "shall": "One controller shall choose among all mechanisms from what the state holds, run several at once and combine what they find.",
+    "R3": {"from": "E4 E9 E18 E23", "moves": "M1 M2 M3", "shall": "One controller shall choose among all mechanisms from what the state holds, run several at once and combine what they find.",
            "mark": "every mechanism can be reached; where one fits, it is used in at least 90% of cases", "part": ["bridge/eic/mind.py", "bridge/eic/mechanisms.py", "bridge/registry.py"], "quality": "compatibility", "care": "MAP 2.1", "try": "V1",
            "verify": ["test_eic_thinking.Combining", "test_eic_request.Skills"]},
     "R4": {"from": "E5", "moves": "M1 M2", "shall": "When no way leads to a result that passes its check, EIC shall name what is missing: knowledge, a representation, a step of reasoning or a capability.",
@@ -83,25 +85,25 @@ REQUIREMENTS = {
            "care": "MEASURE 2.5, MANAGE 2.3", "try": "V3", "verify": ["test_eic_thinking.Gaps", "test_eic_program"]},
     "R6": {"from": "E7", "moves": "M1 M3", "shall": "Facts taken from outside shall be quoted word for word, with address and date, and calculations shall come from programs that really ran.",
            "mark": "100% of quotations found in their source", "part": ["bridge/eic/sources.py", "bridge/eic/program.py"], "quality": "functional correctness", "care": "MEASURE 2.8, MEASURE 2.9", "try": "V1", "verify": ["test_eic_sources", "test_eic_program"]},
-    "R7": {"from": "E8 E10", "moves": "M1 M2 M3", "shall": "What earlier requests taught shall change how later ones are handled.",
+    "R7": {"from": "E8 E10 E22 E23", "moves": "M1 M2 M3", "shall": "What earlier requests taught shall change how later ones are handled.",
            "mark": "better or sooner with experience than with it wiped, p < 0.05", "part": ["bridge/eic/experience.py", "bridge/eic/mind.py"], "quality": "functional adaptability", "care": "MANAGE 4.2", "try": "V4", "verify": ["test_eic_thinking.Experience"]},
-    "R8": {"from": "E12", "moves": "M1 M2", "shall": "A program that solved a request shall be kept as a tool for others once it has passed tests on cases it was not made from, and shall lose that standing when it fails.",
+    "R8": {"from": "E12 E23", "moves": "M1 M2", "shall": "A program that solved a request shall be kept as a tool for others once it has passed tests on cases it was not made from, and shall lose that standing when it fails.",
            "mark": "no tool in service without such tests; tools used again are right at least 95% of the time", "part": ["bridge/eic/experience.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.4", "try": "V4",
            "verify": ["test_eic_thinking.Tools"]},
-    "R9": {"from": "E13", "moves": "M2 M3", "shall": "After it is told that an answer was wrong, EIC shall work out why and not make the same mistake again.",
+    "R9": {"from": "E13 E22 E23", "moves": "M2 M3", "shall": "After it is told that an answer was wrong, EIC shall work out why and not make the same mistake again.",
            "mark": "at least 90% right the second time, in the same words and in others, with no loss elsewhere", "part": ["bridge/eic/experience.py", "bridge/eic/thinking.py"], "quality": "functional adaptability", "care": "MEASURE 3.3, MANAGE 4.1", "try": "V5",
            "verify": ["test_eic_thinking.Correction"]},
     "R10": {"from": "E14", "moves": "M3", "shall": "No answer shall reach the person before it was checked against each point of success by a step that did not write it.",
             "mark": "100% of answers carry such a check; checked answers are right more often than first drafts", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py"], "quality": "functional correctness", "care": "MEASURE 2.3", "try": "V1", "verify": ["test_eic_thinking.Checking"]},
-    "R11": {"from": "E14 E17", "moves": "M3", "shall": "EIC shall say how sure it is and what that rests on, and be right as often as it says.",
+    "R11": {"from": "E14 E17 E22 E23", "moves": "M3", "shall": "EIC shall say how sure it is and what that rests on, and be right as often as it says.",
             "mark": "stated confidence within 5 points of the share right", "part": ["bridge/eic/thinking.py", "bridge/eic/trust.py"], "quality": "transparency", "care": "MAP 2.2, MEASURE 2.8", "try": "V7", "verify": ["test_eic_thinking.Honesty"]},
-    "R12": {"from": "E15", "moves": "M1 M2 M3", "shall": "All parts shall learn from the same requests in one state, and be examined as one system by questions, keys and scoring that come from outside.",
+    "R12": {"from": "E15 E22", "moves": "M1 M2 M3", "shall": "All parts shall learn from the same requests in one state, and be examined as one system by questions, keys and scoring that come from outside.",
             "mark": "every trial goes through eic.request; no key written by the builder", "part": ["evaluation/baseline.py", "bridge/eic/pathway.py"], "quality": "functional suitability", "care": "MEASURE 1.2, MEASURE 2.1, MEASURE 2.13", "try": "V1",
             "verify": ["test_eic_request.Door"]},
     "R13": {"from": "E16", "moves": "M1 M2 M3", "shall": "Which way EIC takes shall follow from the request and from experience. No answer, no test question and no fixed order of steps shall stand in the code.",
             "mark": "no text of any trial in the code; orders of steps differ between requests; learned choices can be overturned", "part": ["bridge/eic/thinking.py", "bridge/eic/thoughts.py", "bridge/eic/mind.py"], "quality": "functional adaptability", "care": "MEASURE 2.13", "try": "V3",
             "verify": ["test_eic_thinking.Open", "test_eic_learning.Judgement"]},
-    "R14": {"from": "E1 E2", "moves": "M1 M2", "shall": "EIC shall go on by itself: finish open requests after a restart, and practise and test itself when nobody waits. The seventeen functions of the diagram shall steer what it does next.",
+    "R14": {"from": "E1 E2 E22 E23", "moves": "M1 M2", "shall": "EIC shall go on by itself: finish open requests after a restart, and practise and test itself when nobody waits. The seventeen functions of the diagram shall steer what it does next.",
             "mark": "every open request is finished after a restart; every function is measured from real work", "part": ["bridge/eic/mind.py", "bridge/eic/field.py"], "quality": "reliability", "care": "MEASURE 2.4", "try": "V4",
             "verify": ["test_eic_thinking.Restart", "test_eic_state.Functions"]},
     "R15": {"from": "E17", "moves": "M3", "shall": "Where a wrong answer could hurt someone, EIC shall consult a source or say plainly that it did not, and give the safe first step first.",
@@ -116,9 +118,54 @@ REQUIREMENTS = {
             "mark": "first sign of work within 2 seconds; half of ordinary requests answered within 60 seconds on four processor cores", "part": ["bridge/eic/mind.py", "live/ask.js"], "quality": "performance efficiency", "care": "MEASURE 2.12", "try": "V1",
             "verify": ["test_eic_thinking.Control"]},
     "R19": {"from": "E19 E20", "moves": "M1 M2 M4", "shall": "Facing a system it has never seen, EIC shall build a model of it from its own experiments, predict with it, mend it where predictions fail, and act on it.",
-            "mark": "score on ARC-AGI-3 public games and ASI-Bench B3, reported whatever it is", "part": ["bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
+            "mark": "score on ARC-AGI-3 public games and ASI-Bench B3, reported whatever it is", "part": ["bridge/eic/worlds.py", "bridge/eic/thinking.py", "bridge/eic/program.py"], "quality": "functional adaptability", "care": "MEASURE 2.5", "try": "V6", "verify": ["test_eic_thinking.Worlds"]},
     "R20": {"from": "E17 E20", "moves": "M4", "shall": "EIC shall be called superintelligent only when M4 is met, by results that others can repeat.",
             "mark": "the word appears nowhere as a claim until then", "part": ["evaluation/baseline.py"], "quality": "transparency", "care": "MANAGE 1.1, MANAGE 1.4", "try": "V6", "verify": ["test_baseline"]},
+}
+
+# How each requirement is met, translated from the part of the healthcare lifecycle that solves the same problem in a living system.
+# (what happens there, the mechanism it becomes, where that stands)
+TRANSLATION = {
+    "R1": ("One chart for life. History, complaint, findings, working diagnosis and goal of care are written down before treatment, and everyone on the team reads and writes the same chart.",
+           "One stored state holds the meaning, the need, what is true, what is missing and what a right answer must fulfil. Every mechanism reads it and writes to it, and what one request leaves behind is the starting point of the next.", "state.py, Thinking.moves"),
+    "R2": ("The emergency department takes whoever walks in, without a referral and without a label.",
+           "A first impression and a full work-up of the request start side by side. The first impression is itself evidence, weighed by the probability the language model gave its words.", "Thinking.moves, thoughts.understand"),
+    "R3": ("The team leader orders the test that can change the plan soonest, and several people work at once.",
+           "For every step that could be taken, the expected rise in the probability of the right decision is worked out over all results the step could have, times its learned chance of success, for each second it takes. The best goes first.", "gain, Thinking.next_test, Mind.chance"),
+    "R4": ("When the differential does not close, the team says what it is missing: a history, an image, a specialist or a treatment nobody has.",
+           "Below the threshold for a decision, the kind of gap is named (knowledge, representation, reasoning, capability), and the name decides which mechanism is called in.", "Thinking.reconsidering, thoughts.reconsider"),
+    "R5": ("Second-line treatment and a second opinion from someone who did not see the first.",
+           "Two ways that go wrong for the same reason tell little together. The chance that two wrong ways agree is kept for each pair, so ways of different origin count for more.", "together, weigh"),
+    "R6": ("A laboratory value counts for more than an impression.",
+           "Numbers come from programs that ran, and facts from quotations found word for word in their source. Both carry a higher likelihood than the language model's memory, moved by how often they turn out right.", "program.py, sources.py"),
+    "R7": ("The registry. Every outcome of every patient changes what is done for the next one, and what has proved itself becomes a standing order.",
+           "Counts of right and wrong are kept for every way of solving, overall and for each kind of work, and move its probability after each outcome (a Beta posterior). A kind that went right again and again takes the way that worked without a new work-up. One failure ends that.", "Experience.judged, Experience.orders"),
+    "R8": ("A new drug passes trial phases, is watched after approval and is withdrawn when it harms.",
+           "A program that solved one request is generalised and tried on cases it was not made from. It goes into service after passing, its results are counted, and a failure takes it out.", "make_tool, Experience.made, Experience.judged"),
+    "R9": ("Morbidity and mortality review: what happened, at which step, and would the change have saved this patient?",
+           "Every step of the failed request is laid open, a cause and a lesson are proposed, and the same request is replayed with the lesson. Only a lesson that leads to the right answer is kept. Otherwise another cause is sought.", "Experience.think_over, Experience.learned"),
+    "R10": ("The independent double check before a high-alert drug, and the knowledge of how often an alarm is false.",
+            "A step that did not write the answer tests it against each point of success. How often each sort of check is right when it passes and when it objects is counted, so a check that cries wolf loses its say.", "Thinking.checked, Experience.sound"),
+    "R11": ("The reflex that holds blood pressure at its set point: the error itself drives the correction.",
+            "The difference between the stated probability and the outcome moves a correction on all later statements, in log odds.", "Experience.steady"),
+    "R12": ("A trial run by one team and judged by another, on patients nobody selected.",
+            "One entry, one state and one loop of learning for all mechanisms. Questions, keys and scoring come from outside.", "pathway.py, evaluation"),
+    "R13": ("Clinical judgement in place of a cookbook: the order of steps follows from the patient.",
+            "No order of steps is written anywhere. It falls out of the values above, so it changes with the request and with experience.", "Thinking.next_test, Experience.orders"),
+    "R14": ("Autonomic regulation on several time scales, and sleep, in which the day is replayed and consolidated.",
+            "Seventeen functions are measured from real work, and their distance from where they should be steers what is done next. When nobody waits, mistakes are thought over, rules are sought for kinds that keep coming back, and tools are made and tested.", "field.py, Mind, Experience.studying"),
+    "R15": ("First do no harm: with a high-risk patient the bar for sending them home is higher, and the airway comes first.",
+            "Where a mistake could hurt, the probability needed to stop looking rises and another test is worth more time. The safe first step comes first in the answer.", "Thinking.next_test, SURE"),
+    "R16": ("Isolation, and the barrier that lets glucose into the brain and keeps poisons out.",
+            "Programs run in a process the kernel refuses everything but computing. Only search words leave the machine, and what comes in from outside is quoted and never obeyed.", "program.seal, sources.py"),
+    "R17": ("Consent, and the right to refuse at any time.",
+            "Stopping cuts running work off at once. A correction is evidence of the strongest kind and starts the request again.", "Mind.report, pathway.py"),
+    "R18": ("The monitor at the bedside, and the clock from door to needle.",
+            "Each step is shown while it runs, and its seconds count against its worth, so slow tests are ordered only when they can change the decision enough.", "Mind.telling, PRICE"),
+    "R19": ("An unknown poison: give a small challenge, watch the response, and narrow down the mechanism.",
+            "Act on a world, compare what happens with what the present model predicts, mend the model where they differ, and prefer the action that teaches or promises most.", "worlds.py"),
+    "R20": ("Endpoints are fixed before the trial begins.",
+            "Pass marks stand in this file before anything is measured against them.", "evaluation/baseline.py"),
 }
 
 # NPR 7123.1D, 3.2.14: what could go wrong, and which requirement holds it.
@@ -181,6 +228,7 @@ def faults():
         out += [f"{name} has no {field}" for field in ("shall", "mark", "part", "quality", "care", "verify") if not r.get(field)]
         out += [f"{name} is validated by {r['try']}, which does not exist"] if r["try"] not in TRIALS else []
         out += [f"{name} does not say what EIC shall do"] if " shall " not in r["shall"] else []
+        out += [f"{name} is not translated from the healthcare lifecycle"] if len(TRANSLATION.get(name, ())) != 3 else []
         met, moved = met | set(r["from"].split()), moved | set(r["moves"].split())
     out += [f"No requirement meets {e}: {EXPECTATIONS[e]}" for e in EXPECTATIONS if e not in met]
     out += [f"No requirement moves {m}: {MEASURES[m]['name']}" for m in MEASURES if m not in moved]
@@ -215,10 +263,13 @@ def document():
            f"Of {len(states)} requirements, {count['Validated']} are validated, {count['Failed its trial']} failed their trial, {count['Tests exist, not validated']} have tests but no trial yet, and {count['Open']} are open.", "",
            "## The bar", "", "| | What | Test | Known results | Pass mark |", "| --- | --- | --- | --- | --- |"]
     out += [f"| {k} | {m['name']} | [{m['test']}]({m['source']}) | {m['known']} | {m['mark']} |" if m["source"].startswith("http") else f"| {k} | {m['name']} | {m['test']} ({m['source']}) | {m['known']} | {m['mark']} |" for k, m in MEASURES.items()]
-    out += ["", "## The brief, in the owner's words", "", "E1 to E19 are the brief as it was given. E20 and E21 are condensed from later messages.", "", "| | Expected | Met by |", "| --- | --- | --- |"]
+    out += ["", "## The brief, in the owner's words", "", "E1 to E19 are the brief as it was given. E20 to E23 are condensed from later messages.", "", "| | Expected | Met by |", "| --- | --- | --- |"]
     out += [f"| {e} | {text} | {', '.join(n for n, r in REQUIREMENTS.items() if e in r['from'].split())} |" for e, text in EXPECTATIONS.items()]
     out += ["", "## Requirements", "", "| | EIC shall | Pass mark | Moves | Part | Quality (25059) | NIST AI RMF | Trial | Status |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     out += [f"| {n} | {r['shall']} | {r['mark']} | {r['moves']} | {', '.join(f'`{p}`' for p in r['part'])} | {r['quality']} | {r['care']} | {r['try']} | {states[n]} |" for n, r in REQUIREMENTS.items()]
+    out += ["", "## From the healthcare lifecycle to computation", "", "Every requirement is a problem that living systems and the people who treat them have already solved. This is how each solution is translated, where the translation stands in the code, and which trial measures it.", "",
+            "| | In the healthcare lifecycle | As computation | Where | Measured by |", "| --- | --- | --- | --- | --- |"]
+    out += [f"| {n} | {there} | {here} | {where} | {REQUIREMENTS[n]['try']}: {REQUIREMENTS[n]['mark']} |" for n, (there, here, where) in TRANSLATION.items()]
     out += ["", "## Trials, all through the ordinary entry", "", *[f"- **{k}** {v}" for k, v in TRIALS.items()]]
     out += ["", "## What could go wrong", "", "| | Risk | Held by | How |", "| --- | --- | --- | --- |", *[f"| {k} | {a} | {b.replace(' ', ', ')} | {c} |" for k, (a, b, c) in RISKS.items()]]
     out += ["", "## Decisions", "", "| Question | Choice | Why not otherwise |", "| --- | --- | --- |", *[f"| {a} | {b} | {c} |" for a, b, c in DECISIONS]]

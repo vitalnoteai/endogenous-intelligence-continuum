@@ -47,6 +47,7 @@ class Example(Inputs):
 class Outcome(Inputs):
     correct: bool = Field(description="Was the delivered answer right?")
     answer: str | None = Field(default=None, max_length=60000, description="The right answer, when the delivered one was wrong and you know it.")
+    remark: str | None = Field(default=None, max_length=4000, description="What was wrong or good about it, in your own words.")
 
 
 PROJECT = Field(default="local", pattern=r"^[A-Za-z0-9_-]{1,48}$", title="Project", description="Requests in one project share memory, methods and evidence.")
@@ -100,7 +101,7 @@ def request(args):
         if args.stop:
             return finish(m.stop(args.regarding))
         if args.outcome:
-            view = m.report(args.regarding, args.outcome.correct, args.outcome.answer)
+            view = m.report(args.regarding, args.outcome.correct, args.outcome.answer, args.outcome.remark)
         if examples:
             view = m.teach(args.regarding, examples, **times)
         elif args.data is not None:
