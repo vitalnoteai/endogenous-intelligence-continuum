@@ -8,7 +8,8 @@ its own. A change that gets more cases right becomes the next draft. Every draft
 the examples, so a misleading precedent costs time and nothing else.
 """
 from collections import Counter
-from itertools import islice, product
+from itertools import count, islice, product
+from math import log2
 from time import monotonic
 
 from .language import FNS, OPS, SPECIAL, attempt, bits, children, constant_bits, free, substitute, with_children
@@ -133,7 +134,8 @@ class Desk:
         chosen = list(goal.view[0]) if goal.known > 12 else list(range(goal.known))
         self.rows = [r for r in chosen if r < goal.known][:12]
         self.drafts, self.seen, self.taken, self.read = [], set(), 0, False
-        self.open, self.score, self.first = None, 0, 0
+        self.open, self.score, self.first = None, 0, 0           # the draft being changed now, kept across time limits
+        self.parts, self.fine = [], ()                           # parts of a draft still to be questioned, and the cases it gets right
 
 
 def marks(goal, expr, rows, library):
@@ -165,6 +167,22 @@ def gather(solver, node, desk):
     del desk.drafts[40:]
 
 
+def closest(solver, goal, most=3):
+    """The rules that came nearest without explaining every case, with the share each gets right: (rule, size, how, share).
+
+    An exception costs as many bits as its answer and its place in the list, so a rule does not come
+    out ahead by growing special cases.
+    """
+    node, held, toll = solver.node(goal), {}, goal.evidence() / goal.known + log2(goal.known + 1)
+    drafts = [e for _, e in node.memory.get("nearly", ())]
+    for name in ("adapting", "repairing"):
+        drafts += [d[2] for d in node.memory[name].drafts[:4]] if name in node.memory else []
+    for expr in drafts:
+        if expr[0] not in SPECIAL and repr(expr) not in held:
+            held[repr(expr)] = (expr, bits(expr), ("approximation",), sum(marks(goal, expr, range(goal.known), solver.library)) / goal.known)
+    return sorted((h for h in held.values() if h[3] > 0.2), key=lambda h: h[1] + (1 - h[3]) * goal.known * toll)[:most]
+
+
 def desk_of(node, name):
     if name not in node.memory:
         node.memory[name] = Desk(node.goal)
@@ -180,15 +198,18 @@ def adapt(solver, node, deadline):
             if not desk.drafts:
                 return
             score, _, expr, right = desk.drafts.pop(0)
-            if all(right):
-                yield Solution(expr, bits(expr))
             desk.score = -score
             desk.first = next((i for i, x in enumerate(right) if not x), 0)
             desk.open = changes(solver, node, expr)
+            if all(right):
+                yield Solution(expr, bits(expr))
         first = desk.rows[desk.first]
-        for n, expr in enumerate(desk.open):
-            if n % 16 == 0 and monotonic() > deadline:
+        for n in count(1):
+            if n % 16 == 0 and monotonic() > deadline:          # before the next change is taken up, so none is skipped
                 return
+            expr = next(desk.open, None)
+            if expr is None:
+                break
             ok, value = attempt(expr, goal.env(first), solver.library, STEPS)
             if not ok or not agree(value, goal.out[first]):
                 continue
@@ -208,6 +229,10 @@ def adapt(solver, node, deadline):
 
 # ---------------------------------------------------------------- which part is to blame, and what should it have been
 
+class Unfinished(Exception):
+    pass
+
+
 def held(goal, kind, row):
     """Values of one kind that a part could plausibly have had in one case."""
     if kind == "bool":
@@ -226,7 +251,7 @@ def blame(solver, goal, expr, right, path, kind, part, deadline):
     choices = {}
     for r in range(goal.known):
         if monotonic() > deadline:
-            return None
+            raise Unfinished
         env = goal.env(r)
         if right[r]:
             ok, value = attempt(part, env, solver.library, STEPS)
@@ -258,23 +283,28 @@ def repair(solver, node, deadline):
     goal, desk = node.goal, desk_of(node, "repairing")
     gather(solver, node, desk)
     plans = node.memory.setdefault("repairs", [])
-    while desk.drafts and len(plans) < 60 and monotonic() < deadline:
-        score, _, expr, right = desk.drafts.pop(0)
-        if all(right):
-            yield Solution(expr, bits(expr))
-        if -score < max(1, 0.25 * len(right)):
+    now = monotonic()
+    until = now + 0.4 * (deadline - now) if plans else deadline     # with something to go on, most of the time goes to that
+    while (desk.parts or desk.drafts) and len(plans) < 60 and monotonic() < until:
+        if not desk.parts:
+            score, _, expr, right = desk.drafts.pop(0)
+            if -score >= max(1, 0.25 * len(right)):
+                desk.fine = marks(goal, expr, range(goal.known), solver.library)
+                desk.parts = [(expr, path, e) for path, e, bound in spots(expr) if path and e[0] != "fn" and not set(free(e)) & bound]
+            if all(right):
+                yield Solution(expr, bits(expr))
             continue
-        fine = marks(goal, expr, range(goal.known), solver.library)
-        for path, e, bound in spots(expr):
-            if not path or e[0] == "fn" or set(free(e)) & bound:
-                continue
-            ok, value = next((t for t in (attempt(e, goal.env(r), solver.library, STEPS) for r in range(goal.known) if fine[r]) if t[0]), (False, None))
-            kind = kind_of(value) if ok else None
-            if kind not in ("int", "bool", "str", "dec"):
-                continue
-            found = blame(solver, goal, expr, fine, path, kind, e, deadline)
+        (expr, path, e), fine = desk.parts[0], desk.fine
+        ok, value = next((t for t in (attempt(e, goal.env(r), solver.library, STEPS) for r in range(goal.known) if fine[r]) if t[0]), (False, None))
+        kind = kind_of(value) if ok else None
+        if kind in ("int", "bool", "str", "dec"):
+            try:
+                found = blame(solver, goal, expr, fine, path, kind, e, until)
+            except Unfinished:                                  # this part is questioned again next time
+                break
             if found:
                 plans.append((-(sum(fine) + found[0]), bits(expr), expr, path, sum(fine), found[1]))
+        desk.parts.pop(0)
     plans.sort(key=lambda p: p[:2])
     for plan, seconds in shares(solver, plans[:8], deadline, 0.06, lambda p: p[-1]):
         _, _, expr, path, before, sub = plan

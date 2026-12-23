@@ -8,6 +8,7 @@ import hashlib
 from collections import Counter, OrderedDict
 from decimal import Decimal
 from functools import lru_cache
+from heapq import heappop, heappush
 from itertools import islice
 from math import log2
 from time import monotonic
@@ -196,6 +197,7 @@ class Space:
         self.prices, self.library, self.signatures = prices, library, signatures
         self.levels, self.seen, self.level, self.total, self.cap = {}, {}, 0, 0, cap
         self.tried, self.plan, self.mass, self.users = 0, None, 0, []
+        self.work, self.late, self.filling = None, [], False        # what a time limit interrupted, and entries found by other means
         width = len(columns[0]) if columns else 1
         for n, column in zip(names, columns):
             self.add(kinds[n], costs.get(n, 2 if len(names) < 6 else 3), column, ("var", n))
@@ -246,17 +248,66 @@ class Space:
         return self.total >= self.cap
 
     def grow(self, deadline, top=26):
-        """Extend level by level. True once every expression up to that price has been considered."""
-        while self.level < top:
+        """Extend level by level, carrying on wherever time last ran out. True once every expression up to that price has been considered."""
+        while self.level < top or self.late or self.work is not None:
             if self.full:
                 return False
-            self.level += 1
-            if not self._fill(self.level, deadline):
-                self.level -= 1
-                return False
+            if self.work is None:
+                self.filling = not self.late
+                self.work = self._fill(self.level + 1) if self.filling else self._with(*heappop(self.late))
+            for _ in self.work:
+                if monotonic() > deadline or self.full:
+                    return False
+            self.work = None
+            self.level += self.filling
         return True
 
-    def _fill(self, price, deadline):
+    def enter(self, kind, price, values, expr):
+        """Add something found by other means. It still has to meet everything this space has already passed."""
+        if not self.add(kind, price, values, expr):
+            return False
+        if price < self.level + (self.work is not None):
+            heappush(self.late, (price, self.total, kind, values, expr))
+        return True
+
+    def _with(self, price, _, kind, values, expr):
+        """What one late entry makes with all the others, up to the level already reached."""
+        if self.plan is None:
+            self.plan = self._forms()
+        count = 0
+        for name, own, kinds, result in list(self.plan):
+            room = self.level - own - price
+            if kind not in kinds or room < len(kinds) - 1:
+                continue
+            run, same = self.runner(name), name in OPS and OPS[name].swap and len(set(kinds)) == 1
+            for slot in range(1 if same else len(kinds)):
+                if kinds[slot] != kind:
+                    continue
+                for cost, others in self._choices(kinds[:slot] + kinds[slot + 1:], room):
+                    count += 1
+                    if count % 64 == 0:
+                        yield
+                    args = (*others[:slot], (values, expr), *others[slot:])
+                    try:
+                        made = tuple(map(run, *(v for v, _ in args)))
+                    except FAULTS:
+                        continue
+                    if _fits(made):
+                        self.enter(result, cost + own + price, made, (name, *(e for _, e in args)))
+        self.tried += count
+
+    def _choices(self, kinds, room):
+        """Every choice of entries of these kinds whose prices add up to no more than there is room for."""
+        if not kinds:
+            yield 0, ()
+            return
+        for price in sorted(p for p in self.levels[kinds[0]] if p <= room - len(kinds) + 1):
+            for entry in tuple(self.levels[kinds[0]][price]):
+                for cost, others in self._choices(kinds[1:], room - price):
+                    yield price + cost, (entry, *others)
+
+    def _fill(self, price):
+        """Everything of exactly this price. Pauses often, so that a time limit can take hold."""
         if self.plan is None:
             self.plan = self._forms()
         plan, levels, count = self.plan, self.levels, 0
@@ -267,8 +318,10 @@ class Space:
             run = self.runner(name)
             seen = self.seen.get(result)
             if len(kinds) == 1:
-                for values, expr in levels[kinds[0]].get(budget, ()):
-                    self.tried += 1
+                for i, (values, expr) in enumerate(levels[kinds[0]].get(budget, ())):
+                    count += 1
+                    if i % 64 == 63:
+                        yield
                     try:
                         made = tuple(map(run, values))
                     except FAULTS:
@@ -276,8 +329,7 @@ class Space:
                     if (seen is None or made not in seen) and _fits(made):
                         self.add(result, price, made, (name, expr))
                         seen = self.seen.get(result)
-                if monotonic() > deadline or self.total > self.cap:
-                    return False
+                yield
             elif len(kinds) == 2:
                 swap = name in OPS and OPS[name].swap and kinds[0] == kinds[1]
                 left, right = levels[kinds[0]], levels[kinds[1]]
@@ -295,9 +347,7 @@ class Space:
                             if (seen is None or made not in seen) and _fits(made):
                                 self.add(result, price, made, (name, ea, eb))
                                 seen = self.seen.get(result)
-                        if monotonic() > deadline or self.total > self.cap:
-                            self.tried += count
-                            return False
+                        yield
             else:
                 spans = [levels[k] for k in kinds]
                 for a in sorted(spans[0]):
@@ -316,11 +366,8 @@ class Space:
                                     if (seen is None or made not in seen) and _fits(made):
                                         self.add(result, price, made, (name, ea, eb, ec))
                                         seen = self.seen.get(result)
-                            if monotonic() > deadline or self.total > self.cap:
-                                self.tried += count
-                                return False
+                            yield
         self.tried += count
-        return True
 
 
 class Shelf:
@@ -389,7 +436,7 @@ class Bank:
 
     def add(self, kind, price, values, expr):
         """Enter something found by other means, for this goal and every other that shares its quantities."""
-        added = self.open().add(kind, price, values, expr)
+        added = self.open().enter(kind, int(price), values, expr)
         if added and not self.free and (kind == self.goal.kind or self.approx):
             self.compare()
         return added

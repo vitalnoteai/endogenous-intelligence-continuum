@@ -10,7 +10,7 @@ This repository accompanies *Endogenous Intelligence Continuum: From the Full He
 
 ## Start here
 
-**[EIC](07_Workspace/README.md)** is one continuously running system. Ask it for something in your own words. When it has a tested method it answers. When it does not, it says what is missing, learns it from examples, tests what it learned on cases it kept aside, and returns to your request. Tell it when an answer was wrong and it withdraws the method with everything that rested on it, then looks again. [Start it and connect to it](07_Workspace/CONNECTIONS.md).
+**[EIC](07_Workspace/README.md)** is one continuously running system. Ask it for something in your own words. When it has a tested method it answers. When it does not, it says what is missing, learns it from examples, tests what it learned on cases it kept aside, and returns to your request. Tell it when an answer was wrong and the method loses its standing, everything that rested on it is checked again, and the search reopens. [Start it and connect to it](07_Workspace/CONNECTIONS.md).
 
 **[The RC-3.0 translator](07_Workspace/translator/README.md)** calculates which observations suffice for a decision under a stated finite model. Browse the [mathematics for all 1,084 entries](07_Workspace/translator/ledger/README.md) and the [baseline](07_Workspace/translator/BASELINE.md), including the limits of the class interpretations.
 

@@ -11,7 +11,7 @@ from time import monotonic
 from . import constrain, steps
 from .language import FAULTS, FNS, Steps, attempt, bits, evaluate
 from .search import Bank, Goal, Solution, arithmetic, agree
-from .solve import shares, tactic
+from .solve import resume, shares, tactic
 from .values import near, typeof, unify, weight
 
 INTS = ((0, 3), (1, 3), (2, 4))
@@ -278,8 +278,8 @@ def each(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 11)
     out_item = item_kind(goal.kind)
-    known = node.memory.get("each")
-    if known is None:
+    known, level = node.memory.get("each", ((), 0))
+    if not known or bank.level > level + 2:                 # more has been built since, so there may be better lists to walk through
         found = [c for c in pieces(solver, node, bank, deadline) if all(len(x) == len(y) for x, y in zip(c[1], bank.target))]
         found += list(ranges(solver, node, bank, deadline))
         if not found and monotonic() < deadline:
@@ -288,10 +288,10 @@ def each(solver, node, deadline):
                 values = [attempt(s.expr, goal.env(r), solver.library) for r in bank.rows]
                 if all(ok and 0 <= v <= 1000 for ok, v in values):
                     found.append((int(s.bits) + 6, tuple(tuple(range(v)) for _, v in values), ("upto", s.expr), ("list", "int")))
-        found.sort(key=lambda t: t[0] - 3 * _resemblance(t[1], bank.target))
-        known = found[:7]
-        if known:
-            node.memory["each"] = known
+        likely = lambda t: t[0] - 3 * _resemblance(t[1], bank.target)
+        new = sorted((c for c in found if c[2] not in {k[2] for k in known}), key=likely)
+        known = sorted([*known, *new[:3 if known else 7]], key=likely)
+        node.memory["each"] = known, bank.level
     name, index = fresh(goal, "x", "i")
     subs = []
     for price, values, expr, kind in known:
@@ -506,6 +506,17 @@ def _trials(y, start, up, given):
 
 # ---------------------------------------------------------------- repetition
 
+def in_turn(node, name, items, first, deadline):
+    """The likeliest starting point first and most often, the others in between, each looked into more deeply every time."""
+    visits = node.memory.setdefault(name, Counter())
+    while items and monotonic() < deadline:
+        _, item = min(enumerate(items), key=lambda t: t[0] + visits[t[1][2]])
+        if visits[item[2]] > 12:
+            return
+        visits[item[2]] += 1
+        yield item, first + 2 * min(9, visits[item[2]] - 1)
+
+
 @tactic("grow_list", lambda g: is_list(g.kind) and any(len(y) > 1 for y in g.out), "each item follows from the items before it", makes="grow")
 def grow_list(solver, node, deadline):
     goal = node.goal
@@ -532,11 +543,8 @@ def peel_off(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 5)
     (state,) = fresh(goal, "s")
-    level = 12 + 2 * min(9, node.rounds.get("peel_off", 0))
     starts = [(p, v, e, k) for k in list(bank.levels) if is_seq(k) or k == "int" for p, v, e in bank.entries(k, 12, 5) if e[0] != "const"]
-    for price, values, expr, kind in sorted(starts, key=lambda t: t[0])[:6]:
-        if monotonic() > deadline:
-            return
+    for (price, values, expr, kind), level in in_turn(node, "peeled", sorted(starts, key=lambda t: t[0])[:6], 12, deadline):
         columns = {state: values}
         inner = goal.part(columns, (), None, (state,), (kind,), (list(range(len(values))), []))
         small = solver.explore(inner, goal, 30000)
@@ -596,10 +604,9 @@ def accumulate(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 7)
     held, name = fresh(goal, "a", "x")
-    level = 11 + 2 * min(9, node.rounds.get("accumulate", 0))
     blanks = {"int": (0, 1), "dec": (Decimal(0),), "str": ("",), "bool": (True, False)}
     starts = [("const", c) for c in blanks.get(goal.kind, ((),) if is_list(goal.kind) else ())]
-    for price, values, expr, kind in pieces(solver, node, bank, deadline)[:4]:
+    for (price, values, expr, kind), level in in_turn(node, "carried", pieces(solver, node, bank, deadline)[:4], 11, deadline):
         inner = item_kind(kind)
         items = [x for xs in values for x in xs]
         if not items:
@@ -640,11 +647,8 @@ def repeat_step(solver, node, deadline):
     goal = node.goal
     bank = solver.bank(node, deadline, 9)
     (state,) = fresh(goal, "s")
-    level = 13 + 2 * min(9, node.rounds.get("repeat_step", 0))
     tried = node.memory.setdefault("stepped", set())
-    for price, values, expr in bank.entries(goal.kind, 6, 6):
-        if expr[0] == "const":
-            continue
+    for (price, values, expr), level in in_turn(node, "repeated", [t for t in bank.entries(goal.kind, 6, 6) if t[2][0] != "const"], 13, deadline):
         inner = goal.part({state: values}, (), None, (state,), (goal.kind,), (list(range(len(values))), []))
         small = solver.explore(inner, goal, 20000)
         small.grow(monotonic() + 0.5 * max(0.0, deadline - monotonic()), level)
@@ -1034,10 +1038,13 @@ def fill_blanks(solver, node, deadline):
         "learn the rule from the examples inside the request itself")
 def own_examples(solver, node, deadline):
     goal = node.goal
-    if solver.depth > 1 or node.memory.get("own"):
+    if solver.depth > 1:
         node.closed.add("own_examples")
         return
-    node.memory["own"] = True
+    yield from resume(node, "own_examples", lambda: pairings(goal), deadline)
+
+
+def pairings(goal):
     plans = []
     for n in goal.names:
         k = goal.kinds[n]

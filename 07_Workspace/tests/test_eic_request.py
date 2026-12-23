@@ -14,8 +14,10 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from bridge import registry
-from bridge.eic import pathway
+from bridge.eic import pathway, understand as U
+from bridge.eic.language import substitute
 from bridge.eic.mind import Brief, Mind
+from bridge.eic.values import unpack
 from bridge.eic.workers import Crew, apply
 from bridge.server import app
 
@@ -69,7 +71,7 @@ class Asking(unittest.TestCase):
             view = again.ask(text, wait=20)
             self.assertEqual((view["status"], view["answer"], view["question"]), ("delivered", right, None))
 
-    def test_a_wrong_answer_withdraws_the_rule_and_everything_resting_on_it(self):
+    def test_a_wrong_answer_costs_the_rule_its_standing_and_puts_what_rested_on_it_in_doubt(self):
         rule = lambda a, b: min(a + b, 90)          # the ceiling never shows in the first examples
         view = self.mind.ask(dose(self.rng, rule, high=30)[0], self.shown(rule, 14, high=30), wait=40)
         self.assertEqual(view["status"], "delivered", view["question"])
@@ -79,7 +81,8 @@ class Asking(unittest.TestCase):
         rule_used = self.mind.state.get("request", wrong["id"])["capability"]
         after = self.mind.report(wrong["id"], False, "90")
         self.assertEqual(after["status"], "refuted")
-        self.assertEqual(self.mind.state.get("capability", rule_used)["status"], "withdrawn")
+        self.assertNotIn(self.mind.state.get("capability", rule_used)["status"], ("qualified", "provisional"))
+        self.assertFalse(self.mind.view(view["id"])["verified"] and self.mind.state.get("request", view["id"])["capability"] == rule_used)
         # More of reality shows the ceiling, and the replacement explains both.
         more = [dose(self.rng, rule, low=40, high=80) for _ in range(12)]
         self.mind.learn_examples(self.mind.state.get("request", wrong["id"])["kind"], more, "outcome")
@@ -90,7 +93,82 @@ class Asking(unittest.TestCase):
         self.assertEqual(seen, "90")
         self.assertEqual(self.mind.ask("Blend 9 parts of brine with 11 parts of syrup and give the reading.", wait=20)["answer"], "20")
 
-    def test_later_examples_withdraw_a_method_they_contradict(self):
+    def put(self, program, shown, status="qualified", **record):
+        """Enter a method for these examples by hand, so that what follows depends on nothing but the evidence. The loop does not run."""
+        state = self.mind.state
+        kid = state.add("kind", title="brine and syrup", words=[], gap=[], spent=0.0)
+        self.mind.learn_examples(kid, shown, "worked example", withheld=False)
+        reading = U.Meaning.learn([q for q, _ in shown])
+        form, goal = U.goals(reading, shown, [])[0]
+        names = {n: ("var", v) for n, v in zip("ab", [n for n in goal.names if goal.kinds[n] == "int"])}
+        body = substitute(program, names)
+        cid = state.add("capability", kind=kid, status=status, program=body, form=U.freeze(form), reading=reading.state(), how=["compose"], bits=20, evidence=120, open=0, anew=0,
+                        surprise=20, rivals=[], seen=Brief.mark(state, kid)[0], **{"passed": 6, "tested": 6, **record})
+        return kid, cid
+
+    def turn(self, *proposers):
+        """Do what these functions of the controller propose now, one after another, in this process."""
+        for name in proposers:
+            for w in list(getattr(self.mind, name)()):
+                w.finish(apply(w.task) if w.task else None)
+
+    def test_a_rule_that_is_usually_right_keeps_serving_and_says_how_often_it_is_wrong(self):
+        kid, cid = self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b, 12, high=30))
+        state = self.mind.state
+        ask = lambda a, b: state.add("request", text=f"Blend {a} parts of brine with {b} parts of syrup and give the reading.", kind=kid, status="open", deadline=time.time() + 30, need={}, meaning={})
+        early, late = ask(3, 4), ask(80, 45)
+        self.turn("delivering")
+        self.assertTrue(self.mind.view(early)["verified"])
+        self.assertEqual(state.get("request", late)["answer"], "125")
+        with patch.object(self.mind, "awaken"):
+            self.mind.report(late, False, "90")
+        held = state.get("capability", cid)
+        self.assertEqual(held["status"], "fallible")
+        self.assertAlmostEqual(self.mind.rate(held), 7 / 9)                         # six of seven, seen with caution
+        self.assertEqual(state.get("request", early)["status"], "recheck")          # everything it had answered is in doubt
+        self.assertIn(kid, self.mind.unsolved())                                    # and the search is open again
+        third = ask(5, 6)
+        self.turn("auditing", "delivering")
+        self.assertEqual(state.get("request", third)["status"], "open")             # a better rule gets its chance first
+        self.mind.met[third] -= 60
+        self.turn("delivering")
+        view = self.mind.view(third)
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", "11", False))
+        self.assertAlmostEqual(view["confidence"], 7 / 9, places=2)
+        self.assertIn("6 of 7", view["note"])
+        # A better rule takes over, and whatever the fallible one answered is worked out again.
+        better = substitute(("lesser", ("add", ("var", "a"), ("var", "b")), ("const", 90)), {n: v for n, v in zip("ab", unpack(held["program"])[1:])})
+        state.add("capability", kind=kid, status="candidate", program=better, form=held["form"], reading=held["reading"], how=["repair"], bits=30, evidence=130, passed=0, tested=0,
+                  open=0, anew=0, seen=0)
+        self.turn("testing")
+        self.assertEqual(state.get("capability", cid)["status"], "replaced")
+        self.assertEqual(state.get("request", third)["status"], "recheck")
+        self.turn("rechecking")
+        self.assertEqual([state.get("request", r)["status"] for r in (early, third)], ["delivered", "delivered"])
+        self.assertEqual(self.mind.view(third)["answer"], "11")
+
+    def test_a_rule_no_better_than_guessing_is_withdrawn(self):
+        kid, cid = self.put(("add", ("var", "a"), ("var", "b")), self.shown(lambda a, b: a + b, 12, high=30), passed=2, tested=2)
+        for a, b in ((40, 41), (42, 43), (44, 45), (46, 47), (48, 49), (50, 51), (52, 53), (54, 55), (56, 57), (58, 59)):
+            self.mind.learn_examples(kid, [(f"Blend {a} parts of brine with {b} parts of syrup and give the reading.", str(a * b))], "worked example")
+        self.turn("auditing")
+        self.assertEqual(self.mind.state.get("capability", cid)["status"], "withdrawn")
+        self.assertIsNone(self.mind.ability(kid))
+
+    def test_a_rule_that_explains_most_cases_is_offered_as_a_guess(self):
+        """Nothing explains the exceptions. The nearest rule is offered for what it is, and never called tested."""
+        shown = self.shown(lambda a, b: a + b, 20)
+        shown = [(q, str(int(a) + self.rng.randint(5, 400)) if i % 3 == 2 else a) for i, (q, a) in enumerate(shown)]
+        text, right = dose(self.rng, lambda a, b: a + b)
+        view = self.mind.ask(text, shown, wait=60)
+        self.assertEqual(view["status"], "waiting", view["answer"])
+        self.assertEqual(view["guess"], right)
+        self.assertRegex(view["question"], r"got 14 of 20 known cases right")
+        view = self.mind.settle_for(view["id"], wait=30)
+        self.assertEqual((view["status"], view["answer"], view["verified"]), ("delivered", right, False))
+        self.assertAlmostEqual(view["confidence"], 15 / 22, places=2)
+
+    def test_later_examples_take_a_method_they_contradict_out_of_trust(self):
         """Nobody reports a wrong answer here. The new examples alone must be enough."""
         rule = lambda a, b: min(a + b, 90)
         view = self.mind.ask(dose(self.rng, rule, high=30)[0], self.shown(rule, 14, high=30), wait=40)
@@ -99,7 +177,7 @@ class Asking(unittest.TestCase):
         view = self.mind.ask("Blend 70 parts of brine with 66 parts of syrup and give the reading.", self.shown(rule, 12, low=40, high=80), wait=40)
         self.assertEqual((view["status"], view["answer"]), ("delivered", "90"), view["question"])
         held = self.mind.state.get("capability", first)
-        self.assertEqual(held["status"], "withdrawn")
+        self.assertNotIn(held["status"], ("qualified", "provisional"))
         self.assertIn("newer examples", held["note"])
 
     def test_evidence_that_arrives_during_a_test_is_still_answered_for(self):
@@ -123,7 +201,7 @@ class Asking(unittest.TestCase):
         self.assertEqual(self.mind.ready(), [])                                     # so nothing is answered with it yet
         audit = next(w for w in self.mind.auditing() if w.subject == c)
         audit.finish(apply(audit.task))
-        self.assertEqual(state.get("capability", c)["status"], "withdrawn")
+        self.assertNotIn(state.get("capability", c)["status"], ("qualified", "provisional"))
         self.assertTrue(all(r["status"] != "delivered" for r in state.find("request", "kind=?", (kid,))))
 
     def test_a_corrected_example_counts_as_news(self):

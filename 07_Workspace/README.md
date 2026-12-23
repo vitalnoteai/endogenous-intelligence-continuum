@@ -28,7 +28,7 @@ One [controller](bridge/eic/mind.py) runs continuously on that state. On every p
 | [policy](bridge/eic/policy.py), [practice](bridge/eic/practice.py) | Learns where searching pays, from real work and from problems EIC sets itself |
 | [field](bridge/eic/field.py) | Seventeen functions and their dependencies. A shortage in one weakens those that rely on it, and shifts what is worth doing next |
 
-When an answer turns out wrong, say so. The method is withdrawn together with every answer that rested on it, its closest rivals are examined next, and the corrected case becomes evidence.
+When an answer turns out wrong, say so. The method loses its standing, every answer that rested on it goes back for checking, its closest rivals are examined next, and the corrected case becomes evidence. If the method is still clearly better than guessing, it may go on answering under the label fallible, with its real error rate, until something better passes the tests.
 
 ## Measuring it
 

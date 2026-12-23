@@ -15,7 +15,7 @@ from ..continuum.reasoning import induction
 from ..continuum.self_repair import search as repair
 from .language import FAULTS, attempt, bits
 from .search import Solution
-from .solve import tactic
+from .solve import resume, tactic
 from .values import weight
 
 ARITHMETIC = {"+": "add", "-": "sub", "*": "mul", "/": "div", "min": "lesser", "max": "greater", "//": "quot", "%": "rem",
@@ -75,11 +75,17 @@ def literal(d):
 
 @tactic("measured_formula", lambda g: g.kind in ("int", "dec") and g.known >= 5 and len(set(g.out)) > 3, "a weighted sum that fits measured amounts")
 def measured_formula(solver, node, deadline):
-    goal, turn = node.goal, node.rounds.get("measured_formula", 0)
-    if turn > 3:
-        node.closed.add("measured_formula")
-        return
-    known = quantities(solver, node, deadline, 6 + turn, 5)
+    yield from resume(node, "measured_formula", lambda: formulas(solver, node), deadline)
+
+
+def formulas(solver, node):
+    for turn in range(4):
+        yield from weighted(solver, node, turn)
+
+
+def weighted(solver, node, turn):
+    goal = node.goal
+    known = quantities(solver, node, monotonic() + 0.3, 6 + turn, 5)
     if not known or goal.known < len(known) + 2 and turn == 0:
         return
     known = known[:max(1, goal.known - 2)]
@@ -93,9 +99,8 @@ def measured_formula(solver, node, deadline):
         spread = max(1.0, float(np.abs(ys).max()))
         allowed = max(2.5 * tolerance, 1e-9 * spread)       # least squares misses the best worst case by a little
         found = synthesis.fit([(tuple(x), float(y)) for x, y in zip(xs.tolist(), ys)], 60 * 4 ** turn, 1 + min(2, turn), allowed, ("*", "+", "-", "min", "max"), [])
+        yield
         if found["train_error"] > allowed or len(found["program"]["terms"]) + 1 >= goal.known:
-            if monotonic() > deadline:
-                return
             continue
         yield from said_shortly(found["program"], known, xs, ys, tolerance, rounding, goal)
 
@@ -159,13 +164,14 @@ def said_shortly(program, known, xs, ys, tolerance, rounding, goal):
 
 @tactic("scalar_law", lambda g: g.kind == "dec" and g.known >= 6 and len(set(g.out)) > 4, "one quantity follows another by a curve")
 def scalar_law(solver, node, deadline):
+    yield from resume(node, "scalar_law", lambda: curves(solver, node), deadline)
+
+
+def curves(solver, node):
     from ..continuum.discovery import fit as fitting, grammar, graph, search as discovery
     goal = node.goal
-    if node.rounds.get("scalar_law", 0) > 1:
-        node.closed.add("scalar_law")
-        return
     slack = 0.5 * 10.0 ** -places(goal.out)
-    for expr, price, column in quantities(solver, node, deadline, 6, 3):
+    for expr, price, column in quantities(solver, node, monotonic() + 0.3, 6, 3):
         points = dict(zip(map(float, column), map(float, goal.out)))
         xs = sorted(points)
         if len(xs) < 6 or any(abs(points[float(x)] - float(y)) > 2 * slack for x, y in zip(column, goal.out)):
@@ -173,12 +179,11 @@ def scalar_law(solver, node, deadline):
         packet = dict(x=xs, y=[points[x] for x in xs], w=[1 / slack] * len(xs), limits=dict(ops=12, constants=4, unary=2))
         x, y, w = discovery.arrays(packet)
         facts, options = grammar.analyze(x, y), []
-        with np.errstate(all="ignore"):
-            for phi in grammar.projections(facts):
-                for z in grammar.abscissas(facts, packet["limits"]):
-                    for d in grammar.transforms(facts, packet["limits"]):
-                        if monotonic() > deadline + 0.5:
-                            break
+        for phi in grammar.projections(facts):
+            for z in grammar.abscissas(facts, packet["limits"]):
+                for d in grammar.transforms(facts, packet["limits"]):
+                    yield
+                    with np.errstate(all="ignore"):
                         data = discovery.coordinates(packet, facts, phi, z, d)
                         if data is None:
                             continue
@@ -197,8 +202,7 @@ def scalar_law(solver, node, deadline):
             if made:
                 law = restated(made, expr)
                 yield Solution(law, bits(law) - bits(expr) + price)
-        if monotonic() > deadline:
-            return
+            yield
 
 
 def graph_of(grammar, phi, z, d, p, q, coeff):
@@ -244,15 +248,14 @@ def symbols(kind):
 @tactic("state_machine", lambda g: g.known >= 5 and len(set(g.out)) > 1 and (g.kind in ("int", "str", "bool") or symbols(g.kind)), "walk through a sequence while remembering a situation")
 def state_machine(solver, node, deadline):
     """Induce a machine with memory from sequences, then write it as two learned tables."""
-    goal = node.goal
-    if node.rounds.get("state_machine", 0) > 2:
-        node.closed.add("state_machine")
-        return
-    bank = solver.bank(node, deadline, 6)
+    yield from resume(node, "state_machine", lambda: machines(solver, node), deadline)
+
+
+def machines(solver, node):
+    goal, bank = node.goal, solver.bank(node, monotonic() + 0.3, 6)
     for kind in [k for k in list(bank.levels) if symbols(k)]:
         for price, _, expr in bank.entries(kind, 4, 6):
-            if monotonic() > deadline:
-                return
+            yield
             runs = []
             for r in range(min(goal.known, 80)):
                 ok, v = attempt(expr, goal.env(r), solver.library)

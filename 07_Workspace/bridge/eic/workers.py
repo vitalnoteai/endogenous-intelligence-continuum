@@ -40,7 +40,7 @@ def judge(task):
 
 def investigate(task):
     """Spend a slice of effort on the possible forms of one goal."""
-    from . import practice, reflect, tactics
+    from . import practice, precedent, reflect, tactics
     from .solve import Solver
     key, explore = task["key"], task.get("explore", False)
     judgement = judge(task)
@@ -74,7 +74,8 @@ def investigate(task):
         guesses += [(i, s.expr, s.bits, s.how, s.rate, s.open) for s in sorted(node.guesses, key=lambda s: (-s.rate, s.bits))[:2]]
     solver.passes += 1
     lead = solver.node(goals[0])
-    return {"found": found, "guesses": guesses, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
+    nearly = [] if found else [(i, expr, size, how, share, 0.0) for i, goal in enumerate(goals[:2]) for expr, size, how, share in precedent.closest(solver, goal)]
+    return {"found": found, "guesses": guesses, "nearly": nearly, "lessons": practice.lessons(solver) if found else [], "done": all(solver.node(g).done for g in goals),
             "partial": lead.partial, "effort": dict(sorted(lead.spent.items(), key=lambda t: -t[1])[:6]), "faults": solver.faults[-3:],
             "goals": len(solver.nodes), "lacking": next((n.memory["unknown steps"][:12] for n in solver.nodes.values() if n.memory.get("unknown steps")), None)}
 

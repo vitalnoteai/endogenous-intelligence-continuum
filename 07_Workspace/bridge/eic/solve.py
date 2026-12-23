@@ -55,6 +55,22 @@ def shares(solver, items, deadline, first=0.03, goal=lambda item: item[-1]):
         piece *= 2.5
 
 
+def resume(node, name, start, deadline):
+    """Carry on with work that a time limit interrupted, so nothing is left out or done twice.
+
+    `start` makes a generator that gives solutions, or None wherever it may pause.
+    """
+    work = node.memory.get(name)
+    if work is None:
+        work = node.memory[name] = start()
+    for made in work:
+        if made is not None:
+            yield made
+        if monotonic() > deadline:
+            return
+    node.closed.add(name)
+
+
 class Stopped(Exception):
     pass
 
